@@ -2409,3 +2409,12 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 
 - **Levent Alpöge with Claude** authored the A2 true-column, stability and valuation proofs and their consumer wiring.
 - **Hongmin Li with AI assistance** contributes the local proof-body reading, the English exposition, the valuation and odd-power calculations at $5$ and $7$, and the premise-deletion model. Honda is credited for classical formal-group background. [Section](chapters/08-divisibility-at-inert-primes.md#8433-sharp-row-bounds-for-true-columns) · [Declaration map](sources/SOURCES.md#ch08-true-column-row-sources)
+
+<a id="attribution-chapter-7-jacquet-fixed-vectors"></a>
+
+### Chapter 7, §7.4.3.24 — Jacquet's lemma and admissibility
+
+- **Hervé Jacquet, William Casselman, Joseph Bernstein, Andrei Zelevinsky and David Renard.** Jacquet supplies the admissibility theorem, which Casselman credits to Jacquet and presents with Borel's proof argument. Casselman distinguishes the projection from the averaging lemma. Bernstein and Zelevinsky give the congruence-level proof and the normalized functor result. Renard gives the invariant-image proof and the more general smooth-input lifting theorem. [Verified classical sources](sources/SOURCES.md#chapter-7-jacquets-lemma-and-admissibility)
+- **Levent Alpöge with Claude.** A2 supplies `jacquetFixedMap`, `jacquetFixedMap_surjective`, the two `rankTorus` conjugation estimates, `exists_central_contracting`, the congruence and Iwahori lift specializations, `fixedVectors_jacquetRep_congruenceSubgroup`, `isAdmissible_jacquetRep` and the three consumer proofs named in the section. The files contain no declaration author headers, so this credit follows the archive provenance in Alpöge's announcement. [A2](sources/SOURCES.md#a2)
+- **Mathlib contributors.** The pinned library supplies the representation, coinvariant quotient, subgroup topology, matrix and finite-dimensional linear algebra interfaces. [Pinned Mathlib tree](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+- **Hongmin Li with AI assistance.** The book gives the block elimination and the two averaging descriptions, explains the finite-dimensional image argument, computes the principal series and Steinberg projection matrices and maximal compact counterexample, and traces the three uses beyond the length proof. [§7.4.3.24](chapters/07-chains-of-theta-lifts.md#74324-jacquets-lemma-and-admissibility-at-congruence-level)
