@@ -526,6 +526,8 @@ Why $\frac{1}{2}$, and not $\frac{2}{3}$ or $\frac{3}{4}$? Compare the two mecha
      $W_{[-\alpha, \alpha]}^{s,2}\mathcal H_F$ is independent of $\alpha > 0$ (`Theorem 12.5.1.1`, p. 519)
      — the exact step currently blocked by the `[Open]` issues of Chapter 14!
 
+For a finite extension of a local factor, see [§15.4.3.15](#154315-finite-local-extensions-field-norms-and-the-haar-modulus) for the field norm, both real normalizations and the resulting half-density weight.
+
 #### 15.4.3.1 Half-densities: the modulus, the multiplicative Haar measure and the diagonal weight
 
 > **Reading boundary.** This subsection explains only existing measure theory. The Lean
@@ -3405,6 +3407,47 @@ Theorem 15.14(3) uses Lemma 15.13b on each rectangle for $\prod_v(1_{A_v}w_v)(x_
 [ch15-bind-avery]: https://arxiv.org/pdf/1410.4432#page=6
 [ch15-bind-vak]: https://arxiv.org/pdf/1810.01837#page=6
 [ch15-bind-masullo]: https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=518
+
+#### 15.4.3.15 Finite local extensions: field norms and the Haar modulus
+
+**Motivation.** The half-density of Theorem 15.3 uses the scalar that measures how multiplication changes additive volume. Extending a local field also extends its absolute value while keeping the values of the original scalars. But a base uniformizer acts on the entire additive space of the extension, and its volume factor changes with the degree. The determinant norm reconciles these two normalizations. We use the original $\mathbb Q_p$ and its ball normalization from [§15.4.3.11](#154311-haar-measure-on-p-adic-balls-and-shells) and [§15.4.3.12](#154312-completing-the-rationals-at-a-prime), and the integer coordinates and quadratic fields of [§15.4.3.13](#154313-the-canonical-discrete-value-group-of-a-local-field).
+
+**Example.** Take $K=\mathbb Q_3$ and extend $|3|_3=1/3$ to either quadratic field from §15.4.3.13. The extended absolute value of $3$ is still $1/3$. In the unramified field the ball $3O_L$ has index nine in $O_L$ in one residue step. In the totally ramified field it has index nine in two residue steps, each of index three. Multiplication by $3$ sends a ball of mass one to a ball of mass $1/9$ in both fields.
+
+**Definitions.** Let $L/K$ be a finite separable extension of nonarchimedean local fields, with the valuation on $L$ extending the valuation comparisons on $K$ under the given inclusion. For $F=K,L$ write $O_F$ for the valuation ring, $\pi_F$ for a uniformizer, $k_F=O_F/\pi_F O_F$ for the residue field, and $q_F=|k_F|$. Use the integer order $v_F$ with $v_F(\pi_F)=1$ on $F^\times$ and extend it by $v_F(0)=+\infty$. Put $e=v_L(\pi_K)$, $f=[k_L:k_K]$, and $n=[L:K]$. Write $Nx=N_{L/K}(x)=\det_K(m_x)$, where $m_x(y)=xy$ on the $K$-vector space $L$. For additive Haar measure $\nu_F$ take $\nu_F(O_F)=1$ and write $\Delta_F$ for the image scaling factor, extended by $\Delta_F(0)=0$. The ball of level $j\in\mathbb Z$ is $B_F(j)=\pi_F^j O_F$. The extending real absolute value $|x|_{\mathrm{ext}}$ on $L$ refers here to the extension of $\Delta_K$. [Sutherland, Lecture 10, Theorem 10.4 and Remark 10.7][ch15-fnm-suth]
+
+**Lemma (orders and residue cardinalities) [Lean, read], local R3 for the cited producers.** For $a\in K^\times$ and $x\in L^\times$ one has
+$$v_L(a)=e\,v_K(a),\qquad v_K(Nx)=f\,v_L(x),\qquad q_L=q_K^f,\qquad n=ef.$$
+
+*Proof.* The ideal identity $\pi_K O_L=(\pi_L O_L)^e$ writes $\pi_K=w\pi_L^e$ with $w\in O_L^\times$. Base units remain units, which proves the order restriction by uniformizer factorization. The complete DVR extension has a single prime over $\pi_K O_K$ and satisfies the fundamental degree identity $n=ef$. A basis of the $k_K$-vector space $k_L$ gives $f$ coordinates in a set of size $q_K$, so $q_L=q_K^f$.
+
+The finite free $O_K$-lattice $O_L$ spans $L$. If $u\in O_L^\times$, multiplication by $u$ preserves that lattice and has inverse multiplication by $u^{-1}$ on the same lattice. Its determinant lies in $O_K^\times$ and equals $Nu$ by extension of scalars. Set $d=v_K(N\pi_L)$. Taking norms of $\pi_K=w\pi_L^e$ gives $n=e d$, because the norm of the base scalar $\pi_K$ is $\pi_K^n$ and $Nw$ is a unit. Cancelling $e>0$ gives $d=f$. Now $x=\pi_L^{v_L(x)}u$ gives $v_K(Nx)=f v_L(x)$ by multiplicativity, including negative orders. This is the uniformizer comparison in A2's general finite-extension producer. Its Lean integer order takes value zero at zero. With the extended order used here the norm identity also holds at zero with $f(+\infty)=+\infty$, since $N0=0$ for $n>0$. $\square$ [Sutherland, Lecture 10, Corollary 10.6][ch15-fnm-suth] · [Declaration ledger](../sources/SOURCES.md#chapter-15-finite-local-extension-norms-and-haar)
+
+**Theorem (norm compatibility and the two normalizations) [Paper] / [Expository].** For all $x\in L$ and $a\in K$,
+$$\Delta_K(Nx)=\Delta_L(x)=|x|_{\mathrm{ext}}^n,\qquad
+\Delta_L(a)=\Delta_K(a)^{ef}.$$
+For $x\ne 0$, Borel $S\subseteq L$, and $j\in\mathbb Z$,
+$$\nu_L(xS)=\Delta_L(x)\nu_L(S),\qquad
+(m_x)_*\nu_L=\Delta_L(x)^{-1}\nu_L,\qquad
+xB_L(j)=B_L(j+v_L(x)).$$
+
+*Proof.* For either field, A2 identifies the Haar character by evaluating it on the compact open ball $O_F$ of positive finite measure. Multiplication by $x\ne0$ sends $B_F(j)$ to $B_F(j+v_F(x))$ by uniformizer factorization. The ball mass formula $\nu_F(B_F(j))=q_F^{-j}$ thus gives the image factor $q_F^{-v_F(x)}$. A2's Haar scaling declaration gives this factor for arbitrary Borel sets. The pushforward evaluates the preimage $x^{-1}S$, giving the inverse factor.
+
+For $x\ne0$, the lemma gives $q_K^{-v_K(Nx)}=(q_K^f)^{-v_L(x)}=\Delta_L(x)$. The function $q_K^{-v_L(x)/e}$, extended by zero at zero, is an absolute value by the valuation inequality. The order restriction shows it extends $\Delta_K$, and uniqueness over the complete base identifies it with $|x|_{\mathrm{ext}}$. Raising it to $n=ef$ gives $q_L^{-v_L(x)}$. This gives the base restriction as well. Both absolute values vanish at zero. Ring units have order zero, so both normalizations and both measure factors are one. The pushforward formula requires a nonzero multiplier. At $x=0$ the image of a nonempty set is the Haar-null singleton $\{0\}$, by the shrinking balls, and the pushforward assigns infinite mass to every Borel set containing zero and zero to all others, by the growing balls. $\square$ [Sutherland, Lecture 10, Theorem 10.4][ch15-fnm-suth] · [Milne, §7, p. 111 note 2 and p. 112][ch15-fnm-milne]
+
+**The quadratic declaration [Lean, read].** A2's WeilRep.modulus_norm occurs in the local section with a compatible valuation, finite dimension, separability and the displayed degree-two fact. Its body splits off zero, applies norm nonvanishing and the general order and cardinality formulas, then combines integer powers in the nonnegative reals. The scalar restriction uses the norm of a base scalar, $a^2$. In WeilWhittakerIntegrableQuadratic.lean:138–145 the inverse lower-right entry contributes the inverse square of its base modulus, while the modulus of the chosen extension element evaluates at its norm, the matrix determinant. In OrdEqZeroOfModulusEqOne.lean:95–102 two norm witnesses have the same modulus. The declaration bodies and these calls have local R3 source reading. The arbitrary-degree compatibility statement above is the classical synthesis. The norm-range index serves the separate reciprocity argument. [Source and consumer ledger](../sources/SOURCES.md#chapter-15-finite-local-extension-norms-and-haar)
+
+**Two calculations on the original quadratic fields [Expository].** Use $K=\mathbb Q_3$, $q_K=3$, and the base uniformizer $3$. The columns of each matrix give multiplication on the indicated ordered basis.
+
+1. **Unramified, $L=K(i)$, $i^2=-1$.** On $(1,i)$, multiplication by $a+bi$ has matrix $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$ and norm $a^2+b^2$. For a nonzero input put $m=\min(v_3(a),v_3(b))$. Dividing the coefficients by $3^m$ gives a nonzero square sum modulo $3$, so $v_3(N(a+bi))=2m$. The integer ring is $O_L=\mathbb Z_3+\mathbb Z_3i$, with $\pi_L=3$ and $k_L=\mathbb F_3[i]$ of size nine. Thus $(e,f,n)=(1,2,2)$, $|a+bi|_{\mathrm{ext}}=3^{-m}$, and $\Delta_L(a+bi)=9^{-m}$. Multiplying the coefficient lattice of $B_L(j)$ by $3$ gives $B_L(j+1)$ of mass $9^{-j-1}$. In particular $\nu_L(3O_L)=1/9$ and $(m_3)_*\nu_L(O_L)=\nu_L(3^{-1}O_L)=9$. The determinant of $m_3$ is $9$, of base modulus $1/9$. The unit $1+i$ has norm $2$, both of order zero in their respective fields.
+2. **Totally ramified, $L=K(\pi)$, $\pi^2=3$.** On $(1,\pi)$, multiplication by $a+b\pi$ has matrix $\begin{pmatrix}a&3b\\b&a\end{pmatrix}$ and norm $a^2-3b^2$. The finite orders of the two terms have opposite parities, so $v_3(N(a+b\pi))=m=\min(2v_3(a),1+2v_3(b))$ for a nonzero input. Here $O_L=\mathbb Z_3+\mathbb Z_3\pi$, $\pi_L=\pi$ and $k_L=\mathbb F_3$. Thus $(e,f,n)=(2,1,2)$, $|a+b\pi|_{\mathrm{ext}}=3^{-m/2}$, and $\Delta_L(a+b\pi)=3^{-m}$. The matrix for $m_\pi$ takes $(a,b)$ to $(3b,a)$, so $\pi O_L=3\mathbb Z_3+\mathbb Z_3\pi$ has mass $1/3$. More generally $\pi B_L(j)=B_L(j+1)$ and $3B_L(j)=B_L(j+2)$ have masses $3^{-j-1}$ and $3^{-j-2}$. The corresponding pushforwards evaluated on $O_L$ have masses $3$ and $9$. Here $N\pi=-3$, $N3=9$ and $N(1+\pi)=-2$, giving the factors $1/3,1/9,1$ respectively.
+
+**Deleting the calibration [Expository].** In the unramified calculation, using $|3|_{\mathrm{ext}}=1/3$ directly as the image volume predicts $1/3$ when the ball has mass $1/9$. In the ramified calculation $|\pi|_{\mathrm{ext}}=3^{-1/2}$ predicts the square root of the true image volume $1/3$. Substituting $e$ for $f$ in the norm-order formula would predict order $1$ for the unramified norm $N3=9$ and order $2$ for the ramified norm $N\pi=-3$. Deleting invertibility gives the zero multiplier and the singular pushforward described above.
+
+**Return to the half-density [Expository].** With $d\mu_L=c_L\Delta_L^{-1}d\nu_L$ on $L^\times$ and unit-shell mass one, $c_L=(1-q_L^{-1})^{-1}$ by subtracting the first inner ball. In the two calculations $c_L=9/8$ and $3/2$, respectively. Each variable in the kernel receives $\Delta_L(x)^a=|x|_{\mathrm{ext}}^{na}$, with $a$ the exponent of Theorem 15.3. The diagonal weight relative to $\nu_L$ is $c_L\Delta_L^{2a-1}=c_L |x|_{\mathrm{ext}}^{n(2a-1)}$. At $a=1/2$ the weight is $c_L$. If we instead use $|x|_{\mathrm{ext}}^{1/2}$ in each variable while keeping the genuine multiplicative Haar measure, the residual factor after removing $c_L$ is $\Delta_L^{-1/2}$ in degree two. It equals $3$ at the unramified uniformizer $3$, $\sqrt{3}$ at the ramified uniformizer $\pi$, and $1$ on either unit shell. For finite products the same argument applies factorwise with the original $c_S$ of Theorem 15.3. [§15.4.3.1](#15431-half-densities-the-modulus-the-multiplicative-haar-measure-and-the-diagonal-weight)
+
+[ch15-fnm-suth]: https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf
+[ch15-fnm-milne]: https://www.jmilne.org/math/CourseNotes/ANT.pdf
 
 ### 15.4.4 Axis IV: Arithmetic geometry versus nuclear functional analysis — and the opposite fate of $\mathbb F_q(X)$
 
