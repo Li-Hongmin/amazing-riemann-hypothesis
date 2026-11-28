@@ -2379,6 +2379,8 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Levent Alpöge with Claude** supplied the formal spacing, row and density assembly proofs and their progression application in A2. [Archive record](sources/SOURCES.md#a2)
 - **Hongmin Li with Codex assistance** supplied the English proofs in §4.10.28, two worked models, the deletion counterexample and exact checks, and linked the proved assembly to the existing progression exposition. [§4.10.28](chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-spaced-zero-density)
 
+- **Levent Alpöge with Claude** supplied the first count and its detector and mean-square production bodies. **Mathlib contributors** supplied the Dirichlet and real-power infrastructure, alongside the community contributions credited for the inherited row estimate. **P. X. Gallagher and Terence Tao** supplied the classical large-sieve context and lecture exposition. **Hongmin Li with Codex assistance** supplied the English conditional proof, the threshold and consumer tracing, and two exact finite models with a detection deletion control. [§4.10.29 sources](sources/SOURCES.md#ch04-first-zero-count-sources)
+
 ### Chapter 11 cyclic cup vanishing (§11.4.3.19)
 
 - **Levent Alpöge with Claude** supply `galCupClass_eq_zero_iff`, its separable-closure wrapper, the two coefficient models and the Kummer call in the pinned A2 archive. **Riccardo Brasca and Amelia Livingston** authored the pinned finite Hilbert 90 file used by the inflation proof. [Declaration record](sources/SOURCES.md#chapter-11-114319-cyclic-cup-products-and-the-norm-criterion)

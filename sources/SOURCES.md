@@ -8763,7 +8763,40 @@ Thomas Browning supplied the index and relative-index machinery, the subgroup ch
 
 **Evidence boundary.** Author-level local R3 covers the specified A2 production bodies, direct wrappers, consumer and the group-index steps used here. The [parent ledger](#s-unit-norm-index-53124) records the inherited reading for admission, Hilbert 90 on units, square-index counting and place counts. Exact calculations cover the examples and deletion controls. Lean kernel replay and declaration-level reachability from `Main` remain [Open].
 
+### Chapter 4 principal-character zero count {#ch04-first-zero-count-sources}
+
+[A2](#a2), by Levent Alpöge with Claude, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. J/ denotes `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`. Mathlib is pinned at `0df444a360eaa60ab8c11dca51a86af692955474` and Lean at v4.33.1. [§4.10.29](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-first-zero-count)
+
+| Declaration or call | File and lines | Evidence and role |
+|---|---|---|
+| `IsLZero`, `InRegion`, `ZFRDirichlet` | `src/Formalism/LandauZeroFreeBounds/Statement.lean:9–21` | Definitions. The pole guard remains at the original modulus. |
+| `qd`, `pYd`, `pJd`, `pNd`, `blkD` | J/`PNTDensSt.lean:12–21` | Exact scales and interval. |
+| `mco`, `DualIneq` | J/`CountZDefs.lean:18–28` | Finite Möbius coefficient and duality interface. |
+| `DivSq`, `CoefficientBlockBound`, `Offdiag`, `BlockCnt`, `EtaPartial`, `PrincipalZeta`, `Detect0`, `Count0` | J/`PNTDensSt.lean:23–29,49–74,82–88,96–102` | Interfaces and original quantifiers. |
+| `zFRDirichlet` | `src/Formalism/LandauZeroFreeBounds/NoZeroComplex.lean:32` | R2 [Lean] here. Detector uses the exclusion of the principal character; the deeper proof cone is a named premise. |
+| `eta_partial_sums` | J/`PNTDensLs.lean:133–153` | R2 [Lean] input here. Named alternating-series continuation and tail estimate. |
+| `principal_zeta_bound` | J/`PNTDensLs.lean:155–176` | Local R3 [Lean, read] for pole guard and Euler-factor nonvanishing argument. Pinned Mathlib `LFunctionTrivChar_eq_mul_riemannZeta` is a named supply. |
+| `sum_blocks`, `mollM_norm_le` | J/`CountZDetect.lean:10–41` | Local R3 [Lean, read] for the interval partition and finite mollifier norm. |
+| `mco_one`, `mco_eq_zero`, `mco_norm_le`, `mollifier_identity` | J/`CountZMoll.lean:10–132` | Finite product, small-index cancellation and coefficient comparison, local R3 [Lean, read], using the Möbius divisor identity. |
+| `one_char_apply`, `block_pigeon`, `two_cpow_norm`, `one_sub_two_cpow_lower`, `two_cpow_norm_le`, `zero_detection_first` | J/`OneSubTwoCpowLower.lean:13–219` | Local R3 [Lean, read]. Detector chooses `c₀/24` and `ceil(96/c₀)`, then gets a block from the two cutoffs. |
+| `divSq_harm`, `divSq_count`, `divSq_lcm`, `divSq_cube`, `divisor_square_bound`, `coefficient_block_bound` | J/`PNTDensDiv.lean:12–end` | Local R3 [Lean, read]. Ordered divisor pairs, gcd reduction and harmonic cube give coefficient energy. |
+| `zero_spacing`; `off_diagonal_bound` | J/`PNTDensSpace.lean:60–130`; J/`PNTDensBlock.lean:108–156` | Inherited local R3 [Lean, read] from §4.10.28. `pair_same_bound` and `pair_cross_bound` (J/`PNTDensPair.lean:231,106`) remain named R2 [Lean] supplies here. |
+| `duality_inequality` | J/`CountZDual.lean:9–end` | Local R3 [Lean, read]. Cauchy–Schwarz and symmetric Gram row sums. |
+| `conj_natCast_cpow_neg'`, `dyadic_block_count` | J/`PNTDensBlock.lean:158–226` | Local R3 [Lean, read]. Split off the coefficient energy and absorb half of the detection lower bound. |
+| `log_pow_seven_le_sqrt`, `one_le_log_of_three_le'`, `dyadic_index_le_log`, `dyadic_size_le_pow_twelve`, `first_small_condition`, `rpow_neg_exponent_bound`, `rpow_pos_exponent_bound` | J/`OneLeLogOfThreeLe.lean:9–130` | Local R3 [Lean, read]. The prose uses the positive exponential series for the same uniform eventual bound supplied by Mathlib little-o in Lean. |
+| `count_block0`, `zero_count_first` | J/`ZeroCountFirst.lean:13–88,90–178` | Local R3 [Lean, read]. Modulus-1 row bound at line 72. Witnesses at 91–97, image and filters at 112–151, cardinality and log powers at 152–178. |
+| `log_density_bound` | J/`PNTDens.lean:19–24,61–63,74–85` | Inherited local R3 [Lean, read] from §4.10.28. Unpacks `Count0` and applies it to the principal fiber at the common threshold. |
+| `zero_count_second` | J/`SecondBlockCount.lean:87` | Sibling [Lean], inherited R2 interface. |
+| `logDensityM_proof'`, `deuringHeilbronnMB_proof'` and `zero_sum_bound_lossy` | J/`PNTFinal.lean:18–24`; J/`PNTZSumL.lean:30–33,78–82,129` | Consumer path inherited from §§4.10.11–12 and 4.10.28. Density and Turán repulsion both enter the far-range argument. |
+
+The production and direct detector members have SHA-256 `3860fecca57c4af7b326485306bc6ae0233555aeb23cdc6858455c40c4b132de` and `bd41c64ccf52a81ddab0b2c7355111681d948cbd50d6dd42fe559c0b3c2841e7` respectively. The author-level local R3 scope follows the table. The named analytic supplies, independent review, kernel replay and declaration-level Main reachability retain their recorded boundaries.
+
+[Gallagher1970] [Paper, bibliographic scope] and [Tao2015] [Community] are classical context. Crossref and Tao’s online Theorems 2 and 7 were checked on 2026-11-29. Retrieved SHA-256 values are `bd46e09f3c0332db8f103069a2558fc246dcb1c6c85d8c146808d34e2a9f44e4` and `03bff49eb551fa60bbeec5b565fded06119a8b1020095cfaa0420d4de2b8acaf`. The related Mathlib community credit and source links are in the [spacing ledger](#ch04-spaced-zero-density-sources). The two finite models and exact arithmetic checks are [Expository]. [Crossref](https://api.crossref.org/works/10.1007/BF01403187) · [Linnik lecture](https://terrytao.wordpress.com/2015/02/22/254a-notes-7-linniks-theorem-on-primes-in-arithmetic-progressions/)
+
 ### Chapter 4 spaced zero density {#ch04-spaced-zero-density-sources}
+
+The first count now has its own [source entry](#ch04-first-zero-count-sources). The account below records the scope of the preceding density assembly.
+
 
 [A2](#a2), by Levent Alpöge with Claude, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The members below were compared byte for byte to the external archive in the predecessor run. Let J/ denote `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`. The archived manifest pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. [§4.10.28](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-spaced-zero-density)
 

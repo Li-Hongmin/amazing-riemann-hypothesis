@@ -24,7 +24,7 @@ statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bo
 
 [§4.8.7.7](#p13-twisted-von-mangoldt) proves the twisted von Mangoldt series identity used in the Perron numerator.
 
-[§4.10.28](#p13-spaced-zero-density) proves the character-fiber spacing estimates and assembles the far-range density witness from the two block counts.
+[§4.10.28](#p13-spaced-zero-density) proves the character-fiber spacing estimates and assembles the far-range density witness from the two block counts. [§4.10.29](#p13-first-zero-count) proves the first count from its detector and the block mean square.
 
 [Section 4.11](#411-from-separated-inertia-lines-to-residual-irreducibility) follows the bad-prime handoff to residual irreducibility. [Section 4.11.1](#4111-why-a-prime-cycle-forces-primitivity-in-small-degree) proves the small-degree primitivity input to its Jordan call. [Section 4.11.2](#4112-why-three-fixed-points-suffice-in-jordans-theorem) proves the alternating containment step.
 
@@ -5428,7 +5428,111 @@ The three contributions to $C$ cover both counts, the low-$\sigma$ count and the
 
 **Classical context [Community].** Gallagher's large-sieve density estimate near $1$ and Tao's exposition of Linnik's theorem give context for using density estimates in progression theorems. The witnesses, the finite set of labeled pairs and the threshold proof here follow the pinned archive. [Gallagher 1970](https://doi.org/10.1007/BF01403187) · [Tao 2015](https://terrytao.wordpress.com/2015/02/22/254a-notes-7-linniks-theorem-on-primes-in-arithmetic-progressions/)
 
-**Source and status.** With $J$ the archive directory `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`, the spacing and packing proofs are J/`PNTDensSpace.lean:11–177`, the harmonic row application is J/`PNTDensBlock.lean:14–156` with named pair estimates, and the nonvanishing wrapper and constant assembly are J/`PNTDens.lean:13–109`. These are author-level local R3. The deeper block counts in J/`ZeroCountFirst.lean:90` and J/`SecondBlockCount.lean:87` are [Lean] inputs whose detector and mean-square proofs remain [Open] in this reading. The Mathlib nonvanishing and character-cardinality theorems are inherited inputs. The worked examples have an exact arithmetic certificate. Independent review, Lean kernel replay and declaration-level reachability from Main remain [Open] for this section. [Pinned source ledger](../sources/SOURCES.md#ch04-spaced-zero-density-sources)
+**Source and status.** With $J$ the archive directory `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`, the spacing and packing proofs are J/`PNTDensSpace.lean:11–177`, the harmonic row application is J/`PNTDensBlock.lean:14–156` with named pair estimates, and the nonvanishing wrapper and constant assembly are J/`PNTDens.lean:13–109`. These are author-level local R3. The first block count in J/`ZeroCountFirst.lean:90` is developed in [§4.10.29](#p13-first-zero-count). The second block count in J/`SecondBlockCount.lean:87` remains a named [Lean] input with its deeper proof [Open] in this reading. The Mathlib nonvanishing and character-cardinality theorems are inherited inputs. The worked examples have an exact arithmetic certificate. Independent review, Lean kernel replay and declaration-level reachability from Main remain [Open] for this section. [Pinned source ledger](../sources/SOURCES.md#ch04-spaced-zero-density-sources)
+
+### 4.10.29 Counting the detected principal-character zeros {#p13-first-zero-count}
+
+**Motivation.** In [§4.10.28](#p13-spaced-zero-density), the principal-character fiber enters the density assembly through `Count0`. A detector assigns each zero to at least one block on which a Dirichlet polynomial is large. Squaring gives a fixed cost per detected zero. The Gram row estimate from §4.10.28 still contains a term proportional to the number of detected zeros, so the proof needs a threshold at which that term costs at most half the lower bound. The [Turán argument](#p13-turan-finish) supplies the separate repulsion input used alongside the resulting density estimate downstream. Here the detectable block comes from two alternating partial sums and a finite pigeonhole step. [Pinned sources](../sources/SOURCES.md#ch04-first-zero-count-sources)
+
+#### Two finite models [Expository]
+
+These are exact finite models of the cover and square-sum interfaces. The designated zeros and the polynomial evaluations are model data. Use toy indices $Y=1$, $J=1$, $N_i=2^{i+1}$ for $i=0,1$. The first interval is $(1,2]$ and the second is $(1,4]=(1,2]\sqcup(2,4]$. The index $(0,1)$ is allowed in the rectangular cover but can be empty. Both models use $\theta=1$.
+
+**Three points, with overlapping detection.** Use the principal label at $7/8-\mathrm i$, $7/8$ and $7/8+\mathrm i$ and name these points $a,b,d$. Their pairwise height gaps are $1,1,2$. In $(0,0)$ use coefficient $1$ and the one-coordinate rows $1,0,0$. In $(1,0)$ use coefficient $1$ and rows $0,1,0$. In $(1,1)$ use $b_{\mathrm{vec}}=(1,1)$ and rows $(0,0),(1,0),(0,1)$. The three filters are $\{a\}$, $\{b\}$ and $\{b,d\}$. On the last filter the Gram matrix is the identity, the coefficient energy is $2$, and the sum of detected squares is $1+1=2$. On each singleton the energy, row sum and detected square are all $1$. The sum of the filter sizes is $4$, while their union has size $3$. A cover is all the proof requires.
+
+**Shared height across labels and absorption within a label.** Modulo $3$ give the principal label to the points $7/8$ and $7/8+\mathrm i$ and the nonprincipal label to $7/8$. The character on the two units is respectively $(1,1)$ and $(1,-1)$. All three labeled pairs are distinct. The principal fiber has gap $1$ and maps injectively to the modulus-$1$ principal label, with two complex coordinates. Relabeling the whole set in this way would collapse the two pairs at height zero with real part $7/8$. For the principal fiber put both rows in $(1,1)$ and use $b_{\mathrm{vec}}=(1,0)$ with rows $(1,1)$ and $(1,-1)$. The other filters are empty. Both evaluations are $1$, the energy is $1$, and the Gram matrix is $\operatorname{diag}(2,2)$. For the model row majorant $R+mK$ take $R=1$, $K=1/2$. At $m=2$ it equals the actual row sum $2$. The mean-square inequality reads $m\le 1+m/2$ and gives $m\le2$. If the same pair keeps the Gram matrix but uses the zero coefficient vector, the detection filters are empty. The upper mean-square bound still holds with sum zero, while the inequality $2\theta^2\le0$ required for counting the original pair fails. This deletion control concerns the detection premise of the counting argument.
+
+#### Definitions and conditional theorem
+
+Set $x=MT$, $q=\lceil x\rceil$, $Y=q^3$, $J=8(\lfloor\log_2q\rfloor+1)$ and $N=2^J$. For $i=0,1$ set $N_i=2^iN$ and for $j=0,\ldots,J$ set $U_j=Y2^j$. With $\mu$ the Möbius function define
+$$
+m_{Y,H}(n)=\sum_{\substack{de=n\\1\le d\le Y,\ 1\le e\le H}}\mu(d),
+\qquad
+D_{ij}(s)=\sum_{U_j<n\le2U_j}m_{Y,N_i}(n)n^{-s}.
+$$
+These are `mco` and the specialization of `blkD` to the principal character modulo $1$. Every element of $\mathbb Z/1\mathbb Z$ equals $1$, so this character has value $1$ at every integer. The principal character $\mathbf1_M$ at the original modulus is $1$ on units and $0$ on nonunits. The original zero predicate is `IsLZero`: $L(\chi,s)=0$ and $(\chi\ne\mathbf1_M\ \text{or}\ s\ne1)$.
+
+**Detection premise (`Detect0`).** There exist $c>0$ and a natural $q_D$ such that for every natural $M\ge3$, every real $T\ge2$ with $q\ge q_D$, and every `IsLZero` of $\mathbf1_M$ with $\Re\rho\ge3/4$ and $|\Im\rho|\le T$, some $0\le i<2$, $0\le j<J+1$ satisfies
+$$
+|D_{ij}(\rho)|\ge\theta,\qquad
+\theta=\frac{c}{(J+1)\log q}.
+$$
+
+**Theorem (`Count0`) [Lean, read].** Assume `Detect0` and the row bound `off_diagonal_bound` of [§4.10.28](#p13-spaced-zero-density), with its named pair-estimate inputs. There exist a real $C$ and a natural $q_0$ such that for all natural $M\ge3$, real $T\ge2$, real $\sigma\ge3/4$ and $q\ge q_0$, the following holds. Let $S$ be a finite set of pairs $p=(\mathbf1_M,\rho)$ with $\sigma\le\Re\rho<1$, $|\Im\rho|\le T$ and `IsLZero` at the original modulus. Require $|\Im\rho-\Im\rho'|\ge1$ for distinct pairs in $S$. Then
+$$
+|S|\le Cx^{24(1-\sigma)}(\log x)^{10}.
+$$
+The witnesses can be taken as $C=100(4\cdot64\cdot26^3\cdot17\cdot100^2/c^2)$ and $q_0=\max(\max(q_A,q_D),512)$, where $q_A$ depends only on $c$ and is specified below. The detector proof after the counting argument gives an explicit list of sufficient analytic inputs for `Detect0`.
+
+#### Lemma. One large block charges each point [Lean, read]
+
+Fix $i,j$, and let $F$ be a finite set in the modulus-$1$ principal fiber with $m=|F|$, the indicated strip and height constraints, unit spacing, and $|D_{ij}(\rho)|\ge\theta$ throughout. Put $U=U_j$, $\ell=1+\log(2U)$ and
+$$
+a=2U^{1-2\sigma}\ell^3,\qquad
+G=9+8\log(2T+1),\qquad K=16(2+2T).
+$$
+If $aK\le\theta^2/2$, then
+$$
+m\le \frac{4U^{2-2\sigma}\ell^3G}{\theta^2}.
+$$
+
+**Proof.** On $I=(U,2U]\cap\mathbb N$, put $b_n=m_{Y,N_i}(n)n^{-\sigma}$ and $v_{pn}=n^{-(\rho_p-\sigma)}$. Thus $D_{ij}(\rho_p)=s_p=\sum_{n\in I} b_nv_{pn}$. The coefficient energy is at most $a$. Indeed $|m_{Y,N_i}(n)|\le d(n)$, the divisor count, because each divisor contributes at most one term of modulus at most one. Counting ordered pairs of divisors gives $\sum_{n\le L}d(n)^2=\sum_{r,s\le L}\lfloor L/\operatorname{lcm}(r,s)\rfloor$. Writing $r=gu,s=gv$ with $\gcd(u,v)=1$ gives $\operatorname{lcm}(r,s)=guv$. After dropping the coprimality restriction and enlarging to $g,u,v\le L$, the sum is at most $L(\sum_{k\le L}1/k)^3\le L(1+\log L)^3$. Apply this with $L=2U$ and $n^{-2\sigma}\le U^{-2\sigma}$.
+
+Let $H_{pp'}=\sum_{n\in I}v_{pn}\overline{v_{p'n}}$. By the published `off_diagonal_bound` at modulus $1$, the absolute row sums are at most $\Delta=UG+mK$. All the points now lie in one character fiber, and the original within-fiber spacing supplies the hypothesis of that row bound. Write $E=\sum_p|s_p|^2$ and $w_n=\sum_p\overline{s_p}v_{pn}$. Then $E=\sum_n b_n w_n$, and expanding $\sum_n|w_n|^2$ gives a sum bounded by $\sum_{p,p'}|s_p||s_{p'}||H_{pp'}|$. The inequality $2|s_p||s_{p'}|\le |s_p|^2+|s_{p'}|^2$ and $|H_{pp'}|=|H_{p'p}|$ bound this by $\Delta E$. Cauchy–Schwarz yields $E^2\le a\Delta E$, hence $E\le a\Delta$, also when $E=0$. The detections give
+$$
+m\theta^2\le E\le aUG+maK.
+$$
+Subtract $maK$ and use $\theta^2-aK\ge\theta^2/2>0$. Since $aU=2U^{2-2\sigma}\ell^3$, this gives the claimed bound.
+
+#### Proof of the counting theorem
+
+Choose $c,q_D$ from detection first. Choose a single natural $q_A$ such that for every natural $q\ge q_A$,
+$$
+\frac{87880000}{c^2}(\log q)^7\le\sqrt q.
+$$
+For existence, write $t=\log q$. For $t>0$, $e^{t/2}\ge(t/2)^8/8!$, so $t^7/e^{t/2}\le2^8 8!/t\to0$. Now choose the displayed $q_0$. All three restrictions hold simultaneously, before choosing any $M,T,\sigma,S$. The bound for the empty set follows from positivity of the right side, including when $\sigma>1$. Otherwise $\sigma<1$ by taking any point of $S$.
+
+Send $(\mathbf1_M,\rho)$ to $(\mathbf1_1,\rho)$. Equality of images gives equality of the complex coordinates and the original character coordinates were already equal, so this preserves cardinality. Distinct images have distinct preimages and retain the height gaps. In the ambient labeled set of §4.10.28, only the points in the same character fiber were required to have these gaps. At each image, apply detection to its original tagged zero, then place the image in every filter $F_{ij}$ whose block passes the test. The filters cover the image and each inherits the strip, height and spacing hypotheses of the lemma. Thus $|S|\le\sum_{i,j}|F_{ij}|$.
+
+For the lengths, $q^3\le U_j$ and $2U_j\le 2q^3\,2^J\le512q^{11}\le q^{12}$. Here $2^J=256(2^{\lfloor\log_2q\rfloor})^8\le256q^8$. Put $L_q=\log q$ and $L=\log x$. Since $x\ge6$, we have $x\le q<x+1\le2x$, $L,L_q\ge1$ and $L_q\le2L$. The inequality $\lfloor\log_2q\rfloor\log2\le L_q$ gives $J+1\le25L_q$ using $\log2>1/2$ and $L_q\ge1$. Also $\ell\le13L_q$, $K\le16q$ since $2+2T\le MT$, and $G\le17L$ since $2T+1\le MT$. For every block the lower length bound and $\sigma\ge3/4$ give $U^{1-2\sigma}\le U^{-1/2}\le1/(q\sqrt q)$. Thus
+$$
+aK\le\frac{70304\,L_q^3}{\sqrt q}
+\le\frac{c^2}{1250 L_q^4}
+\le\frac{\theta^2}{2}.
+$$
+The middle step uses $87880000=70304\cdot1250$ and the last uses $J+1\le25L_q$. The choice $Y=q^3$ gives the saving $\sqrt q$ after paying the row remainder's $q$ factor.
+
+The upper length bound gives $U^{2-2\sigma}\le q^{24(1-\sigma)}\le64x^{24(1-\sigma)}$, since $0\le24(1-\sigma)\le6$. Use also $\ell\le26L$, $J+1\le50L$ and $L_q\le2L$. The same bound holds for every filter:
+$$
+|F_{ij}|\le4(64x^{24(1-\sigma)})(26L)^3(17L)
+       \frac{(50L\cdot2L)^2}{c^2}.
+$$
+The rectangle contains $2(J+1)\le100L$ indices. Its total gives $Cx^{24(1-\sigma)}L^9$. Since $L\ge1$, replacing $L^9$ by $L^{10}$ yields the archive's `Count0` interface.
+
+#### The direct detector [Lean, read]
+
+Here are the inputs of the detector as used in `zero_detection_first`. Take the constant $c_*>0$ from `zFRDirichlet`, whose region at modulus $M$ excludes principal-character zeros. Use `principal_zeta_bound` to give $\zeta(\rho)=0$ at a principal zero with $\Re\rho>0$. The Euler factors $1-p^{-\rho}$ for $p\mid M$ do not vanish there, since $|p^{-\rho}|<1$, and `IsLZero` excludes $\rho=1$. Finally `eta_partial_sums` gives, with $P_H(s)=\sum_{n=1}^H n^{-s}$ and $z=2^{1-\rho}$,
+$$
+|P_{2N}(\rho)-zP_N(\rho)|
+\le4(1+|\rho|/\Re\rho)N^{-\Re\rho}.
+$$
+This is the estimate for the difference of the alternating partial sum and $(1-z)\zeta(\rho)$ at a zero. We use it as a named analytic input.
+
+For $\Re\rho\ge3/4$ and $|\Im\rho|\le T$, the region exclusion yields $1-\Re\rho>c_* /(2\log q)$ because $M(|\Im\rho|+2)\le q^2$. The reverse triangle inequality and $e^u\ge1+u$ give $|1-z|\ge 2^{1-\Re\rho}-1\ge(1-\Re\rho)/2$, and $|z|\le2$.
+
+Put $A=\sum_{d\le Y}\mu(d)d^{-\rho}$, so $|A|\le Y$. For $H=N,2N$, write $D_H=\sum_{Y<n\le YH}m_{Y,H}(n)n^{-\rho}$. The finite product identity $P_H(\rho)A=1+D_H$ follows by grouping by $n=de$. We have $N\ge q^8\ge Y$ because $q<2^{\lfloor\log_2q\rfloor+1}$. For $1<n\le Y$ the untruncated divisor sum is zero, and for $n=1$ it is $1$. Hence
+$$
+1-z=(P_{2N}(\rho)-zP_N(\rho))A-D_{2N}+zD_N.
+$$
+Since $1+|\rho|/\Re\rho\le2+4T/3\le3T\le3q$, the first term on the right has modulus at most $12q\cdot q^{-6}\cdot q^3=12/q^2$. Choose $q_D=\lceil96/c_*\rceil$. For $q\ge q_D$, $12/q^2\le c_* /(8\log q)$, by $96\le qc_*$ and $\log q\le q$. Combining with $|1-z|>c_* /(4\log q)$ gives
+$$
+|D_{2N}|+2|D_N|>3\eta,\qquad \eta=\frac{c_*}{24\log q}.
+$$
+If $|D_{2N}|\ge\eta$ use $i=1$. Otherwise $|D_N|\ge\eta$ and use $i=0$. For $H=N_i=2^{J+i}$ the integers in $(Y,YH]$ partition into $(Y2^j,Y2^{j+1}]$ for $0\le j<J+i$, by matching consecutive endpoints. The coefficient cutoff $H$ stays fixed across these blocks. By the triangle inequality one block has norm at least $\eta/(J+i)\ge\eta/(J+1)$. This proves `Detect0` with $c=c_*/24$. Only the longer interval uses the possible last block $j=J$ in this construction. The counting cover is allowed to use the full rectangle in either case.
+
+**Notes on the handoff and reading scope.** `PNTDens.lean:21` unpacks $C,q_0$ and the proof, then at lines 74–85 supplies $q\ge q_0$ and $\sigma\ge3/4$ and filters the principal fiber. It obtains equality of character labels there from the filter and passes equality to the ambient spacing hypothesis. The assembled density estimate and its later use with Turán repulsion remain in [§4.10.28](#p13-spaced-zero-density) and [§4.10.11](#41011-finite-height-contours-and-weighted-zero-sums). The count concerns finite sets of distinct labeled points with spacing. The theorem supplies no multiplicity count for arbitrary zero lists.
+
+The finite detector and counting bodies are local R3 [Lean, read] with the indicated analytic inputs. The pinned zero-free-region and alternating-continuation supplies retain their named interfaces [Lean], with deeper proof scope recorded in the ledger. The two examples [Expository] have exact finite checks. Independent review, kernel replay and declaration-level reachability from Main remain [Open]. Gallagher's large-sieve density paper [Paper, bibliographic scope] and Tao's Linnik lecture [Community] provide the classical context of zero detection and mean squares. [Pinned sources and credits](../sources/SOURCES.md#ch04-first-zero-count-sources)
 
 ## 4.11 From separated inertia lines to residual irreducibility
 
