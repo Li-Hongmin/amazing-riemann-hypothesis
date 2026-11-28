@@ -434,6 +434,12 @@ Claude Code supplies the archive machine-check record [Community].
 
 - **LUMI review agent [Community]** — Q3 of the pinned vacuity report connects the existence of tied local period data with `Row0b`. [Pinned report and source record](sources/SOURCES.md#common-local-record-and-inertia)
 
+### Chapter 19 quantitative inverse bounds
+
+- **Classical precedent.** Christopher Heil's 2006 notes give the compact coordinate sphere and finite-dimensional norm comparison used in the real textbook proof. [Exercise 2.3 and Theorem 2.4](https://heil.math.gatech.edu/handouts/finitedim.pdf)
+- **Community formalization.** The pinned file headers credit Sébastien Gouëzel for the normed finite-dimensional file, Gouëzel and Anatole Dedecker for the finite-dimensional topological-vector-space file, and Jan-David Salchow, Gouëzel and Jean Lo for the operator norm files. Yury Kudryashov is credited in the metric antilipschitz file, and Kevin Buzzard and Will Sawin in the module-topology file. [Pinned source record](sources/SOURCES.md#chapter-19-quantitative-inverse-bounds-for-real-adelic-charts)
+- **Archive application.** Levent Alpöge with Claude use the lemma on the real-linear archimedean coordinate map in A2 and transport the estimate to `realSize`. [Consumer record](sources/SOURCES.md#chapter-19-quantitative-inverse-bounds-for-real-adelic-charts)
+
 ## Our contributions
 
 <a id="attribution-3-from-the-box-filter-to-epsilon-and-gauges"></a>
@@ -1048,6 +1054,7 @@ same-model review is recorded separately in the preceding run's audit.
 
 <a id="attribution-19-1936-compatible-adelic-coordinates-and-real-parameters"></a>
 
+- **Chapter 19 quantitative inverse bounds.** We open the pinned proof, give the real compact-sphere argument and identify its constant with the inverse norm. The chart corollary traces the original call, and the hand calculations show how the constant changes with the chart. [§19.3.6.1](chapters/19-published-layer-case-studies-ii.md#19361-quantitative-inverse-bounds-for-real-adelic-charts)
 - **Chapter 19 adelic coordinates.** We reconstruct the compatible splitting and inverse chart, prove the conditional compact two-sided bounds, and give the two matrix examples. The formal producers are due to Alpöge and Claude in A2. [Chapter 19, §19.3.6](chapters/19-published-layer-case-studies-ii.md#1936-compatible-adelic-coordinates-and-real-parameters)
 
 <a id="attribution-19-1937-unit-cells-and-the-uniform-weighted-lattice-count"></a>
