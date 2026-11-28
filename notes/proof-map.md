@@ -1457,3 +1457,5 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 ### Chapter 3, §3.7 · Local Fourier and Plancherel
 
 Textbook background [Expository] from the conductor through finite Parseval, compact-open approximation and the additive local Hilbert extension. The pinned scalar reflection and product-box declarations carry the local reading scopes in the source map. Chapter 12 uses the ball cutoff and finite character orthogonality at the existing algebraic consumer sites. [Declarations and boundaries](../sources/SOURCES.md#chapter-3-local-fourier-and-plancherel).
+
+**Chapter 17, [§17.4.18.2](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different).** Supplementary ideal geometry. Author-level local R3 for the specified Mathlib and A2 bodies, with Tate thesis consumers and R2 dependency interfaces in the register. [Source register](../sources/SOURCES.md#chapter-17-integral-trace-duals-and-the-different)

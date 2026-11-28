@@ -803,3 +803,5 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 ### Chapter 3 reader's reference
 
 [§3.7](../chapters/03-landau-window-criterion.md#local-fourier-plancherel) develops finite-quotient Fourier inversion, compatibility of levels, and local additive Plancherel for the Chapter 12 reader.
+
+**Chapter 17, [§17.4.18.2](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different).** Trace integrality, localization, the different, and the weighted mixed lattice dual, with a fractional example and a proper-order control. [Source register](../sources/SOURCES.md#chapter-17-integral-trace-duals-and-the-different)

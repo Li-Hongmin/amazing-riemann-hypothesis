@@ -2072,6 +2072,8 @@ In the last equality $n-r_1=2r_2$ and the factor $2^{-r_2}$ cancels the factor $
 3. *The fixed-modulus interface.* For the imaginary quadratic host with $D_K=-d$ the bound is $(2/\pi)\sqrt d\le\sqrt d$. The wrapper `exists_ideal_in_class_of_norm_le_sqrt_discr` and the degree-two class count in §17.4.17 consume this ordinary-class supply. In `ExistsLFamRay.lean` the resulting class-number estimate enters `card_le` through the ray-size bound. The count and theta fields use a separate integral representative of the inverse ray class, coprime to $(M)$, and its generator coset. The host model uses the integral basis $(1,\omega)$ with $\omega=(1+\sqrt{-d})/2$ under the chosen complex embedding, up to conjugation. Its integer lattice has mixed area $\sqrt d/2$. For the inverse ray ideal the mixed covolume is $NA\sqrt d/2$, and multiplication by $M$ gives $M^2NA\sqrt d/2$. The field, integral generator and canonical RayData constructions are traced in [§17.4.19](#17419-the-integral-model-and-canonical-raydata). [Production chain](../sources/SOURCES.md#p13-minkowski-volume-and-the-ordinary-class-bound)
 4. *Haar inputs.* [§17.4.25](#17425-radial-haar-measure-and-the-gamma-factor-in-minkowski-volume) gives the radial step from Haar scaling and the positive-power Gamma integral. [§17.4.26](#17426-angular-measure-and-the-haar-product-in-polar-coordinates) gives the angular measure and the product formula used for the planar polar integral, while [§§17.4.20–23](#17420-from-the-identity-ideal-class-to-ray-multipliers) supply the algebraic inverse-ideal and norm-multiplicativity inputs that meet these Haar volumes in the small-representative proof. The source register identifies the remaining formal interfaces and the independent audit of the volume chain.
 
+**Related subsections.** [§17.4.18.1](#174181-why-ideal-norm-is-a-covolume-ratio) derives the ideal norm–covolume ratio. [§17.4.18.2](#174182-integral-trace-duals-and-the-different) identifies the integral trace dual and its Euclidean coordinates.
+
 #### 17.4.18.1 Why ideal norm is a covolume ratio
 
 **Motivation. [Expository]** Passing from the integers of a number field to a nonzero integral ideal replaces its embedded lattice by a subgroup of finite index. The same matrix counts the additive cosets and measures the increase in fundamental volume. A fractional ideal may give rational columns and may contain the integer lattice. Clearing denominators shows which quotient to count and which factor to divide out. This is the arithmetic step in [§17.4.18](#17418-minkowski-volume-and-small-ordinary-class-representatives).
@@ -2129,6 +2131,77 @@ The source uses the coordinate identity in `CanonicalEmbedding/Basic.lean:701–
 1. *Changing the ambient order changes the index.* In Example 2, $R_0=\mathbb Z[\sqrt5]=\mathbb Z+2\mathbb Z\phi$ has index $2$ in $R$. Already $2+\phi$ lies outside $R_0$. To compare two valid indices of the same lattice, use $2I\subset R_0$. Its basis in $(1,\phi)$ has matrix $2M_I$ of determinant $20$. In $(1,\sqrt5)$ the columns are $(5,1)^{\mathsf T},(5,3)^{\mathsf T}$ and the determinant is $10$. The mixed area of $R_0$ is $2\sqrt5$, so the same area $20\sqrt5$ gives ratio $10$ over $R_0$ and $20$ over $R$. The latter is the absolute ideal norm of $2I$.
 2. *The zero ideal loses full rank.* For $A=0$ the ideal basis is empty, while the integer lattice has rank $n\ge1$. The quotient $R/0$ is infinite and the mixed image is a single point of ambient Lebesgue measure zero. Lean assigns natural cardinal zero to the infinite quotient, and `FractionalIdeal.absNorm` takes the value zero there. The determinant comparison and the full lattice used for Minkowski both require a nonzero ideal.
 3. *Classical precedent.* Milne gives the index determinant and the integral-ideal fundamental volume. The calculation here follows those classical steps and the pinned denominator proof. [Milne, pp. 31–32 and Proposition 4.26, pp. 79–80](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+#### 17.4.18.2 Integral trace duals and the different
+
+**Motivation. [Expository]** The norm–covolume formula in §17.4.18.1 measures the size of an ideal lattice. Its dual asks for the functionals taking integer values on that lattice. Field trace supplies the functionals, the different records their integrality, and the mixed embedding translates them to Euclidean coordinates.
+
+**Examples. [Expository]** Take $K=\mathbb Q(s)$ with $s^2=-7$, and $\omega=(1+s)/2$. The quadratic integral-basis formula gives $\mathcal O_K=\mathbb Z[\omega]$. We will compute the duals of the nonintegral fractional ideal $I=(\omega/3)\mathcal O_K$ and of the proper order $A=\mathbb Z[s]$ in the original coordinates $(1,s)$. [Milne, Example 2.41, p. 39](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+**Definitions. [Expository]** Write $R=\mathcal O_K$, $T=\operatorname{Tr}_{K/\mathbb Q}$ and $B(x,y)=T(xy)$. The perfect trace pairing identifies $K$ with $\operatorname{Hom}_{\mathbb Q}(K,\mathbb Q)$ by $x\mapsto B(x,-)$. For any full $\mathbb Z$-lattice $L\subset K$ define
+$$
+ L^\vee=\{x\in K:T(xL)\subseteq\mathbb Z\}.
+$$
+Every homomorphism $L\to\mathbb Z$ extends uniquely to a rational linear functional because a $\mathbb Z$-basis of $L$ is a $\mathbb Q$-basis of $K$. Under trace, $\operatorname{Hom}_{\mathbb Z}(L,\mathbb Z)$ thus corresponds to the sublattice $L^\vee$ of the full rational dual. The codifferent is $C=R^\vee$ and the different is $\mathfrak D_K=C^{-1}$. For a nonzero fractional ideal $U$, write $U^{-1}=(R:U)=\{x:xU\subseteq R\}$. Trace integrality gives $R\subseteq C$. The full lattice description below and stability under $R$ make $C$ a nonzero fractional ideal, so $0\ne\mathfrak D_K\subseteq R$. [Sutherland, Lecture 5, §5.2](https://math.mit.edu/classes/18.785/2021fa/LectureNotes5.pdf)
+
+**Lemma 1 (localization of the ideal dual). [Expository]** Specializing the relative formula of §19.3.15 gives, for every nonzero fractional $R$-ideal $I$,
+$$
+ I^\vee=(C:I)=CI^{-1}=\mathfrak D_K^{-1}I^{-1}.
+$$
+For a nonzero prime $\mathfrak p$ of $R$, if $I_{\mathfrak p}=a_{\mathfrak p}R_{\mathfrak p}$, then
+$$
+ (I^\vee)_{\mathfrak p}=(C_{\mathfrak p}:I_{\mathfrak p})
+ =a_{\mathfrak p}^{-1}C_{\mathfrak p}.
+$$
+
+*Proof.* In the inherited ideal test, $T(xI)\subseteq\mathbb Z$ is equivalent to $xI\subseteq C$. In the forward direction test $T((xy)r)$ for $y\in I$, $r\in R$, using $ry\in I$. In the reverse direction take $r=1$. For the invertible ideal step, $CI^{-1}I=C$ supplies one inclusion in $(C:I)$. In the other direction write $1=\sum_j u_jv_j$ with $u_j\in I$, $v_j\in I^{-1}$, and expand $x=\sum_j(xu_j)v_j$. Each $xu_j$ belongs to $C$. Invertibility is supplied by §17.4.21 for integral ideals and passes to nonzero scalar multiples.
+
+Inside $K$, a fraction $x/s$ with $xI\subseteq C$ and $s\notin\mathfrak p$ sends $I_{\mathfrak p}$ into $C_{\mathfrak p}$. Conversely, for $zI_{\mathfrak p}\subseteq C_{\mathfrak p}$ choose finitely many $R$-generators $y_j$ of $I$ and $s_j\notin\mathfrak p$ such that $s_jzy_j\in C$. Then $s=\prod_j s_j$ satisfies $szI\subseteq C$, so $z=(sz)/s\in(C:I)_{\mathfrak p}$. Over the DVR $R_{\mathfrak p}$, testing the generator $a_{\mathfrak p}$ gives the displayed answer. The same denominator argument with $R$ in place of $C$ gives $(I^{-1})_{\mathfrak p}=a_{\mathfrak p}^{-1}R_{\mathfrak p}$. Products of ideals commute with localization since they consist of finite sums of products. The localized product formula thus has both inclusions, and local equalities detect global membership. Indeed, if $x\notin M$ for an $R$-submodule $M\subseteq K$, the proper ideal $\{r:rx\in M\}$ lies in a maximal ideal $\mathfrak p$, so no multiplier outside $\mathfrak p$ puts $x$ in $M$.
+
+One can also localize the scalar trace tests over $\mathbb Z$ at a rational prime $p$. A $\mathbb Z$-basis of $I$ gives finitely many trace values, so if all belong to $\mathbb Z_{(p)}$ one common denominator prime to $p$ makes them integral. This gives $(I^\vee)\otimes\mathbb Z_{(p)}$ by testing $I\otimes\mathbb Z_{(p)}$ against $\mathbb Z_{(p)}$, within $K$. The completed coefficient-ring example is in §10.4.7.12. $\square$
+
+**Lemma 2 (coordinates, discriminant and bidual). [Expository]** Let $b$ be an integral basis of $R$, let $G=(T(b_i b_j))$, and let $M$ have the columns of a $\mathbb Z$-basis of $I$ in $b$. With signed discriminant $\Delta_K=\det G$ and absolute ideal norm $N$,
+$$
+ [I^\vee]_b=G^{-1}M^{-\mathsf T}\mathbb Z^n,\qquad
+ \det(M^{\mathsf T}GM)=\Delta_K N(I)^2,\qquad
+ N(\mathfrak D_K)=|\Delta_K|.
+$$
+Also $(I^\vee)^\vee=I$.
+
+*Proof.* For $v=[x]_b$ the trace tests on the basis of $I$ are exactly $M^{\mathsf T}Gv$. Inverting gives the first formula. This also describes a full dual lattice for any full lattice in $K$. The second formula is the Gram change of basis using the norm–determinant identity of §17.4.18.1. Taking $I=R$ shows $N(C)=|\Delta_K|^{-1}$ by that same identity, so multiplicativity gives $N(\mathfrak D_K)=|\Delta_K|$. For the bidual put $P=G^{-1}M^{-\mathsf T}$. Symmetry gives $P^{\mathsf T}G=M^{-1}$, so testing on the dual basis restores $M\mathbb Z^n$. Equivalently the ideal identity yields $C(CI^{-1})^{-1}=I$. $\square$
+
+**Lemma 3 (mixed and Euclidean coordinates). [Expository]** In the unscaled mixed space $E=\mathbb R^{r_1}\times\mathbb C^{r_2}$ of §17.4.18 put $\Lambda=\iota(I)$. Let $J$ fix the real slots and conjugate the complex slots, and let $S$ fix the real slots and multiply each complex slot by $\sqrt2$. For the integer-test dual relative to the ordinary real dot product,
+$$
+ \Lambda^{\mathrm{Euc}}=S^2J\,\iota(I^\vee),\qquad
+ (S\Lambda)^{\mathrm{Euc}}=SJ\,\iota(I^\vee).
+$$
+The trace-dual covolume product in unscaled Lebesgue measure is $2^{-2r_2}$. In measure $2^{r_2}$ times Lebesgue measure it is $1$.
+
+*Proof.* A conjugate pair contributes twice the real part of the product, so the trace extends to the real bilinear form
+$$
+ B_E(u,v)=\sum_{j=1}^{r_1}u_jv_j+
+ 2\sum_{k=1}^{r_2}\Re(u_{r_1+k}v_{r_1+k})
+ =\langle Su,SJv\rangle .
+$$
+The ideal basis embeds as a real basis by §17.4.18.1. The embedded rational trace-dual basis is biorthogonal for $B_E$. Every vector of $E$ has coefficients in this biorthogonal basis equal to its trace tests on the primal basis, so the integral tests cut out exactly $\iota(I^\vee)$ in $E$. Since $B_E(u,v)=\langle u,S^2Jv\rangle$, converting the testing vector to raw Euclidean coordinates gives the first identity. Testing the scaled lattice gives the second by the displayed inner product. Conjugation acts slotwise, without requiring a field automorphism of $K$.
+
+Lemmas 1–2 give $N(I^\vee)=1/(|\Delta_K|N(I))$. The two covolumes from §17.4.18.1 are $2^{-r_2}\sqrt{|\Delta_K|}N(I)$ and $2^{-r_2}\sqrt{|\Delta_K|}N(I^\vee)$, giving the stated product. Scaling by $\sqrt2$ on a complex plane multiplies area by $2$, so $S$ induces the same covolume factor as changing the measure. $\square$
+
+**Lemma 4 (power integral bases). [Expository]** Suppose $\alpha\in R$, $K=\mathbb Q(\alpha)$, and $f$ is the monic minimal polynomial of $\alpha$. Then $A=\mathbb Z[\alpha]$ has $A^\vee=f'(\alpha)^{-1}A$. If $1,\alpha,\ldots,\alpha^{n-1}$ is an integral basis of $R$, then $\mathfrak D_K=f'(\alpha)R$.
+
+*Proof.* Integrality gives $f\in\mathbb Z[X]$, and monic division and minimality give the power basis of $A$. Consume the field formula from §5.3.1.10. The coefficients of $f(X)/(X-\alpha)$, divided by $f'(\alpha)$, give the field trace-dual basis. In descending degree the undivided coefficients have the form $\alpha^k$ plus integer combinations of lower powers, by synthetic division. Successive subtraction shows their integer span is $A$. Thus the integer span of the dual basis is $f'(\alpha)^{-1}A$. Here $f'(\alpha)\ne0$ by separability. The power integral-basis condition identifies $A$ with $R$, so the last lattice is $C$ and inversion gives the formula for $\mathfrak D_K$. $\square$
+
+**Worked calculations. [Expository]** In the example field $T(u+vs)=2u$ and $\omega^2=\omega-2$. Put $t=\omega/3$. The ideal basis $(t,t\omega)$ is $((1+s)/6,(-3+s)/6)$. Its trace tests on $u+vs$ are $(u-7v)/3$ and $(-3u-7v)/3$. If the values are $m,n\in\mathbb Z$, the solution is $u=3(m-n)/4$, $v=-(9m+3n)/28$. Thus the dual columns are
+$$
+ d_1=3/4-9s/28,\qquad d_2=-3/4-3s/28 .
+$$
+The minimal polynomial $X^2-X+2$ gives $\mathfrak D_K=sR$ since $\omega$ gives the integral basis. In the original coordinates $d_2=3/(s\omega)$ and $d_1+d_2=3/s=d_2\omega$. Hence $(d_2,d_1+d_2)$ is a basis of $(s t)^{-1}R$ and the inverse integer change of basis recovers $(d_1,d_2)$. For $s=i\sqrt7$ the raw Euclidean dual has basis $2\overline{d_1},2\overline{d_2}$. For example $\langle t,d_1\rangle=1/8-3/8=-1/4$ and $\langle t,2\overline{d_1}\rangle=1$. With $\Delta_K=-7$ and $N(I)=2/9$, the dual norm is $9/14$ and the two raw covolumes are $\sqrt7/9$ and $9/(4\sqrt7)$.
+
+For $A=\mathbb Z[s]$ the Gram matrix on $(1,s)$ is $\operatorname{diag}(2,-14)$. Thus $A^\vee=\tfrac12\mathbb Z+(-s/14)\mathbb Z=(2s)^{-1}A$. The witness $1/2$ belongs to $A^\vee$, but $T(\omega/2)=1/2$ excludes it from $C$. The inverse of $A^\vee$ as a principal fractional $A$-ideal is $(2s)A$. Even after extension to $R$ the ideal $(2s)R$ is properly contained in $sR$. The order discriminant is $-28$. The integer-ring Gram matrix on $(1,\omega)$ has rows $(2,1),(1,-3)$ and discriminant $-7$. The index $[R:A]=2$ accounts for the square factor. For the conductor, write $z=a+bs\in A$ and test $z\omega=((a-7b)+(a+b)s)/2\in A$. The condition $a\equiv b\bmod2$ cuts out exactly $2R$. Thus the derivative ideal in $R$ is the conductor times the field different in this example.
+
+**Remarks. [Lean, read]** The pinned source packages the submodule trace test as a fractional ideal using a discriminant denominator. It applies the product test with the dual of the unit ideal in both directions, and identifies the different by inverting that unit-ideal dual. For a general integral generator the derivative theorem retains the conductor. The fractional-ideal operation assigns dual zero to the zero ideal, whereas the trace-test submodule of zero is all of $K$. Lemmas 1–3 on fractional ideals use $I\ne0$.
+
+In A2, the Tate thesis files turn the ideal formula into the inverse of $I\mathfrak D_K$ and negate the sum of its two prime exponents. They transport the trace-dual basis into the mixed space and use the weighted conjugate map to obtain the ordinary Euclidean dual. This is background for Chapter 17, with actual source consumers in the Tate thesis files. Local R3 covers the bodies and calls listed in the register. [Paper] Milne gives the monogenic lattice formula. [Community] and [Open] archive verification records retain their existing scopes. [Source register](../sources/SOURCES.md#chapter-17-integral-trace-duals-and-the-different)
 
 ### 17.4.19 The integral model and canonical RayData
 
