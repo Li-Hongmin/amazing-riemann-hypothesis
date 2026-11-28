@@ -2504,3 +2504,10 @@ Classical inputs are the complete DVR extension and norm comparison in Andrew V.
 ### Chapter 3, §3.7 · Local Fourier inversion and Plancherel
 
 Tate supplies the classical local Fourier setting. Bjorn Poonen's notes give the general Plancherel theorem and the trace-character normalization. Bernstein and Zelevinsky use additive Fourier analysis in the representation-theoretic setting taken up in Chapter 12. The A2 authors supply the scalar conductor, Haar and reflection proof bodies. Mathlib supplies finite additive character orthogonality and the separately scoped real-domain inversion and Hilbert extension. Our exposition assembles the weighted quotient matrix, its compatibility under refinement, the local density and surjectivity arguments, and two exact test cases with a Haar rescaling check. [Chapter and source map](sources/SOURCES.md#chapter-3-local-fourier-and-plancherel).
+
+
+### Chapter 5 §5.3.1.26 · Weighted logarithms of global units
+
+- **P. G. Lejeune Dirichlet and J. S. Milne.** Dirichlet's unit theorem has its historical sources in the 1840 and 1846 papers listed by Milne. Milne gives the mixed embedding, bounded principal ideals, full rank and the deleted-coordinate regulator. [Milne, *Algebraic Number Theory*, §§4–5](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- **Xavier Roblot and the Mathlib community.** The pinned development supplies the weighted coordinate map, its integral image, the Minkowski sequence and strict diagonal dominance, along with the rank, fundamental units and regulator. [Fixed declarations and hashes](sources/SOURCES.md#ch05-weighted-unit-lattice-sources)
+- **Levent Alpöge with Claude and this book.** A2 consumes the fixed library through the ordinary rank, the unit-approximation basis and the equivariant Herbrand lattice. Our textbook contribution follows the fixed producer, explains compactness and the Euclidean volume factor, and calculates fundamental systems in a real quadratic and a mixed cubic field. [Chapter 5 §5.3.1.26](chapters/05-the-square-root-barrier-core-gm.md#53126-dirichlets-weighted-logarithmic-unit-lattice)

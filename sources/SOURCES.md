@@ -9207,3 +9207,43 @@ c16e758b0c905129a50059a319bedab96c3246474ef8f7ea8a9f40cda544ea01  references/Inv
 72dc22eb9991112936a88327f00d0f02a16a2bf8747518ca0ecfeeadd188e50c  references/bz.pdf
 4775c02ca6c2c005445b750fbe2858042061fc1b5f15ef383fe5ddfee165a66b  references/poonen.pdf
 ```
+
+
+## Chapter 5 weighted unit lattice sources
+<a id="ch05-weighted-unit-lattice-sources"></a>
+
+[A2](#a2) archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its `lean/lake-manifest.json:10–13` fixes Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. Here **D**, **C**, **R** denote the pinned Mathlib files below. The A2 paths are relative to `lean/src`.
+
+- **D**, [Units/DirichletTheorem.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean), SHA-256 `05800241f09658240aaf15d8d96bf5db95134062a0c55d96964cccae20dc366c`.
+- **C**, [CanonicalEmbedding/ConvexBody.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean), SHA-256 `1c2cb834bd353bf497a0124a89c9361e4b589f998f6cf547a267dc218d378d23`.
+- **R**, [Units/Regulator.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Units/Regulator.lean), SHA-256 `641ca0bffe6c399e9f5de99c5af3fc28f8fe5a94f9e5a2bf2cafe8e6008f3267`.
+
+| Declaration | Fixed location and evidence |
+| --- | --- |
+| `dirichletUnitTheorem.w₀`, `logSpace` | D:75–80, arbitrary distinguished place and deleted coordinate space. R3 [Lean, read]. |
+| `NumberField.Units.logEmbedding`, `logEmbedding_component`, `sum_logEmbedding_component` | D:84–101, weighted additive homomorphism, component formula and missing coordinate. The last two names are in `NumberField.Units.dirichletUnitTheorem`. R3 [Lean, read]. |
+| `mult_log_place_eq_zero`, `logEmbedding_eq_zero_iff`, `logEmbedding_ker` | D:104–130, positivity and the product formula recover all moduli before invoking `mem_torsion`. R3 [Lean, read]. |
+| `NumberField.Units.mem_torsion`, torsion finiteness | `Mathlib/NumberTheory/NumberField/Units/Basic.lean:152–169`, named R2 [Lean]. The text gives the bounded-conjugate argument. |
+| `logEmbedding_component_le`, `log_le_of_logEmbedding_le`, `NumberField.Units.unitLattice`, `unitLattice_inter_ball_finite` | D:137–199, sup norm, omitted coordinate, image of the integer-linear map and finite intersections by bounded conjugates. R3 [Lean, read]. |
+| `convexBodyLT_volume`, `adjust_f`, `exists_ne_zero_mem_ringOfIntegers_lt` | C:98–117,123–136,513–518. R3 [Lean, read] for volume and adjustment, and the direct specialization to the unit ideal. `minkowskiBound` and `exists_ne_zero_mem_ideal_lt` (C:444 onward) remain named geometric inputs [Lean], used at R2. |
+| `seq_next`, `seq`, `seq_ne_zero`, `seq_decreasing`, `seq_norm_le` | D:222–288, radii update, recursion, strict comparison and uniform norm bound. R3 [Lean, read]. |
+| `exists_unit`, `unitLattice_span_eq_top` | D:293–346, bounded-ideal collision, unit quotient and strict column dominance after deleting the distinguished place. R3 [Lean, read]. `Ideal.finite_setOfPred_absNorm_le`, `Ideal.absNorm_span_singleton` and `Matrix.det_ne_zero_of_sum_col_lt_diag` are named calls [Lean]. The text proves the bounded-principal-ideal and matrix steps directly. |
+| `rank`, `instDiscrete_unitLattice`, `instZLattice_unitLattice`, `Units.finrank_eq_rank`, `unitLattice_rank` | D:359–388, discrete topology, spanning and rank packaging. R3 [Lean, read] on these bodies, with generic `ZLattice.rank` and lattice infrastructure used by name [Lean]. |
+| `logEmbeddingQuot`, `logEmbeddingQuot_apply`, `logEmbeddingQuot_injective`, `logEmbeddingEquiv`, `logEmbeddingEquiv_apply` | D:391–429, passage through the kernel quotient and onto the image. R3 [Lean, read]. |
+| Free and finite quotient, finite and finitely generated full group, `finrank_modTorsion`, `finrank_eq` | D:431–463, rank and finite-generation transport. R3 [Lean, read]. |
+| `basisModTorsion`, `basisUnitLattice`, `fundSystem`, `fundSystem_mk`, `logEmbedding_fundSystem`, `fun_eq_repr`, `exist_unique_eq_mul_prod` | D:466–521, bases, unit lifts and unique torsion-times-powers expression. R3 [Lean, read]. |
+| `NumberField.Units.regulator`, `regulator_eq_regOfFamily_fundSystem`, `regulator_eq_det'`, `regulator_eq_det` | R:266–308, covolume of the deleted-coordinate lattice and determinant comparison. R3 [Lean, read] for these direct bodies. The underlying `regOfFamily_eq_det` and `ZLattice.covolume` API are named [Lean]. The full-hyperplane Euclidean Jacobian comparison is [Expository]. |
+
+### A2 consumers
+
+| Declaration | Fixed location and evidence |
+| --- | --- |
+| `UnitApprox.Statement`, `UnitApprox.proof`, `UnitApprox.full` | `GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/` in `StatementsUnitApprox.lean:8–12`, `PUnitApprox.lean:10–84` and `AssemblyBase.lean:771–772`. Inherited [Lean, read] for the proof, with the Chapter 18 §18.7 draft's same-source review. Lines 27–38 of the producer take the real basis and lift the lattice element. |
+| `ArithmeticVolumeMultiplicative.proof`, `ArithmeticVolumeNefDual.proof` | Same directory, `ExistsFormOfMemChartRingZ.lean:189–190,245–249` and `SmallSectionCountLeOfIntegralMul.lean:162–180`. Calls on the difference of profiles and on the normalized profile respectively [Lean, read] at the cited input sites. The Chapter 18 draft review keeps its original scope. |
+| `fullLog`, `sum_fullLog`, `logLattice`, `logProj_fullLog`, `fullLog_eq_zero_iff`, `logLatticeEquiv`, `finrank_logLattice`, `linearIndependent_logLattice_basis`, `fullLog_unitsRep` | `GroundTheory/GlobalFields/HerbrandQuotients/UnitsHerbrand.lean:21–110,123–134`. Inherited [Lean, read] from §11.4.3.8. Projection identifies the full image and the Mathlib lattice, while the full coordinates carry the permutation action. |
+| `logLatticeProdMap`, `linearIndependent_logLattice_one`, `cycHerbrand_logLatticeRep_mul_card`, `cycHerbrand_unitsRep` | Same directory, `UnitsHerbrandValue.lean:24–144`. Inherited [Lean, read]. The constant line supplies the real comparison and its trivial factor accounts for the denominator. |
+| `GlobalTheory.T.finrank_sUnitsNumberField_add_one`, `GlobalTheory.QNorm.relIndex_sqs_sUnits`, `GlobalTheory.T.relIndex_squares_sUnitsNumberField`, `GlobalTheory.QNorm.first_inequality_sUnits` | `Development/AbelianVarietyTheory/Proofs/AdelicLatticeProofs/` in `FinrankSUnitsNumberFieldAddOneStatement.lean:7–8` and `GlobalTheory.QNorm.sUnits_rank` at `FinrankSUnitsNumberFieldAddOne.lean:130–132` (direct call to `NumberField.Units.finrank_eq`), `RelIndexSquaresSUnitsNumberField.lean:43–47`, `RelIndexSquaresSUnitsNumberFieldStatement.lean:7–8` and `FirstInequalitySUnits.lean:113–147`. The cited call sites were read. Finite-place rank and index proofs retain their published boundaries [Lean]. The parallel `SUnit.finrank_eq` in `GroundTheory/GlobalFields/SUnits.lean:161–165` also calls the ordinary rank. |
+
+**Classical and community precedent.** [Paper] J. S. Milne, *Algebraic Number Theory*, v3.08, Theorem 4.19, Proposition 4.26, Theorem 5.1, Proposition 5.5, Corollary 5.6, Theorem 5.9 and p. 94 (regulators and Dirichlet's 1840 and 1846 references). The bounded principal-ideal mechanism is shared with Theorem 5.9. PDF checked online, SHA-256 `24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847`. [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+[Community] Xavier Roblot is credited in the fixed Mathlib source headers for the Dirichlet and regulator developments. [Expository] The book supplies the parallel classroom proof, both measure normalizations, exact fundamental-unit examples and the connections to the three A2 uses. The scope above is local. R1 locates declarations, R2 covers interfaces and proof skeletons as recorded, and R3 covers the cited bodies. Lean kernel replay and compiled reachability from `Main` remain [Open].
