@@ -9104,3 +9104,46 @@ The archived production of the selected prime bound, the host `WOK` estimate and
 - [Lean], named deeper inputs retain their boundary. The localization of the determinant norm and the ideal ramification–inertia sum enter the A2 proof from Mathlib. [Mathlib norm definitions at the pin](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Norm/Defs.lean#L61-L103)
 - [Paper] and [Expository]. Sutherland, Lecture 10, Theorem 10.4, Corollary 10.6 and Remark 10.7 supply the complete-base extension, norm order and rescaling of integer valuation. Milne, §7 p. 111 note 2 and p. 112, gives the image Haar convention and residue-size calibration in the number field setting. The all-degree combination and the half-density substitutions are textbook deductions. [Sutherland](https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf) · [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 - [Community] archive verification retains the scope of the existing [A2 record](#a2). [Open] Independent review of this increment, local kernel replay and compiled Main reachability.
+
+<a id="ch08-coset-moment-sources"></a>
+
+### Chapter 8 §8.4.35 · Finite coset sums and all-order point moments
+
+[Section](../chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments) · [Archive A2](#a2)
+
+A2 joined SHA-256: 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc. Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474. The production file MomentsCosetSum.lean has SHA-256 0357f055c583a785a63f064cf9dd3f7fde1f024c80af8b93ea1983f2a73f4e5c. Paths are relative to lean/src, with GI denoting Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/.
+
+| Declaration | File and lines | Evidence and use |
+|---|---|---|
+| IsReps, relIdx | Formalism/LocalToGlobal/TorsionIntegrality/QuadraticSemicharacters/IsSemiChar.lean:60–65 | [Lean, read] definition. Distinct, exhaustive representatives of the second group modulo its intersection with the first. |
+| homAt, divLat, mulLat, latSum | Formalism/LocalToGlobal/Columns/FiniteSumNonzeroLargeDepth.lean:594–608 | [Lean, read] local map space and dividing and multiple lattices. |
+| homO, perO, expS, twist₂, halfAO, halfBO | Formalism/LocalToGlobal/KernelLattices/XiIndCClass.lean:166–191 | [Lean, read] definitions, span and local exponents. |
+| emb, Wx, imH, coc, brkE, per, smulLat, mem_smulLat, PtMom, Ctx | GI TranslateMomentsAll.lean:62–100 | [Lean, read] definitions read. PtMom supplies phase-weighted closure on lattice-direction and jet pairs for each prime-to-p-cleared translate. |
+| derivAt0, jetC, desc | Formalism/LocalToGlobal/KernelLattices/ThDistC.lean:56–64 | [Lean, read] definitions, untruncated derivative and descent by an actual field witness. |
+| InIntClosure, ptTab, jetSum, RatIdx, OffDatum, MomAt, JetMoments | Development/AbelianVarietyTheory/BlockTheory/GlobalSignature/JetSumTable.lean:45–50,69–129 | [Lean, read] definitions. Support, quantifiers, normalizers and exact descent target. |
+| sm, cop, lat, per_smul | GI MomentsCosetSum.lean:25–124,353–361 | [Lean, read] R3. Lattice inclusions, Bézout and product quotient. |
+| lamC_mul, lamC_sum, lamC_nat, norm_nat_le, norm_le_of_dvd, norm_nat, norm_p, norm_unit, size | GI MomentsCosetSum.lean:132–214 | [Lean, read] R3. Algebraic embedding and scalar-loss computation. |
+| relIndex_smulLat, relIndex_ne, idx | GI MomentsCosetSum.lean:222–272 | [Lean, read] R3. Relative-index pullback, finite quotient and prime-to-p index factor. |
+| Wx_sum, Wx_sum', Wx_mul, Wx_add, charsum, prodsum, coc_nsmul | GI MomentsCosetSum.lean:280–349 | [Lean, read] R3. Integrality removes composition factors, character projection and product regrouping, scalar clearing. |
+| moments_coset_sum | GI MomentsCosetSum.lean:363–491 | [Lean, read] local R3. Lines 365–417 construct quotients and normalization; 419–455 derive the function sum; 456–484 clear translations and phase norms; 485–491 apply all-order derivative linearity and finite closure. Algebraicity of the total follows from the right-hand algebraic rewrite. The output field is integral closure. |
+| sum_eq_of_family, exists_reps, card_reps, sum_prod_reps, sum_char_reps, not_dvd_relIndex, reps_facts | GI AddSubgroupRepsExistenceCardSum.lean:9–153 | [Lean, read] R3. Quotient reindexing, existence and count, partition, orthogonality and Cauchy's theorem for a quotient killed by g. Export AddSubgroupRepsExistenceCardSumStatement.lean:7. |
+| per_lattice_facts; half_inclusions | GI PerLatticeFacts.lean:12–59; PeriodLatticeHalfLatticeInclusionsSplitPrime.lean:93–232 | [Lean, read] local R3 for the assembly and local split-place argument. Deep fullness/localization suppliers named. Exports PerLatticeFactsStatement.lean:7 and PeriodLatticeHalfLatticeInclusionsSplitPrimeStatement.lean:7. |
+| relIndex_le_of_selfDual, relIndex_eq_of_selfDual | GI RelIndexEqOfSelfDualAlternating.lean:7–76 | [Lean, read] R3. Mutual injections into character duals and equal sizes. Mathlib AddChar.card_eq used by the body, R2. |
+| cocycle_integral | GI HeisenbergCocycleFormIntegralSelfDual.lean:57–91 and corresponding Statement:7 | [Lean] R2 for the self-duality, star adjointness and integrality packet used here. |
+| exists_lift_halfAO; thInd_shape | GI ExistsLiftHalfLatticeRational.lean:18–57; ThetaMovedCosetIndicatorVacuumShape.lean:21–67,199–210,284–395 | [Lean, read] local R3 for lift assembly and shape. Retain the local approximation and two-lift comparison as named inputs. Exports corresponding Statement files:7. |
+| Wx_Wx, imH_eq, imH_add_left, imH_add_right, Wx_comm, contDiff_Wx, jetC_sum, calculus | GI WeylHeisenbergOperatorCalculusRational.lean:48–120 | [Lean, read] local R3 for composition, commutation, continuation of smoothness and arbitrary-order linearity; export WeylHeisenbergOperatorCalculusRationalStatement.lean:7. |
+| exp_rat_pow_den, root_of_unity_norm, places | GI AlgebraicNumbersPadicPlacesFacts.lean:48–69 | [Lean] R2 for the root-of-unity supply used here, via AlgebraicNumbersPadicPlacesFactsStatement.lean:7. |
+| coc_rat, Wx_per, moments_unit_translate | GI MomentsTranslateRationalPointUnitDenominator.lean:42–159 | [Lean, read] R3 for the clearing, two Bézout identities, phase identities and closure pullback. Export MomentsTranslateRationalPointUnitDenominatorStatement.lean:7. |
+| clo_add, clo_sum, clo_congr, clo_comb, clo_smul | GI TranslateMomentsAll.lean:114–205 | [Lean, read] R3. Finite support, coefficient norm and finite-family error preserved. |
+| clo_push, exists_cont, ptTab_eq, ptMom; riemann_sums | GI ContinuousToZModComp.lean:21–56,327–443; IsLocallyConstantToZModPow.lean:28–102 | [Lean, read] R3 at consumer handoff. Fixed functional and common table scale, residue indicators, character-twisted tests and row pushforward. Deeper monomial-to-jet and algebraicity suppliers retain their scope. |
+| relIndex_per_dvd | GI RelIndexPerDvd.lean:91–117 | [Lean, read] R3. Decoration map on local basis gives the p-power bound. |
+| assemble, assemble_phi, type_p, type_bar; jetMoments_of_unitPeriod | GI MemSuppBarOfNe.lean:84–137,139–220,221–325; JetMomentsOfUnitPeriod.lean:90–142 | [Lean, read] R3 at the actual call and descent, especially MemSuppBarOfNe.lean:303–325. The companion closure is consumed inside the rational weighted jet sum. The conjugate branch consumes moments_thInd at its existing scope. |
+| Move.move, companion, chi_move, MomentsAt, Norm/LatInt | GI JetMomentsOfUnitPeriod.lean:109–110,125–142; GI TranslateMomentsAll.lean:23–36 | [Lean] R2 as inputs here or inherited §8.4.34 scope. CM unit period, chart, deeper algebraicity and standard tensor integrality remain named. |
+
+[Paper] Keith Conrad, *Characters of Finite Abelian Groups*, pp. 12–13, Theorem 4.1, classical character vanishing and its translation proof. Online PDF SHA-256 d334167991cabc3c8e3940de3a67bfe3012fc6e9dba40fa3611a2c0d1cab8252. [PDF](https://kconrad.math.uconn.edu/blurbs/grouptheory/charthy.pdf)
+
+[Paper] Levent Alpöge, announcement dated 2026-11-20, p. 1 and note 1 for attribution and motivation. Online PDF SHA-256 3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d. [PDF](https://alpo.ge/remark.pdf)
+
+[Community] A. A. Polipponen and the LUMI project, fixed revision c6d0e2bc06, docs/04-chain-and-one-half.md:142–156, for the broader off-level route and its reading grades. Online text SHA-256 5258df0f8b20609b38926ca1ef54b0ac45afc5b2f7749022dc7086d64573f9f9. [Fixed text](https://github.com/aapolipponen/rh-lean-check-lumi/blob/c6d0e2bc06/docs/04-chain-and-one-half.md#L142-L156)
+
+[Expository] Hongmin Li with AI assistance, reconstruction of the quotient-to-moment and representative-change arguments, worked examples and normalization controls. Attribution of the formal proof remains with Levent Alpöge and Claude. R1 is location only, R2 a statement/interface reading, and R3 the local proof-body reading specified above. [Open] Independent mathematical review, kernel replay and any broader certification beyond the existing Verified record.

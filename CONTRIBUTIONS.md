@@ -2485,3 +2485,11 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 ### Chapter 15 finite local extension norms and Haar
 
 Classical inputs are the complete DVR extension and norm comparison in Andrew V. Sutherland’s Lecture 10, and the residue-normalized Haar convention described by J. S. Milne. The A2 archive supplies the order proof, residue cardinality, Haar scaling and quadratic wrappers with their Whittaker uses. Mathlib supplies the determinant norm and ideal theory. The book connects these proofs to the existing half-density comparison and extends the original quadratic examples with volume and wrong-exponent calculations. [Subsection](chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus) · [Declaration ledger](sources/SOURCES.md#chapter-15-finite-local-extension-norms-and-haar)
+
+### Chapter 8 §8.4.35 · Finite coset sums and all-order point moments
+
+- [Lean, read] Levent Alpöge with Claude supplies the A2 proof of the finite coset projection, normalized translate sum and point closure. Local author-level R3 is recorded by declaration. [Source ledger](sources/SOURCES.md#ch08-coset-moment-sources)
+- [Paper] Keith Conrad gives the classical finite character identity in Theorem 4.1. [Notes](https://kconrad.math.uconn.edu/blurbs/grouptheory/charthy.pdf)
+- [Community] A. A. Polipponen and the LUMI project document the wider P8 chain at their stated scope. [LUMI](https://github.com/aapolipponen/rh-lean-check-lumi/blob/c6d0e2bc06/docs/04-chain-and-one-half.md#L142-L156)
+- [Expository] Hongmin Li with AI assistance supplies the representative-change calculation, all-order reconstruction and worked phase and normalization controls. [Section](chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments)
+- [Open] Independent mathematical review and kernel replay of this increment.
