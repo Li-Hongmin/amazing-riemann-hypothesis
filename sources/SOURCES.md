@@ -9155,3 +9155,55 @@ A2 joined SHA-256: 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c
 At Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, CondexpL2.lean:68–81,234–252 constructs the subtype projection and supplies its finite-set tests. Basic.lean:390–401 identifies the representative with conditional expectation, first on the integrable and sigma-finite-trim premises and then on a finite ambient measure. Basic.lean:344–356 uses uniqueness on coarser tests for the tower; its scalar upward wrapper consumers are Convergence.lean:432,445. Their output is almost sure or $L^1$ convergence. [Projection and tests](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL2.lean#L68) · [Function comparison and tower](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean#L344) · [Upward wrappers](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Probability/Martingale/Convergence.lean#L424)
 
 Projection/Submodule.lean:118–142 gives Submodule.starProjection_tendsto_closure_iSup. It uses the nested-projection identity and minimality at Projection/Basic.lean:494–500 and 220–223. Its specialization Submodule.starProjection_tendsto_self calls it at line 153. Local R3 [Lean, read] covers these bodies and the comparison and tower above. The observation-space closure and energy proof are [Expository]. Williams, Probability with Martingales (1991), §14.2 [Paper], gives the classical scalar probability version via uniform integrability and uniqueness on the algebra of finite-stage events. Rogers–Williams, Foundations (1979), II.50.3, p. 148, gives an earlier textbook statement. [Pinned projection node](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean#L118) · [Williams](https://djvu.online/file/9yS1ZASHIAEZF) · [Rogers–Williams](https://djvu.online/file/BJZ1mjZfVhjbs) · [Subsection](../chapters/02-functional-equations-and-primitive-characters.md#l2-increasing-observations)
+
+
+<a id="chapter-3-local-fourier-and-plancherel"></a>
+
+## Chapter 3 · Local Fourier and Plancherel
+
+[Textbook §3.7](../chapters/03-landau-window-criterion.md#local-fourier-plancherel).
+[Poonen's notes](https://math.mit.edu/~poonen/786/notes.pdf) · [Bernstein–Zelevinsky 1976](https://www.uni-muenster.de/imperia/md/content/theoretische_mathematik/topologie/bernstein-zelevinsky.pdf) · [LUMI guide](https://github.com/aapolipponen/rh-lean-check-lumi/blob/c6d0e2bc06ae4562d6656c6ef118739670d19eeb/docs/05-galois-representations.md#L37).
+
+Verified: 2026-11-29 for the Poonen notes, pinned Mathlib files and the cited A2 local source spans. The LUMI pointer carries the scope of the Chapter 12 reading.
+
+A2 archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. R3 indicates reading of the indicated local bodies, R2 the statement or interface, and R1 a pointer.
+
+| Status | Declarations | File and lines | Scope |
+|---|---|---|---|
+| [Lean, read] R3 | `exists_isTrivialOn`, `exists_le_of_isTrivialOn`, `addCharConductor`, `isTrivialOn_addCharConductor`, `isTrivialOn_iff` | `lean/src/GroundTheory/LocalFields/LocalFourierChar.lean:67–112` | Least exponent for a continuous nontrivial character. |
+| [Lean, read] R3 | `isTrivialOn_mulShift_iff`, `isTrivialOn_mulShift_iff_mem` | `lean/src/GroundTheory/LocalFields/LocalFourierChar.lean:114–138` | Ball annihilator. |
+| [Lean] R2 | `selfDual` | `lean/src/GroundTheory/LocalFields/LocalFourierChar.lean:390–397` | Topological dual identification. The proof here uses the ball annihilators. |
+| [Lean, read] R3 | `measureReal_valBall` | `lean/src/GroundTheory/LocalFields/LocalFourierHaar.lean:342` | Ball volume for arbitrary Haar. |
+| [Lean, read] R3 | `schwartzBruhat`, `exists_invariant_of_mem_schwartzBruhat` | `lean/src/GroundTheory/LocalFields/LocalFourierSchwartz.lean:17–79` | Test space and common spatial indices via compactness. |
+| [Lean, read] R3 | `integral_valBall_char`, `localFourier` | `lean/src/GroundTheory/LocalFields/LocalFourierSchwartz.lean:94–125` | Translation cancellation and positive phase. |
+| [Lean, read] R3 | `localFourier_eq_zero_of_notMem`, `localFourier_add_eq`, `localFourier_mem_schwartzBruhat` | `lean/src/GroundTheory/LocalFields/LocalFourierSchwartz.lean:141–181` | Frequency support and translation bounds. |
+| [Lean, read] R3 | `localFourier_localFourier` | `lean/src/GroundTheory/LocalFields/LocalFourierSchwartz.lean:183` | Fubini and orthogonality give arbitrary-Haar double reflection with its scalar. |
+| [Lean, read] R3 | `selfDualMeasure`, `selfDualMeasure_integers`, `inversion_const_eq_one_iff`, `localFourier_localFourier_selfDual`, `fourierSB` | `lean/src/GroundTheory/LocalFields/LocalFourier.lean:17,29,41,77,84` | Self-dual mass, reflection and linear map. |
+| [Lean] R2 | `addCharConductor_traceChar_of_eq_zero`, `addCharConductor_stdChar`, `selfDualMeasure_stdCharOf_integers` | `lean/src/GroundTheory/LocalFields/LocalFourierTrace.lean:199`, `lean/src/GroundTheory/LocalFields/LocalFourierPadic.lean:217,255` | General different formula and standard-character normalization. The example derives its conductor by trace. |
+| [Lean, read] R3 | `exists_cball_addChar_eq_one`, `exists_hasConductor_of_continuous` | `lean/src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/AddCharConductorAndHaarIntegersExist.lean:13,28` | Conductor represented by a nonzero field element. |
+| [Lean, read] R3 | `isSelfDual_iff_vol`, `exists_isSelfDual_of_hasConductor` | `lean/src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/ExistsIsSelfDualOfHasConductor.lean:15,39` | Normalization via the absolute value of the conductor element. |
+| [Lean, read] R3 | `fourier_indicator_pi`, `vol_mul_vol_dual`, `fourier_pi_of_conductor` | `lean/src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/FourierTransformInversionLocalFieldPi.lean:84,179,199` | Product boxes and inversion at zero. |
+| [Lean, read] R3 local call | `setIntegral_inter_box_of_twists` proof in §12.4.11 | `lean/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/TwistedBoxIntegralIdentity.lean:9–100` | Weighted cutoff with the frequency-box mass in the denominator. |
+| [Lean, read] R3 local calls | `exists_reps_sum_eq_zero`, `eq_zero_of_twKer`, `fourier` | `lean/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/ExistsRepsSumEqZero.lean:45`, `lean/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/SumTwOrbitEqZero.lean:41`, `lean/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/MirabolicFourierExpansion.lean:74` | Existing §12.4.6 relation-space argument on smooth vectors. |
+| [Lean, read] R3 local calls | `BZMirDer.NonZero.exists_derivative_nontrivial`, `MirPsiPair.unip_fixes` | `lean/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/ExistsNontrivialDerivative.lean:80–92`, `lean/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/InvariantPairingMirabolicVanishing.lean:59–71` | Calls the Chapter 7 detector in the first case and the joint detector in the second. |
+| [Lean, read] R3 | `AddChar.sum_eq_ite`, `sum_eq_zero_iff_ne_zero` | `Mathlib/Algebra/Group/AddChar.lean:329–343` | Translation of a finite sum. |
+| [Lean, read] R3 | `AddChar.doubleDualEquiv`, `sum_apply_eq_ite` | `Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean:174,188` | Finite complex characters and orthogonality. |
+| [Lean, read] R3 local bodies | `Integrable.fourierInv_fourier_eq`, `Continuous.fourierInv_fourier_eq`, `Integrable.fourier_fourierInv_eq`, `Continuous.fourier_fourierInv_eq` | `Mathlib/Analysis/Fourier/Inversion.lean:165,174,183,192` | Finite-dimensional real inner product domain and Gaussian input (deeper dependencies R2). |
+| [Lean, read] R3 local bodies | `MeasureTheory.Lp.fourierTransformₗᵢ`, `norm_fourier_eq`, `inner_fourier_eq`, `SchwartzMap.toLp_fourier_eq` | `Mathlib/Analysis/Fourier/LpSpace.lean:50,89,93,99` | Real domain and complex Hilbert target. Compare §14.4.2.6. |
+| [Paper] | Fourier inversion, Plancherel, Corollary 3.14, Proposition 4.8 | Poonen, *Tate's thesis*, pp. 11–12 and §4.5 | Classical general LCA theorem and local normalization. |
+| [Paper] R1 | [Tate1967] | Ch. XV, §§2.2–2.3 | Historical local Fourier setting. |
+| [Paper] | Bernstein–Zelevinsky 1976 | §§5.3, 5.9–5.10, English pp. 44–46 | Local Fourier prerequisite and representation-theoretic consumer. |
+| [Community] R1 | LUMI reader's guide | `docs/05-galois-representations.md` at `c6d0e2bc06ae4562d6656c6ef118739670d19eeb` | Context from Chapter 12. |
+| [Expository] | Finite weighted matrices, refinement, density, local additive Hilbert extension and examples | §3.7 | Textbook proofs. |
+| [Open] | Section-specific replay, declaration-level Main reachability and independent review | §3.7 | Source reading evidence only. |
+
+Reference file SHA-256 values.
+
+```text
+3da4e64b4e32d8b091585f8cc561668043cb91c883548d1808c82078e8d25fcb  references/AddChar.lean
+c16e758b0c905129a50059a319bedab96c3246474ef8f7ea8a9f40cda544ea01  references/Inversion.lean
+901386dd897fc7e1c2d4b3b0cca3adb96829bf9d011e57be5e8f7e85a81598f3  references/LpSpace.lean
+0b993301f80544689015c73be76a3c82c01bcbdd0a9a8ea1a86870fa95fd9b69  references/PontryaginDuality.lean
+72dc22eb9991112936a88327f00d0f02a16a2bf8747518ca0ecfeeadd188e50c  references/bz.pdf
+4775c02ca6c2c005445b750fbe2858042061fc1b5f15ef383fe5ddfee165a66b  references/poonen.pdf
+```

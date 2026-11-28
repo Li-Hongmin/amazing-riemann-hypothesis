@@ -30,6 +30,8 @@ remarks, Masullo's counterpart, and the Lean concordance.
 
 ---
 
+**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12.
+
 ## 3.1 Motivation
 
 Every analytic number theorist knows the equivalence between zero-free half-planes for $L(s,\chi)$
@@ -3160,3 +3162,228 @@ into `Level.cyc ψ` and picking $\varepsilon > 0$ small enough for each target $
 `ZeroFreeAll` to proving the windowed bound $\Lambda.\mathrm{Gm}(x) \le x^{1/2 + (e_D + e_L + 7)\varepsilon}$
 at scale $\lambda = 3/2$ (Theorem 3.7) [Lean, read]. Chapters 4 and 5 show how the host fields and
 `core_gm` produce that bound.
+
+
+<a id="local-fourier-plancherel"></a>
+
+## 3.7 Local Fourier inversion and Plancherel
+
+### Motivation
+
+A locally constant, compactly supported function on a non-Archimedean
+local field has only finitely many values to transform at a time. Its
+support bounds the spatial region and its translation invariance sets
+the resolution. The character's conductor then gives both the frequency
+region and the frequency resolution. Keeping their Haar volumes gives
+a finite matrix that extends to a unitary operator on the entire
+additive $L^2$ space. For the positive real multiplicative group, see
+[§14.4.2.6](14-masullos-trace-formula-route.md#mellinplancherel-on-the-positive-multiplicative-group).
+
+### Example to keep in mind
+
+The indicator of $\mathbb Z_3$ cannot distinguish points in the same
+$\mathbb Z_3$ coset. On $3^{-1}\mathbb Z_3$ there are three such cosets,
+represented by $0,1/3,2/3$. For the character
+$\psi_3(x)=\exp(2\pi i\{x\}_3)$, where $\{x\}_3$ is the negative-power
+part of the $3$-adic expansion, the frequencies $0,1,2$ give the three
+rows of the finite transform. We calculate the full transform below.
+
+### Definitions
+
+Let $K$ be a non-Archimedean local field, $\mathcal O$ its valuation
+ring, $\pi$ a uniformizer, and $q=|\mathcal O/\pi\mathcal O|$. Put
+$B_j=\pi^j\mathcal O$ for $j\in\mathbb Z$. Thus larger indices mean
+smaller balls. Fix a nontrivial continuous additive character
+$\psi:K\to\mathbb T$. Its conductor exponent $c$ is the least $j$ with
+$\psi|_{B_j}=1$. To see that it exists, continuity puts some $B_j$ inside
+the preimage of the open right semicircle. A subgroup of $\mathbb T$
+contained in that semicircle is trivial, since every nonidentity point
+has a power outside it. Nontriviality and $\bigcup_j B_j=K$ give a
+lower bound on the possible indices.
+
+For a subgroup $H$ write $H^\perp=\{y:\psi(xy)=1\text{ for every }x\in H\}$.
+For $y\ne 0$ one has $yB_j=B_{j+v(y)}$, so
+$B_j^\perp=B_{c-j}$, including $y=0$. In particular the conductor
+describes an entire ideal of triviality. Let $dx$ be the additive Haar
+measure normalized by $\operatorname{vol}(B_0)=q^{c/2}$. The index
+$[B_j:B_{j+1}]=q$ gives $\operatorname{vol}(B_j)=q^{c/2-j}$ and
+$\operatorname{vol}(B_j)\operatorname{vol}(B_{c-j})=1$. In what follows
+$dy$ denotes this same measure in the frequency variable.
+
+Write $\mathcal S(K)$ for the Bruhat–Schwartz space of complex locally
+constant functions of compact support. Use the positive-character
+convention of A2,
+$\widehat f(y)=\int_K f(x)\psi(xy)\,dx$.
+The inverse uses $\psi(-xy)=\overline{\psi(xy)}$.
+
+### Finite quotient lemma [Expository]
+
+For $f\in\mathcal S(K)$ choose integers $a\le b$ so that $f$ is supported
+in $B_a$ and invariant under translation by $B_b$. The transform is
+supported in $B_{c-b}$ and invariant under $B_{c-a}$. Write
+$A=B_a/B_b$, $D=B_{c-b}/B_{c-a}$, $N=q^{b-a}$,
+$u=\operatorname{vol}(B_b)$ and $w=\operatorname{vol}(B_{c-a})$.
+For representatives $x\in B_a$ and $y\in B_{c-b}$,
+$$
+ \widehat f(y)=u\sum_{[x]\in A} f(x)\psi(xy),
+ \qquad f(x)=w\sum_{[y]\in D}\widehat f(y)\psi(-xy).
+$$
+For $f,g$ at a common legal level the corresponding Parseval identity is
+$$
+ u\sum_{[x]\in A} f(x)\overline{g(x)}
+ =w\sum_{[y]\in D}\widehat f(y)\overline{\widehat g(y)}.
+$$
+
+**Proof.** Compactness puts the support in some $B_a$. Cover $B_a$
+by finitely many cosets on which $f$ is constant and choose $b\ge a$
+at least as large as every index in that cover. Translation by $B_b$
+preserves each of those cosets and the complement of $B_a$. The
+integral of $\psi(hy)$ over $B_b$ is $u$ for $y\in B_{c-b}$. Otherwise
+a translate by an $h_0\in B_b$ with $\psi(h_0y)\ne1$ multiplies the
+integral by that character value while preserving the integral, so it
+is zero. Integrating each coset separately gives the first formula
+and the support claim.
+
+On the stated domains the phase descends in each variable by the
+annihilator identities, including invariance by $B_{c-a}$. The
+annihilator of $B_{c-b}$ is $B_b$, so a nonzero class $[x]$ gives a
+nontrivial character on $D$. Its sum vanishes by the same translation
+argument on the finite group. With $M_{[y],[x]}=\psi(xy)$ this yields
+$\overline M^{\,t}M=NI$, and $|A|=|D|=N$ gives
+$M\overline M^{\,t}=NI$ as well. The phases thus give all characters on
+each finite quotient, since the $N$ orthogonal characters already form
+a basis of its $N$-dimensional space of complex functions. The cell
+volumes obey $uwN=1$. Multiplication by $w\overline M^{\,t}$ proves
+the inverse and the same identity gives Parseval. These calculations
+include $a=b$, where the quotients each have one element.
+
+Globally, the opposite-sign integral of $\widehat f$ is supported
+in $(B_{c-a})^\perp=B_a$ by the coset argument, so inversion holds
+also outside $B_a$. Integrating on the spatial and frequency cells
+turns Parseval into $\int_K f\overline g\,dx=\int_K\widehat f
+\overline{\widehat g}\,dy$. Two positive-character transforms give
+$f(-x)$. Using the opposite character leaves the conductor unchanged,
+and the two signs give mutually inverse maps on $\mathcal S(K)$.
+
+**Compatibility of levels.** Decreasing $a$ extends the spatial
+array by zero and refines each frequency cell. Each refined frequency
+entry repeats its parent value, since the extra phase is trivial on
+the original support. Their cell volumes sum to the original weight.
+Increasing $b$ splits each spatial cell, with equal values and weights
+summing to that of the parent. At old frequencies the phase is constant
+on the parent cell. At a new frequency outside the old $B_{c-b}$ the
+sum over the fibre in a parent cell is zero, by translation on the
+quotient of the old translation subgroup by the new one. Thus enlarging
+the frequency support bound adds only zeros. Any two legal pairs have
+a common refinement given by the smaller support index and the larger
+translation index. This proves compatibility of the weighted matrices,
+including their inverse outputs and inner products.
+
+### Local Plancherel theorem [Expository]
+
+With the measures and signs above, the integral transform on
+$\mathcal S(K)$ extends uniquely to a complex-linear surjective
+isometry of $L^2(K,dx)$. Its inverse is the extension for the opposite
+character. In particular $dx$ is self-dual for the chosen pairing.
+
+**Proof.** Simple functions with finite-measure support are dense in
+$L^2$. For each finite-measure Borel set $E$ and $\varepsilon>0$, Haar
+regularity supplies a compact $C\subset E$ and an open $U\supset E$
+such that $\operatorname{vol}(U\setminus C)<\varepsilon$. Cover $C$ by
+finitely many compact open ball cosets contained in $U$. Their union
+$W$ is compact open and $\operatorname{vol}(E\mathbin{\triangle}W)<
+\varepsilon$. Thus $\|\mathbf 1_E-\mathbf 1_W\|_2^2<\varepsilon$.
+For completed Haar measure choose a Borel representative modulo null
+sets. Approximating the finitely many indicators in a simple function
+gives density of $\mathcal S(K)$. Its identification with a subspace
+of $L^2$ is injective, since a locally constant function nonzero at a
+point is nonzero on an open cell of positive Haar mass.
+
+By Parseval, the transforms of a sequence of test functions converging
+in $L^2$ form a Cauchy sequence, and the limit is independent of the
+chosen approximants. This defines the unique linear extension and
+preserves the norm. The same construction applies to the opposite
+character. Both compositions equal the identity on the dense test
+space and hence on all of $L^2$ by continuity. This gives surjectivity
+and identifies the inverse as an operator on equivalence classes.
+
+### Two calculations and a normalization check
+
+**A non-unit ball in $\mathbb Q_3$ [Expository].** Take the character
+from the first example. It is trivial on $\mathbb Z_3$ and has value
+$\omega=\exp(2\pi i/3)$ at $1/3$, so $c=0$. On $B_{-1}/B_0$ give the
+cosets of $i/3$ the values $1,2,0$ for $i=0,1,2$, extending by zero.
+The dual quotient is $B_0/B_1$ with representatives $j=0,1,2$. The
+matrix entry is $\omega^{ij}$ and $(u,w)=(1,1/3)$. The transform is
+$1+2\omega^j$ on $j+3\mathbb Z_3$, and zero outside $\mathbb Z_3$.
+Inversion gives
+$\frac13\sum_{j=0}^2(1+2\omega^j)\omega^{-ij}
+=\mathbf 1_{\{0\}}(i)+2\mathbf 1_{\{1\}}(i)$.
+The three squared transform values are $9,3,3$, using
+$\omega+\omega^2=-1$. Multiplying their sum by $1/3$ gives $5$, the
+original squared norm. For the full ball indicator the same matrix
+gives $3\mathbf 1_{3\mathbb Z_3}$.
+
+**A ramified extension [Expository].** Take $K=\mathbb Q_3(\pi)$ with
+$\pi^2=3$ and $\psi=\psi_3\circ\operatorname{Tr}_{K/\mathbb Q_3}$.
+The polynomial is Eisenstein. With $v(\pi)=1$ the terms in $s+t\pi$
+for $s,t\in\mathbb Q_3$ have valuations $2v_3(s)$ and $2v_3(t)+1$
+when nonzero. They cannot cancel, which gives
+$\mathcal O=\mathbb Z_3+\mathbb Z_3\pi$, and reduction modulo $\pi$
+gives $\mathbb F_3$. Conjugation sends $\pi$ to $-\pi$, so the trace
+of $s+t\pi$ is $2s$. On $\pi^{-1}\mathcal O=\mathbb Z_3+
+\mathbb Z_3/\pi$ the trace is integral. At $\pi^{-2}=1/3$ it is $2/3$.
+Hence $c=-1$ and $\operatorname{vol}(\mathcal O)=1/\sqrt3$.
+
+On $\mathcal O/\pi\mathcal O$ use values $1,2,0$ at $i=0,1,2$ and
+extend by zero. Its frequency quotient is $\pi^{-2}\mathcal O/
+\pi^{-1}\mathcal O$, represented by $j/3$. The trace of $ij/3$ is
+$2ij/3$, so the entry is $\omega^{2ij}$ and the cell volumes are
+$u=1/(3\sqrt3)$ and $w=\sqrt3$. The transform is
+$u(1+2\omega^{2j})$ on the three frequency cells and zero elsewhere.
+The inverse sum is $uw\sum_{j=0}^2(1+2\omega^{2j})\omega^{-2ij}$.
+Since $uw=1/3$, this recovers $1,2,0$ by the same root-of-unity sum.
+The squared norm in frequency is $w u^2(9+3+3)=5u$, as in space.
+
+**Wrong Haar normalization [Expository].** Replacing the self-dual
+measure by $\lambda\,dx$ with $\lambda>0$ multiplies each integral
+transform by $\lambda$. Using the new measure for both integrals
+makes opposite-sign composition $\lambda^2 I$ and the ratio of
+frequency to spatial squared norms $\lambda^2$ for each nonzero
+test function. In the ramified example the choice
+$\operatorname{vol}(\mathcal O)=1$ gives $\lambda=\sqrt3$. It returns
+$3f$ on inversion and triples the squared-norm ratio compared to
+self-dual Haar. One can use arbitrary spatial Haar if one uses the
+reciprocally scaled measure on the frequency side.
+
+### Remarks and reading scope
+
+The local-field transform and its inversion are classical [Paper].
+Poonen's notes give the general LCA Plancherel theorem on pp. 11–12 and
+compute the trace-character self-dual Haar in Proposition 4.8. The
+finite matrices, refinement argument and two examples here give a
+direct local-field route [Expository]. [Poonen, *Tate's thesis*](https://math.mit.edu/~poonen/786/notes.pdf)
+
+The A2 scalar production [Lean, read; R3 at the cited bodies] uses
+the positive-character kernel. It proves ball orthogonality, support
+and local constancy, then double reflection by integrating on the
+frequency ball and applying Fubini. Its coefficient for arbitrary
+Haar is $q^{-c}\operatorname{vol}(\mathcal O)^2$.
+The self-dual specialization gives reflection. The finite quotient
+matrix, comparison of legal levels and the additive local-field
+$L^2$ argument above are presented as textbook proofs. See the
+[declaration map](../sources/SOURCES.md#chapter-3-local-fourier-and-plancherel).
+
+In [§12.4.11](12-galois-representations-and-local-langlands.md#12411-from-a-conductor-ball-average-to-the-mirabolic-pairing),
+the annihilator formula applied coordinatewise exchanges the balls of
+indices $j$ and $c-j$. Averaging over the frequency box cuts the
+column integral down to the dual box. In
+[§12.4.6](12-galois-representations-and-local-langlands.md#1246-detecting-a-vector-by-all-its-twisted-jacquet-images),
+the relevant finite character sum is taken on frequency quotients
+for an original smooth-representation vector. The existing argument
+uses uniform relation averaging over a compact set of characters
+followed by a finite sum that isolates the original identity coset.
+The highest-order branch uses the Chapter 7 detector, and the final
+ordinary descent calls the joint detector directly on a column-action
+difference. These are algebraic detection arguments, with no
+$L^2$ hypothesis on the representation.

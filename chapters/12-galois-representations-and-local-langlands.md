@@ -2964,6 +2964,8 @@ The classical statements are due to Bernstein and Zelevinsky. Their 1976 article
 
 ### 12.4.6 Detecting a vector by all its twisted Jacquet images
 
+[Additive Fourier background and Haar conventions (§3.7)](03-landau-window-criterion.md#local-fourier-plancherel).
+
 #### Motivation
 
 A conductor cutoff in a matrix-coefficient pairing tests one prescribed last-column character. The ordinary step at the end of a highest derivative asks a different question. If every last-column character gives zero on a particular vector, can that vector survive in the original representation? The answer is no, even when the representation has infinite dimension. The point is to pass from a relation witnessed on a different ball at each frequency to relations witnessed on one ball for a whole compact set of frequencies. Only then can a finite character sum act on the original vector. [Chapter 7’s small-box calculation](07-chains-of-theta-lifts.md#74317-separating-mirabolic-vectors-by-small-box-averages)
@@ -3391,6 +3393,8 @@ The exported `PositivityTheory.RgGu.segmentRepresentation` passes `SRC.stageP`, 
 [Archive declarations and named inputs](../sources/SOURCES.md#chapter-12-multisegment-exhaustion-jacquet-shuffles-and-segment-production)
 
 ### 12.4.11 From a conductor-ball average to the mirabolic pairing
+
+[Additive Fourier background and Haar conventions (§3.7)](03-landau-window-criterion.md#local-fourier-plancherel).
 
 #### Motivation
 

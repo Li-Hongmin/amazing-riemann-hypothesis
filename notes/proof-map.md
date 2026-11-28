@@ -1452,3 +1452,8 @@ Author-level local R3 [Lean, read] for the indicated bodies. Independent review 
 Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-cup-products-and-the-norm-criterion) records local R3 for `galCupClass_eq_zero_iff`, the finite carry, continuous inflation and norm comparison. The Kummer call supplies vanishing to the two annihilator arguments with separate norm detection and separation inputs.
 
 **P8, finite coset moments ([§8.4.35](../chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments)).** Local R3 [Lean, read] for MomentsCosetSum.lean:25–491 and the finite quotient, half-lattice, rational-translate and normalization bodies itemized in the [source ledger](../sources/SOURCES.md#ch08-coset-moment-sources). The all-order closure consumes PtMom on the original table and feeds type_p and JetMoments via RatIdx. Independent review remains open.
+
+
+### Chapter 3, §3.7 · Local Fourier and Plancherel
+
+Textbook background [Expository] from the conductor through finite Parseval, compact-open approximation and the additive local Hilbert extension. The pinned scalar reflection and product-box declarations carry the local reading scopes in the source map. Chapter 12 uses the ball cutoff and finite character orthogonality at the existing algebraic consumer sites. [Declarations and boundaries](../sources/SOURCES.md#chapter-3-local-fourier-and-plancherel).
