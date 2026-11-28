@@ -2311,6 +2311,12 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **A2.** Levent Alpöge with Claude supplied the formal S-unit production, including the auxiliary prime induction, the two norm-index bounds and the exact same-target call. [Pinned A2 declarations](sources/SOURCES.md#s-unit-norm-index-53124)
 - **Textbook.** Hongmin Li with OpenAI Codex assistance reconstructs the dependency through properness, gives both hand calculations of the relative quotients and supplies missing-hypothesis examples. [§5.3.1.24](chapters/05-the-square-root-barrier-core-gm.md#53124-auxiliary-places-and-the-s-unit-norm-index)
 
+### Steinitz’s criterion for simple extensions (§5.3.1.25)
+
+- **Ernst Steinitz** proved the algebraic-and-simple criterion and the two-variable inseparable obstruction. The Stacks Project and J. S. Milne give the coefficient-field and subspace proofs under their stated hypotheses. [Source ledger](sources/SOURCES.md#steinitzs-criterion-for-simple-extensions)
+- **Jz Pan** added the formal Steinitz chain, the coefficient-recovery proof and the monic-divisor enumeration to Mathlib. **Thomas Browning and Patrick Lutz** are credited in the two field file headers, and **Kenny Lau** in the polynomial file header. **Ruben Van de Velde** moved the monic-divisor helper to its present file. The finite compositum proofs also include edits by **Junyan Xu** and **Ruben Van de Velde**. [Mathlib PR #7788](https://github.com/leanprover-community/mathlib4/pull/7788) · [Mathlib PR #18875](https://github.com/leanprover-community/mathlib4/pull/18875)
+- **Hongmin Li with AI assistance** read the pinned direct proof bodies, explained the scalar-line avoidance argument, computed the complete biquadratic field list, and worked out the classical positive-characteristic example by an exact monomial basis. [Textbook section](chapters/05-the-square-root-barrier-core-gm.md#53125-steinitzs-criterion-for-simple-extensions)
+
 ### Chapter 5 square indices under an involution (§5.3.1.24.1)
 
 - **Classical context.** Cartan and Eilenberg published the Tate cohomology construction following ideas of John Tate. J. S. Milne gives the cyclic norm sequence and its Tate groups. [Source and scope](sources/SOURCES.md#involution-square-index)
