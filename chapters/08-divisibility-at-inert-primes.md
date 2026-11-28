@@ -321,7 +321,7 @@ does `gainS` connect to `ASK`?
 
 ## 8.4 Lemmas and proofs
 
-The local comparison of the two controls is proved in [§8.4.32](#8432-why-the-two-controls-differ-by-a-multiple-of-p).
+The local comparison of the two controls is proved in [§8.4.32](#8432-why-the-two-controls-differ-by-a-multiple-of-p). The true-column estimates at the level prime and their division-bridge consumer appear in [§8.4.33](#8433-sharp-row-bounds-for-true-columns).
 
 We now give complete, hand-checkable proofs of the `R3`-verified deduction chain inside
 `src/Formalism/SharpRestriction/GrowthBounds/WeilJacquetShalikaLaw.lean` — showing how `val_step` (`:401`) and `period_ge` (`:419–437`) pair a
@@ -3940,6 +3940,87 @@ Multiplying the definition of $Y$ by $p$ now gives $H-H'$. Since $p$ is nonzero,
 - **The actual direction of the change [Lean, read].** In `ThmSCore_of`, lines 686–687 apply `LogRescale` and `LogRescaleUnique` from §8.4.31 to identify the caller's right inverse with the inverse carrying the all-coefficient bound `hμa`. Lines 698 and 717 use that same series for `integral_sSub` and the `ClassSubst` conclusion `a3` with control $H$. At line 718, `h5` receives the same $K,p,\nu,r_0,r_1,\mathrm{om},\mathrm{oms},c,c',\mu$, the same `OmOK`, and `hμa`. Lines 719–725 call `ClassChange` on `a3` with shift $-Y$, since $H+p(-Y)=H'$. The zero constant and integrality conditions hold for $-Y$. The class witness formula from §8.4.31 consequently uses powers of $Y$ inside the new witnesses. [Source record](../sources/SOURCES.md#ch08-two-sums-sources)
 - **Reading scope and attribution.** The comparison is the Alpöge–Claude archive's `two_sums`. The formal substitution API is pinned Mathlib. The quotient calculation specializes the classical Frobenius endomorphism in characteristic $p$. The two local models, deleted-hypothesis examples and coefficientwise exposition are contributions of this book. `SimeqRules`, the outer Theorem S assembly and the three Gauss kernels are named inputs or downstream steps. The local proof-body reading, exact arithmetic examples, Lean kernel replay and peer review are distinct records. [Source record](../sources/SOURCES.md#ch08-two-sums-sources)
 
+### 8.4.33 Sharp row bounds for true columns
+
+**Motivation.** An integral input to a composite column can acquire denominators along the chain. At a place $w$ over the level prime $T_u$, the reference column and the twisted column must land in the final lattice after multiplication by a scalar of sufficient valuation. The threshold is $m\,\mathrm{EatT}(D,u,w)$ in units normalized by the ramification index. Away from the level prime and the generator primes, the period argument of §§8.4.1–8.4.5 uses the gain from the local formal-group system. The two estimates enter different branches of the same admissibility proof.
+
+#### Two worked examples
+
+Use a discrete valuation with $v_w(\pi)=1$, a final local lattice $O_w b$, and an input lattice $O_w a$. Each row specifies a linear map by the image of $a$. These are lattice models of the numerical bound, with the rank and weight parameters substituted into the archive formula. In the global theorem the level prime must exceed $2fN(m)+1$. Here $5$ and $7$ serve as the primes of the local test lattices.
+
+**At $p=5$.** Take $m=2$, $k=6$, $t=13$, $f=2$, one top embedding, sum of weights $3$, and a seen place. Then $N(m)=6+2(13+1)=34$ and
+$\mathrm{EatT}=2\cdot3+2\cdot34+14\cdot3/4=169/2$.
+Use ramification index $1$ and uniformizer $5$. The integral scale exponent is $169$.
+
+| Image of $a$ | Valuation | Image after scaling by $5^{169}$ |
+| --- | ---: | --- |
+| $5^{-169}b$ | $-169$ | $b$ |
+| $2\cdot5^{-168}b$ | $-168$ | $10b$ |
+| $5^{-3}b$ | $-3$ | $5^{166}b$ |
+
+Every integral multiple of $a$ has integral scaled image. On the first row, $5^{168}$ leaves $5^{-1}b$. Thus $-169$ is attained and $169$ is the least uniform scaling exponent.
+
+**At $p=7$.** Take $m=4$, $k=8$, $t=17$, $f=4$, one top embedding, sum of weights $5$, and a seen place. Then $N(m)=8+4(17+1)=80$ and
+$\mathrm{EatT}=2\cdot5+4\cdot80+18\cdot5/4=705/2$.
+Use a local field with $\pi^2=7$ and ramification index $2$. The normalized bound is $-1410$ and the ordinary valuation bound is $-2820$.
+
+| Image of $a$ | Valuation | Image after scaling by $7^{1410}=\pi^{2820}$ |
+| --- | ---: | --- |
+| $\pi^{-2818}b$ | $-2818$ | $\pi^2 b$ |
+| $3\pi^{-2820}b$ | $-2820$ | $3b$ |
+| $7^{-2}b$ | $-4$ | $\pi^{2816}b$ |
+
+Every integral multiple again has integral scaled image. The second row attains the bound. A scalar of ordinary valuation $2819$ leaves a nonintegral multiple of $b$ on that row. In both examples, $\mathrm{EatT}$ is half-integral but $m\,\mathrm{EatT}$ is integral.
+
+**Odd powers at the same two numerical primes.** For a separate off-level gain calculation, use two cyclic positions $0,1$, top set $\mathrm{TT}=\{0\}$, $k_1=1$, $t=1$, $j=1$, zero shifts at all levels, and the weight lists $(p^3,0)$ and $(1,0)$. The top gap is $\alpha_0=p^3$. Every odd shift of position $0$ goes to position $1$, of capacity $1$. The set of excluded opposite-parity top distances is empty. The dimension factors in the error are $NN(0)=2$, $NN(1)=4$, and the residual sizes are $0,1$. The logarithmic counts of $p^3$ and $1$ are $4$ and $1$, giving $\mathrm{de}=4\cdot4+2\cdot4\cdot1+4^2=40$.
+
+| $p$ | Odd terms before taking positive parts | Positive-part sum | $g_A$ | $g_B$ |
+| --- | --- | ---: | ---: | ---: |
+| $5$ | $25-1,\ 1-1,\ 1/25-1,\ 1/625-1,\ldots$ | $24$ | $-16$ | $625/24-40=-335/24$ |
+| $7$ | $49-1,\ 1-1,\ 1/49-1,\ 1/2401-1,\ldots$ | $48$ | $8$ | $2401/48-40=481/48$ |
+
+All terms past the second are negative. No odd top contributes a clipped sum to $g_B$, so its full geometric sum is $p^3\cdot p/(p^2-1)$ before the error. These are gain values before the subsequent place and service tests.
+
+#### True columns and the exact bound
+
+**Definition.** The true-column datum $I:\mathrm{TC}(B,X)$ is an abbreviation for $\mathrm{ColIn}(B,X)$. Over a base $B$ and parameters $X:\mathrm{PreX}(B.\mathrm{toPre})$, it includes the Hermitian frame, characters, prime selector, finite injectively indexed tuples with a trivial reference tuple, and auxiliary chain data. Its `Ok` predicate includes the diagonal spaces, ties of character data, selector and prime conditions, sharp flags, indices and ambient compatibility. `JetsIn` requires, for every tuple, word and adjacent step, that the designated rational-degree jet coefficients lie in the coefficient field. `BaseSigns B` is the sign law for the base weights. The proof $l:I.\mathrm{Laws}$ ties the chains, levels, forms, periods and lattices. The proof $l_0:I.\mathrm{Law0}(l)$ gives a linear equivalence on level zero for each twist, preserving the lattice and intertwining the embeddings. The later data $Z:\mathrm{TC.Later}(B,I.\mathrm{cols}(l))$ complete $D=I.\mathrm{rec7}(l,Z)$ and the twisted forms $T=I.\mathrm{tw}(l,l_0,Z)$.
+
+Write $e_w$ for the ramification index, $H$ for the set counted by `topsOf`, and $W_\tau$ for `Wtau D u τ`. If the reference frame sees $w$, then
+$E=\mathrm{EatT}(D,u,w)=2\sum_\tau W_\tau+fN(m)+|H|(t+1)(m+1)/4$.
+Otherwise $E=0$. At threshold $s$, `VGe` means that the final output $y$ has a factorization $y=c z$, where $z$ is in the localized final lattice and $c=0$ or $v_w(c)\ge e_w s$. The predicate `ColGeTw` additionally requires that the embedding of $y$ be the composite column applied to the embedded and twisted input.
+
+**Lemma 8.33 (Reference and twisted sharp row bounds) [Lean, read].** For every $B,X,I$ with `I.Ok`, `I.JetsIn` and `BaseSigns B`, for every $l,l_0,Z$ as above, every division datum $D_x:\mathrm{DivX}(D)$, and every word $u$, the following hold.
+
+1. `Conclusion5Sharp D u`. At every $w$ above $T_u$, for every scalar $c$ of finite integral valuation $n\ge e_w mE$, the scaled reference column sends every $x\in\mathrm{Nlam}(D,u,w)$ into the final local lattice.
+2. For every $w$ of residue characteristic $T_u$, every $\mu$ satisfying `UsedT D μ`, $\mu\ne\mu_0$ and $T_u\notin D_x.Q_p(\mu)$, and every $x\in\mathrm{Nlam}(D,u,w)$, the twisted column satisfies `ColGeTw` at $s=-mE$. It has a final-lattice witness with scalar of ordinary valuation at least $-e_w m E$.
+
+#### Proof
+
+1. **Assemble the chain and its five laws.** The wrapper `trueColumns_row_sharp_bounds` calls `row_true`. For a tuple $a$ and word $u$, `fivePointLaws_trueChains` supplies the specific record `dat I l Z u a`, identifies its chain with that twist of $T$, and supplies split charts up through level $m$ and the `Sees` condition. For each step $i<m$ it supplies a kernel satisfying `KerEq`, `KerDil`, `KerUK`, `KerBar` and `KerP`. In `laws_true_fam`, normalized theta equivariance and lattice data feed the representative comparison for `KerEq`. Jet field membership enters the movement law used for `KerUK`. The conjugate-prime and level-prime laws use `JetMoments` and the `Published.InducedSimpleLowestAlcove` interface supplied by `weylModule_simple_closedLowestAlcove`.
+2. **Supply the size and weight hypotheses.** The host CM degree is $2f$. Combining `X.a_gt` and `X.T_gt u` gives $2fN(m)+1<T_u$, the required dimension-times-rank inequality for the assembled record. The equivalence `wtSigns_assemble_iff` takes the base sign condition to weight signs for the same record.
+3. **Pass from coefficient to point kernels.** Choose a level-prime point model for each split chart, then coordinates whose value lattices agree with the Weyl lattices. Realize the five-law coefficient kernels as point kernels. The target law gives stability of forms, the Hecke law gives $U$-operator commutation, and the size bound gives unit stabilizer orders. The sign law gives weight bounds. For a seen place put $A=2\sum_\tau W_\tau+fN(m)$ and $h=|H|$. The one-step proof applies the point-kernel lattice law, uses the unit stabilizer denominators, and applies the $U$-operators and the coordinate restriction. Its exponent is bounded by $A$ because the sum of the remaining leading weights and the sum of the division weights are each bounded by $\sum_\tau W_\tau$, and $fN(i)\le fN(m)$. At an unseen place the conjugate-prime kernel bound gives the step with exponent zero. Set $s_0=(t+1)/2$. At a seen place, moving the product of the $h$ local $U$-operators through one kernel contributes a factor $T_u^{s_0h}$. Moving it through a partial chain of length $i+1$ contributes $T_u^{s_0h(i+1)}$. Starting with exponent zero, the lattice induction therefore adds $A+s_0h(i+1)$ at step $i\to i+1$. Its final exponent is
+   $mA+s_0h\sum_{j=1}^m j=mA+h(t+1)m(m+1)/4=mE$.
+   The induction acts first on the local level-zero lattice. The definition of $\mathrm{Nlam}$ applies the initial $U$-product to the power $m$ on $\mathrm{Sram}$, a sublattice of the local level-zero lattice, and includes a factor $T_u^a$ with $a\ge0$ by the weight bounds. Thus on this input the ratio $c T_u^a/T_u^{mE}$ is integral whenever $v_w(c)\ge e_wmE$. Multiplying the inductive witness by that ratio proves the stated inclusion. At an unseen place the $U$-index set is empty and the loss is zero. Rewriting the chain equality returns `Conclusion5Sharp` for the given tuple's twist.
+4. **Read the reference case and transport the twisted inputs.** For $a=\mu_0$, `own_eq` identifies the chain with the reference chain, and `levelChainSharpColumnValuation_ownChain_iff` gives the first assertion. For each twist, `Step0Tie` supplies agreement of the seen flag and inclusion of the image of the reference $\mathrm{Nlam}$ in the twisted $\mathrm{Nlam}$. Its producer uses the level-zero equivalence together with the compatibility of the norm and $U$ operators. The weights agree because both chains use the same weight specification. Their suprema in the exponent formula therefore agree, and the seen flags give the same $E$. Applying the last-step estimate to the transported input produces a final-lattice vector $z$ representing $c$ times the desired column.
+5. **Remove the scalar.** Since $m$ is even and $t$ is odd, $m(t+1)/4$ is integral, so $K=mE$ is integral in both cases of the seen flag. Surjectivity of the place valuation gives a scalar $c$ of valuation $e_wK$. The valuation is finite, so $c\ne0$. The vector $y=c^{-1}z$ embeds as the unscaled column, and the scalar $c^{-1}$ has valuation exactly $-e_wK$. This proves `VGe` and hence `ColGeTw`. In this branch `row_true` discards the proofs of the used-tuple, nonreference and exclusion conditions. They specify the exported consumer domain. The local transport and scalar argument apply to every tuple at that level prime. $\square$
+
+**Deleting a premise.** Keep the five-adic example's first map on the twisted lattice $O_w a$ and the scaling exponent $169$. Delete preservation of the input lattice by the level-zero twist and use $a\mapsto 5^{-1}a$. The twisted chain still sends its own integral inputs into the final lattice after multiplication by $5^{169}$. The reference input $a$ now gives $5^{-170}b$, and scaling leaves $5^{-1}b$. The bound fails in the local lattice implication of steps 4–5 without the input transport supplied by `Step0Tie`.
+
+#### How the two branches meet
+
+For a prime $p$, the supersingular height-two slope parameter in `FormalGroupSystem.gam` is
+$p/(p^2-1)=p^{-1}/(1-p^{-2})=\sum_{e\ge0}p^{-(2e+1)}$.
+Multiplying by $\alpha_s$ gives the uncut contribution for top position $s$. The gain $g_B$ subtracts the capacity-clipped terms for odd tops and the degree error. The gain $g_A$ takes positive excess over the capacity at each cyclic odd shift, omits the exact distances in `dSet`, and subtracts the degree error. The formal-group system uses these as `gv` and `g0v`. In particular `VolumeRatio₂` reads `g0v`, and `gainD_le_gainS` compares the arithmetic chain gain to the served gain in `totS`. The odd powers enter this off-level gain calculation. The level-prime constant in Lemma 8.33 comes from the weights, rank and length of the chain.
+
+| Read site | Value consumed |
+| --- | --- |
+| `ClosingTrueCols.lean:12–14` and `LevelPrimeColumnValuationsBundlePointsOverColumn.lean:11–19` | Package the conjunction as `Conclusion5Sharp` and `TwistedColumnBoundAtT` and transport it to the constructed bundle-point row. |
+| `SixRowsAtMember.lean:24`, `LinkROfIsLinked.lean:50–66`, `NonemptyHypsOfAllRows.lean:27,90` and `ShapeOf.lean:30` | Carry that row as `aP10` to the family closure. |
+| `AdmissibleAtGeneratorPlaces.lean:102–105,227–236,294` | At $T_u$ use the reference and twisted bounds in the period pairing. Away from $T_u$ and the generator primes, use the service's `WeilJacquetShalikaLaw.Conclusion1` through `admissible_off_twist_places` at lines 175 and 187. |
+| `TopShape.lean:40–47`, `IndefiniteRealisationChoice.lean:56–61,100–112` and `DIVRecBridgeSel.lean:178–205` | Pass the joined family result `adm2` into `DivisionKernelConstantBounds.adm2`. The bridge uses these bounds alongside the independently assembled `DivisionKernelData` to close `LinkDIVt`. |
+
+**Reading boundary.** Local R3 covers the statement, `row_true`, the last-step producer and the first-layer chain, stability, lattice-transport and scalar bodies. The deeper point models, jet-moment and theta inputs remain named, as does the supplier of `Published.InducedSimpleLowestAlcove`. On the off-level branch, `FormalGroupSystem.admitted` is an explicit conjunction. `entry_mem` projects `adm7` and uses its coefficient-to-lattice implication for `FormB`; it also uses `ArchimedeanSignatureMatching`. The `adm11` hypothesis enters the low-term route recorded in §8.4.5. The off-level `Conclusion1` and the full `DivisionKernelData` cone retain their audit status. `FormalGroupSystem.Conclusion1` and `Conclusion2` are the distinct single-kernel expansion and operator interfaces in that system. [Source ledger](../sources/SOURCES.md#ch08-true-column-row-sources)
+
 ---
 
 ## 8.5 Remarks, formalization notes, and Masullo's counterpart
@@ -4023,7 +4104,8 @@ supersingular CM reductions, Lubin–Tate formal groups, or `Conclusion1` [Expos
 | `ColBr`, `NPc`, `JointAt`, `SecondLevelHypothesisAt`, `SecondLevelHypothesisFamily` | `src/Formalism/LocalToGlobal/GroupLattices/JointServices.lean:13,72,95,125,163` | Proposition 8.3(1): spans `InNP`-admissible vectors into the local $\mathcal O_L$-submodule `NPc` away from $T_u, g_0, g_1$ (`OffTG`) and merges it with `ColBr`. | [Lean, read] |
 | `SelectionServed`, `closed_servF_of_servT_of_dGamSize` | `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/GServT.lean:13,31` | Proposition 8.3(2): discharges `ServF` (supplying `Conclusion1`) from served orbit selection and gamma-factor bounds. | [Lean, read] |
 | `DivisionKernelData`, `pkg_of_rowsK_alt`, `DivisionKernelConstantBounds`, `linkDIVt_of_bridge_kernel`, `closed_linkDIVt_of_closed_bridge_kernel` | `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/DIVRecBridgeSel.lean:32,113,166,193,197` | Proposition 8.3(2): supplies `Conclusion1` to `off_level_bound_family` alongside `SecondLevelHypothesisFamily` to prove `LinkDIVt` (import cone 4,699). | [Lean, read] |
-| `gam`, `gB`, `gA`, `Conclusion1`, `Conclusion2`; `trueColumns_row_sharp_bounds` | `src/Formalism/SharpRestriction/GrowthBounds/FormalGroupSystem.lean:51,57,66,633,649`; `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TrueColumnsRowSharpBoundsStatement.lean:8` | Definition 8.3(2) (`R2`): supersingular height-$2$ slope $\frac{p}{p^2-1} = \sum_{e \ge 0} p^{-(2e+1)}$, odd-power gain `gA`, and statement interfaces. Sections 8.4.4–8.4.5 read the kernel expansion and the production of `VolumeRatio₂` and `LowTermBound`; the Gauss bounds and the `admitted` inputs stay `[Open]`. | [Lean] |
+| `gam`, `gB`, `gA`, `Conclusion1`, `Conclusion2` | `src/Formalism/SharpRestriction/GrowthBounds/FormalGroupSystem.lean:51,57,66,633,649` | Definition 8.3(2) (`R2`): supersingular height-$2$ slope $\frac{p}{p^2-1} = \sum_{e \ge 0} p^{-(2e+1)}$, odd-power gain `gA`, and statement interfaces. Sections 8.4.4–8.4.5 read the kernel expansion and the production of `VolumeRatio₂` and `LowTermBound`; the Gauss bounds and the `admitted` inputs stay `[Open]`. | [Lean] |
+| `trueColumns_row_sharp_bounds`, `row_true`, `trueColumns_chain_last_step_sharp_bound` | `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TrueColumnsRowSharpBoundsStatement.lean:8–9` and `TrueColumnsRowSharpBounds.lean:17–50` | [§8.4.33](#8433-sharp-row-bounds-for-true-columns), local R3 for the level-prime proof and its first-layer production. The off-level service and its admitted inputs keep their own audit scope. | [Lean, read] |
 | `atPi`, `applyD`, `Sys.vsc`, `Sys.vGe`, `Sys.Iprod`, `Pend.geC`, `Pend.LowAt`, `adm7`, `adm11`, `VolumeRatio₂`, `LowTermBound`, `lowAt_max`, `admitted`, `Conclusion₂`, `Stmt` | `src/Formalism/SharpRestriction/GrowthBounds/FormalGroupSystem.lean:253,256,309,311,361,522,529,613,627,658,708,718,771,775,779` | Section 8.4.5 definitions: rescaling, column tests, lattice valuation, integer encoding of a real bound, low bound of one exponential factor, the packet and its hypotheses. | [Lean, read] |
 | `ea_restSU_of`, `ea_InClassA`, `ea_RestSU`, `ea_applyD_map`, `ea_geC_of_norm`, `ea_Rp_le_ball`, `ea_lowN`, `ea_A1U`, `ea_A2U`, `ea_BU`, `first_theorem_place_bound`, `second_lemma_place_bound`, `hecke_place_bound`, `restEnt_of_rest`, `kernel_product_form`, `restEnt_of`, `restPlaces_of` | `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/EaRestSExpV.lean:28`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/EntryAOneParity.lean:88,101,106`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/EaGeCOfNorm.lean:53,71,91,198,211,224`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/FirstTheoremPlaceBound.lean:20,24,28`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/AuxUOfFirstTheoremPlaceBound.lean:66`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/RestEntOf.lean:20,62`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/KernelProductForm.lean:118` | Lemmas 8.4–8.5, Theorem 8.6 and its corollary: one-place class expansion, transfer to `LowAt`, the three place bounds and `EntCondition`. | [Lean, read] |
 | `low_term_bound_of_eO_eq_zero_of_aux0`, `prv_and_kernel_commutation_up_to_units_of_rests`, `rests`, `stmt_proved`, `basic₂`, `PrZ_cast`, `lift_bound_of_integrality`, `ZL_chain`, `bbJ`, `main_ind`, `Zop_gen`, `ZL_mem`, `ZL_bound`, `ent_strict`, `formB_lim`, `form_of_place` | `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/PrvAndKernelCommutationUpToUnitsOfRests.lean:45,80,97,107`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/LiftBoundOfIntegrality.lean:24,91,103`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/YEPEComm.lean:110,127,131`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/AofUpdate.lean:91,152,172`; `src/Formalism/SharpRestriction/GrowthBounds/MultisetValuation/RamifiedLatticeOfChainEstimates.lean:46,65,90` | Theorem 8.7: production proof of `LowTermBound` in both cases of $e_O$, the chain induction, the one-step bound, and the rational and ceiling bookkeeping. | [Lean, read] |
