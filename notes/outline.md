@@ -686,6 +686,7 @@ They link to dominated convergence and §§2.3.2.7.4–6 at the $L^1$ conclusion
 | Chapter 13, §13.4.19 | [Chapter 13, §13.4.19](../chapters/13-greens-theorem-and-the-literature-layer.md#13419-fourier-decomposition-on-the-finite-mirabolic-group) |
 | Chapter 13, §13.4.20 | [Chapter 13, §13.4.20](../chapters/13-greens-theorem-and-the-literature-layer.md#13420-block-diagonal-mirabolic-induction-and-the-gelfandgraev-factor) |
 | Chapter 14, §14.4.2.1 | [Chapter 14, §14.4.2.1](../chapters/14-masullos-trace-formula-route.md#14421-fourier-completeness-on-the-circle-and-pointwise-reconstruction) |
+| Chapter 14, §14.4.2.2.1 | [Bernstein polynomials and interval Weierstrass approximation](../chapters/14-masullos-trace-formula-route.md#144221-bernstein-polynomials-and-interval-weierstrass-approximation) |
 | Chapter 14, §14.4.2.3.1 | [Chapter 14, §14.4.2.3.1](../chapters/14-masullos-trace-formula-route.md#144231-finite-measure-simple-functions-in-lp) |
 | Chapter 14, §14.4.2.4 | [Chapter 14, §14.4.2.4](../chapters/14-masullos-trace-formula-route.md#14424-urysohn-cutoffs-with-finite-measure) |
 | Chapter 14, §14.4.2.5 | [Chapter 14, §14.4.2.5](../chapters/14-masullos-trace-formula-route.md#14425-compactly-supported-continuous-functions-are-dense-in-l2) |

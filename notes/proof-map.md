@@ -872,10 +872,21 @@ give uniform approximation. The complex proof transports the real
 closure through the inclusion and recombines real and imaginary parts.
 `Mathlib/Analysis/Fourier/AddCircle.lean:199–269,411–436,485–506` carries
 the inherited circle algebra and consumers through density and
-pointwise Fourier reconstruction to Poisson. The ordinary interval
-Weierstrass supply, general closure transport, measure density
-(`ContinuousMap.toLp_denseRange`) and Hilbert expansion
-(`HilbertBasis.hasSum_repr`) are retained inputs. [Pinned direct proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean)
+pointwise Fourier reconstruction to Poisson. The interval Weierstrass supply is read in [§14.4.2.2.1](../chapters/14-masullos-trace-formula-route.md#144221-bernstein-polynomials-and-interval-weierstrass-approximation). The general strong-separation and submodule closure-map helpers are named library inputs. See the following density entry for `ContinuousMap.toLp_denseRange` and [§1.2.2.8](../chapters/01-statement-and-fidelity.md#1228-hilbert-expansion-and-the-norm-behind-poisson-summation) for the Hilbert expansion. [Pinned direct proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean)
+
+### Chapter 14 Bernstein interval approximation
+
+[§14.4.2.2.1](../chapters/14-masullos-trace-formula-route.md#144221-bernstein-polynomials-and-interval-weierstrass-approximation) reads the scalar specialization of the pinned gauge proof and its direct transport at local R3.
+
+| Producer at Mathlib pin | Role |
+|---|---|
+| [Polynomial Bernstein](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Polynomial/Bernstein.lean#L273-L390) | `bernsteinPolynomial.sum`, `sum_smul`, `sum_mul_smul` and `variance` supply the mass, derivative moments and unnormalized centered square. |
+| [Analytic Bernstein](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Bernstein.lean#L60-L270) | `bernstein_apply`, `bernstein_nonneg`, `bernstein.z`, `probability` and `variance` give the weights, zero index and normalized moments. `bernsteinApproximation`, its pointwise and endpoint identities, and `bernsteinApproximation_uniform` give the original finite sum and the convex-gauge near/far argument. |
+| [Unit interval](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UnitInterval.lean#L538-L558) and [polynomial comap](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/Polynomial.lean#L172-L207) | `iccHomeoI` and its evaluation formulas determine both affine substitutions. `polynomialFunctions.comap_compRightAlgHom_iccHomeoI` identifies the same polynomial subalgebra. |
+| [Algebra closure](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Algebra.lean#L630-L645) and [interval Weierstrass](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/Weierstrass.lean#L35-L86) | `Subalgebra.topologicalClosure_comap_homeomorph` transports the unit-interval result. `polynomialFunctions_closure_eq_top'`, `polynomialFunctions_closure_eq_top` and `continuousMap_mem_polynomialFunctions_closure` give the original closure and membership for all endpoint orders. |
+| [Stone consumer](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean#L64-L122) | Inherited `attachBound` and polynomial evaluation. `comp_attachBound_mem_closure` consumes interval membership at line 100, and `abs_mem_subalgebra_closure` supplies the pointwise absolute value. |
+
+The error formulas, degree budgets and deletion examples are textbook proofs. Local R3 records proof-body reading. [Source ledger](../sources/SOURCES.md#chapter-14-bernstein-polynomials-and-interval-weierstrass)
 
 ### Chapter 14 continuous functions dense in $L^2$
 

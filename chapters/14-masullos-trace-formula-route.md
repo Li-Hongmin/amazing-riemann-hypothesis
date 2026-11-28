@@ -1074,7 +1074,7 @@ norm-square construction in the pinned realification lemma.
 Let $B$ now be any unital point-separating real subalgebra and set
 $D=\overline B$ for the sup norm. Continuity of the algebra operations
 makes $D$ a closed real subalgebra. For $u\in D$, its range lies
-in $[-\|u\|_\infty,\|u\|_\infty]$. By ordinary interval Weierstrass,
+in $[-\|u\|_\infty,\|u\|_\infty]$. By [interval Weierstrass](#144221-bernstein-polynomials-and-interval-weierstrass-approximation),
 for any $\eta>0$ there is a real polynomial $p$ uniformly within
 $\eta$ of $|t|$ on that interval. The zero-norm case gives $|u|=0$
 directly. Substituting $u$ into $p$ gives $p(u)\in D$ using constants
@@ -1147,7 +1147,7 @@ manifest. The archive bundle SHA-256 is
 | [`StoneWeierstrass.lean:165–279`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean#L165-L279) | `sublattice_closure_eq_top` uses two finite subcovers. `subalgebra_topologicalClosure_eq_top_of_separatesPoints` applies it to the closed real algebra. | Read here |
 | [`StoneWeierstrass.lean:369–437`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean#L369-L437) | `Subalgebra.SeparatesPoints.rclike_to_real` uses the shifted norm square. `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints` transports the real closure through the inclusion and recombines the two parts over an `RCLike` scalar field. | Read here |
 | [`Mathlib/Analysis/Fourier/AddCircle.lean:199–269`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/AddCircle.lean#L199-L269) | The character star algebra, its equality with the span, separation by `fourier 1`, the actual complex Stone–Weierstrass call, and transfer of the dense span into $L^p$. | Inherited from §14.4.2.1 |
-| [`Mathlib/Topology/ContinuousMap/Weierstrass.lean:83–86`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/Weierstrass.lean#L83-L86) | `continuousMap_mem_polynomialFunctions_closure` and its interval Weierstrass supply. The algebraic strong-separation helper, submodule closure-map lemmas and general measure and Hilbert machinery are library inputs as well. | Retained inputs [Lean] |
+| [`Mathlib/Topology/ContinuousMap/Weierstrass.lean:83–86`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/Weierstrass.lean#L83-L86) | `continuousMap_mem_polynomialFunctions_closure` and its interval Weierstrass supply, read in [§14.4.2.2.1](#144221-bernstein-polynomials-and-interval-weierstrass-approximation). | [Lean, read] |
 
 For the connection to Poisson, use the
 [preceding $L^2$ and pointwise consumer](#14421-fourier-completeness-on-the-circle-and-pointwise-reconstruction).
@@ -1165,6 +1165,292 @@ representative. The measure-density proof is read in
 [§14.4.2.3](#14423-continuous-functions-are-dense-in-l2-of-the-circle); the
 Hilbert-expansion proof remains a named input [Lean]. The real-strip trace application
 retains its [Open] status.
+
+##### 14.4.2.2.1 Bernstein polynomials and interval Weierstrass approximation
+
+**Motivation.** To take the pointwise absolute value of a function in a
+uniformly closed real algebra, it suffices to approximate $|t|$ by real
+polynomials on an interval containing the function's range. The interval
+theorem supplies the approximation used in the [circle Stone–Weierstrass proof](#14422-stoneweierstrass-for-the-circle-character-algebra).
+Bernstein's construction makes the polynomials directly from the values of
+the target function on a grid. The same weighted average gives a degree
+bound even when the target has a corner.
+
+**First examples.** At degree one the two weights are $1-x$ and $x$, so
+the approximant joins the endpoint values by a straight line. For $f(x)=x^2$
+this gives $x$ and the largest error is $1/4$. For $g(x)=|x-1/2|$ it gives
+the constant $1/2$. At degree two the weights are $(1-x)^2$, $2x(1-x)$
+and $x^2$. The corner function takes the values $1/2,0,1/2$ on the
+three grid points, so its approximant is $1/2-x+x^2$ and has value
+$1/4$ at the corner. We will derive the errors at every degree.
+
+**Definition.** Write $I=[0,1]$. For $n\ge0$ and $0\le k\le n$, set
+$$
+ b_{n,k}(x)=\binom nk x^k(1-x)^{n-k},
+ \qquad z_{n,k}=\begin{cases} k/n,&n\ge1,\\0,&n=0.\end{cases}
+$$
+For $f\in C(I,\mathbb R)$ the Bernstein polynomial and its restriction
+to $I$ are both denoted by
+$$
+ B_nf(x)=\sum_{k=0}^{n} f(z_{n,k})\,b_{n,k}(x).
+$$
+The coefficients $f(z_{n,k})$ are constants, so the expression is a
+polynomial of degree at most $n$. The factors with exponent zero are
+$1$, including at an endpoint. The pinned `bernstein.z` uses totalized
+real division, which gives $0/0=0$ in the sole index at $n=0$. Thus
+$B_0f$ is the constant $f(0)$. At $x=0$ only $k=0$ survives, so
+$B_nf(0)=f(0)$ for every $n$. At $x=1$ only $k=n$ survives, giving
+$B_nf(1)=f(1)$ for $n\ge1$. At $n=0$ the value there is still $f(0)$.
+[Lean, read] [Weights, nodes and evaluations](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Bernstein.lean#L60-L167)
+
+**Lemma (mass, mean and variance).** For $x\in I$ the weights are
+nonnegative and sum to one. For $n\ge1$,
+$$
+ \sum_{k=0}^n z_{n,k}b_{n,k}(x)=x,\qquad
+ \sum_{k=0}^n (x-z_{n,k})^2 b_{n,k}(x)=\frac{x(1-x)}{n}.
+$$
+
+**Proof.** On $I$ the factors $x$ and $1-x$ are nonnegative. The
+binomial theorem gives $\sum b_{n,k}(x)=(x+1-x)^n=1$, including
+$n=0$. For the two moments, begin with the identity in independent
+variables $u,v$,
+$$
+ (u+v)^n=\sum_{k=0}^n\binom nk u^k v^{n-k}.
+$$
+Differentiate in $u$ before substituting $u=x$, $v=1-x$. Multiply
+the first derivative by $u$ and the second by $u^2$ to obtain
+$$
+ \sum_{k=0}^n k b_{n,k}(x)=nx,\qquad
+ \sum_{k=0}^n k(k-1)b_{n,k}(x)=n(n-1)x^2.
+$$
+The first identity at $n=0$ has two zero sides. In the second
+identity both sides vanish for $n=0,1$, so evaluating the second
+derivative never requires a negative power. Dividing the first
+identity by $n>0$ gives the mean. Since $k^2=k(k-1)+k$,
+$$
+ \sum_{k=0}^n (nx-k)^2 b_{n,k}(x)
+ = n^2x^2-2nx(nx)+n(n-1)x^2+nx=nx(1-x).
+$$
+Divide by $n^2$ to obtain the normalized variance. In the formal
+proof the center-square identity holds first as a polynomial identity
+over a commutative ring. Its evaluation and division by $n^2$ are
+separate steps in `bernstein.variance`. [Lean, read]
+[Polynomial identities](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Polynomial/Bernstein.lean#L273-L390) · [Normalized variance](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Bernstein.lean#L105-L124)
+
+**Theorem (uniform Bernstein approximation).** For every $f\in C(I,\mathbb R)$,
+$B_nf$ converges uniformly to $f$. More explicitly, let
+$C_f=\max_{x,y\in I}|f(y)-f(x)|$ and
+$\omega_f(\delta)=\sup\{|f(y)-f(x)|:x,y\in I,\ |x-y|<\delta\}$
+for $\delta>0$. For every $n\ge1$ and every $\delta>0$,
+$$
+ |B_nf(x)-f(x)|\le
+ \omega_f(\delta)+\frac{C_f x(1-x)}{n\delta^2}\quad(x\in I).
+$$
+For any $\varepsilon>0$, choose $\delta>0$ so that
+$|x-y|<\delta$ implies $|f(y)-f(x)|<\varepsilon/2$. Every integer
+$n\ge1$ with $n>2C_f/(\varepsilon\delta^2)$ then has
+$\|B_nf-f\|_\infty<\varepsilon$.
+
+**Proof.** Compactness of $I\times I$ makes $C_f$ finite and compactness
+of $I$ makes $f$ uniformly continuous. The mass identity rewrites the
+error as $\sum_{k=0}^n b_{n,k}(x)(f(z_{n,k})-f(x))$. The triangle
+inequality and nonnegativity put its absolute value below the sum of
+the individual weighted absolute differences. Split the indices into
+$S=\{k:|z_{n,k}-x|<\delta\}$ and its complement. On $S$, bound the
+differences by $\omega_f(\delta)$ and enlarge the sum of weights to
+one. On the complement each difference is at most $C_f$ and
+$1\le (x-z_{n,k})^2/\delta^2$. Its contribution is bounded by
+$$
+ C_f\sum_{k\notin S}b_{n,k}(x)
+ \le \frac{C_f}{\delta^2}\sum_{k\notin S}(x-z_{n,k})^2 b_{n,k}(x)
+ \le \frac{C_f}{\delta^2}\sum_{k=0}^n(x-z_{n,k})^2 b_{n,k}(x)
+ =\frac{C_f x(1-x)}{n\delta^2}.
+$$
+The near sum is at most $\varepsilon/2$ and the last expression
+is uniformly at most $C_f/(n\delta^2)<\varepsilon/2$ for the stated
+choice of $n$. This proves the strict norm bound, since both upper
+bounds are independent of $x$.
+
+**How the estimate appears in Lean.** The pinned
+`bernsteinApproximation_uniform` treats a real locally convex
+topological vector space $E$ with its continuous addition and scalar
+multiplication. For a convex zero-neighborhood $U$, its gauge
+$\gamma_U(v)$ is the infimum of positive $r$ with $v\in rU$.
+Lines 182–197 reduce convergence to eventually having
+$\gamma_U(B_nf(x)-f(x))<1$ at every $x$. For $E=\mathbb R$ take
+$U=(-\varepsilon,\varepsilon)$, so $\gamma_U(v)=|v|/\varepsilon$.
+Lines 198–217 bound the gauge differences on the compact product,
+use uniform continuity at gauge threshold $1/2$, then choose $n\ne0$
+with $C/(\delta^2 n)<1/2$, where in this specialization $C=C_f/\varepsilon$.
+Lines 220–234 use mass one, gauge subadditivity and positive
+homogeneity before splitting the sum. Lines 235–246 enlarge the near
+sum of weights to one. Lines 247–270 insert the square divided by
+$\delta^2$ on the complement, enlarge to the full variance sum, then
+use $x\le1$ and $1-x\le1$. This is the bound used for convergence in
+the source. The sharper $x(1-x)\le1/4$ follows by completing the
+square and will be useful for the examples. [Lean, read]
+[Pinned convergence proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Bernstein.lean#L182-L270)
+
+**Theorem (closed-interval Weierstrass).** For all real $a,b$ the
+subalgebra of real polynomial restrictions to $[a,b]$ has closure
+$C([a,b],\mathbb R)$ in the uniform norm. Thus for every
+$f\in C([a,b],\mathbb R)$ and every $\varepsilon>0$ there is a
+real polynomial $p$ with $\|p|_{[a,b]}-f\|_\infty<\varepsilon$.
+
+**Proof.** For $I$, every $B_nf$ belongs to `polynomialFunctions I`:
+each summand is the restriction of the Bernstein polynomial
+multiplied by the constant polynomial $f(z_{n,k})$. The uniform limit
+therefore lies in the closure. This is `polynomialFunctions_closure_eq_top'`.
+
+For $a<b$ let $d=b-a$. The normalization `iccHomeoI` is
+$\phi(t)=(t-a)/d$ and its inverse is $\psi(x)=dx+a$. The inequalities
+$0\le t-a\le d$ on $[a,b]$ and $a\le dx+a\le b$ on $I$ show the
+maps take values in the claimed intervals. The two affine formulas
+compose to the identity. The source uses $Wf=f\circ\psi$ with inverse
+$F\mapsto F\circ\phi$. Each preserves the uniform norm by surjectivity
+of the corresponding affine map, and $W$ preserves the algebra
+operations. If $f$ is a restriction of a polynomial $p$, then $Wf$
+is a restriction of $p\circ\psi$. Conversely if $Wf=q|_I$ for a
+polynomial $q$, then $f=(q\circ\phi)|_{[a,b]}$. That is the
+polynomial-subalgebra comap equality. Taking inverse images by $W$
+commutes with closure: every neighborhood of $f$ maps to a neighborhood
+of $Wf$, and conversely, so intersection with a subalgebra is
+equivalent to intersection with its inverse image. Applying this to
+the unit-interval closure gives the claimed interval closure. The
+transport carries the actual approximants to
+$$
+ P_n(t)=\sum_{k=0}^n f(a+d z_{n,k})\,b_{n,k}\bigl(\phi(t)\bigr),
+ \qquad \|P_n-f\|_{\infty,[a,b]}=\|B_n(Wf)-Wf\|_{\infty,I}.
+$$
+In particular $P_0=f(a)$, $P_n(a)=f(a)$ for every $n$, and
+$P_n(b)=f(b)$ for $n\ge1$.
+
+For $a=b$ the constant polynomial $f(a)$ agrees everywhere on the
+singleton. For $b<a$ the domain is empty, so all restrictions and
+the sole continuous function agree. The source handles these two
+possibilities by its subsingleton branch for $b\le a$.
+`continuousMap_mem_polynomialFunctions_closure` rewrites the closure
+to the top subalgebra by `polynomialFunctions_closure_eq_top` and
+concludes membership. [Lean, read]
+[Closure and membership](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/Weierstrass.lean#L35-L86) · [Affine map](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UnitInterval.lean#L543-L557) · [Polynomial comap](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/Polynomial.lean#L172-L207)
+
+**Explicit error theorem.** For $n\ge1$, the quadratic and the corner
+have the following uniform errors:
+$$
+ B_n(x\mapsto x^2)(x)=x^2+\frac{x(1-x)}n,\qquad
+ \|B_n(x\mapsto x^2)-(x\mapsto x^2)\|_\infty=\frac1{4n}.
+$$
+For $g(x)=|x-1/2|$ and $m=\lfloor n/2\rfloor$,
+$$
+ 0\le B_ng(x)-g(x)\le \sqrt{\frac{x(1-x)}{n}},
+ \qquad
+ \|B_ng-g\|_\infty=2^{-n}\binom{n-1}{m}\le\frac1{2\sqrt n}.
+$$
+To obtain error strictly below $\varepsilon>0$, a sufficient degree
+for the quadratic is $\lfloor 1/(4\varepsilon)\rfloor+1$.
+For the corner a sufficient degree is
+$\lfloor 1/(4\varepsilon^2)\rfloor+1$. At degree zero the two
+approximants are respectively $0$ and $1/2$, with uniform errors
+$1$ and $1/2$.
+
+**Proof for the quadratic.** Inserting the sampled squares in the
+original sum and using the two unnormalized moments gives
+$$
+ B_n(x\mapsto x^2)(x)
+ =\frac{1}{n^2}\sum_{k=0}^n [k(k-1)+k]b_{n,k}(x)
+ =\frac{n(n-1)x^2+nx}{n^2}
+ =x^2+\frac{x(1-x)}{n}.
+$$
+The difference is nonnegative and $x(1-x)=1/4-(x-1/2)^2$ attains
+its maximum at $1/2$. The degree-zero error follows from $f(0)=0$
+and $f(1)=1$.
+
+**Proof for the corner.** The mean identity and the triangle inequality
+give $g(x)\le\sum b_{n,k}(x)g(z_{n,k})=B_ng(x)$. The reverse triangle
+inequality bounds $|g(z_{n,k})-g(x)|$ by $|z_{n,k}-x|$. Cauchy–Schwarz
+for the finite weighted sum gives
+$$
+ B_ng(x)-g(x)
+ \le \sum_{k=0}^n b_{n,k}(x)|z_{n,k}-x|
+ \le \sqrt{\sum_{k=0}^n b_{n,k}(x)}\,
+      \sqrt{\sum_{k=0}^n b_{n,k}(x)(z_{n,k}-x)^2}
+ =\sqrt{x(1-x)/n}.
+$$
+For the exact maximum write $s_+=\max(s,0)$ and use
+$|s|=-s+2s_+$. On $[0,1/2]$, the affine part $1/2-x$ is reproduced
+by the mass and mean, so the error is
+$2\sum_{k=0}^n b_{n,k}(x)(k/n-1/2)_+$. This sum is nondecreasing in
+$x$. Indeed, differentiation gives
+$b'_{n,k}=n(b_{n-1,k-1}-b_{n-1,k})$, with weights outside the index
+range taken as zero. This follows by the product rule and
+$k\binom nk=n\binom{n-1}{k-1}$ and
+$(n-k)\binom nk=n\binom{n-1}{k}$. The derivative of the sum is
+$n\sum_{j=0}^{n-1} b_{n-1,j}(x)(c_{j+1}-c_j)$ with
+$c_j=(j/n-1/2)_+$, so it is nonnegative. The symmetry
+$b_{n,k}(1-x)=b_{n,n-k}(x)$ and the symmetry of the samples
+give the same error at $x$ and $1-x$. Thus it attains its maximum
+at $1/2$. Evaluating there makes every weight $2^{-n}\binom nk$.
+The positive-part formula yields
+$$
+ B_ng(1/2)=2^{-n}\sum_{k=m+1}^n \frac{2k-n}{n}\binom nk
+ =2^{-n}\sum_{k=m+1}^n
+   \left(\binom{n-1}{k-1}-\binom{n-1}{k}\right)
+ =2^{-n}\binom{n-1}{m}.
+$$
+The same binomial identities justify the middle equality and the
+last sum telescopes. The sufficient degrees follow by making the
+two upper bounds strictly less than $\varepsilon$. At $n=0$ the
+constant $1/2$ has its largest error at the corner. [Expository]
+
+**What the hypotheses do.** On the compact interval $I$, the step
+$f(x)=\mathbf 1_{[1/2,1]}(x)$ has uniform distance exactly $1/2$
+from the real polynomials. If a polynomial has uniform error $E$,
+its continuity and the left-hand limit force $|p(1/2)|\le E$, while
+the value at $1/2$ forces $|p(1/2)-1|\le E$. Hence $E\ge1/2$, and the
+constant $1/2$ attains the bound. If compactness is dropped, the
+continuous bounded function $f(x)=\sin(1/x)$ on $(0,1)$ has uniform
+distance exactly $1$ from the polynomials. The points with reciprocals
+$\pi/2+2\pi j$ and $3\pi/2+2\pi j$ tend to zero and give values
+$1$ and $-1$. Every polynomial tends to $p(0)$ on both sequences,
+so its error is at least
+$\max(|p(0)-1|,|p(0)+1|)\ge1$. The zero polynomial attains $1$.
+[Expository]
+
+**Return to the absolute-value closure.** Let $X$ be compact,
+$A\subset C(X,\mathbb R)$ a unital real subalgebra, and $u\in A$.
+The source uses $M=\|u\|_\infty$ and
+`attachBound` to regard the same function as
+$\widetilde u:X\to[-M,M]$. For $M>0$ the normalized coordinate is
+$x=(t+M)/(2M)$ and $|t|=2M g(x)$. Thus the polynomials
+$$
+ Q_n(t)=2M B_ng\bigl((t+M)/(2M)\bigr)
+$$
+have uniform error at most $M/\sqrt n$ on $[-M,M]$ for $n\ge1$.
+Given $\eta>0$, $\lfloor M^2/\eta^2\rfloor+1$ suffices for strict
+error below $\eta$. For $M=0$ the zero polynomial agrees on the
+singleton. Pullback along $\widetilde u$ can only decrease the
+sup norm of the error, and $Q_n\circ\widetilde u$ belongs to $A$
+by polynomial evaluation at $u$. More generally the actual
+`comp_attachBound_mem_closure` calls
+`continuousMap_mem_polynomialFunctions_closure` on any real
+continuous function $p$ on $[-M,M]$ and uses continuity of
+right composition to carry its closure membership to $A$.
+`abs_mem_subalgebra_closure` instantiates that call with $p(t)=|t|$,
+giving $|u|\in\overline A$. The [Stone–Weierstrass argument](#14422-stoneweierstrass-for-the-circle-character-algebra)
+uses this for $u-v$ in the extrema formulas. It applies the same
+statement to the closed algebra when the functions already belong
+to $\overline A$. [Lean, read]
+[Actual consumer](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean#L64-L160)
+
+**Classical sources.** Bernstein's note gives the same grid polynomial
+for a continuous function on $[0,1]$, splits the payoff into nearby and
+distant samples and obtains a uniform tail by Bernoulli's theorem.
+The pinned proof cites Beals, §7D, for the variance-based route.
+The explicit calculations use the same grid polynomials. For the
+subsequent consumers, see [the circle density proof](#14423-continuous-functions-are-dense-in-l2-of-the-circle),
+[the Urysohn construction](#14424-urysohn-cutoffs-with-finite-measure)
+and [the Hilbert expansion](01-statement-and-fidelity.md#1228-hilbert-expansion-and-the-norm-behind-poisson-summation).
+[Bernstein, pp. 1–2](https://nonagon.org/ExLibris/sites/default/files/pdf/Bernstein-1912.pdf) · [Source ledger](../sources/SOURCES.md#chapter-14-bernstein-polynomials-and-interval-weierstrass)
 
 #### 14.4.2.3 Continuous functions are dense in $L^2$ of the circle
 
