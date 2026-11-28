@@ -2493,3 +2493,9 @@ Classical inputs are the complete DVR extension and norm comparison in Andrew V.
 - [Community] A. A. Polipponen and the LUMI project document the wider P8 chain at their stated scope. [LUMI](https://github.com/aapolipponen/rh-lean-check-lumi/blob/c6d0e2bc06/docs/04-chain-and-one-half.md#L142-L156)
 - [Expository] Hongmin Li with AI assistance supplies the representative-change calculation, all-order reconstruction and worked phase and normalization controls. [Section](chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments)
 - [Open] Independent mathematical review and kernel replay of this increment.
+
+### Chapter 2 §2.3.2.7.10 — Increasing observations in $L^2$
+
+- **Classical sources.** Rogers and Williams and Williams give the scalar probability-space upward theorem. The source record specifies the versions and proof scopes. [Sources](sources/SOURCES.md#ch02-l2-increasing-observations-sources)
+- **Mathlib community.** Anatole Dedecker introduced both convergence proofs in mathlib3 #15807. Pol_tta ported them in #4393. The starProjection migration and subsequent file split are recorded in #26877 and #27851. Kexing Ying supplied the finite-measure MemLp comparison used with the previously credited projection and conditional expectation implementations. [Original introduction](https://github.com/leanprover-community/mathlib/pull/15807) · [Lean 4 port](https://github.com/leanprover-community/mathlib4/pull/4393) · [Projection migration](https://github.com/leanprover-community/mathlib4/pull/26877) · [File split](https://github.com/leanprover-community/mathlib4/pull/27851)
+- **Textbook contribution.** Hongmin Li with Codex gives the indicator and simple-function argument for the terminal subspace, the energy proof, worked examples and scope checks. [§2.3.2.7.10](chapters/02-functional-equations-and-primitive-characters.md#l2-increasing-observations)

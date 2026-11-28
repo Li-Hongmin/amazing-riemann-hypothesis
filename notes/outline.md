@@ -796,3 +796,5 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 **Chapter 15, §15.4.3.15.** Compare norm order, the extending absolute value and the Haar modulus over a finite local extension. Read the quadratic wrappers and their direct consumers and use the same two quadratic fields for ball images and half-density weights. [Subsection](../chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus)
 
 **Chapter 8 [§8.4.35](../chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments).** Finite coset projection, companion-lattice translation, all-order jets and the exact p-power table loss. Local R3 covers the named production body and direct consumers.
+
+**Chapter 2, [§2.3.2.7.10](../chapters/02-functional-equations-and-primitive-characters.md#l2-increasing-observations).** The increasing observation subspaces have dense union in the terminal observed $L^2$ space by indicator and simple-function approximation. Projection energy gives the classical norm limit for a fixed Hilbert-valued input on a finite measure space.
