@@ -261,6 +261,20 @@ Kinds: `proof` · `formalization` · `compilation/kernel check` · `review` · `
 - **Floris van Doorn** — Mathlib’s product measure and Bochner Fubini (`Measure.prod`, `measure_ae_null_of_prod_null`, `integrable_prod_iff`, `integral_prod`, `setIntegral_prod`), used at the planar theorem’s only Fubini step (Chapter 3, §3.4.1). Also the convolution file (`posConvolution`, `integral_posConvolution`, `Integrable.convolution_integrand`) beneath the Beta–Gamma identity (Chapter 2, §2.3.2.2). [Convolution](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Convolution.lean#L944-L998) [Product measure](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Prod.lean#L71-L781) · [Fubini](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/Prod.lean#L126-L512)
 
 - **Zhouhang Zhou, Yury Kudryashov and Heather Macbeth** — Mathlib’s simple-function approximation and the $L^1$ induction principle (`SimpleFunc.approxOn`, `MemLp.induction`, `Integrable.induction`), the approximation step behind both identifications in Chapter 3, §3.4.1. [Induction principle](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Function/SimpleFuncDenseLp.lean#L805-L932) · [Approximating sequence](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Function/SimpleFuncDense.lean#L55-L125)
+
+**Chapter 10 quotient length.** Levent Alpöge with Claude supplies the equal-rank
+DVR producer and its wrappers in A2. H. J. Stephen Smith supplied the classical integral matrix
+reduction, and Jean-Pierre Serre's *Local Fields* (Ch. I, §5, Lemma 3) the determinant formula
+for nonsingular maps over a principal ideal domain. The pinned Mathlib files credit Anne Baanen
+and Xavier Roblot for the PID and cyclic quotient files, Raphael Douglas Giles for the order
+comparison, Kevin Buzzard for the DVR file, Andrew Yang for the length file, and Johannes Hölzl,
+Patrick Massot, Casper Putz and Anne Baanen for the determinant comparison and matrix kernel
+files. The matrix determinant file credits Kenny Lau, Chris Hughes and Anne Baanen. The absolute
+ideal norm comparison is from the file credited to Anne Baanen and Alex J. Best. Hongmin Li with
+AI assistance gives the textbook proof, two hand calculations, the single-prime and non-domain
+counterexamples, and the reading of the consumer's `toNat` convention. [Subsection](chapters/10-congruence-modules-to-sha.md#104721-quotient-length-and-determinant-valuation-over-a-dvr)
+· [Source ledger](sources/SOURCES.md#chapter-10-quotient-length-and-determinant-valuation)
+
 **Chapter 10 tame inertia witness.** Levent Alpöge with Claude supplies the archive proof by compact powers and the call in the all-powers assembly. Mathlib contributors supply compact Krull topology, finite open quotients, Cauchy’s theorem and the root-of-unity product. J. S. Milne and Andrew Sutherland provide the classical cyclotomic and local ramification references. Hongmin Li with AI assistance wrote the English exposition and computed the cyclotomic examples and local deletion control. [Sources](sources/SOURCES.md#chapter-10-a-tame-inertia-witness-for-the-auxiliary-primes)
 
 **Chapter 10 auxiliary primes.** Alpöge and Claude supply the two-batch selection and the cocycle conjugacy argument in the pinned archive. Andrew V. Sutherland supplies the qualitative Chebotarev reference. [Source ledger](sources/SOURCES.md#chapter-10-10413-auxiliary-prime-selection)
