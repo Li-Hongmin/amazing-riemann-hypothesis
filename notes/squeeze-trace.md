@@ -5,14 +5,16 @@ Legend: **[read]** means I read the source at the cited lines. **[inferred]** me
 
 ## 0. Summary verdict
 
+See [§16.6.5](../chapters/16-open-problems-and-what-remains.md#1665-which-pairing-reaches-the-divisor-bounds) for the later source reading of the witness and its consumers.
+
 | Inequality | Where it is stated | Where it is discharged | Verdict |
 |---|---|---|---|
-| (L) lower: `htMap(Bk u) ≤ div.h u` (only when `Bk u ≠ 0`) | `src/Formalism/LocalToGlobal/Divisibility/RecBridge.lean:128-131` (`WordFacts`); `src/Formalism/SharpRestriction/GlobalTheoremInputs.lean:81-82` (`LinkDIV_at`) | `src/Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:193-207` (`divClausesR_of`, clause 2) through `src/Formalism/LocalToGlobal/Divisibility/RecBridge.lean:161-170` | **Substantive in form, and not rfl.** It is a sum over places of log operator-norm bounds along a column chain (`height_chain_atR`), together with an eigenvalue input `eig6`. **Conditional caveat:** the statement is guarded by `Bk u ≠ 0`. If `Bk u = 0`, the proof is a trivial constant witness (lines 196-201). |
-| (U) upper: `muDual + div.h u − Fo ≤ MAIN u + error` | `src/Formalism/LocalToGlobal/Divisibility/RecBridge.lean:132-133`; `src/Formalism/SharpRestriction/GlobalTheoremInputs.lean:83-85` | `src/Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:208-245` (clause 3), then `src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean:131-` (`RecNums.divIneq`), then `src/Formalism/LocalToGlobal/Divisibility/RecBridge.lean:261-` (`rhs_le_record`) | **Substantive in form, and not rfl.** It combines a μ bound (`boundsMu`), a passage inequality, `L3main`, and a long numeric record inequality (`divIneqRecord`). The two sides are different expressions: `R.hu` against `R.rhs`. |
+| (L) lower: guarded map height | `RecBridge.lean:128–133` | `ConstantGeTwentyEight.lean:193–209` and `RecBridge.lean:149–151,201–202` | [Lean, read] The second pass supplies `bkOf`. For a zero word the envelope is constant and the height field is vacuous. For a nonzero word the column-chain estimate and `eig6` supply the field. The filtration proof uses it when the image is nonzero. |
+| (U) upper: slope plus height less the subtraction term | `RecBridge.lean:132–133` | `ConstantGeTwentyEight.lean:210–245` and `RecBridge.lean:261–290` | [Lean, read] The valuation and passage bounds and the record inequality apply in either branch. The window proof invokes this field through `DIV`. |
 
 On the claim that the squeeze "compares a quantity with itself and holds by reflexivity": I found no step where either inequality is closed by `rfl` or `le_rfl` on identical sides.
 
-The only definitional identification is `div.h u = hExpl6 …` (setDiv / `Fm.h_eq`). It is then matched against the record height through `hTie_of` (`src/Formalism/LocalToGlobal/Divisibility/RecBridge.lean:341-345`), which is a rewriting proof: `R.hu − meanLog κ = hExpl6`. This identification is real, and it does mean that `h` is not an independent geometric quantity. However, both inequalities still need their own proofs from separately supplied inputs (`DivInputs0R`). Whether those inputs are non-degenerate on the live route is the real open question (§4).
+The only definitional identification is `div.h u = hExpl6 …` (setDiv / `Fm.h_eq`). It is then matched against the record height through `hTie_of` (`src/Formalism/LocalToGlobal/Divisibility/RecBridge.lean:341-345`), which is a rewriting proof: `R.hu − meanLog κ = hExpl6`. This identification is real, and it does mean that `h` is not an independent geometric quantity. However, both inequalities still need their own proofs from separately supplied inputs (`DivInputs0R`). The later source reading identifies the pairing producer and leaves the per-word vanishing and full input provenance open (addendum).
 
 ## 1. Where `h = hExpl6` enters [read]
 
@@ -117,7 +119,9 @@ def rhs : ℝ :=
 
 So both inequalities are **consumed** (they are not dead code) on the route into `ChainTied`. **I did not verify** that `zeroFreeOn_of_tiedWin_cyc` actually uses the `DIV` / `FrameReal` components, as opposed to only carrying them along. I could not locate the `LChain.SizeData₂ Dd C Xpp` definition that bundles them [open].
 
-## 6. Open items
+## 6. Open items from the initial reading
+
+The addendum records the subsequent resolution and the remaining boundaries.
 
 1. Is `Bk u ≠ 0` ever established on the live route? If `Bk = 0`, (L) is vacuous.
 2. How does `geoCl anyGeometry` (and the `rfl`-copied lattices of Nielsen §6) reach `DivInputs0R` (`nP`, `nKcb`, `eig6`, `bi`, `biv`, `L3main`, …)? Are those inputs proved substantively or from copied data?
@@ -127,6 +131,9 @@ So both inequalities are **consumed** (they are not dead code) on the route into
 6. Harry Tong's reachability findings (`anyGeometry`, `divXFl`, `geoDegenerate`) show reachability, not that these inputs are used by (L) or (U). That link remains unproven by this trace.
 
 
-## Addendum (parent check)
+## Addendum. Second-pass witness and window use
 
-`exists_divStage` (`src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/ExistsDivStage.lean:334`) sets `Bk := fun _ => 0`, `h := fun _ => 0` (l. 347-348). `setDiv` overwrites `h` only. Live-route membership not yet checked.
+- [Lean, export graph] DeDeo's V8 main-theorem export, compressed SHA-256 `d5fad83247dd024e1a77d283aa766ac745432b7159dfffc11bb05996c46a89fb`, supplies the 19-declaration path in book commit `29544f0`. It reaches the preliminary stage. [V8](../sources/SOURCES.md#v8)
+- [Lean, read] `exists_lt_of_stage` passes the stage with zero `Bk` to `Pre2.Z₀`. `exists_divStage_of_pk` builds the later divisor stage with `bkOf` at line 92. The twist and point updates preserve that pairing. `DivisionPackageFace.hBk` identifies it with the column pairing used by `divClausesR_of`. The selected `BuRational` proof gives the criterion by evaluation of the period. [§16.6.5](../chapters/16-open-problems-and-what-remains.md#1665-which-pairing-reaches-the-divisor-bounds)
+- [Lean, read] The frame proof calls the guarded lower bound at `TheoremFSharp.lean:295` for a nonzero filtration image. For the zero image it uses bottom inclusion. `linkCore` packages the resulting `SlopeIneq` and the upper `DIV` estimate. The instantiated window inequality applies both at `LevelOfCongruence.lean:58,128`.
+- [Open] Which selected words have zero pairing, the full geometry and copied-lattice provenance of `DivInputs0R`, the deeper passage and alternate bridge suppliers outside the cited reading, and necessity in a different window argument.

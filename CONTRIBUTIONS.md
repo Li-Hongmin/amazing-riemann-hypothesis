@@ -1982,11 +1982,12 @@ editorial corrections. The rational checks cover the worked examples and finite 
 - **Classical source.** The example applies the Laplace transform’s translation identity to the difference operator. The criterion and the specific application are credited to A2 and Crossley’s G11, respectively.
 - **This book.** Crossley contributed the note after Theorem 3.6(1) in PR #1, merged 25 November. [§3.4.5](chapters/03-landau-window-criterion.md#345-the-landau-window-criterion-landau_window-lemmal-zerofree_of_rpow_window) · [G11](sources/SOURCES.md#g11)
 
-### Chapter 16, §§16.6.1–4 — Archive and export observations
+### Chapter 16, §§16.6.1–5 — Archive and export observations
 
-- **Formal proof.** Levent Alpöge with Claude supplied the A2 Lean declarations. Harry Tong supplied the community dependency audit. Simon DeDeo supplied the export used for the book's later path trace.
+- **Formal proof.** Levent Alpöge with Claude supplied the A2 Lean declarations.
+- **Community evidence.** Harry Tong supplied the compiled-dependency audit. Simon DeDeo supplied the V8 export used for the book's declaration path. [V8](sources/SOURCES.md#v8)
 - **Published source.** Jenny Lorraine Nielsen's v16 critique provides the geometric-vacuity and tautology claims. [E14](sources/SOURCES.md#e14)
-- **This book.** Hongmin Li with AI assistance checked the pinned declarations, explained the scope of the vacuity argument and traced the dependency route to the zero-`Bk` constructor. The transport of the witness to the use in `WordFacts` is marked open. [§16.6.4](chapters/16-open-problems-and-what-remains.md#1664-the-tautology-argument-of-the-final-version-paper-nielsen-89) · [V8](sources/SOURCES.md#v8)
+- **This book.** Hongmin Li with AI assistance checked the pinned declarations, explained the scope of the vacuity argument and traced the dependency route to the zero-`Bk` constructor. The book follows the replacement pairing into `WordFacts` and its consumers, with two scalar examples and a guard-deletion check. [§16.6.5](chapters/16-open-problems-and-what-remains.md#1665-which-pairing-reaches-the-divisor-bounds) [§16.6.4](chapters/16-open-problems-and-what-remains.md#1664-the-tautology-argument-of-the-final-version-paper-nielsen-89) · [V8](sources/SOURCES.md#v8)
 
 ### Chapter 16, §16.3.1 — Comparator completion
 
