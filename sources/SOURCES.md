@@ -6983,6 +6983,26 @@ Declaration-level introduction records for the compact theorem and Rayleigh esti
 
 [Lean, read] Local R3 for the stated producer slices. `LocalTateDualityK`, the finite-stage comparison in the divisible twist, finiteness, and compatible limit enter through their declared interfaces. The same-source preliminary review (11260852) was partial. It accepted the conditional equivalences and required the explicit divisible-coefficient detection and corrected side. [Paper] The classical precedent is Rubin, Proposition 1.4.3(c)(i)–(ii), with Milne's character–Kummer sign in Class Field Theory III §§3–4. [Rubin](https://wstein.org/people/rubin/book/hEulerSystems.pdf) · [Milne](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
 
+### Chapter 10 §10.4.7.14.1 Compatible detectors
+
+[Textbook](../chapters/10-congruence-modules-to-sha.md#1047141-from-finite-detectors-to-a-continuous-lattice-cocycle) · [Archive A2](#1-the-lean-archive-primary-source).
+
+A2 joined SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its Mathlib revision is `0df444a360eaa60ab8c11dca51a86af692955474` and its toolchain is `leanprover/lean4:v4.33.1`. IE denotes `lean/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/`.
+
+| Declaration | Source and use |
+|---|---|
+| `GlobalTheory.exists_compatible_seq_of_finite_nonempty` | IE/`ExistsCompatibleSeqOfFiniteNonempty.lean:7–24`. Its forwarder at `ExistsCompatibleSeqOfFiniteNonemptyStatement.lean:5–6` is used at `LatticeDualPairingCyclotomic.lean:155`. |
+| `nonempty_sections_of_finite_inverse_system` and the compact partial-section proof | `Mathlib/CategoryTheory/CofilteredSystem.lean:63–113`; `Mathlib/Topology/Category/TopCat/Limits/Konig.lean:65–138`; `Mathlib/CategoryTheory/Filtered/Basic.lean:755–816`. A point over a finite source diagram satisfies all its equations. The compact product yields a common section. |
+| `GlobalTheory.LimCocycle.eventually_smul_mem`, `isCompact_of_fg`, `limit_cocycle` | IE/`ExistsLimitCocycleOfCompatibleModPow.lean:13–21,23–51,57–220`. Compact scalar image, uniform shrinking, nested lattice cosets, separation and continuity. The forwarder at `ExistsLimitCocycleOfCompatibleModPowStatement.lean:11–12` is used at `LatticeDualPairingCyclotomic.lean:178`. |
+| Compactness operations | Pinned `Mathlib/Topology/Compactness/Compact.lean:111–126,318–329,340–347,405–424,464–468,1166–1184`. Compact images, closed directed intersections, uniform neighborhoods on a compact set, and products. |
+| `TateOrth.mem_BD_of_orthogonal` | IE/`LatticeDualPairingCyclotomic.lean:50–196`. The finite test at :124 already uses CobO in the divisible twist. Lines 155–178 choose and recover the cocycle. Lines 179–196 retain the test at offset depth $r$ by an explicit congruence. The forwarding call at IE/`LatticeDualCyclotomic.lean:39` feeds §14. |
+
+[Lean, read] Author-level local R3 covers those proof bodies and their displayed handoffs. [Lean] The compact scalar-image supply (`CoefficientRingIntegersCompactAdicPropertiesStatement.lean:9`), the torsion bound, finite lift, cocycle finiteness and finite Tate comparison of `14 remain named inputs. [Open] The arithmetic producer of `LocalTateDualityK§, Tate and period supplies beyond the named interfaces, kernel replay and compiled reachability have their separate prior scopes. [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+
+[Paper] The Stacks Project, Lemma 4.21.7, states the finite nonempty inverse-system theorem for cofiltered diagrams. Its proof uses a minimal subsystem, whose internal transitions are surjective by minimality. Section 10.96 opens with completion as the limit of module quotients over successive powers of the ideal. Consulted online on 2026-11-29. The HTML SHA-256 fingerprints are `56d6f0aed26ff9e3b61e7c34a25ae6062b1ba1e0186ae0680f4f2678b0c03e13` and `40fca6645499989bca51b8f81a66d2d6034575e81c3b94603487f072ff140e86`, respectively. [Tags 086J](https://stacks.math.columbia.edu/tag/086J) · [00M9](https://stacks.math.columbia.edu/tag/00M9)
+
+[Community] LUMI's Frontier K documents the auxiliary twist and frame and its separate static reachability work. The fixed report was retrieved on 2026-11-29 with SHA-256 `079e077183d6326403c3bde6cdc5b7155c5ac01e9a939f2ba8340f3c74beee0a`. [Frontier K ``1.2–1.8](https://raw.githubusercontent.com/aapolipponen/rh-lean-check-lumi/905943b8950179296a1ab29db5ebf03495e709f1/docs/reports/frontier-k-twist-and-frame.md)
+
 ### Chapter 10 §10.4.7.15 Descending a cyclotomic coboundary to finite coefficients
 
 [Textbook](../chapters/10-congruence-modules-to-sha.md#104715-descending-a-cyclotomic-coboundary-to-finite-coefficients) · [Archive A2](#1-the-lean-archive-primary-source).

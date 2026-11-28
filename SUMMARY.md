@@ -39,6 +39,7 @@
 <!-- Chapter 10 includes the DVR quotient-length formula in §10.4.7.2.1 (#104721-quotient-length-and-determinant-valuation-over-a-dvr). -->
 <!-- Chapter 10 includes the tame inertia witness in §10.4.7.3.1 (#104731-choosing-a-tame-inertia-witness-for-the-auxiliary-prime-construction). -->
 - [10. From congruence modules to Tate–Shafarevich groups](chapters/10-congruence-modules-to-sha.md)
+<!-- Chapter 10 includes §10.4.7.14.1 (#1047141-from-finite-detectors-to-a-continuous-lattice-cocycle) on compatible finite detectors and lattice recovery, linked from §10.4.7.14. -->
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->
 
