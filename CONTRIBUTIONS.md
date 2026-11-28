@@ -2377,6 +2377,12 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Levent Alpöge with Claude** supplied the formal spacing, row and density assembly proofs and their progression application in A2. [Archive record](sources/SOURCES.md#a2)
 - **Hongmin Li with Codex assistance** supplied the English proofs in §4.10.28, two worked models, the deletion counterexample and exact checks, and linked the proved assembly to the existing progression exposition. [§4.10.28](chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-spaced-zero-density)
 
+### Chapter 11 cyclic cup vanishing (§11.4.3.19)
+
+- **Levent Alpöge with Claude** supply `galCupClass_eq_zero_iff`, its separable-closure wrapper, the two coefficient models and the Kummer call in the pinned A2 archive. **Riccardo Brasca and Amelia Livingston** authored the pinned finite Hilbert 90 file used by the inflation proof. [Declaration record](sources/SOURCES.md#chapter-11-114319-cyclic-cup-products-and-the-norm-criterion)
+- **Jean-Pierre Serre**, **J. S. Milne**, **Philippe Gille** and **Tamás Szamuely** supply the classical sources for the norm criterion, inflation, and the cyclic algebra. **Aapo Lipponen and the LUMI contributors** provide navigation for the surrounding local class-formation material. [Classical sources](sources/SOURCES.md#chapter-11-114319-cyclic-cup-products-and-the-norm-criterion) · [Community record](sources/SOURCES.md#g1)
+- **Hongmin Li with AI assistance** supplies the textbook exposition, the two quadratic calculations and biquadratic comparison, and the producer-to-consumer map. The publication consumes the original local R3 manuscript and the same-source C1–C5 review. [Section](chapters/11-the-window-bound-vwin.md#114319-cyclic-cup-products-and-the-norm-criterion)
+
 ### Chapter 11 relative cyclotomic kernels and inertia
 
 - **Classical sources.** Bruce Ferrero and Lawrence C. Washington proved the vanishing theorem, and Warren Sinnott supplied the rational-function proof context. J. S. Milne's notes supply the classical cyclotomic integral basis and Galois ramification background. [Source ledger](sources/SOURCES.md#chapter-11-relative-cyclotomic-kernels-and-inertia)

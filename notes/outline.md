@@ -789,3 +789,5 @@ They link to dominated convergence and §§2.3.2.7.4–6 at the $L^1$ conclusion
 
 
 **Chapter 17, [§17.4.18.1](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174181-why-ideal-norm-is-a-covolume-ratio).** The Smith quotient count gives the integral inclusion determinant. Clearing denominators gives the rational fractional-ideal norm, and the same columns in mixed coordinates recover the ideal covolume and Minkowski threshold. The Gaussian and real quadratic computations use the full integer rings.
+
+Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-cup-products-and-the-norm-criterion) gives the continuous vanishing criterion over arbitrary fields, with two quadratic norm groups, the biquadratic comparison and the Kummer handoff.

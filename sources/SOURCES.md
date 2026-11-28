@@ -7325,6 +7325,55 @@ Author-level local R3 is inherited. Same-source first review established its fiv
 
 The signed identity is classical. Milne III Proposition 3.6 and Lemma 3.7, pp. 109–110, give the evaluation and its unramified normalization. Serre XI §3 Proposition 2 with the Appendix, XIII §4 Propositions 10 and 13, and XIV §1 Proposition 2, Corollary 1 and Proposition 3 give the pairing, norm transport, Frobenius and evaluation. [Milne v4.03](https://www.jmilne.org/math/CourseNotes/CFT.pdf) · [Serre](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Local.pdf)
 
+### Chapter 11 §11.4.3.19 Cyclic cup products and the norm criterion
+
+A2 is the Alpöge–Claude archive, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Lean toolchain `leanprover/lean4:v4.33.1` and Mathlib pin `0df444a360eaa60ab8c11dca51a86af692955474`. Paths start at `lean/src/GroundTheory/`. PC denotes `ProfiniteCohomology`, TC denotes `TateCohomology`, GC denotes `PC/GaloisCohomology` and LTD denotes `PC/LocalTateDuality`. R3 refers to proof-body reading for the named declarations. [Archive](https://math.mit.edu/~drew/grh/) · [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+
+#### New reading
+
+| A2 declaration or range | Scope of local R3 |
+|---|---|
+| `PC/CyclicCupBrauer.lean:17–72,76–86,92–124` | Inhomogeneous differential, locally constant coboundary test, open normal kernel and injection for the two scalar models of the units. |
+| `PC/CyclicCupBrauer.lean:126–197` | Full `galCupClass_eq_zero_iff` and the quotient group norm comparison, including the reverse passage from nonzero field element to invariant unit. |
+| `PC/CyclicCupProf.lean:124–143`, `PC/CyclicCupInflation.lean:14–65,73–105,115–123`, `PC/GaloisModules/FixedField.lean:48–80` | Character descent, finite cyclicity, invariants and the actual finite-to-continuous equality. The fixed field has finite dimension and is Galois, and the quotient acts by restriction. |
+| `PC/CyclicCup.lean:123–227,368–421,432–444,463–474` and `TC/TateLow.lean:33–37,57–61` | Normalization, sum of carries, explicit norm trivialization, telescoping recovery, generator with normalized character, singleton branch, norm image. |
+| `GC/Brauer.lean:15–54`, `GC/BrauerInflationDefs.lean:16–63`, `GC/BrauerInflation.lean:19–55,64–117,126–130,132–160,170–213` and `PC/Colimit.lean:44–107` | Relative Brauer inflation as restriction on groups and inclusion on units. Finite-layer transition naturality, injectivity by degree-one kernel vanishing and detection of zero at a later layer. |
+| `GC/IsZeroGroupCohomologyQuotientToInvariantsGalAdd.lean:79–125,131–156`, `GC/UnitsInflationCochainsFHomApply.lean:36–69,77–122` | Fixed-field unit transport, multiplicative Hilbert 90 wrappers and unit coefficient model for the second cohomology. |
+| `GC/Kummer.lean:114–120,196–238` and `LTD/InjectiveCohomologyMapKummerSeqOpenFTwo.lean:95–113,137–155` | Roots-of-unity inclusion and power map, short exactness over a separable closure, and the actual degree-two injectivity proof using the open-subgroup $H^1$ field of local class formation. |
+| `LTD/KummerCup.lean:156–172` | Explicit two-way transport of a locally constant coboundary by a topological group isomorphism and an action comparison. |
+
+#### Inherited results and exact consumers
+
+| Inherited input | Hypotheses, call and received grade |
+|---|---|
+| §11.4.3.18 C1–C5 and source map | For non-archimedean local $K$ and separable closure, positive cup sign, unramified arithmetic Frobenius, norm transport for every finite separable $E/K$, general finite-image Artin evaluation and its local norm kernel, real and original quartic comparisons in the stated scope. Same-source first audit `11260428` upholds the five mathematical claims C1–C5, including the Kummer comparison for $(n:K)\ne0$. Source line-reading and the inherited errata retain their original scope. Prior numerical PASS is separate. |
+| §11.4.3.18, `PC/CyclicCupGaloisDefs.lean:35–40,48–66`, `PC/CyclicCupProf.lean:51–122`, `PC/CyclicCup.lean:30–66,76–114` | Positive carry and degree-zero coefficient evaluation. Statements and proof bodies inherited and checked at the present call boundaries. |
+| §11.4.3.18, `PC/CyclicCupBrauer.lean:199–203`, `LTD/KummerCup.lean:80–101,193–252`, `LTD/Bockstein.lean:245–343`, `LTD/EqZeroOfForallCupPairingZmodMulEqZeroLeft.lean:68–115` | Re-read actual call at KummerCup :237, inclusion at :238, and equality of carry and integer Bockstein at :246–252. The two annihilator calls are :79 and :115. `PC/GlobalClassFormation/CupLocal.lean:55–76` uses the numerical theorem at :67 and the real sibling at :76. |
+| §11.4.3.17, `PC/LocalClassFormationAlt.lean:14–135,149–188,201–209`, `PC/LocalClassFormation/InvariantSplit.lean:122–176` and `InvariantRes.lean:192–220` | Finite fixed-field transport, open-subgroup $H^1=0$, local invariant bijectivity and restriction scaling. Use $H^1$ at `isZero_H1_open` :161–164, projected in :184–188. Same-source audit `11260051` supports C1–C3 within its partially established verdict. |
+| §§11.4.3.10–11.4.3.11 and named Mathlib suppliers | Finite Hilbert 90 and cyclic norm-index treatment inherit independent audit `11251045` C1–C4 (overall partial). The regular cyclic resolution and period two inherit same-source `11251239` in scope. The pinned Mathlib Hilbert 90 file by Riccardo Brasca and Amelia Livingston was fetched and checked again at lines 60–100, SHA-256 `9699e03e9c89b2736fa3931446bddf3685fbd60b4925bbdcd8c65699f7977387`. [Mathlib Hilbert90](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RepresentationTheory/Homological/GroupCohomology/Hilbert90.lean#L60-L100) |
+
+#### Named suppliers outside the new proof-body reading
+
+| Interface | Role and retained status |
+|---|---|
+| `TC/InfRes.lean:171–182`, `inflation_two_injective` and `range_inflation_two_eq_ker_restriction` | General degree-two inflation–restriction under vanishing of kernel $H^1$. The finite A2 units applications are read. The generic dimension-shifting chain stays at the supplied interface. The textbook gives the direct cochain proof of the injection. |
+| `PC/Factor.lean:63` `exists_openNormalSubgroup_factor_fin_of_isLocallyConstant` and `PC/FilteredHomology.lean:114` `exists_homologyMap_map_eq_zero_of_cocone` | Open normal factorization and finite transition kernel. Immediate use read in `Colimit.lean`. The textbook explains their relevant degree-one application by factoring a trivializing cochain. |
+| Mathlib `InfiniteGalois.fixingSubgroup_fixedField`, `AlgEquiv.restrictNormalHom_surjective`, `Algebra.norm_eq_prod_automorphisms` and `IsSepClosed.exists_pow_nat_eq` | Galois correspondence, extension of automorphisms, determinant norm comparison and separable power lifts. These remain library interfaces on the present route. |
+| `LTD/NormCharacters.lean:38,69` `eq_top_of_forall_exists_norm` and `exists_zmod_char_not_norm` | Norm detection and separation behind the two immediate annihilator uses. `EqZeroOfForallCupPairingZmodMulEqZeroLeft.lean:117` `isPerfectPairing_localInvRootsOfUnity` is beyond them. |
+| `PC/GlobalClassFormation/LocalInvariants.lean` and `CupDecomposition.lean` | Place-invariant loading and global assembly retain their earlier reading boundary. Complete local Tate duality, global Poitou–Tate and RH are outside the result. |
+
+#### Printed sources checked online
+
+- Jean-Pierre Serre, *Local Fields*, English first edition, GTM 67, 1979, softcover reprint, SHA-256 `cfda5836dfddf3c74b0ccb6e28c390e2559227b2a2160bafcd6946f101b869d4`. I §6, Proposition 17 and corollary, pp. 18–19, and III §5, Theorems 2–3, pp. 54–55 give the field inputs for the examples. X §1, Proposition 2, pp. 150–151 gives Hilbert 90, X §4, Proposition 6 and corollary, p. 156 give inflation/descent, and X §5, Proposition 9 and remark, pp. 158–159 compare the two Brauer models and identify the opposite-convention issue. XIV §1, Proposition 2, Corollary 1 and Proposition 3, pp. 204–205 distinguish arbitrary-field norm vanishing and numerical local evaluation. [Public scan](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Local.pdf)
+- J. S. Milne, *Class Field Theory* v4.03, 6 August 2020, SHA-256 `50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5`. II §1, Proposition 1.22, p. 67 and Example 1.36, p. 72 give Hilbert 90 and relative inflation. II §3, pp. 80–81 gives the cyclic calculation. III §3, Proposition 3.6 and Lemma 3.7, pp. 109–110 give the local sign and unramified rule. III §4, pp. 111–112 gives the comparison on prime-to-characteristic Kummer coefficients. [Author PDF](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+- Philippe Gille and Tamás Szamuely, *Central Simple Algebras and Galois Cohomology*, Cambridge Studies in Advanced Mathematics 101, 1st ed., 2006, SHA-256 `3697582f57a11547addeb8d5d63764d788b9d670e2bd76bd7401b9f3994f1e63`. §4.7, Proposition 4.7.3 and Corollaries 4.7.4–5, pp. 109–111 identify the cyclic class with the positive connecting cup and the norm criterion over an arbitrary field. [Public copy](https://www.math.ens.psl.eu/~benoist/refs/Gille-Szamuely.pdf)
+
+The references establish classical precedent. Reading the named A2 bodies, the unified textbook presentation and the original examples are the present book contribution.
+
+**Evidence.** The named production bodies retain author-level local R3 [Lean, read]. Supplied declarations retain their earlier interface readings [Lean]. Same-source review 11260910 found C1–C5 established within its stated scope. The 88 exact assertions are an inherited calculation record. The A2 kernel replay and independent review of this section remain pending. The LUMI guide supplies community navigation for the preceding local class-formation material [Community]. [Guide record](#g1)
+
+[Chapter 11 §11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-cup-products-and-the-norm-criterion)
+
 ### Chapter 9 compact-finite recovery
 
 **A2.** In §9.4.30, local author-level R3 covers the proof of compact-finite recovery, DS/DiscreteSeriesExistence/PropsKfin.lean:17–48,52–126,136–309, and the cutoff in DS/BochnerInequality/CasimirGapAtNoncompactWeight.lean:16–37,99–118. DS abbreviates src/ReciprocityTheory/ReductiveGroups/DiscreteSeries. The named layer estimate is in BochnerInequality/LayerBound.lean:18–53. In TensorRepresentations/, OccurrencePhiKEquivariant.lean:113 and TraceFormulaM.lean:130 apply the recovery to two different finite-dimensional images. CcARatioZero.lean:117–141 calls the occurrence and trace comparisons, and SandwichA.lean:169 exports the numerical ratio to FormalDegree/FdConsA.lean:128–141 and FdCons.lean:51. The joined archive SHA-256 is 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc. [A2 provenance](#a2)
