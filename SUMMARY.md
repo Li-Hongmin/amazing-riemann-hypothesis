@@ -65,6 +65,7 @@
 - [16. Open problems and what remains to be checked](chapters/16-open-problems-and-what-remains.md)
 <!-- Chapter 16 includes §16.6.5 (#1665-which-pairing-reaches-the-divisor-bounds) on the pairing used by the divisor bounds. -->
 - [18. Auditing `GlobalTheory.Published`: worked statement-fidelity case studies (`P18`)](chapters/18-auditing-the-published-layer-case-studies.md)
+<!-- Chapter 18 includes §18.3.29 (#18329-from-the-same-local-two-cocycle-to-the-normalized-invariant) on the normalized local invariant. -->
 
 <!-- Chapter 19 includes the general raw host bounds in §19.3.20 (#19320-root-discriminant-bounds-for-the-general-raw-host). -->
 <!-- Chapter 19 includes the inertia-to-different bridge in §19.3.21 (#19321-from-trivial-inertia-to-the-unit-relative-different). -->

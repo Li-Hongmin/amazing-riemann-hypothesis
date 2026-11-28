@@ -1736,6 +1736,12 @@ the exact uses of the representative in the Sylow and closed-subgroup arguments.
 - **This book.** Followed the actual suppliers of the model-field input. The new examples use the Gaussian field and a nonnormal cubic, and the counterexamples isolate the local matching and finite-sum conditions. [§18.3.28](chapters/18-auditing-the-published-layer-case-studies.md#18328-choosing-the-inputs-for-a-single-field)
 
 
+### Chapter 18 §18.3.29 — The local invariant comparison
+
+- **Levent Alpöge with Claude** supplied the A2 comparison, its uniformizer test and its transport on two-cocycle classes. [Pinned source ledger](sources/SOURCES.md#chapter-18-18329-the-local-invariant-comparison)
+- **J. S. Milne** documents the classical unramified Brauer invariant and the Tate–Poitou duality context. **Mathlib contributors** supply the pinned cyclotomic character identity and the algebra and topology infrastructure. **Aapo Lipponen and the LUMI contributors** supply the statement review of the enclosing interface. [Source ledger](sources/SOURCES.md#chapter-18-18329-the-local-invariant-comparison)
+- **Hongmin Li with AI assistance** reconstructs the signed calculation and the three consumer handoffs and works two finite cochain models over the earlier coefficient rings. This is an author-level local R3 reading. [§18.3.29](chapters/18-auditing-the-published-layer-case-studies.md#18329-from-the-same-local-two-cocycle-to-the-normalized-invariant)
+
 ### Root multisets and separable root counting (§5.3.1.12)
 
 - **Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker, Johan Commelin, Thomas Browning, Kenny Lau and Mathlib contributors** — The pinned polynomial file headers credit the root multiplicity and root multiset development and the split-product interface used in [§5.3.1.12](chapters/05-the-square-root-barrier-core-gm.md#53112-root-multisets-and-separable-root-counting). [Fixed Mathlib source map](sources/SOURCES.md#root-multisets-and-separable-root-counting-53112)
