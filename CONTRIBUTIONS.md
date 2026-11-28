@@ -1839,6 +1839,8 @@ the exact uses of the representative in the Sylow and closed-subgroup arguments.
 - **Hongmin Li with AI assistance.** The book explains the two fiber integrals, the algebraic tensor positivity argument and the fixed-layer splitting. It supplies the worked examples, counterexamples and consumer cross-references. The selected §11 and §13 claims passed same-source preliminary review. §12 is an author-level local reading. [Chapter text](chapters/07-chains-of-theta-lifts.md#74311-the-compact-integral-and-unitarisability-of-normalized-induction)
 
 
+**§7.4.3.12 completion supplement.** Casselman supplies the classical compact average and the admissible normalized induction comparison. Alpöge with Claude supply the algebraic forms, averaging and admissibility declarations and the complement consumers. Monica Omar supplies Mathlib's binary tensor formula. The earlier same-source review supplied the admissibility correction and the trivial-Levi example. Hongmin Li with AI assistance provides the classical Hilbert fixed-space proof, reuses the paired sign example, and works the two completion calculations. [Declaration credits](sources/SOURCES.md#chapter-7-smooth-vectors-in-the-hilbert-completion)
+
 ### Chapter 7 §§7.4.3.14–16 — Central eigenvalues and derivatives of parabolic products
 
 - **Bernstein, Bernstein–Zelevinsky, Zelevinsky and Jacquet.** The classical sources supply the derivative conventions, product filtration, irreducibility criteria and the binary irreducibility argument. Bernstein credits Jacquet's alternative restriction proof. The source ledger gives the pages and the normalization used in each case. [Classical references](sources/SOURCES.md#chapter-7-74316--the-highest-derivative-of-a-parabolic-product)
