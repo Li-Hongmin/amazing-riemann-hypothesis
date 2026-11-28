@@ -1148,6 +1148,13 @@ manifest. The archive bundle SHA-256 is
 | [`StoneWeierstrass.lean:369–437`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/StoneWeierstrass.lean#L369-L437) | `Subalgebra.SeparatesPoints.rclike_to_real` uses the shifted norm square. `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints` transports the real closure through the inclusion and recombines the two parts over an `RCLike` scalar field. | Read here |
 | [`Mathlib/Analysis/Fourier/AddCircle.lean:199–269`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/AddCircle.lean#L199-L269) | The character star algebra, its equality with the span, separation by `fourier 1`, the actual complex Stone–Weierstrass call, and transfer of the dense span into $L^p$. | Inherited from §14.4.2.1 |
 | [`Mathlib/Topology/ContinuousMap/Weierstrass.lean:83–86`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/ContinuousMap/Weierstrass.lean#L83-L86) | `continuousMap_mem_polynomialFunctions_closure` and its interval Weierstrass supply, read in [§14.4.2.2.1](#144221-bernstein-polynomials-and-interval-weierstrass-approximation). | [Lean, read] |
+| `StoneWeierstrass.lean:277–278,420–422` | The real lattice step uses `Subalgebra.SeparatesPoints.strongly` to interpolate two prescribed values. The complex step uses `Submodule.topologicalClosure_map`, `Submodule.map_comap_le` and `Submodule.topologicalClosure_mono` to send the real closure into the ambient closure. | Named inputs [Lean] |
+
+Bernstein supplies the interval polynomial membership used by
+`comp_attachBound_mem_closure` on the range of the same function.
+Pullback gives absolute value in the closure, and the absolute-value
+formulas give the two lattice operations. The two-cover argument and
+complexification use the separate named inputs in the table.
 
 For the connection to Poisson, use the
 [preceding $L^2$ and pointwise consumer](#14421-fourier-completeness-on-the-circle-and-pointwise-reconstruction).
@@ -1235,7 +1242,7 @@ Divide by $n^2$ to obtain the normalized variance. In the formal
 proof the center-square identity holds first as a polynomial identity
 over a commutative ring. Its evaluation and division by $n^2$ are
 separate steps in `bernstein.variance`. [Lean, read]
-[Polynomial identities](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Polynomial/Bernstein.lean#L273-L390) · [Normalized variance](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Bernstein.lean#L105-L124)
+[Polynomial identities](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Polynomial/Bernstein.lean#L273-L391) · [Normalized variance](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Bernstein.lean#L105-L124)
 
 **Theorem (uniform Bernstein approximation).** For every $f\in C(I,\mathbb R)$,
 $B_nf$ converges uniformly to $f$. More explicitly, let
@@ -1281,7 +1288,8 @@ $\gamma_U(B_nf(x)-f(x))<1$ at every $x$. For $E=\mathbb R$ take
 $U=(-\varepsilon,\varepsilon)$, so $\gamma_U(v)=|v|/\varepsilon$.
 Lines 198–217 bound the gauge differences on the compact product,
 use uniform continuity at gauge threshold $1/2$, then choose $n\ne0$
-with $C/(\delta^2 n)<1/2$, where in this specialization $C=C_f/\varepsilon$.
+with $C/(\delta^2 n)<1/2$. Here $C$ is any upper bound obtained by
+compactness; in this specialization one may take $C=C_f/\varepsilon$.
 Lines 220–234 use mass one, gauge subadditivity and positive
 homogeneity before splitting the sum. Lines 235–246 enlarge the near
 sum of weights to one. Lines 247–270 insert the square divided by
@@ -1446,6 +1454,10 @@ to $\overline A$. [Lean, read]
 for a continuous function on $[0,1]$, splits the payoff into nearby and
 distant samples and obtains a uniform tail by Bernoulli's theorem.
 The pinned proof cites Beals, §7D, for the variance-based route.
+The corner value $2^{-n}\binom{n-1}{m}$ is $1/n$ times the classical
+mean absolute deviation of a binomial count with parameter $1/2$, whose
+closed form Berend and Kontorovich trace to de Moivre
+([2013, p. 1254, eq. (1)](https://www.cs.bgu.ac.il/~karyeh/sharp-mad.pdf)).
 The explicit calculations use the same grid polynomials. For the
 subsequent consumers, see [the circle density proof](#14423-continuous-functions-are-dense-in-l2-of-the-circle),
 [the Urysohn construction](#14424-urysohn-cutoffs-with-finite-measure)
@@ -3418,7 +3430,43 @@ For a finite cut, let $E_n=(2^{-n},2^{1-n})$ and choose a real continuous $L^2$-
 
 **The two uses in `BandHS`.** Use [§14.4.2.9](#14429-kernel-vectors-and-truncated-convolution) and its inherited carrying and Bochner formulas for the two representations `y1`, `y2` in `BandHS.lean:23–40`. For $a\le b$, the first `kp` call at line 41 takes $Y=XP(I)$ and $Y'=\mathrm{av}(\phi)P(I)$, with $k(y)=U_yA$, $k'(y)=U_{-y}A'$ where $A=J'K_\kappa$ and $A'=J\,\mathrm{sv}(\phi(-\cdot))$. Moving $U_{-y}$ from the first slot to its adjoint $U_y$ in the second uses the unitary flow law. The mixed integrand becomes $\sum_i\langle A'e_i,U_{2y}Ae_i\rangle$, the correlation of the preceding subsection. Strong continuity of the flow gives continuity on each of the finitely many vectors $Ae_i$ or $A^\prime e_i$. Cauchy–Schwarz on the coordinates bounds each difference in operator norm by the square root of the sum of those squared column differences. Unitarity makes the first square $(b-a)\sum_i\lVert K_\kappa e_i\rVert_2^2$.
 
-The second call at line 42 uses $Y'$ and $k'$ in both slots. It retains the Hilbert–Schmidt assertion and square. The inherited scalar-vector norm and reflection formulas evaluate that square as $(b-a)\dim(V)\int_{\mathbb R}|\phi(x)|^2\,dx$. These are the simplifications at lines 43–60. For arbitrary endpoints the corresponding set formulas use $\max(b-a,0)$ for the length and a set integral for the correlation, as in §14.4.2.9. The mixed product of the two cut factors is the trace-class operator furnished here. Trace class for the uncut convolution and for Masullo's positive-width strip, and independence of the strip parameter, remain open in this route. [Sources](../sources/SOURCES.md#chapter-14-truncated-integral-operators)
+The second call at line 42 uses $Y'$ and $k'$ in both slots. It retains the Hilbert–Schmidt assertion and square. The inherited scalar-vector norm and reflection formulas evaluate that square as $(b-a)\dim(V)\int_{\mathbb R}|\phi(x)|^2\,dx$. These are the simplifications at lines 43–60. For arbitrary endpoints the corresponding set formulas use $\max(b-a,0)$ for the length and a set integral for the correlation, as in §14.4.2.9. The mixed product of the two cut factors is the trace-class operator furnished here. [Lean, read] `BandHS.lean:13–60`. [Sources](../sources/SOURCES.md#chapter-14-truncated-integral-operators)
+
+**Boundary proposition (uncut carried convolution).** Let $X$ carry a
+continuous compactly supported kernel $\kappa:\mathbb R\to\mathcal L(V,W)$
+under the finite-dimensional and carrying hypotheses of §14.4.2.9.
+Every finite cut $XP(I_{a,b})$ is Hilbert–Schmidt, with square
+$\max(b-a,0)D_\kappa$, where
+$D_\kappa=\sum_i\lVert K_\kappa e_i\rVert_2^2$. The cut is zero
+when $b\le a$. On the full line, $\kappa=0$ gives $X=0$, which is
+Hilbert–Schmidt and trace class. If $\kappa\ne0$, then $X$ belongs
+to neither ideal. [Expository]
+
+**Proof.** The cut square is the first square above. If $\kappa\ne0$,
+there are $t_0$ and a basis vector $e_i$ with $\kappa(t_0)e_i\ne0$.
+Continuity makes the reflected column nonzero on an interval around
+$-t_0$, so $D_\kappa>0$. If $X$ were Hilbert–Schmidt, right
+composition with the cut projection, which has operator norm at most
+one, would give
+$$
+ L D_\kappa=\lVert XP(I_{0,L})\rVert_{\mathrm{HS}}^2
+ \le\lVert X\rVert_{\mathrm{HS}}^2
+ \qquad(L>0).
+$$
+As $L$ grows this is impossible. Trace class is contained in the
+Hilbert–Schmidt ideal, so trace class is excluded as well. When
+$\kappa=0$, the convolution integral is zero and the carrying identity
+on the range of the onto isometry $J$ gives $X=0$. $\square$
+
+**Scope and sources.** The boundary proposition is the audited
+consequence of `BandHS.lean:13–19,41–45` and the kernel-vector
+representative in `KvSpec.lean:28–81`. For the right-composition
+bound and trace-class inclusion, see Melrose, Proposition 3.21,
+(3.227), and Proposition 3.23. The individual finite cuts have the
+Hilbert–Schmidt conclusion. The mixed trace-class conclusion applies
+to the product of the two cut factors. Trace class for Masullo's
+positive-width strip and strip-parameter independence remain [Open]
+in this route. [Sources](../sources/SOURCES.md#chapter-14-truncated-integral-operators)
 
 #### Absolute Cauchy products in a Banach algebra
 
