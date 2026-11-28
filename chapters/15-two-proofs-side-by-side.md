@@ -100,12 +100,11 @@ Trace $\psi := \chi_{-4}$ (`N = 4`, `ψ.IsPrimitive`) from `src/Main.lean` down 
    ($L(s, \chi) \neq 0$ for $\Re s > \frac{1}{2}$).
 2. **Cyclic level $\Lambda_{\mathrm{cyc}}(\chi_{-4})$ and Riesz prime sum (`P4`–`P5`, Chapter 3):**
    Because $\chi_{-4}$ has multiplicative order $2$ in $(\widehat{\mathbb Z/4\mathbb Z})^\times$, its
-   cyclic level (`Level.cyc`, `src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean:121`) [Lean, read] consists of
-   just **two** characters modulo $4$: the imprimitive principal character $\chi_{0, 4} = \chi_{-4}^0$
-   ($\mathbf{1}_{\text{odd}}$) and $\chi_{-4} = \chi_{-4}^1$! Look at their individual and combined
-   Riesz-weighted prime sums $G_\chi(x) = \sum_{n \le x} \Lambda(n)\,\chi(n)\,\bigl(\frac{x}{n} - 1\bigr)$
-   (plus the smooth subtraction of the $s = 1$ pole for $\chi_{0, 4}$ in `An.gChi`, `src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Analytic.lean:23`)
-   [Lean, read]: before pole subtraction, the raw prime sums take the exact numerical values:
+   cyclic subgroup modulo $4$ consists of the principal character $\chi_{0,4}$ and $\chi_{-4}$.
+   The cyclic level takes their primitive representatives, the trivial character of conductor $1$
+   and $\chi_{-4}$ of conductor $4$. The following calculation uses equal weights and the raw
+   characters modulo $4$ to illustrate the odd prime-power filter. [Expository]
+   [Normalized cyclic combination](#1542-axis-ii-one-sided-landau-windows-versus-two-sided-explicit-traces)
 
    | Scale $x$ | $\sum_{n \le x, \text{ odd}} \Lambda(n)(x/n - 1)$ | $G_{\chi_{-4}}^{\mathrm{raw}}(x) = \sum_{n \le x} \Lambda(n)\chi_{-4}(n)(x/n - 1)$ | Sum over $\{1, \chi_{-4}\}$ ($\equiv 1 \bmod 4$ odd powers!) |
    |---|---|---|---|
@@ -116,11 +115,12 @@ Trace $\psi := \chi_{-4}$ (`N = 4`, `ψ.IsPrimitive`) from `src/Main.lean` down 
 
    Look at column 4 at $x = 10$: summing over the cyclic group $\{1, \chi_{-4}\}$ **annihilates the
    primes $3, 7 \equiv 3 \pmod 4$ with negative $\chi_{-4}(n) = -1$** and leaves a **nonnegative** sum
-   supported on odd $n \equiv 1 \pmod 4$ ($n = 5$ and $n = 3^2 = 9$)! After subtracting the $s = 1$
-   main term $x$, Landau's monotonicity theorem on windows (`Deduction.landau_window`,
-   `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:83`) [Lean, read] says: *if for every small $\varepsilon > 0$ there exist
-   arbitrarily large windows $[Y, Y^{1+\delta}]$ on which $\Lambda.\mathrm{Gm}(x) \le x^{1/2 + C\varepsilon}$,
-   then neither $\zeta(s)$ nor $L(s, \chi_{-4})$ has a zero on $\Re s > \frac{1}{2} + C\varepsilon$!*
+   supported on odd $n \equiv 1 \pmod 4$ ($n = 5$ and $n = 3^2 = 9$)! In the formal criterion the
+   normalized level remainder is $G_\zeta(x)+\Re G_{\chi_{-4}}(x)/7$. The window criterion
+   applied to this remainder gives zero-freeness for both functions on $\Re s>\theta$
+   from the upper bound $G_m(x)\le x^\theta$ on arbitrarily far windows of fixed relative
+   log width. [Lean, read]
+   [Chapter 3, Theorem 3.7](03-landau-window-criterion.md#346-cyclic-levels-and-the-ε0-endgame-level_family-formb-level_of_tiedwin)
 3. **Auxiliary prime pair $(q, d)$ and CM host field $E$ (`P13`, Chapter 4):**
    Fix a tiny $\varepsilon \in (0, \frac{1}{52})$ (`src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean:26`) and a large scale $Y$.
    The two-stage sieve `QH.pairEx` (`src/Development/AutomorphicArithmetic/MeanSquareBounds/pairEx.lean:112`) [Lean, read] selects primes
@@ -312,27 +312,179 @@ number fields $F$, while **internally** never leaving $\mathrm{GL}_1(\mathbb A_F
 
 ### 15.4.2 Axis II: One-sided Landau windows versus two-sided explicit traces
 
-Look at how the two routes translate between primes and zeros:
+**Motivation.** A zero of $L(s,\chi)$ gives a pole of its logarithmic derivative. It also gives
+a functional obtained by evaluating a test function's Mellin transform at that zero.
+The pole can contradict an upper bound on a smoothed prime sum. The evaluation enters
+an equality between spectral and geometric distributions. The two arguments use
+different parameters: $x$ is the prime-sum scale, while $\alpha$ is the real half-width
+of a spectral strip that includes all imaginary heights. [Expository]
 
-1. **Alpöge–Claude (`P5`, Chapter 3 `[Lean, read]`):** Forms a nonnegative linear combination
-   $G_m(x) = \sum_{\chi \in \Lambda} c_\chi G_\chi(x)$ whose coefficients $c_n$ in
-   $\sum_{n \le x} c_n \Lambda(n)(x/n - 1)$ are **nonnegative** (or bounded below after subtracting the
-   $s = 1$ pole). Why is nonnegativity a superpower? Because by **Landau's theorem (`[Landau1905]`,
-   `[Polya1930]`, formalized as `Deduction.landau_window`, `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:83`)**, if the real
-   Laplace integral $\int_0^\infty (C e^{\theta u} - g(u)) e^{-su}\,du$ has a nonnegative integrand on
-   long windows $[\log Y, (1+\delta)\log Y]$ while its analytic continuation is regular on real
-   $(\theta, \sigma_0)$ with a singularity at $\sigma_0 + i\gamma_0$, Taylor expansion around a real
-   abscissa $\sigma_1 > \sigma_0$ produces a contradiction **from an upper bound alone** — **without
-   ever needing a lower bound on $G_m(x)$, without summing over high-ordinate zeros $\lvert \gamma \rvert \to \infty$,
-   and even if bad Siegel zeros destroy uniform bounds on intermediate scales outside the windows $[Y, Y^{1+\delta}]$!**
-2. **Masullo (`Chs. 10–12` & `App. B.4`, [Paper; Masullo pp. 441–520, 606–625]):** Uses a **two-sided
-   linear trace identity** on $C_F$ for arbitrary smooth test functions $\varphi \in D(C_F)$ with
-   $\varphi(C_F^1) = 0$. Because there is no sign/monotonicity restriction (`§1.4.6`, p. 30 explicitly
-   avoids Weil positivity!), **every** zero in the strip $\frac{1}{2} + I$ must be accounted for on the
-   spectral side simultaneously across all heights $t \in (-\infty, \infty)$ — which is **precisely why
-   Masullo crashes into the infinite-height spectral nuclearity problem of Chapter 10 (`p. 451`)**,
-   whereas Alpöge's compactly supported Riesz kernel $(x/n - 1)_+$ decays like $\lvert \rho \rvert^{-2}$
-   and never needs biorthogonal dual functionals at zeros!
+**Example ($\chi_{-4}$ and the same zero on both sides).** Suppose $\rho=\beta+i\tau$
+is a zero of $L(s,\chi_{-4})$ of multiplicity $m$ with $1/2<\beta<1$. The Riesz
+contribution at scale $x$ is $c_\rho x^\rho$ with $c_\rho=-m/(\rho(\rho-1))$.
+If $\tau=0$, this is the positive term $m x^\beta/(\beta(1-\beta))$. If $\tau\ne0$,
+the character is real, and the terms for $\rho$ and $\bar\rho$ together give
+$2\lvert c_\rho\rvert x^\beta\cos(\tau\log x+\arg c_\rho)$. This is a calculation
+of the contribution of the chosen zero and its conjugate. The full remainder can
+contain many other contributions. [Expository]
+[Chapter 3, §3.4.1](03-landau-window-criterion.md#341-mellin-transforms-and-realization-of-poledata)
+
+The completion factors are regular and nonzero at $\rho$, so the multiplicity is still $m$.
+In the radial convention of §14.2.2, the same zero contributes
+$$m\int_0^\infty \varphi(t)t^{1/2-\rho}\,\frac{dt}{t}$$
+to the proposed trace when $\lvert\beta-1/2\rvert<\alpha$. We use widths whose boundaries
+contain no zeros. Choose a nonzero smooth nonnegative bump $b$ supported in $(-h,h)$
+with $0<h<1$ and $\lvert\tau\rvert h<\pi/2$. Set $\varphi(e^u)=b(u-1)$, so
+$\varphi(1)=0$. After factoring out $m e^{1/2-\rho}$, the spectral term is
+$\int b(v)e^{(1/2-\rho)v}\,dv$, whose real part is positive because $\cos(\tau v)>0$
+on the support. One test can therefore detect this individual term. The sum over
+all newly included zeros requires a distributional argument. [Expository]
+[Chapter 14, §14.2.2](14-masullos-trace-formula-route.md#1422-functional-analytic-strip-model-why-α-independence-of-the-geometric-side-carries-100-of-grh)
+
+**Definitions and hypotheses.** Write $\Lambda(n)$ for the von Mangoldt function. For $x\ge1$
+the Riesz sum and its normalized remainder for a nontrivial character are
+$$S_\chi(x)=\sum_{1\le n\le x}\Lambda(n)\chi(n)(x/n-1),\qquad
+G_\chi(x)=S_\chi(x)+x\,L'(1,\chi)/L(1,\chi).$$
+For the conductor-$1$ character the normalization is
+$G_\zeta(x)=S_1(x)-x\log x+(1+\gamma_{\mathrm E})x$, where $\gamma_{\mathrm E}$
+is Euler's constant. Integrating the ramp against $x^{-s-1}\,dx$ on $[n,\infty)$
+gives $n^{-s}/(s(s-1))$ for $\Re s>1$. Summing gives
+$-L'(s,\chi)/(L(s,\chi)s(s-1))$ before the counterterms, which remove the
+singularities at $1$. At a zero of order $m$ the logarithmic derivative has
+principal part $m/(s-\rho)$, giving the residue $c_\rho$ in the example.
+With $u=\log x$, the Laplace transform of $c_\rho e^{\rho u}$ for $\Re s>\beta$
+is exactly $c_\rho/(s-\rho)$. [Lean, read]
+[Chapter 3, §3.4.1](03-landau-window-criterion.md#341-mellin-transforms-and-realization-of-poledata)
+
+For the finite admissible family $F$ of Chapter 3, put
+$G_m(F,x)=\sum_i a_i\Re G_{\chi_i}(x)$ with $a_i>0$ and $g(u)=G_m(F,e^u)$.
+The cyclic level takes the primitive characters attached to the powers of its
+generator. Thus the cyclic level for $\chi_{-4}$ uses the conductor-$1$ trivial
+character and the conductor-$4$ quadratic character. Its remainder is
+$G_m(x)=G_\zeta(x)+\Re G_{\chi_{-4}}(x)/7$, because the subgroup has order $2$
+and the weight of its nontrivial member is $1/(3\cdot2+1)$. The raw modulo-$4$
+prime filter in §15.2.1 illustrates character orthogonality. The normalized
+combination here uses the primitive zeta term and the archive's weights.
+[Lean, read] [Chapter 3, §3.4.6](03-landau-window-criterion.md#346-cyclic-levels-and-the-ε0-endgame-level_family-formb-level_of_tiedwin)
+
+The archive's `PoleData` requires measurable real $g$, growth
+$\lvert g(u)\rvert\le C_0 e^{2u}$ for $u\ge0$, and
+$\Phi(s)=\int_0^\infty g(u)e^{-su}\,du$ for $\Re s>2$. In $\Re s>0$ the
+set $Z$ has no accumulation point, and $\Phi$ is holomorphic off $Z$. At
+each $\rho\in Z$, $\Phi(s)=c/(s-\rho)+H(s)$ locally off $\rho$, with $H$ analytic
+at $\rho$ and $c\ne0$. At a real pole $c$ must be real and positive.
+For $F$, `poleData` constructs $\Phi$ with $Z$ the family's zeros in $\Re s>0$
+and their conjugates. [Lean, read]
+[Chapter 3, §§3.3.3 and 3.4.1](03-landau-window-criterion.md#333-abstract-laplace-pole-packages-poledata)
+
+For fixed $0<\theta<1$, $\delta>0$ and $C$, the pointwise window hypothesis is that for
+every $Y_0$ there is $Y\ge Y_0$ with $G_m(F,x)\le Cx^\theta$ for every
+$x\in[Y,Y^{1+\delta}]$. The abstract criterion uses `WindowHypU`. For each
+$\eta>0$ and each $U_0$, this supplies $U\ge U_0$ and a nonnegative majorant
+$R$ of $g$ on $[U,(1+\delta)U]$, with $R(u)e^{-\theta u}$ integrable there and
+$$\int_U^{(1+\delta)U}R(u)e^{-\theta u}\,du\le e^{\eta U}.$$
+To see why the pointwise hypothesis suffices, take $U=\log Y$ and
+$R(u)=\max(C,0)e^{\theta u}$. The integral is $\max(C,0)\delta U$, which
+fits under $e^{\eta U}$ for all sufficiently large $U$. [Lean, read]
+[Chapter 3, §3.4.2](03-landau-window-criterion.md#342-from-pointwise-power-windows-to-logarithmic-integral-windows)
+
+For the trace let $C_F$ be the idèle class group and $C_F^1$ its norm-one subgroup.
+Masullo uses smooth compactly supported tests with $\varphi\rvert_{C_F^1}=0$.
+On the $\chi_{-4}$ component, write $T_\alpha(\varphi)$ for the strip sum of
+the Mellin terms in the example. Write $W_\chi(\varphi)$ for the local geometric
+distribution, with the sign and inversion convention of §14.2.2. The classical
+Weil identity equates the full zero distribution with local terms, including
+an archimedean term and prime powers tested at both $n\log N\mathfrak p$ and
+$-n\log N\mathfrak p$. Masullo's proposed identity would give
+$T_\alpha(\varphi)=W_\chi(\varphi)$ for all widths on this component. Trivial-character
+pole terms are absent for $\chi_{-4}$. [Paper] Weil, equation (11), and Masullo,
+equations (12.5.1.1)–(12.5.1.3), pp. 519–520.
+[Weil's text](https://denisevellachemla.eu/transc-Weil-1952.pdf) · [Chapter 14, §14.2.2](14-masullos-trace-formula-route.md#1422-functional-analytic-strip-model-why-α-independence-of-the-geometric-side-carries-100-of-grh)
+
+**Lemma (residue sign and the window contradiction in a finite model).** Suppose each
+member of a finite family has local residue $-m_i(\rho)/(\rho(\rho-1))$ at $\rho$,
+where $0<\Re\rho<1$ and $m_i(\rho)$ is its nonnegative zero multiplicity.
+For positive weights $a_i$, a zero of any member gives a nonzero residue $c$
+in the transform of the real combination. It gives $c>0$ if $\rho$ is real.
+Suppose that for $u\ge0$ the resulting $g(u)$ consists of this one real
+exponential term or this one conjugate pair, plus $h(u)$ with
+$\lvert h(u)\rvert\le B e^{\theta u}$ for fixed $B\ge0$. If $g(u)\le C e^{\theta u}$
+on arbitrarily far windows $[U,(1+\delta)U]$ of fixed $\delta>0$,
+then $\Re\rho\le\theta$. [Expository]
+
+**Proof.** Taking real parts averages the transforms of $\chi_i$ and its inverse
+character $\bar\chi_i$. The family residue is
+$$c=-\frac{1}{\rho(\rho-1)}\sum_i \frac{a_i}{2}
+       \bigl(m_{\chi_i}(\rho)+m_{\bar\chi_i}(\rho)\bigr).$$
+The factor multiplying $-1/(\rho(\rho-1))$ is strictly positive as soon as a member
+vanishes at $\rho$. For example, multiplicities $2$ for $\chi_{-4}$ and $1$ for
+$\zeta$ at the same point would give $2/7+1=9/7$. At a real pole
+$\beta\in(0,1)$ the denominator $\beta(\beta-1)$ is negative, so $c>0$.
+The upper bound at $U$ gives $c e^{(\beta-\theta)U}\le B+C$.
+For a conjugate pair with $\tau\ne0$, the window eventually has length
+$\delta U\ge 2\pi/\lvert\tau\rvert$. It contains a point $u$ with
+$\tau u+\arg c\in2\pi\mathbb Z$. There the upper bound gives
+$2\lvert c\rvert e^{(\beta-\theta)u}\le B+C$. Either inequality contradicts
+$\beta>\theta$ along arbitrarily far windows.
+
+**Proof of the general window implication.** The full P5 proof controls the
+contributions of other poles by Cauchy estimates. For $\sigma>2$, put
+$w_k(u)=u^k e^{-\sigma u}/k!$ and $A_k(z)=(-1)^k\Phi^{(k)}(z)/k!$.
+Laplace differentiation and the triangle inequality give
+$$\lvert A_k(\sigma+i\gamma)\rvert+\Re A_k(\sigma)
+  \le \int_0^\infty (\lvert g(u)\rvert+g(u))w_k(u)\,du.$$
+Here $\lvert g\rvert+g=2\max(g,0)$, so the integrand on the window uses only
+the upper bound $R$. Chapter 3 fixes $\sigma$ using the window width and
+chooses $k\ge U$ with the peak $k/\sigma$ inside the window. Off the window
+it uses the growth bound $C_0 e^{2u}$. The window and tail estimates together
+give $C_1 e^{\eta U}/E^k$ with $E=\sigma-\theta$, uniformly in $\gamma$.
+The derivative order can thus come from the window even when the height
+comes from a pole. [Lean, read]
+[Chapter 3, §3.4.3](03-landau-window-criterion.md#343-one-sided-kernel-inequality-and-tail-concentration)
+
+If a pole lies to the right of $\theta$, the pole dichotomy gives either a
+uniquely nearest real pole at $\beta>\theta$ or a pole-free real-centred disk
+and a vertically shifted centre $\sigma+i\gamma$ with a uniquely nearest pole
+at distance $d<E$. The real case gives a positive leading coefficient
+$c/(\sigma-\beta)^{k+1}$. In the shifted case the pole gives a leading term of
+modulus $\lvert c\rvert/d^{k+1}$, while the real-centred coefficient and the
+analytic remainder at the shifted centre admit Cauchy bounds at a larger
+radius. Either case gives a lower bound $c_0/d^k-M/e^k$ with $c_0>0$ and
+$0<d<e\le E$. Multiplication by $d^k$ yields
+$c_0\le M(d/e)^k+C_1 e^{\eta U}(d/E)^k$.
+Choose $0<\eta<\log(E/d)$ and let $U$ grow with $k\ge U$. The right-hand side
+tends to zero. This proves the exclusion in `landau_window`. The family and
+level versions give zero-freeness for all retained characters. In the endgame,
+`level_of_tiedWin` chooses $\varepsilon$ small enough that the window exponent
+lies between $1/2$ and the real part of the proposed zero, and takes the window
+past the upstream large-scale threshold. [Lean, read]
+[Chapter 3, §§3.4.4–3.4.6](03-landau-window-criterion.md#344-geometric-pole-dichotomy-and-vertical-perturbation)
+
+**Why the trace needs a common geometric distribution.** Take
+$0<\alpha_1<\beta-1/2<\alpha_2$ with boundaries free of zeros.
+For the same test $\varphi$, subtract the two proposed trace identities.
+Their common geometric distribution gives
+$T_{\alpha_2}(\varphi)-T_{\alpha_1}(\varphi)=0$. If the geometric term
+varied with width, the difference of the two geometric terms would stand on
+the right. The bump in the example makes the individual increment from $\rho$
+nonzero. In the actual strip sum the difference must vanish for **every**
+test, and the separation must handle contributions from all heights. The
+conditional passage from this distributional vanishing to zero exclusion
+is the test-function argument in §14.2.2. The positive-width operator trace
+and its comparison with the common geometric distribution remain [Open].
+[Expository] [Chapter 14, §14.2.2](14-masullos-trace-formula-route.md#1422-functional-analytic-strip-model-why-α-independence-of-the-geometric-side-carries-100-of-grh)
+
+**Remarks.** Landau's 1905 paper and Pólya's 1930 paper give the classical
+sign and oscillation background. P5 localizes the derivative argument to
+windows in $\log x$. Weil's formula gives the full zero distribution.
+The half-density and Haar normalizations enter the next axis.
+[Source register](../sources/SOURCES.md#chapter-15-axis-ii)
+
+| Item | Alpöge–Claude one-sided window | Masullo two-sided trace |
+| --- | --- | --- |
+| Proved quantifiers | For fixed $0<\theta<1$ and $\delta>0$, the window hypothesis implies $\Re\rho\le\theta$ for every $\rho\in Z$. On a level this gives zero-freeness for every retained primitive character and every $s$ with $\Re s>\theta$. Bounds for all sufficiently small $\varepsilon$ give the $1/2$ threshold by the Chapter 3 endgame. | Weil's classical identity holds for every test in its stated class and uses the full zero sum. The manuscript's assertion for every strip width and every admissible test with one common geometric distribution remains [Open]. |
+| Assumed inputs | `PoleData` in the abstract implication, supplied by `poleData` for admissible positively weighted families. The one-sided majorant must exist on arbitrarily far windows of fixed relative log width. | Smooth compactly supported $\varphi$ vanishing pointwise on $C_F^1$. The proposed deduction requires a justified positive-width trace with spectral multiplicities and identification with the same geometric distribution for all widths. |
+| Reading level | [Lean, read] for P5 and the cited level gluing, inherited from Chapter 3. [Expository] for the side-by-side example and finite model. | [Paper] for Weil (1952), equation (11), and Masullo pp. 519–520 as source statements. [Expository] for the radial comparison. [Open] for the positive-width analytic step. |
 
 ### 15.4.3 Axis III: Two completely different mechanisms for the critical exponent $\frac{1}{2}$
 

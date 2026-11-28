@@ -1284,7 +1284,7 @@ textbook chapters carry their key in bold and an explicit `Verified:` record bel
   Verified: 2026-11-21 via MAA / JSTOR (`doi:10.2307/2695443`), vol. 109, no. 6, pp. 534–543.
 - **[Landau1905]** E. Landau, "Über einen Satz von Tschebyschef", *Mathematische Annalen* 61
   (1905), 527–550, doi:10.1007/BF01449495 (cited in Chapter 15).
-  Verified: 2026-11-21 via Springer (`doi:10.1007/BF01449495`), vol. 61, pp. 527–550.
+  Verified via the volume and publisher records, vol. 61, pp. 527–550. [Journal volume](https://geodesic.mathdoc.fr/item/MAN_1905__61_158244/) · [Publisher DOI](https://doi.org/10.1007/BF01449495)
 - **[Landau1909]** E. Landau, *Handbuch der Lehre von der Verteilung der Primzahlen*, Band 1, B. G. Teubner,
   Leipzig, 1909 (cited in Chapter 4). §53, "Genauere Restabschätzung beim Übergang zu $\psi(x)$ und $\vartheta(x)$",
   pp. 193–194: from $\sum_{n\le x}\Lambda(n)\log(x/n)=x+O(xe^{-\sqrt[11]{\log x}})$ and $\delta=e^{-\sqrt[12]{\log x}}$, the
@@ -1388,7 +1388,7 @@ textbook chapters carry their key in bold and an explicit `Verified:` record bel
 - **[Polya1930]** G. Pólya, "Über das Vorzeichen des Restgliedes im Primzahlsatz", *Nachrichten von
   der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse* 1930,
   19–27 (cited in Chapter 15).
-  Verified: 2026-11-21 via Göttingen Digitalisierungszentrum (*Nachr. Ges. Wiss. Göttingen* 1930, pp. 19–27).
+  Corrected reprint in *Number Theory and Analysis*, Plenum, 1969, pp. 233–244. The publisher's opening note identifies the original Göttingen printing. [Corrected reprint](https://doi.org/10.1007/978-1-4615-4819-5_16)
 - **[Rallis1984]** S. Rallis, "On the Howe duality conjecture", *Compositio Mathematica* 51 (1984),
   no. 3, 333–399; open copy at `http://www.numdam.org/item/CM_1984__51_3_333_0/` (cited in
   Chapters 7 and 12).
@@ -1581,7 +1581,7 @@ textbook chapters carry their key in bold and an explicit `Verified:` record bel
   *Communications du Séminaire Mathématique de l'Université de Lund* [Meddelanden från Lunds
   Universitets Matematiska Seminarium], Tome Supplémentaire dédié à Marcel Riesz (1952), 252–265
   (cited in Chapters 14 and 15).
-  Verified: 2026-11-22 via Lund Riesz Festschrift bibliographic records (1952, pp. 252–265; reprinted in *André Weil: Œuvres Scientifiques*, Vol. II, Springer, 1979, pp. 48–61).
+  Reprinted in *André Weil: Œuvres Scientifiques*, Vol. II, Springer, 1979, pp. 48–61 (pp. 570–583 in the Springer electronic edition). Equation (11) pairs the height-limited sum over zeros, as the height tends to infinity, with the local terms, including both prime-power directions. [Reprint DOI](https://doi.org/10.1007/978-1-4757-1705-1_60) · [Text, equation (11)](https://denisevellachemla.eu/transc-Weil-1952.pdf)
 - **[Weil1964]** A. Weil, "Sur certains groupes d'opérateurs unitaires", *Acta Mathematica* 111
   (1964), 143–211, doi:10.1007/BF02391012 (cited in Chapters 7 and 14).
   Verified: 2026-11-21 via Project Euclid / Springer (`doi:10.1007/BF02391012`), vol. 111, pp. 143–211.
@@ -8619,3 +8619,9 @@ The A2 references below support [Chapter 9, §9.4.34](../chapters/09-heights-slo
 - `src/Formalism/LocalToGlobal/ClassOfRecordOfChoice.lean:34–59,77–78` gives the duty and subclass. The closure and design interfaces are in `src/Formalism/SharpRestriction/ParamsHeightRankConstant.lean:157–178` and `DesignExistsDes.lean:10–11` and `DGamSmooth.lean:34–36` under `src/Formalism/SharpRestriction/SmoothDesignExistence/`. The local record and its family field are in `src/Formalism/LocalRingCardinality/DataParams₂.lean:76` and `src/Formalism/SharpRestriction/FamCore.lean:76–83`. `src/Formalism/SharpRestriction/GlobalTheoremInputs.lean:52–164` states the link contracts, and `src/Formalism/LocalToGlobal/SiegelLatticeTheory/FlagStabilizerTensors/LinkSPos.lean:131–161` locates the conditional row transport.
 - Under `src/Formalism/SharpRestriction/GlobalSchurBounds/`, `LogXLowerFamilyOfTheorems.lean:56–75,83–91`, `LinkMin.lean:693–721`, `TopDensityNGeSixteen.lean:538–600,638–646,988–991,1348–1361`, `QuadraticLogDerivCongr.lean:188–193,258–260,699–718`, `LossesSmallShares.lean:38–53,96–99,169–209,290–296` and `TieGlobal.lean:97–123` track the realized frame and height into the chain. The chain predicate is `src/Formalism/SizeWindowBrackets/SChain.lean:17–19`. The four wrappers are [Lean, read]. The cited supplier boundaries and the deep gain and period cones retain their previous coverage.
 - [Bost1996] was rechecked against the Numdam original. Proposition 4.3(1), §4.3.1, printed p. 131, compares maximal slopes for a generically injective morphism with the normalized sum of log operator norms. The rank-two example uses its one-place Euclidean analogue and converts the squared-norm height by a factor of $1/2$. [Numdam](https://www.numdam.org/item/SB_1994-1995__37__115_0/)
+
+## Chapter 15 Axis II
+
+- **Landau and Pólya.** [Landau1905] and [Polya1930] supply the classical sign and oscillation background. The localized fixed-relative-log-width criterion is the Alpöge–Claude archive's P5. [Landau, original journal volume](https://geodesic.mathdoc.fr/item/MAN_1905__61_158244/) · [Pólya, corrected reprint](https://doi.org/10.1007/978-1-4615-4819-5_16)
+- **P5 and cyclic levels.** Archive A2 supplies `Deduction.PoleData` and `WindowHypU` in `LandauZeroFreeCriterion.lean:15–29`, `poleData` in `LandauTheorems/poleData.lean:248–402`, and `landau_window` and `zeroFree_of_rpow_window` at `LandauTheorems/landauWindow.lean:83–166` and `LandauTheorems/ZeroFreeOfRpowWindow.lean:11–14`. These are under `src/Development/AutomorphicArithmetic/DedekindLFunctions/`. The scope is inherited from Chapter 3. [Chapter 3](../chapters/03-landau-window-criterion.md#345-the-landau-window-criterion-landau_window-lemmal-zerofree_of_rpow_window)
+- **Weil and Masullo.** [Weil1952], equation (11), sums over the full zero distribution using a height limit. [Masullo], Theorem 12.5.1.1 and equations (12.5.1.1)–(12.5.1.3), pp. 519–520, state the strip identity discussed in Chapter 14. The positive-width trace and the identification with a width-independent geometric distribution remain [Open]. [Weil](https://denisevellachemla.eu/transc-Weil-1952.pdf) · [Masullo](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf) · [Chapter 15](../chapters/15-two-proofs-side-by-side.md#1542-axis-ii-one-sided-landau-windows-versus-two-sided-explicit-traces)
