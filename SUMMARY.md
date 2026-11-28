@@ -46,6 +46,7 @@
 # Part III. Foundations built inside the archive
 
 - [12. Galois representations and partial local Langlands](chapters/12-galois-representations-and-local-langlands.md)
+<!-- Chapter 12, §12.4.4 includes Why finite projective charts are integral closures (#why-finite-projective-charts-are-integral-closures). -->
 <!-- Chapter 12, §12.4.4 includes the regular-local domain proof (#why-a-regular-local-ring-is-a-domain). -->
 <!-- Chapter 12, §12.4.4 also includes How Krull's height theorem bounds local dimension (#how-krulls-height-theorem-bounds-local-dimension). -->
 <!-- Chapter 12, §12.4.4 includes Why finite-type fields over Jacobson rings are finite (#why-finite-type-fields-over-jacobson-rings-are-finite). -->
