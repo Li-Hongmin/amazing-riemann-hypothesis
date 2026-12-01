@@ -6222,6 +6222,47 @@ The three `local_degree_…_square` bodies occupy lines 134–137, 139–150 and
 - [Expository] The book reconstructs the same-pair comparison and adds the missing cyclic cochain calculations over the coefficient rings of the earlier single-model examples. The numbers are an exact finite certificate with a prescribed model invariant.
 - [Open] Independent review of the new section, exported `Main` dependency reachability for these declarations and local Lean kernel replay. Other R1-only neighbors of P18 have no changed reading level.
 
+### Chapter 18 §18.7 Arithmetic Hilbert–Samuel through small sections
+
+[Lean, read] Archive [A2](#a2) by Levent Alpöge with Claude, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, toolchain Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths are relative to `lean/`. `HS` is `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/`, `MB` is `src/Development/WeilBound/CoreStatements/AutomorphicKernels/MoriwakiBigness/HilbertSamuelApplications/` and `BG` is `src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/`. The archive is read in place and no copy is kept in this repository. Checked 2026-12-01. The same-source first review of 2026-11-23 covers the lattice model, unit approximation, $N^2$ clearing, G3 limit bridge and literature boundary. It is not a cross-source review or a kernel check.
+
+| Primary compared members | SHA-256 |
+| --- | --- |
+| `MB/ArithmeticHilbertSamuelOfSystems.lean` | `fb0e61a2f3eed6054ec80b57c963d7f24cd16ee4cd691ac13092e18e730377e1` |
+| `MB/SelfIntersectionLeOfBoundedInjectionUse.lean` | `053e327b2f17a6a24acc08aab794f7c19bac47922f55477d81be77b44874da07` |
+| `MB/ProvHSOfUse.lean` | `a494c034af3d61167dd3c057393ec43b89486cab42f84da1254f9ecbfc7d51e9` |
+| `HS/StatementsUnitApprox.lean` | `705571522e3fc8f1681f14cf89ac93deeaeb407dfa6e6e16bc42b19071bb0909` |
+| `HS/PUnitApprox.lean` | `28f812a29ab34038e86483479e1f13a1e19e848722cfe61e7aedaf00bdd6945e` |
+| `HS/StatementsArith.lean` | `ac4771d60a9b56cc8b848ad43fda25169a27f5ed7e072740233fca4a2a5fe7ee` |
+| `HS/ExistsFormOfMemChartRingZ.lean` | `221936eddd463f906f87371adb422fc13e32ef1ee1ae2ec541fd207460da06ea` |
+| `HS/SmallSectionCountLeOfInjOn.lean` | `3efc9f02bf188bab48c118dc2e5465159d63873cb6b5b5c450915ebe66f06c8a` |
+| `HS/StatementsEmbeddingWeight.lean` | `37fcb9eb39fc427159a06937107df7d32e3ac8673202f514a772ee655749e579` |
+| `HS/StatementsConstantsRegular.lean` | `60ec506502a57a2916b8b398ed0477eea0f7b2e775ac62b75b2a0ddc8c783dcf` |
+| `HS/StatementsTwistIntersectionInt.lean` | `40fd18266f908baa3c804e5ef3ffc9df135ff6a6769c61e2fe701d4d1e1ef1c1` |
+| `HS/AssemblyBase.lean` | `97995622b7e52f0b9f091eb6db6aa468833c6dcb2e2fd69c26f7e33980de4681` |
+| `BG/ArithmeticHilbertSamuelLowerBound.lean` | `e21f4d735b586c6f60be199d03ba17a06f07f0eb50224feb4472c596daaa278d` |
+| `BG/PenVol.lean` | `a94bdf4dd3b73abb5580ae64394ab8b8f6687cc8cb9ad30c82bc11988ed762ac` |
+| `BG/PenHost.lean` | `15a3fe0a2d798dc6262e44a3d8bc90785446c22ad926858266ce0730bfc2a0b1` |
+| `src/Development/AutomorphicSpectrum/Proofs/MetricProofs/HilbertSamuelG3StarOfStatements.lean` | `b6a2063fd4b41d8b6be75ab9a75f8925ff14ecb86dd1074bcab00a530cd029ea` |
+
+| Declaration and source | Evidence | Production and actual use |
+| --- | --- | --- |
+| `chartLat`, `chartLatNm`, `IsSmallH`, `PackingStatement`, BG/ArithmeticHilbertSamuelLowerBound.lean:14–31,52–67,86–99,116–145 | [Lean, read], local R3 for the definitions | §18.7.2. Ring membership on every chart, integral-closure membership, the pointwise smallness inequality including vanishing denominators, and the packing bound. |
+| `smallSectionCount`, `arVolP`, BG/PenVol.lean:32–37; constant specialization, BG/PenHost.lean:13–17 | [Lean, read], local R3 for the definitions | §18.7.2. Log cardinality and the $(D+1)!$ normalized limsup on multiples of $a$. |
+| `IsSmallGeneratedDatum`, `IsNefBigDatum`, `PtBoundOn`, `IsBoundedHOver`, HS/StatementsArith.lean:64–95 | [Lean, read], local R3 for the definitions | Hypotheses listed in §18.7.4. |
+| `G3.Statement`, `ArithmeticVolumeMultiplicative.Statement`, HS/StatementsArith.lean:337–375 | [Lean, read], local R3 for the statements | The proposition of §18.7.4 and the G3 hypothesis applied in its step 5. Not the namesake at `HS/Dominated.lean:191`, which lies in the namespace `…IndefiniteRowSideFullHecke.HilbertSamuel`. |
+| `ArithmeticVolumeBig.Statement`, `G7.Statement`, HS/StatementsArith.lean:404–416,437–444 | [Lean] named inputs, statements read | Source lower bound and target upper bound in §18.7.5. Their producers are not read here [Open]. |
+| `UnitApprox.Statement`, HS/StatementsUnitApprox.lean:8–12; `UnitApprox.proof`, HS/PUnitApprox.lean:10–84 | [Lean, read], local R3 | §18.7.3. Real basis and floor at 27–40, retained-place bound at 43–54, product formula at 55–61, deleted-place bound at 62–78, return to embeddings at 79–84. Full lattice from §5.3.1.26. |
+| `ArithmeticVolumeMultiplicative.proof` and chart-fraction lemmas, HS/ExistsFormOfMemChartRingZ.lean:19–187,189–346 | [Lean, read], local R3 | §18.7.4 steps 1–5, including $\iota'_n=Nu_n\iota_n$ and the pair $g'G,N^2h'H$. |
+| `G3.proof`, HS/SmallSectionCountLeOfInjOn.lean:37–266,268–326,332–448 | [Lean, read], local R3 | §18.7.5. Local-bound extension, finite count and limit with the $a^{D+1}$ cancellation. `LocalRep`, `ConstantShift` and packing remain named inputs [Lean]. |
+| `EmbeddingWeight.Statement`, `ConstantsRegular.Statement`, `TwistIntersectionInt.Statement`, HS/StatementsEmbeddingWeight.lean:11–18, HS/StatementsConstantsRegular.lean:9–14, HS/StatementsTwistIntersectionInt.lean:12–24 | [Lean] named inputs, statements read | Steps 1, 2 and 5 of §18.7.4. Producers not read here [Open]. |
+| `arithmetic_hilbert_samuel_of_systems`, MB/ArithmeticHilbertSamuelOfSystems.lean:8–20; `selfIntersection_le_of_boundedInjection_use`, MB/SelfIntersectionLeOfBoundedInjectionUse.lean:8–15 | [Lean, read], local R3 | Assembly in §18.7.4. The four system suppliers remain named inputs [Lean]. |
+| `provHS_of_use`, MB/ProvHSOfUse.lean:12–19; `hilbert_samuel_G3Star_of_systems`, HilbertSamuelG3StarOfStatements.lean:28–40; `UnitApprox.full`, HS/AssemblyBase.lean:771–772 | [Lean, read] at the call sites | §18.7.6. Consumer slot in `Prov.HS`, parallel producer through `MoriwakiHSStatement`, and the export. Reachability from `src/Main.lean` is not re-derived [Open]. |
+| Mathlib `ZSpan.floor`, `ZSpan.norm_fract_le`, `ofZLatticeBasis`, `logEmbedding`, `unitLattice`, `basisUnitLattice`, `sum_mult_mul_log` | [Lean] at the pinned interface, with the full lattice read in §5.3.1.26 | Calls in `UnitApprox.proof`. [ZLattice/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/ZLattice/Basic.lean#L123) · [DirichletTheorem.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean#L78) · [Units/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Units/Basic.lean#L138) |
+
+- **Moriwaki, *Continuity of volumes on arithmetic varieties*.** arXiv v2, introduction and Theorem A, pp. 1–2, checked 2026-11-23 and again 2026-12-01. Source for the log count, arithmetic-dimension normalization and classical nef formula. PDF SHA-256 `cbc3cf83dacad86d65a7d69a95affb866e0ada9cf585b695e7753b7480551d98`. [Original](https://arxiv.org/pdf/math/0612269v2)
+- **Yuan, *On Volumes of Arithmetic Line Bundles*.** arXiv v1, introduction and Theorem 2.7, checked 2026-11-23 and again 2026-12-01. Source for the classical convergence of the normalized sequence. PDF SHA-256 `bb649e8d1dc16bdb54f8c43eec1d72e3a015cbd1a5fd9e57284b6ae87c21971d`. [Original](https://arxiv.org/pdf/0811.0226v1)
+
 ### Root multisets and separable root counting (§5.3.1.12)
 
 Archive A2 ([first original archive part](https://alpo.ge/lean.tar.gz.part01)). Recomputed SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its `lean/lake-manifest.json:5–14` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The paths below are relative to the root of that Mathlib revision. Only the declarations listed as read were assigned local R3. The work consists of source reading and textbook proofs.
@@ -9272,8 +9313,8 @@ c16e758b0c905129a50059a319bedab96c3246474ef8f7ea8a9f40cda544ea01  references/Inv
 
 | Declaration | Fixed location and evidence |
 | --- | --- |
-| `UnitApprox.Statement`, `UnitApprox.proof`, `UnitApprox.full` | `GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/` in `StatementsUnitApprox.lean:8–12`, `PUnitApprox.lean:10–84` and `AssemblyBase.lean:771–772`. Inherited [Lean, read] for the proof, with the Chapter 18 §18.7 draft's same-source review. Lines 27–38 of the producer take the real basis and lift the lattice element. |
-| `ArithmeticVolumeMultiplicative.proof`, `ArithmeticVolumeNefDual.proof` | Same directory, `ExistsFormOfMemChartRingZ.lean:189–190,245–249` and `SmallSectionCountLeOfIntegralMul.lean:162–180`. Calls on the difference of profiles and on the normalized profile respectively [Lean, read] at the cited input sites. The Chapter 18 draft review keeps its original scope. |
+| `UnitApprox.Statement`, `UnitApprox.proof`, `UnitApprox.full` | `GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/` in `StatementsUnitApprox.lean:8–12`, `PUnitApprox.lean:10–84` and `AssemblyBase.lean:771–772`. Inherited [Lean, read] for the proof, with the same-source first review of [§18.7](../chapters/18-auditing-the-published-layer-case-studies.md#187-arithmetic-hilbertsamuel-through-small-sections). Lines 27–38 of the producer take the real basis and lift the lattice element. |
+| `ArithmeticVolumeMultiplicative.proof`, `ArithmeticVolumeNefDual.proof` | Same directory, `ExistsFormOfMemChartRingZ.lean:189–190,245–249` and `SmallSectionCountLeOfIntegralMul.lean:162–180`. Calls on the difference of profiles and on the normalized profile respectively [Lean, read] at the cited input sites. §18.7 keeps that review's original scope. |
 | `fullLog`, `sum_fullLog`, `logLattice`, `logProj_fullLog`, `fullLog_eq_zero_iff`, `logLatticeEquiv`, `finrank_logLattice`, `linearIndependent_logLattice_basis`, `fullLog_unitsRep` | `GroundTheory/GlobalFields/HerbrandQuotients/UnitsHerbrand.lean:21–110,123–134`. Inherited [Lean, read] from §11.4.3.8. Projection identifies the full image and the Mathlib lattice, while the full coordinates carry the permutation action. |
 | `logLatticeProdMap`, `linearIndependent_logLattice_one`, `cycHerbrand_logLatticeRep_mul_card`, `cycHerbrand_unitsRep` | Same directory, `UnitsHerbrandValue.lean:24–144`. Inherited [Lean, read]. The constant line supplies the real comparison and its trivial factor accounts for the denominator. |
 | `GlobalTheory.T.finrank_sUnitsNumberField_add_one`, `GlobalTheory.QNorm.relIndex_sqs_sUnits`, `GlobalTheory.T.relIndex_squares_sUnitsNumberField`, `GlobalTheory.QNorm.first_inequality_sUnits` | `Development/AbelianVarietyTheory/Proofs/AdelicLatticeProofs/` in `FinrankSUnitsNumberFieldAddOneStatement.lean:7–8` and `GlobalTheory.QNorm.sUnits_rank` at `FinrankSUnitsNumberFieldAddOne.lean:130–132` (direct call to `NumberField.Units.finrank_eq`), `RelIndexSquaresSUnitsNumberField.lean:43–47`, `RelIndexSquaresSUnitsNumberFieldStatement.lean:7–8` and `FirstInequalitySUnits.lean:113–147`. The cited call sites were read. Finite-place rank and index proofs retain their published boundaries [Lean]. The parallel `SUnit.finrank_eq` in `GroundTheory/GlobalFields/SUnits.lean:161–165` also calls the ordinary rank. |

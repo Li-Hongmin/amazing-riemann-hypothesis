@@ -3089,3 +3089,367 @@ How does Masullo's 940-page manuscript handle background literature compared wit
 **Reading status.** Sections 18.2–18.4 distinguish the statements, their local deductions,
 and the upstream proofs. The three corrected Cluster II interfaces carry [Lean]. The
 Deligne–Ribet boundary example carries its own [Lean, read] tag.
+
+---
+
+## 18.7 Arithmetic Hilbert–Samuel through small sections
+
+This section reads one link of the arithmetic Hilbert–Samuel cone in archive A2: the
+conditional comparison `ArithmeticVolumeMultiplicative.proof`, the small-section counting
+step inside `G3.proof` that it consumes, and the unit approximation `UnitApprox.proof`.
+The order is motivation, examples, definitions, lemmas with proofs, the conditional
+comparison with its proof, and remarks on producers, consumers and reading levels.
+
+### 18.7.1 Motivation and two exact counts
+
+A section must pass two tests. Its coefficients must be integral in each chart, and its
+norm at infinity must be at most one. For tensor powers the norm cutoff can correspond to
+an exponentially growing region in coefficient coordinates. Taking the logarithm measures
+that growth on a polynomial scale. Moriwaki uses this count and a limsup normalized by
+the arithmetic dimension factorial. His nef arithmetic Hilbert–Samuel formula identifies
+the leading coefficient with an arithmetic self-intersection. [Moriwaki, introduction and Theorem A, arXiv v2, pp. 1–2](https://arxiv.org/pdf/math/0612269v2)
+
+**Rank one [Expository].** On $d\mathbb Z$, for a positive integer $d$, take the norm
+$\|x\|_n=2^{-n}|x|$. The small elements are $dj$ with
+$-\lfloor 2^n/d\rfloor\le j\le\lfloor 2^n/d\rfloor$. Thus their number is exactly
+$2\lfloor 2^n/d\rfloor+1$, including zero and both boundary points whenever they occur.
+For $d=1$ it is $2^{n+1}+1$. For fixed $d$, the log count is
+$n\log 2+\log(2/d)+o(1)$, since division of the count by $2^n$ tends to $2/d$.
+
+**Rank two [Expository].** Put $\omega=(1+\sqrt5)/2$, $S=\mathbb Z+\mathbb Z\omega$ and
+$R=\mathbb Z+2\mathbb Z\omega$. Use the same coefficient norm
+$\|x+y\omega\|_n=\max(2^{-n}|x|,3^{-n}|y|)$ on both lattices. Independent choices of the
+two integer coordinates give
+$$
+N_S(n)=(2^{n+1}+1)(2\cdot3^n+1),\qquad
+N_R(n)=(2^{n+1}+1)(2\lfloor 3^n/2\rfloor+1).
+$$
+At $n=1$ the counts are $35$ and $15$. Since $3^n$ is odd, the second factor for $R$ is
+exactly $3^n$. In both cases $\log N(n)=n\log 6+O(1)$. The two fixed ranks illustrate
+multiplication of cardinalities and addition of logarithms. Even the rank-two example
+has zero limit when divided by $n^2/2!$.
+
+Here $R=\mathbb Z[\sqrt5]$, since $\sqrt5=2\omega-1$, and $R$ is an order. The element
+$\omega$ satisfies $X^2-X-1=0$ and lies outside $R$. To see that $S$ is the full integral
+closure in $\mathbb Q(\sqrt5)$, write an algebraic integer as $u+v\sqrt5$ with
+$u,v\in\mathbb Q$. Its trace and norm are integers, so $p=2u$ is integral and $5(2v)^2$ is
+integral. If $2v=b/c$ in lowest terms, then $c^2$ divides $5$, hence $q=2v$ is integral.
+The norm congruence $p^2-5q^2\equiv0\pmod4$ gives $p\equiv q\pmod2$, so the element is
+$(p-q)/2+q\omega$. Conversely $S$ consists of algebraic integers since $\omega$ is
+integral. The order $R$ is integral over $\mathbb Z$, so transitivity of integrality
+gives the same closure over $R$. The coefficient norm is a convenient lattice norm
+for this calculation.
+
+### 18.7.2 Definitions: the lattices, smallness and the normalization
+
+Write $P=m\mathrm{CoordIdeal}(y)$ and $Z=\mathrm{mcPts}(P)$. For a choice $c$ of a nonzero
+coordinate in every block of $y$, the chart ring is generated over $\mathbb Z$ by the
+ratios $y_{k,i}/y_{k,c(k)}$. At degree $n$ and multidegree vector $A.a$,
+`chartLat` tests whether
+$s\prod_k y_{k,c(k)}^{-n A.a_k}$ belongs to that chart ring for every such $c$.
+`chartLatNm` tests the same expression in the integral closure of the chart ring in
+$\Omega$. Each old member is integral via a monic linear polynomial. Normalization
+changes the ring membership test, while the smallness test stays the same. In
+particular, integrality is a monic polynomial condition in the ambient field.
+Additive saturation of a subgroup would instead test for an integer multiple in the
+subgroup and is a different construction.
+
+Write $g(z)$ for evaluation after mapping integer coefficients to $\mathbb C$. In
+`IsSmallH` every multihomogeneous pair $g,h$ with degree difference $n A.a$
+and $g(y)=s h(y)$ must satisfy
+$|g(z)|\le |h(z)|A.h(z)^n$ at every $z\in Z$. This inequality includes vanishing
+denominators. Where $h(z)\ne0$, it says that the normalized ratio
+$|g(z)|/(|h(z)|A.h(z)^n)$ is at most one. The norm models above illustrate these two
+tests in finite-dimensional coefficient spaces.
+
+For a lattice family $\mathcal L_n$ and a smallness predicate, `smallSectionCount`
+is the **log** of the cardinality of the small subset. In the comparisons below
+finiteness is supplied by `PackingStatement` for the target and inherited by
+injection for the source. The archive's `arVolP` uses
+$$
+\limsup_{k\to\infty}\frac{\log N(ak)}{(ak)^{D+1}/(D+1)!}.
+$$
+Here $D$ is the generic-fibre dimension parameter and $D+1$ is the arithmetic
+dimension. Heuristically, if there are on the order of $n^D$ free coordinates
+with each having a range of exponential size in $n$, then the log count has
+order $n^{D+1}$. For example $n+1$ independent rank-one boxes of radius $2^n$
+give log count $(n+1)\log(2^{n+1}+1)$, and division by $n^2/2!$ gives $2\log 2$
+in the limit. The factorial makes the normalized coefficient comparable to
+the self-intersection in the Hilbert–Samuel formula. A limsup keeps the largest
+asymptotic rate even when the whole sequence has no limit. Control on multiples
+of $a$ bounds a subsequence, and passage to all degrees needs its own argument.
+For the classical volume of a Hermitian line bundle, convergence of the normalized
+sequence is an additional theorem. Yuan proves it, and the non-big case is the easy
+case of his proof. [Yuan, arXiv v1, introduction and Theorem 2.7](https://arxiv.org/pdf/0811.0226v1)
+
+### 18.7.3 Two lattice lemmas and unit approximation
+
+**Finite comparison lemma [Expository].** At degree $n$, let $T$ be injective on a source
+lattice and send it into a target lattice. Assume
+$\|Tx\|_{L,n}\le e^{n\eta}\|x\|_{M,n}$ and that the target ball of radius
+$e^{n\eta}$ is finite. Then the source unit ball is finite, and its log count is
+at most the target log count with norm $e^{-n\eta}\|\cdot\|_{L,n}$.
+
+**Proof.** Every source element of norm at most one has image in the specified
+target ball. The restricted map remains injective, so its image is a subset
+with exactly the source cardinality. Both balls contain zero and have
+positive cardinalities. Monotonicity of the logarithm gives the claim.
+Dividing by $n^{D+1}/(D+1)!$ for $n>0$ preserves the inequality. If this holds
+eventually for $n=ak$, the limsup of the source on that progression is bounded
+by the limsup of the target along the same progression, hence by the full
+target limsup. Indeed the infimum of the suprema of the tails describes the
+limsup, and the tail of the progression is contained in a full tail once
+$ak$ exceeds its starting index. This is the finite-count operation used
+by G3.
+
+**Lattice rounding lemma [Expository].** For a real basis $b_i$ in a finite-dimensional
+normed space with lattice $\sum_i\mathbb Z b_i$, every $v$ is within
+$R_b=\sum_i\|b_i\|$ of a lattice point. Write $v=\sum_i t_i b_i$ and take
+$\ell=\sum_i\lfloor t_i\rfloor b_i$. The difference is a sum with coefficients
+in $[0,1)$, so the triangle inequality gives $\|v-\ell\|\le R_b$. This proof
+also covers the zero-dimensional space by empty sums.
+
+**Unit approximation [Lean, read].** Let $F$ be a number field and $u_\sigma$
+real numbers on its complex embeddings, constant under conjugation and with
+$\sum_\sigma u_\sigma=0$. There is one $C$ such that for each $n\in\mathbb N$
+an $\epsilon_n\in\mathcal O_F^\times$ satisfies
+$$
+\big|\log|\sigma(\epsilon_n)|-nu_\sigma\big|\le C
+\quad\text{for every }\sigma.
+$$
+
+**Proof.** The embedding weights descend to infinite places $w$ by conjugation
+invariance. Each real place has multiplicity $m_w=1$, and each complex place
+has multiplicity $m_w=2$, so grouping the embedding sum gives
+$\sum_w m_wu_w=0$. Dirichlet's unit theorem gives the full lattice of weighted unit
+logarithms in the real coordinate space indexed by $w\ne w_0$, with a distinguished
+infinite place $w_0$ omitted. Its proof is read in
+[§5.3.1.26](05-the-square-root-barrier-core-gm.md#53126-dirichlets-weighted-logarithmic-unit-lattice).
+Here it is consumed through Mathlib's `basisUnitLattice`, and `ofZLatticeBasis`
+turns that integral basis into a real basis $b$ of the whole space. Apply lattice
+rounding in the sup norm to the vector $(nm_wu_w)_{w\ne w_0}$. By the definition of
+the image lattice, the rounded point is the log image of an actual unit $\epsilon_n$.
+The weighted errors $e_w=m_w(\log|\epsilon_n|_w-nu_w)$ are at most $R_b$ in absolute
+value at each retained place. The unit product formula and the weighted zero-sum
+condition give $\sum_w e_w=0$. Thus $|e_{w_0}|\le\sum_{w\ne w_0}|e_w|$.
+At every place the bound is at most $C=\#\{w\}R_b$. Dividing by $m_w\ge1$
+returns the stated bound for each embedding. The constant $C$ depends only on $F$,
+and the same proof covers unit rank zero, where the sum over retained places is empty. [Embedding multiplicities](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.lean#L302-L321) · [Unit product formula](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Units/Basic.lean#L138)
+
+### 18.7.4 The conditional multiplicative comparison
+
+Use the finite sets $K,\iota(k)$, characteristic-zero field $\Omega$, number
+field $F$ with $F$-algebra structure on $\Omega$, coordinate tuple $y$, Hermitian
+lines $M,L$, ideals $P_0,P'_0$ and intersection system $II$ of
+`ArithmeticVolumeMultiplicative.Statement`. Write $I(A)$ for $II$ at $P$
+on $D+1$ copies of $A$ and $g_L=\mathrm{genDeg}(P,D,L.a)$.
+Use exactly the following hypotheses.
+
+- $1\le D$, `IsIntersectionSystem II`, `IsArithVar P (D + 1)` and `Birational y`.
+- `IsNefBigDatum P0 y D M`, comprising $P_0\subseteq P$, relative
+  semipositivity, conjugation invariance, fibre nefness and positive generic
+  degree. Also $P'_0\subseteq P$, $L$ is semipositive relative to $P'_0$,
+  $L$ is conjugation-invariant, and $g_L>0$.
+- Every $z\in Z$ lies over a unique embedding $\sigma$. In `LiesOver`,
+  each same-multidegree polynomial relation $g(y)=\theta h(y)$ with
+  $\theta\in F$ specializes to $g(z)=\sigma(\theta)h(z)$.
+- $\Lambda_\sigma>0$ and both $\Lambda$ and $t$ are invariant under conjugation.
+  There are $q\in\mathbb N$ and $q$ elements of `chartLat` for $L$ in degree one
+  satisfying `KH.GeneratesOn y L.a w` and `IsBoundedHOver` with bound
+  $\Lambda_\sigma$. The latter bounds the numerator by
+  $\Lambda_\sigma|h(z)|L.h(z)$ for every representation over $\sigma$, including
+  vanishing denominators. Assume $\sum_\sigma\log\Lambda_\sigma\le\sum_\sigma t_\sigma$.
+- $a\ge1$. For each $n$ divisible by $a$, the additive map
+  $\iota_n:\Omega\to\Omega$ is injective on the source chart lattice, maps it
+  into the target chart lattice and commutes with multiplication by all
+  $\theta\in F$ on all of $\Omega$.
+- For each $\eta>0$ there are $n_0$ and an open $O$ with
+  $Z\subseteq\overline{O\cap Z}$. For $n\ge n_0$ divisible by $a$ and every source
+  chart section $f$, the pointwise comparison `PtBoundOn` on $O\cap Z$ over
+  each $\sigma$ bounds the normalized target ratio for $\iota_nf$ by
+  $e^{n(t_\sigma+\eta)}$ times the normalized source ratio. It applies to
+  all multihomogeneous representations of the two sections of the respective
+  degree differences $nM.a,nL.a$ with both denominators nonzero at the point.
+
+**Proposition [Lean, read].** With the four system suppliers
+`ArithIntersectionSystemStatement`, `HSUse`, `MoriwakiBigStatement` and
+`ResKStatement` in `arithmetic_hilbert_samuel_of_systems`, the data above satisfy
+$$
+ I(M)\le I(L)+(D+1)g_L\frac{\sum_\sigma t_\sigma}{\#\{\sigma:F\hookrightarrow\mathbb C\}} .
+$$
+The exponential factors multiply in pointwise norm comparisons. The
+correction to the self-intersection is additive because it uses their
+logarithms.
+
+**Proof.** The wrapper takes the four suppliers in the stated order.
+It supplies G3 by `selfIntersection_le_of_boundedInjection_use` from
+`HSUse` and Moriwaki bigness. It supplies `EmbeddingWeight.proof` directly,
+and supplies `TwistIntersectionInt.proof` with embedding pieces from
+intersection and resolution, and generic degree from the intersection
+system. The fourth input is `UnitApprox.proof` above. The fifth is
+`ConstantsRegular.proof` applied to `ConstantsDescend.proof` and
+`ChartConstantsDetermined.proof`. Here are the steps of the comparison
+that consumes these five inputs.
+
+1. Set $m=(\sum t_\sigma-\sum\log\Lambda_\sigma)/\#\{\sigma\}\ge0$ and
+   $s_\sigma=\log\Lambda_\sigma+m$. Then $s$ is conjugation-invariant,
+   $e^{s_\sigma}\ge\Lambda_\sigma$, and $\sum s_\sigma=\sum t_\sigma$.
+   Embedding weights supply a smooth conjugation-invariant line $B$ of
+   multidegree zero, with $B.h$ locally equal to $e^{s_\sigma}$ around each
+   point over $\sigma$. Set $L'=L\otimes B$. Its multidegree, chart lattices
+   and generic degree are those of $L$. Locally $\log L'.h=\log L.h+s_\sigma$
+   on the open nonzero-block locus. The first and second derivatives are
+   therefore unchanged there, giving relative semipositivity, and smoothness
+   follows from the product. Conjugation invariance follows from the two
+   factors. The degree-one generators for $L$ also generate for $L'$ and
+   satisfy `IsSmallH` since $L'.h\ge\Lambda_\sigma L.h$ over each $\sigma$.
+   These give `IsSmallGeneratedDatum`.
+2. Constant regularity supplies one integer $N\ge1$ such that $N\theta$ is
+   in every chart ring for every $\theta\in\mathcal O_F$, with constants
+   mapped into $\Omega$. Apply unit approximation to $s-t$ to get a uniform
+   error $C$ and units $u_n$. Define $\iota'_n f=N u_n\iota_n f$ with the
+   same constant embedding understood. Multiplication by $Nu_n$ carries
+   a chart section into the same chart lattice, since each trivialized
+   coefficient is multiplied by an element of the chart ring. It preserves
+   injectivity since $Nu_n\ne0$.
+3. Fix $\eta>0$. Take the original comparison with $\eta/2$ and increase
+   the threshold so $\log N+C\le n\eta/2$. At $z\in O\cap Z$ over $\sigma$,
+   let $g'/h'$ represent $\iota'_nf$ and $g/h$ represent $f$, with both
+   denominators nonzero at $z$. Choose a chart with one coordinate nonzero
+   in each block at $z$. The corresponding coordinates at $y$ are nonzero
+   because a coordinate vanishing at $y$ belongs to $P$ and vanishes on $Z$.
+   Represent $Nu_n^{-1}$ on this chart as $G/H$, where $H$ is a product of
+   chart coordinates and has the same multidegree as $G$. For this
+   representation, each chart generator is a coordinate divided by a chart
+   coordinate, and each integer has denominator $1$. For sums multiply
+   both sides to a common denominator and add the adjusted numerators,
+   and for products multiply numerators and denominators. This proves
+   the needed representation by induction on the generated algebra.
+   $H(z)\ne0$, and `LiesOver` gives
+   $G(z)=N\sigma(u_n^{-1})H(z)$.
+4. The pair $g'G,N^2 h'H$ represents $\iota_n f$ since
+   $(Nu_n)(Nu_n^{-1})=N^2$. The degree difference is $nL.a$ by homogeneity
+   and the denominator is nonzero at $z$. If $r=|g(z)|/(|h(z)|M.h(z)^n)$,
+   apply the original comparison to this pair and cancel $|H(z)|$.
+   Since $|\sigma(u_n^{-1})|=|\sigma(u_n)|^{-1}$, the result is
+   $$
+   \frac{|g'(z)|}{|h'(z)|L.h(z)^n}
+     \le N|\sigma(u_n)|e^{n(t_\sigma+\eta/2)}r.
+   $$
+   Divide by $e^{ns_\sigma}$ to use $L'$. The unit bound
+   $|\sigma(u_n)|\le e^{n(s_\sigma-t_\sigma)+C}$ and the new threshold
+   give a final factor at most $e^{n\eta}$. As the representations were
+   arbitrary this gives the G3 pointwise hypothesis on $O\cap Z$.
+5. Apply G3 to $M,L',\iota'_n$. The complete conditional counting step
+   of G3 is given below. It yields $I(M)\le I(L')$.
+   The twist-intersection input gives the correction from the mean of $s$ as
+   $I(L')=I(L)+(D+1)g_L\sum s_\sigma/\#\{\sigma\}$.
+   Substituting $\sum s_\sigma=\sum t_\sigma$ proves the inequality.
+
+### 18.7.5 Where G3 uses the finite counts
+
+The G3 producer takes `LocalRep.Statement`, `ConstantShift.Statement`,
+`ArithmeticVolumeBig.Statement`, `G7.Statement` and `PackingStatement`.
+Here is its counting and limiting argument with those inputs.
+
+Fix $\eta>0$ and loosen $L'$ by multiplying its metric weight by $e^\eta$,
+calling the result $L'_\eta$. Its degree data stay fixed, semipositivity and
+conjugation invariance persist, and the small generators stay small.
+Local representations give source and target fractions with denominators
+nonzero at any chosen $z$. On a neighbourhood where both denominators stay
+nonzero, the pointwise comparison on the dense subset and source smallness
+bound the target normalized ratio by $e^{n\eta}$. Continuity of the
+polynomial evaluations and positive metric weight extends this bound to
+$z$. For any other target representation, cross-multiplication gives
+equal evaluations at $z$ because the homogeneous difference belongs to
+$P$. Multiplying out the bound with the local nonzero denominator gives
+the inequality for the other representation even if its denominator
+vanishes. Thus $\iota'_n$ injects the small sections for $M$ into those
+for $L'_\eta$ eventually on $a\mid n$.
+
+Packing supplies finiteness and the upper bound $C_0(n+1)^{D+1}$ on the
+target log count. It applies because the target chart lattice is contained
+in its normalized chart lattice. Write $v(n)$ for the target log count
+divided by $n^{D+1}/(D+1)!$. For $n\ge1$, $n+1\le2n$ gives an upper bound
+independent of $n$. The $n=0$ quotient in Lean is zero and has no effect
+on the limsup. G7 bounds $\limsup v$ by $I(L'_\eta)$.
+
+On the source side G3 applies `ArithmeticVolumeBig.Statement` to the
+$a$th power of $M$. Semipositivity, nefness and conjugation invariance
+persist under positive powers. The logarithmic weight and its Levi form are multiplied by $a$, the fibre degree scales by $a$, and conjugation commutes with taking powers. Its degree-$k$ lattice and smallness
+test equal the original degree-$ak$ data, since the degree vector is
+multiplied by $a$ and $(M.h^a)^k=M.h^{ak}$. Multilinearity of the intersection
+system multiplies $I(M)$ by $a^{D+1}$, one factor for each slot. Hence
+the source lower bound is $a^{D+1}I(M)$. For any $\delta>0$ the target
+sequence has $v(ak)\le\limsup v+\delta$ eventually, since $a\ge1$.
+Compare log counts at degree $ak$ and divide by $k^{D+1}/(D+1)!$.
+The resulting upper bound is $a^{D+1}(\limsup v+\delta)$ because
+$(ak)^{D+1}=a^{D+1}k^{D+1}$. Take the limsup, cancel the positive power
+of $a$ and let $\delta$ decrease to zero. This gives
+$I(M)\le\limsup v\le I(L'_\eta)$.
+
+The constant-shift input gives
+$I(L'_\eta)=I(L')+(D+1)\eta\,\mathrm{geomDeg}(P,L',D)$.
+Given $\varepsilon>0$, choose
+$\eta=\varepsilon/((D+1)(|\mathrm{geomDeg}(P,L',D)|+1))$.
+The correction is then at most $\varepsilon$ and the desired inequality
+follows. This last shift uses `geomDeg`. The embedding twist in the
+multiplicative comparison uses `genDeg`.
+
+
+### 18.7.6 Remarks: producers, consumers and reading boundary
+
+**Remark (who consumes the comparison).** `provHS_of_use` places
+`arithmetic_hilbert_samuel_of_systems` in the last slot of `Prov.HS`, next to the
+G3 wrapper `selfIntersection_le_of_boundedInjection_use` built from the same system
+suppliers. A parallel producer, `hilbert_samuel_G3Star_of_systems`, reaches the
+same `ArithmeticVolumeMultiplicative.Statement` with `MoriwakiHSStatement` in place of
+`HSUse`. It feeds the same five kinds of input, including `UnitApprox.proof`, to the
+same `ArithmeticVolumeMultiplicative.proof`. `UnitApprox.proof` has three further
+consumers: `SmallSectionsUpperOfUse.lean:18`, `HilbertSamuelG7sOfStatements.lean:38`
+and the export `UnitApprox.full` in `AssemblyBase.lean:771–772`. This section does
+not re-derive whether `Prov.HS` lies in the closure of `src/Main.lean`, so that
+reachability remains [Open].
+
+**Remark (a namesake).** `Dominated.lean:191` declares another
+`ArithmeticVolumeMultiplicative.Statement` in the namespace
+`GroundTheory.Heights₂.Heights.IndefiniteRowSideFullHecke.HilbertSamuel`. Its
+pointwise hypothesis is phrased through `PtDominated`. It is a different
+declaration. All statements in this section refer to the one in
+`StatementsArith.lean:351–375`, which `ExistsFormOfMemChartRingZ.lean` imports.
+
+**Remark (reading levels).** The finite examples and the two lattice lemmas are
+textbook explanations [Expository]. The unit proof and the two conditional
+comparison bodies are local R3 source readings [Lean, read]. Dirichlet's full lattice
+is read separately in §5.3.1.26. The deeper suppliers of intersection, resolution,
+embedding weights, twist, constant regularity, local representation, packing, big
+lower bound and G7 upper bound remain named [Lean] inputs where furnished by the
+archive. Their deeper proof reading remains [Open]. The classical arithmetic
+Hilbert–Samuel formula is cited as [Paper]. Moriwaki's theorem and Yuan's limit are
+background and do not replace the archive's named suppliers. A same-source first
+review checked five load-bearing points: the lattice model, the unit approximation,
+the $N^2$ clearing by an inverse unit, the G3 limit bridge, and the literature and
+conditional boundary. It found them sound. It is not an independent cross-source
+review, and none of these readings is a Lean kernel check. Kernel status of the
+archive is tracked in Chapter 16.
+
+### 18.7.7 Archive map
+
+All archive references in this section use A2, Lean and Mathlib `v4.33.1`,
+joined SHA-256
+`9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`.
+Per-file hashes and the declaration ledger are in the
+[source ledger](../sources/SOURCES.md#chapter-18-187-arithmetic-hilbertsamuel-through-small-sections).
+
+| Text above | Archive path and lines |
+|---|---|
+| Chart compatibility, normalization, smallness and packing | `src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/ArithmeticHilbertSamuelLowerBound.lean:14–31,52–67,86–99,116–145` |
+| Log and limsup normalization, specialization of constants | `src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/PenVol.lean:32–37`, `src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/PenHost.lean:13–17` |
+| Precise assumptions of G3 and the multiplicative comparison | `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/StatementsArith.lean:64–95,337–375,404–416,437–444` |
+| Whole unit supply branch | `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/StatementsUnitApprox.lean:8–12`, `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/PUnitApprox.lean:10–84` |
+| Rounding, image lattice and basis in the pinned Mathlib | [ZLattice/Basic.lean:123–136,212–222,609–638](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/ZLattice/Basic.lean#L123) · [Units/DirichletTheorem.lean:78–100,174–177,374–376,470–473](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean#L78) |
+| Chart fractions, regular constant multiplication and entire comparison | `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/ExistsFormOfMemChartRingZ.lean:19–187,189–346` |
+| G3 local-bound and finite-count steps, shift and limit | `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/SmallSectionCountLeOfInjOn.lean:37–266,268–326,332–448` |
+| The other three direct inputs of the comparison | `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/StatementsEmbeddingWeight.lean:11–18`, `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/StatementsConstantsRegular.lean:9–14`, `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/StatementsTwistIntersectionInt.lean:12–24` |
+| Assembly of suppliers | `src/Development/WeilBound/CoreStatements/AutomorphicKernels/MoriwakiBigness/HilbertSamuelApplications/ArithmeticHilbertSamuelOfSystems.lean:8–20`, `src/Development/WeilBound/CoreStatements/AutomorphicKernels/MoriwakiBigness/HilbertSamuelApplications/SelfIntersectionLeOfBoundedInjectionUse.lean:8–15` |
+| Consumers and the parallel producer | `src/Development/WeilBound/CoreStatements/AutomorphicKernels/MoriwakiBigness/HilbertSamuelApplications/ProvHSOfUse.lean:12–19`, `src/Development/AutomorphicSpectrum/Proofs/MetricProofs/HilbertSamuelG3StarOfStatements.lean:28–40`, `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/AssemblyBase.lean:771–772`, `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/Dominated.lean:191` |
