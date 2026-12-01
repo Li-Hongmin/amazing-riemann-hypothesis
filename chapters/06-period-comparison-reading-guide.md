@@ -6,6 +6,6 @@
   - [§6.4.25.2 Choosing a period with nonzero norm and transporting its norm](06-stepanovs-method-and-multiplicity.md#norm-selection-equivariance) selects unramified coefficients and computes the norm multiplier for the stable line.
   - [§6.4.25.3 Crystalline period coordinates and Frobenius](06-stepanovs-method-and-multiplicity.md#crystalline-period-matrix-and-frobenius) follows the comparison basis to its inverse pair and the descended Frobenius matrix.
 - [§6.4.26 Fixed coordinates and finite-extension descent](06-stepanovs-method-and-multiplicity.md#semilinear-coordinate-descent) descends the coordinates to the finite intersection and obtains potential semistability after restriction.
-- [§6.4.27 Potentially crystalline modules after finite restriction](06-stepanovs-method-and-multiplicity.md#potentially-crystalline-restriction) identifies the packaged potentially crystalline module with the crystalline module of the restriction over the larger field and fixes its normalisation.
+- [§6.4.27 Potentially crystalline modules after finite restriction](06-stepanovs-method-and-multiplicity.md#potentially-crystalline-restriction) identifies the packaged potentially crystalline module with the crystalline module of the restriction over the larger field and fixes its normalisation $[K'_0:\mathbb Q_\ell]$, which differs from $[K':\mathbb Q_\ell]$ for $\mathbb Q_3(\sqrt 3)\subset\mathbb Q_3(\sqrt 3,i)$ although that layer is unramified.
 
 [Chapter 6, P7](./06-stepanovs-method-and-multiplicity.md) · [Proof map](../notes/proof-map.md#chapter-6-period-comparison)
