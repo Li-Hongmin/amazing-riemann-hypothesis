@@ -9837,3 +9837,18 @@ Status: author-level reading of the files above. Independent review and local Le
 - **[LapidRallis2005]** p. 334, Remark 3: still unread. On 2026-12-01 the Weizmann home page of E. Lapid did not answer, OpenAlex lists the chapter as closed access, and no open copy was found. [Open]
 - **Computation.** `check_dv.py` in the run directory: exact $\mathrm{GL}_1$ identities at $q=4$, $s=1$ ($\alpha=1,2,1/3$), and $\mathrm{GL}_2$ Cartan sums with Macdonald's formula truncated at $\lvert e_i\rvert\le30$ agreeing with $1071/460$ and $11025/6292$ to within $2\cdot10^{-13}$. [Expository]
 - **Export closure.** Single-root traversal from `riemannHypothesis` of the five-root export `alp-export-main-theorems.ndjson.gz` with the `closure` tool of the Chapter 19 doubling run (binary SHA-256 `04427703e8ecf1d94cfe164aebc8dac35e596f5ac656411cab490cd2d65a5525`). It reaches `LFun.dv`, `LocalZetaOn`, `LvTw_div_dv_split`, `localZetaOn_split`, `zeta_sum_GL_complex` and `heckeForm_of_doubling'`, but not `heckeForm_of_doubling₂`. CPU 194 s, nice 19. [Lean, computation]
+
+### Chapter 11 exceptional twists and LemmaK
+
+The pinned A2 archive supplies the quantitative estimate in [§11.4.10](../chapters/11-the-window-bound-vwin.md#11410-a-torsion-bound-for-exceptional-twists). Under
+`src/Development/AutomorphicArithmetic/AutomorphicVarieties/`, see
+`GeneratorCountTuples/LemmaK.lean:9–17`, `ModularityArgument/ClassCounting/LemmaKOfSteps.lean:170–174`,
+`LemmaKOfLitN.lean:28–31` in the same directory, and its
+`ExponentLe.lean:70–125`, `NumThree.lean:211–378` and `SFinal.lean:100–163`.
+The rank branch goes through
+`LiteratureResults/KTheoryStability/ReductionBoundsTorsion/TorsionIntegers/Bridge.lean:34–35`
+and `FinalOdd.lean:8–11` in the parent directory.
+
+- **[Soule1979]** Metadata reconfirmed 2026-12-01 through Crossref. The exact original proposition and page for the comparison with this particular quantitative argument are [Open]. [Publisher record](https://doi.org/10.1007/BF01406843)
+- **[MilneCFT]** J. S. Milne, *Class Field Theory*, v4.03, VIII §4, Theorem 4.2, p. 241, gives the global Brauer invariant sequence used for the Eisenstein quadratic example. PDF retrieved 2026-12-01, SHA-256 `50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5`. [Author PDF](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+- **[StacksKummer]** The Stacks Project, §59.28, Lemma 59.28.1, gives the étale Kummer sequence for an invertible exponent. Retrieved 2026-12-01. [Tag 03PL](https://stacks.math.columbia.edu/tag/03PL)
