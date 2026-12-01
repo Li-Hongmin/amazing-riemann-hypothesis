@@ -397,7 +397,7 @@ Weil identity equates the full zero distribution with local terms, including
 an archimedean term and prime powers tested at both $n\log N\mathfrak p$ and
 $-n\log N\mathfrak p$. Masullo's proposed identity would give
 $T_\alpha(\varphi)=W_\chi(\varphi)$ for all widths on this component. Trivial-character
-pole terms are absent for $\chi_{-4}$. [Paper] Weil, equation (11), and Masullo,
+pole terms are absent for $\chi_{-4}$. [Paper] Weil (`[Weil1952]`), equation (11), and Masullo,
 equations (12.5.1.1)–(12.5.1.3), pp. 519–520.
 [Weil's text](https://denisevellachemla.eu/transc-Weil-1952.pdf) · [Chapter 14, §14.2.2](14-masullos-trace-formula-route.md#1422-functional-analytic-strip-model-why-α-independence-of-the-geometric-side-carries-100-of-grh)
 
@@ -474,9 +474,9 @@ is the test-function argument in §14.2.2. The positive-width operator trace
 and its comparison with the common geometric distribution remain [Open].
 [Expository] [Chapter 14, §14.2.2](14-masullos-trace-formula-route.md#1422-functional-analytic-strip-model-why-α-independence-of-the-geometric-side-carries-100-of-grh)
 
-**Remarks.** Landau's 1905 paper and Pólya's 1930 paper give the classical
+**Remarks.** Landau's 1905 paper (`[Landau1905]`) and Pólya's 1930 paper (`[Polya1930]`) give the classical
 sign and oscillation background. P5 localizes the derivative argument to
-windows in $\log x$. Weil's formula gives the full zero distribution.
+windows in $\log x$. Weil's formula (`[Weil1952]`) gives the full zero distribution.
 The half-density and Haar normalizations enter the next axis.
 [Source register](../sources/SOURCES.md#chapter-15-axis-ii)
 

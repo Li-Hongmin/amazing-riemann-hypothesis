@@ -1315,7 +1315,7 @@ textbook chapters carry their key in bold and an explicit `Verified:` record bel
   Verified: 2026-11-21 via MAA / JSTOR (`doi:10.2307/2695443`), vol. 109, no. 6, pp. 534–543.
 - **[Landau1905]** E. Landau, "Über einen Satz von Tschebyschef", *Mathematische Annalen* 61
   (1905), 527–550, doi:10.1007/BF01449495 (cited in Chapter 15).
-  Verified via the volume and publisher records, vol. 61, pp. 527–550. [Journal volume](https://geodesic.mathdoc.fr/item/MAN_1905__61_158244/) · [Publisher DOI](https://doi.org/10.1007/BF01449495)
+  Verified: 2026-11-29 via Mathdoc (`MAN_1905__61_158244`) and Springer (`doi:10.1007/BF01449495`), *Math. Ann.* vol. 61 (1905; Crossref deposit metadata 1906), pp. 527–550. [Journal volume](https://geodesic.mathdoc.fr/item/MAN_1905__61_158244/) · [Publisher DOI](https://doi.org/10.1007/BF01449495)
 - **[Landau1909]** E. Landau, *Handbuch der Lehre von der Verteilung der Primzahlen*, Band 1, B. G. Teubner,
   Leipzig, 1909 (cited in Chapter 4). §53, "Genauere Restabschätzung beim Übergang zu $\psi(x)$ und $\vartheta(x)$",
   pp. 193–194: from $\sum_{n\le x}\Lambda(n)\log(x/n)=x+O(xe^{-\sqrt[11]{\log x}})$ and $\delta=e^{-\sqrt[12]{\log x}}$, the
@@ -1419,7 +1419,7 @@ textbook chapters carry their key in bold and an explicit `Verified:` record bel
 - **[Polya1930]** G. Pólya, "Über das Vorzeichen des Restgliedes im Primzahlsatz", *Nachrichten von
   der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse* 1930,
   19–27 (cited in Chapter 15).
-  Corrected reprint in *Number Theory and Analysis*, Plenum, 1969, pp. 233–244. The publisher's opening note identifies the original Göttingen printing. [Corrected reprint](https://doi.org/10.1007/978-1-4615-4819-5_16)
+  Verified: 2026-11-29 via Göttingen Digitalisierungszentrum (`PPN252457811_1930`, *Nachr. Ges. Wiss. Göttingen* 1930, pp. 19–27, PDF SHA-256 `13b7537626c701866aeb6809d5739291de72533ad2469f17c39a1727346b65a2`) and Springer (`doi:10.1007/978-1-4615-4819-5_16`; corrected reprint in *Number Theory and Analysis*, Plenum, 1969, pp. 233–244, whose opening note records the 24 January 1930 Göttingen presentation). [Göttingen original](https://gdz.sub.uni-goettingen.de/de/id/PPN252457811_1930) · [Corrected reprint](https://doi.org/10.1007/978-1-4615-4819-5_16)
 - **[Rallis1984]** S. Rallis, "On the Howe duality conjecture", *Compositio Mathematica* 51 (1984),
   no. 3, 333–399; open copy at `http://www.numdam.org/item/CM_1984__51_3_333_0/` (cited in
   Chapters 7 and 12).
@@ -1617,7 +1617,7 @@ textbook chapters carry their key in bold and an explicit `Verified:` record bel
   *Communications du Séminaire Mathématique de l'Université de Lund* [Meddelanden från Lunds
   Universitets Matematiska Seminarium], Tome Supplémentaire dédié à Marcel Riesz (1952), 252–265
   (cited in Chapters 14 and 15).
-  Reprinted in *André Weil: Œuvres Scientifiques*, Vol. II, Springer, 1979, pp. 48–61 (pp. 570–583 in the Springer electronic edition). Equation (11) pairs the height-limited sum over zeros, as the height tends to infinity, with the local terms, including both prime-power directions. [Reprint DOI](https://doi.org/10.1007/978-1-4757-1705-1_60) · [Text, equation (11)](https://denisevellachemla.eu/transc-Weil-1952.pdf)
+  Verified: 2026-11-29 via Lund Riesz Festschrift records (1952, pp. 252–265), Springer reprint (`doi:10.1007/978-1-4757-1705-1_60`, *André Weil: Œuvres Scientifiques*, Vol. II, 1979, pp. 48–61; electronic pp. 570–583), and transcription PDF (`transc-Weil-1952.pdf`, SHA-256 `1edd4a831d2fcc3a5d01d82d7bbb933b7916b84d4e87b60bbe144dd883c8ce26`, p. 8, equation (11), pairing the height-limited zero sum as $T \to +\infty$ with the archimedean and two-sided prime-power terms). [Reprint DOI](https://doi.org/10.1007/978-1-4757-1705-1_60) · [Text, equation (11)](https://denisevellachemla.eu/transc-Weil-1952.pdf)
 - **[Weil1964]** A. Weil, "Sur certains groupes d'opérateurs unitaires", *Acta Mathematica* 111
   (1964), 143–211, doi:10.1007/BF02391012 (cited in Chapters 7 and 14).
   Verified: 2026-11-21 via Project Euclid / Springer (`doi:10.1007/BF02391012`), vol. 111, pp. 143–211.
@@ -9186,7 +9186,7 @@ The A2 references below support [Chapter 9, §9.4.34](../chapters/09-heights-slo
 
 ## Chapter 15 Axis II
 
-- **Landau and Pólya.** [Landau1905] and [Polya1930] supply the classical sign and oscillation background. The localized fixed-relative-log-width criterion is the Alpöge–Claude archive's P5. [Landau, original journal volume](https://geodesic.mathdoc.fr/item/MAN_1905__61_158244/) · [Pólya, corrected reprint](https://doi.org/10.1007/978-1-4615-4819-5_16)
+- **Landau and Pólya.** [Landau1905] and [Polya1930] supply the classical sign and oscillation background. The localized fixed-relative-log-width criterion is the Alpöge–Claude archive's P5. [Landau, original journal volume](https://geodesic.mathdoc.fr/item/MAN_1905__61_158244/) · [Pólya, Göttingen original](https://gdz.sub.uni-goettingen.de/de/id/PPN252457811_1930) · [Pólya, corrected reprint](https://doi.org/10.1007/978-1-4615-4819-5_16)
 - **P5 and cyclic levels.** Archive A2 supplies `Deduction.PoleData` and `WindowHypU` in `LandauZeroFreeCriterion.lean:15–29`, `poleData` in `LandauTheorems/poleData.lean:248–402`, and `landau_window` and `zeroFree_of_rpow_window` at `LandauTheorems/landauWindow.lean:83–166` and `LandauTheorems/ZeroFreeOfRpowWindow.lean:11–14`. These are under `src/Development/AutomorphicArithmetic/DedekindLFunctions/`. The scope is inherited from Chapter 3. [Chapter 3](../chapters/03-landau-window-criterion.md#345-the-landau-window-criterion-landau_window-lemmal-zerofree_of_rpow_window)
 - **Weil and Masullo.** [Weil1952], equation (11), sums over the full zero distribution using a height limit. [Masullo], Theorem 12.5.1.1 and equations (12.5.1.1)–(12.5.1.3), pp. 519–520, state the strip identity discussed in Chapter 14. The positive-width trace and the identification with a width-independent geometric distribution remain [Open]. [Weil](https://denisevellachemla.eu/transc-Weil-1952.pdf) · [Masullo](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf) · [Chapter 15](../chapters/15-two-proofs-side-by-side.md#1542-axis-ii-one-sided-landau-windows-versus-two-sided-explicit-traces)
 
