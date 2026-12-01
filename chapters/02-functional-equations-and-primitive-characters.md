@@ -2725,45 +2725,120 @@ standpoint the duplication is benign — and in fact helpful: `RhOfRight.lean` (
 dependencies, so one can read and type-check the passage from `Claim.HalfPlane` to all five
 final theorem shapes against stock Mathlib in seconds [Lean, read].
 
+<a id="dirichlet-grh-and-dedekind-zeta"></a>
+
 ### 2.5.2 What Dirichlet GRH does and does not imply for Dedekind zeta functions
 
-Once `EveryCharacter` (and hence GRH for all primitive Dirichlet $L$-functions) is established,
-what follows automatically for number fields $K / \mathbb Q$ by classical algebraic number theory,
-even without formalizing Dedekind zeta functions? The answer splits sharply along abelian versus
-non-abelian Galois groups [Expository]:
+**Motivation.** Theorem 2.6 places every zero of every Dirichlet $L$-function in the open critical strip on $\Re s=1/2$, given `EveryCharacter`. A Dedekind zeta function $\zeta_K$ of a number field is a different Dirichlet series: it counts ideals of $\mathcal O_K$ rather than integers twisted by a character. The question is how much of the Riemann Hypothesis for $\zeta_K$, the Extended Riemann Hypothesis (ERH), the five theorems of `src/Main.lean` already give. The answer turns on one property of $K$. If $K/\mathbb Q$ is abelian, $\zeta_K$ is a product of Dirichlet $L$-functions up to finitely many harmless Euler factors, and Theorem 2.6 places its strip zeros on the line. If $K/\mathbb Q$ is not abelian, a factor that is not a Dirichlet $L$-function appears, and nothing in Chapter 2 controls its zeros. This subsection proves the first statement, computes three fields by hand, and locates the step at which the argument stops when the word "abelian" is removed [Expository].
 
-1. **Abelian number fields: RH for $\zeta_K(s)$ follows.** By the Kronecker–Weber theorem, every
-   finite abelian extension $K / \mathbb Q$ lies inside some cyclotomic field $\mathbb Q(\zeta_N)$.
-   Viewing $\operatorname{Gal}(\mathbb Q(\zeta_N)/\mathbb Q) \cong (\mathbb Z/N\mathbb Z)^\times$,
-   the character group $X(K)$ of $\operatorname{Gal}(K/\mathbb Q)$ identifies with a subgroup of
-   Dirichlet characters modulo $N$, and class field theory (see Washington, *Introduction to
-   Cyclotomic Fields*, 2nd ed., Springer, 1997, Theorem 4.3, or Davenport, *Multiplicative Number
-   Theory*, 3rd ed., Springer, 2000, Chapter 4) gives the exact factorization
-   $$\zeta_K(s) = \prod_{\chi \in X(K)} L(s, \chi^*),$$
-   where $\chi^*$ is the primitive Dirichlet character attached to $\chi$. Because this is a
-   *honest product with positive integer exponents* (exponent $1$ for each $\chi \in X(K)$), no
-   factor is in the denominator: for $\chi = 1$ we get $\zeta(s)$ (whose single pole at $s = 1$
-   supplies the simple pole of $\zeta_K(s)$ at $s = 1$), and for $\chi \neq 1$ the factor
-   $L(s,\chi^*)$ is entire. Therefore the zeros of $\zeta_K(s)$ in $0 < \Re s < 1$ are simply the
-   union of the zeros of $L(s,\chi^*)$ ($\chi \in X(K)$), all of which lie on $\Re s = 1/2$ by
-   Theorem 2.6. (In particular, for the abelian CM "host" fields $E \subset \mathbb Q(\zeta_N)$
-   that appear in Chapters 4, 5, and 11, $\zeta_E(s)$ factors into primitive Dirichlet
-   $L$-functions — a fact that is central to why finite Fourier analysis on the character group of
-   $E$ works in Chapter 5, though of course Chapters 4–11 never assume GRH when proving it!)
-2. **Non-abelian number fields: ERH does *not* follow from Dirichlet GRH.** For an arbitrary
-   Galois extension $K / \mathbb Q$, Artin's decomposition writes $\zeta_K(s)$ as a product of
-   Artin $L$-functions of irreducible representations of $\operatorname{Gal}(K/\mathbb Q)$, and
-   Brauer's induction theorem expresses each Artin $L$-function as an alternating product
-   $\prod_i L(s, \psi_i)^{n_i}$ of **Hecke $L$-functions of intermediate subfields $F_i \subset K$**
-   with $n_i \in \mathbb Z$. Two obstructions block any deduction from `EveryCharacter`: first,
-   the base fields $F_i$ are in general nontrivial extensions of $\mathbb Q$, so $L(s,\psi_i)$ is
-   a Hecke (or principal Dirichlet) $L$-function over $F_i$, not over $\mathbb Q$; second, even if
-   one knew non-vanishing on $\Re s > 1/2$ for some factors, negative exponents $n_i < 0$ mean a
-   zero of one factor could in principle cancel against another unless Artin's holomorphy
-   conjecture or zero-freeness of *all* factors on $\Re s > 1/2$ is known first. Thus the
-   Extended Riemann Hypothesis (ERH) genuinely lies outside the scope of the five theorems of
-   `src/Main.lean`, matching Alpöge's remark that he expects ERH only "with more time"
-   [Paper; remark p. 1].
+**What is formal and what is not.** The ledger below keeps the sources apart.
+
+- [Lean, read] `UpperTheory.EveryCharacter` (`src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean:13`) and Theorem 2.6 (§2.4.2). Both concern Dirichlet $L$-functions over $\mathbb Q$ only; no declaration in nodes P1 and P3 mentions a number field other than $\mathbb Q$.
+- [Lean] Mathlib at the pinned commit `0df444a` defines `NumberField.dedekindZeta` (`Mathlib/NumberTheory/NumberField/DedekindZeta.lean:47`) as the $L$-series of the ideal-counting function. By the definition of `LSeries` (`Mathlib/NumberTheory/LSeries/Basic.lean:161–165`) its value is $0$ wherever the series does not converge absolutely, in particular throughout $0<\Re s<1$. A Lean statement "every zero of `dedekindZeta K` in the strip has real part $1/2$" would therefore be false, not a form of ERH. Any formal ERH must be stated for a continuation.
+- [Lean, read] Outside nodes P1 and P3, the archive builds such a continuation through Tate's thesis, `continuedDedekindZeta` (`src/GroundTheory/GlobalFields/TateThesis/DedekindZetaContinuation.lean:40`). It agrees with `dedekindZeta` on $\Re s>1$ (line 47) and is differentiable off $s=1$ (line 52). For quadratic fields it proves the factorization $\zeta_K=\zeta\cdot L(\cdot,\chi_K)$, on $\Re s>1$ as `dedekindZeta_eq_mul` and on $\mathbb C\setminus\{1\}$ as `continuedDedekindZeta_eq_mul` (`src/GroundTheory/GlobalFields/AnalyticClassNumber/Quadratic.lean:156,165`). We read these two proof bodies. Their inputs, the Artin-series identity `artinL_leftRegular` (`src/GroundTheory/GlobalFields/Artin/Regular.lean:75`) and the continuation, are read at statement level only. Whether `src/Main.lean` reaches these files is [Open].
+- [Expository] Composing the quadratic factorization with Theorem 2.6 into ERH for quadratic fields, and the general abelian argument of §2.5.2.3, are not formalized anywhere in the archive or in Mathlib. They are the classical arguments, written out below.
+- [Paper] The following are cited, not formalized here: the exact factorization with primitive characters (R. Sharifi, *Iwasawa Theory* lecture notes, Ch. 4, Proposition 4.1.21; L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Theorem 4.3), the Kronecker–Weber theorem (A. V. Sutherland, MIT 18.785 Fall 2019, Lecture 20, Theorem 20.1), Hecke's continuation of $\zeta_K$ (Neukirch, *Algebraic Number Theory*, Ch. VII), Artin's factorization and Brauer's theorem, and the Chebotarev density theorem (Sutherland, Lecture 28, Theorem 28.9). Exact locations are in the [source record](../sources/SOURCES.md#ch02-dedekind-grh-sources).
+
+#### 2.5.2.1 Two abelian examples by hand
+
+**Example 1 ($K=\mathbb Q(i)$). [Expository]** The ring of integers is $\mathbb Z[i]$, a principal ideal domain with four units, so the number $a_K(n)$ of ideals of norm $n$ equals $r_2(n)/4$, where $r_2(n)$ counts pairs $(x,y)\in\mathbb Z^2$ with $x^2+y^2=n$. Let $\chi_{-4}$ be the nontrivial character modulo $4$. The primes behave in three ways.
+
+- $p=2$ ramifies: $2=-i(1+i)^2$, and the local factor of $\zeta_K$ is $(1-2^{-s})^{-1}$.
+- $p\equiv1\pmod 4$ splits into two primes of norm $p$, e.g. $5=(2+i)(2-i)$. The local factor is $(1-p^{-s})^{-2}$, which equals $(1-p^{-s})^{-1}(1-\chi_{-4}(p)p^{-s})^{-1}$ because $\chi_{-4}(p)=1$.
+- $p\equiv3\pmod 4$ stays prime with norm $p^2$, e.g. $3$. The local factor is $(1-p^{-2s})^{-1}=(1-p^{-s})^{-1}(1+p^{-s})^{-1}$, and $\chi_{-4}(p)=-1$.
+
+Since $\chi_{-4}(2)=0$, the factor at $2$ also matches $\zeta(s)L(s,\chi_{-4})$. Multiplying the local factors gives
+$$\zeta_{\mathbb Q(i)}(s)=\zeta(s)\,L(s,\chi_{-4})\qquad(\Re s>1).$$
+On coefficients this is Jacobi's two-square formula $r_2(n)/4=\sum_{d\mid n}\chi_{-4}(d)$. For $n=1,\dots,10$ both sides give $1,1,0,1,2,0,0,1,1,2$. A script in the run directory checks the identity exactly for every $n\le3000$ (computational certificate in the [source record](../sources/SOURCES.md#ch02-dedekind-grh-sources)).
+
+**Example 2 ($K=\mathbb Q(\sqrt5)$). [Expository]** Let $\zeta_5=e^{2\pi i/5}$. The Gauss sum $g=\zeta_5-\zeta_5^2-\zeta_5^3+\zeta_5^4$ satisfies $g^2=5$: expand the square and reduce with $\zeta_5^5=1$ and $1+\zeta_5+\zeta_5^2+\zeta_5^3+\zeta_5^4=0$. Thus $K\subseteq\mathbb Q(\zeta_5)$. The Galois group of $\mathbb Q(\zeta_5)$ is $(\mathbb Z/5\mathbb Z)^\times=\{1,2,3,4\}$, cyclic with generator $2$. Its unique subgroup of index $2$ is $H=\{1,4\}=\{\pm1\}$, and $K$ is the fixed field of $H$. The Dirichlet characters modulo $5$ that are trivial on $H$ are the trivial character and the Legendre symbol $\chi_5(a)=(a/5)$. The two quartic characters send $2\mapsto\pm i$, hence $-1=2^2\mapsto-1$, so they are excluded. Hence the character group of $K$ is $X=\{1,\chi_5\}$. The ring of integers is $\mathbb Z[\varphi]$ with $\varphi=(1+\sqrt5)/2$, a root of $x^2-x-1$. By the Dedekind–Kummer criterion, the splitting of $p$ follows the factorization of $x^2-x-1$ modulo $p$.
+
+- $p=5$: $x^2-x-1\equiv(x-3)^2$, so $5=(\sqrt5)^2$ ramifies; $\chi_5(5)=0$.
+- $p=11$: $x^2-x-1\equiv(x-4)(x+3)$, so $11=(4+\sqrt5)(4-\sqrt5)$ splits; $\chi_5(11)=1$.
+- $p=2,3$: $x^2-x-1$ has no root modulo $p$, so $p$ is inert; $\chi_5(2)=\chi_5(3)=-1$.
+
+In the language of Lemma 2.5.2b below, the residue degree of $p\ne5$ is the order of $p$ in $(\mathbb Z/5\mathbb Z)^\times/H$. For $p=11\equiv1$ it is $1$, and for $p=2$ it is $2$ because $2\notin H$ but $2^2=4\in H$. The same local bookkeeping as in Example 1 gives $\zeta_{\mathbb Q(\sqrt5)}(s)=\zeta(s)L(s,\chi_5)$. For $n=1,\dots,11$ the ideal counts are $1,0,0,1,1,0,0,0,1,0,2$. The script checks that the number of roots of $x^2-x-1$ modulo $p$ is $1+\chi_5(p)$ for all $p<10^4$, and that the multiplicative ideal count equals $\sum_{d\mid n}\chi_5(d)$ for $n\le3000$ (computational certificate in the [source record](../sources/SOURCES.md#ch02-dedekind-grh-sources)).
+
+#### 2.5.2.2 Definitions
+
+**Dedekind zeta function.** For a number field $K$,
+$$\zeta_K(s)=\sum_{\mathfrak a\ne0}N\mathfrak a^{-s}=\prod_{\mathfrak p}\bigl(1-N\mathfrak p^{-s}\bigr)^{-1}\qquad(\Re s>1),$$
+where $\mathfrak a$ runs over nonzero ideals and $\mathfrak p$ over nonzero prime ideals of $\mathcal O_K$. The series and the product converge absolutely there [Paper]. Hecke proved that $\zeta_K$ continues meromorphically to $\mathbb C$ with a single simple pole at $s=1$ [Paper]. The archive's Tate-thesis continuation cited above is a formal version of this fact [Lean, read]. **ERH for $K$** is the statement that every zero of the continued $\zeta_K$ with $0<\Re s<1$ has $\Re s=1/2$.
+
+**Character group of an abelian field.** Let $N\ge1$ and $K\subseteq\mathbb Q(\zeta_N)$. Write $G_N=\operatorname{Gal}(\mathbb Q(\zeta_N)/\mathbb Q)$. Mathlib identifies $G_N$ with $(\mathbb Z/N\mathbb Z)^\times$ by $\sigma\mapsto a$ where $\sigma(\zeta_N)=\zeta_N^a$ (`IsCyclotomicExtension.Rat.galEquivZMod`, `Mathlib/NumberTheory/NumberField/Cyclotomic/Galois.lean:60`) [Lean]. Let $H\subseteq(\mathbb Z/N\mathbb Z)^\times$ correspond to $\operatorname{Gal}(\mathbb Q(\zeta_N)/K)$. The **character group of $K$ at level $N$** is
+$$X_N(K)=\{\chi\bmod N:\ \chi(h)=1\ \text{for all } h\in H\}.$$
+Mathlib proves that $K\mapsto X_N(K)$ is an order isomorphism from intermediate fields of $\mathbb Q(\zeta_N)/\mathbb Q$ onto subgroups of the characters modulo $N$, with exactly this membership rule and with $|X_N(K)|=[K:\mathbb Q]$ (`intermediateFieldEquivSubgroupChar`, `mem_intermediateFieldEquivSubgroupChar_iff`, `card_intermediateFieldEquivSubgroupChar`, lines 193, 209, 200) [Lean]. Since $X_N(K)$ consists of the characters of the finite abelian group $(\mathbb Z/N\mathbb Z)^\times/H\cong\operatorname{Gal}(K/\mathbb Q)$, this cardinality is also the count of characters of that quotient.
+
+#### 2.5.2.3 The abelian theorem
+
+**Lemma 2.5.2a (a character product). [Expository]** Let $A$ be a finite abelian group, let $\widehat A$ be its group of characters, and let $x\in A$ have order $f$. Then, as polynomials in $T$,
+$$\prod_{\chi\in\widehat A}\bigl(1-\chi(x)T\bigr)=\bigl(1-T^f\bigr)^{|A|/f}.$$
+
+*Proof.* Restriction $\widehat A\to\widehat C$ to the cyclic subgroup $C=\langle x\rangle$ is a surjective homomorphism. Every character of $C$ extends to $A$ because $\mathbb C^\times$ is divisible. Each fibre therefore has $|A|/f$ elements. The characters of $C$ send $x$ to the $f$ distinct $f$-th roots of unity, and $\prod_{\omega^f=1}(1-\omega T)=1-T^f$. $\square$
+
+**Lemma 2.5.2b (splitting of unramified primes). [Paper, with the cyclotomic step Lean]** Let $K\subseteq\mathbb Q(\zeta_N)$ and $p\nmid N$. Then $p$ is unramified in $K$. If $f$ is the order of the class of $p$ in $(\mathbb Z/N\mathbb Z)^\times/H$, then $p\mathcal O_K$ is a product of $g=[K:\mathbb Q]/f$ distinct primes, each of norm $p^f$.
+
+*Source.* In $\mathbb Q(\zeta_N)$, the decomposition group of any prime above $p\nmid N$ corresponds under `galEquivZMod` to the cyclic group generated by $p$ (`galEquivZMod_stabilizer`, `Mathlib/NumberTheory/NumberField/Cyclotomic/Galois.lean:136–151`) [Lean, read]. Its proof counts the stabilizer as $e\cdot f$ with ramification index $e=1$ for $p\nmid N$ and residue degree $f$ equal to the order of $p$. These are the two facts used here. Passing to the quotient $\operatorname{Gal}(K/\mathbb Q)$, $p$ stays unramified, and the decomposition group becomes the image of $\langle p\rangle$, a cyclic group generated by the Frobenius at $p$ [Paper; Sharifi, proof of Proposition 4.1.21]. Its order $f$ is the residue degree, and $fg=[K:\mathbb Q]$.
+
+**Theorem 2.5.2c (abelian factorization up to bad factors). [Expository from Lemma 2.5.2a, Lemma 2.5.2b and the Euler products]** Let $K\subseteq\mathbb Q(\zeta_N)$ and $X=X_N(K)$. For $\Re s>1$,
+$$\zeta_K(s)=E_N(s)\prod_{\chi\in X}L(s,\chi),\qquad E_N(s)=\prod_{p\mid N}\ \prod_{\mathfrak p\mid p}\bigl(1-N\mathfrak p^{-s}\bigr)^{-1},$$
+where each $L(s,\chi)$ is the $L$-function of $\chi$ at level $N$, possibly imprimitive.
+
+*Proof.* For $\Re s>1$ every $L(s,\chi)$ has the absolutely convergent Euler product $\prod_p(1-\chi(p)p^{-s})^{-1}$ (`DirichletCharacter.LSeries_eulerProduct`, `Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean:127`) [Lean]. At level $N$, $\chi(p)=0$ for $p\mid N$. For $p\nmid N$, apply Lemma 2.5.2a to $A=(\mathbb Z/N\mathbb Z)^\times/H$, whose character group is $X$, and to $x=p$ with $T=p^{-s}$: $\prod_{\chi\in X}(1-\chi(p)p^{-s})=(1-p^{-fs})^{g}$. By Lemma 2.5.2b this is $\prod_{\mathfrak p\mid p}(1-N\mathfrak p^{-s})$. All products converge absolutely, so they may be regrouped prime by prime (§2.6.3.1). The primes $p\mid N$ contribute exactly $E_N(s)$ on the left and $1$ on the right. $\square$
+
+**Corollary 2.5.2d (ERH for abelian fields from `EveryCharacter`). [Expository; inputs Lean and Paper as marked]** Assume `EveryCharacter`. Let $K/\mathbb Q$ be a finite abelian extension. Then every zero $s$ of the continued $\zeta_K$ with $0<\Re s<1$ satisfies $\Re s=1/2$.
+
+*Proof.* By the Kronecker–Weber theorem [Paper; Sutherland, Lecture 20, Theorem 20.1], $K\subseteq\mathbb Q(\zeta_N)$ for some $N$. Theorem 2.5.2c gives the identity on $\Re s>1$.
+
+1. **Both sides continue.** The left side is meromorphic on $\mathbb C$ with only a pole at $1$ (Hecke [Paper]; archive `continuedDedekindZeta` [Lean, read]). On the right, $L(s,\chi)$ is entire for $\chi\ne1$, and for the principal character $L(s,1_N)=\zeta(s)\prod_{p\mid N}(1-p^{-s})$ (`LFunction_changeLevel`, `LFunction_modOne_eq`; §2.6.2) [Lean]. Each factor of $E_N$ is $(1-c\,p^{-ks})^{-1}$ with $|c|=1$ and $k\ge1$, holomorphic and nonzero wherever $|p^{-ks}|=p^{-k\Re s}<1$, in particular on $\Re s>0$. This is Lemma 2.1's estimate again.
+2. **The identity propagates.** Both sides are holomorphic on the connected open set $\{\Re s>0\}\setminus\{1\}$ and agree on $\Re s>1$. The identity theorem gives agreement on that whole set.
+3. **Locate the zero.** If $0<\Re s<1$ and $\zeta_K(s)=0$, then $E_N(s)\ne0$, so $L(s,\chi)=0$ for some $\chi\in X$. Theorem 2.6 applies to every character modulo $N$, primitive or not, and gives $\Re s=1/2$. $\square$
+
+**Remarks.** (1) The bad factors never needed to be matched exactly. This is the same economy as Lemma 2.5, where finitely many Euler factors without zeros on $\Re s>0$ are stripped off. The exact identity $\zeta_K=\prod_{\chi\in X}L(s,\chi^*)$ with the primitive characters $\chi^*$, including the primes dividing $N$, is Proposition 4.1.21 of Sharifi's notes. Its proof is the prime-by-prime check above, extended to ramified $p$ through the maximal subfield unramified at $p$. The same identity is Theorem 4.3 of Washington's book [Paper; the Washington number is taken from works citing it and was not read in the book]. Examples 1 and 2 are its two smallest instances, and there $E_N$ cancels exactly against the Euler factors that the principal character at level $N$ omits. (2) For quadratic $K$ the archive proves the factorization itself on $\mathbb C\setminus\{1\}$ [Lean, read], so the argument above needs only steps 1 and 3 there. (3) The abelian CM host fields $E\subseteq\mathbb Q(\zeta_N)$ of Chapters 4, 5 and 11 are covered by Corollary 2.5.2d. Their $\zeta_E$ factors into Dirichlet $L$-functions, which is why finite Fourier analysis on the character group of $E$ works in Chapter 5. Chapters 4–11 never assume GRH while proving it.
+
+#### 2.5.2.4 A non-abelian example: $K=\mathbb Q(\sqrt[3]2)$
+
+**Example 3. [Expository]** Let $\alpha=\sqrt[3]2$, $K=\mathbb Q(\alpha)$, $\omega=e^{2\pi i/3}$, and let $L=\mathbb Q(\alpha,\omega)$ be the Galois closure. The group $\operatorname{Gal}(L/\mathbb Q)$ permutes the three roots $\alpha,\alpha\omega,\alpha\omega^2$ of $x^3-2$ and is all of $S_3$. Its irreducible characters on the classes (identity, transposition, $3$-cycle) are
+$$\mathbf 1=(1,1,1),\qquad \operatorname{sgn}=(1,-1,1),\qquad \rho=(2,0,-1).$$
+$K$ is the fixed field of a transposition. The permutation character of $S_3$ on the three roots is $(3,1,0)=\mathbf 1+\rho$.
+
+*Local factors.* The polynomial $x^3-2$ is Eisenstein at $2$, and $(x-1)^3-2=x^3-3x^2+3x-3$ is Eisenstein at $3$. Hence $2$ and $3$ are totally ramified in $K$, with local factors $(1-2^{-s})^{-1}$ and $(1-3^{-s})^{-1}$, the same as for $\zeta$. For $p\nmid6$, $p$ divides neither the discriminant $-108$ of $x^3-2$ nor the index of $\mathbb Z[\alpha]$, so Dedekind–Kummer reads the splitting from $x^3-2\bmod p$.
+
+- $p\equiv2\pmod3$: cubing is a bijection of $\mathbb F_p^\times$, so there is exactly one root, and the cofactor is an irreducible quadratic. Example: $x^3-2\equiv(x-3)(x^2+3x+4)\pmod5$. This gives $p=\mathfrak p_1\mathfrak p_2$ with norms $p,p^2$. The Frobenius is a transposition.
+- $p\equiv1\pmod3$, $2$ a cube mod $p$: three roots, three primes of norm $p$. Example: $p=31$ with roots $4,7,20$. The Frobenius is the identity.
+- $p\equiv1\pmod3$, $2$ not a cube mod $p$: $p$ is inert, with norm $p^3$. Example: $p=7$, where the cubes are $0,\pm1$. The Frobenius is a $3$-cycle.
+
+With $T=p^{-s}$, the local factor of $\zeta_K$ divided by that of $\zeta$ is
+$$\frac{1-T}{(1-T)^3}=\frac1{(1-T)^2},\qquad\frac{1-T}{(1-T)(1-T^2)}=\frac1{1-T^2},\qquad\frac{1-T}{1-T^3}=\frac1{1+T+T^2}.$$
+These are exactly $\det(1-\rho(\mathrm{Frob}_p)T)^{-1}$, with $\rho$ the two-dimensional representation of trace $2,0,-1$ and determinant $1,-1,1$. Defining $L(s,\rho)$ by these Euler factors and by $1$ at $p=2,3$ gives
+$$\zeta_{\mathbb Q(\sqrt[3]2)}(s)=\zeta(s)\,L(s,\rho)\qquad(\Re s>1).$$
+In the same way $\zeta_L=\zeta\cdot L(s,\chi_{-3})\cdot L(s,\rho)^2$, where $\operatorname{sgn}$ corresponds to the quadratic character $\chi_{-3}$ of $\mathbb Q(\omega)=\mathbb Q(\sqrt{-3})$. At $p=7$ this reads $(1-T^3)^{-2}=(1-T)^{-1}(1-T)^{-1}(1+T+T^2)^{-2}$. The script verifies all three Frobenius types as polynomial identities, the splitting rule for $p<10^4$, and the criterion "$2$ is a cube mod $p$ iff $2^{(p-1)/3}\equiv1$" (computational certificate in the [source record](../sources/SOURCES.md#ch02-dedekind-grh-sources)).
+
+**Proposition 2.5.2e ($L(s,\rho)$ is not built from Dirichlet $L$-functions). [Expository, using Chebotarev (Paper)]** There are no finitely many Dirichlet characters $\chi_1,\dots,\chi_r$ and integers $n_1,\dots,n_r$ with $L(s,\rho)=\prod_jL(s,\chi_j)^{n_j}$ on $\Re s>1$.
+
+*Proof.* Suppose such an identity holds, and let $N$ be $6$ times the least common multiple of the moduli. On $\Re s>1$ both sides are exponentials of absolutely convergent Dirichlet series obtained by expanding $-\log(1-\beta p^{-s})=\sum_{k\ge1}\beta^kp^{-ks}/k$ in each Euler factor. These logarithms tend to $0$ as $\Re s\to\infty$, so they differ by a constant in $2\pi i\mathbb Z$ that must be $0$. Uniqueness of Dirichlet coefficients (`LSeries.eq_of_LSeries_eventually_eq`, `Mathlib/NumberTheory/LSeries/Injectivity.lean:218`) [Lean] lets us compare the coefficients of $p^{-s}$. For every prime $p\nmid N$,
+$$\operatorname{tr}\rho(\mathrm{Frob}_p)=\sum_jn_j\chi_j(p).$$
+The right side depends only on $p\bmod N$. However, there are primes $p\equiv q\equiv1\pmod N$ with $p$ inert in $K$ (trace $-1$) and $q$ split completely (trace $2$). To see this, let $M=L(\zeta_N)$. The field $L\cap\mathbb Q(\zeta_N)$ is abelian over $\mathbb Q$, so it lies in $\mathbb Q(\sqrt{-3})$, the fixed field of the commutator subgroup $A_3$. Hence $\operatorname{Gal}(M/\mathbb Q(\zeta_N))$ restricts onto a group containing $A_3$. By the Chebotarev density theorem [Paper; Sutherland, Lecture 28, Theorem 28.9], there are infinitely many primes whose Frobenius in $\operatorname{Gal}(M/\mathbb Q)$ is trivial on $\mathbb Q(\zeta_N)$ and is a prescribed element of $A_3$ on $L$. Taking the $3$-cycle and the identity gives $p$ and $q$. $\square$
+
+For $N\le500$ the script finds such a pair explicitly with $p\equiv q\equiv1\pmod{3N}$ and $p,q<1.4\cdot10^5$. For example $(p,q)=(7,31)$ for $N\mid 6$, $(37,109)$ for $N=12$, $(73,433)$ for $N=24$ (computational certificate in the [source record](../sources/SOURCES.md#ch02-dedekind-grh-sources)). This certifies the proposition, with Chebotarev not needed, for all identities whose moduli have least common multiple at most $83$, since then $N\le500$.
+
+**Where the argument stops without "abelian".** Run the proof of Corollary 2.5.2d on $K=\mathbb Q(\sqrt[3]2)$.
+
+1. *Kronecker–Weber fails at the first line.* Every subfield of $\mathbb Q(\zeta_N)$ is Galois over $\mathbb Q$, since all subgroups of an abelian group are normal. $K$ is not Galois: it is real, while the conjugate root $\alpha\omega$ is not.
+2. *Passing to the Galois closure does not help.* $\operatorname{Gal}(L/\mathbb Q)=S_3$ has only the two one-dimensional characters $\mathbf 1$ and $\operatorname{sgn}$. They account for $\zeta\cdot L(s,\chi_{-3})=\zeta_{\mathbb Q(\sqrt{-3})}$, two of the six local degrees of $\zeta_L$. The rest is $L(s,\rho)^2$.
+3. *Lemma 2.5.2a has no global replacement.* Each local factor of $L(s,\rho)$ factors over roots of unity, e.g. $1+T+T^2=(1-\omega T)(1-\omega^2T)$ at $p=7$. Proposition 2.5.2e shows that no fixed modulus makes these local choices come from Dirichlet characters.
+4. *Consequence.* Corollary 2.5.2d's step 3 needs every factor of $\zeta_K$ to be a Dirichlet $L$-function. Here the factor $L(s,\rho)$ is not one, so `EveryCharacter` says nothing about its zeros. This shows that the deduction breaks. It does not show that ERH for $K$ is independent of Dirichlet GRH; no implication either way is known to us [Open].
+
+#### 2.5.2.5 What a non-abelian route would need
+
+**Artin's factorization. [Paper; Artin 1924 and 1931; Neukirch Ch. VII, §10]** For a Galois extension $L/\mathbb Q$ with group $G$ and $K=L^{G'}$ for a subgroup $G'$, $\zeta_K(s)=L(s,\operatorname{Ind}_{G'}^G\mathbf 1)=\prod_\pi L(s,\pi)^{m_\pi}$, where $\pi$ runs over the irreducible representations of $G$ and $m_\pi\ge0$ is the multiplicity of $\pi$ in $\operatorname{Ind}_{G'}^G\mathbf 1$. Example 3 is the case $G=S_3$, $\operatorname{Ind}\mathbf 1=\mathbf 1+\rho$. The one-dimensional $\pi$ give Dirichlet $L$-functions by class field theory. That is exactly the abelian case.
+
+**Brauer's theorem. [Paper; Brauer, *Ann. of Math.* 1947; Aramata 1933; Brauer, *Amer. J. Math.* 1947]** Every $L(s,\pi)$ is a quotient $\prod_iL(s,\psi_i)^{n_i}$, $n_i\in\mathbb Z$, of Hecke $L$-functions of one-dimensional characters $\psi_i$ of intermediate fields $F_i$. Hence $L(s,\pi)$ is meromorphic on $\mathbb C$, and $\zeta_K/\zeta$ is entire (Aramata–Brauer). Two separate questions arise, and the earlier version of this remark ran them together.
+
+- *Non-vanishing.* If every $L(s,\psi_i)$ had no zeros or poles in $1/2<\Re s<1$, the quotient would have none either, whatever the signs of the $n_i$. So negative exponents are no obstacle to ERH. The obstacle is that the $\psi_i$ live over fields $F_i\ne\mathbb Q$, outside the scope of `EveryCharacter`. In Example 3, $\rho=\operatorname{Ind}_{A_3}^{S_3}\theta$ for a cubic character $\theta$, and $L(s,\rho)$ is the Hecke $L$-function of the corresponding cubic character of $\mathbb Q(\sqrt{-3})$.
+- *Holomorphy.* Artin's conjecture says that $L(s,\pi)$ is entire for nontrivial irreducible $\pi$. It is needed only if one wants to run the reflection argument of Theorem 2.6 on an individual $L(s,\pi)$, which uses an entire completed $L$-function. It is known when $\pi$ is induced from a one-dimensional character, as in Example 3, where it reduces to Hecke's theorem. It is not needed for ERH of $\zeta_K$ as a whole.
+
+Thus ERH for non-abelian fields lies outside the five theorems of `src/Main.lean`. What is missing is non-vanishing for Hecke $L$-functions over fields other than $\mathbb Q$, not a better treatment of Dirichlet $L$-functions. This matches Alpöge's remark that he expects ERH only "with more time" [Paper; remark p. 1].
 
 ### 2.5.3 Masullo's counterpart
 

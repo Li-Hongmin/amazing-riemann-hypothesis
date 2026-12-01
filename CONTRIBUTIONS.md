@@ -2512,10 +2512,18 @@ Classical inputs are the complete DVR extension and norm comparison in Andrew V.
 
 ### Chapter 2 §2.3.2.7.10 — Increasing observations in $L^2$
 
-- **Classical sources.** Rogers and Williams and Williams give the scalar probability-space upward theorem. The source record specifies the versions and proof scopes. [Sources](sources/SOURCES.md#ch02-l2-increasing-observations-sources)
+- **Classical sources.** David Williams gives the scalar probability-space upward theorem, in the 1979 first edition of *Diffusions, Markov Processes, and Martingales*, Vol. 1 (sole author; the second edition of 1994/2000 is with L. C. G. Rogers), and in *Probability with Martingales* (1991). The source record specifies the versions and proof scopes. [Sources](sources/SOURCES.md#ch02-l2-increasing-observations-sources)
 - **Mathlib community.** Anatole Dedecker introduced both convergence proofs in mathlib3 #15807. Pol_tta ported them in #4393. The starProjection migration and subsequent file split are recorded in #26877 and #27851. Kexing Ying supplied the finite-measure MemLp comparison used with the previously credited projection and conditional expectation implementations. [Original introduction](https://github.com/leanprover-community/mathlib/pull/15807) · [Lean 4 port](https://github.com/leanprover-community/mathlib4/pull/4393) · [Projection migration](https://github.com/leanprover-community/mathlib4/pull/26877) · [File split](https://github.com/leanprover-community/mathlib4/pull/27851)
 - **Textbook contribution.** Hongmin Li with Codex gives the indicator and simple-function argument for the terminal subspace, the energy proof, worked examples and scope checks. [§2.3.2.7.10](chapters/02-functional-equations-and-primitive-characters.md#l2-increasing-observations)
 
+
+### Chapter 2 §2.5.2 — Dirichlet GRH and Dedekind zeta functions
+
+- **Classical sources.** Kronecker and Weber (abelian fields are cyclotomic), Hecke (continuation of $\zeta_K$), Artin (Artin $L$-functions), Aramata and Brauer (divisibility of zeta functions and Brauer induction), and Chebotarev (density). The teaching sources consulted are Romyar Sharifi's Iwasawa notes, Lawrence Washington's book, and Andrew Sutherland's MIT 18.785 notes. [Sources](sources/SOURCES.md#ch02-dedekind-grh-sources)
+- **Mathlib community.** Xavier Roblot: `NumberField.dedekindZeta` and the analytic class number formula ([#17914](https://github.com/leanprover-community/mathlib4/pull/17914)), and the Galois theory of cyclotomic fields: `galEquivZMod` ([#34489](https://github.com/leanprover-community/mathlib4/pull/34489)), the Frobenius stabilizer ([#35762](https://github.com/leanprover-community/mathlib4/pull/35762)), and the subfield–character bijection with its cardinality ([#34571](https://github.com/leanprover-community/mathlib4/pull/34571), [#37267](https://github.com/leanprover-community/mathlib4/pull/37267)). Michael Stoll: Euler products of Dirichlet $L$-series and $L$-series coefficient uniqueness. Aaron Anderson and Michael Stoll: `LSeries`.
+- **Formal archive.** Levent Alpöge with Claude: `EveryCharacter` and the P1/P3 reductions, and outside them the Tate-thesis continuation `continuedDedekindZeta` and the quadratic factorization `continuedDedekindZeta_eq_mul`.
+- **Textbook contribution.** Hongmin Li with Claude: Corollary 2.5.2d, which matches only unramified factors; the examples $\mathbb Q(i)$, $\mathbb Q(\sqrt5)$ and $\mathbb Q(\sqrt[3]2)$ with exact-arithmetic certificates; Proposition 2.5.2e on where the abelian argument stops; and the correction of the non-abelian remark. [§2.5.2](chapters/02-functional-equations-and-primitive-characters.md#dirichlet-grh-and-dedekind-zeta)
+- [Open] Independent mathematical review of this increment.
 
 ### Chapter 3, §3.7 · Local Fourier inversion and Plancherel
 
