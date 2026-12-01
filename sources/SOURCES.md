@@ -1764,6 +1764,24 @@ $d=4$ coefficient $64$ and $d \ge 11$ bound). It passes 20,516 assertions in 1.8
 - Retrieved: 2026-11-21 05:03:06 UTC, HTTP 200, 22,629 bytes, sha256 `d81ce2ef3bbbe45e855c26258957f6caea7cfbad8a325a6f10cee423dc93ade2`; MGP page 2026-11-21 05:03:07 UTC, HTTP 200, 10,409 bytes, sha256 `d32bd28f89e7160628725d95c7d97ed52abf4d37f46de444d88c177ccae5a476`
 - Contribution and reliability: Background on the author: a Stanford Ph.D. in arithmetic geometry; the record lists Brian Conrad as degree supervisor and Conrad, Daniel Bump and Ravi Vakil as thesis advisors. It explains why Conrad and Vakil appear in A4–A5. It says nothing about his present position, which the press reports inconsistently (P7, P12, P17 citing LinkedIn, and P21 call him a postdoctoral researcher at Stanford; A4, p. 6, speaks of arrangements "for me to return to Stanford for a year").
 
+<a id="a8"></a>
+**A8. Luke Sernau with colleagues at Anthropic and Claude, shorter Lean proof `lsernau/grh-lean`.**
+
+- URL: <https://github.com/lsernau/grh-lean> (commit `72fead102f663d5c7a407964a13dc0cf9d977207`)
+- Author: GitHub user `lsernau`; named Luke Sernau on G14 and on V10's README; the README credits "my colleagues at Anthropic, and Claude".
+- Version / date: Single commit `72fead10`, 2026-11-25 20:38:07 UTC; repository created 20:42:55 UTC. Lean `v4.35.0`, Mathlib `56a00585`; Apache 2.0.
+- Retrieved: README at `72fead10`, 2026-12-01 10:09:57 UTC, HTTP 200, 1,274 bytes, sha256 `64013d96486fb6b91793cfb522f9ab0b221ed8c81e96690a4f4c41ca5b8a7851` (run `rhbook-ledger-refresh-1201-12011805/fetch/`)
+- Contribution and reliability: [Community] A second, much shorter formal proof of the same five theorems, "based on Levent Alpöge's, with Claude": readable edition `grh/` (about 300,000 lines; start at `grh/GUIDE.md`) and compact edition `grh-compact/` (about 76,000 lines). Status in its own words: "The proof has passed machine checks only … No mathematician has read it through, and no paper comes with it." The book's chapters read A2, not this repository.
+
+<a id="a9"></a>
+**A9. Alessandro Maria Masullo, site *The Music of the Primes*.**
+
+- URL: <https://sites.google.com/view/tmotp/home>
+- Author: Alessandro Maria Masullo.
+- Version / date: Undated Google Sites pages "Home", "Statements", "Original post"; read 2026-12-01.
+- Retrieved: 2026-12-01 10:09:56 UTC, HTTP 200, 113,309 bytes, sha256 `a52365c5cfd0b451a6d4035a9b1d3cc18d2e85c2f068aa9d73b071e5b35854e8` (run `rhbook-ledger-refresh-1201-12011805/fetch/`)
+- Contribution and reliability: [Paper, author's statement] The paper shared on 20 November is linked "untouched" under "Original post" and "will be kept therein for the record"; it "was never meant to be seen by the public in its current state, with revisions being due in the forthcoming months". The "Statements" page and the file it links were not read. No new manuscript version was found; A4 is byte-identical (Updates to Part I).
+
 ## Verification (V)
 
 <a id="v1"></a>
@@ -1914,6 +1932,51 @@ $d=4$ coefficient $64$ and $d \ge 11$ bound). It passes 20,516 assertions in 1.8
 - Retrieved: 2026-11-21 05:03:05 UTC, HTTP 200, 96,430 bytes, sha256 `92bd19702276e818356467cd4f84734b6358e66df4d861cc00a82571fee454bf`
 - Contribution and reliability: A second formalization effort, working backwards from the goal: by 22:18 Loeffler reported a formal proof that RH follows from Masullo's "Main Theorem" 12.5.1.1 (V3). The page is script-heavy and shows little without login; that the captain is the number theorist David Loeffler is our inference from the matching names. Cite for the mission's existence and stated scope.
 
+<a id="v15"></a>
+**V15. Andrew Sutherland, "Verification files for the shorter Lean proof of RH and of GRH for Dirichlet L-functions".**
+
+- URL: <https://math.mit.edu/~drew/shortgrh/>
+- Author: Andrew Sutherland (MIT); "checks run with Claude Code".
+- Version / date: "Page last updated 2026-11-27 17:27 UTC. All checks have finished."
+- Retrieved: 2026-12-01 10:09:00 UTC, HTTP 200, 38,907 bytes, sha256 `b19fb2febcf84f1cf0edfaf1981f0c13398f3affadea00f72c0c98a8c93e08d9` (run `rhbook-ledger-refresh-1201-12011805/fetch/`)
+- Contribution and reliability: [Community] Checks of A8 at `72fead10`: sandboxed `lake build` of both editions (finished 23:05:36 and 23:06:56 UTC on 25 November), `#print axioms` (three standard axioms), `leanchecker` module replay (803/803, 794/794), byte-identical exports on two machines (readable solution 4,485,867,644 bytes, compact 5,172,274,528 bytes), `con-leche --compare` and `con-ron --compare` (all five theorems justified), and `lake comparator --paranoid` (Lean `v4.35.0`) "Your solution is okay!" for both editions on machine B (02:47:54 and 00:49:14 UTC on 26 November) and for the compact edition on machine A; the readable-edition run on machine A was stopped in `lean4lean` for lack of memory, without a verdict. Also records the Schoenfeld bound derived from the compact edition (V16).
+
+<a id="v16"></a>
+**V16. Andrew Sutherland, `AndrewVSutherland/schoenfeld-rh-lean`.**
+
+- URL: <https://github.com/AndrewVSutherland/schoenfeld-rh-lean>
+- Author: Andrew Sutherland.
+- Version / date: Head `0e52d7b1a83f`, 2026-11-26 17:06:44 UTC.
+- Retrieved: README, 2026-12-01 10:09:57 UTC, HTTP 200, 6,939 bytes, sha256 `81c1b0b0b0f9fa5e584eb170b5017ab1cedd670613000a33799a6e09c76b2f55` (run `rhbook-ledger-refresh-1201-12011805/fetch/`)
+- Contribution and reliability: [Community] A Mathlib-only Lean proof that Schoenfeld's bound $\lvert\psi(x)-x\rvert<\sqrt{x}\log^2 x/(8\pi)$ for $x\ge 73.2$ (Schoenfeld 1976, Theorem 10) is equivalent to `RiemannHypothesis`; README: "This repository proves an equivalence. It proves neither the Riemann hypothesis nor the bound." Reported accepted by `lake comparator --paranoid`; logs on V15.
+
+<a id="v17"></a>
+**V17. Eryk Schiller, "Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An Independent Build and Dependency Audit of the Alpöge Lean Archive for the Riemann Hypothesis", arXiv:2611.37492.**
+
+- URL: <https://arxiv.org/abs/2611.37492>
+- Author: Eryk Schiller.
+- Version / date: v1, 2026-11-27 14:06:22 UTC.
+- Retrieved: Abstract page, 2026-12-01 10:09:53 UTC, HTTP 200, 43,907 bytes, sha256 `dd7c85358ecc380bcd28ba35d9920c661adbafd07bf80039aabc55290e5e7821` (run `rhbook-ledger-refresh-1201-12011805/fetch/`); PDF not read
+- Contribution and reliability: [Community] Independent source build of A2 with its pinned toolchain; two transitive dependency traversals agreeing on 1,478,219 constants; `anyGeometry` reached, `geoOf` not; argues that the critique in E14 merges the meaning of intermediate constructions with the validity of the closed derivation. Preprint, not refereed.
+
+<a id="v18"></a>
+**V18. Kunihiko Takamatsu et al., "Pruned or Rewritten? Tracing Declarations Across Three Versions of a 17-Million-Line Lean Proof of the Riemann Hypothesis, Based on Eduinformatics", arXiv:2611.38669.**
+
+- URL: <https://arxiv.org/abs/2611.38669>
+- Author: Kunihiko Takamatsu, Katsuhiko Murakami, Sayaka Matsumoto, Tomohiro Akiyama, Shimpei Matsumoto, Katsuyuki Kunida, Satoshi Takahashi, Tokuro Matsuo, Sachio Hirokawa, Kazuya Tsuruta, Ryosuke Kozaki, Shuto Nishida, Koma Takamatsu, Ford Lumban Gaol, Masao Mori.
+- Version / date: v1, 2026-11-28 09:10:03 UTC.
+- Retrieved: Abstract page, 2026-12-01 10:09:53 UTC, HTTP 200, 46,171 bytes, sha256 `26f70d2da79a5e454f82d5d1015631928e2d470e5f164f59939ff4dc843ce295` (run `rhbook-ledger-refresh-1201-12011805/fetch/`); PDF not read
+- Contribution and reliability: [Community] Compares A2, a volunteer-consolidated branch (47,885 modules, 14.6 million lines) and the condensed rewriting (802 files, 0.48 million lines): 92% of the consolidated branch's real declarations keep an original name, while only 47 of the condensed version's 26,018 real declarations match one by name and statement. Preprint, not refereed.
+
+<a id="v19"></a>
+**V19. Harry Tong, `harrytong/rh-verification`.**
+
+- URL: <https://github.com/harrytong/rh-verification>
+- Author: Harry Tong (maintainer, per README).
+- Version / date: README "Updated 28 November 2026. Local verification concluded."; head `0be5af56e224`, 2026-11-28 08:42:56 UTC.
+- Retrieved: README, 2026-12-01 10:10:00 UTC, HTTP 200, 10,522 bytes, sha256 `f8a339c4b20627b9ecf21318748a008fb9fd028f9144a0ebb2c55893ebad9261` (run `rhbook-ledger-refresh-1201-12011805/fetch/`)
+- Contribution and reliability: [Community] Reports that the original protected Comparator, run from existing challenge and solution exports, returned "Your solution is okay!" with exit status 0 after 141:35:16 (start 22 November, 03:43:16 EST), and a separately tuned paranoid run passing in 21:43:05. The dependency-closure findings cited in Chapter 16 are at the same head.
+
 ## Guides and teaching (G)
 
 <a id="g1"></a>
@@ -2022,6 +2085,24 @@ $d=4$ coefficient $64$ and $d \ge 11$ bound). It passes 20,516 assertions in 1.8
 
 - URL: [blueprint repository](https://github.com/Nondual-Observer/riemann-lean4-blueprint), [preprint, doi:10.5281/zenodo.24459320](https://doi.org/10.5281/zenodo.24459320), [software, doi:10.5281/zenodo.24459582](https://doi.org/10.5281/zenodo.24459582).
 - Contribution and reliability: [Community] Bilingual outline, index across the five main roots and standalone companion checks. The mathematical exposition is attributed to Zhuk with AI assistance. [Book PR #3](https://github.com/Li-Hongmin/amazing-riemann-hypothesis/pull/3) closed on 25 November and the contributor record entered main in [ec4bd7a](https://github.com/Li-Hongmin/amazing-riemann-hypothesis/commit/ec4bd7a). Cited in the [contribution register](../CONTRIBUTIONS.md#exposition-and-teaching-material).
+
+<a id="g14"></a>
+**G14. Michael Rubinstein, "Alpöge/Claude proof of the Generalized Riemann Hypothesis" (expository papers).**
+
+- URL: <https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/>
+- Author: Michael Rubinstein (Waterloo); papers written "with Claude, Codex and Gemini".
+- Version / date: Outline of the shortened proof, 45 pp., version 1.5, 27 November 2026; guide for the Riemann zeta function, 265 pp., version 2, 22 November 2026.
+- Retrieved: Index page, 2026-12-01 10:09:52 UTC, HTTP 200, 8,699 bytes, sha256 `381c1880b854767859fb4f69c0bd9a64838cbd9181c8a02d6353d92ecff42672` (run `rhbook-ledger-refresh-1201-12011805/fetch/`); PDFs not read
+- Contribution and reliability: [Community] Study guides in the language of classical analytic number theory. The outline proves Steps 1–3 and the deduction in Steps 5–10, outlines Step 4, and states Theorems A, B, C without proof ("they rest on the formal proof"). The guide reduces the main inequality (M) to thirteen numbered hypotheses, "none of which is proved outright". Works in progress.
+
+<a id="g15"></a>
+**G15. John Baez, "Masullo on the Riemann Hypothesis" (Azimuth).**
+
+- URL: <https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/>
+- Author: John Baez.
+- Version / date: Post dated 2026-11-22; comments continue later.
+- Retrieved: 2026-12-01 10:09:55 UTC, HTTP 200, 273,381 bytes, sha256 `4376ed818b3314b145086faceb06c233a0c74caefc82771424ddb449de5a0843` (run `rhbook-ledger-refresh-1201-12011805/fetch/`)
+- Contribution and reliability: [Community] A simplified sketch of A4's strategy and of reported problems; the author calls it "very tentative" because he is not a number theorist. Comments are not cited as evidence. Named by A5's 22 November update as a place for further updates.
 
 ## Errata and disputes (E)
 
@@ -2152,6 +2233,15 @@ $d=4$ coefficient $64$ and $d \ge 11$ bound). It passes 20,516 assertions in 1.8
 - Retrieved: PDF (17 pp., created 2026-11-22 18:08 UTC, corresponding to v16) supplied by Hongmin Li on 2026-11-23, sha256 `15ac01d0bc60a4e98f4d50c7ef1eaa675108c84738974bda0ab5225f6601b5a6` (local copy, not redistributed); PhilArchive pages themselves blocked (HTTP 403, Cloudflare); DEV article and comments via the dev.to API. Tong's findings retrieved 2026-11-23, HTTP 200, 15,663 bytes, sha256 `7b150a82471ec5e038ae3fa748434eff2c62b0d508ca19d1c1e8fa3f75ddd98e`. Code claims checked by us against the pinned archive (A2, sha256 `9631b4f0…7fc`).
 - Contribution and reliability: [Checked] `anyGeometry : GeoP := fun _ _ _ => True` (`src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/OverIx.lean:19`), its use as `geoCl anyGeometry` in `nonempty_hyps_definite_side_of_closed_bound` and `EveryCharacterE.lean`, 24 files, and the `geoDegenerate`/`mdlJunk`/`algDegenerate` models in `Inhabited.lean`. [Checked] the four extraction lemmas occur only at their declarations. [Community] Tong's dependency-closure walk (not rerun by us). The paper's conclusion that the proof is invalid does not follow from these observations; see Chapter 16, §16.6. Not peer reviewed.
 
+<a id="e15"></a>
+**E15. mccorvie/riemann-masullo issue #7673, "The manuscript’s proof of Hecke GRH is unsuccessful as written".**
+
+- URL: <https://github.com/mccorvie/riemann-masullo/issues/7673>
+- Author: Opened by `mlyle`; comments by `mlyle`, `mrshu` and `AVBlom` (25 November).
+- Version / date: Opened 2026-11-25 08:13:24 UTC; open at retrieval.
+- Retrieved: API record, 2026-12-01 10:14:44 UTC, HTTP 200, 6,232 bytes, sha256 `805e174bdcba06d4693624f45fdcc540b42c23ece301389462b39034e4c28682` (run `rhbook-ledger-refresh-1201-12011805/fetch/`)
+- Contribution and reliability: [Community] Argues that Theorem 12.5.1.1 (pp. 519–520) sees only zeros inside an open strip while Theorem B.4.4.7 sees all zeros, so the omitted zeros must contribute zero, and that the manuscript supplies neither comparison p. 520 invokes; links ERRATA and issue #5571. Unreviewed community argument; no reply from the author in the thread.
+
 ## Commentary (C)
 
 <a id="c1"></a>
@@ -2243,6 +2333,24 @@ $d=4$ coefficient $64$ and $d \ge 11$ bound). It passes 20,516 assertions in 1.8
 - Version / date: Checked 2026-11-21 05:00–05:14 UTC.
 - Retrieved: 2026-11-21 05:13:18 UTC, HTTP 200, 146,164 bytes, sha256 `aed8cf91db00eb926dbacd75c869fa64ffd83d3d7b98396133b44e7e45fd3f91`; Mathstodon 2026-11-21 05:00:58 UTC, HTTP 200, 195,770 bytes, sha256 `665110db606e0897494fb7a49fe5628407044483b05956ba070a59087602acbf`
 - Contribution and reliability: Negative results, recorded so that later readers know these were looked at: no post on the claims at our check (Tao's latest Mathstodon status was of 10 November). Searches not exhaustive.
+
+<a id="c11"></a>
+**C11. Anurag Sahay, Will Sawin and Lior Silberman, "G.R.H. Polymath" (guest post on Terence Tao's blog).**
+
+- URL: <https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/>
+- Author: Anurag Sahay, Will Sawin, Lior Silberman (guest post; posted by Terence Tao).
+- Version / date: 2026-11-24.
+- Retrieved: 2026-12-01 10:09:51 UTC, HTTP 200, 321,558 bytes, sha256 `a8b184047f170e1c701bca90592f72ff188062547dbc53e1dc1eaa0a463c0783` (run `rhbook-ledger-refresh-1201-12011805/fetch/`)
+- Contribution and reliability: [Community] Proposes a Polymath-style project: bring the efforts "under one roof", obtain "a human-readable and understandable proof of RH and GRH", clarify related literature, and explore more general versions; coordination on a public Zulip, not read here.
+
+<a id="c12"></a>
+**C12. Hiroki Fukui, "The Referee Was Right, and So Was Lean: Proof, Peer Review, and the Machine, 1665--2026", arXiv:2611.38553.**
+
+- URL: <https://arxiv.org/abs/2611.38553>
+- Author: Hiroki Fukui.
+- Version / date: v1, 2026-11-28 05:56:29 UTC.
+- Retrieved: Abstract page, 2026-12-01 10:09:53 UTC, HTTP 200, 43,105 bytes, sha256 `3ea01e95a2ccefcd7fc1c0e6cb1d0ea1f36b7b570dc1411401283d47df97f5a2` (run `rhbook-ledger-refresh-1201-12011805/fetch/`); PDF not read
+- Contribution and reliability: [Community] A historical essay on how proofs are accepted, arguing that November 2026 is a turning point. Commentary, not evidence about the proofs.
 
 ## Press (P)
 
@@ -2550,6 +2658,9 @@ Ordered by first publication. Unless stated, outlets report the claims second-ha
 - **P37.** *Quartz*, report on the claim. <https://qz.com/anthropic-alpoge-claude-riemann-hypothesis-proof-112026>. Retrieved 2026-11-21 05:02:15 UTC (curl) and 2026-11-21 05:09:13 UTC (browser), HTTP 403 to curl; Cloudflare challenge in browser, 5,807 bytes, sha256 `3e88594dde57835cdc93883f514576059144a90f4e30aebe5e769490df2ad1e0` (of the error or challenge page we received, not of the article).
 <a id="p38"></a>
 - **P38.** Associated Press original at apnews.com (content read via P9). <https://apnews.com/article/anthropic-claude-math-solution-ai-4fe8b69a891f160f9e7f0c85af8c55c8>. Retrieved 2026-11-21 04:57:42 UTC (curl) and 2026-11-21 05:07:57 UTC (browser), HTTP 403 to curl; Cloudflare challenge in browser (not bypassed), 5,911 bytes, sha256 `08806ebb4554eda4ca3ca8614f0910c7bbd24db365901d44cb48f781ce5fcf4e` (of the error or challenge page we received, not of the article).
+
+<a id="p39"></a>
+- **P39.** Konstantin Kakaes, "What does authorship mean in the age of AI?", *Quanta Magazine* update, 24 November 2026. <https://www.quantamagazine.org/update/168181/>. Retrieved 2026-12-01 10:09:54 UTC, HTTP 200, 204,888 bytes, sha256 `69f25019ed29abe4280c9d0c3bc08238a5fc63f4e41a6b234eb63f34386074a8` (run `rhbook-ledger-refresh-1201-12011805/fetch/`). Quotes A1 and discusses authorship; second-hand on the mathematics.
 
 ## Surveyed only (S)
 
@@ -2926,6 +3037,8 @@ Milne, *Algebraic Number Theory*, v3.08, Proposition 2.29 (p. 35), Example 2.41 
 
 - **Chapter 6, Section 6.4.5, 2026-11-23 (CST)** (run `rhbook-ch06-quotient-slopes-1123h-11231636/fetches/`): [Bost1996] Numdam PDF re-fetched (sha256 `13d2911a…0edb`), Appendix A read on printed pp. 146–148; G2 issue #5 body re-fetched (63,424 B, sha256 `82efbf22…cae3`); G10 [Jaswal2026] added (sha256 `ed321931…57a7`). Main-theorem export (V-section entry above) re-hashed locally: `d5fad832…89fb`, unchanged.
 
+
+- **Ledger refresh, 2026-12-01 10:06–10:15 UTC** (run `rhbook-ledger-refresh-1201-12011805/fetch/`). A1 `remark.pdf` (245,114 bytes, `3fc97784…`), A3 home page (11,625 bytes, `a7ee08f4…`) and A4 (6,756,996 bytes, `e039d3f6…`) are byte-identical to Part I; the ETags of all fourteen A2 parts are unchanged. A5 is now 72,924 bytes (sha256 `ce9dfafd403c78afc047de3054dc69853a01bfe25b86e162fbbb59f0db9eb27c`) with an "Updated November 22, 2026" note, and the blog front page lists no later post. V1 is unchanged since its 28 November follow-up (34,119 bytes, `c77830e0…`, "All checks have finished"). V5 README is now 5,788 bytes (`a87794f83c0347d82835105afbba8948319c162a25a15952de1c0076f973cf9e`): `main` moved on 25 November to the readable edition of A8. V6 head is still `905943b8` (2026-11-21 16:27 UTC). V10 README 26,218 bytes (`5031624414c5897742f5b4c789c6b13c2bd727b619f0565b5a1dd1d3ff3969f7`). V13 README 24,495 bytes (`f146444b3c49279baf2112bcb859d6b5ca9d37dd0ed64a9302cb3a823a67281d`, head `ac4d0aeb`, 2026-11-30) and `ERRATA.md` 720,785 bytes (`377007d10490d79361c6c9fd7ab8ebd6846529787a5e0ec620c6aa549afffd5d`). The Lean community statement (8,064 bytes, `000f82acbb362ff1e7e367c106dc756292d1a645e5adf255edb0db1250318808`) has no update paragraph. Book repository: PR #1 merged 2026-11-25 04:48:17 UTC; PR #3 closed 04:48:48 UTC (credit entered in `ec4bd7a`); PR #2 open. New entries: A8–A9, V15–V19, G14–G15, E15, C11–C12, P39. Not rechecked: Lean Zulip threads (V2–V4) and the other Part II entries.
 
 ### Internal review of Chapters 17–18
 
@@ -5462,7 +5575,7 @@ A2 is the Lean archive of Levent Alpöge with Claude. The joined SHA-256 is `963
 
 - **A2 [Lean, read].** `PoitouTate/General.lean:22–44,56–104,109–178,182–232` supplies the seven fields, bidual reversal, local-sum arrows, exactness and kernel pairing. `PoitouTate/Abstract.lean:22–67,100–103` supplies character and exactness transport. `CompactSupportCohomology/CompactCupEqCompactCupRight.lean:30–67` supplies the compact-first boundary formula. The arithmetic wrapper is `PoitouTate/PoitouTateNineTermGs.lean:23–69`; `Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/NineAddCore.lean:59–88` under `lean/src/` consumes its actual output. The later six comparisons enter at their stated interfaces.
 - **Classical theorem [Paper].** John Tate, *Duality Theorems in Galois Cohomology over Number Fields*, ICM 1962, §3, pp. 290–291, gives the degree-two-first pairing, exact sequence and Poitou attribution. Milne, *Arithmetic Duality Theorems*, 2nd ed., I.4.10, pp. 56–57, with pp. 55, 66, gives the dual localization arrows, finite-module and unit hypotheses, modified archimedean terms and attribution. In the textbook specialization the place coverage makes the coefficient order a unit, and oddness of the exponent or total complexity removes the modified infinite terms. Tate scan SHA-256 `61f99c052fe734da98ef56de080bbd5fbc640973e7c4649e3be423f9d2e2302f`; Milne SHA-256 `2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31`. [Tate](https://math.stanford.edu/~conrad/BSDseminar/refs/TateICM.pdf) · [Milne](https://www.jmilne.org/math/Books/ADTnot.pdf)
-- **Review.** Author-level local reading and same-source preliminary acceptance R003 for the conditional result. External review and kernel replay remain open. [Chapter §18.3.20](../chapters/18-auditing-the-published-layer-case-studies.md#18320-from-compact-support-to-the-nine-term-poitou-tate-sequence)
+- **Review.** Author-level local reading and same-source preliminary acceptance R003 for the conditional result. External review and kernel replay remain open. [Chapter §18.3.20](../chapters/18-auditing-the-published-layer-case-studies.md#18320-from-compact-support-to-the-nine-term-poitoutate-sequence)
 
 ### Chapter 18 §18.3.21 Compact corestriction
 
@@ -8322,7 +8435,6 @@ A2 SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`; M
 
 | Pinned file | SHA-256 |
 | --- | --- |
-| `A2 Carries.lean` | `71d3a336ed579e0b7324cbedc6a547ca21ee5e97f81f96c36c688ac3ca8155f5` |
 | `A2 Carries.lean` | `71d3a336ed579e0b7324cbedc6a547ca21ee5e97f81f96c36c688ac3ca8155f5` |
 | `A2 AeIntegral.lean` | `fc1270496dc74c3af6abef98ad5f546709269313a6426cc693343ef1071f23bc` |
 | `A2 ConvolutionSpectra/ConvSpec.lean` | `e6ebbb4a9e618f684f7fd50f56041af1bde0b7711d5d3afee2574e42cadec7bb` |

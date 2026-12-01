@@ -4,7 +4,7 @@
 > proofs verified line by line by us (`R3`); `[Lean]` for compiled archive declarations inspected at
 > statement level (`R1`/`R2`); `[Paper; remark p. …]` and `[Paper; Masullo p. …]` for primary
 > documents; `[Community]` for public machine-check logs, repository audits, and community reports
-> checked online through `2026-11-22 04:35 UTC`; `[Expository]` for classical number-theoretic proofs
+> checked online through `2026-11-22 04:35 UTC` (machine-check records rechecked `2026-12-01 10:06 UTC`); `[Expository]` for classical number-theoretic proofs
 > and worked examples on scope boundaries; `[Open]` for pending kernel replays, unaudited statement
 > matches, unread deep proof cones, and unresolved gaps in Masullo's draft.
 
@@ -244,10 +244,12 @@ The publication settlement covers the public chapter changes between the 22 Nove
 | Independent Rust kernel on full export | `nanoda_bin` | **Passed** `[Community]` | `exit 0` in 27m42s on 80 threads (`Sutherland`), plus independent runs by `Infatoshi` and `nasqret`. |
 | Verified statement-and-kernel comparators | `con-leche --compare` (`5dc36dc1`) & Rust port `con-ron --compare` (`3f22699b`) | **Passed** `[Community]` | Both accepted all `1,468,418` solution + `51,692` challenge declarations in `--verified` mode and confirmed all 5 theorems (`con-ron` `exit 0` at `23:02 UTC` 21 Nov in 7m06s on 64 threads), plus both `Robin1984` divisor-sum inequalities! |
 | Additional community export checkers | `con-agua`, `Pestka`, `Gruszka`, `nanoclo`, `tenet` | **Passed (reported)** `[Community]` | Reported accepting `solution.ndjson` by Teżewski on Lean Zulip. |
-| Import-tree dead-file pruning | `leanprover-community/riemann-hypothesis` (PRs `#8, #45, #57, #60, #64`) | **22 November snapshot** `[Community]` | `10,724` unused `.lean` files pruned from `Main`'s import tree so far (`164,464` remaining; Shore/LUMI measured `146,287`–`146,437` used). |
+| Import-tree dead-file pruning | `leanprover-community/riemann-hypothesis` (PRs `#8, #45, #57, #60, #64`) | **22 November snapshot** `[Community]` | `10,724` unused `.lean` files pruned from `Main`'s import tree so far (`164,464` remaining; Shore/LUMI measured `146,287`–`146,437` used). On 25 November the repository's `main` moved to the readable edition of the shorter `lsernau/grh-lean` proof; this pruning is preserved on its `alpoge` branch. |
 | Single-threaded Lean default and paranoid kernels on the full export | `leanchecker` v4.36.0 | **Passed** `[Community]` | On Sutherland’s V1 stream, the stock default kernel exited 0 at 18:44:18 UTC on 22 November and the stock paranoid kernel at 19:01:08 UTC on 23 November. The tuned runs also passed. [V1 logs](https://math.mit.edu/~drew/grh/) |
 | End-to-end Comparator | Standalone v4.33.0 and `lake comparator` v4.36.0 | **Passed** `[Community]` | V4.33.0 exited 0 on 23 November with the local `Challenge.lean` build and prebuilt solution. V4.36.0 used the canonical challenge export, checked statements and axioms, and accepted all five headline theorems through the paranoid, nanoda and default kernels at 21:49:00 UTC on 25 November. [V1 results and logs](https://math.mit.edu/~drew/grh/) |
 | Main-theorem export dependency path | DeDeo export (V8), Chapter 16 | **Path found** `[Lean, export graph]` | The recorded 19-declaration path from `riemannHypothesis` reaches `exists_lt_of_stage` and `exists_divStage`. The export supplies declaration reachability. The subsequent pairing replacement is established by source reading in [§16.6.5](#1665-which-pairing-reaches-the-divisor-bounds). [§16.6.4](#1664-the-tautology-argument-of-the-final-version-paper-nielsen-89) · [V8](../sources/SOURCES.md#v8) |
+
+A separate, shorter Lean proof of the same five theorems (`lsernau/grh-lean`, 25 November) has its own machine-check record on [Sutherland's second page](https://math.mit.edu/~drew/shortgrh/); this ledger covers the original archive only. See [Contributions](../CONTRIBUTIONS.md#checking-and-formalization) and [A8](../sources/SOURCES.md#a8).
 
 ### 16.3.2 Ledger 2: Human reading depth (`R3` vs `[Open]`) across nodes `P0`–`P18`
 
@@ -419,7 +421,7 @@ Status is measured against the public chapter text. N1–N13 refer to the 02:12 
 
 ## 16.4 Conditional consequences: what DOES and DOES NOT follow if `EveryCharacter` stands
 
-Suppose the remaining single-threaded `lake comparator` runs finish with zero surprises and
+The end-to-end `lake comparator` run finished without surprises on 25 November (Ledger 1). Suppose further that
 `EveryCharacter` (`src/Main.lean:8`) stands as a theorem of mathematics. Because mathematical accuracy
 requires knowing **exact logical boundaries**, Proposition 16.1 separates classical conditional results
 that **become unconditional immediately** from famous conjectures and conditional theorems that **remain
@@ -517,13 +519,13 @@ high-leverage ways to help advance the verification and human digestion of both 
 
 ---
 
-**Summary of the chapter.** As of `2026-11-22 04:35 UTC`, Alpöge and Claude's five
+**Summary of the chapter.** As of Sutherland's page of `2026-11-27 17:27 UTC`, Alpöge and Claude's five
 `src/Main.lean` theorems (`RiemannHypothesis` and Dirichlet GRH over $\mathbb Q$) have been reproduced
 byte-for-byte in an isolated sandbox (`61,570,595,788` bytes, sha256 `5ea74b91…244e`) and accepted by
 `leanchecker`, `lean4lean`, `nanoda`, `con-leche --compare`, and `con-ron --compare` using only Lean's
 three standard axioms `[Community]`, while standalone `Robin1984` has passed full `lake comparator`
-(`v4.36.0`) and the single-threaded `lake comparator` Lean kernel stages on the 62 GB main and combined
-exports have published passing replays (Ledger 1). Across Chapters 1–13 and 17–18 of this textbook, we have translated
+(`v4.36.0`), the single-threaded Lean default and paranoid kernels have accepted the full export, and
+end-to-end `lake comparator` (`v4.36.0`) on the main export passed on 25 November (Ledger 1). Across Chapters 1–13 and 17–18 of this textbook, we have translated
 the top-to-bottom architecture (`P0`–`P18`) into human graduate mathematics — reading the statement layer,
 analytic endgame, Behrend sphere and `HostOfField` thick-frame engine (Chapter 17), Arakelov Bost-slope
 library, formal chain brackets, inert-prime valuation algebra, GMA congruence-to-$\mathrm{Ш}^1$ reductions,
