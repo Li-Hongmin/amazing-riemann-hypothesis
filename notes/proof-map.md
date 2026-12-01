@@ -1477,4 +1477,4 @@ P13 / §4.10.30: local author-level R3 for `PNTDensLsA.lean:13–251`, `PNTDensL
 
 ### Chapter 16 scalar-domain reading boundary
 
-Author-level local R3: TupPinsOfMuIsW:30–55,57–90,178–196; MapSeqIndAll:65–91,134–151; OverIx:29–38,44–47. The distinguished embedding branch is unconditional in j; nondistinguished zero padding requires truncated j−1≥m. LamAre quantifies over active i+1 only. Same-source preliminary review retained; no new review, kernel replay, assembly proof or nonvanishing result.
+Author-level local R3: TupPinsOfMuIsW:30–55,57–90,112–116,178–196; MapSeqIndAll:65–91,134–151; OverIx:29–38,44–47. The distinguished embedding branch is unconditional in j; nondistinguished zero padding requires truncated j−1≥m. LamAre quantifies over active i+1 only. Same-source preliminary review retained; no new review, kernel replay, assembly proof or nonvanishing result.
