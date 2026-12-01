@@ -1463,3 +1463,5 @@ Textbook background [Expository] from the conductor through finite Parseval, com
 
 
 Chapter 16, §16.6.6: author-level local R3 for MapSeqIndAll, ClosureImageSpan, TupPinsOfMuIsW, concrete index comparisons, RowsU chain production and DivInputs0R assembly at the exact windows in the [source register](../sources/SOURCES.md#chapter-16-row-conditions-and-copied-lattices). Imported reduction, spectral exponent, integral descent, analytic and automorphic suppliers remain named R2 interfaces. No new kernel replay; §16.6.4(a)–(c), §16.6.5 review and nonvanishing boundaries unchanged.
+
+**Chapter 13, [§13.4.15.1](../chapters/13-greens-theorem-and-the-literature-layer.md#134151-polynomial-labels-central-characters-and-their-projectors).** Typed labels and central projectors connect existing Examples 13.55–13.56 to the five LabelMap fields, central action, and the three-clause convention-rechoice consumer in Theorem 13.40(C)(2). The adjudicated signature, Serre symbols and eigenvalue path are corrected; inherited Green/U3 reading and kernel boundaries are unchanged.
