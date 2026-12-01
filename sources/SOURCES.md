@@ -9274,3 +9274,43 @@ c16e758b0c905129a50059a319bedab96c3246474ef8f7ea8a9f40cda544ea01  references/Inv
 **[Paper]** J. S. Milne, *Algebraic Number Theory*, v3.08, Remark 2.33, Proposition 2.34 and Example 2.41, pp. 36–39, gives the order trace dual, derivative norm and quadratic integral basis. Andrew V. Sutherland, MIT 18.785 Fall 2021, Lecture 5, Theorems 5.12 and 5.20 and Proposition 5.22, gives the lattice dual and field trace framework. The author-hosted PDFs were checked on 2026-11-29. SHA-256 respectively `24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847` and `e39bac6835a215fcb5172acbf01b628c1026de013d6ba647b109030556f1e43f`. [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf) · [Sutherland](https://math.mit.edu/classes/18.785/2021fa/LectureNotes5.pdf)
 
 **[Expository]** Hongmin Li with Codex supplies the localization argument, the absolute coordinate and measure comparison, and the two calculations in a common field basis. **[Community]** Existing archive verification records retain their original scope. **[Open]** The new reading is author-level. Independent review and kernel replay of this subsection have no new result here.
+
+
+## Chapter 16: row conditions and copied lattices
+
+[§16.6.6](../chapters/16-open-problems-and-what-remains.md#1666-row-conditions-copied-lattices-and-the-divisor-input) explains conditional assembly, not a new RH proof. A2 archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`; Lean `v4.33.1`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. [Lean, read] Local R3 is confined to the following source windows. Imported suppliers remain at the named interface boundaries; no kernel replay.
+
+| Archive file:lines | SHA-256 |
+|---|---|
+| `src/Formalism/HermitianLattices/StatementLat.lean:95–99` | `38a4a07538f89db787edb0f968266e3e34732c459c662e1d48c4e3be6b2bd4e6` |
+| `src/Formalism/QuotientMetricDivisors/Statement.lean:89–91` | `502bb8bb725605949758d6a522266e35aaf1d3f5842ca6bf34bc0b22f98d4cf0` |
+| `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/MapSeqIndAll.lean:65–85,114–156,168–197` | `1bbc8e575e33b7644687bfd1f5a46378673404e92a8197c5db2b942765403f08` |
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/TupPinsOfMuIsW.lean:57–90,112–116` | `2680131c9999c7f44b5d30b410b7206e1d674f1b40165a7c58ec65700c708998` |
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/TupPinsOfMuIsW.lean:30–55` | `2680131c9999c7f44b5d30b410b7206e1d674f1b40165a7c58ec65700c708998` |
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/NumbersEqConcreteNumbersAtBaseLevel.lean:17–62` | `e6621055418c9dcffa88c7272606efe7efcd4b23608749929d11e0d2efe60699` |
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/LatticeJwIndexEqConcreteLiftIndex.lean:20–75` | `ef070e213828981e9185c34977bd1ea6db6136f320f3cf96f0a08e3ce7beced4` |
+| `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/MemNonzeroPlacesOfResidueChar.lean:49–85` | `f4479a7a6e919851c9d8e9f9a6c6e86af4f9d640542228ff670c82ea12560286` |
+| `src/Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:26–103` | `4713087be5bc51d5a1a642f74ab5336d438e62a895b111be8f706ddcff42be5b` |
+| `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/RowsUOfColPins.lean:18–84` | `913b799df57b3be388fa5d477e7f1f425afb6516c441ff44fca66e860afa5683` |
+| `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/MemberRowsOfKernelDatumSizes.lean:11–38` | `ddf938e534b545104da7dcb434725af20f65a9c088170bd3ce11060e9e813dd7` |
+| `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ColumnsMemberRowsOfLogLevelLe.lean:26–57` | `3de74d1e73c8f96c3cad1771d1065729346fe48723fe9cbb6e2d6cdb100d164b` |
+| `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/KerChainMatricesWithNormBounds.lean:58–64,119–128,172–211,223–269` | `e86bd58feb223d0bc4df528dd714079a82c4525d0026904081b36437db562026` |
+| `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsCbData.lean:13–55` | `961152ae42f5935d0e2b021770dbe1b8ce469faf1bf988a9c244274ad96b2754` |
+| `src/Formalism/LocalToGlobal/Divisibility/RowLatLemmas.lean:806–823` | `3adabebd18d37ef61551a971fc3135495f8e11d7e498ebeee1da07792c413d01` |
+| `src/Formalism/LocalToGlobal/Divisibility/TwistedPlaceEtaSumLeExtended.lean:20–61` | `df4d56377100efd36b8695cfbef6c7366d8431dc72a47cdd7ffe7f358c42ac74` |
+| `src/Formalism/LocalToGlobal/Divisibility/LiftLatLemmas.lean:663–668` | `d9f1ccab8af6b0b4fa7099377e70b68e041086c1a52b36d3eec0da70cec3ca9d` |
+| `src/Formalism/LocalToGlobal/Divisibility/TwistedPlaceEtaSumLeExtended.lean:63–96` | `df4d56377100efd36b8695cfbef6c7366d8431dc72a47cdd7ffe7f358c42ac74` |
+| `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/Wire4F.lean:78–91` | `b41c1e36a871464f2f263e8861ff384845034e716b20a76c4149f07a3bb3e2d4` |
+| `src/Formalism/LocalToGlobal/Divisibility/ArithClauseRec.lean:22–62` | `6e02b784910f4f31a5234fbe67803de6eff53a02cbb8c805fe848900d998f9b9` |
+| `src/Formalism/LocalToGlobal/Divisibility/EigenvalueSumLeClosedOf.lean:30–55,80–90,94–118,224–269` | `a039e01bea140ccd47972b25e4c81173c8026cda1a9fe8ccaacaf2c623e0f48c` |
+| `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/InpAtOf.lean:46–56` | `66eb3f839c2b7accb531ecf3e976fdaf754702325334670ff5b20a33df80bc02` |
+| `src/Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEightAlt.lean:37–78` | `8a59e4bcf610a1b7451714436d7096bfa4a5f9b8cc6d0a13041a152387f2c0ff` |
+| `src/Formalism/LocalToGlobal/Divisibility/TwistedPlaceEtaSumLeExtended.lean:247–302` | `df4d56377100efd36b8695cfbef6c7366d8431dc72a47cdd7ffe7f358c42ac74` |
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/DivisionCompatibleAtReadIdentifications.lean:22–46` | `d5a89fa34f8ae428d12aefd5e196d6c3131fb9deb4fff0aed2561599f5271baf` |
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/NumbersEqConcreteNumbersAtBaseLevel.lean:64–91` | `e6621055418c9dcffa88c7272606efe7efcd4b23608749929d11e0d2efe60699` |
+| `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/ClosureImageSpan.lean:110–146` | `780a30f5967328d6cafb78f2ce6e92f9680afdb981d4804fedcc13768caebdc8` |
+
+| `src/Formalism/LocalToGlobal/Divisibility/RowLat.lean:176–198,267–277` | `1729d2b3a464930b7dd3211089d1034942417a09400b87df14420c2d5532ed33` |
+| `src/Formalism/LocalToGlobal/Columns/RhoEqOfSmulEq.lean:206–214` | `7b9eab19aec4b3c1f6318bbafbb392b5a45300b3058f62e72bfcfd7cdacc8355` |
+
+[Paper] Paul Lewis, *Sums of Isometric Pairs of Lattices*, [arXiv:1009.0060v1](https://arxiv.org/abs/1009.0060), §1.1 p.2 and Theorem 1.2 p.3: dual lattices, Smith factors and index–determinant formula. Retrieved PDF SHA-256 `28ecc2f472825b1632548d7d0fa23ebc4a8687f09eb74c4b7c0b97c6060dbc30`. Its arXiv header is dated 2010, its internal PDF title date 2022; this entry identifies the retrieved bytes. Conway–Sloane is credited as Lewis’s cited classical reference, not newly read here. [Community] [Sage integral lattices](https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_symmetric.html) confirms the dual convention; [DeDeo publisher](https://proofsandreasons.io/rh-oleans.html) was fetched, not replayed. Nielsen v16 and Tong retain the existing E14 attribution and review boundary. [Expository] Hongmin Li with OpenAI GPT supplies the conditional assembly, pointwise transport, signed-index distinction, two exact nonzero matrix models and deleted-integrality control. [Open] Deep upstream inputs and selected-word nonvanishing unchanged.
