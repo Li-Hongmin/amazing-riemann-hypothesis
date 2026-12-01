@@ -1699,6 +1699,12 @@ John Tate and Georges Poitou supplied the classical localization duality. J. S. 
 - **Community and archive.** Levent Alpöge with Claude supplied the A2 proofs. Mathlib provides the pinned fixed-field and root-set facts and Oliver Nash’s additive-circle torsion bound. Andrew Sutherland’s machine-check report gives archive-level evidence. Milne and Tate are credited for the classical results. [Sources](sources/SOURCES.md#chapter-11-low-degree-kummer-finiteness)
 - **Hongmin Li with AI assistance.** Read the three low-degree declarations and their direct suppliers, traced the finite-cohomology field into the local duality bundle, and wrote the English proof, two fixed-field unit calculations and characteristic-$p$ control. [§11.4.8](chapters/11-the-window-bound-vwin.md#1148-low-degree-finiteness-on-an-open-subgroup)
 
+### Chapter 11 Kato Selmer vanishing and the trace annihilator
+
+- **Kazuya Kato.** The $\mathrm{GL}_2$ Euler system and the finiteness of Selmer groups of modular forms over abelian fields (Theorem 14.2). [Paper] [Kato 2004, p. 235](sources/SOURCES.md#chapter-11-kato-selmer-and-trace-annihilator)
+- **Levent Alpöge with Claude.** The archive supplies the interfaces `KatoUse`, `PropGK`, `CorGK`, `OneChar` and the proofs `corGK`, `propGK`, `countI` and their wiring into `VWin`. [Lean, read] [Sources](sources/SOURCES.md#chapter-11-kato-selmer-and-trace-annihilator)
+- **Hongmin Li with AI assistance.** Read the six statements, the three production proofs and their consumers, and checked Kato's theorem numbers in the original. Wrote the English proofs, the Ramanujan two-prime example and the $\mathbb Q(\sqrt{-7})$ target-trace calculation. [§11.4.9](chapters/11-the-window-bound-vwin.md#1149-katos-selmer-vanishing-and-one-integer-for-every-prime-katouse-propgk-corgk-and-onechar)
+
 ### Chapter 11 the open-subgroup Kummer bridge in degree three
 
 - **Levent Alpöge with Claude** formalized the restricted Kummer short exact sequence and the deduction of third-degree root-of-unity vanishing from the open-subgroup class formation. [Archive announcement](https://alpo.ge/remark.pdf)

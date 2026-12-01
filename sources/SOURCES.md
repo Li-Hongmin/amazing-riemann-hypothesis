@@ -1282,6 +1282,7 @@ textbook chapters carry their key in bold and an explicit `Verified:` record bel
   *Cohomologies $p$-adiques et applications arithmétiques, III*, Astérisque 295, Société
   Mathématique de France, Paris, 2004, pp. 117–290 (cited in Chapters 11, 16, and 18).
   Verified: 2026-11-22 via SMF / Numdam Astérisque vol. 295 (2004), pp. 117–290.
+  Re-read 2026-12-01 in the Numdam full text for Chapter 11 §11.4.9: §14.1 (p. 234), Theorem 14.2 (p. 235), §14.6 (p. 237), §14.22 (p. 249), Theorem 13.5 (p. 226).
 - **[Dieudonne1957]** J. Dieudonné, "On the Artin–Hasse exponential series", *Proceedings of the American Mathematical Society* 8 (1957), no. 2, 210–214, doi:10.1090/s0002-9939-1957-0087034-9 (cited in Chapter 8, §8.4.17, as classical Witt-vector Frobenius-lift background for exponential integrality; bibliographic metadata verified via Crossref on 2026-11-25, closed-access PDF not opened).
 - **[Dwork1958]** B. Dwork, "Norm residue symbol in local number fields", *Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg* 22 (1958), 180–190, doi:10.1007/BF02941951 (Lemma 1 cited by `[Serre1960]`, §3, p. 419 for the two-variable power-series integrality criterion behind `DworkMv`, Chapter 8, §§8.4.16–8.4.17; bibliographic metadata verified via Crossref on 2026-11-25, closed-access text not opened).
 - **[Dwork1962]** B. Dwork, "On the zeta function of a hypersurface", *Publications Mathématiques de l'IHÉS* 12 (1962), 5–68; §4(a), pp. 55–57, read in the primary Numdam scan (`PMIHES_1962__12__5_0.pdf`, SHA-256 `587b20581de129a77666a4522274e878cbd0a4b8d4a693e657951a7d0e3c5618`) on 2026-11-25 (Artin–Hasse exponential and splitting functions; cited in Chapter 8, §8.4.17).
@@ -7888,6 +7889,7 @@ Source IDs A2 (Levent Alpöge with Claude, 2026, joined archive) and M0 (Mathlib
 - [Chapter 11, §11.4.6](../chapters/11-the-window-bound-vwin.md#1146-from-the-root-of-unity-base-to-arbitrary-finite-local-coefficients) · [Chapter 11 local finite-coefficient Tate devissage](#chapter-11-local-finite-coefficient-tate-devissage) · [Chapter 11 the open-subgroup Kummer bridge in degree three](#chapter-11-the-open-subgroup-kummer-bridge-in-degree-three)
 - [Chapter 11, §11.4.7](../chapters/11-the-window-bound-vwin.md#1147-the-open-subgroup-kummer-bridge-in-degree-three) · [Chapter 11 the open-subgroup Kummer bridge in degree three](#chapter-11-the-open-subgroup-kummer-bridge-in-degree-three)
 - [Chapter 11, §11.4.8](../chapters/11-the-window-bound-vwin.md#1148-low-degree-finiteness-on-an-open-subgroup) · [Chapter 11 low-degree Kummer finiteness](#chapter-11-low-degree-kummer-finiteness)
+- [Chapter 11, §11.4.9](../chapters/11-the-window-bound-vwin.md#1149-katos-selmer-vanishing-and-one-integer-for-every-prime-katouse-propgk-corgk-and-onechar) · [Chapter 11 Kato Selmer vanishing and the trace annihilator](#chapter-11-kato-selmer-and-trace-annihilator)
 
 ### Chapter 12
 <a id="publication-sources-chapter-12"></a>
@@ -9643,3 +9645,31 @@ A2 consumer (local read, joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e
 [Behrend1946] was re-checked on 2026-12-01 via Crossref (`doi:10.1073/pnas.32.12.331`, vol. 32, no. 12, pp. 331–332, December 1946) and read in the PMC scans of PMC1078964. Page 331 defines the radix-$(2d-1)$ set with digits $0\le a_i<d$ and squared norm $k$ and gives the triangle-inequality argument. Page 332 gives the count $d^n/(n(d-1)^2+1)>d^{n-2}/n$ below $(2d-1)^n$. Scan SHA-256: p. 331 `fe479d874018a6b91949fd0e12e78fcca52a96f3b416f3d870129d8bb4eed62c`, p. 332 `a39daa5b9856579752f1b56fa3df7982f29fa793d8c55759bfd3ec449afc485f`. The PNAS and Europe PMC PDF endpoints returned HTTP 403 to automated retrieval.
 
 Status: author-level local reading; the hand examples and deletion cases are checked by an integer-only script with 152 assertions. Independent review and a local Lean kernel replay are [Open].
+
+### Chapter 11 Kato Selmer vanishing and the trace annihilator
+<a id="chapter-11-kato-selmer-and-trace-annihilator"></a>
+
+[§11.4.9](../chapters/11-the-window-bound-vwin.md#1149-katos-selmer-vanishing-and-one-integer-for-every-prime-katouse-propgk-corgk-and-onechar) reads the pinned archive at joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean v4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths are relative to `src/Development/AutomorphicArithmetic/AutomorphicVarieties/`. [Archive announcement](https://alpo.ge/remark.pdf)
+
+| Status and declaration | File, lines and SHA-256 |
+|---|---|
+| [Lean, read] `KatoUse`, `CohInp`, `Inp`, `PropGK`, `CorGK`, `OneChar` (statements) | `UnitaryThreeGroups/KatoUse.lean:13–64`, `ed4fde8d49f2054e5fea48dd54d79d30a191f6b21fd9c96a8a21bb50e6c309f4` |
+| [Lean, read] `corG_sum_log`, `corGK` (full bodies) | `UnitaryThreeGroups/CorGSumLog.lean:6–73`, `8fb1f7e2de2193d3f0fb8101356b00dc623e86005c101d21b23e1deb0d2b2611` |
+| [Lean, read] `frob_val`, `vl_bound`, `card_orb`, `t_eq`, `orb_equiv`, `propGK` (full bodies) | `UnitaryThreeGroups/OrbEquiv.lean:28–47,49–63,71–80,82–93,97–109,111–173`, `1e0de8e190248610f54c298116c1025405311cce740a0693974a0503d503962d` |
+| [Lean, read] `absorb`, `countI` (full bodies) | `UnitaryThreeGroups/CountI.lean:12–136`, `99f0cc5f6a6a4e16e00057ccf5eef3b69cc177da858cfea2afa41ad0ed350812` |
+| [Lean, read] `GD`, `CountI` | `HeightAndVanishing/Counts.lean:9–22,53–58`, `cc00a1a2e38f8dc5a87a0cc5d79ab8100db8c59255d62be12c95931262fc53c2` |
+| [Lean, read] `Coef`, `Vlen`, `Vn`, `orb`, `mem_orb` | `HeightAndVanishing/DirichletPrimeToLPartMulLPowerPart.lean:10–13,116–118,140–144`, `581296043e4d3e868e1530db3aa8d36f0af6e95a7345a67967b8508dd54592c0` |
+| [Lean, read] `Chr.Psi`, `Chr.rho`, `Chr.VS`, `Chr.V'`, `Chr.nrm`; `QO`, `eO`, `ShaU` | `CharacterLevelBounds/ShaFamMono.lean:15–34,71`, `088b497cf3b210287fe2c8ec1dd991ad5d12f80b38bd2584d332336f112a0566`; `GaloisLibrary/SelmerTransport/ConjStableShaFam.lean:16,32,167`, `d601228f26cb82f2f228b44b6ab97a6dd8e35ff8ca0b32d3e3ec9b13dae14aad` |
+| [Lean, read] `vl` | `UnitaryThreeGroups/Rigid0.lean:10`, `06a9c0de32019909817e49078ad96b3741e795d2760fc19d2b998509848b43d1` |
+| [Lean, read] `Adm2`, `eis3`, `CongruenceNumberRankThree` (statements); producer `numberU3U_of_prints` [Open] | `AutomorphicForms/CongruenceNumberRankThree.lean:112–140`, `77f54b0b28f2cf6294160689867cbf3721215c8b8a0b53b37ebbe677a9822efc` |
+| [Lean, read] `KillsMu`, `IsBK`, `BlochKatoSelmerVanishes` | `AutomorphicForms/BlochKatoSelmerVanishes.lean:66,130–144`, `33de4f2e443f2719745274393c43a1e167ce510963f2d69bd959c49779210b71` |
+| [Lean, read] call sites of `inp.kato` in `blochKatoSelmer_adRep_vanishes_of_typeII_modular` | `UnitaryThreeGroups/ReducibleThreeDim.lean:263,304–310`, `dd266f31c237bb08b2de32f9dee4011787a5a2195a1db6b639d21e6dff006420` |
+| [Lean] statements read, bodies [Open]: `U3.oneChar`, `Z.Kato.oneChar` | `UnitaryThreeGroups/OneCharOf.lean:158–178`, `a4754bef8b8814de45428f036813cee7fd710c37f48055b8cdef3d3ceff15291`; `ModularityArgument/KatoQuadraticCharacters/OneChar.lean:158–159`, `651c9769ba1f7bccce2dc32641fc05fee00ae2b2ad8e9b83f783789514f86ad7` |
+| [Lean, read] `Z.Kato.corGK_of`, `Z.Kato.caseI` | `ModularityArgument/KatoQuadraticCharacters/RigIIOfHypotheses.lean:16,18`, `cc3b5678244e4e1c99c8b3a5426940b1e50741cf53330fbac66fafabad513926` |
+| [Lean, read] consumers `sumOut`, `pointHV_of_counts` to `vwin_of_counts`, `bound_of` | `HeightAndVanishing/SumOut.lean:51–54,176`, `4cb9dc9c0dca0804fcb4cb68deeb0cacb0b47c32f8fec59084d240646754bc28`; `HeightAndVanishing/JointWinOfCounts.lean:17–30`, `3c71cf0dabc617e3d1ab9fc04939c311e4242912407cdfbc71c8e0764563d558`; `SmallClassNumbers/ClassNumberThree.lean:88`, `956e62dee0c7f1ec2fe4a7a0eaabc3d53d56fb72b5fbb9409ab7819b72cda607` |
+| [Lean] top statement read, cone [Open]: closed `SmallClassNumbers.corGK` | `SmallClassNumbers/CorGKOf.lean:10–25`, `dead7d59980802faa38ff894560be1f3635254f042cf389527937c588b445376` |
+
+- **Kato.** [Paper] `[Kato2004]` was read in the Numdam full text `AST_2004__295__117_0.pdf` (local SHA-256 `3c6e14b11fa60262db8aff782ce3cf4d83e9100c0be83621a7e4ce502cec605d`). Selmer groups are defined in §14.1 (p. 234). Theorem 14.2 is on p. 235, the reduction to =\mathbb Q$ is in §14.6 (p. 237), and the proof is completed in §14.22 (p. 249). The Jacquet–Shalika non-vanishing is Theorem 13.5(1) (p. 226). Three identifications with `KatoUse` remain [Open]: the Galois normalization, the local condition above $\ell$, and the discharge `katoTwoW_of_printsH`. [Numdam](https://www.numdam.org/item/AST_2004__295__117_0/)
+- **Examples.** [Expository] The run's `accept.py` makes 28 integer and `Fraction` assertions. It recomputes $\tau(1..5)$ from \prod(1-q^m)^{24}$, $\sigma_{11}(2)-\tau(2)=3\cdot691$, $\sigma_{11}(3)-\tau(3)=2^8\cdot691$, the log-sum identity, and the $\mathbb Q(\sqrt{-7})$, =11$ target =-111/11$.
+
+Status: author-level reading of the files above. Independent review and local Lean kernel replay are [Open].

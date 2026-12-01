@@ -45,6 +45,7 @@
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
 <!-- Chapter 11 includes §11.4.3.19 (#114319-cyclic-cup-products-and-the-norm-criterion). -->
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->
+<!-- Chapter 11 includes §11.4.9 (#1149-katos-selmer-vanishing-and-one-integer-for-every-prime-katouse-propgk-corgk-and-onechar). -->
 
 # Part III. Foundations built inside the archive
 
