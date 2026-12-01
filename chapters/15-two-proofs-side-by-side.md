@@ -251,10 +251,10 @@ routes along **five structural axes** [Expository]:
    (`§1.2.3` p. 16 & `§12.4.1` p. 518) coupled with asserted $\alpha$-independence of strip completions
    (`Theorem 12.5.1.1`, p. 519).
 4. **Axis IV — Mathematical engine and the opposite roles of $\mathbb F_q(X)$:** Non-Archimedean
-   arithmetic geometry + automorphic congruences + Galois cohomology (`P7`–`P18`, modeled directly on
-   Stepanov's $\mathbb F_q(X)$ proof `[Stepanov1969]`, `[Bombieri1973]`) versus locally convex nuclear
-   functional analysis on $\mathrm{GL}_1(\mathbb A_F)/F^\times$ (`Chs. 4–12`, which **provably breaks
-   down** over $\mathbb F_q(X)$ in `§14.2`, [Paper; Masullo pp. 534–536]!).
+   arithmetic geometry + automorphic congruences + Galois cohomology (`P7`–`P18`, described by Alpöge as a
+   descendant of Stepanov's $\mathbb F_q(X)$ argument `[Stepanov1969]`, `[Bombieri1973]`) versus locally convex nuclear
+   functional analysis on $\mathrm{GL}_1(\mathbb A_F)/F^\times$ (`Chs. 4–12`, which by Masullo's own
+   account does not adapt to $\mathbb F_q(X)$, `§14.2` [Paper; Masullo pp. 534–536]; see §15.4.4).
 5. **Axis V — Epistemic and verification asymmetry:** Machine-checked formal proof terms with zero
    `sorry`s across 175,187 modules (`[Lean]` / `[Community]`) whose deep mathematical proof bodies
    remain largely unread by humans (`[Open]`) versus a 940-page human-readable draft with transparent
@@ -3451,33 +3451,121 @@ For $x\ne0$, the lemma gives $q_K^{-v_K(Nx)}=(q_K^f)^{-v_L(x)}=\Delta_L(x)$. The
 
 ### 15.4.4 Axis IV: Arithmetic geometry versus nuclear functional analysis — and the opposite fate of $\mathbb F_q(X)$
 
-Perhaps the single deepest conceptual contrast in the entire book is how the **global function-field
-analogy $\mathbb F_q(X)$** behaves in the two routes (`Chapter 6` versus `Section 14.5.1`) [Expository]:
+**Motivation.** For a smooth projective curve $X$ over a finite field $\mathbb F_q$ the Riemann Hypothesis is a theorem. Hasse proved it for elliptic curves [Hasse1936] and Weil for every curve [Weil1948]. Nothing in this section is new mathematics, and nothing in it bears on RH over $\mathbb Q$. The question is comparative: which ingredients of the function-field theorem have counterparts over $\mathbb Q$, and how does each route of this chapter stand toward them? Alpöge describes the archive as "a descendant of" Stepanov's function-field argument [Paper; remark p. 1, quoted in [Chapter 6](06-stepanovs-method-and-multiplicity.md)]. Masullo states that his trace method does not adapt to function fields [Paper; Masullo pp. 33–35, 534–536]. We compute two curves first, then prove the two classical facts behind the computations, then locate the steps that use the finite field.
 
-**Proposition 15.2 (Opposite behavior of the function-field case $\mathbb F_q(X)$).**
+*Tags in this section.* [Proved] marks an argument written out completely here from explicitly named classical inputs. It is a reader's tag and claims neither Lean verification nor peer review. [Lean], [Lean, read], [Paper], [Community], [Expository] and [Open] keep the meanings fixed in the README.
 
-1. **In Alpöge–Claude (`remark.pdf` p. 1, p. 3 items 1–5 [Paper]; Chapters 6–8):** *$\mathbb F_q(X)$ is
-   the **guiding model where everything works transparently**! Over $\mathbb F_q(X)$, Frobenius
-   $u \mapsto u^q$ and Hasse–Schmidt derivations $D^{(k)}$ (`[HasseSchmidt1937]`, `[Stepanov1969]`,
-   `[Bombieri1973]`) exist globally, giving high-order vanishing at $\mathbb F_q$-points in five pages
-   (Theorem 6.2). All 17.37 million lines of the Lean archive exist to **simulate that function-field
-   proof over $\mathbb Z$**, replacing $D^{(k)}$ by iterated unitary theta lifts (`P7`), Frobenius
-   vanishing by height-$2$ supersingular formal groups $D^p \equiv 0 \pmod p$ at inert primes (`P8`),
-   and $\sum \operatorname{ord}_P \le \deg$ by Bost's Arakelov slope inequality (`P9`)!*
-2. **In Masullo (`§1.7.1` pp. 33–37 and `§14.2` pp. 534–536 [Paper]):** *$\mathbb F_q(X)$ is the case
-   where **Masullo's method provably fails**! Because $\mathbb F_q(X)$ has **no archimedean places**
-   ($C_F / C_F^1 \cong \mathbb Z$ is discrete rather than $\mathbb R_{>0}$, destroying smooth Lebesgue
-   differentiation along $\log\lvert g \rvert_F$) and **all non-Archimedean norms $\lvert k(x) \rvert = q^{\deg x}$
-   are powers of $q$** (destroying the $\mathbb Q$-linear independence of $\{\log p\}_{p\text{ prime}}$
-   used in `Theorem 7.1.3.2`, p. 324!), infinitely many local Euler factors collide at the same poles
-   modulo $\frac{2\pi i}{\log q}$, invalidating both `Theorem 7.1.3.2` and the orbital nuclearity bound
-   `Theorem 11.2.2.1`!* [Paper; Masullo pp. 33–37, 534–536]
+**Example 1: the curve of §6.2.1 over three fields [Proved].** Let $E:y^2=f(x)$ with $f(x)=x^3+x+1$ over $\mathbb F_5$, the curve of [§6.2.1](06-stepanovs-method-and-multiplicity.md#621-hand-computed-stepanov-polynomial-on-y2x3x1-over-f5-and-y2x32-over-f7). The squares in $\mathbb F_5$ are $0,1,4$, and $f(0),\dots,f(4)$ are $1,3,1,1,4$. Each of the four square values gives two points and the value $3$ gives none, so there are eight affine points. With the point at infinity, $N_1=\#E(\mathbb F_5)=9$. Put $a=q+1-N_1=-3$. Theorem 15.25 below gives
 
-Think about what Proposition 15.2 means mathematically: **Alpöge succeeds where $\mathbb Q$ looks most
-like $\mathbb F_q(X)$ (local $p$-adic Frobenius congruence $D^p \equiv 0 \pmod p$ at supersingular
-primes), whereas Masullo builds on the one structural feature that $\mathbb Q$ possesses and
-$\mathbb F_q(X)$ lacks — the continuum $\mathbb R_{>0}$ and the $\mathbb Q$-linear independence of
-$\log 2, \log 3, \log 5, \dots$!**
+$$Z_E(u)=\frac{1+3u+5u^2}{(1-u)(1-5u)},\qquad 1+3u+5u^2=(1-\alpha_1u)(1-\alpha_2u),\qquad \alpha_{1,2}=\frac{-3\pm i\sqrt{11}}{2}.$$
+
+Here $\alpha_1+\alpha_2=-3$, $\alpha_1\alpha_2=5$ and $|\alpha_j|^2=(9+11)/4=5$. Taking logarithms of $Z_E$ gives $N_n=5^n+1-\alpha_1^n-\alpha_2^n$. Newton's identities give $\alpha_1^2+\alpha_2^2=(-3)^2-2\cdot5=-1$ and $\alpha_1^3+\alpha_2^3=(-3)^3-3\cdot5\cdot(-3)=18$, hence
+
+$$N_2=26-(-1)=27,\qquad N_3=126-18=108.$$
+
+An exhaustive count over $\mathbb F_{25}=\mathbb F_5[t]/(t^2-2)$ and $\mathbb F_{125}=\mathbb F_5[t]/(t^3+t+1)$ returns $27$ and $108$ (computer certificate, recorded in the [source ledger](../sources/SOURCES.md#chapter-15-axis-iv-function-fields)). The zeta function is $\zeta_E(s)=Z_E(5^{-s})$. Its zeros satisfy $5^{s}=\alpha_j$, so $\Re s=\log|\alpha_j|/\log 5=1/2$. Hasse's bound $|N_1-6|=3\le 2\sqrt5\approx4.47$ is the case $n=1$ of $|\alpha_j|=\sqrt5$.
+
+**Example 2: genus two with the same count over the prime field [Proved].** Let $C:y^2=g(x)$ with $g(x)=x^5+x^3+1$ over $\mathbb F_5$. In $\mathbb F_5[x]$ we have $g'=5x^4+3x^2=3x^2$ and $g(0)=1$, so $\gcd(g,g')=1$. Thus $g$ is squarefree of degree $5$, the smooth projective model of $C$ has genus $2$, and it has one point at infinity. Every $x\in\mathbb F_5$ satisfies $x^5=x$ (Lemma 15.24a), so $g(x)=x^3+x+1=f(x)$ on $\mathbb F_5$, and $N_1(C)=9$ exactly as in Example 1. The prime field cannot see the genus. Over $\mathbb F_{25}$ the exhaustive count gives $N_2(C)=37$. For genus two the numerator has the shape $P_C(u)=1-e_1u+e_2u^2-qe_1u^3+q^2u^4$ (Remark 15.25a). With the power sums $s_n=q^n+1-N_n$, here $s_1=-3$ and $s_2=-11$, Newton's identities give $e_1=s_1=-3$ and $e_2=(s_1^2-s_2)/2=10$. Therefore
+
+$$P_C(u)=1+3u+10u^2+15u^3+25u^4=(1+3u+5u^2)(1+5u^2).$$
+
+The inverse roots are $\alpha_{1,2}$ from Example 1 and $\pm i\sqrt5$, all of modulus $\sqrt5$. As a test of the formula, Newton's identity $s_3=e_1s_2-e_2s_1+3e_3$ with $e_3=qe_1=-15$ gives $s_3=33+30-45=18$. The prediction $N_3=126-18=108$ agrees with the exhaustive count over $\mathbb F_{125}$. The Hasse–Weil inequality $|N_n-q^n-1|\le 2gq^{n/2}$ reads $3\le4\sqrt5$ at $n=1$ and $11\le20$ at $n=2$. The reduction to real numbers is also a hand check. For each conjugate pair put $t=\alpha+5/\alpha$. Then $\alpha^2-t\alpha+5=0$, and for real $t$ the roots are non-real of modulus $\sqrt5$ exactly when $t^2<20$. The two factors give $t=-3$ and $t=0$.
+
+**Definitions 15.24.** Let $q$ be a prime power and $X$ a smooth projective geometrically connected curve over $\mathbb F_q$ of genus $g$.
+
+1. A *closed point* $x$ is an orbit of $\mathrm{Gal}(\overline{\mathbb F}_q/\mathbb F_q)$ on $X(\overline{\mathbb F}_q)$. Its *degree* $\deg x$ is the orbit length, and its residue field $k(x)$ has $q^{\deg x}$ elements. Write $B_d$ for the number of closed points of degree $d$, and $N_n=\#X(\mathbb F_{q^n})$.
+2. A *divisor* is a finite formal $\mathbb Z$-combination $D=\sum n_x x$ of closed points, of degree $\sum n_x\deg x$. It is *effective*, $D\ge0$, if every $n_x\ge0$. Write $A_n$ for the number of effective divisors of degree $n$.
+3. The zeta function is $Z_X(u)=\exp\bigl(\sum_{n\ge1}N_nu^n/n\bigr)$ and $\zeta_X(s)=Z_X(q^{-s})$.
+4. For a divisor $D$, $L(D)=\{h\in\mathbb F_q(X)^\times:\operatorname{div}h+D\ge0\}\cup\{0\}$ and $\ell(D)=\dim_{\mathbb F_q}L(D)$. The Riemann–Roch theorem states $\ell(D)-\ell(K-D)=\deg D+1-g$, where $K$ is a canonical divisor of degree $2g-2$ [Paper; Rosen, Ch. 5][ch15-ax4-rosen].
+
+**Lemma 15.24a (Frobenius fixed points of a finite field) [Lean, read].** Let $K$ be a finite field with $q$ elements. Then $a^q=a$ for every $a\in K$, and $X^q-X$ has exactly the elements of $K$ as roots, each simple.
+
+*Proof reading.* In pinned Mathlib, `FiniteField.pow_card` treats $a=0$ separately and otherwise applies `pow_card_sub_one_eq_one`. That lemma is Lagrange's theorem in the unit group of order $q-1$. `FiniteField.roots_X_pow_card_sub_X` makes every element a root by `pow_card`. It proves that the root multiset has no repetitions by showing $X^q-X$ is separable: its derivative is $qX^{q-1}-1=-1$, because $q=0$ in $K$. That derivative $-1$ is the one-variable form of the separability of $1-\Phi$ in Theorem 15.26. `ZMod.pow_card` is the prime-field case and carries the hypothesis that $p$ is prime. `FiniteField.isSplittingField_sub` consumes the root statement to present $K$ as the splitting field of $X^q-X$. It follows that $\overline{\mathbb F}_q$ has exactly one subfield with $q^n$ elements [Proved]. The fixed set of the field endomorphism $a\mapsto a^{q^n}$ is a subfield, and it is the root set of $X^{q^n}-X$. That polynomial has derivative $-1$, so it has $q^n$ distinct roots in the algebraically closed field $\overline{\mathbb F}_q$. Any subfield with $q^n$ elements lies in this root set by `pow_card`, and therefore equals it. [`Basic.lean:218–230, 455–468, 572, 585–586`][ch15-ax4-ffbasic] · [`GaloisField.lean:44–55`][ch15-ax4-gf]
+
+*The archive's consumer.* A2's `UpperTheory.Reformulated.B.Qk67.pow_sub_mem` (`Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/PowSubMem.lean:3–18`) states that $x^{N\mathfrak w}-x\in\mathfrak w$ for every algebraic integer $x$ of a number field $E$ and every nonzero prime $\mathfrak w$. Its proof identifies $N\mathfrak w$ with the cardinality of the finite field $O_E/\mathfrak w$ and applies `FiniteField.pow_card`. `UpperTheory.Gal.Mod.placeData` (`Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BasicOpenSections/PPlaceData.lean:57`) consumes it through a private wrapper at lines 50–52, and the call at line 119 makes the residue map of a valuation ring above $\mathfrak w$ commute with the $N\mathfrak w$-th power. Over a number field, Frobenius thus appears as one congruence per prime. We read these bodies here [Lean, read]. Membership of `placeData` in the closure of `Main.lean` is not re-derived.
+
+**Lemma 15.24b (counting through Frobenius orbits) [Proved].** For every $n\ge1$,
+
+$$N_n=\sum_{d\mid n}dB_d,\qquad Z_X(u)=\prod_x\bigl(1-u^{\deg x}\bigr)^{-1}=\sum_{n\ge0}A_nu^n$$
+
+as formal power series, the product running over all closed points.
+
+*Proof.* Let $\Phi$ raise the coordinates of a point of $X(\overline{\mathbb F}_q)$ to the $q$-th power, in any affine chart defined over $\mathbb F_q$. By Lemma 15.24a applied to each coordinate, a point is $\mathbb F_{q^n}$-rational exactly when $\Phi^n$ fixes it. The orbits of $\Phi$ are the closed points. An orbit of length $d$ is fixed pointwise by $\Phi^n$ exactly when $d\mid n$, and it then contributes $d$ points. This proves the first formula. For the second,
+
+$$\log\prod_x(1-u^{\deg x})^{-1}=\sum_x\sum_{k\ge1}\frac{u^{k\deg x}}{k}=\sum_{n\ge1}\frac{u^n}{n}\sum_{d\mid n}dB_d=\sum_{n\ge1}\frac{N_nu^n}{n}.$$
+
+Expanding each factor as $\sum_{m\ge0}u^{m\deg x}$ and multiplying out gives one monomial $u^{\deg D}$ for each effective divisor $D$. The coefficients are finite because $B_d\le N_d<\infty$. $\square$
+
+*Check on the projective line.* For $X=\mathbb P^1$ over $\mathbb F_5$, $N_n=5^n+1$. The closed points of degree $d\ge2$ are the monic irreducible polynomials of degree $d$, and Möbius inversion gives $B_1=6$ (five affine points and $\infty$), $B_2=10$ and $B_3=40$. Indeed $6+2\cdot10=26=N_2$ and $6+3\cdot40=126=N_3$.
+
+**Theorem 15.25 (genus one: rationality from Riemann–Roch) [Proved].** Let $E$ be a curve of genus one over $\mathbb F_q$ with a rational point $O$. Assume the two classical inputs
+
+- (RR) $\ell(D)=\deg D$ for every divisor $D$ of degree at least one, which is Riemann–Roch with $\ell(K-D)=0$;
+- (Pic) for $n\ge1$, every divisor of degree $n$ is linearly equivalent to $(n-1)O+P$ for exactly one $P\in E(\mathbb F_q)$ [Paper; Silverman, Ch. III §3][ch15-ax4-silverman].
+
+Then $A_0=1$ and $A_n=N_1(q^n-1)/(q-1)$ for $n\ge1$. Consequently
+
+$$Z_E(u)=\frac{1-au+qu^2}{(1-u)(1-qu)},\qquad a=q+1-N_1.$$
+
+*Proof.* Fix a divisor $D$ of degree $n\ge1$. The effective divisors linearly equivalent to $D$ are the divisors $\operatorname{div}h+D$ with $h\in L(D)\setminus\{0\}$, and two such $h$ give the same divisor exactly when they differ by a factor in $\mathbb F_q^\times$. The class of $D$ therefore contains $(q^{\ell(D)}-1)/(q-1)=(q^n-1)/(q-1)$ effective divisors by (RR). By (Pic) there are exactly $N_1$ classes of degree $n$. Hence $A_n=N_1(q^n-1)/(q-1)$. Summing,
+
+$$\sum_{n\ge1}\frac{q^n-1}{q-1}u^n=\frac1{q-1}\Bigl(\frac{qu}{1-qu}-\frac{u}{1-u}\Bigr)=\frac{u}{(1-u)(1-qu)},$$
+
+so $\sum_nA_nu^n=1+N_1u/((1-u)(1-qu))$. Its numerator over $(1-u)(1-qu)$ is $1-(q+1-N_1)u+qu^2$. Lemma 15.24b identifies this series with $Z_E(u)$. $\square$
+
+*Check against Example 1.* The theorem predicts $A_2=9\cdot24/4=54$. Directly, an effective divisor of degree two is either an unordered pair of rational points, with repetition allowed, or a closed point of degree two. There are $\binom{10}{2}=45$ of the first kind. Lemma 15.24b gives $B_2=(N_2-N_1)/2=(27-9)/2=9$, and $45+9=54$.
+
+**Remark 15.25a (all genera) [Paper].** F. K. Schmidt proved that every function field over $\mathbb F_q$ has a divisor of degree one. From Riemann–Roch he obtained $Z_X(u)=P(u)/((1-u)(1-qu))$ with $P\in\mathbb Z[u]$ of degree $2g$ and $P(0)=1$ [Schmidt1931][ch15-ax4-schmidt]. The functional equation $P(u)=q^gu^{2g}P(1/(qu))$, which comes from the symmetry $D\mapsto K-D$, makes the inverse roots stable under $\alpha\mapsto q/\alpha$ [Paper; Rosen, Ch. 5][ch15-ax4-rosen]. Example 2 used exactly this shape.
+
+**Theorem 15.26 (Hasse's bound: Frobenius plus positivity) [Proved].** Let $E$ be an elliptic curve over $\mathbb F_q$ and $\Phi$ its $q$-th power Frobenius endomorphism. Assume the classical inputs
+
+- (Deg) the degree extends to a positive definite quadratic form on $\mathrm{End}(E)$, with associated bilinear form $\langle\psi,\chi\rangle=\deg(\psi+\chi)-\deg\psi-\deg\chi$. A nonzero separable $\psi$ satisfies $\#\ker\psi=\deg\psi$ [Paper; Silverman, Ch. III §§4, 6][ch15-ax4-silverman];
+- (Sep) $\deg\Phi=q$, and $m+n\Phi$ is separable whenever $p\nmid m$, because $\Phi$ pulls back the invariant differential to zero [Paper; Silverman, Cor. III.5.5][ch15-ax4-silverman].
+
+Then $|N_1-q-1|\le2\sqrt q$. Equivalently, the inverse roots of the numerator in Theorem 15.25 both have modulus $\sqrt q$, and $\zeta_E$ vanishes only on $\Re s=1/2$.
+
+*Proof.* By Lemma 15.24a, $\ker(1-\Phi)=E(\mathbb F_q)$. By (Sep) the map $1-\Phi$ is separable, so (Deg) gives $N_1=\deg(1-\Phi)$. Then $\langle1,-\Phi\rangle=\deg(1-\Phi)-1-q=-a$ with $a=q+1-N_1$, and for all integers $m,n$
+
+$$0\le\deg(m-n\Phi)=m^2-amn+qn^2.$$
+
+By homogeneity the form is nonnegative on $\mathbb Q^2$, hence on $\mathbb R^2$ by continuity. A real binary quadratic form with positive leading coefficient is nonnegative only if its discriminant $a^2-4q$ is at most zero. So $T^2-aT+q$ has complex conjugate roots $\alpha_1,\alpha_2$ with $\alpha_1\alpha_2=q$, hence $|\alpha_j|=\sqrt q$, and $1-au+qu^2=(1-\alpha_1u)(1-\alpha_2u)$. Finally $|N_1-q-1|=|a|\le2\sqrt q$. $\square$
+
+In Example 1 the form is $m^2+3mn+5n^2$, with discriminant $9-20=-11$. Its value $9$ at $(m,n)=(1,1)$ is $N_1$. Silverman's proof of Theorem V.1.1 follows this route [Paper][ch15-ax4-silverman].
+
+*The intersection-theoretic reading [Paper].* On $E\times E$, or on $C\times C$ for a curve of genus $g$, $N_1$ is the intersection number of the graph $\Gamma_\Phi$ with the diagonal $\Delta$. The intersection is transversal because $1-\Phi$ is separable. Weil's proof for all genera replaces the form $\deg(m-n\Phi)$ by the Castelnuovo–Severi inequality for divisors on $C\times C$, a positivity of Hodge-index type. It gives $|N_n-q^n-1|\le2gq^{n/2}$ [Weil1948]; see Milne's survey, §1, Theorem 1.5 and the subsection on Weil 1948a [ch15-ax4-milne]. Stepanov's method, refined by Bombieri, avoids the surface and uses Riemann–Roch on $C$ alone. The upper bound comes from an auxiliary function, and Bombieri's §III obtains the lower bound by applying the upper bound to the twists of a Galois cover [Bombieri1973, pp. 236–240][ch15-ax4-bombieri]. That route is proved in [§6.4.2](06-stepanovs-method-and-multiplicity.md#642-linear-independence-of-frobenius-powers-and-the-stepanovbombieri-theorem).
+
+**Deleting the finite field: three counterexamples [Proved].**
+
+1. *Residue rings instead of extension fields.* Replace $\mathbb F_{25}$ by $\mathbb Z/25$, which also has $25$ elements. The fixed-point description of Lemma 15.24a fails. If $5\mid a$ then $a^{25}\equiv0$, so $a^{25}=a$ forces $a=0$. If $a$ is a unit, $a^{25}=a$ means $a^{24}=1$ in a cyclic group of order $20$, that is $a^4=1$, which has four solutions. The solutions are $0,1,7,18,24$: five Teichmüller representatives, not the whole ring. Correspondingly `ZMod.pow_card` requires $p$ prime, and $5^{25}\equiv0\not\equiv5\pmod{25}$. The point count fails as well. Every affine point of $E$ over $\mathbb F_5$ has $y\ne0$, since $f$ has no root in $\mathbb F_5$. So $\partial_y(y^2-f)=2y$ is a unit there. By Hensel's lemma each of the eight points has exactly one lift for each of the five lifts of $x$, and $y^2=x^3+x+1$ has $40$ solutions modulo $25$. Over $\mathbb F_{25}$ it has $26$ affine solutions, matching $N_2=27$. The residue-ring tower $\mathbb Z/5^n$, which is what a number ring offers at a prime, does not satisfy $N_n=q^n+1-\alpha_1^n-\alpha_2^n$.
+2. *Inseparable maps.* The count $\#\ker\psi=\deg\psi$ in (Deg) requires $\psi$ separable. For $\psi=\Phi$ itself, $\ker\Phi=\{O\}$ because $a\mapsto a^q$ is injective on $\overline{\mathbb F}_q$, while $\deg\Phi=q=5$. The count $N_1=\deg(1-\Phi)$ holds only because $1-\Phi$ is separable, and that holds only because $\Phi^\ast\omega=0$ in characteristic $p$. The same mechanism makes the roots of $X^q-X$ simple in Lemma 15.24a.
+3. *Characteristic zero.* On $\mathbb Z$ the map $a\mapsto a^5$ is not additive: $(1+1)^5=32\ne2=1^5+1^5$. The only ring endomorphism of $\mathbb Z$ is the identity. Modulo $5$, however, $32\equiv2$, and this congruence is `pow_sub_mem` for $E=\mathbb Q$ and $\mathfrak w=(5)$. A number field has no global Frobenius, only one congruence for each prime.
+
+**What the number-field side lacks [Expository] / [Open].** The proofs above use three structures of $\mathbb F_q(X)$. First, the constant field $\mathbb F_q$ and its Frobenius act on all of $X$ at once. Second, the surface $X\times_{\mathbb F_q}X$ carries $\Gamma_\Phi$ and $\Delta$. Third, the numerator $P$ has finite degree $2g$. Over $\mathbb Q$, the field has characteristic zero and contains no finite field. The ring $\mathbb Z$ has no Frobenius endomorphism (counterexample 3). The product $\operatorname{Spec}\mathbb Z\times_{\operatorname{Spec}\mathbb Z}\operatorname{Spec}\mathbb Z$ is $\operatorname{Spec}\mathbb Z$ again, so there is no surface. And $\zeta$ has infinitely many zeros, so there is no polynomial numerator. Programs that seek substitutes, such as Deninger's cohomological formalism [Deninger1993] and Connes's trace formula [Connes1999], remain [Open]. This book makes no claim about them.
+
+**Lemma 15.24c (common poles of Euler factors) [Proved].** Over $\mathbb F_q(X)$ the Euler factor at $x$ is $(1-q^{-s\deg x})^{-1}$. Its poles form $\frac{2\pi i}{\deg x\cdot\log q}\mathbb Z$, which contains $\frac{2\pi i}{\log q}\mathbb Z$. Every nonzero point of the latter lattice is therefore a common pole of all infinitely many factors. Over $\mathbb Q$ the factors $(1-p^{-s})^{-1}$ and $(1-r^{-s})^{-1}$ at distinct primes $p\ne r$ share only the pole $s=0$.
+
+*Proof.* The first statement holds because $q^{s\deg x}=1$ exactly when $s\deg x\log q\in2\pi i\mathbb Z$. For the second, a common pole $s=it$ satisfies $t\log p=2\pi k$ and $t\log r=2\pi l$ for some integers $k,l$. If $t\ne0$, then $k,l\ne0$ and $l\log p=k\log r$, that is $p^l=r^k$, which contradicts unique factorization. $\square$
+
+On $\mathbb P^1$ over $\mathbb F_5$, $s_0=2\pi i/\log5$ is a pole of all $6+10+40+\cdots$ factors at once. Over $\mathbb Q$ the factors at $2$ and $3$ meet only at $0$, because $2^l=3^k$ forces $k=l=0$. This is Masullo's Theorem 7.1.3.2(1) in the case $F=\mathbb Q$, where his proof uses the $\mathbb Q$-linear independence of $\log q_{v_1}$ and $\log q_{v_2}$ [Paper; Masullo p. 324].
+
+**Proposition 15.2 (the opposite fate of $\mathbb F_q(X)$).**
+
+1. *The archive [Paper] / [Lean, read] / [Expository].* The remark calls the argument a descendant of Stepanov's and says that multiplicity "is hard to find over the integers" [Paper; remark p. 1]. The archive constructs none of the three structures listed above. It works one prime at a time. Residue-field Frobenius enters as the congruence `pow_sub_mem`, consumed by `placeData` (Lemma 15.24a). Frobenius elements of a finite abelian host Galois group move along arithmetic progressions of CM places. In `GlobalTheory.HTW.LongWindow`, `letter_snd` (`Development/AbelianVarietyTheory/Proofs/SatakeParameters/AtMostTwoThickInWindowLongOrbit.lean:20–24`) shows that the second coordinate of the $(i+k)$-th letter is $\iota^{-1}\tau_2+(i+k)\,\iota^{-1}\varphi_2$. `main` (lines 27–28) allows at most two thick places in any window of length $L_w$ once $4L_w$ is below the order of $\varphi_2$, as read in [§17.4.3](17-behrends-sphere-lemma-and-host-geometry.md#1743-from-norel-to-the-2-frobenius-orbit-window-bound-thickorbitlean-framefactslean-atmosttwothickinwindowlongorbitlean) [Lean, read]. The hosts come from `hostOfField` (`Development/AutomorphicArithmetic/CharacterBoxes/HostOfField.lean:8–15`), read in [§17.4.4](17-behrends-sphere-lemma-and-host-geometry.md#1744-scale-balancing-thickframe2-with-ct64-hostoffield-and-log_conductor_mul_height_le_of_pagen) [Lean, read]. The analytic endgame is P5. `landau_window` (`Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean:83–85`) takes pole data and a one-sided window hypothesis and concludes $\Re\rho\le\theta$ for every $\rho$ in the pole set [Lean, read; [§3.4.5](03-landau-window-criterion.md#345-the-landau-window-criterion-landau_window-lemmal-zerofree_of_rpow_window)]. In the function-field case the substitution $u=q^{-s}$ turns the Laplace transform into a power series, and the same deduction becomes the radius-of-convergence step of §6.4.2. The windows $[Y,Y^{1+\delta}]$ then shrink to single exponents $n$. This last correspondence is our interpretation [Expository]. The claim that the archive as a whole imitates the function-field proof is likewise [Expository]. The remark supports only the genealogy.
+2. *Masullo [Paper; Masullo pp. 33–35, 324, 534–536].* Masullo answers "no" to whether his trace formula holds over a global function field and to whether it gives a new approach to GRH there. His reasons are as follows. The residue fields have sizes $|k(x)|$ that are powers of $q$, so the Euler factors share infinitely many poles (Lemma 15.24c) and the Theorem on Polar Multiplicities fails. The vanishing conditions on test functions would have to hold to unbounded order, which no nonzero holomorphic function satisfies. A trace formula in a non-normable topology does exist, but by his account it recovers only Weil's explicit formulas, as in Meyer's work [Meyer2005]. The analogue of the multiplicity bound of Theorem 11.2.2.1 would bound Frobenius eigenvalue multiplicities by the gonality, and maximal curves contradict this. His introduction adds structural reasons. With archimedean places the components of the space of quasi-characters are simply connected, whereas over function fields the "vertical strips" are annuli. The solenoids $(\mathbb R^N\times A)/\Gamma_0$ are unavailable. And the $\mathbb Q$-linear independence of the $\log p$ has no comparably strong analogue. These are the author's statements about his method. They are not impossibility theorems.
+3. *The one-prime circle model.* In Chapter 14 a single prime norm $p$ gives the circle $\mathbb R/(\log p)\mathbb Z$, whose frequency grid $2\pi\mathbb Z/\log p$ consists of the poles of the local factor. Poisson summation (`Real.tsum_eq_tsum_fourier`, read in [§14.4.2](14-masullos-trace-formula-route.md#1442-poisson-summation-and-jumps-on-the-local-logarithmic-lattice) [Lean, read]) works at each place of a function field too. The change is global. Every local lattice $(\deg x\log q)\mathbb Z$ lies inside the single lattice $(\log q)\mathbb Z$, so every frequency grid contains $2\pi\mathbb Z/\log q$. [Pinned Poisson summation][ch15-ax4-poisson] [Expository]
+
+**Remark 15.26a (a maximal curve) [Paper] / [Proved].** Masullo's counterexample uses curves over $\mathbb F_{q^2}$ whose geometric Frobenius has characteristic polynomial $(X+q)^{2g}$ [Paper; Masullo p. 535]. Take $q=3$ and the Hermitian curve $H:y^3+y=x^4$ over $\mathbb F_9$. It has genus $g=q(q-1)/2=3$ and one point at infinity. An exhaustive count gives $N_1=28=9+1+2\cdot3\cdot3$ (computer certificate). By Weil's theorem each of the six inverse roots has $|\alpha_j|=3$, so $\Re\alpha_j\ge-3$, with equality only at $\alpha_j=-3$. Since $\sum_j\alpha_j=10-28=-18=6\cdot(-3)$, every $\alpha_j=-3$ and $P_H(u)=(1+3u)^6$ [Proved]. The prediction $N_2=81+1-6\cdot9=28$ over $\mathbb F_{81}$ matches the exhaustive count. The eigenvalue $-3$ thus has multiplicity $2g=6$. On the other side, $H$ has a rational point $P$, and Riemann–Roch gives $\ell(4P)\ge4+1-3=2$. A nonconstant $h\in L(4P)$ maps $H$ to $\mathbb P^1$ with degree at most $4$, so the gonality is at most $g+1=4<6$ [Proved]. Masullo states that the gonality equals $g+1$. We need and prove only the upper bound.
+
+**Summary of Axis IV [Expository].** Over $\mathbb F_q(X)$, RH rests on a global Frobenius (Lemmas 15.24a–b), on Riemann–Roch for rationality (Theorem 15.25), and on a positivity statement for Frobenius (Theorem 15.26), or alternatively on Stepanov–Bombieri multiplicity (§6.4.2). The archive's engine descends from that proof. It replaces the global Frobenius by congruences and Frobenius orbits taken one prime at a time, and the function field remains a test bench for its ideas. Masullo's engine depends on archimedean places and on the $\mathbb Q$-linear independence of the $\log p$, which function fields lack. By his own §14.2 it cannot be run on the one family where RH is known, and a function-field version would reproduce only the explicit formula. Neither observation is evidence for or against RH over $\mathbb Q$. [Source ledger](../sources/SOURCES.md#chapter-15-axis-iv-function-fields)
+
+[ch15-ax4-ffbasic]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Finite/Basic.lean#L218-L230
+[ch15-ax4-gf]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Finite/GaloisField.lean#L44-L55
+[ch15-ax4-poisson]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/PoissonSummation.lean#L103-L117
+[ch15-ax4-rosen]: https://doi.org/10.1007/978-1-4757-6046-0
+[ch15-ax4-silverman]: https://doi.org/10.1007/978-0-387-09494-6
+[ch15-ax4-schmidt]: https://doi.org/10.1007/BF01174341
+[ch15-ax4-milne]: https://arxiv.org/abs/1509.00797
+[ch15-ax4-bombieri]: https://www.numdam.org/item/SB_1972-1973__15__234_0/
 
 ### 15.4.5 Axis V: The verification mirror image
 
@@ -3509,7 +3597,7 @@ Finally, look at the epistemic mirror image between the two works as of `2026-11
 | **I. Target scope** | $\zeta(s)$ and all Dirichlet $L(s, \chi)$ over $\mathbb Q$ (`src/Main.lean:4–12`) + abelian $\zeta_K(s)$ via Kronecker–Weber; non-abelian ERH **not** covered (`[Lean, read]`). | Intended: all unitary Hecke $L(s, \chi)$ over **all** number fields $F$ (`p. 6`), including all Dedekind $\zeta_K(s)$; Ch. 13 (`pp. 521–522`) unwritten (`[Paper]`, `[Open]`). |
 | **II. Zeros $\leftrightarrow$ primes bridge** | **One-sided** Riesz prime sum $G_m(x) \le x^{1/2+O(\varepsilon)}$ on sparse windows $[Y, Y^{1+\delta}]$ + Landau/Pólya real Laplace monotonicity (`P5`, `landau_window`); **no** sum over high zeros! | **Two-sided** convolution trace on $C_F$ for $\varphi \in D(C_F)$ with $\varphi(C_F^1) = 0$ (`Thm. 12.5.1.1`, `p. 519`); avoids Weil positivity (`§1.4.6`, `p. 30`) and requires summing over all strip zeros. |
 | **III. Origin of exponent $\frac{1}{2}$** | Discrete **AM–GM balance** $\min_m (x/m + m\,x^{O(\varepsilon)}) \asymp x^{1/2+O(\varepsilon)}$ at chain length $m \asymp \sqrt{x}$ (`core_gm` / `proposition_size_bound`, `P6`–`P7`). | Continuous diagonal Haar-measure matching $c_S\lvert x \rvert_{F,S}^{2a-1} = c_S \iff a = \frac{1}{2}$ for $S\ne\emptyset$ (`p. 16, p. 518`; proved as Theorems 15.3 and 15.6 in §§15.4.3.1–15.4.3.2, with $c_S$ a ratio of Haar measures by Corollary 15.9 in §15.4.3.3) + asserted **$\alpha$-independence** of strip trace on $W_{[-\alpha,\alpha]}^{s,2}\mathcal H_F$ (`p. 519`, `[Open]`). |
-| **IV. Core engine & $\mathbb F_q(X)$** | **Arithmetic-geometric / automorphic:** definite $U(n)$ theta chains (`P17`), supersingular $p$-adic divisibility (`P8`), Bost slopes (`P9`), Rallis/Gram decay (`P10`), GMA congruences & Iwasawa/$U(3)$ $\mathrm{Ш}^1$ (`P11`–`P12`), $\mathrm{GL}_a$ Galois reps (`P14`–`P16`). **Inspired directly by $\mathbb F_q(X)$!** | **Topological / functional-analytic on $\mathrm{GL}_1$:** periodic Schauder bases (`Chs. 4, 7`), Weil $PV_v$ operators (`Ch. 5`), nuclear locally convex duals (`App. C`), Hardy–Sobolev strip spaces (`Ch. 9`), divisorial shells (`Ch. 11`). **Provably fails over $\mathbb F_q(X)$ (`§14.2`, `pp. 534–536`)!** |
+| **IV. Core engine & $\mathbb F_q(X)$** | **Arithmetic-geometric / automorphic:** definite $U(n)$ theta chains (`P17`), supersingular $p$-adic divisibility (`P8`), Bost slopes (`P9`), Rallis/Gram decay (`P10`), GMA congruences & Iwasawa/$U(3)$ $\mathrm{Ш}^1$ (`P11`–`P12`), $\mathrm{GL}_a$ Galois reps (`P14`–`P16`). **Described as a descendant of Stepanov's $\mathbb F_q(X)$ argument (`remark` p. 1); works one prime at a time (§15.4.4).** | **Topological / functional-analytic on $\mathrm{GL}_1$:** periodic Schauder bases (`Chs. 4, 7`), Weil $PV_v$ operators (`Ch. 5`), nuclear locally convex duals (`App. C`), Hardy–Sobolev strip spaces (`Ch. 9`), divisorial shells (`Ch. 11`). **Does not adapt to $\mathbb F_q(X)$ by the author's account (`§14.2`, `pp. 534–536`; §15.4.4).** |
 | **V. Verification state (`2026-11-22`)** | **175,187 `.lean` files, 0 `sorry`s, 3 standard axioms**; accepted by `leanchecker`, `nanoda`, `con-leche --compare`, `con-ron --compare`, `lean4lean`; sandboxed rebuild export byte-identical (`[Community]`). Deep ~146k-module proof bodies largely unread by humans (`[Open]`). | **940-page human draft**; Wave 1 (`Chs. 2–4, 9`) mostly formalized in `mccorvie/riemann-masullo`, Wave 2 (`Thm. 5.2.1.1`, `§B.4`) flagged issues `[Community]`; **Ch. 10 `p. 451`/`p. 463` strip nuclearity gap, omitted `§12.3` (`p. 514`), and unwritten Ch. 13 (`pp. 521–522`) remain `[Open]`.** |
 
 ### 15.5.2 Block-by-block dictionary between `P0`–`P18` and Masullo's chapters
@@ -3555,7 +3643,7 @@ of $m \asymp \sqrt{x}$ unitary theta lifts, supersingular $p$-adic divisibility,
 and Iwasawa/$U(3)$ bounds on $\mathrm{Ш}^1$ (`P6`–`P17`) — kernel-checked across 175,187 modules
 `[Community]` while largely unread in its deep layers `[Open]`. Masullo aims at all unitary Hecke
 $L$-functions over all number fields (`p. 6`) via two-sided convolution traces on strip-weighted
-Hardy–Sobolev quotients $W_I^{s,2}\mathcal H_F$ over $C_F$ (`Chs. 9–12`, failing over $\mathbb F_q(X)$
-in `§14.2` pp. 534–536) — transparent to human readers `[Paper]` but stalled at the Chapter 10
+Hardy–Sobolev quotients $W_I^{s,2}\mathcal H_F$ over $C_F$ (`Chs. 9–12`, not adapting to $\mathbb F_q(X)$
+by `§14.2` pp. 534–536) — transparent to human readers `[Paper]` but stalled at the Chapter 10
 biorthogonal-bound gap (`pp. 444, 451, 463`), omitted `§12.3` (`p. 514`), and unwritten Chapter 13
 (`pp. 521–522`) `[Open]`.
