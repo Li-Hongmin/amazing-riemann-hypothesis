@@ -337,40 +337,111 @@ Compact-open fixed spaces and the duality used by NuPair are developed in [§12.
 
 ### 12.4.1 Multisegment assembly of partial local Langlands (`src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean`)
 
+This section reads the production body of `UpperTheory.Zero.LLC.recTExists` line by line. It has three inputs: a local Artin map, a parameter for each supercuspidal representation, and an extension rule along Langlands multisegments. We state the exact quantifiers of each input, follow the wiring in the top file, compute $\mathrm{GL}_1$ and $\mathrm{GL}_2$ cases by hand, and delete each input in turn to see which clause of `LawsT` fails. Nothing here is new mathematics. The section explains an existing archive proof.
+
+#### Motivation: why three inputs are enough
+
+The target `RecTExists` (`IsRecTOfIsRec.lean:78–80`) says that at every finite place $w$ of every number field $E$ there are a map `rc : IrrGL k → WD h`, with $k=E_w$, and a local Artin map `a` such that `LawsT a ha rc` holds. The twelve clauses of `LawsT` (`:55–72`, Definition 12.1) split into three kinds.
+
+1. Clauses that mention `a`: `one`, `absCentral`, `central` and, through `TypeLaw`, `type`. They need a normalized local Artin map. This is the role of `artEx`.
+2. Clauses about supercuspidal representations: `cusp`, and the parts of `dim`, `twist`, `dual`, `inj`, `depth`, `type` that concern cuspidals. They need a choice of parameter for each supercuspidal representation. This is the role of `cuspEx`.
+3. The clause `langlands`, which says that `rc` is computed from its values on segment beginnings by the segment formula `segSum`. It needs every irreducible representation to have a well-defined multisegment. This is the role of `exists_isLExt` with the two classification statements `Pr.exh` and `Pr.multi`.
+
+Classically this is the order in which the local Langlands correspondence for $\mathrm{GL}_n$ is built. Local class field theory gives $n=1$. The supercuspidal case is the hard part. The Bernstein–Zelevinsky classification then reduces every irreducible representation to segments of supercuspidals ([Zelevinsky 1980, Theorems 6.1 and 9.7](https://doi.org/10.24033/asens.1379); [Zelevinsky 1980, §10](https://doi.org/10.24033/asens.1379) for the matching Weil–Deligne segments). The archive keeps this order but asks much less in the supercuspidal step. Remark 12.4.1.4 below compares the two.
+
+#### Two hand calculations
+
+Throughout, $k=\mathbb Q_5$, $q=5$, $\nu=\lvert\cdot\rvert_5$, and $\Phi$ is an element of the Weil group of degree one. The field `ord_eq` of `IsLocalArtin` (`HasExponentZeroIff.lean:149`) says $\operatorname{ord}(a(\sigma))=-\deg\sigma$. So $a(\Phi)=5^{-1}u$ for a unit $u$, and $\nu(a(\Phi))=5$. This is Deligne's normalization, in which a uniformizer corresponds to a geometric Frobenius, provided $\deg$ counts powers of the arithmetic Frobenius ([Tate 1979, (1.4.1), p. 6](https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf)). All numbers below are checked by an exact script (32 assertions, `check.py` in the run directory). [Expository]
+
+**Example 12.4.1.1 ($\mathrm{GL}_1$, local class field theory).** Every irreducible representation of $\mathrm{GL}_1(k)=k^\times$ is a smooth character $\chi$, and it is supercuspidal. The clause `LawsT.one` forces
+$$\texttt{rc}(\chi)=\chi\circ a,$$
+a one-dimensional Weil–Deligne representation with $N=0$.
+
+- If $\chi$ is unramified with $\chi(5)=2$, then $(\chi\circ a)(\Phi)=\chi(5)^{-1}=1/2$.
+- For $\chi=\nu$ we get $(\nu\circ a)(\Phi)=5$.
+- $\chi\circ a$ is unramified exactly when $\chi$ is trivial on $\mathbb Z_5^\times$. Indeed `ord_eq` shows that $a$ maps the degree-zero subgroup, the inertia group, into $\mathbb Z_5^\times$. Conversely, by surjectivity (`surj`, `:147`) every unit is $a(\sigma)$ for some $\sigma$, and `ord_eq` then forces $\deg\sigma=0$. So $a$ maps inertia onto $\mathbb Z_5^\times$.
+
+The same normalization appears in the archive's Hecke-character example of [§12.2.1](#1221-rank-a1-and-a2-hodgetate-weights-tor-vs-steinberg-and-depth-zero-typelaw).
+
+**Example 12.4.1.2 ($\mathrm{GL}_2$: principal series and Steinberg).** For a segment $\Delta$ with beginning $\rho$ and length $m$, the archive's segment formula is (`Langlands.lean:17–18`)
+$$\texttt{segSum}\ \texttt{rc}\ [\Delta]=\texttt{rc}(\rho)\otimes\nu^{(m-1)/2}\otimes\mathrm{Sp}(m),$$
+where `WDRep.sp` (`MonodromyZeroOfWeilDeligneRepClassIff.lean:264–270`) lets $\Phi$ act on the basis vector $e_i$ by $q^{\,i-(m-1)/2}$ and lets $N$ be the shift. The two half-shifts cancel, so on $\Delta=[\rho,\rho\nu,\dots,\rho\nu^{m-1}]$ the eigenvalues of $\Phi$ are $\texttt{rc}(\rho)(\Phi)\,q^i$ for $0\le i<m$. These are the values at $\Phi$ of the characters $\rho\nu^i$ when $\rho$ is a character.
+
+1. *Principal series.* Let $\chi_1,\chi_2$ be unramified with $\chi_1(5)=2$ and $\chi_2(5)=3$. The ratio $\chi_1/\chi_2$ takes the value $2/3$ at $5$, so it is not $\nu^{\pm1}$. The singleton segments $[\chi_1]$, $[\chi_2]$ are unlinked, and $\chi_1\times\chi_2$ is irreducible with multisegment $\{[\chi_1],[\chi_2]\}$. Then `LawsT.langlands` and Example 12.4.1.1 give $\texttt{rc}(\chi_1\times\chi_2)=\chi_1\circ a\oplus\chi_2\circ a$ with $N=0$. The eigenvalues of $\Phi$ are $1/2$ and $1/3$, and the characteristic polynomial is $X^2-\tfrac56X+\tfrac16$.
+2. *Steinberg against a character.* Take the length-two segment $\Delta=[1,\nu]$. The archive's `IsLSeg` (`NonemptyEquivMultiProdOne.lean:555` and the definitions above it) asks for the unique irreducible quotient of $1\times\nu$. In normalized induction this quotient is the twisted Steinberg representation $\mathrm{St}\otimes\nu^{1/2}$. Zelevinsky's $\langle\Delta\rangle$ is instead the unique irreducible submodule, which is $\nu^{1/2}\circ\det$ ([Zelevinsky 1980, §3.1, p. 180, Theorem 6.1, p. 188, and Example 9.2, p. 198](https://doi.org/10.24033/asens.1379)). The archive's `IsL` is therefore the Langlands-quotient form of the classification, as stated in [Wedhorn, Theorem (2.2.9)](https://arxiv.org/abs/math/0011210). The parameter of $\mathrm{St}\otimes\nu^{1/2}$ is $\texttt{segSum}$ of $[\Delta]$, with $\Phi=\operatorname{diag}(1,5)$ and $N(e_0)=e_1$, so $N$ has rank one and $DN=5ND$ for $D=\operatorname{diag}(1,5)$. The one-dimensional representation $\nu^{1/2}\circ\det$ has the multiset $\{[\nu],[1]\}$ of two singleton segments, in the order allowed by `IsOrderedForm`, because $[1]$ precedes $[\nu]$. Its parameter is $\nu\circ a\oplus 1$, with the same eigenvalues $1,5$ and $N=0$. Both parameters have characteristic polynomial $X^2-6X+5$. Only the monodromy operator tells them apart, and only the multisegment decides which one `rc` must return.
+
+The second example is the one-segment case of the parameter comparison in [§12.4.8](#1248-why-ordered-segment-quotients-exhaust-the-irreducible-representations), with the twist removed.
+
+#### Definitions: the three inputs and their quantifiers
+
+All paths are under `src/Development/` in the archive. We write $k$ for `w.adicCompletion E`.
+
+**Input 1, `artEx`.** Statement `ArtEx` (`AutomorphicArithmetic/Foundations/LocalLanglands/RecTTransport.lean:176–177`):
+$$\forall\,E\ \Omega\ [\ldots]\ A\ w\ (h : \texttt{IsPlaceOver}\ A\ w),\quad \exists!\ a : \texttt{Weil}\ h \to^{*} k^\times,\ \texttt{IsLocalArtin}\ h\ a.$$
+`IsLocalArtin` (`AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/HasExponentZeroIff.lean:145–152`) has five fields: `surj` ($a$ is onto), `cont` ($a$ is continuous on inertia), `ord_eq` ($\operatorname{ord}a(\sigma)=-\deg\sigma$), `factor` (every smooth character of the Weil group is $\chi\circ a$ for a smooth $\chi$), and `glob` (for every global Artin map, the local idele $a(\sigma)$ is sent to the image of $\sigma$ in $G_E^{\mathrm{ab}}$). The top file uses only existence: `obtain ⟨a, ha, -⟩` at line 23 discards the uniqueness clause.
+
+**Input 2, `cuspEx`.** Statement `CuspEx` (`RecTTransport.lean:289–290`):
+$$\forall\,E\ \Omega\ [\ldots]\ A\ w\ h,\ \forall\,a,\ \texttt{IsLocalArtin}\ h\ a \to \exists\, r : \texttt{IrrGL}\ k\to\texttt{WD}\ h,\ \texttt{CuspT}\ a\ ha\ r.$$
+The seed is produced for every Artin map. `CuspT` (`RecTTransport.lean:86–97`) has eleven fields. Every field except `one` is quantified over cuspidal $x$ only: `irr`, `dim`, `nu`, `absCentral` and `type` hold for all cuspidal $x$, while `twist`, `central`, `dual`, `inj` and `depth` hold only for cuspidal $x$ that are also `GoodCusp`. The field `one` concerns one-dimensional characters, which are cuspidal. `CuspT` says nothing about non-cuspidal representations.
+
+**Input 3, `exists_isLExt`.** Statement and proof in `AbelianVarietyTheory/Proofs/InertiaEigenvalues/LanglandsExtensionUniqueOnCuspidal.lean:34–56`:
+$$\texttt{LanglandsExhaustionGL}\to\texttt{LanglandsMultisegments}\to\forall\,E\ \Omega\ [\ldots]\ A\ w\ h\ (r : \texttt{IrrGL}\ k\to\texttt{WD}\ h),$$
+$$\bigl(\exists\,\texttt{rc},\ \texttt{IsLExt}\ r\ \texttt{rc}\bigr)\ \wedge\ \forall\,\texttt{rc},\ \texttt{IsLExt}\ r\ \texttt{rc}\to\forall x,\ x.\texttt{IsCusp}\to \texttt{rc}\ x=r\ x.$$
+The seed $r$ is an arbitrary function, with no hypothesis. `IsLExt r rc` (`AbelianVarietyTheory/Definitions/NonGaloisDescent/CuspLaws.lean:48–50`) says $\texttt{rc}\ x=\texttt{segSum}\ r\ l$ whenever `IsL l x.rep`. Note that the right side is built from `r`, not from `rc`. The two classification inputs are, for every non-archimedean local field $k$ of characteristic zero:
+
+- `LanglandsExhaustionGL` (`AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/LanglandsExhaustionGL.lean:10–12`): every $x$ has some multiset $\mathfrak m$ with `IsL 𝔪 x.rep`;
+- `LanglandsMultisegments` (`…/LanglandsMultisegments.lean:10–14`): two multisets with `IsL` for the same $x$ are equal, and a second clause on subquotients of products, which `exists_isLExt` does not use.
+
+The top file passes the archive's proofs `Pr.exh` and `Pr.multi` (`AutomorphicArithmetic/Foundations/LocalLanglands/Multi.lean:11–12`). Their proofs are followed in [§§12.4.8–12.4.10](#1248-why-ordered-segment-quotients-exhaust-the-irreducible-representations).
+
+#### Lemma: extension along multisegments
+
+**Lemma 12.4.1.3 (`exists_isLExt`).** Assume exhaustion and uniqueness of multisegments. For every $r$ there is $\texttt{rc}$ with `IsLExt r rc`, and every such $\texttt{rc}$ agrees with $r$ on supercuspidal representations. [Lean, read]
+
+*Proof.* Define $\texttt{rc}\ x$ to be $\texttt{segSum}\ r$ of the list of a chosen multisegment of $x$ (line 37). If `IsL l x.rep` for some list $l$, uniqueness (line 40) shows that $l$ and the chosen multiset are equal as multisets, hence permutations of each other. `segSum` is a direct sum of one Weil–Deligne block per segment, and direct sum is commutative and associative, so the two sums agree (`sumList_perm`, lines 22–25 and 41–47). For agreement on a supercuspidal $x$, apply `IsLExt` to the singleton segment $[x]$, which satisfies `IsL` by `single_spec`. The single block is $r(x)\otimes\nu^0\otimes\mathrm{Sp}(1)$ plus the zero object, which equals $r(x)$ (lines 48–56). $\square$
+
+The lemma is content-free about supercuspidals. All information on them comes from the seed.
+
+#### Proposition 12.1 and its proof
+
 **Proposition 12.1 (Constructing `RecTExists` from local Artin reciprocity, supercuspidal seeds, and Langlands multisegments).**
 *`UpperTheory.Zero.LLC.RecTExists` holds.*
-*(Lean: `lawsT_of_laws` and `isRecT_of_isRec`, `src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/IsRecTOfIsRec.lean:91,106`;
-`UpperTheory.Zero.LLC.recTExists`, `src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean:20`.)* [Lean, read]
+*(Lean: `UpperTheory.Zero.LLC.recTExists`, `src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean:20–66`; the definitions `LawsT`, `IsRecT`, `RecTExists` are at `IsRecTOfIsRec.lean:55,76,78`.)* [Lean, read]
 
-*Proof.* Open `src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean:20–66` (`R3` for this file; `R2` `[Lean]` for the imported sub-lemmas
-in its 26,672-module cone):
+*Proof.* We follow `RecTExists.lean` (local R3 for this file, re-read for this section).
 
-1. **Local Artin map and supercuspidal seed (`:23–24`):** Fix $(E, \Omega, A, w, h)$ with completion
-   $k = E_w$. `artEx` (`:23` `[Lean]`) constructs the local Artin reciprocity homomorphism
-   `a : Weil h →* kˣ` satisfying `ha : IsLocalArtin h a`, and `cuspEx` (`:24` `[Lean]`) constructs a
-   seed map `r : IrrGL k → WD h` obeying the supercuspidal axioms `hr` (exact rank, $\mathrm{GL}_1$
-   compatibility `hr.one`, irreducibility `hr.irr` on supercuspidals, and depth-zero Green `hr.type`).
-2. **Langlands multisegment extension (`:25–28`):** Invoking `exists_isLExt` (`:26` `[Lean]`) with
-   Langlands exhaustion `Pr.exh` and multisegment uniqueness `Pr.multi` `[BushnellKutzko1993]` extends `r`
-   from supercuspidals to all irreducible smooth representations `rc : IrrGL k → WD h` by sending the
-   Langlands quotient $L(\Delta_1, \dots, \Delta_m)$ of any multisegment `l` to the direct sum of
-   segment Weil–Deligne parameters `segSum rc l`, while agreeing with `r` on every supercuspidal
-   (`hcusp : x.IsCusp → rc x = r x`, `:27–28`)!
-   The proof supplying `Pr.exh` and its dependence on the Jacquet and segment-production arguments are in [§12.4.8–10](#1248-why-ordered-segment-quotients-exhaust-the-irreducible-representations).
-3. **Verifying all 12 clauses of `LawsT` (`:29–66`):**
-   - `dim`, `absCentral`, and `central` (on `Good x`) follow from `extDim` (`:29, 33, 38, 40` `[Lean]`);
-   - `one`: every $1$-dimensional character `.ofChar χ hχ` is cuspidal (`isCusp_ofChar`), so
-     `rc (.ofChar χ hχ) = r (.ofChar χ hχ) = WD.lpOfChar h (χ.comp a) ...` (`:34`);
-   - `langlands`: for `IsL l x.rep`, `hrc l x hl` gives `rc x = segSum r l`, and since the initial
-     representation $\Delta.\mathrm{first}$ of every Zelevinsky segment $\Delta$ is supercuspidal
-     (`Δ.isCusp_first`, `:51`), `r` equals `rc` on every segment (`:45–51`);
-   - `cusp`: on supercuspidals `rc x = r x`, which is irreducible by `hr.irr` (`:52–54`);
-   - `nu` and `twist` (on `Good x`) follow from `extTw` (`:30, 37, 55–57` `[Lean]`);
-   - `dual`, `inj`, and `depth` (on `Good`) follow from `extDual`, `extInj`, and `extDepth` (`:41–43` `[Lean]`);
-   - `type`: by `typeIff` (`:58` `[Lean]`), it suffices to check `TypeAt` on representations $\sigma$
-     inflated from a cuspidal Green representation $\tau$ of $\mathrm{GL}_n(\mathbb F_g)$; by
-     `isCuspidal_of_inflates` (`:64` `[Lean]`), any depth-zero inflation of a cuspidal representation
-     is **automatically supercuspidal** (`hx : x.IsCusp`), so `rc x = r x` and `hr.type` concludes (`:58–66`)! $\square$
+1. *Inputs (lines 22–28).* Introduce $E,\Omega,A,w,h$. Line 23 obtains $a$ and $ha$ from `artEx`. Line 24 feeds the same $a,ha$ to `cuspEx` and obtains $r$ with `hr : CuspT a ha r`. Lines 25–26 apply `exists_isLExt Pr.exh Pr.multi` to this $r$ and obtain $\texttt{rc}$ with `hrc : IsLExt r rc` and the agreement statement `hcu`. Lines 27–28 specialize it to `hcusp : x.IsCusp → rc x = r x`.
+2. *Two derived packages (lines 29–30).* `extDim` and `extTw` take $(a,ha,r,\texttt{rc},hr,hrc)$. The first gives the dimension of every $\texttt{rc}\ x$, the support formula for characteristic polynomials, the absolute value of the central product for all $x$, and its exact value for `Good` $x$. The second gives the $\nu$-twist law for all $x$ and the character twist law for `Good` $x$. Both are used at statement level. [Lean]
+3. *The witness (line 31).* The proof returns $\texttt{rc}$ together with the same $a$ and $ha$, so `IsRecT h rc` uses the Artin map of input 1.
+4. *Clauses read off directly (lines 33–43).* `dim`, `absCentral` and `central` come from `extDim`, and `nu` from `extTw`. `one` is `hcusp` at the cuspidal character $\chi$ (`IrrGL.isCusp_ofChar`) followed by `hr.one`. This is Example 12.4.1.1. `dual`, `inj` and `depth` are the statement-level lemmas `extDual`, `extInj` and `extDepth`. [Lean]
+5. *`langlands` (lines 45–51).* Given `IsL l x.rep`, `hrc` gives $\texttt{rc}\ x=\texttt{segSum}\ r\ l$, while the clause asks for $\texttt{segSum}\ \texttt{rc}\ l$. The two sums use the seed only at segment beginnings, and the beginning of every segment is cuspidal (`Δ.isCusp_first`). So `hcusp` rewrites each block, and `List.map_congr_left` closes the goal. This is Example 12.4.1.2.
+6. *`cusp` (lines 52–54).* On a cuspidal $x$, $\texttt{rc}\ x=r\ x$, which is irreducible by `hr.irr`.
+7. *`twist` (lines 55–57).* Rewrite $\texttt{rc}(\chi)$ as $\chi\circ a$ by `hcusp` and `hr.one`, then apply the second half of `extTw`.
+8. *`type` (lines 58–66).* By `typeIff` it suffices to check the pointwise condition `TypeAt` at every $x$. If $x$ is the class of a representation $\sigma$ of $\mathrm{GL}_n(k)$ inflated from a cuspidal Green representation $\tau$ of $\mathrm{GL}_n(\mathbb F_g)$, then `isCuspidal_of_inflates` (line 64) shows that $x$ is supercuspidal. So $\texttt{rc}\ x=r\ x$, and `hr.type` concludes. $\square$
+
+#### Deleting one input
+
+Each test removes one input and keeps the other two. [Expository]
+
+- **Without `artEx`.** `LawsT` cannot be stated without $a$ and $ha$. Replace $a$ by $a'(\sigma)=a(\sigma)^{-1}$. This is again a homomorphism, since $k^\times$ is commutative, and it is still surjective and continuous. But $\operatorname{ord}a'(\Phi)=+1$, so `ord_eq` fails and $a'$ is not a local Artin map. If one used it anyway, `one` would give $(\nu\circ a')(\Phi)=1/5$ instead of $5$ in Example 12.4.1.1, and the Frobenius values compared with Galois representations in [§12.2.1](#1221-rank-a1-and-a2-hodgetate-weights-tor-vs-steinberg-and-depth-zero-typelaw) would be inverted. The normalization of the whole construction lives in `ord_eq`.
+- **Without `cuspEx`.** Lemma 12.4.1.3 accepts any seed. Take $r_0(x)=\texttt{lpZero}$ for all $x$. Then `exists_isLExt` still produces $\texttt{rc}$, and $\texttt{rc}(\chi)=r_0(\chi)$ has dimension $0$ for every character $\chi$ of $\mathrm{GL}_1(k)$. So `LawsT.dim` fails at $x=\chi$. The extension step adds no information on supercuspidals.
+- **Without `exists_isLExt`.** Try $\texttt{rc}=r$. `CuspT` constrains only cuspidal arguments, so a seed may be changed freely at a non-cuspidal point. Let $r'$ agree with $r$ except at $x_0=\mathrm{St}\otimes\nu^{1/2}$ of Example 12.4.1.2, where $r'(x_0)=1\oplus\nu\circ a$. No field of `CuspT` mentions $x_0$, because $x_0$ is not cuspidal, while $x$, $x.\mathrm{tw}\,\chi$, $x.\nu\,s$ and the dual of a cuspidal $x$ are all cuspidal. So $r'$ still satisfies `CuspT`. But `LawsT.langlands` for $l=[[1,\nu]]$ requires $\texttt{rc}(x_0)$ to have $N\neq0$, and $r'(x_0)$ has $N=0$. Applying `exists_isLExt` to $r'$ repairs the value at $x_0$.
+
+#### Remarks: reading levels and the scope of the name
+
+**Remark 12.4.1.4 (what was read and what was not).**
+
+- *Production bodies read [Lean, read]:* `recTExists` (`RecTExists.lean:20–66`); `exists_isLExt` and `sumList_perm` (`LanglandsExtensionUniqueOnCuspidal.lean:22–25,34–56`); `artEx` (`LocalCentralUnits/ArtEx.lean:7–15`), which takes $a$ from `localArtinExists_holds` (`AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalArtinExistsHolds.lean:56–71`) and proves uniqueness by injectivity of the global Artin map on local ideles; and the definition of the seed in `cuspEx` (`LocalCentralUnits/CuspEx.lean:168–193`).
+- *Inputs used only through their statements [Lean]:* `extDim`, `extTw`, `extDual`, `extInj`, `extDepth`, `typeIff`, `isCuspidal_of_inflates`; inside `cuspEx`, the suppliers `goodMap`, `expo`, `junkEx`, `parUniq`, `parOne`; inside `artEx`, `globalArtinReciprocity_holds` and `T.exists_inverse_localArtin_weilGroup_hom`. `Pr.exh` and `Pr.multi` enter here as statements, and their proofs are read in §§12.4.8–12.4.10.
+- *Deep cone [Open] for reading:* the proofs below these statements, including global class field theory, the depth-zero parameters `Par` and Green's characters (Chapter 13), and the construction of the junk parameters. A recount of the import closure of `RecTExists.lean` on 2026-12-01 found 26,673 archive modules including the file itself, which matches the 26,672-module cone quoted in this chapter. Kernel replay and independent review are not claimed here.
+
+**Remark 12.4.1.5 (partial, not full, local Langlands).** The name "partial local Langlands" should be read narrowly. This agrees with the entry on the misleading local-Langlands wrapper in the [§12.4.11 retained inputs](#12411-from-a-conductor-ball-average-to-the-mirabolic-pairing). That wrapper, `GKLocalProof.gkLocal` in `AutomorphicSpectrum/Proofs/BlockDecomposition/LocalLanglandsOfIrreducibleAdmissible.lean:13–17`, is named after local Langlands but proves only the Gelfand–Kazhdan statement `GKLocal` from `IrreducibleAdmissibleGL`. It lies in the import cone of `RecTExists.lean`, but the body of `recTExists` does not call it. `recTExists` itself does not produce the local Langlands correspondence either.
+
+1. In `cuspEx` the seed is defined by cases (`CuspEx.lean:177`). On `GoodCusp` representations it is the map from `goodMap`, which is pinned by Artin reciprocity on characters and by the depth-zero parameters over $\mathbb Q_g$. On every other supercuspidal it is a twisted junk parameter `(J x.1).lpTw (e x)`. `JunkEx` (`RecTTransport.lean:244–248`) makes this an irreducible parameter of the right dimension whose central product has absolute value one. When $k\cong\mathbb Q_g$, it is also not a twist of any tame parameter. `LawsT` allows this, because its pinning clauses `twist`, `central`, `dual`, `inj` and `depth` are restricted to `Good` representations.
+2. `LawsT` has no bijectivity clause and no clause on $\varepsilon$-factors of pairs. The full package `LawsMin` in `Langlands.lean:20–36` has both. The classical correspondence is characterized by such $L$- and $\varepsilon$-factor conditions ([Harris–Taylor 2001](https://doi.org/10.1515/9781400837205), the local Langlands theorem proved there, and [Henniart 2000](https://doi.org/10.1007/s002220050012), main theorem; the theorem numbers in these two works were not checked against the paywalled texts and are left uncited) [Paper].
+3. What Part II consumes is the restricted contract, quantified universally inside `Row0b` ([§12.1.2](#1212-why-weak-localglobal-compatibility-and-partial-local-langlands-are-logically-sound-together)). On `Toral` representations, Examples 12.4.1.1 and 12.4.1.2 show that `one` and `langlands` already determine `rc`.
+
+[Production map and literature](../sources/SOURCES.md#chapter-12-recTExists-assembly)
 
 ### 12.4.2 How `AwayB.tor` upgrades weak compatibility to exact equality, and the master closure (`MainConclusion.lean`)
 

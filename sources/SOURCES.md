@@ -9673,3 +9673,28 @@ Status: author-level local reading; the hand examples and deletion cases are che
 - **Examples.** [Expository] The run's `accept.py` makes 28 integer and `Fraction` assertions. It recomputes $\tau(1..5)$ from \prod(1-q^m)^{24}$, $\sigma_{11}(2)-\tau(2)=3\cdot691$, $\sigma_{11}(3)-\tau(3)=2^8\cdot691$, the log-sum identity, and the $\mathbb Q(\sqrt{-7})$, =11$ target =-111/11$.
 
 Status: author-level reading of the files above. Independent review and local Lean kernel replay are [Open].
+
+<a id="chapter-12-rectexists-assembly"></a>
+### Chapter 12 §12.4.1, assembly of RecTExists
+
+- **A2 archive.** Joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Paths under `src/Development/`. [Section](../chapters/12-galois-representations-and-local-langlands.md#1241-multisegment-assembly-of-partial-local-langlands-srcdevelopmentautomorphicarithmeticfoundationslocallanglandslocalcentralunitsrectexistslean)
+
+| Declaration | File and lines | Level |
+|---|---|---|
+| `UpperTheory.Zero.LLC.recTExists` | `AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean:20–66` | [Lean, read], local R3 |
+| `LawsT`, `IsRecT`, `RecTExists` | `AutomorphicArithmetic/Foundations/LocalLanglands/IsRecTOfIsRec.lean:55–72,76,78–80` | [Lean, read] |
+| `ArtEx`, `CuspEx`, `CuspT`, `JunkEx` | `AutomorphicArithmetic/Foundations/LocalLanglands/RecTTransport.lean:176–177,289–290,86–97,244–248` | [Lean, read] statements |
+| `IsLocalArtin` | `AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/HasExponentZeroIff.lean:145–152` | [Lean, read] |
+| `artEx`; `localArtinExists_holds` | `AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/ArtEx.lean:7–15`; `AbelianVarietyTheory/Proofs/InertiaEigenvalues/LocalArtinExistsHolds.lean:56–71` | [Lean, read]; global CFT inputs [Lean] |
+| `cuspEx` seed by cases | `AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/CuspEx.lean:168–193` | [Lean, read]; `goodMap`, `junkEx`, `expo`, `parUniq` [Lean] |
+| `exists_isLExt`, `sumList_perm` | `AbelianVarietyTheory/Proofs/InertiaEigenvalues/LanglandsExtensionUniqueOnCuspidal.lean:22–25,34–56` | [Lean, read] |
+| `IsLExt`; `segSum`; `WDRep.sp`, `spEig` | `AbelianVarietyTheory/Definitions/NonGaloisDescent/CuspLaws.lean:48–50`; `…/NonGaloisDescent/Langlands.lean:17–18`; `AbelianVarietyTheory/Definitions/AutomorphicMembership/MonodromyZeroOfWeilDeligneRepClassIff.lean:264–270` | [Lean, read] |
+| `LanglandsExhaustionGL`, `LanglandsMultisegments`; `Pr.exh`, `Pr.multi` | `AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/LanglandsExhaustionGL.lean:10–12`, `…/LanglandsMultisegments.lean:10–14`; `AutomorphicArithmetic/Foundations/LocalLanglands/Multi.lean:11–12` | statements [Lean, read]; proofs in §§12.4.8–12.4.10 |
+| `extDim`, `extTw`, `extDual`, `extInj`, `extDepth`, `typeIff` | `AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/` | [Lean], statement only |
+| `GKLocalProof.gkLocal` (misleadingly named wrapper) | `AutomorphicSpectrum/Proofs/BlockDecomposition/LocalLanglandsOfIrreducibleAdmissible.lean:13–17` | [Lean, read]; in the import cone, not called by `recTExists` |
+
+- **Import cone.** A walk of `import` lines from `RecTExists.lean` on 2026-12-01 found 26,673 archive modules including the root; the cone below the statement-level inputs remains [Open] for reading. Kernel replay and independent review are not claimed.
+- **A. V. Zelevinsky (1980)**, DOI 10.24033/asens.1379. §3.1 (p. 180) defines segments; §4.1 (p. 184) linked and preceding segments; Theorem 6.1 (p. 188) the submodule classification $\langle\Delta_1,\dots,\Delta_r\rangle$; Example 9.2 and Theorem 9.3 (p. 198) Steinberg and quasi-square-integrable $\langle\Delta\rangle^t$; Theorem 9.7 (pp. 198–199) non-degenerate classification; §§10.1–10.2 and the Conjecture (pp. 204–206) the Weil–Deligne segments $t(\Delta')$. Read on the OCR of the Numdam scan, SHA-256 `663c79f2ee236626385d242d83107410c1a3291ba5584d4b8abee9cf8af428ac`, 2026-12-01. [Numdam](https://www.numdam.org/item/ASENS_1980_4_13_2_165_0/)
+- **T. Wedhorn**, *The local Langlands correspondence for GL(n) over p-adic fields*, arXiv math/0011210, Theorem (2.2.9): the Langlands-quotient form $Q(\Delta_1,\dots,\Delta_r)$ of the Bernstein–Zelevinsky classification, the convention of the archive's `IsL`. Consulted 2026-12-01. [arXiv](https://arxiv.org/abs/math/0011210)
+- **J. Tate**, *Number theoretic background*, Proc. Sympos. Pure Math. 33 part 2 (1979), (1.4.1), p. 6: uniformizers correspond to the inverse of Frobenius (Deligne's convention). Read on the scan 2026-12-01. [PDF](https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf)
+- **[HarrisTaylor2001]**, **[Henniart2000].** Cited for the full correspondence characterized by $L$- and $\varepsilon$-factors of pairs. The exact theorem numbers could not be checked against the paywalled texts on 2026-12-01 and are not given. [Open]
