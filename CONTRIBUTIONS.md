@@ -6,6 +6,10 @@ Missing or misattributed contributions: please open an issue.
 
 Public records and links below were checked online through 2026-11-22 05:25 UTC (entries added on 2026-11-23 were checked at 07:13 UTC that day; the LUMI statement-review R2 entry at 09:23 UTC); exact download hashes and earlier snapshots are recorded in [`sources/SOURCES.md`](sources/SOURCES.md).
 
+## Chapter 9 §9.4.35 correction (2026-12-01)
+
+- Levent Alpöge with Claude supplied the pinned A2 seven-duty conversion and its actual consumers. Hongmin Li with OpenAI assistance implemented the existing correction review: alignment uses fields 1, 3, 4 (`TameDistinctF` fourth), whereas `link_gl` passes field 5 (`ChosenWall`) to `link8`; the threshold example now displays its real inequalities. This is explanatory erratum and publication work, not a new proof, a new formal review, or kernel certification. The accepted conditional proof, exact examples and retained deep hypotheses remain distinguished. [Corrected module](chapters/09-heights-slopes-and-near-orthogonality.md#9435-from-duty7-to-duty-on-the-same-family) · [Declaration-level source and review scope](sources/SOURCES.md#chapter-9-duty7-to-duty)
+
 ## Format
 
 Each entry: **who** (name or handle) — **what** (one sentence) — **kind** — **status** — **record** (link, date).

@@ -9099,6 +9099,16 @@ Alpöge's 20 November 2026 announcement [Paper], p. 1 and note 1, gives the Step
 
 ### Chapter 9 Duty7 to Duty
 
+**Consumer and example erratum (2026-12-01).** The corrected [§9.4.35](../chapters/09-heights-slopes-and-near-orthogonality.md#9435-from-duty7-to-duty-on-the-same-family) retains its conditional proof and common real threshold. The existing correction review accepted those arguments but rejected the original 1/3/5 alignment attribution and the damaged `xge`/`qquad` formulas. The restored inequalities and the following statement-level map implement those findings; publication checks are not a new mathematical review or Lean kernel replay.
+
+| Declaration | Exact A2 body / fields | Public explanation and evidence |
+|---|---|---|
+| `Formalism.L2.Top3.linkedFamiliesAligned_of_duty` | `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/ClassOfRecordOfChoice.lean:14–19`; body at 16–17 uses `h.1`, `h.2.2.1`, `h.2.2.2.1`: fields 1, 3, 4. | §9.4.35 consumer table: `PageFix`, `SmallFirstModulusBelowScale`, `TameDistinctF`, with separate selected tied data. Local R3 [Lean, read]. |
+| `Formalism.L2.Top3.Duty`, `class_duties_of_choice` | `src/Formalism/LocalToGlobal/ClassOfRecordOfChoice.lean:64–81`; conjunction at 77–78 and matching older consumer at 80–81. | §9.4.35 field order and projection proof. Local R3 for these definitions and this body, not imported deep suppliers. |
+| `GlobalTheory.Top.link_gl` | `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LinkGl.lean:14–31`, especially 30: `.2.2.2.2.1`. | §9.4.35 separates field 5 `ChosenWall`, passed to `link8`, from the alignment consumer. Local R3 for the displayed handoff; mass, genus-volume and real-place hypotheses retained. |
+
+The mathematical archive is due to Levent Alpöge with Claude. Hongmin Li with OpenAI assistance supplies this explanatory correction and the publication checks; the existing correction review is consumed, not rerun. The two examples are exact rational models [Expository], not certificates for the arithmetic supplies or RH.
+
 [§9.4.35](../chapters/09-heights-slopes-and-near-orthogonality.md#9435-from-duty7-to-duty-on-the-same-family) reads the seven duties at A2, joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` (rechecked 2026-11-29). The A2 manifest at `lean/lake-manifest.json:6–13` pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`.
 
 | Declaration | A2 source and scope |
