@@ -9718,3 +9718,26 @@ Status: author-level reading of the files above. Independent review and local Le
 - **T. Wedhorn**, *The local Langlands correspondence for GL(n) over p-adic fields*, arXiv math/0011210, Theorem (2.2.9): the Langlands-quotient form $Q(\Delta_1,\dots,\Delta_r)$ of the Bernstein–Zelevinsky classification, the convention of the archive's `IsL`. Consulted 2026-12-01. [arXiv](https://arxiv.org/abs/math/0011210)
 - **J. Tate**, *Number theoretic background*, Proc. Sympos. Pure Math. 33 part 2 (1979), (1.4.1), p. 6: uniformizers correspond to the inverse of Frobenius (Deligne's convention). Read on the scan 2026-12-01. [PDF](https://www.math.ias.edu/~goresky/pdf/3-01Tate.pdf)
 - **[HarrisTaylor2001]**, **[Henniart2000].** Cited for the full correspondence characterized by $L$- and $\varepsilon$-factors of pairs. The exact theorem numbers could not be checked against the paywalled texts on 2026-12-01 and are not given. [Open]
+
+<a id="chapter-19-split-place-dv"></a>
+### Chapter 19 §19.5.1, the doubling normalizing factor at split places
+
+- **A2 archive.** Pinned archive as in the Chapter 19 records above (joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, not recomputed in this run). Paths under `src/`. [Section](../chapters/19-published-layer-case-studies-ii.md#1951-the-doubling-normalizing-factor-at-split-places)
+
+| Declaration | File and lines | Level |
+|---|---|---|
+| `LFun.eulerPoly`, `eulerFac`, `locL`, `etaU`, `etaFam`, `dv` | `Development/AbelianVarietyTheory/Definitions/Foundations/NormEulerPolySubOneLe.lean:16–18,106,396,404,435–436` | [Lean, read] |
+| `LFun.LvTw`, `LvTw_eq` | same file `:353–362` | [Lean, read] |
+| `ResEta` (host form) | `Formalism/LocalToGlobal/BesselHermitianTheta/DefsReal.lean:91–92` | [Lean, read] |
+| `LocalZetaOn` | `Development/AbelianVarietyTheory/Definitions/LatticeFrames/IntegrandSZero.lean:138–145` | [Lean, read] |
+| `LocValSplit.LvTw_div_dv_split` | `Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/LvTwDivDvSplit.lean:17–46` | [Lean, read], full proof |
+| `Core.Rk.IP.localZetaOn_split`; wrapper `T.unramifiedDoublingIntegral_splitPlace_adelic` | `…/DecoratedLatticeProofs/UnramifiedDoublingIntegralSplitPlaceAdelic.lean:35–101`; `…/UnramifiedDoublingIntegralSplitPlaceAdelicStatement.lean:15–16` | [Lean, read]; called lemmas [Lean] |
+| `ZetaGL.zeta_sum_GL_complex` | `…/DecoratedLatticeProofs/ZetaSumGLComplex.lean:18–19,96–97` | statement and hypothesis use [Lean, read]; body [Lean] |
+| `localZetaOn_all_of_split_inert`; `heckeForm_of_doubling₂` (not in the export) | `…/DecoratedLatticeProofs/HeckeFormOfDoubling.lean:29–36,47–56` | [Lean, read] |
+| `heckeForm_of_doubling'` (main-path consumer) | `Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/HeckeFormOfDoubling.lean:16–25` | [Lean, read] |
+
+- **[Li2024]** C. Li, "Geometric and arithmetic theta correspondences", arXiv:2402.12159v2 (8 March 2025), §2.1 (p. 2: $G=U(W)$, $\dim W=2n$, $\chi\vert_{\mathbb A^\times}=\eta^m$) and §2.4 (p. 6: unramified local doubling zeta integral $L(s+1/2,\pi_v\times\chi_v)/b_{2n,v}(s)$ with $b_{k,v}(s)=\prod_{i=1}^kL(2s+i,\eta_v^{k-i})$). Read 2026-12-01 in the arXiv PDF (SHA-256 `7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2`). [arXiv](https://arxiv.org/abs/2402.12159)
+- **[GanQiuTakeda2014]** §11.6, p. 54, reread in the author preprint v3 (SHA-256 `cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5`): $d_v(s,\chi_V)$ is “the product of a number of explicit Hecke L-factors (see [LR, P. 334, Remark 3])”.
+- **[LapidRallis2005]** p. 334, Remark 3: still unread. On 2026-12-01 the Weizmann home page of E. Lapid did not answer, OpenAlex lists the chapter as closed access, and no open copy was found. [Open]
+- **Computation.** `check_dv.py` in the run directory: exact $\mathrm{GL}_1$ identities at $q=4$, $s=1$ ($\alpha=1,2,1/3$), and $\mathrm{GL}_2$ Cartan sums with Macdonald's formula truncated at $\lvert e_i\rvert\le30$ agreeing with $1071/460$ and $11025/6292$ to within $2\cdot10^{-13}$. [Expository]
+- **Export closure.** Single-root traversal from `riemannHypothesis` of the five-root export `alp-export-main-theorems.ndjson.gz` with the `closure` tool of the Chapter 19 doubling run (binary SHA-256 `04427703e8ecf1d94cfe164aebc8dac35e596f5ac656411cab490cd2d65a5525`). It reaches `LFun.dv`, `LocalZetaOn`, `LvTw_div_dv_split`, `localZetaOn_split`, `zeta_sum_GL_complex` and `heckeForm_of_doubling'`, but not `heckeForm_of_doubling₂`. CPU 194 s, nice 19. [Lean, computation]

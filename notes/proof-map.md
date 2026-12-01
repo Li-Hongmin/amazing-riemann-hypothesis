@@ -330,8 +330,10 @@ traces each proposition from `src/Main.lean` downwards (Lemma 19.1). Findings at
 - `WeilThetaConvergence` is produced from `SiegelSetUnitary` (`siegel_of_core siegelCore_holds`, read in §19.3.1) and read twice inside `rallis_of_dm`.
 - `RallisInnerProductConvergent` is assigned to the theta-input bundle passed to the main
   assembly; no projection of that field occurs in the archive, and its reader is [Open].
-- The split-place normalization of `UnramifiedDoublingGL` needs the $d_v$ of
-  [LapidRallis2005, Remark 3] and remains [Open].
+- The split-place normalization of `UnramifiedDoublingGL`: R3 [Lean, read] for `LFun.dv`,
+  `LvTw_div_dv_split` and the body of `localZetaOn_split` (§19.5.1); at split places
+  $d_v=\prod_{i=1}^n\zeta_v(2s+i)$, matching Li's restatement. [LapidRallis2005, Remark 3] itself
+  is unread and the inert-place factor is not compared [Open].
 
 **P18 (rational reduction, §19.3.2).** R3 [Lean, read] for `RedCov.cov_main`,
 `step` and `hasRed_all` at

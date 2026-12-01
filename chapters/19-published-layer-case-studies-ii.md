@@ -2950,10 +2950,162 @@ has this shape: $\prod_{i=1}^n(1-q^{-(2s+i)})$ is the reciprocal of a product of
 factors, and $L(\alpha,s+1/2)L(\alpha^{-1},s+1/2)$ is the form a standard factor takes at a split
 place. [GanQiuTakeda2014] [Expository]
 
-**Remark (status).** The term-by-term check needs the explicit $d_v$ of Lapid–Rallis
-[LapidRallis2005, Remark 3, p. 334], which Gan–Qiu–Takeda cite without restating. We could not
-consult that page through an open source, so the split-place comparison remains [Open]. What the
-two readers of Lemma 19.5(5) do with the identity is also [Open].
+**Remark (status).** Gan–Qiu–Takeda cite the explicit $d_v$ from [LapidRallis2005, Remark 3, p. 334]
+without restating it, and that page is still unread. The split-place comparison is made in
+Section 19.5.1 against the archive's own `LFun.dv` and Li's restatement of the factor. What the
+two readers of Lemma 19.5(5) do with the identity is [Open]. A further reader on the main path
+is traced in Section 19.5.1.
+
+### 19.5.1 The doubling normalizing factor at split places
+
+**Motivation.** Gan–Qiu–Takeda divide the unramified doubling integral by
+$L(s+1/2,\pi_v\times\chi_{V,v})$ and say that what is left is $1/d_v(s,\chi_V)$, a product of Hecke
+$L$-factors that they do not write out (Section 19.5). The archive does write it out. Its local
+zeta statement `LocalZetaOn` names a factor `LFun.dv`, and at split places a short algebraic lemma
+turns it into the factor $\prod_{i=1}^n(1-q^{-(2s+i)})$ that `UnramifiedDoublingGL` produces. This
+subsection reads that definition and lemma and checks the count of factors: a split place of a
+unitary group of rank $n$ contributes exactly $n$ factors $\zeta_v(2s+i)$, $1\le i\le n$. [Expository]
+
+**Example ($\mathrm{GL}_1$ by hand).** Let $n=1$, let $q$ be the residue cardinality, put
+$X=q^{-(s+1/2)}$, and let the unramified character take the value $\alpha$ on a uniformizer. The
+spherical section of Section 19.5 takes the value $X^{\lvert e\rvert}$ on $\varpi^e$, the zonal
+coefficient is $\alpha^e$, and each coset $\varpi^e\mathcal O^\times$ has volume $1$. For
+$\lvert\alpha X\rvert<1$ and $\lvert\alpha^{-1}X\rvert<1$,
+
+$$\sum_{e\in\mathbb Z}\alpha^eX^{\lvert e\rvert}=\frac{1}{1-\alpha X}+\frac{\alpha^{-1}X}{1-\alpha^{-1}X}=\frac{1-X^2}{(1-\alpha X)(1-\alpha^{-1}X)}.$$
+
+The numerator is $1-q^{-(2s+1)}=\zeta_v(2s+1)^{-1}$, so $d_v(s)=\zeta_v(2s+1)$: one factor for rank
+one. With $q=4$, $s=1$ and $\alpha=2$ we get $X=1/8$ and the value $(63/64)/((3/4)(15/16))=7/5$.
+With $\alpha=1$ the value is $9/7$, the number $(1+X)/(1-X)$ of Section 19.5. [Expository]
+
+**Example ($\mathrm{GL}_2$, a check on the count).** For $n=2$, $q=4$, $s=1$ and Satake parameter
+$(2,1/3)$, the predicted value is
+$L(3/2,\alpha)L(3/2,\alpha^{-1})(1-4^{-3})(1-4^{-4})=1071/460$. Our script sums the Cartan
+series $\sum_{e_1\ge e_2}\mathrm{vol}(Kt_eK)\,q^{-(1+s)(\lvert e_1\rvert+\lvert e_2\rvert)}\,\omega(t_e)$
+with Macdonald's formula for $\omega$ over $\lvert e_i\rvert\le30$ in exact rational arithmetic. The
+truncated sum differs from $1071/460$ by $1.5\cdot10^{-13}$. A normalizer with four factors
+$\zeta_v(2s+i)$, $1\le i\le4$, would multiply the value by
+$(1-4^{-5})(1-4^{-6})\approx0.9988$, far outside that error. The parameter $(3/2,5/7)$ gives
+$11025/6292$ to within $10^{-22}$. Run directory `check/check_dv.py`. [Expository; computation]
+
+**Definition (`LFun.dv`).** Let $E/F$ be a CM extension of number fields and $v$ a finite place of
+$F$. The archive sets $\eta_v=1$ if $v$ splits in $E$ and $\eta_v=-1$ otherwise (`etaU`). The family
+`etaFam E k` puts the single parameter $\eta_v^k$ at $v$ when $v$ is unramified in $E$ or $k$ is even,
+and the empty multiset otherwise. Then
+
+$$d_v(a,b;s)=\prod_{i=0}^{a-1}L_v\bigl(2s+a-i,\ \eta^{\,b+i}\bigr),\qquad L_v(t,\eta^k)=\bigl(1-\eta_v^k\,q_v^{-t}\bigr)^{-1}\ \text{or}\ 1.$$
+
+In Lean, `dv E a b v s` is `∏ i ∈ Finset.range a, locL (etaFam E (b + i)) v (2 * s + a - i)`, where
+`locL c w s` is `eulerFac (c w) (npow w (-s))` and `eulerFac B x` is $\prod_{\beta\in B}(1-\beta x)^{-1}$.
+See `src/Development/AbelianVarietyTheory/Definitions/Foundations/NormEulerPolySubOneLe.lean:16–18`,
+`:106`, `:396`, `:404` and `:435–436`. [Lean, read]
+
+Reindexing by $j=a-i$ gives $d_v(a,b;s)=\prod_{j=1}^{a}L_v(2s+j,\eta^{\,a+b-j})$. In the consumer
+below, $a$ is the rank of the hermitian space and $b$ is fixed by `ResEta`: the Hecke character
+$\chi$ restricts to $\eta^b$ on the ideles of $F$
+(`src/Formalism/LocalToGlobal/BesselHermitianTheta/DefsReal.lean:91–92`). [Lean, read]
+
+**Definition (`LocalZetaOn`).** For the host `D : D7` and a set $C$ of finite places of $F$,
+`LocalZetaOn D C` says the following. Take a hermitian space $A$ of rank $r$ with a self-dual lattice
+$L$, a Hecke character $\chi$ with `ResEta D χ b`, a place $v\in C$ at which $\chi$ is unramified
+above $v$, a Haar measure $\mu$ on $G_v=U(A)(F_v)$ giving the lattice stabilizer volume $1$, a
+complex $s$ with $\operatorname{Re}s>r$, a normalized spherical section $\varphi$ of the degenerate
+principal series with character $\chi^{-1}$, and a bounded spherical coefficient $c$ with Satake
+family `par`. Then $y\mapsto\varphi(\iota(y,1))c(y)$ is $\mu$-integrable and
+
+$$\int_{G_v}\varphi(\iota(y,1))\,c(y)\,d\mu(y)=\frac{L_v^{\mathrm{tw}}(\mathrm{par},\chi;s+1/2)}{d_v(r,b;s)}\,c(1).$$
+
+Here $L_v^{\mathrm{tw}}$ is `LFun.LvTw`: the product over the places $w\mid v$ of $E$ of
+$\prod_{\beta\in\mathrm{par}(w)}(1-\beta\,\chi(w)^{-1}N w^{-(s+1/2)})^{-1}$.
+See `src/Development/AbelianVarietyTheory/Definitions/LatticeFrames/IntegrandSZero.lean:138–145`
+and `src/Development/AbelianVarietyTheory/Definitions/Foundations/NormEulerPolySubOneLe.lean:353–362`. [Lean, read]
+
+| Polarity | Clause |
+|---|---|
+| Input | Self-dual lattice, Hecke character with $\chi\vert_{\mathbb A_F^\times}=\eta^b$, unramified at $v\in C$ |
+| Input | Haar measure normalized on the lattice stabilizer, $\operatorname{Re}s>r$, spherical section and coefficient |
+| Output | Integrability and the value $L_v^{\mathrm{tw}}(s+1/2)/d_v(r,b;s)$ times $c(1)$ |
+
+**Lemma 19.5.1 (`LvTw_div_dv_split`).** Let $v$ split in $E$ as $w\ne w'$, with
+$Nw=Nw'=q$, let $B(w')=B(w)^{-1}$ and $m(w)m(w')=1$, and put $\mu=m(w)$ and $X=q^{-(s+1/2)}$. Then
+
+$$\frac{L_v^{\mathrm{tw}}(B,m;s+1/2)}{d_v(r,b;s)}=\prod_{\beta\in B(w)}\frac{1}{(1-\mu^{-1}\beta X)(1-\mu\beta^{-1}X)}\cdot\prod_{i=1}^{r}\bigl(1-q^{-(2s+i)}\bigr).$$
+
+In particular $d_v(r,b;s)=\prod_{i=1}^r\zeta_v(2s+i)$ at a split place, whatever $b$ is.
+
+*Proof.* The places above $v$ are exactly $w$ and $w'$, so $L_v^{\mathrm{tw}}$ is a product of two
+local factors. In the $w'$ factor substitute $B(w')=B(w)^{-1}$, $m(w')^{-1}=\mu$ and
+$Nw'^{-(s+1/2)}=X$; this gives the second product over $\beta\in B(w)$. In the $w$ factor
+$m(w)^{-1}=\mu^{-1}$ gives the first. For $d_v$: $v$ splits, so $v$ is unramified in $E$ and
+$\eta_v=1$; every factor of $d_v$ is $(1-q^{-(2s+r-i)})^{-1}$ with $0\le i<r$, independent of $b$.
+Inverting and reindexing $i\mapsto r-i$ gives $\prod_{i=1}^r(1-q^{-(2s+i)})$. $\square$
+The Lean proof does these steps in the same order (`hL`, `hr1`, `hr2`, `hd`, final rewrite). See
+`src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/LvTwDivDvSplit.lean:17–46`. [Lean, read]
+
+**Lemma 19.5.2 (`localZetaOn_split`).** `UnramifiedDoublingGL` implies
+`LocalZetaOn D C` for every host `D`, with $C$ the set of places split in $E$.
+
+*Proof.* Fix the data of `LocalZetaOn` at a split $v$. Choose a place $w\mid v$ of $E$ and let
+$w'$ be its conjugate. A split chart identifies $G_v$ with $\mathrm{GL}_r(E_w)$ and the coefficient
+vector with a Satake vector of parameter $B=\mathrm{par}(w)$. The parameter at $w'$ is $B^{-1}$
+(`eq_map_inv_of_isParamVec`), and $\chi(w)\chi(w')=1$ because $\chi$ restricts to a power of
+$\eta$ and $\eta_v=1$. On a double coset $Kt_dK$ the section equals
+$z^{\sum d_i}q^{-(r/2+s)\sum\lvert d_i\rvert}$ with $z=\chi(w)^{-1}$
+(`sphericalSection_graph_splitPlace`). The theorem `zeta_sum_GL_complex`, which takes
+`UnramifiedDoublingGL` as its first argument, sums the coset series to
+$L(s+1/2,zB)L(s+1/2,(zB)^{-1})\prod_{i<r}(1-q^{-(2s+r-i)})\,c(1)$. Lemma 19.5.1 rewrites this value
+as $L_v^{\mathrm{tw}}/d_v$. The coset sum is moved to $G_v$ along the chart, and the
+integral over $G_v$ equals the coset sum because the stabilizer has volume $1$. $\square$
+See `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnramifiedDoublingIntegralSplitPlaceAdelic.lean:35–101`;
+the statement-level wrapper `GlobalTheory.T.unramifiedDoublingIntegral_splitPlace_adelic` is at
+`src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/UnramifiedDoublingIntegralSplitPlaceAdelicStatement.lean:15–16`.
+The statement of `zeta_sum_GL_complex` and its two calls to the hypothesis are at
+`src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ZetaSumGLComplex.lean:18–19,96–97`.
+Its power-series continuation, the section graph and the parameter bounds stay [Lean]. [Lean, read]
+
+**Where it is used.** `heckeForm_of_doubling'` combines Lemma 19.5.2 with the inert-place
+statement through `localZetaOn_all_of_split_inert` and obtains `LocalZetaOn D (fun _ => True)`. It
+passes the result to `doubling_eulerProduct_farRight` and then to the Hecke inner-product formula
+`heckeInnerProductFormula_of_doublingEuler`. Its doubling input is the interface
+`DoublingMethodLocalZetaIntegrals` of Section 19.4. So $d_v$ is the local factor of the partial
+normalizer $\prod_{v\notin S}d_v$ in the archive's Euler product for the doubling integral. A
+variant `heckeForm_of_doubling₂` with the full `DoublingMethod` has the same body and is not in
+the export. See
+`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/HeckeFormOfDoubling.lean:16–25`
+and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/HeckeFormOfDoubling.lean:29–36,47–56`. [Lean, read]
+
+**Comparison with the literature.** C. Li's survey of the unitary theta correspondence states the
+unramified identity in the form used here. For $G=U(W)$ with $W$ of dimension $2n$ and $\chi$ with
+$\chi\vert_{\mathbb A^\times}=\eta^m$, the unramified local zeta integral is
+$L(s+1/2,\pi_v\times\chi_v)/b_{2n,v}(s)$, where $b_{k,v}(s)=\prod_{i=1}^{k}L(2s+i,\eta_v^{k-i})$
+“is a product of Hecke L-factors” [Li2025, §2.4, p. 6]. Li cites Harris–Kudla–Sweet,
+Lapid–Rallis and Yamana for the doubling $L$-factor. With $a=k$ the archive's reindexed
+$d_v(a,b;s)=\prod_{j=1}^aL_v(2s+j,\eta^{a+b-j})$ has the same $L$-values and characters when $b$ is
+even. At a split place both are $\prod_{j=1}^{k}\zeta_v(2s+j)$, and this is what Lemma 19.5.1 and
+the two examples check. Gan–Qiu–Takeda refer the same factor to [LapidRallis2005, Remark 3, p. 334]
+(§11.6, p. 54). [Paper] [Li2024] [GanQiuTakeda2014]
+
+**Remark (Lean correspondence and status).**
+1. The split-place comparison asked for in Section 19.5 is closed. The archive's own `dv`, the
+algebra of Lemma 19.5.1, Li's restatement, and the $\mathrm{GL}_1$ and $\mathrm{GL}_2$ examples
+give the same $n$ factors $\zeta_v(2s+i)$. The comparison is with Li's restatement, not with Lapid–Rallis's own page. [Lean, read] [Paper]
+2. We still have not read [LapidRallis2005, p. 334]. The chapter is closed access
+(doi:10.1515/9783110892703.309). Whether Remark 3 there writes the unitary factor with
+$\eta^{k-i}$ or with a $\chi$-dependent shift, as the archive's $\eta^{a+b-i}$ does for odd $b$,
+is [Open]. The inert-place statement is a separate input and is not compared here. [Open]
+3. Export closure. We traversed the pinned five-root export (1,080,769,494 records) from the
+single root `riemannHypothesis`. The traversal reaches `UnramifiedDoublingGL`, its `hasSum`,
+`LFun.dv`, `LocalZetaOn`, `LvTw_div_dv_split`, `zeta_sum_GL_complex` and `localZetaOn_split`. One
+recorded path is `riemannHypothesis` ← `rhOfAll` ← `allChi` ← `everyCharacter` ←
+`every_character_of_literature_of_vWin` ← `every_character_of_theta_integrals_local_matching` ←
+`nonempty_hyps_definite_side_of_closed_bound` ← `functionalsSeparate_of_howeUnram_of_siegelWeil` ←
+`real_functionals_separate_of_hypothesis` ← `twist_core_surjective` ← … ←
+`heckeForm_of_doubling'` ← `unramifiedDoublingIntegral_splitPlace_adelic` ← `localZetaOn_split`.
+So the split-place identity and its $d_v$ lie inside the `riemannHypothesis` closure. This also
+locates a reader of the bundle field of Lemma 19.6 besides the two readers of Lemma 19.5(5):
+`real_functionals_separate_of_hypothesis` passes `P.unramifiedDoublingGL` on
+(`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/RealFunctionalsSeparateOfHypothesis.lean:27`). This is a
+computation on the export, not a kernel replay. [Lean, computation]
 
 ## 19.6 Convergent Rallis inner product
 
@@ -3054,7 +3206,7 @@ so the comparison with Gan–Qiu–Takeda Theorem 1.2(ii) has no Lean counterpar
 | [19.3.21](#19321-from-trivial-inertia-to-the-unit-relative-different) | Trivial inertia and the relative different | Local R3 [Lean, read] for `kc_not_dvd_different`, `kc_conj_eq`, `kc_unr` and the `discr_sq` consumer. The original host input `C.unramEF` is named [Lean]. |
 | [19.3.22](#19322-constructing-the-unramified-extension-of-the-raw-host-the-decomposition-type-i-producer) | Raw-host unramifiedness and decomposition type I | Local R3 [Lean, read] for the two decomposition assertions and the separate inertia exclusion. |
 | 19.4 | Does the RH proof consume the full `DoublingMethod`? How does the normalization compare? | Closed for the named full interface and `SiegelEisensteinSimplePole`: both are absent from the `riemannHypothesis` closure. Upstream `SiegelEisensteinContinuation`, the use of `DM` beyond the two bundle readers, and the $Z^*$ normalization remain [Open] |
-| 19.5 | Split-place comparison with the published normalization | [Open]: needs $d_v$ from [LapidRallis2005, p. 334] |
+| [19.5.1](#1951-the-doubling-normalizing-factor-at-split-places) | Split-place comparison with the published normalization | Closed at split places: `LFun.dv` and `LvTw_div_dv_split` [Lean, read] give $\prod_{i=1}^n\zeta_v(2s+i)$, as in Li's restatement [Paper]. The page [LapidRallis2005, p. 334] and the inert and odd-$b$ characters remain [Open] |
 | 19.6 | Second-term identity | [Open]: not stated by the inputs traced here; reader of the Rallis field not found |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in

@@ -76,6 +76,7 @@
 <!-- Chapter 19 includes the general raw host bounds in §19.3.20 (#19320-root-discriminant-bounds-for-the-general-raw-host). -->
 <!-- Chapter 19 includes the inertia-to-different bridge in §19.3.21 (#19321-from-trivial-inertia-to-the-unit-relative-different). -->
 <!-- Chapter 19 includes the raw-host unramifiedness producer in §19.3.22 (#19322-constructing-the-unramified-extension-of-the-raw-host-the-decomposition-type-i-producer). -->
+<!-- Chapter 19 includes the split-place normalizing factor d_v in §19.5.1 (#1951-the-doubling-normalizing-factor-at-split-places). -->
 - [19. Published layer case studies II](chapters/19-published-layer-case-studies-ii.md)
 <!-- Chapter 19 includes §19.3.6.1 on quantitative inverse bounds (#19361-quantitative-inverse-bounds-for-real-adelic-charts). -->
 
