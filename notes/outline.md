@@ -820,3 +820,7 @@ Chapter 4 [§4.10.30](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p1
 ### Chapter 16 scalar-domain correction
 
 §16.6.6 now separates all-natural-number scalar branches from active lattice rows; two scalar hand calculations and the active-index LamAre proof supplement the unchanged matrix models and conditional assembly. Existing §16.6 navigation applies; no chapter or numbered section is added.
+
+### Chapter 16 nonzero reference period
+
+Chapter 16, §16.6.7: nonvanishing criterion for `bkOf` on `BuRational` points, three rational models (active, vacuous, off-tail), positivity-to-orthogonality lemma and inventory of A2 nonvanishing roles; the nonzero witness stays [Open]. [Module](../chapters/16-open-problems-and-what-remains.md#1667-a-nonzero-reference-period-on-the-burational-family-tail). No new chapter file; SUMMARY unchanged.

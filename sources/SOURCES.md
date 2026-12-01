@@ -9631,6 +9631,33 @@ The correction in §16.6.6 distinguishes the ordered scalar branches from lattic
 | `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/MapSeqIndAll.lean:65–91,134–151` | `1bbc8e575e33b7644687bfd1f5a46378673404e92a8197c5db2b942765403f08` |
 | `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/OverIx.lean:29–38,44–47` | `b9ba78e313f6c7a601d87a1672429122d7f976a0afdd8bae8e4efed68a7215df` |
 
+### Chapter 16: nonzero reference period on the selected tail
+<a id="chapter-16-nonzero-reference-period"></a>
+
+[§16.6.7](../chapters/16-open-problems-and-what-remains.md#1667-a-nonzero-reference-period-on-the-burational-family-tail) states the exact nonvanishing criterion for `bkOf` on `BuRational` points, a positivity-to-orthogonality reduction from `period_conj`, and the A2 roles in which nonvanishing occurs (guard, hypothesis, positivity for a different argument). A2 archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. [Lean, read] Author-level local R3 at the windows below; no kernel replay. [Open] No nonzero reference value on the selected tail is produced in A2 or here.
+
+| A2 source windows (local R3) | SHA-256 |
+|---|---|
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/ExistsDivStageOfPk.lean:17–48,76–124` | `924ceaa8bc7a818c7743676a2c7985c60d31994ce217b7d79a87fe2125913386` |
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/PeriodFactorisationScalarReferenceTupleEqOne.lean:18–56,314–364` | `55356f7d0e640b8b8808b940c67ac6144b5df590e6037b0d6ea667d4ebe2177e` |
+| `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/RowsRestWordColumnUnitBaseTupleAlt.lean:310–315,349–354,388–389,418` | `037e00b1cff9a7d2b20b7548ca301c678232be4dbc5b6320b78087d67256d7bc` |
+| `src/Formalism/LocalRingCardinality/DataKernels.lean:163–195` | `3123dccc838fa3cf946698eb1ce3b92963ab2c3a3adc368c42a270d09733246f` |
+| `src/Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean:364–365` | `b31bcce565741e65c97db0341916d5fafcf416c19a1b02515143c9537ed11691` |
+| `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/BurrbPlug.lean:23–56` | `cb4b8a4eaeda99282a7d1e1cb114c7df0c205cbc43d5927a691c9603ec007936` |
+| `src/Formalism/LocalToGlobal/Divisibility/RecBridge.lean:52–61,128–153` | `ba20a46a7a5132ecd646b85dfd4ec4df838e818543083930b34d2a11533e962b` |
+| `src/Formalism/LocalToGlobal/HilbertRowConditions/KaTiedIffKapDef.lean:155–160` | `34aac1ca35c72f229474c19184192b2789f729a0cbad21c0d1b1aa062a52dcfe` |
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/CevInjective.lean:59–72,184–211,219–225` | `f14c2549fa5bdf2eacc3490c9c89a52a95b68f8fdf1da3dc24d8f8acf4b78ad8` |
+| `src/Formalism/SharpRestriction/GlobalTheoremInputs.lean:80` | `4d51ccc0586441a159ad6d09ebc0a46b3c462e3c5b296d5a5bd7613266e17bfb` |
+| `src/Formalism/LocalToGlobal/GlobalTheory/FamRec.lean:156` | `49d94c8a4b8cee80b7c894b0daf2e23365f61cd0e6c70ce267608b3827c00eb7` |
+| `src/Formalism/SharpRestriction/Divisibility/LocalQuadraticParts.lean:354` | `7b0dcf3680ea9942d350110db269931f859b2276885b417445ecf5629be1dc5c` |
+| `src/Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean:681` | `f952a3ad11b8a3e5ae77f196fa3c434780eea7db9905f9a6941148d8e2d299b7` |
+| `src/Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:26–103` | `4713087be5bc51d5a1a642f74ab5336d438e62a895b111be8f706ddcff42be5b` |
+| `src/Formalism/LocalRingCardinality/SpanPowerMembership/NZRowC.lean:35–108` | `8ba30c537b0cc54cbbaab3e39b4c67129f4b8bc8e2ad59a68f80abdcfa15ec85` |
+
+- [Lean, export graph] Single-root traversal from `riemannHypothesis` of `alp-export-main-theorems.ndjson.gz` with the Chapter 19 `closure` program (binary SHA-256 `04427703e8ecf1d94cfe164aebc8dac35e596f5ac656411cab490cd2d65a5525`): all 26 queried declarations reachable, including `bkOf`, `numsOf`, `buSec`, `ZeFact`, `zeVal`, `perOf`, `PeriodMap.PtilCol`, `D7.BuRational`, `WordFacts`, `period_conj` and `re_petersson_self_pos`. User CPU 194.85 s, nice 19, 2026-12-01.
+- [Paper, page pending] **[Gross1999]** B. H. Gross, "Algebraic modular forms", *Israel J. Math.* 113 (1999), 61–93. Bibliographic data confirmed on 2026-12-01 against Gross's publication list (<https://people.math.harvard.edu/~gross/publications.html>, item 64); the page of the weighted inner product was not re-read (the openly reachable scan at a seminar page proved to be a different Gross paper). Cited as classical background for the weighted Petersson-type positivity only.
+- The "only these roles" clause is a plain-text search boundary, not a theorem about A2.
+
 ### Chapter 15 Axis IV: function fields
 
 [§15.4.4](../chapters/15-two-proofs-side-by-side.md#1544-axis-iv-arithmetic-geometry-versus-nuclear-functional-analysis--and-the-opposite-fate-of-fqx) uses [A2](#a2) (SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`) and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. A2 paths are relative to `lean/src`. Checked on 2026-12-01.

@@ -1480,3 +1480,7 @@ P13 / §4.10.30: local author-level R3 for `PNTDensLsA.lean:13–251`, `PNTDensL
 ### Chapter 16 scalar-domain reading boundary
 
 Author-level local R3: TupPinsOfMuIsW:30–55,57–90,112–116,178–196; MapSeqIndAll:65–91,134–151; OverIx:29–38,44–47. The distinguished embedding branch is unconditional in j; nondistinguished zero padding requires truncated j−1≥m. LamAre quantifies over active i+1 only. Same-source preliminary review retained; no new review, kernel replay, assembly proof or nonvanishing result.
+
+### Chapter 16 nonzero reference period reading boundary
+
+Chapter 16, [§16.6.7](../chapters/16-open-problems-and-what-remains.md#1667-a-nonzero-reference-period-on-the-burational-family-tail): author-level local R3 for ExistsDivStageOfPk:17–48,76–124; PeriodFactorisationScalarReferenceTupleEqOne:18–56,314–364; RowsRestWordColumnUnitBaseTupleAlt:310–315,349–354,388–389,418; DataKernels:163–195; BuRational and BurrbPlug:23–56; RecBridge:52–61,128–153; KaTiedIffKapDef:155–160; CevInjective:59–72,184–211,219–225. Export-graph reachability from riemannHypothesis for 26 declarations. Nonzero reference value on the selected tail, identification of the TC period maps with `(C.mem u).P`, and non-orthogonality of the reference argument remain [Open]. §16.6.5 same-source label unchanged. [Source register](../sources/SOURCES.md#chapter-16-nonzero-reference-period)
