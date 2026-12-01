@@ -2200,6 +2200,12 @@ editorial corrections. The rational checks cover the worked examples and finite 
 - **Mathlib contributors and the A2 authors.** The pinned library supplies polynomial grid extensionality, the tensor basis and determinant transport. Alpöge with Claude assemble the norm-selection and equivariance steps for the rank-one semistable period. [Pinned declaration and consumer map](sources/SOURCES.md#norm-selection-equivariance-source)
 - **This book.** Hongmin Li with AI assistance contributes both quadratic computations, the finite-field counterexample, the zero-divisor analysis and the proof tracing the same period to the twist comparison. [Subsection](chapters/06-stepanovs-method-and-multiplicity.md#norm-selection-equivariance)
 
+### Chapter 6 §6.4.27 Potentially crystalline modules after finite restriction
+
+- **Classical sources.** Jean-Marc Fontaine defines potentially admissible representations relative to an open subgroup and the potentially crystalline module over a finite extension. Olivier Brinon and Brian Conrad record the insensitivity of the de Rham property to finite extensions. [Source register](sources/SOURCES.md#potentially-crystalline-restriction-source)
+- **Mathlib contributors and the A2 authors.** The pinned library supplies the subgroup-of construction and its isomorphism, normality and finite index of preimages, the reindexing of infima along surjections, and the Krull-topology facts for fixing subgroups. Alpöge with Claude package the potentially crystalline datum, pull the period datum back along the subgroup isomorphism and prove the restriction identity. [Pinned declarations](sources/SOURCES.md#potentially-crystalline-restriction-source)
+- **This book.** Hongmin Li with AI assistance contributes the textbook exposition of the datum and its normalisation, the two normal-layer hand computations and the nonnormal counter-control, the deletion models separating the potential property from crystallinity and semistability over the base, and the production, supply and consumer map. [Subsection](chapters/06-stepanovs-method-and-multiplicity.md#potentially-crystalline-restriction)
+
 ### Chapter 12 inverse series, ordered composition and inverse charts
 
 - **Classical source.** Jürgen Pöschel supplied the finite-cutoff inversion technique credited in Mathlib. [Theorem 5.2, p. 16](https://arxiv.org/pdf/1702.03691#page=16)
