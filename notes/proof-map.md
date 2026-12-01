@@ -1468,3 +1468,8 @@ Chapter 16, §16.6.6: author-level local R3 for MapSeqIndAll, ClosureImageSpan, 
 
 **Chapter 13, [§13.4.15.1](../chapters/13-greens-theorem-and-the-literature-layer.md#134151-polynomial-labels-central-characters-and-their-projectors).** Typed labels and central projectors connect existing Examples 13.55–13.56 to the five LabelMap fields, central action, and the three-clause convention-rechoice consumer in Theorem 13.40(C)(2). The adjudicated signature, Serre symbols and eigenvalue path are corrected; inherited Green/U3 reading and kernel boundaries are unchanged.
 P13 / §4.10.30: local author-level R3 for `PNTDensLsA.lean:13–251`, `PNTDensLs.lean:10–153`, and the actual `OneSubTwoCpowLower.lean:106–109,131–175` call. The bounded-partial-sum analytic construction, identity-theorem bridge and factor-4 tail are read; deeper Mathlib continuation inputs remain named. Not kernel replay, independent review or Main reachability. [Text](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-eta-tail).
+
+
+### Chapter 16 scalar-domain reading boundary
+
+Author-level local R3: TupPinsOfMuIsW:30–55,57–90,178–196; MapSeqIndAll:65–91,134–151; OverIx:29–38,44–47. The distinguished embedding branch is unconditional in j; nondistinguished zero padding requires truncated j−1≥m. LamAre quantifies over active i+1 only. Same-source preliminary review retained; no new review, kernel replay, assembly proof or nonvanishing result.

@@ -812,3 +812,8 @@ Chapter 16, §16.6.6: row conditions, active-row copied lattices, pointwise pair
 
 **Chapter 13, [§13.4.15.1](../chapters/13-greens-theorem-and-the-literature-layer.md#134151-polynomial-labels-central-characters-and-their-projectors).** Typed labels and central projectors connect existing Examples 13.55–13.56 to the five LabelMap fields, central action, and the three-clause convention-rechoice consumer in Theorem 13.40(C)(2). The adjudicated signature, Serre symbols and eigenvalue path are corrected; inherited Green/U3 reading and kernel boundaries are unchanged.
 Chapter 4 [§4.10.30](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-eta-tail) produces the alternating continuation and tail consumed in §4.10.29, with two real-parameter examples. Deeper periodic/Hurwitz suppliers remain named inputs.
+
+
+### Chapter 16 scalar-domain correction
+
+§16.6.6 now separates all-natural-number scalar branches from active lattice rows; two scalar hand calculations and the active-index LamAre proof supplement the unchanged matrix models and conditional assembly. Existing §16.6 navigation applies; no chapter or numbered section is added.

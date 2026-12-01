@@ -2146,7 +2146,7 @@ $d=4$ coefficient $64$ and $d \ge 11$ bound). It passes 20,516 assertions in 1.8
 <a id="e14"></a>
 **E14. Nielsen's vacuity critique of the Alpöge archive.**
 
-- URL: <https://philpapers.org/rec/NIEIOT-2> (versions: <https://philpapers.org/versions/NIEIOT-2>); discussion: <https://dev.to/frankchu/grh-proofs-geometry-is-fun-true-in-24-files-2n2b>; <https://carlostoledo.co/reports/alpoge-grh.html>; Harry Tong, <https://github.com/harrytong/rh-verification/blob/main/RH_critics_dependency_findings.md>
+- URL: <https://philpapers.org/rec/NIEIOT-2> (versions: <https://philpapers.org/versions/NIEIOT-2>); discussion: <https://dev.to/frankchu/grh-proofs-geometry-is-fun-true-in-24-files-2n2b>; <https://carlostoledo.co/reports/alpoge-grh.html>; Harry Tong, <https://github.com/harrytong/rh-verification/blob/0be5af56e224f11279e30e82d7b47ad0ea59bc0e/stage1/code/RH_critics_dependency_findings.md>
 - Author: Jenny Lorraine Nielsen (Center for Topological Physics, Lawrence, Kansas); commentary by Frank Chu (DEV), Carlos Toledo; compiled-dependency audit by Harry Tong (`harrytong/rh-verification`, posted in the DEV comments 2026-11-22 20:42 UTC); Nielsen's own reply in the DEV comments (2026-11-22 11:20 UTC).
 - Version / date: v1 2026-11-20 21:14 UTC to v16 2026-11-22 18:09 UTC (PhilArchive). Chapter 16 §16.6.5 uses v16 (17 pages, 22 November 2026), §§8–9, printed pp. 10–12. The pinned local PDF was rehashed and read. The current PhilPapers and PhilArchive requests returned HTTP 403. [Public discussion](https://dev.to/frankchu/grh-proofs-geometry-is-fun-true-in-24-files-2n2b)
 - Retrieved: PDF (17 pp., created 2026-11-22 18:08 UTC, corresponding to v16) supplied by Hongmin Li on 2026-11-23, sha256 `15ac01d0bc60a4e98f4d50c7ef1eaa675108c84738974bda0ab5225f6601b5a6` (local copy, not redistributed); PhilArchive pages themselves blocked (HTTP 403, Cloudflare); DEV article and comments via the dev.to API. Tong's findings retrieved 2026-11-23, HTTP 200, 15,663 bytes, sha256 `7b150a82471ec5e038ae3fa748434eff2c62b0d508ca19d1c1e8fa3f75ddd98e`. Code claims checked by us against the pinned archive (A2, sha256 `9631b4f0…7fc`).
@@ -9438,3 +9438,19 @@ Member SHA-256 (read-only local source fingerprints):
 - J/`OneSubTwoCpowLower.lean`: `bd41c64ccf52a81ddab0b2c7355111681d948cbd50d6dd42fe559c0b3c2841e7`.
 
 NIST DLMF §25.2 HTML SHA-256: `f17419a20848aefbe5e8a89924995f9f51b0db819bedd882e24f1a010ee92d0b`; retrieved 2026-12-01.
+
+
+### Chapter 16 scalar-range correction and source-access boundary
+
+The correction in §16.6.6 distinguishes the ordered scalar branches from lattice padding. A2 and all existing source keys and Verified records are retained. `TupPinsOfMuIsW.lean:30–55,57–90,178–196` supplies `labOf`, `overIx_labOf`, `logLamOf`, `lamAre_of_eq`, `x0`, `exists_divT` and `lamAre_x0`; `MapSeqIndAll.lean:65–91,134–151` supplies the active and padding lattice/map constructors; `OverIx.lean:29–38,44–47` defines and consumes the exact active-index `LamAre`. Individual hashes follow below. R0 denotes name-level navigation, R1 a read statement, R2 the actual call interface, and R3 a locally read definition/proof body. This correction has author-level local R3 only for these windows; it does not change inherited readings, compiled reachability or kernel certification. The named preliminary review remains same-source, with no new formal review.
+
+[Paper, pending renewed verification] Nielsen v16 §§8–9 and its E14 local-PDF receipt remain inherited evidence. PhilPapers returned HTTP 403 on 2026-12-01; this delivery has not re-read that PDF and does not certify its page claims anew. Lewis remains classical lattice background, not a substitute for Nielsen or Tong.
+
+[Community, retrieved and read] Tong's original findings were relocated under `stage1/code/`; the [fixed report](https://github.com/harrytong/rh-verification/blob/0be5af56e224f11279e30e82d7b47ad0ea59bc0e/stage1/code/RH_critics_dependency_findings.md) was retrieved and read at commit `0be5af56e224f11279e30e82d7b47ad0ea59bc0e`, SHA-256 `7b150a82471ec5e038ae3fa748434eff2c62b0d508ca19d1c1e8fa3f75ddd98e`, matching E14's prior 15,663-byte receipt. Its scope/integrity, traversal distinction, axiom and findings sections report stored dependency inspection, explicitly not another kernel check or a full mathematical audit. No dependency traversal is rerun here. The obsolete root locator is corrected without upgrading the evidence.
+
+
+| A2 source windows (local R3) | SHA-256 |
+|---|---|
+| `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/TupPinsOfMuIsW.lean:30–55,57–90,178–196` | `2680131c9999c7f44b5d30b410b7206e1d674f1b40165a7c58ec65700c708998` |
+| `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/MapSeqIndAll.lean:65–91,134–151` | `1bbc8e575e33b7644687bfd1f5a46378673404e92a8197c5db2b942765403f08` |
+| `src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/OverIx.lean:29–38,44–47` | `b9ba78e313f6c7a601d87a1672429122d7f976a0afdd8bae8e4efed68a7215df` |
