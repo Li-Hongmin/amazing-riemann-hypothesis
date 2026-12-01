@@ -3150,16 +3150,14 @@ Siegel–Weil and theta-convergence inputs above. It assigns the result to the f
 `rallisInnerProductConvergent` of `published_results_first O : ThetaLocalInputs`, which is passed
 as `F` to `every_character_of_theta_integrals_local_matching` and then to
 `nonempty_hyps_definite_side_of_closed_bound`. That proof reads `F.siegelSetUnitary` and
-`F.howeDualityReal` by name, and passes `F` whole to further lemmas. No line of the archive
-projects the field `.rallisInnerProductConvergent`.
+`F.howeDualityReal` by name, and passes `F` whole to further lemmas. The source spelling search finds no projection of the field `.rallisInnerProductConvergent`.
 
 *Proof.* See `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean:485–486`,
 the assignment at `:739`, the call at `:811`, and
 `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean:44–74`.
 The field is declared at
 `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/BernsteinUnitaryProductIrreducible.lean:18`.
-The absence of projections is a search over all lines of the pinned archive; the only dotted
-occurrence is the theorem name
+In the source search the only dotted occurrence is the theorem name
 `UpperTheory.Lit.rallisInnerProductConvergent` of Section 19.4. $\square$ [Lean, read]
 
 **Comparison.** Gan–Qiu–Takeda Theorem 1.3(i) uses the phrase “is cuspidal” for the first-occurrence
@@ -3171,10 +3169,206 @@ coefficients modulo the image of an Eisenstein residue. The rank $(5,6)$ example
 exhibits the boundary that prevents simply extending the convergent proof across it.
 [GanQiuTakeda2014]
 
-**Remark (status).** Two items stay [Open]. First, a reader of the Rallis field: none was found by
-name, and a positional destructuring of `F` further down cannot be excluded by a name search.
-Second, the second-term identity. None of the literature inputs traced in this chapter states it,
-so the comparison with Gan–Qiu–Takeda Theorem 1.2(ii) has no Lean counterpart to check here.
+### From a pairing of theta lifts to a nonvanishing test
+
+**Motivation.** A pairing of theta lifts can be evaluated through a doubling
+zeta family. On the diagonal the pairing measures the size of one lift.
+The analytic difficulty is that computing the pairing integrates over the
+target quotient, whereas each lift is already an integral over the source.
+
+**Example.** On $\mathbb C^2$ put $T(z_1,z_2)=z_1+z_2$ and
+$Q(z,w)=Tz\,\overline{Tw}/2$. The form has matrix
+$\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$ and radical $\ker T$.
+The nonzero vector $(1,-1)$ has $Q(z,z)=0$. The vector $(1,i)$ has image
+$1+i$ of squared norm $2$ and gives $Q(z,z)=1$. For the coordinate vectors
+$e_1,e_2$, the mixed value $Q(e_1,e_2)=1/2$ forces both images to be
+nonzero. The diagonal test uses strict positivity because its possible
+values are nonnegative reals. A mixed value can be complex, as
+$Q(e_1,ie_2)=-i/2$ shows. This finite computation illustrates the
+inference from a norm identity. [Expository]
+
+**Definition.** Let $X$ and $Y$ be the left quotients of the adelic
+groups of $A$ and $B$ by their rational points. Their quotient measures
+$\mu$ and $\nu_Y$ are induced from the archive's $m$ and $m_H$. Write $K_\Phi(g,h)$
+for the ordinary theta kernel and
+$T_{\Phi,f}(h)=\int_X K_\Phi(g,h)\overline{f(g)}\,d\mu(g)$
+for its lift. The Petersson pairing is linear in slot one:
+$\langle P,Q\rangle_Y=\int_Y P\overline Q\,d\nu_Y$.
+The archive's zeta-value assertion combines a certificate for the zeta
+family with a continuation and a Laurent constant at the indicated
+point. The convergent proof obtains a holomorphic value there. [Lean]
+
+**Lemma (exchange of integrals).** Let $X_1,X_2,Y$ be $\sigma$-finite
+measure spaces, with measures $\mu_1,\mu_2,\nu_Y$. Take jointly
+measurable kernels $k_j(x,y)$ and measurable weights $u_j(x)$. Suppose
+the integrals defining $T_j(y)=\int_{X_j} k_j(x,y)u_j(x)\,d\mu_j(x)$
+are absolutely convergent for every $y$. Suppose also that
+$\int_Y |k_j(x,y)|^2\,d\nu_Y(y)\le N_j(x)^2$ and
+$M_j=\int_{X_j}N_j(x)|u_j(x)|\,d\mu_j(x)<\infty$, using extended
+nonnegative integrals. Then $T_j\in L^2(Y)$ and
+$\langle T_1,T_2\rangle_Y=\int_{X_1\times X_2}\langle k_1(x_1,-),k_2(x_2,-)\rangle_Y u_1(x_1)\overline{u_2(x_2)}\,d(\mu_1\otimes\mu_2)$.
+On the right the weighted integrand is zero when a weight vanishes.
+The slice pairing exists almost everywhere on the remaining set. In
+the automorphic application all slices are in $L^2$. [Lean, read]
+
+*Proof.* Put $a_j=|k_j|$, $b_j=|u_j|$ and let $n_j(x)$ be the
+$L^2$ size of the slice $a_j(x,-)$, allowing $+\infty$. Tonelli makes
+$n_j$ measurable and the slice bound gives $n_j\le N_j$. Expand the
+product of the two absolute source integrals into a product-measure
+integral. Tonelli moves its target integral inside. For each source
+pair, Cauchy–Schwarz bounds the target integral of $a_1a_2$ by
+$n_1n_2$. With the weights included, the absolute triple integral is
+therefore bounded by
+$(\int_{X_1} n_1 b_1\,d\mu_1)(\int_{X_2} n_2 b_2\,d\mu_2)\le M_1M_2$.
+With both slots equal, the integral triangle inequality bounds
+$\int_Y|T_j|^2$ by this same estimate with bound $M_j^2$.
+Joint measurability supplies measurability of the parameter integral.
+For the mixed pairing, conjugation commutes with integration and the
+product of the two source integrals is the integral of
+$k_1(x_1,y)u_1(x_1)\overline{k_2(x_2,y)u_2(x_2)}$ over the source pair.
+The absolute bound permits Fubini. Extracting the weights from the
+target integral gives the stated pairing. $\square$ [Lean, read]
+
+**Proof on the quotients.** In the seesaw proof the kernels descend
+by rational left invariance in both variables. To obtain measurable
+functions, the proof replaces arbitrary quotient representatives by
+a measurable section and uses joint continuity. At each fixed target
+point, source moderate growth bounds the kernel by a power of the
+quotient height $H_X$. The product of that power with the absolute value
+of a rapidly decreasing source weight is integrable, so the lift
+converges at every target point. A separate moderate-growth assumption
+on the diagonal kernel pairing gives
+$\int_Y |K(g,h)|^2\,d\nu_Y(h)\le cH_X(g)^a$ with $c\ge0$. The archive
+takes $N(g)=1+cH_X(g)^a$, using $t\le(1+t)^2$ for $t\ge0$.
+Weighted height integrability gives $\int_X N|u|<\infty$. The abstract
+lemma supplies both $L^2$ assertions and the pairing. Rational
+invariance in the target variable passes under the lift integral.
+[Lean, read]
+
+**Proof of the pairing-to-value step.** The convergent producer calls
+the seesaw proof with the two ordinary theta kernels and
+$u_j=\overline{f_j}$. The compatibility clause expresses the product
+$K_1(g_1,h)\overline{K_2(g_2,h)}$ as the doubled kernel at the embedded
+pair times $\chi_B(\det g_2)$. Integrating in $h$ replaces the doubled
+kernel by its mean times the target volume $V=\nu_Y(Y)>0$. In the
+remaining source integral the weight is
+$\overline{f_1(g_1)}f_2(g_2)$, and the determinant factor equals the
+inverse of the input character in the doubling integral at $\chi_B^{-1}$.
+The seesaw identity thus identifies the pairing divided by $V$ with
+the doubling integral of that mean. The analytic input identifies the
+latter integral with the holomorphic value of the family of the flat
+section from $\delta(A,B,\Phi_1,\Phi_2)$ at $s_0=\mathrm{sZero}(A,B)$.
+Substitution gives the zeta-value assertion with scalar
+$V^{-1}\langle T_{\Phi_1,f_1},T_{\Phi_2,f_2}\rangle_Y$.
+The hypotheses are those of §19.6, including cusp membership in the
+specified irreducible cuspidal subrepresentation and $K$-finiteness
+of the doubled vector. The producer introduces the lower-lift
+vanishing premise as an unused parameter. [Lean, read]
+
+**Remark (the conditional use of the formula).** For an admissible
+diagonal choice, the actual zeta value $c$ is a nonnegative real and
+$c=\|T_{\Phi,f}\|_2^2/V$. Thus $c\ne0$, $c>0$, and nonzero lift as an
+$L^2$ class are equivalent. One such choice gives a nonzero vector in
+the span of the lifts. A nonzero mixed value also forces both classes
+to be nonzero. As the kernel vector $(1,-1)$ in the finite example
+shows, a nonzero source vector $f$ does not by itself guarantee a
+nonzero lift: to use either implication one needs independent
+evidence that the indicated value $c$ is nonzero. Gan–Qiu–Takeda, Theorem
+1.3(i)–(ii), distinguishes the value of the product from evaluation of
+its factors under the stated holomorphy condition. Theorem 1.4 gives
+the local–global criterion under additional hypotheses; its dimension
+window $(n+\epsilon_0)<m\le 2(n+\epsilon_0)$ ($a<b\le 2a$ in the unitary
+case $\epsilon_0=0$) matches the bundle statement above rather than the
+$b>2a$ low-weight route below. [Expository]
+[GanQiuTakeda2014, pp. 6–7] [Paper]
+
+**Bundle use in the main assembly.** The two assembly calls in Lemma 19.8
+(`every_character_of_theta_integrals_local_matching` and
+`nonempty_hyps_definite_side_of_closed_bound`) forward
+`F : GlobalTheory.FunPr.ThetaLocalInputs` as a whole bundle without
+projecting `.rallisInnerProductConvergent`; those two local bodies
+alone do not exclude extraction of the field further down. [Lean, read]
+In an author-level single-root traversal of the pinned five-root export
+(1,080,769,494 records), the constructor of
+`GlobalTheory.FunPr.ThetaLocalInputs`, `published_results_first`, and
+the theorem `rallis_of_dm` that fills the Rallis slot are reported
+reachable from `riemannHypothesis`, whereas the named field projection
+is absent from the export, there are zero primitive projections of
+field index $11$ (counting from zero), and the structure recursor is
+unreachable from this root. The export check is framed to distinguish
+producing the field from extracting it by projection or positional
+elimination, but that global export scan has not been independently
+verified and cannot be certified here as an audited global negative;
+whether any reachable path extracts the field remains [Open].
+[Expository; author export calculation, unverified] [Open]
+
+**The convergent pairing actually used.** The same export reaches a
+different route through `adelC_of_siegelWeil_of_doubling_alt`. That
+proof passes cusp decay, the unitary Weil–Siegel formula, and the
+Eisenstein continuation to `innerProductFormula_of_hypotheses` via
+its statement wrapper. The latter supplies
+`SphericalVolumeLift.Convergent D` to the definite inner-product
+proof. This is a separate quantified assertion. Its source rank is
+$a$, its target rank is $a+t$, and it requires $a<t$ and Witt index
+zero or less than $t$. In particular, the target rank here is
+strictly greater than $2a$, so its rank range $b>2a$ is disjoint from
+the $a<b\le 2a$ range of the bundle field `RallisInnerProductConvergent`
+and neither proposition substitutes for the other. For an admissible kernel pair with
+coefficient $c(g)$ and two source cusp forms, it gives convergence
+and $L^2$ membership of the lifts, absolute integrability of
+$c(g)\overline{\langle r(g)f_1,f_2\rangle_X}$ on the source adelic
+group, and the identity
+$\langle T_1,T_2\rangle_Y=V\int c(g)\overline{\langle r(g)f_1,f_2\rangle_X}\,dm(g)$,
+where $r(g)$ denotes right translation. The producer splits on the
+kernel orientation. For the direct orientation it applies the
+conjugate-orientation lemma as supplied. For the swapped orientation
+it first converts the kernel-pair certificate, keeping the kernels
+and coefficient in the conclusion. [Lean, read]
+
+**Proof of the definite consumer.** For each admissible lift datum,
+`innerProductFormulaC_of_convergent` obtains a definite target of
+Witt index zero and the rank and Cartan hypotheses from the parameter
+choice. In its notation the source is $W_c$ and the target is $V_c$.
+The two polynomial data give Fock vectors $\phi_1,\phi_2$, and the
+lowest-type inputs give cusp forms $F_1,F_2$. The Weil data and a
+covolume-one model give a kernel-pair certificate in the swapped
+orientation, with coefficient the Weil pairing
+$c(g)=\langle\omega(1,g)\phi_1,\phi_2\rangle$. Applying the convergent
+assertion gives the two lift certificates, integrability, and the
+pairing identity. [Lean, read]
+
+The source fundamental-domain formula identifies the quotient lifts
+with the two lifts called `upLift` and replaces the translated cusp
+pairing by its fundamental-domain expression. Call the resulting
+integrand $Z(g)$. Its continuity follows from the coefficient and
+Petersson continuity inputs. Right invariance under principal level
+follows because the level subgroup fixes the first Fock vector and
+the translated Petersson coefficient is right invariant there. The
+adelic integration supplier then gives absolute integrability of
+the sum over the level coset representatives $x$ integrated over the
+real variable $b$, together with equality of that integral and
+$\int Z\,dm$. Finally the target fundamental-domain formula identifies
+the target quotient volume with the measure of the domain
+$\mathcal F$ and the Petersson pairing with its integral on that
+domain. These substitutions yield
+$\langle T_1,T_2\rangle_{\mathcal F}=\nu(\mathcal F)\int\sum_x Z(\mathrm{pt}(x,b))\,d(\prod_\rho m_\rho)(b)$.
+The consumer also transfers pointwise source integrability for the
+first lift and integrability of the product on the target domain.
+These are the other two integrability clauses of `InnerProductFormulaC`.
+The adelic scalar proof receives this identity alongside separate
+coefficient, level, and Euler-product inputs. The read proof gives
+an inner-product identity at this step. [Lean, read]
+
+**Source locations.** Archive [A2], SHA-256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc.
+
+- The lift and range are in `src/Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/LowerLiftsZeroOfWittIdxEqZero.lean:22–32,41–59`. The zeta and continuation definitions are in `src/Development/AbelianVarietyTheory/Definitions/Foundations/EisValueAtIffEisPoleLE.lean:63–88` and `src/Development/AbelianVarietyTheory/Definitions/Foundations/EventuallyEqOfIsPreconnected.lean:226`.
+- The abstract proof and its bridge are in `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/IntegralKernelLiftsFubiniSigmaFinite.lean:10–153` and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/IntegralKernelLiftsFubiniSigmaFiniteStatement.lean:7–18`.
+- The quotient preparation and final substitution are in `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SeesawFubiniTwoLiftsModerateGrowthKernels.lean:21–134` and `src/Development/AutomorphicArithmetic/ThetaCorrespondence/FockModels/RallisDM.lean:24–110`. The holomorphic zeta-value supplier (`src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/DoublingZetaValueAtEisensteinHolomorphicPoint.lean:102`), the pointwise and diagonal kernel moderate-growth producers, and the weighted quotient-height integrability supplier are [Lean] here.
+- The export checks the field in `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/BernsteinUnitaryProductIrreducible.lean:6–19`. The distinct main-path use is in `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/FinitenessInputsRealData.lean:13–27,38–39` (via `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/TwistedThetaLiftInnerProductFormulaOfPublishedStatement.lean:26–27` and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/TwistedThetaLiftInnerProductFormulaOfHyp.lean:29–31`).
+- The consumed assertion and its orientation proof are in `src/Development/AbelianVarietyTheory/BlockTheory/TwistedDiscreteSeries/SphericalVolumeLift.lean:64–91` and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/RallisInnerProductConvergentOfWeilSiegelFormula.lean:23–32` (statement wrapper `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/RallisInnerProductConvergentOfWeilSiegelFormulaStatement.lean:20–22`). The analytic orientation supplier and the kernel conversion are [Lean] here.
+- The definite consumer and its output are in `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ThetaInnerProductFormulaDefiniteOfRallisConverge.lean:41–116` (statement wrapper `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ThetaInnerProductFormulaDefiniteOfRallisConvergeStatement.lean:14–15`) and `src/Development/AbelianVarietyTheory/Definitions/TwistedInnerProducts/RealLowestKTypeCoeffSquareIntegrable.lean:91–96,105–121`. The Fock-data, level and adelic integration suppliers are [Lean] here.
+
+The read proof bodies above carry a same-source initial review (`[Source record](../sources/SOURCES.md#chapter-19-convergent-rallis-pairing)`). Distinct-source review, Lean kernel replay, independent verification of the global export-reader check, and the second-term identity remain [Open] in the comparison with the archive.
 
 ## 19.7 Status of the open items
 
@@ -3207,7 +3401,7 @@ so the comparison with Gan–Qiu–Takeda Theorem 1.2(ii) has no Lean counterpar
 | [19.3.22](#19322-constructing-the-unramified-extension-of-the-raw-host-the-decomposition-type-i-producer) | Raw-host unramifiedness and decomposition type I | Local R3 [Lean, read] for the two decomposition assertions and the separate inertia exclusion. |
 | 19.4 | Does the RH proof consume the full `DoublingMethod`? How does the normalization compare? | Closed for the named full interface and `SiegelEisensteinSimplePole`: both are absent from the `riemannHypothesis` closure. Upstream `SiegelEisensteinContinuation`, the use of `DM` beyond the two bundle readers, and the $Z^*$ normalization remain [Open] |
 | [19.5.1](#1951-the-doubling-normalizing-factor-at-split-places) | Split-place comparison with the published normalization | Closed at split places: `LFun.dv` and `LvTw_div_dv_split` [Lean, read] give $\prod_{i=1}^n\zeta_v(2s+i)$, as in Li's restatement [Paper]. The page [LapidRallis2005, p. 334] and the inert and odd-$b$ characters remain [Open] |
-| 19.6 | Second-term identity | [Open]: not stated by the inputs traced here; reader of the Rallis field not found |
+| [19.6](#from-a-pairing-of-theta-lifts-to-a-nonvanishing-test) | Second-term identity and Rallis field reader | Second-term identity stays [Open] (not stated by the inputs traced here). In §19.6, `seesaw_fubini`, `abstract_fubini_two_lifts`, `convergent_both_orientations` and `innerProductFormulaC_of_convergent` (consuming `SphericalVolumeLift.Convergent D` on $b=a+t>2a$) are [Lean, read] (same-source initial review), with deeper growth, height-integrability, orientation and adelic-integration suppliers [Lean]. Whole-bundle forwarding in the two Lemma 19.8 assembly bodies is [Lean, read]; global absence of a field reader in the export is an unverified author calculation and stays [Open] |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in
 Sections 19.4 and 19.6 adds a case to the polarity table of Section 18.1.2: a literature slot
