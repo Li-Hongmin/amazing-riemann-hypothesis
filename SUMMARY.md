@@ -56,6 +56,7 @@
 <!-- Chapter 12, §12.4.4 includes the regular-local domain proof (#why-a-regular-local-ring-is-a-domain). -->
 <!-- Chapter 12, §12.4.4 also includes How Krull's height theorem bounds local dimension (#how-krulls-height-theorem-bounds-local-dimension). -->
 <!-- Chapter 12, §12.4.4 includes Why finite-type fields over Jacobson rings are finite (#why-finite-type-fields-over-jacobson-rings-are-finite). -->
+<!-- Chapter 12, §12.4.4 includes From marked fixed-point counts to root weights on definite pairs (#from-marked-fixed-point-counts-to-root-weights-on-definite-pairs). -->
 <!-- Chapter 13 includes the invariant-subspace counts for the Gram matrix in §13.4.6.1 (#13461-counting-invariant-subspaces-and-cyclic-vectors-for-the-gram-matrix). -->
 - [13. Green's theorem and the literature layer](chapters/13-greens-theorem-and-the-literature-layer.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
