@@ -6338,6 +6338,60 @@ The three `local_degree_…_square` bodies occupy lines 134–137, 139–150 and
 - [Expository] The book reconstructs the same-pair comparison and adds the missing cyclic cochain calculations over the coefficient rings of the earlier single-model examples. The numbers are an exact finite certificate with a prescribed model invariant.
 - [Open] Independent review of the new section, exported `Main` dependency reachability for these declarations and local Lean kernel replay. Other R1-only neighbors of P18 have no changed reading level.
 
+### Chapter 18 §18.3.30 Single-field NineAdd ladder
+
+[Lean, read] Archive [A2](#a2) by Levent Alpöge with Claude, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, toolchain Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths are relative to `lean/`, with `PT = src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/`. The archive is read in place and never copied into this repository. Checked 2026-12-01. Author-level local R3 covers the twenty-one single-field comparison and transfer files below; upstream supplies retain their `notes/proof-map.md` levels. [Chapter text](../chapters/18-auditing-the-published-layer-case-studies.md#18330-producing-the-normalized-local-trace-squares-and-the-ptfshyp-nineadd-ladder)
+
+| Primary compared members | SHA-256 |
+| --- | --- |
+| `PT/PfContActionTwDualC.lean` | `c91dd8f690521c6f327a514cd79002ab592f34c4bfa661d347cf680ed7b27c54` |
+| `PT/PtfsCohCharPf.lean` | `48ef6b3173d8091894fbf77bddf9ded953221d7d02bd009f237eb6ddcd586e86` |
+| `PT/TateDualityDegreeZeroMiddle.lean` | `c86363481438474c298e2df3f6525d73d9bc0908728a3ce3bf6bb32d23ad25a7` |
+| `PT/TateDualityDegreeOneMiddle.lean` | `188ce6b3b485c570964382af04681b04ab5a8ecfcb396b09f68918bae6b3c4de` |
+| `PT/TateDualityDegreeTwoMiddle.lean` | `c4f9a3440ca2c3fa066b3544ee230fe0baee9a51072156eccda7faebb6ecbde8` |
+| `PT/TateDualityDegreeZeroLeft.lean` | `c7c66d6de66b11be6f922baf79ca6f74be0941bcb84f50c80967fef93f6d607e` |
+| `PT/TateDualityDegreeOneLeft.lean` | `c8f4a62eca6c107030b795300f5defbc5915b53c1dd4f4ae3651da2295162e44` |
+| `PT/DegreeTwoCohomologyComparisonLeft.lean` | `593ccb6ef26e5de8ae0dda580a568b1f062da7026792b29fb88b3d25edffd77b` |
+| `PT/TransferCupDegreeZeroTwo.lean` | `4108ded88d09a3682b0a8e02ee51697542efbb99c729da9965e487796fb9eaef` |
+| `PT/TransferCupDegreeTwoZero.lean` | `99b37e0d879ccfbe8e59a41b281eb7deb1ff5693c819f43378d0895416c24bc1` |
+| `PT/RestrictionSquareDegreeOne.lean` | `d9891133665f2b1c09550792eee5ac1ab0c1a36e1f188eb00e2e8f332b46de3c` |
+| `PT/CupCompareDegreeOneOne.lean` | `2ea8fc2ff01e10d1cc3bb79b12201d32017fb75b1d997128003e39b863ee3a50` |
+| `PT/PtfsCup.lean` | `a59e2e38594708abe8f341d38e44188fbeacbad07eca83ff9b477e6e4755ed92` |
+| `PT/LocTr0B.lean` | `a45ae8114fc5f6f710d24edf254066cfcccf20d8bb7976e34161bfb18f340103` |
+| `PT/LocTr1C.lean` | `d56ef9fa9ae4c08423938f9a4b39028f38435e6c777fbb8d541081e5fa24137e` |
+| `PT/LocTr2.lean` | `d121432450cf34591772bee7875b6cd9b68f5a18d67852586d12914de3ce8c87` |
+| `PT/ExistsUniformizerOrd.lean` | `5207e6e9009db4eaac3cc0d91d138c0b0da904d998eb69d1f93fd9fe19f1c3f8` |
+| `PT/PtfsDualQZ.lean` | `e9f377aad3891df2620e54cbbecf260a0fe70f02fa3fff73a91dae943dbce509` |
+| `PT/PfNineAddFSCReindex.lean` | `600e6040258dd979a2f5aede2f253598c5ee4402d22f8703a1897039e9d72aa1` |
+| `PT/PtfsNineAddIntro.lean` | `e819b1e13f8a76f21742583875d03f60025d06afc95b6feda0192dc0c03a6a27` |
+| `PT/NineAddOfFound2Fun.lean` | `8c7941c66378f2832164dac82413b0810295bf8831e76948fab8a3e9359da644` |
+| `PT/PoitouTateNineTerm/NineAddOfFound3.lean` | `aac07f6c1afed2d4abc3a5ad50986e0d0a9a249fa700beae0c651b0829a3e1af` |
+| `PT/PoitouTateNineTerm/NineAddCore.lean` | `407993227a867b89b6257a8a5b437dc6703c57302113f031edfd174daeb4d1d2` |
+| `PT/PtfsAddTransfer.lean` | `617f3a17c0a88afd828fed4e281cf8b6495ef128f9bf060e9ba41e08f2792b2e` |
+| `PT/PtfsNineAdd.lean` | `9906b88ce3d78271a2db668c597f65f00fb9fff22ee54f8b0fba285112b1eb68` |
+| `PT/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean` | `f5ed6740be7890f37d9601452e52ecf1e820edb4be40ef8c5342afc30ed67edd` |
+| `PT/PtfsDefs.lean` | `bfc42ce85c268cd82d248378bdb84f5d62fed72e1d0f161487e909b4aa122228` |
+| `PT/PtfsHyp.lean` | `b7416da5521e505ec866a65a8eea70c11fbe1fd293c9293687b81ea1c7dff14b` |
+
+| Declaration and source | Evidence | Production, closure status, and actual use |
+| --- | --- | --- |
+| `contAction_twDual_C`, PT/PfContActionTwDualC.lean:10–58 | [Lean, read], local R3 | Lemma 18.3.30A(1) (`RH=1`). Quotient descent of `μ` along `toGS` and finite intersection over `M` give continuity of `twDual μ ρ`. Called at `NineAddCore:52`. |
+| `resCmpChar0'`, `resCmpChar1'`, `resCmpChar2'`, PT/PtfsCohCharPf.lean:13–229, and the six `FoundData` wrappers `tate_duality_degree_{zero,one,two}_middle`, `tate_duality_degree_{zero,one}_left`, `degree_two_cohomology_comparison_left` | [Lean, read], local R3 | Lemma 18.3.30A(2) (`RH=1`). Pullback along `θ⁻¹` and `ev` composed with `gc0`, `gc1`, `gc2` proves restriction compatibility and exports cocycle-evaluation characterizations for `hM0`–`hD2` at `NineAddCore:63–68`. |
+| `transfer_cup_degree_zero_two` and `hloc2`, PT/TransferCupDegreeZeroTwo.lean:13–72; `transfer_cup_degree_two_zero`, PT/TransferCupDegreeTwoZero.lean:13–65 | [Lean, read], local R3 | Lemma 18.3.30B(1,3) (`RH=1`). Relational cup-to-invariant transfers in degrees $(0,2)$ and $(2,0)$ (using $H^0$-invariance `hmB` at `:51–53, 61`), both yielding `-J`. |
+| `cupPairing_swap_degree_one`, `transfer_cup_degree_one_one`, `transfer_cup_one_one_general`, PT/RestrictionSquareDegreeOne.lean:11–20, 106–196 | [Lean, read], local R3 | Lemma 18.3.30B(2) (`RH=1`). Koszul $(1,1)$ braiding `(-1)^(1*1) = -1` cancels the minus sign of `hJ` on the dual-first cup, yielding `+J`. |
+| `locTr0_B`, PT/LocTr0B.lean:17–78; `locTr1_C`, PT/LocTr1C.lean:18–77; `locTr2'`, PT/LocTr2.lean:18–79 | [Lean, read], local R3 | Specialize Lemma 18.3.30B to `FoundData`, `d.hDζ`, and `invCmp` (`RH=1`), feeding signs `(-1, +1, -1)` to `NineAddCore:86–88`. |
+| `nsmul_eq_zero_of_zmod`, `dualQZ`, `dualQZ_apply`, PT/PtfsDualQZ.lean:10–27; `reindexAdd`, `ptLocalDualMap_reindex`, `ptGlobalToLocal_reindex`, `locSq_reindex`, `finsetCoeEquiv`, PT/PfNineAddFSCReindex.lean:12–28, 34–63, 84–91 | [Lean, read], local R3 | Bridge `Module.Dual (ZMod N) X ≃+ (Y →+ QZ)` and reindex finite local sums/products along `finsetCoeEquiv S` (`RH=1`). |
+| `NineAdd`, `NineAddFS`, `nineCmp_of_nineAdd`, `nineCmpFS_of_nineAddFS`, PT/PtfsNineAdd.lean:12–64; `nineAdd_intro`, PT/PtfsNineAddIntro.lean:6–25; `nineAdd_of_found2`, PT/NineAddOfFound2Fun.lean:17–136; `nineAdd_of_found3`, PT/PoitouTateNineTerm/NineAddOfFound3.lean:13–94; `nineAdd_core`, PT/PoitouTateNineTerm/NineAddCore.lean:27–89; `nineAddFS_V` and `poitouTateNormalised_holds`, PT/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean:13–20 | [Lean, read], local R3 | Theorem 18.3.30(1–2) (`RH=1`). Assembles `NineAdd` with unit vector `![1, -1, 1, 1, 1, -1]`, eliminates `foundData_nonempty`, and upgrades `NineAddFS → NineCmpFS → PtfsHyp / PoitouTateNormalised`. |
+| `exact_of_addTransfer`, `nine_of_addTransfer`, PT/PtfsAddTransfer.lean:5–92 | [Lean, read], local R3 | Theorem 18.3.30(2) (`RH=1`). Uses `u^2 = 1` for `u : ℤˣ` and `.toZModLinearMap N` to construct `δ₁, δ₂` and pull back exactness across all seven interior positions plus injectivity/surjectivity. |
+| Unreferenced siblings in PT/{PtfsCup,CupCompareDegreeOneOne,RestrictionSquareDegreeOne,PfNineAddFSCReindex,ExistsUniformizerOrd}.lean | [Lean, read], local R3 | Eleven sibling declarations (`cup_compare_degree_{zero_two,two_zero,one_one}`, `cup_degree_one_compatible`, `restriction_square_degree_one`, `ptRes_comp_reindex`, `trSq_reindex`, `hasse_kummer_unram`, `exists_uniformizer_ord`, `exists_kummer`, `exists_chi`) verified absent from the `riemannHypothesis` export closure (`export=0, RH=0`). |
+
+- [Lean] Upstream statements `poitouTate_nineTerm_gs` (`src/GroundTheory/ProfiniteCohomology/PoitouTate/PoitouTateNineTermGs.lean:50–69`), `gc0` and `gc1` (`src/Development/WeilBound/CoreStatements/EulerCharacteristicCounts/GcohCmp.lean:101–178`), `GFVanish.vanishAll` (`PoitouTateNormalisedOfNine.lean:19`), and deeper local Tate/Brauer supplies (`LocalTateDuality`, `LocalTateDualityK`, `brauerInvZ_galCupClass_of_unramified`) remain at their documented `[Lean]` / `[Open]` levels. Five-root kernel export traversal from `riemannHypothesis` (`1,080,769,494` records) confirms `export=1, RH=1` for all `50` main-path declarations of this ladder.
+- [Paper] John Tate, *Duality Theorems in Galois Cohomology over Number Fields*, Proc. ICM Stockholm 1962, §2 Theorem 2.1 (pp. 288–289) and §3 Theorem 3.1 (pp. 290–291), SHA-256 `cf598c827436cd0f2276cb64e1bd20cdf5ee1b7a472611147a5cd8060ca15b96`. [Proceedings scan](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1962.1/ICM1962.1.ocr.pdf)
+- [Paper] J. S. Milne, *Class Field Theory*, v4.03 (2020), III §1 Theorem 1.7 (pp. 99–100) and §3 Proposition 3.6 and Lemma 3.7 (pp. 109–110), SHA-256 `50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5`; and *Arithmetic Duality Theorems*, 2nd ed. (2006), I §2 Theorem 2.1 & Corollary 2.3 (pp. 26–28) and I §4 Theorem 4.10 & Notes (pp. 56–57, 66), SHA-256 `2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31`. [CFT PDF](https://www.jmilne.org/math/CourseNotes/CFT.pdf) · [ADT PDF](https://www.jmilne.org/math/Books/ADTnot.pdf)
+- [Paper] Jürgen Neukirch, Alexander Schmidt, and Kay Wingberg, *Cohomology of Number Fields*, 2nd ed., v2.3 (2020), I §4 Proposition 1.4.4 (p. 39), VII §2 Theorem 7.2.6 (pp. 380–381), and VIII §6 Theorem 8.6.10 (pp. 489–491), SHA-256 `abbb7cdefc9ecb3350286c3cba36fe36a90c103257ff8f64173e09a50afdcb91`. [Author PDF](https://www.mathi.uni-heidelberg.de/~schmidt/NSW2e/NSW2.3.PDF)
+- [Paper] Alessandro Masullo, *The Music of the Primes* (2026 draft), Ch. 3 (pp. 117–154), §5.4 (pp. 265–276), and App. A (pp. 537–586) for the harmonic-analytic contrast without Galois cohomology or Poitou–Tate duality.
+- [Expository] [Open] Quartic Brauer cyclic-algebra computation over $\mathbb Q_5$, nine-term transfer over $\mathbb Z/4\mathbb Z$, and three dropped-premise counterexamples checked by exact rational/modular arithmetic. Single-model assembly in §18.3.18 (`PtfsTransfer`, `PtfsShaHalf`), independent review of §18.3.30, and Lean `v4.33.1` kernel replay remain [Open].
+
 ### Chapter 18 §18.7 Arithmetic Hilbert–Samuel through small sections
 
 [Lean, read] Archive [A2](#a2) by Levent Alpöge with Claude, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, toolchain Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths are relative to `lean/`. `HS` is `src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/`, `MB` is `src/Development/WeilBound/CoreStatements/AutomorphicKernels/MoriwakiBigness/HilbertSamuelApplications/` and `BG` is `src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/`. The archive is read in place and no copy is kept in this repository. Checked 2026-12-01. The same-source first review of 2026-11-23 covers the lattice model, unit approximation, $N^2$ clearing, G3 limit bridge and literature boundary. It is not a cross-source review or a kernel check.

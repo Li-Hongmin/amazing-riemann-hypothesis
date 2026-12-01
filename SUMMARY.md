@@ -71,6 +71,7 @@
 <!-- Chapter 16 includes §16.6.5 (#1665-which-pairing-reaches-the-divisor-bounds) on the pairing used by the divisor bounds. -->
 - [18. Auditing `GlobalTheory.Published`: worked statement-fidelity case studies (`P18`)](chapters/18-auditing-the-published-layer-case-studies.md)
 <!-- Chapter 18 includes §18.3.29 (#18329-from-the-same-local-two-cocycle-to-the-normalized-invariant) on the normalized local invariant. -->
+<!-- Chapter 18 includes §18.3.30 (#18330-producing-the-normalized-local-trace-squares-and-the-ptfshyp-nineadd-ladder) on the single-field NineAdd ladder and local cup-trace squares. -->
 <!-- Chapter 18 includes §18.7 (#187-arithmetic-hilbertsamuel-through-small-sections) on arithmetic Hilbert–Samuel through small sections. -->
 
 <!-- Chapter 19 includes the general raw host bounds in §19.3.20 (#19320-root-discriminant-bounds-for-the-general-raw-host). -->
