@@ -290,20 +290,86 @@ We now record the exact Lean definitions from Mathlib (`Mathlib/Combinatorics/Ad
 
 ### 17.3.1 Mathlib's `Behrend` box, sphere, and base-$B$ map (`Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean` & `GeneralBFactSecondLast/Imports.lean`)
 
+**Motivation. [Expository]** We want many integers below $n$ with no forbidden linear relation among three of them. Behrend's idea is to produce them in two steps. First choose many lattice points on one Euclidean sphere. A line meets a sphere in at most two points, so no three distinct chosen points are collinear. In particular none is the midpoint of two others. Then read each lattice point as the digit string of an integer. If the radix is large enough that adding two digit strings never carries, a linear relation among the integers is the same as the corresponding relation among the digit vectors. The relation then fails because the sphere is strictly convex. The box supplies the digit range. Slicing the box into spheres and using pigeonhole gives a large slice. This subsection fixes the three Mathlib objects and proves the facts used later. The archive's stronger relation-freeness for ratios $i/j$ with $\lvert i\rvert,\lvert j\rvert\le L$ is proved in [§17.4.2](#1742-strict-sphere-convexity-and-hostthickexists-with-explicit-constant-c32-thickexistslean).
+
+**Examples. [Expository]** *(a) The box $\{0,1\}^3$.* Here $n=3$ and $d=2$. The box has $2^3=8$ points, and $\sum_m v_m^2$ counts the ones in $v$. The four spheres $k=0,1,2,3$ are the Hamming layers, of sizes $1,3,3,1$, adding up to $8$. The possible radii are $0,\ldots,n(d-1)^2=3$, so pigeonhole guarantees a sphere with at least $8/4=2$ points, and the largest has $3$. Mathlib's radix is $2d-1=3$. The layer $k=1$ maps to $\{1,3,9\}$ and the layer $k=2$, consisting of $(1,1,0),(1,0,1),(0,1,1)$, maps to $\{4,10,12\}$. Neither contains a three-term progression, since $1+9\ne 2\cdot3$ and $4+12\ne2\cdot10$. Radix $2$ is a bijection from the box onto $\{0,\ldots,7\}$, which contains progressions. Only the sphere condition removes them.
+
+*(b) The box $\{0,1,2\}^2$.* Here $n=2$, $d=3$ and $9$ points. The squared norms and their slices are $k=0$: $(0,0)$; $k=1$: $(1,0),(0,1)$; $k=2$: $(1,1)$; $k=4$: $(2,0),(0,2)$; $k=5$: $(2,1),(1,2)$; $k=8$: $(2,2)$. The sizes $1,2,1,2,2,1$ add up to $9$. The values $3,6,7$ in $\{0,\ldots,8\}$ give empty slices. In radix $5$ the box maps to $\{0,1,2,5,6,7,10,11,12\}$, nine distinct numbers.
+
+*(c) Carry against no carry.* Take $n=3$, $d=3$, $k=5$. The sphere consists of the six permutations of $(0,1,2)$. Put $x=(1,2,0)$, $y=(2,0,1)$, $z=(0,2,1)$, listing digits from the units place. Digitwise, $x+z=(1,4,1)$ and $2y=(4,0,2)$, which differ. In radix $3$ the digit $4$ carries, and both strings evaluate to $1+4\cdot3+1\cdot9=4+0+2\cdot9=22$. So the radix-$3$ images $7,11,15$ form a progression. In radix $5=2d-1$ no digit of $x+z$ or $2y$ reaches $5$, and the values are $1+4\cdot5+1\cdot25=46$ and $4+2\cdot25=54$. The radix-$5$ image of the sphere is $\{7,11,27,35,51,55\}$ and has no three-term progression.
+
 **Definition 17.1 (`Behrend.box`, `Behrend.sphere`, `Behrend.map`, `Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean:97,110,133`, and `goal1`, `src/Lemmata/GeneralBFactSecondLast/Imports.lean:5`).** [Lean, read]
 
 1. **Integer box and discrete sphere (`Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean:97–110`):** For natural numbers $S, d, k \in \mathbb N$,
    $$\mathrm{Behrend.box}(S, d) := \bigl\{v : \mathrm{Fin}\,S \to \mathbb N \;\big|\; \forall m,\ v(m) < d\bigr\}
    \qquad\bigl(\text{cardinality } d^S,\text{ `:103`}\bigr),$$
    $$\mathrm{Behrend.sphere}(S, d, k) := \Bigl\{v \in \mathrm{Behrend.box}(S, d) \;\Big|\; \sum_{m \in \mathrm{Fin}\,S} v(m)^2 = k\Bigr\}.$$
+   The box is the finite product `Fintype.piFinset fun _ => range d` and the sphere is a `Finset.filter` of it. The coordinates are natural numbers, so the sphere is the part of the Euclidean sphere of radius $\sqrt k$ in the closed positive orthant.
 2. **Additive base-$B$ evaluation homomorphism (`Behrend.map`, `Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean:133–136`):** For any radix
    $B \in \mathbb N$, `Behrend.map B : (Fin S → ℕ) →+ ℕ` is the additive monoid homomorphism
    $$\mathrm{Behrend.map}(B)(v) \;:=\; \sum_{m \in \mathrm{Fin}\,S} v(m)\,B^{m.\mathrm{val}},$$
-   injective on $\{v : \forall m, v(m) < B\}$ (`Behrend.map_injOn`, `:162`).
+   injective on $\{v : \forall m, v(m) < B\}$ (`Behrend.map_injOn`, `:162`). The map is defined for all digit vectors, including those with digits at least $B$. Injectivity and the absence of carries are separate hypotheses.
 3. **Signed carry-free uniqueness (`Bl.general_b_fact_second_last.goal1`, `src/Lemmata/GeneralBFactSecondLast/Imports.lean:5–10`, wrapped as `coeff_zero` at `src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean:11`):**
    For any integer $B \in \mathbb Z$, dimension $S \in \mathbb N$, and signed coefficient tuple
    $c : \mathrm{Fin}\,S \to \mathbb Z$ satisfying $\lvert c(m) \rvert < B$ for all $m \in \mathrm{Fin}\,S$,
    $$\sum_{m \in \mathrm{Fin}\,S} c(m)\,B^{m.\mathrm{val}} = 0 \implies \forall m \in \mathrm{Fin}\,S,\ c(m) = 0.$$
+   Its proof is given as Lemma 17.1 in [§17.4.1](#1741-carry-free-signed-base-b-digit-uniqueness-goal1--map_lt).
+
+**Lemma A (box size and slicing). [Lean, read]** *For all $S,d$ the box has $d^S$ elements. If $d\ge1$, every $v$ in the box satisfies $\sum_m v(m)^2\le S(d-1)^2$. Hence the spheres $\mathrm{sphere}(S,d,k)$ for $0\le k\le S(d-1)^2$ are pairwise disjoint and their union is the box, and some $k$ in that range has*
+$$\lvert\mathrm{sphere}(S,d,k)\rvert\;\ge\;\frac{d^S}{S(d-1)^2+1}.$$
+
+*Proof.* A point of the box is a choice of one of $d$ values in each of $S$ coordinates, so there are $d^S$ points. For $S=0$ there is exactly one point, the empty vector, also when $d=0$. If $d\ge1$ and $v(m)<d$, then $v(m)\le d-1$, so $v(m)^2\le(d-1)^2$, and summing over the $S$ coordinates gives the bound. Each $v$ has exactly one value of $\sum_m v(m)^2$, which gives disjointness and the cover. The $S(d-1)^2+1$ slices have total size $d^S$, so the largest slice has at least the average size. $\square$
+
+**Lemma B (the base-$B$ map is injective on digits below $B$). [Lean, read]** *If $v(m)<B$ and $w(m)<B$ for all $m\in\mathrm{Fin}\,S$, and $\mathrm{map}(B)(v)=\mathrm{map}(B)(w)$, then $v=w$. Moreover $\mathrm{map}(B)(v)<B^S$.* The injectivity is Mathlib's `map_injOn`. The range bound is the archive's `map_lt`.
+
+*Proof.* Induct on $S$. For $S=0$ there is only the empty vector. For $S+1$, split off the units digit,
+$$\mathrm{map}(B)(v)=v(0)+B\cdot\mathrm{map}(B)(v\circ\mathrm{succ}).$$
+Reducing modulo $B$ gives $\mathrm{map}(B)(v)\equiv v(0)\pmod B$. As $0\le v(0)<B$, the remainder is $v(0)$ itself. The same holds for $w$, so $v(0)=w(0)$. Cancelling it leaves $B\cdot\mathrm{map}(B)(v\circ\mathrm{succ})=B\cdot\mathrm{map}(B)(w\circ\mathrm{succ})$. Here $B>0$ because $B>v(0)\ge0$. Dividing by $B$ and applying the induction hypothesis to the shifted vectors gives $v(m+1)=w(m+1)$ for all $m$. For the bound, the same split and the induction hypothesis give $\mathrm{map}(B)(v)\le(B-1)+B(B^S-1)=B^{S+1}-1$. $\square$
+
+**Lemma C (three points of a sphere on one line). [Lean, read] for part (1)** *Let $x,y,z\in\mathbb R^S$ satisfy $\lVert x\rVert^2=\lVert y\rVert^2=\lVert z\rVert^2=k$.*
+
+1. *If $x+z=2y$, then $x=y=z$.*
+2. *More generally, if $x,y,z$ lie on one affine line, then two of them are equal.*
+
+*Proof.* (1) The parallelogram identity $\lVert x+z\rVert^2+\lVert x-z\rVert^2=2\lVert x\rVert^2+2\lVert z\rVert^2$ gives
+$$\lVert x-z\rVert^2=4k-\lVert 2y\rVert^2=4k-4k=0.$$
+Hence $x=z$, and then $2y=2x$ gives $y=x$.
+
+(2) Suppose $x\ne z$. Collinearity means $y=x+t(z-x)$ for some real $t$. Put $u=z-x\ne0$. Then
+$$\lVert y\rVert^2-\lVert x\rVert^2=2t\langle x,u\rangle+t^2\lVert u\rVert^2=0,$$
+Since $z=x+u$ also lies on the sphere, the same expansion at $t=1$ gives $2\langle x,u\rangle=-\lVert u\rVert^2$. Substituting, $t(t-1)\lVert u\rVert^2=0$. Since $\lVert u\rVert^2>0$, we get $t=0$ or $t=1$, that is $y=x$ or $y=z$. $\square$
+
+Part (1) is the case $t=1/2$ of part (2). In Mathlib, part (1) is `threeAPFree_sphere`. The real form of part (2) is our textbook statement. Its integer form of part (2) with the line written as $j(v_2-v_1)=i(v_3-v_1)$ is `sphere_rel`. It is Theorem 17.2(1) in [§17.4.2](#1742-strict-sphere-convexity-and-hostthickexists-with-explicit-constant-c32-thickexistslean), where the same quadratic in the ratio appears as $i(i-j)\sum_m(v_3(m)-v_1(m))^2=0$.
+
+**Proposition D (Mathlib's carry-free sphere image). [Lean, read]** *Let $d\ge1$ and $B=2d-1$. The map $\mathrm{map}(B)$ is injective on $\mathrm{sphere}(S,d,k)$. Its image is a subset of $[0,B^S)$ with no three distinct elements $a,b,c$ satisfying $a+c=2b$.*
+
+*Proof.* Digits of sphere points are at most $d-1<B$, so Lemma B gives injectivity and the range bound. Let $x,y,z$ in the sphere have images $a,b,c$ with $a+c=2b$. The map is additive, so
+$$\mathrm{map}(B)(x+z)=a+c=2b=\mathrm{map}(B)(2y).$$
+Every digit of $x+z$ and of $2y$ is at most $2(d-1)=B-1<B$. Lemma B, applied to the two digit vectors $x+z$ and $2y$, gives $x+z=2y$ in $\mathbb N^S$. Lemma C(1) gives $x=y=z$. Hence $a=b=c$. $\square$
+
+The digit hypothesis is used exactly once, in the cancellation of $\mathrm{map}(B)(x+z)=\mathrm{map}(B)(2y)$. In digit terms it says $2v(m)<B$, that is $v(m)<B/2$. With $B=2d-1$ and $v(m)\le d-1$ this holds.
+
+**Deletion examples. [Expository]** Each premise can fail independently, and the conclusion then fails.
+
+- *Remove $v(m)<B/2$ but keep $v(m)<B$.* In Example (c), radix $3$ is still injective on the sphere, with image $\{5,7,11,15,19,21\}$. It contains $7,11,15$ and also $11,15,19$. The failure is the carry in the position-one digit $4$ of $x+z$.
+- *Remove $v(m)<B$.* For $d=3$ and radix $2$, the points $(2,0)$ and $(0,1)$ of the box both map to $2$. On a single sphere, $(1,3,0)$ and $(3,0,1)$ in $\{0,1,2,3\}^3$ both have squared norm $10$, and in radix $2$ both map to $1+3\cdot2=3+1\cdot4=7$. Injectivity fails, so the sphere count no longer bounds the image size.
+- *Remove the sphere condition.* The box $\{0,1,2\}^1$ maps to $\{0,1,2\}$ in every radix $B\ge3$, which is a progression. Without a single radius, Lemma C has nothing to act on.
+- *Keep radix $2d-1$ but ask for the archive's relation.* `NoRel T L` forbids $j(s_2-s_1)=i(s_3-s_1)$ for all nonzero $i\ne j$ with $\lvert i\rvert,\lvert j\rvert\le L$, not only $(i,j)=(2,1)$. In Example (c) with radix $5$, the images $27,35,51$ of $(2,0,1),(0,2,1),(1,0,2)$ satisfy $1\cdot(51-35)=(-2)\cdot(27-35)=16$. This is a relation with $L=2$. The coefficient vector $j(v_2-v_1)-i(v_3-v_1)$ can have entries up to $2L(d-1)$, which exceeds $2d-1$. The archive therefore uses radix $4Ld$. For this sphere radix $24$ gives the image $\{26,49,578,624,1153,1176\}$, with no such relation.
+
+**Reading the formal statements. [Lean, read]** In Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, `box` is defined at line 97, `mem_box` at 100 and `card_box` at 103, the last proved by `simp` on the product finset. `sphere` is defined at line 110. `map` is defined at 133 as a `@[simps]` additive monoid homomorphism, so `map_apply` is generated. The injectivity proof is `map_mod` (151), `map_eq_iff` (154–160) and `map_injOn` (162–169). The first reduces modulo the radix after `map_succ` (140), the second cancels the units digit, and the third inducts on $n$ as in Lemma B. Strict convexity enters through `threeAPFree_frontier` (59–71) and `threeAPFree_sphere` (73–79), which use `StrictConvexSpace ℝ E`. The lattice version at 175–184 transports the result to `Fin n → ℕ` through the coordinate embedding into `EuclideanSpace ℝ (Fin n)` and `norm_of_mem_sphere` (120). `threeAPFree_image_sphere` (186–196) is Proposition D. Its digit check is the inequality $a_i+b_i<2d-1$ for box points. The slicing bound is `sum_sq_le_of_mem_box` (198–202). The pigeonhole step is `exists_large_sphere_aux` (237–243) via `exists_le_card_fiber_of_nsmul_le_card_of_maps_to`, and `exists_large_sphere` (245–260) weakens the denominator to $S d^2$. [Pinned file](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean#L96-L260)
+
+**Consumer contract. [Lean, read]** In the A2 source tree, the only file that names a `Behrend.*` declaration is `src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean`. It is also the only importer of `Lemmata/GeneralBFactSecondLast/Imports.lean` (line 3).
+
+- `map_lt` (15–34) and `cast_map` (74–78) unfold `Behrend.map_apply`. The first is the bound in Lemma B, and the second casts the sum to $\mathbb Z$.
+- `sphere_mem_lemma` (80–83) unfolds `Behrend.sphere` and `Behrend.mem_box` into the two conditions $v(m)<d$ and $\sum_m v(m)^2=k$.
+- `noRel_image` (85–144) and `card_image` (146–173) use the radix $4Ld$. They obtain relation-freeness and injectivity from `coeff_zero`, which is the signed `goal1`, rather than from `map_injOn` or `threeAPFree_image_sphere`. The signed form handles the coefficients $j(v_2-v_1)-i(v_3-v_1)$, which may be negative.
+- `hostThickExists` calls `Behrend.exists_large_sphere S d` at line 302, takes the image under `Behrend.map (4 * L * d)` at 303, and uses `map_lt` for the range condition $4Ls<n$ at 305–319.
+
+Mathlib's `map_injOn`, `threeAPFree_sphere` and `threeAPFree_image_sphere` are therefore not called by the archive. This subsection proves them because they are the model the archive generalizes, and the deletion examples show why the generalization needs the larger radix.
+
+**Remarks.** Behrend's note defines, for $d\ge2$, $n\ge2$ and $k\le n(d-1)^2$, the integers $a_1+a_2(2d-1)+\cdots+a_n(2d-1)^{n-1}$ with $0\le a_i<d$ and $a_1^2+\cdots+a_n^2=k$. He proves that this set is progression-free from equality in the triangle inequality $\mathrm{norm}(A+A')\le\mathrm{norm}\,A+\mathrm{norm}\,A'$. [Expository] In our reading, the argument treats $A+A'$ digitwise, which is valid because radix $2d-1$ prevents carries. On the next page he counts $d^n$ digit systems against $n(d-1)^2+1$ values of $k$ and obtains a set of more than $d^{n-2}/n$ terms below $(2d-1)^n$. Mathlib's radix, digit range and pigeonhole step match these. Mathlib replaces the triangle-inequality step with strict convexity of the closed ball. [Paper] [Behrend 1946, pp. 331–332](https://doi.org/10.1073/pnas.32.12.331) · [Source record](../sources/SOURCES.md#chapter-17-behrend-box-sphere-and-base-b-map)
+
+The examples, deletion cases and finite checks in this subsection are exact integer computations. They do not prove the general lemmas. The general proofs above are textbook arguments matched to the cited Lean bodies. The local reading of the pinned Mathlib file and the A2 consumer lines is author-level and has not been independently reviewed. A local Lean kernel replay was not run. Both remain [Open]. Nothing here bears on the Riemann Hypothesis beyond its role as a source for `hostThickExists`.
 
 ### 17.3.2 `NoRel`, `HostThickOrbit`, `HostThickExists`, and `Frame` (`HostThickExists.lean`, `ZsmulGeneratorEqZeroOfProjection.lean`)
 
