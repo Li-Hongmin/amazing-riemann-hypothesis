@@ -26,6 +26,8 @@ statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bo
 
 [§4.10.28](#p13-spaced-zero-density) proves the character-fiber spacing estimates and assembles the far-range density witness from the two block counts. [§4.10.29](#p13-first-zero-count) proves the first count from its detector and the block mean square.
 
+[§4.10.30](#p13-eta-tail) produces the alternating continuation and uniform tail used by the two-cutoff detector.
+
 [Section 4.11](#411-from-separated-inertia-lines-to-residual-irreducibility) follows the bad-prime handoff to residual irreducibility. [Section 4.11.1](#4111-why-a-prime-cycle-forces-primitivity-in-small-degree) proves the small-degree primitivity input to its Jordan call. [Section 4.11.2](#4112-why-three-fixed-points-suffice-in-jordans-theorem) proves the alternating containment step.
 
 ---
@@ -5516,7 +5518,7 @@ $$
 |P_{2N}(\rho)-zP_N(\rho)|
 \le4(1+|\rho|/\Re\rho)N^{-\Re\rho}.
 $$
-This is the estimate for the difference of the alternating partial sum and $(1-z)\zeta(\rho)$ at a zero. We use it as a named analytic input.
+This is the estimate for the difference of the alternating partial sum and $(1-z)\zeta(\rho)$ at a zero. At this step it is a named analytic input; [§4.10.30](#p13-eta-tail) reads its production and states the remaining deeper input boundary.
 
 For $\Re\rho\ge3/4$ and $|\Im\rho|\le T$, the region exclusion yields $1-\Re\rho>c_* /(2\log q)$ because $M(|\Im\rho|+2)\le q^2$. The reverse triangle inequality and $e^u\ge1+u$ give $|1-z|\ge 2^{1-\Re\rho}-1\ge(1-\Re\rho)/2$, and $|z|\le2$.
 
@@ -5533,6 +5535,142 @@ If $|D_{2N}|\ge\eta$ use $i=1$. Otherwise $|D_N|\ge\eta$ and use $i=0$. For $H=N
 **Notes on the handoff and reading scope.** `PNTDens.lean:21` unpacks $C,q_0$ and the proof, then at lines 74–85 supplies $q\ge q_0$ and $\sigma\ge3/4$ and filters the principal fiber. It obtains equality of character labels there from the filter and passes equality to the ambient spacing hypothesis. The assembled density estimate and its later use with Turán repulsion remain in [§4.10.28](#p13-spaced-zero-density) and [§4.10.11](#41011-finite-height-contours-and-weighted-zero-sums). The count concerns finite sets of distinct labeled points with spacing. The theorem supplies no multiplicity count for arbitrary zero lists.
 
 The finite detector and counting bodies are local R3 [Lean, read] with the indicated analytic inputs. The pinned zero-free-region and alternating-continuation supplies retain their named interfaces [Lean], with deeper proof scope recorded in the ledger. The two examples [Expository] have exact finite checks. Independent review, kernel replay and declaration-level reachability from Main remain [Open]. Gallagher's large-sieve density paper [Paper, bibliographic scope] and Tao's Linnik lecture [Community] provide the classical context of zero detection and mean squares. [Pinned sources and credits](../sources/SOURCES.md#ch04-first-zero-count-sources)
+
+### 4.10.30 Alternating continuation and the tail used by the detector {#p13-eta-tail}
+
+**Motivation.** The [two-cutoff detector in §4.10.29](#p13-first-zero-count) needs a small value of $P_{2N}(\rho)-2^{1-\rho}P_N(\rho)$ at a principal-character zero. Neither ordinary partial sum is the value of its Dirichlet series when $0<\Re\rho<1$. Their particular difference is an alternating partial sum, however, and cancellation continues to work throughout that larger half-plane. We now produce the analytic estimate used there. The square-sum argument, uniform absorption threshold and density assembly remain in §4.10.29; they are not reproved here.
+
+**A first example.** At $s=2$, $N=1$, the finite difference is $P_2(2)-2^{-1}P_1(2)=3/4$. The infinite value is $(1-2^{-1})\zeta(2)=\pi^2/12$. Thus the finite difference is not itself the continued value, even in the absolutely convergent half-plane. It is the approximation whose error we must control. Below we give rational enclosures for this example and an example inside $0<\Re s<1$.
+
+**Definitions and branch convention.** For $x>0$ and $s\in\mathbb C$, use $x^{-s}=\exp(-s\log x)$ with the real logarithm of the positive number $x$. This agrees with the principal complex power in the pinned archive, and gives $|x^{-s}|=x^{-\sigma}$ for $\sigma=\Re s$. Products of positive bases satisfy $(xy)^{-s}=x^{-s}y^{-s}$ without a branch correction. We never apply that rule to arbitrary complex bases. Set
+$$
+P_M(s)=\sum_{n=1}^M n^{-s},\qquad
+\epsilon_n=(-1)^{n-1},\qquad
+E_M(s)=\sum_{n=1}^M\epsilon_n n^{-s}.
+$$
+Here $M$ is a nonnegative integer; an empty sum is zero. Write $\eta(s)$ for the limit of these ordered partial sums when $\sigma>0$. This notation does not assert unconditional summability of the alternating terms.
+
+#### Lemma 4.30a. Finite cancellation and its analytic supplier [Lean, read]
+
+For every complex $s$ and every nonnegative integer $N$,
+$$
+P_{2N}(s)-2^{1-s}P_N(s)=E_{2N}(s).
+$$
+For $\sigma>0$ the ordered sums $E_M(s)$ converge, locally uniformly in $s$, to a holomorphic function $\eta$ on that half-plane. For all $M\ge0$,
+$$
+|\eta(s)-E_M(s)|\le(1+|s|/\sigma)(M+1)^{-\sigma}.
+\tag{4.30a}
+$$
+When $M=2N\ge2$, pairing gives the stronger bound
+$$
+|\eta(s)-E_{2N}(s)|\le\frac{|s|}{\sigma}(2N+1)^{-\sigma}.
+\tag{4.30b}
+$$
+
+**Proof.** The even terms in $P_{2N}$ sum to $2^{-s}P_N$, so subtracting twice their sum gives the finite identity. This is a finite rearrangement, valid for every $s$, not an infinite rearrangement in the critical strip.
+
+For the analytic construction, first allow any coefficients $f(n)$ whose partial sums $A_m=\sum_{n=1}^m f(n)$ satisfy $|A_m|\le B$ for all $m\ge0$, with $A_0=0$. For $n\ge1$ define
+$$
+d_n(s)=A_n\bigl(n^{-s}-(n+1)^{-s}\bigr),\qquad
+G_f(s)=\sum_{n=1}^{\infty}d_n(s).
+$$
+The archive additionally defines $d_0=0$ through $A_0$; no zero-base complex power enters the argument here. The fundamental theorem of calculus on the positive real segment gives
+$$
+n^{-s}-(n+1)^{-s}=s\int_n^{n+1}t^{-s-1}\,dt.
+$$
+Consequently, for $\sigma>0$,
+$$
+|d_n(s)|\le B|s|n^{-\sigma-1},\qquad
+|d_n(s)|\le B\frac{|s|}{\sigma}
+\bigl(n^{-\sigma}-(n+1)^{-\sigma}\bigr).
+\tag{4.30c}
+$$
+The first majorant is summable. On a compact subset $K$ of $\Re s>0$, choose $\delta=\min_{s\in K}\Re s>0$ and $R=\max_{s\in K}|s|$. The majorant $BRn^{-\delta-1}$ is uniform on $K$. Each summand is entire in $s$, so the locally uniform sum is holomorphic. This is the production of `G_differentiableOn`; its proof uses a ball about $s_0$ intersected with $\Re s>\Re s_0/2$ and the summable majorant $B(|s_0|+1)n^{-\Re s_0/2-1}$.
+
+Finite summation by parts, with both endpoints retained, gives
+$$
+\sum_{n=1}^M f(n)n^{-s}
+=\sum_{n=1}^M d_n(s)+A_M(M+1)^{-s}.
+\tag{4.30d}
+$$
+One can check this by expanding $A_n-A_{n-1}=f(n)$; it also holds at $M=0$. The endpoint term tends to zero for $\sigma>0$. The left side therefore converges to $G_f(s)$. Summing the second bound in (4.30c) from $M+1$ to infinity telescopes and gives
+$$
+\left|\sum_{n=M+1}^{\infty}d_n(s)\right|
+\le B\frac{|s|}{\sigma}(M+1)^{-\sigma}.
+$$
+Subtract (4.30d) from $G_f$ and bound the remaining endpoint by $B(M+1)^{-\sigma}$. This proves the general bound $B(1+|s|/\sigma)(M+1)^{-\sigma}$, uniformly on each such compact set.
+
+For $f(n)=\epsilon_n$, $A_m$ equals $0$ for even $m$ and $1$ for odd $m$. Thus $B=1$, $G_f=\eta$, and (4.30a) follows. At $M=2N$ the endpoint $A_M$ is exactly zero, giving (4.30b). Equivalently, pair the tail as
+$$
+\sum_{k=N+1}^{\infty}\bigl((2k-1)^{-s}-(2k)^{-s}\bigr).
+$$
+The integral bound on these disjoint positive segments is at most $|s|\int_{2N+1}^{\infty}t^{-\sigma-1}\,dt$. This also proves (4.30b). This sharper parity observation explains the cancellation; the published Lean interface deliberately uses the weaker general bound. $\square$
+
+#### Lemma 4.30b. Which identity is continued? [Lean, read]
+
+For $\Re s>1$, absolute convergence gives
+$$
+\eta(s)=(1-2^{1-s})\zeta(s).
+\tag{4.30e}
+$$
+The identity extends to $\{s:\Re s>0,\ s\ne1\}$. At $s=1$, the meromorphic product on the right has a removable singularity whose analytic value is $\log2$; it must not be evaluated by multiplying zero by an arbitrary stored value of a totalized zeta function.
+
+**Proof.** In the absolutely convergent half-plane the even terms of the zeta series may be separated from all its terms, giving (4.30e). Both sides are holomorphic on the connected punctured half-plane $\Re s>0$, $s\ne1$: holomorphy of $\eta$ was proved above, and zeta's meromorphic continuation with its sole pole at one is a named classical input. The identity theorem continues their equality to that domain. The singularity at one is removable because the left side is holomorphic across one. To compute its value without manipulating a pole, integrate a finite geometric sum:
+$$
+E_{2N}(1)=\int_0^1\frac{1-t^{2N}}{1+t}\,dt.
+$$
+The omitted integral lies between zero and $1/(2N+1)$, so the limit is $\int_0^1(1+t)^{-1}\,dt=\log2$. $\square$
+
+**The actual pinned production.** `PNTDensLs.lean` does not identify two divergent ordinary zeta series. It uses the periodic function `Φe` on $\mathbb Z/2\mathbb Z$, equal to $-1$ at zero and $1$ at one. Its period sum is zero. Mathlib's `ZMod.differentiable_LFunction_of_sum_zero` supplies an entire periodic L-function. `LFunction_eq_G_of_one_lt` identifies it with $G_\epsilon$ where $\Re s>1$; `LFunction_eq_G` uses analytic uniqueness on the whole connected half-plane $\Re s>0$, with agreement on a neighborhood of $2$. Separately `LFunction_Φe` uses the trivial-character Euler factor at modulus $2$ and the Hurwitz-zeta decomposition to prove the product identity for every $s\ne1$. These are the two sides of the same continuation argument, with the periodic L-function carrying the analytic continuation. The deeper Mathlib periodic/Hurwitz continuation theorems remain named inputs here, not newly read proofs. We do not claim that the ordered alternating series converges outside $\Re s>0$.
+
+#### Theorem 4.30. The exact `EtaPartial` contract [Lean, read]
+
+For every complex $s$ with $\sigma=\Re s>0$ and $s\ne1$, and every integer $N\ge1$,
+$$
+\left|(1-2^{1-s})\zeta(s)-
+\bigl(P_{2N}(s)-2^{1-s}P_N(s)\bigr)\right|
+\le4(1+|s|/\sigma)N^{-\sigma}.
+\tag{4.30f}
+$$
+
+**Proof.** Substitute Lemma 4.30b and the finite identity into (4.30a) with $M=2N$. Since $2N+1\ge N>0$, its right side is at most $(1+|s|/\sigma)N^{-\sigma}$. This quantity is nonnegative, so increasing its coefficient to $4$ gives precisely the contract in `PNTDensSt.lean:67–71`. The actual body `eta_partial_sums` takes this route, rather than the stronger paired bound (4.30b). The constant $4$ is absolute; all dependence on $s$ is displayed. On $\sigma\ge\delta>0$, $|s|\le R$, the same bound is at most $4(1+R/\delta)N^{-\delta}$ for every $N\ge1$. There is no uniformity assertion with $\sigma\downarrow0$ or unbounded $|s|$ after removing these factors. $\square$
+
+**Return to the detector, not a new density proof.** The real call is `OneSubTwoCpowLower.lean:106–109`. Its original-modulus `IsLZero` supplies $\rho\ne1$, and `principal_zeta_bound` gives $\zeta(\rho)=0$ when $\Re\rho>0$: the finite Euler factors cannot vanish there because $|p^{-\rho}|<1$. Thus (4.30f), with $N=\mathrm{pNd}(M,T)$, bounds the finite difference itself. It is not enough to know merely that $\eta(\rho)=0$ and divide by $1-2^{1-\rho}$: that factor also vanishes at $1+2\pi i k/\log2$, for every nonzero integer $k$, where it does not characterize a zeta zero.
+
+For the detector's $q=\lceil MT\rceil$, $Y=q^3$, $N\ge q^8$, $T\ge2$, $3/4\le\beta=\Re\rho<1$ and $|\Im\rho|\le T$, one has $1+|\rho|/\beta\le3T\le3q$. Therefore the error after multiplication by the mollifier, whose norm is at most $Y$, is bounded by
+$$
+4(1+|\rho|/\beta)N^{-\beta}Y\le12/q^2.
+$$
+These are the actual estimates at lines 131–166 of the consumer. The zero-free-region input, the lower bound on $|1-2^{1-\rho}|$, the two choices $N,2N$, and the dyadic pigeonhole step are already proved and consumed in [§4.10.29](#p13-first-zero-count). Its constants $c=c_*/24$ and $q_D=\lceil96/c_*\rceil$ are unchanged.
+
+#### Two hand-checkable parameter sets and deletion controls [Expository]
+
+**Example 1: $s=2$, $N=1$.** The exact finite value is $3/4$. The positive, decreasing real terms give $E_6(2)<\eta(2)<E_5(2)$, with
+$$
+E_6(2)=973/1200,\qquad E_5(2)=3019/3600.
+$$
+Consequently $73/1200<\eta(2)-3/4<319/3600$. This is a nonzero error. The paired complex-parameter bound is $3^{-2}=1/9$, whereas the archive contract gives $8$. The rational enclosure is sharper and verifies the correct sign without using a floating-point value of $\pi$.
+
+**Example 2: $s=1/2$, $N=2$.** This lies outside absolute convergence of the ordinary zeta series. The finite identity gives
+$$
+P_4(1/2)-\sqrt2 P_2(1/2)
+=E_4(1/2)=\frac12-\frac1{\sqrt2}+\frac1{\sqrt3}.
+$$
+The alternating real remainder is positive and less than $1/\sqrt5$. A nonzero lower bound is obtained from the next pair:
+$$
+0<\frac1{\sqrt5}-\frac1{\sqrt6}
+<\eta(1/2)-E_4(1/2)<\frac1{\sqrt5}.
+$$
+For entirely rational checks, use $707/1000<1/\sqrt2<708/1000$, $577/1000<1/\sqrt3<578/1000$, $447/1000<1/\sqrt5<448/1000$ and $408/1000<1/\sqrt6<409/1000$. Each follows by squaring positive rationals. Thus $369/1000<E_4(1/2)<371/1000$ and $38/1000<\eta(1/2)-E_4(1/2)<448/1000$. In contrast, $P_M(1/2)$ diverges: for $M\ge1$, its first $M$ terms are each at least $M^{-1/2}$, so $P_M(1/2)\ge\sqrt M$. Continuation did not make that series converge. These examples have nonzero real parameters and do not pretend to be actual zeta zeros.
+
+**What fails when a premise is deleted?**
+
+1. Delete $\Re s>0$: at $s=0$, the ordered alternating sums alternate between $0$ and $1$ and have no limit. Even-cutoff convergence alone is not ordered convergence or an analytic continuation proof. The factor $|s|/\Re s$ is also undefined at that boundary.
+2. Delete $s\ne1$ from the product formula for total functions: the multiplier is zero at one and any finite stored zeta value makes the literal product zero, whereas the analytic limiting value of $\eta$ is $\log2>0$. The removable product is a different operation. The finite tail estimate for $\eta$ itself still holds at one.
+3. Delete $\zeta(\rho)=0$ when replacing (4.30f) by a bound on the finite difference alone: at $s=2$, $E_{2N}(2)\to\eta(2)>3/4$, while $4(1+|2|/2)N^{-2}=8/N^2\to0$. Already $N=4$ gives $E_8(2)>E_2(2)=3/4>1/2=8/4^2$. Thus the zero premise is genuinely needed for that detector specialization.
+4. Delete bounded partial sums from the general supplier: taking $f(n)=1$ and $s=1/2$ gives the divergent ordinary series just exhibited. An individual-term bound $|f(n)|\le1$ cannot replace cancellation of its partial sums.
+
+**Reading and attribution.** This is a local author-level R3 reading of the Abel supplier, the alternating specialization and the exact consumer call, not a fresh Lean kernel replay or an independent mathematical audit. The A2 proof belongs to Levent Alpöge with Claude; the periodic/Hurwitz L-function and analytic uniqueness inputs belong to Mathlib's contributors. The textbook reconstruction, paired refinement and hand calculations are Hongmin Li's AI-assisted exposition, with no priority claim. Classical continuation and the pole distinction were checked against the online NIST DLMF §25.2 (especially (25.2.1), (25.2.3), and the accompanying domain statements). Independent review, deeper Mathlib supplier bodies and declaration-level reachability from `Main` remain outside this reading. [Pinned declaration map and credits](../sources/SOURCES.md#ch04-eta-tail-sources)
 
 ## 4.11 From separated inertia lines to residual irreducibility
 

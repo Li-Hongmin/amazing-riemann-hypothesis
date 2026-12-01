@@ -9362,3 +9362,36 @@ c16e758b0c905129a50059a319bedab96c3246474ef8f7ea8a9f40cda544ea01  references/Inv
 | `datum, hasCuspLabel_iff, nonempty_iso_of_character, cuspParam_of_green` | `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/CuspParamOfGreenParametrisation.lean:20–27,70–138` | `9da4333d783d502248f5f22ba7a8ccef101327edbe1dfb7b0361b2e1eeaa9851` |
 
 Mathlib eigenvalue supplier: [Module.End.exists_eigenvalue](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Eigenspace/Triangularizable.lean#L63-L66), SHA-256 `f015025c1e562c405959a9433b34a49e0cf6125afd3e94c6a3142242cf12a2ae`. This fixes the invalid Matrix/ToLin path; it does not claim a new declaration or new reading level. [SerreLinearReps], §2.6 Theorem 8 pp.21–22 and §6.3 Propositions 12–13 / Exercise 6.4 p.50, separates the projection operator, primitive idempotent and central character. Online PDF retrieved 2026-12-01, SHA-256 `09c605bbe28070a6d485cf70390bf63ad39491e6aa7db38f4d9f091ba2e33642`. This is an expository correction, not new Green/U3 mathematics or kernel certification.
+## Chapter 4 alternating continuation and tail {#ch04-eta-tail-sources}
+
+
+A2: Levent Alpöge with Claude, archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`; Lean v4.33.1; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. J/ = `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`. Member SHA-256 values are machine-generated in certificate.json. No kernel replay.
+
+| Declaration | Pinned file:line | Text and reading boundary |
+|---|---|---|
+| `EtaPartial`, `Detect0` | J/`PNTDensSt.lean:67–71,82–88` | Exact quantifiers and constant; Theorem 4.30 and detector handoff. |
+| `Ap`, `dterm`, `G`, `Ap_zero`, `Ap_succ`, `dterm_zero` | J/`PNTDensLsA.lean:13–28` | Lemma 4.30a definitions; zero term removed before positive-base powers. |
+| `natCast_cpow_neg_sub_succ_eq_mul_integral`, `norm_cpow_neg_sub_succ_le_norm_mul_rpow`, `norm_dterm_le` | J/`PNTDensLsA.lean:30–74` | Positive-segment integration and summable majorant, read locally. |
+| `norm_cpow_neg_sub_succ_le_telescoping`, `norm_dterm_le'` | J/`PNTDensLsA.lean:76–112` | Telescoping tail inequality (4.30c), read locally. |
+| `summable_norm_dterm`, `summable_dterm`, `partial_identity` | J/`PNTDensLsA.lean:114–132` | Absolute sum of differences, finite Abel identity, read locally. |
+| `G_differentiableOn` | J/`PNTDensLsA.lean:134–178` | Local uniform holomorphy production; Mathlib locally uniform series theorem named input. |
+| `norm_Ap_mul_succ_cpow_neg_le`, `partial_tendsto_G` | J/`PNTDensLsA.lean:180–199` | Vanishing endpoint and ordered convergence. |
+| `sum_range_rpow_neg_telescope`, `norm_tail_le`, `norm_G_sub_partial_le` | J/`PNTDensLsA.lean:201–251` | Tail telescope, endpoint and general error. |
+| `Φe`, `eps`, `Φe_sum`, `eps_eq`, `Ap_eps`, `norm_Ap_eps_le` | J/`PNTDensLs.lean:10–40` | Periodic alternating specialization and B=1. |
+| `LFunction_eq_G_of_one_lt`, `LFunction_eq_G` | J/`PNTDensLs.lean:42–72` | Agreement on Re>1; identity theorem on Re>0. Periodic L-function continuation remains named Mathlib input. |
+| `two_cpow_one_sub`, `Φe_eq`, `LFunction_Φe` | J/`PNTDensLs.lean:74–100` | Product formula for s≠1; Euler-factor/Hurwitz decomposition. Deeper Mathlib bodies not read. |
+| `alt_sum` | J/`PNTDensLs.lean:102–125` | Finite identity for all s and N. |
+| `eta_partial_sums` | J/`PNTDensLs.lean:133–153` | Exact supplier body read; constant 1 weakened to 4, N≥1. |
+| `principal_zeta_bound` | J/`PNTDensLs.lean:155–176` | Inherited and reread pole guard and Euler factor argument, not zero-free-region proof. |
+| `zero_detection_first` call and error estimate | J/`OneSubTwoCpowLower.lean:106–109,131–175` | Real consumer; ζ-zero substitution and 12/q². Existing finite detector and Count0 consumed from §4.10.29. |
+
+Paired refinement (4.30b), examples and deletion controls are textbook derivations, not separately named Lean declarations. Local author-level R3 is not independent audit, kernel certification or Main reachability. No new conjecture. Exact example checks in verify_readonly.py do not prove the universal analytic theorem. NIST DLMF https://dlmf.nist.gov/25.2 was retrieved 2026-12-01; downloaded HTML and its hash are retained. Its ordinary series domain, meromorphic pole description and alternating formula provide classical context, not the archive's numerical constant.
+
+Member SHA-256 (read-only local source fingerprints):
+
+- J/`PNTDensLs.lean`: `df1f38f23d6aece46f8c8607d55852773c73880964dc0a9ba79a55a3c7f347a4`.
+- J/`PNTDensLsA.lean`: `8fa6222d11f3959b54b8b0c2ba24dabb24484e2c6ece74da0335f094f4acc4ff`.
+- J/`PNTDensSt.lean`: `0598676b43460a9f530f6682821acadd38d50aceb9211c994f188e68d0892ab9`.
+- J/`OneSubTwoCpowLower.lean`: `bd41c64ccf52a81ddab0b2c7355111681d948cbd50d6dd42fe559c0b3c2841e7`.
+
+NIST DLMF §25.2 HTML SHA-256: `f17419a20848aefbe5e8a89924995f9f51b0db819bedd882e24f1a010ee92d0b`; retrieved 2026-12-01.
