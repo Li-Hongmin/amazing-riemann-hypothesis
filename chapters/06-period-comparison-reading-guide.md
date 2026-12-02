@@ -1,4 +1,4 @@
-# Local period comparison
+# Local period comparison (§§6.4.24–30)
 
 - [§6.4.24 The rank of potentially semistable periods](06-stepanovs-method-and-multiplicity.md#dpst-unramified-rank-bound) proves the unramified rank bound and traces its crystalline consumer.
 - [§6.4.25 From full-rank periods to a comparison isomorphism](06-stepanovs-method-and-multiplicity.md#period-ring-full-rank-surjectivity) uses the determinant's stable line to invert the period matrix over its coefficient ring.
@@ -9,5 +9,6 @@
 - [§6.4.27 Potentially crystalline modules after finite restriction](06-stepanovs-method-and-multiplicity.md#potentially-crystalline-restriction) identifies the packaged potentially crystalline module with the crystalline module of the restriction over the larger field and fixes its normalisation $[K'_0:\mathbb Q_\ell]$, which differs from $[K':\mathbb Q_\ell]$ for $\mathbb Q_3(\sqrt 3)\subset\mathbb Q_3(\sqrt 3,i)$ although that layer is unramified.
 - [§6.4.28 Crystallinity up a finite extension and the unramified Galois action](06-stepanovs-method-and-multiplicity.md#crystalline-up-and-unramified-action) reads `isCrys_up`, its hypothesis and the archive's supply of it from the regularity of the tied period ring, and the concrete producer of `actQ_Kur`; the module grows by the residue degree, as in $\mathbb Q_3(\sqrt 3)\subset\mathbb Q_3(\sqrt 3,i)$.
 - [§6.4.29 From crystalline to semistable on the same local model](06-stepanovs-method-and-multiplicity.md#crystalline-to-semistable) proves the monodromy-kernel constant inclusion and the finite-dimensional bound $\dim_L D_{\mathrm{st}}\le [K_0:\mathbb Q_\ell]\dim_L V$, deduces semistability and vanishing monodromy from crystallinity over the same field and model, traces `FontaineBcris.tensorInj` and `FontaineBcris.regular` into `stRegular`, and reuses the witness in `isSstAt_of_isCrysAt`.
+- [§6.4.30 Galois-equivariant ratios in B_cris and descent to K_0](06-stepanovs-method-and-multiplicity.md#crystalline-ratio-descent) derives the de Rham dimension bound from fixed-vector independence and uses the crystalline integer-valuation test to descend fixed ratios to the unramified field.
 
 [Chapter 6, P7](./06-stepanovs-method-and-multiplicity.md) · [Proof map](../notes/proof-map.md#chapter-6-period-comparison)
