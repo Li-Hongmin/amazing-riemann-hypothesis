@@ -27,6 +27,8 @@ a weakened variant of the one whose name appears in the published-theorem files.
 Within the Rallis case study, [§19.6.3](#1963-unfolding-the-doubling-basic-identity) proves the convergent doubling identity from the section and cusp-form inputs.
 
 
+[§19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) assembles the Fock Siegel–Weil formula over both rank ranges.
+
 ## 19.0 How the main path reaches the literature layer
 
 **Motivation.** Chapters 11–13 reached the literature layer from below, through `VWin` and the
@@ -4259,6 +4261,364 @@ The new reading is author-level local R3. The independent review of
 expanded proof and fresh Lean kernel replay are [Open].
 [Source record](../sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
 
+### 19.6.4 Two ranges for the Fock Siegel–Weil formula
+
+**Motivation.** A doubled Fock vector gives a theta kernel and a Siegel
+section. The comparison needs two conclusions: the theta slice is
+absolutely integrable, and its quotient average is the holomorphic
+Eisenstein value at the distinguished parameter. These are separate
+assertions. The theta integral is controlled by the Witt index. Direct
+summation of the flat Eisenstein family near the distinguished
+parameter requires a strict inequality involving the two ranks.
+
+**Example 1 (large range).** Write $n=\operatorname{rank}A$,
+$m=\operatorname{rank}B$, and $r=w(B)$ for the rational Witt index.
+For the rank and Witt calculations, work over $mathbb Q(i)$ with
+complex conjugation. Let $A$ have Gram matrix $I_2$, and take
+$B$ with Gram matrix $Hoplus Hoplus [1]$, where
+$H=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The first basis vector
+of each plane gives a two-dimensional totally isotropic subspace.
+For every totally isotropic subspace $W$ of a nondegenerate
+five-dimensional space, $Wsubseteq W^perp$ implies
+$2dim Wle5$. Thus $(n,m,r)=(2,5,2)$. The theta margin is
+$m-n-r=5-2-2=1$. Also $m-2n=1$, so $s_0=(5-2)/2=3/2$ lies
+$1/2$ to the right of $n/2=1$. The Weil branch evaluates there by
+absolute summation. [Expository]
+
+**Example 2 (small range).** Take Gram matrices $I_3$ and $Hoplus I_3$.
+The first basis vector of $H$ is isotropic. Over $mathbb C$, the vectors
+$(1,1)$ and $(1,-1)$ diagonalize $H$ with Gram entries $2$ and $-2$.
+Together with the three positive lines this gives signature $(4,1)$.
+Projection to the single negative coordinate is injective on any
+totally isotropic subspace, since its kernel is positive definite.
+Scalar extension preserves dimension, so $r=1$ already over
+$mathbb Q(i)$. Here $m-n-r=5-3-1=1$, but $m-2n=-1$.
+Thus $s_0=1$ lies $1/2$ to the left of $n/2=3/2$.
+The theta condition still holds. Ichino's input gives the value
+at $s_0$. The Eisenstein summation argument applies to the
+family on $\Re s>3/2$. [Expository]
+
+**Boundary comparison.** With $(n,m)=(2,4)$ we have $s_0=1=n/2$.
+One hyperbolic plane and two positive lines give $r=1$ and
+$2+1<4$. Two hyperbolic planes give $r=2$ and $2+2=4$.
+The theta margins are $1$ and $0$, while the Eisenstein margin is
+$0$ for both. The first datum enters the Ichino branch. Deleting
+the Witt premise would admit the second datum, where Ichino's
+strict inequality fails and the large-range analytic-value call still
+requires a positive margin. The comparison tests applicability of the
+proof. At the same
+ranks an anisotropic target has $r=0$, and $n+r<m$ follows
+from $n<m$. [Expository]
+
+**Definitions and fixed data.** Fix a host $D$ and Hermitian spaces
+$A,B$ over its CM field $E$ with $1\le n<m$. The doubled source is
+$A^\square=A\oplus(-A)$, of rank $2n$. Its Siegel parabolic is $P$.
+Set $G=U(A^\square)(\mathbb A)$ and let $X_B$ denote the left quotient
+of $U(B)(\mathbb A)$ by $U(B)(F)$. The archive uses the following data
+throughout the proof.
+
+| Field | Meaning and identity across the two calls |
+|---|---|
+| $D,A,B,\psi$ | The same host, spaces and additive character. The doubled space is built from this $A$ in both branches. |
+| $\chi_B,\omega$ | The same target splitting character $\chi_B:\mathbb A_E^\times\to\mathbb S^1$ and doubled Weil action. The datum has splitting characters $(1,\chi_B)$ in the order $(A^\square,B)$ and satisfies `IsWeilDatumO` for $\psi$. This carries the standard additive character, both Hecke and restriction conditions, and the action laws. |
+| $u,K$ | The same adelic matrix $u$ satisfying `IsMaj A u`, and $K=\mathrm{Khat}(A,u)$. The archive calls the matrix `a`. |
+| $\theta,J_S,J_B$ | The same admissible infinite-place family and Cartan involutions for $A^\square$ and $B$. At each infinite place the matrix of every $k\in K$ commutes with the source involution in the chosen coordinates. |
+| $\phi$ | The same vector on the doubled Weil space satisfying `IsFockVec` for these data. Its first field is `IsThetaFunO`. The second supplies a uniform length at which every word of the indicated annihilation operators kills $\phi$. |
+| $\nu,\mathcal F$ | The same additive Haar measure and fundamental domain for the rational lattice `ratL B A` in `WO A B`. The condition `IsCovolOne` gives $\nu(\mathcal F)=1$. These data are used for evaluating the section. |
+| $m_H,dq$ | The same Haar measure $m_H$ on $U(B)(\mathbb A)$ and its induced quotient measure $dq=\mathrm{autMeasure}(B,m_H)$ on $X_B$. These data are used for integrating the theta slice. |
+
+At $g\in G$, write $\Theta_\phi(g,q)$ for the descent of
+$h\mapsto(\omega(g,h)\phi)(0)$, the archive's `thetaKO`. The rational
+invariance follows from the automorphy field of the Weil datum applied
+to $\omega(g,h)\phi$, which is again a theta function. Its target quotient average is
+`ThetaMean.thetaMean`, which in the usual finite positive volume
+notation reads
+$$
+T(g)=\frac{1}{V_B}\int_{X_B}\Theta_\phi(g,q)\,dq,
+\qquad V_B=\int_{X_B}1\,dq.
+$$
+The archive uses the measure-theoretic average directly. A positive
+rescaling of $m_H$ scales the integral and volume by the same factor.
+Covolume one on $\mathcal F$ belongs to the additive evaluation and
+gives no prescription for $V_B$.
+
+Let $L(y)=(y,-y)$ in the doubled coordinates. Define the base section
+and flat family by
+$$
+S(g)=\int_{\mathcal F}(\omega(g,1)\phi)(L(y))\,d\nu(y),
+\qquad
+S_s(g)=S(g)H_u(g)^{s-s_0},
+\qquad s_0=\frac{m-n}{2}.
+$$
+Here $H_u$ is the positive Iwasawa height `hgt A u` on the
+doubled group, given by the Levi absolute value in the archive.
+It equals $1$ on $K$, and $S_{s_0}=S$. We use the previously read
+identities `lagr_eq_lagr` and `swSection_eq_swSec` for the two
+coordinate presentations of $L$ and $S$. The latter identifies
+Weil's section with the base section of this flat family, using
+the very same $\omega,\nu,\mathcal F,\phi$.
+
+For a section $F_0$ invariant under $P(F)$, write $E(F_0)(g)$
+for the coset sum with summands $F_0(\gamma g)$ over the rational
+left cosets of $P(F)$ in $U(A^\square)(F)$. The archive writes
+`Eis.eis A F₀`. The assertion
+`EisValueAt A (flat A u S s₀) s₀ T` includes rational parabolic
+invariance and coset convergence at every point of $\Re s>n/2$,
+and, for every $g$, a meromorphic extension on a right domain
+containing $s_0$ that is holomorphic at $s_0$ with value $T(g)$.
+Thus `EisValueAt` contains a condition on the whole right-half-plane
+family as well as one at $s_0$.
+[Source record](../sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
+
+**Lemma (the character of the induced section).** If $\chi$ is a
+circle-valued Hecke character, so is its pointwise inverse.
+Indeed inversion on the circle is continuous and the inverse
+of the value $1$ on each rational unit is $1$. This checks
+both clauses of `IsHeckeChar`. In particular the target Hecke
+field `hecT` of the fixed Weil datum supplies the hypothesis for
+$\mu=\chi_B^{-1}$.
+
+The section membership used below is $S\in I_{u}(\mu,s_0)$,
+where $I_u$ denotes `degPS`. Membership includes continuity, right
+$K$-finiteness and the left law
+$$
+S(pg)=\mu(a_P(p))\,|a_P(p)|^{s_0+n/2}\,S(g)
+\qquad (p\in P).
+$$
+Here $a_P$ is the archive's parabolic determinant map and the
+absolute value is the one used in its height. The exponent at
+$s_0$ is $m/2$. The inverse character occurs in this transformation law. The theta
+slice still uses the original Weil datum.
+The membership producer takes the Weil representation input and
+the given covolume-one integral, theta-function field and $K$-finite
+vector. At its last step the right translate $S(gk)$ is the
+evaluation section for $\omega(k,1)\phi$. Evaluation is linear
+on the span of these vectors because the translates are integrable
+on $\mathcal F$. Its image is finite-dimensional, which supplies
+right $K$-finiteness of $S$. The transformation law and continuity
+are the other two named suppliers to that producer.
+[Source record](../sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
+
+**Theorem 19.6.4 (conditional Fock Siegel–Weil formula).** Assume
+the three archive propositions `WeilRepresentationUnitaryPair`,
+`WeilSiegelFormulaUnitary` and `SiegelWeilUnitaryConvergent`.
+For every fixed datum as above satisfying
+$$
+r=0\quad\text{or}\quad n+r<m,
+$$
+each $\Theta_\phi(g,\cdot)$ is integrable for $dq$, and
+the flat family $S_s$ has `EisValueAt` at $s_0$ with value $T$.
+These are the two conclusions of `SiegelWeilFock D`. The archive
+assembles them in `siegelWeilAll_of_hypotheses`.
+
+**Proof.** First take the theta-function field of the Fock
+hypothesis. The compact-Fock supplier applies to this doubled
+action, the compact subgroup $K$, the specified infinite-place
+family, the two Cartan involutions and the commutation hypothesis.
+It gives `IsKFinVec` for the same $\phi$. The Iwasawa supplier
+applies to $A$, its self-dual frame lattice and the given majorant
+$u$. For this frame lattice the resulting compact subgroup is
+$K$. Thus the section, the spherical majorant and both range calls
+use one Iwasawa datum. Finally `wittIdx_eq_wittIndex` identifies
+the Witt index in the two Published signatures with $r$.
+
+| Rank condition | Required theta condition in the call | How the two output fields are obtained |
+|---|---|---|
+| $n<m\le 2n$ | $n+r<m$ | Ichino gives slice integrability and the holomorphic value of $S_s$ at $s_0$. |
+| $2n<m$ | $r=0$ or $n+r<m$ | Weil gives slice integrability and the coset sum of $S$ at $s_0$. Induction and strict half-plane convergence identify the holomorphic value. |
+| Common output | Same $\Theta_\phi$, $dq$ and $T$ | Same base section $S$, flat family $S_s$, and point $s_0$. |
+
+The two paths meet at the same family and average.
+
+$$
+\begin{array}{ccc}
+ & (D,A,B,\psi,\chi_B,\omega,\phi,u,\nu,\mathcal F,m_H) & \\
+ \swarrow\ m\le2n & & m>2n\ \searrow \\
+ \text{Ichino value for }S_s & &
+ \text{Weil sum for }S\text{ and holomorphy for }S_s \\
+ \searrow & & \swarrow \\
+ & \displaystyle\bigl(\forall g,\ \Theta_\phi(g,\cdot)\in L^1(dq)\bigr),
+ \qquad \operatorname{HolVal}_{s_0} E(S_s)=T. &
+\end{array}
+$$
+
+**Small range.** If $m\le2n$, the Witt disjunction supplies
+$n+r<m$ in both cases. When $r=0$, it reduces to the given
+$n<m$. Otherwise the strict inequality is already supplied.
+Apply `SiegelWeilUnitaryConvergent` with $n<m$, $m\le2n$,
+the translated Witt inequality and the Iwasawa witness.
+Its remaining arguments are exactly the fields in the table,
+including the full Fock and Cartan data, $\nu,\mathcal F$ and
+$m_H$. Its return pair already has the indicated section, family,
+parameter and target measure. It includes the entire boundary
+$m=2n$ subject to the same Witt condition.
+
+**Large range.** The other case gives $2n<m$. Apply
+`WeilSiegelFormulaUnitary` with $D,A,B,m_H$, the Haar witness,
+$1\le n$ and the translated Witt disjunction. The first top-level
+conjunct is a seminorm estimate, unused here. In the second
+conjunct, specialize to the given $\psi,\chi_B,\omega,\phi$ and
+the theta-function field. The first returned assertion is
+integrability of the descended theta slice for every $g$ on
+the prescribed $dq$. This supplies the first output even before
+using $2n<m$. Now specialize the second assertion to $2n<m$
+and the given covolume-one data. It gives rational parabolic
+left invariance of the Weil section, absolute coset convergence
+there and the pointwise equality of the coset sum with $T(g)$.
+The production body uses the equality in this last triple.
+
+To obtain the second output, apply the section membership theorem
+to `WeilRepresentationUnitaryPair`, the fixed Weil and theta
+data, the covolume-one evaluation and the $K$-finiteness already
+proved. Use the inverse-character lemma for its character.
+The Iwasawa witness gives the spherical summability input
+`Eis.sphConv` for the same $A,u$. The flat-section theorem
+preserves the induction law with $s$ in place of $s_0$.
+For a rational parabolic element, $a_P(p)$ is a diagonal rational
+idele. Its absolute value is $1$ by the product formula, and
+$\mu(a_P(p))=1$ by the Hecke property. This gives rational
+parabolic invariance.
+For a fixed $g$ and $s$, continuity on the compact set $Kg$
+gives $M_{s,g}=\sup_{k\in K}|S_s(kg)|$. Factor a rational
+representative as $\gamma=pk$. The induced law and unit modulus of
+$\mu$ give
+$$
+|S_s(\gamma g)|\le M_{s,g} H_u(\gamma)^{\Re s+n/2}.
+$$
+The height sum on the right is the spherical sum at the identity. This
+yields absolute coset convergence throughout $\Re s>n/2$. For
+holomorphy, each summand is a fixed coefficient times
+$H_u(\gamma g)^{s-s_0}$. On a compact parameter set in the half-plane,
+use real endpoints $\sigma_-,\sigma_+$ in that half-plane. For
+heights at most $1$ the smaller exponent dominates, and for heights
+at least $1$ the larger exponent dominates. The two absolute sums
+at these endpoints give a summable majorant. Thus the series is
+holomorphic there. These convergence and analyticity steps feed
+`SphConv.eisValueAt_flat`.
+
+The strict numerical premise of that theorem is
+$$
+\Re s_0-\frac n2=\frac{m-2n}{2}>0.
+$$
+It follows by casting $2n<m$ to the reals and rearranging.
+Therefore the holomorphic value at $s_0$ is $E(S_{s_0})=E(S)$.
+For each $g$ use `swSection_eq_swSec` to rewrite the section
+in $E(S)(g)$ as Weil's section. The equality just obtained from
+Weil then reads $E(S)(g)=T(g)$, with the same quotient measure.
+Function extensionality gives $E(S)=T$. Substitution into the
+value assertion finishes the large range. The two rank cases
+are exhaustive, so the pair of conclusions holds for every
+allowed datum. $\square$
+[Source record](../sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
+
+**Worked normalization model.** This finite-coset model illustrates
+the section law, flat specialization and two measure roles with
+explicit data. Use the large-range numbers $n=2,m=5$ and
+$G_{\mathrm{toy}}=\mathbb R_{>0}\times C_4\times C_2$, with
+coordinates $(t,j,k)$ and cyclic groups written additively. Use
+the first two factors as the parabolic and the last factor as
+$K$. The toy rational subgroup is the last factor, so the
+rational parabolic is trivial and the coset sum has two terms.
+Take $\chi(j)=i^j$ and $\mu(j)=i^{-j}$. Use an additive
+fundamental interval $0\le y<1$ with Lebesgue measure and
+evaluation along $(y,-y)$. For the compact and target labels
+$k,h\in C_2$, fix the vector of functions
+$$
+f_{k,h}(x,z)=d_{k,h}\bigl(1+\sin(2\pi x)\bigr),
+\qquad
+(d_{k,h})=
+\begin{pmatrix}4+2i&0\\0&6-4i\end{pmatrix}.
+$$
+In this model evaluate the section by integrating each row along
+$(y,-y)$ and taking its mean over the two column labels. The
+compact generator translates the row label. The first two
+factors act by the scalar $i^{-j}t^{5/2}$. This defines an
+action on the two-dimensional span of the row translates.
+As the integral of the sine is zero, the base section is
+$$
+S(t,j,k)=i^{-j}t^{5/2}c_k,\qquad
+c_0=2+i,\quad c_1=3-2i.
+$$
+It obeys the parabolic law by multiplication of the scalar
+factors. Its flat family is $S_s(t,j,k)=i^{-j}t^{s+1}c_k$.
+Every coset sum in the model is entire in $s$. At $t=4$, $j=1$
+the base-point coset sum is
+$$
+(-i)\,4^{5/2}(c_0+c_1)=32(-1-5i)=-32-160i.
+$$
+At $s=2$ the same sum doubles, since $4^{2-3/2}=2$.
+Replacing $\mu(1)=-i$ with $\chi(1)=i$ reverses the sign.
+
+On the target side take the toy kernel at each label $h$ to be
+$i^{-j}t^{5/2}\sum_k f_{k,h}(0,0)$, using the same matrix.
+Equip the target group $C_2$ with Haar mass $2$ per point and
+use the quotient by the trivial subgroup. At the identity of
+the source group the integral is
+$2(4+2i)+2(6-4i)=20-4i$. Dividing by volume $4$ gives
+$5-i=c_0+c_1$. Both sides carry the same scalar at general
+$(t,j,k)$, so the equality also gives $-32-160i$ at the source
+point above. With Haar mass $3$ per point the integral is
+$30-6i$ and the volume is $6$, yielding the same mean. The
+additive section integral keeps its mass-one interval.
+If the division by target volume is dropped at mass $2$,
+the right side at the identity is $20-4i$. If the additive
+interval is instead assigned total mass $2$, the left side
+doubles. These calculations check the two normalization operations independently.
+The finite coset set models the algebra of the section and average. [Expository]
+
+**Remark (the boundary and the consumers).** Holomorphic
+continuation is in $s$ for a fixed flat family. Changing $m$ to
+move $s_0$ changes the underlying theta and Weil data. Even at
+fixed $m=2n$, continuation of the Eisenstein family by itself
+would still require a proof of regularity at $s_0$ and of
+identification with the theta average. The large-range proof
+establishes neither at that boundary. Ichino's input supplies
+both there under the original theta hypothesis.
+
+In the archive `globalForm_of_siegelWeil` passes the resulting
+`SiegelWeilFock D` to `global_form_frame_lattice` and transfers the
+frame-lattice result to a self-dual lattice. The frame-lattice proof
+uses the value field on the doubled mixed vector
+$\delta(\Phi_1,\Phi_2)$. It passes the same value at $s_0$ to
+`doubling_zeta_value_at_eisenstein_holomorphic_point`, with the inverse
+character and the source cusp forms. The latter uses a source Haar
+measure distinct in role from $m_H$. For
+the diagonal vector $\delta(\Phi,\Phi)$,
+`normSq_theta_modGrowth` uses both fields with the same target
+Haar measure to obtain slice $L^2$ and the growth input for
+seesaw. In these calls $m=n+t$ and $t>0$, so $r<t$ implies
+$n+r<m$. The low-weight large-rank route of
+[§19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range)
+uses the separate Weil-range supplier. The growth and unfolding
+arguments are explained in
+[§19.6.2](#1962-square-integrability-and-moderate-growth-of-theta-slices)
+and [§19.6.3](#1963-unfolding-the-doubling-basic-identity).
+
+**Sources and scope.** Weil's Proposition 8, pp. 75–76, and
+Theorem 5, pp. 76–77, give the classical convergence test and
+the identity in the larger range with a mass-one target measure.
+Li v2, §2.3, pp. 4–5, gives the unitary parameter conventions
+and credits Ichino's Theorem 1.1 for $n<m\le 2n$. The reference to
+Ichino's theorem follows Li's published-result attribution. For
+$m>n$, Li's Theorem 2.3.1 gives the factor $1/2$ with Tamagawa measure.
+Gan–Qiu–Takeda v3, §2.5, pp. 10–11, gives unitary Tamagawa
+volume $2$ and §3.1, p. 14, uses the quotient average.
+In this comparison $n$ is the parabolic block size of the
+doubled source, and $m$ is the target rank.
+[Paper] [Weil 1965](https://doi.org/10.1007/BF02391774) · [Ichino 2007](https://doi.org/10.1007/s00209-006-0045-8) · [Li v2](https://arxiv.org/pdf/2402.12159v2) · [Gan–Qiu–Takeda v3](https://arxiv.org/pdf/1207.4709v3)
+
+The two published formulae and the Weil representation
+proposition are hypotheses of the conditional theorem. The
+reading of the assembly and its local steps is author-level R3
+[Lean, read] in A2 SHA-256
+`9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`,
+with Lean `v4.33.1` and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`. The compact-Fock
+and self-dual-lattice Iwasawa supplies and deeper analytic
+lemmas enter at their cited interfaces. Independent review of
+this section and Lean kernel replay are [Open].
+[Declaration and reading record](../sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
+
 ## 19.7 Status of the open items
 
 | Section | Earlier [Open] item | Status now |
@@ -4293,6 +4653,7 @@ expanded proof and fresh Lean kernel replay are [Open].
 | [19.6](#from-a-pairing-of-theta-lifts-to-a-nonvanishing-test) | Second-term identity and Rallis field reader | Second-term identity stays [Open] (not stated by the inputs traced here). In §19.6, `seesaw_fubini`, `abstract_fubini_two_lifts`, `convergent_both_orientations` and `innerProductFormulaC_of_convergent` (consuming `SphericalVolumeLift.Convergent D` on $b=a+t>2a$) are [Lean, read] within the scope of the distinct-source review. Growth, height-integrability and adelic-integration suppliers remain [Lean], while the orientation and convergent analytic suppliers are read in [§19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range). Whole-bundle forwarding in the two Lemma 19.8 assembly bodies is [Lean, read]; global absence of a field reader in the export is an unverified author calculation and stays [Open] |
 | [19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range) | Orientation and convergent analytic supply for the low-weight consumer | `thetaKernelPair_flip_conjugate`, `exists_adelicMajorantFrame_for_cartanInvolutions`, `unitary_theta_innerProduct_formula_convergent_range` ($s_0=(b-a)/2=t/2>a/2$) and `convergentInnerProduct_conjugateOrientation_weil` are [Lean, read] at author-level local R3. Their deeper `*Statement.lean`, adjoint-law and Weil-existence suppliers remain [Lean] at interface level. The scoped distinct-source review is complete. Lean kernel replay remains [Open] |
 | [19.6.2](#1962-square-integrability-and-moderate-growth-of-theta-slices) | Target-slice $L^2$ and diagonal Petersson growth | Both production bodies are [Lean, read] at author-level local R3 with the two named analytic inputs. Independent review remains [Open] |
+| [19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) | Both ranges of the Fock Siegel–Weil formula | Author-level local R3 [Lean, read] for the range assembly, with the three named Published hypotheses. Independent review and kernel replay [Open]. |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in
 Sections 19.4 and 19.6 adds a case to the polarity table of Section 18.1.2: a literature slot

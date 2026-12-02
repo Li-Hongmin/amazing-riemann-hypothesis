@@ -2905,3 +2905,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad.** The cited texts provide the classical divided-power completion and crystalline logarithm. [Original publications](sources/SOURCES.md#integral-crystalline-logarithm-source)
 - **Mathlib contributors.** The pinned library supplies prime-power factorization, factorial and Bell identities, the adic completion and Jacobson lemmas, and the theta and tilt identities. The source register identifies the credited files and declarations. [Pinned Mathlib sources](sources/SOURCES.md#integral-crystalline-logarithm-source)
 - **Hongmin Li with AI assistance.** The book provides the English proof, denominator and convergence budget, exact calculations in two formal DVRs, two hypothesis tests, and the link back to the existing fitted core. This is an author-level source reading. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#integral-crystalline-logarithm)
+
+### Chapter 19 §19.6.4, the two Fock Siegel–Weil ranges
+
+- **André Weil and Atsushi Ichino.** The published larger- and smaller-range formulae, respectively. Chao Li and Gan–Qiu–Takeda supply the unitary parameter and measure references. [Literature record](sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
+- **Levent Alpöge with Claude.** The fixed A2 hypotheses, the conditional production body and its callers. Mathlib and its contributors supply the underlying complex analysis, measure and algebra infrastructure. [Declaration record](sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
+- **Hongmin Li with Codex.** The English conditional proof, the field correspondence, the rank calculations and the finite normalization model. [§19.6.4](chapters/19-published-layer-case-studies-ii.md#1964-two-ranges-for-the-fock-siegelweil-formula)

@@ -11028,3 +11028,74 @@ File-header credits below refer to the pinned sources. The source equations and 
 **Classical parallels [Paper].** Fontaine, *Le corps des périodes p-adiques*, *Astérisque* 223 (1994), Exposé II, §1.5.4 p. 72, §§2.3.3–2.3.4 pp. 78–79, §4.1.2 p. 83. Brinon–Conrad, *CMI Summer School Notes on p-adic Hodge Theory*, Stanford-hosted preliminary version, Proposition 9.1.3 p. 130, especially (9.1.3). PDFs refetched on 2026-12-02, SHA-256 respectively `74b6bfbaa3a5b5a1eb1f1cd33b0e49aaffa5bde1b8761a91f7cb51a550e9a46e` and `f27d508bc64b3c9e2e9de5041429b2cb6a909b2cd72ff8096c20493f27b5a187`. These sources give the crystalline logarithm and divided-power precedent. The particular coefficient bound and common unit argument are explained from the A2 bodies above. [Fontaine](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad](https://math.stanford.edu/~conrad/papers/notes.pdf)
 
 **Evidence.** The displayed proofs and exact toy-model calculations belong to this reading and exposition. The two formal DVR models and two failure cases are [Expository]. The run's arithmetic certificate checks finite residues and source provenance. The local R3 scope records author-level proof-body reading. Independent review of this package, compiled `Main` reachability and kernel replay are [Open].
+
+### Chapter 19, two ranges for the Fock Siegel–Weil formula
+
+Archive A2 tar SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. A2 is Levent Alpöge's archive with Claude. Paths start at `lean/src/Development/AbelianVarietyTheory/` unless shown with a `lean/src/` prefix.
+
+| Declaration | Fixed file and lines | Role and reading scope |
+| --- | --- | --- |
+|  `GlobalTheory.Core.Rk.IP.isHeckeCharacter_inv_of_isHeckeCharacter` | `Proofs/DecoratedLatticeProofs/SiegelWeilFockDoubledPairOfWeilAndIchino.lean:39–43` | [Lean, read] Pointwise inversion preserves continuity and rational triviality. |
+|  `GlobalTheory.Core.Rk.IP.siegelWeilAll_of_hypotheses` | `Proofs/DecoratedLatticeProofs/SiegelWeilFockDoubledPairOfWeilAndIchino.lean:49–57,58–63,64–70,71–84` | [Lean, read] Common inputs, Witt translation, Ichino call, Weil integrability and coset sum, analytic value and extensional substitution. |
+|  `lagr_eq_lagr`, `swSection_eq_swSec` | `Proofs/DecoratedLatticeProofs/SiegelWeilFockDoubledPairOfWeilAndIchino.lean:24–37` | [Lean, read] Inherited from §19.6.2. The equations identify the two evaluations for identical inputs. |
+|  `GlobalTheory.T.siegelWeil_fockDoubledPair_of_weil_and_ichino` | `Proofs/DecoratedLatticeProofs/SiegelWeilFockDoubledPairOfWeilAndIchinoStatement.lean:19–20` | [Lean, read] Public forwarder. |
+|  `SiegelWeilFock` | `Definitions/LatticeFrames/SiegelWeilFock.lean:16–29` | Definition read. Quantified fields and exact output pair. |
+|  `WeilRepresentationUnitaryPair` | `PublishedTheorems/AutomorphicForms₂/WeilRepresentationUnitaryPair.lean:12–15` | Named Published hypothesis. Existence of Weil data under the listed character conditions. |
+|  `WeilSiegelFormulaUnitary` | `PublishedTheorems/TwistedTraceFormula/WeilSiegelFormulaUnitary.lean:40–48,56–69` | Named Published hypothesis. The top-level seminorm is discarded. Integrability uses the Witt disjunction, while the pointwise coset identity also uses the strict rank and covolume conditions. |
+|  `leftInv_thetaKO` | `PublishedTheorems/TwistedTraceFormula/WeilSiegelFormulaUnitary.lean:87–92` | [Lean, read] Automorphy at zero after translating the theta function. |
+|  `SiegelWeilUnitaryConvergent` | `PublishedTheorems/SiegelWeil₂/SiegelWeilUnitaryConvergent.lean:18–32` | Named Published hypothesis. Small range, Fock and Iwasawa fields, and the exact output pair. |
+|  `IsHeckeChar` | `lean/src/Formalism/LocalToGlobal/BesselHermitianTheta/DefsReal.lean:75–76` | Definition read. Continuity and triviality on diagonal rational units. |
+|  `IsWeilDatumO`, `thetaKO`, `IsCovolOne` | `lean/src/Formalism/LocalToGlobal/IndefiniteReal/LocalNewformFunction.lean:51–79,209–210` | Definitions read. Weil datum fields and evaluation at zero. Additive Haar measure, fundamental domain and unit mass. |
+|  `IsFockVec` | `BlockTheory/TwistedDiscreteSeries/SphericalVolumeLift.lean:31–33` | Definition read. Theta-function field and uniform annihilation length. |
+|  `delta`, `lagr`, `evZero`, `swSec`, `sZero`, `IsKFinVec` | `BlockTheory/TwistedDiscreteSeries/SphericalZero.lean:19–42` | Definitions read. Mixed vector, section and compact orbit span. |
+|  `ThetaMean.thetaMean` | `PublishedTheorems/TwistedTraceFormula/SiegelWeilAnisotropicUnitary.lean:19–21` | Definition read. The mean uses the induced target quotient measure. |
+|  `autMeasure` | `Definitions/Foundations/AestronglyMeasurableQuotMeasureIffLift.lean:650–650` | Definition read. The Haar-induced quotient measure. |
+|  `RallisIP.wittIdx_eq_wittIndex` | `PublishedTheorems/TwistedTraceFormula/LowerLiftsZeroOfWittIdxEqZero.lean:67–73` | [Lean, read] Same dimensions in the defining suprema by the perpendicular membership criterion. |
+|  `GlobalTheory.T.fock_vector_finite_under_compact_commuting_cartan` | `Proofs/DecoratedLatticeProofs/FockVectorFiniteUnderCompactCommutingCartanStatement.lean:14–15` | [Lean] Interface. Full Fock and Cartan data and compactness give finite-dimensional compact orbit span. |
+|  `GlobalTheory.T.adelicIwasawa_doubledGroup_selfDualLattice` | `Proofs/DecoratedLatticeProofs/AdelicIwasawaDoubledGroupSelfDualLatticeStatement.lean:14–15` | [Lean] Interface. Self-dual lattice and majorant give Iwasawa for the resulting compact subgroup. |
+|  `WeilAtPlace.isSelfDualC_frameLat` | `Proofs/TwistedOperators/WeilDatumAtPlaceEqLatticeIntertwinerMulDetChar.lean:33–37` | [Lean, read] Compares the frame and place-model lattices. The place-model self-duality theorem is a named interface. |
+|  `GlobalTheory.T.doublingSiegelWeilSection_mem_degeneratePrincipalSeries` | `Proofs/DecoratedLatticeProofs/DoublingSiegelWeilSectionMemDegeneratePrincipalSStatement.lean:15–16` | [Lean, read] Forwarder for membership with inverse character. |
+|  `SwSecMem.intSub`, `swLin`, `swSec_mul`, `swSec_mem_degPS` | `Proofs/DecoratedLatticeProofs/DoublingSiegelWeilSectionMemDegeneratePrincipalS.lean:22–49,51–64` | [Lean, read] Evaluation is linear on integrable vectors. Right translates land in the linear image of the finite compact orbit span. |
+|  `GlobalTheory.T.siegelWeilSection_integrable_and_continuous` | `Proofs/DecoratedLatticeProofs/SiegelWeilSectionIntegrableAndContinuousStatement.lean:14–15` | [Lean] Interface. Integrability on the additive domain and continuity of the section. |
+|  `GlobalTheory.T.siegelWeilSection_degeneratePrincipalSeries_law` | `Proofs/DecoratedLatticeProofs/SiegelWeilSectionDegeneratePrincipalSeriesLawStatement.lean:14–15` | [Lean] Interface. Left transformation law, including the inverse target character. |
+|  `Khat`, `hgt`, `degPS`, `flat`, `hgtH_pos`, `flatH_apply`, `flatH_self`, `isCompact_Khat`, `hgt_mul`, `mem_degPS`, `apply_siegelQ_mul` | `Definitions/Foundations/T2SpaceAdeleRing.lean:37–42,294–310,382–394` | Definitions and local wrappers read. Same frame-lattice height and subgroup, positive powers, base point, sections and rational invariance. |
+|  `HolValueAt`, `IsExtAt`, `IsMerExt` | `Definitions/Foundations/EventuallyEqOfIsPreconnected.lean:214–228` | Definitions read. Extension on a right domain, local holomorphy and specified evaluation. |
+|  `Eis.eis`, `EisConv`, `SphConv`, `IsEisFamily`, `EisValueAt` | `Definitions/Foundations/EisValueAtIffEisPoleLE.lean:19–46` | Definitions read. Coset summability and rational invariance on the right half-plane plus the holomorphic value at the point. |
+|  `Eis.IsEisFamily.eisValueAt`, `IsEisFamily.analyticOnNhd_flat`, `SphConv.isEisFamily`, `flat_mem`, `continuous_flat`, `SphConv.isEisFamily_flat`, `SphConv.eisValueAt_flat` | `Definitions/Foundations/EisValueAtIffEisPoleLE.lean:206–219,223–252,264–282,289–292` | [Lean, read] Transfer spherical summability and flat membership to a family, prove holomorphy there, then specialize. Lower Iwasawa flat-section lemmas enter at their interfaces. |
+|  `rpow_le_add`, `analyticOnNhd_tsum_npow`, `exists_majorant`, `cosetConv_of_spherical` | `Definitions/Foundations/AnalyticOnNhdTsumNpow.lean:107–125,129–153` | [Lean, read] Two real endpoint bounds and positive powers. Factor rational representatives and bound the section on a compact translated set. |
+|  `Eis.sphConv` | `Proofs/FoundationProofs/DetGramSmul.lean:289–299` | [Lean, read] Converts the rank bound and rational coset representatives into an invocation of spherical height summability. Conv.summable_hgt is consumed at its interface. |
+|  `globalForm_of_siegelWeil` | `Proofs/DecoratedLatticeProofs/GlobalFormOfSiegelWeil.lean:28–34` | [Lean, read] Produces this Fock field, consumes it for the frame lattice, and transfers to the given self-dual lattice. |
+|  `GlobalTheory.T.global_form_frame_lattice` | `Proofs/DecoratedLatticeProofs/GlobalFormFrameLatticeStatement.lean:18–19` | [Lean, read] Public forwarder. |
+|  `globalFormAt_frameLat` | `Proofs/DecoratedLatticeProofs/GlobalFormFrameLattice.lean:33–60,100–104,106–114` | [Lean, read] Mixed vector consumes the holomorphic value and passes it to the zeta evaluation. Diagonal call forwards the same Fock field to the theta-norm consumer. |
+|  `normSq_theta_modGrowth` | `Proofs/DecoratedLatticeProofs/ThetaLiftWittIndexVanishing.lean:27–55,64–129` | [Lean, read] Consumer slices. The diagonal vector uses integrability for target L² and the value for growth. The continuation and growth mechanics are inherited. |
+
+The local assembly is author-level R3. The inherited coordinate equalities
+are used as equations. §19.6.1 has a scoped distinct-source review.
+The latest §19.6.2 review is same-source preliminary. §19.6.3's
+acceptance-script repair has a separate queued review. Independent
+review of §19.6.4 and Lean kernel replay remain [Open]. The examples
+are [Expository].
+
+**Published references.** André Weil, *Sur la formule de Siegel dans la théorie
+des groupes classiques*, Acta Math. 113 (1965), 1–87, Proposition 8,
+pp. 75–76, and Theorem 5, pp. 76–77. In the commutative unitary
+case the type (I) parameter is $e=1/2$, giving $m-r>n$ in the
+strict convergence condition and $m>2n$ for the larger-range
+identity. The formula uses quotient mass one.
+[Weil 1965](https://doi.org/10.1007/BF02391774)
+
+**Published references for the small range and the measure comparison.**
+Atsushi Ichino, *On the Siegel–Weil formula for unitary groups*,
+Math. Z. 255 (2007), 721–729, Theorem 1.1, as cited in Chao Li,
+*Geometric and Arithmetic Theta Correspondences*, arXiv:2402.12159v2,
+§2.3, pp. 4–5, Theorem 2.3.1 and the paragraph after it. The article's
+metadata were checked directly. Li gives the modern unitary parameter
+and rank comparison, including the factor $1/2$ for $m>n$ with
+Tamagawa measure. Gan–Qiu–Takeda, arXiv:1207.4709v3, §2.5,
+pp. 10–11, and §3.1, p. 14, give unitary volume $2$ and the
+mass-one quotient average. These page checks support the range and
+measure comparison. The exact A2 formulation, with its oscillator
+model, section integral and Fock predicate, enters through the named
+Published signatures above. [Ichino](https://doi.org/10.1007/s00209-006-0045-8) ·
+[Li v2](https://arxiv.org/pdf/2402.12159v2) ·
+[Gan–Qiu–Takeda v3](https://arxiv.org/pdf/1207.4709v3)
