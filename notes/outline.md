@@ -167,6 +167,8 @@ as Chapter 2 through `chapters/05-the-square-root-barrier-core-gm.md` as Chapter
 cites `sources/SOURCES.md`, Part II, by entry ID.
 
 Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and its named inputs at the stated reading levels. §13.4.9 proves choice invariance on the general linear group using the common splitting layer and the fixed-lift Gram and expansion identities. §13.4.10 proves that the signed candidate is the character of a simple representation: the integral norm-one lattice fact, the identity value by a count over the subspace lattice, and the `FDRep` interface, all on the general linear group as in §13.4.9.
+**Chapter 10, §10.4.12.1.** Rees finite generation bounds the generator degrees of the intersected filtration. The resulting recurrence gives one cutoff for all relation functionals and supplies the stability step used in the GoodO separation argument. [Subsection](../chapters/10-congruence-modules-to-sha.md#artin-rees-uniform-truncation)
+
 **Chapter 10, §§10.4.9–10.4.12.** The last subsection supplies the conditional square presentation, scalar transfer on the same coefficient module, and the determinant-length consumer. See the [reading boundary](../chapters/10-congruence-modules-to-sha.md#10412-a-square-presentation-of-the-global-selmer-functor).
 
 **Chapter 10, §10.4.13.** Two worked Frobenius examples lead to degree-one selection, independent character correction in the two-batch selector, and the conjugacy-invariant Selmer test used when Step adjoins a place. [Subsection](../chapters/10-congruence-modules-to-sha.md#10413-choosing-the-auxiliary-primes-in-a-common-galois-quotient)

@@ -1,5 +1,9 @@
 # Contributions
 
+## Chapter 10 Artin–Rees and relation truncation (2026-12-02)
+
+Andrew Yang is credited in the pinned Mathlib filtration and Rees-algebra files. Levent Alpöge with Claude supplied the A2 relation extension and the open coefficient-ring consumers. The Stacks Project gives the classical homogeneous-generator proof. Hongmin Li with OpenAI Codex supplied the English exposition of the pinned stabilization proof, the two exact calculations, the two hypothesis tests, and the declaration-to-consumer map. [Subsection](chapters/10-congruence-modules-to-sha.md#artin-rees-uniform-truncation) · [Sources](sources/SOURCES.md#chapter-10-artin-rees)
+
 ## Chapter 10 open coefficient rings (2026-12-02)
 
 Levent Alpöge with Claude supplied the A2 four-field production proof and its forwarding interfaces. The pinned Mathlib files credit Kevin Buzzard and Will Sawin for module topology, Jou Glasheen and Kevin Buzzard for properness, Johan Commelin and Robert Y. Lewis for the scalar digit interface, Andrew Yang for the Krull intersection file, and Kenny Lau for the finite-subalgebra integrality file. Andrew V. Sutherland supplies the classical local-field comparison. Hongmin Li with OpenAI Codex contributes the English proof, the base and ramified coordinate calculations, the two controls, and the source-to-consumer reading. LUMI contributors record the wider twist and frame in their own project. [Subsection](chapters/10-congruence-modules-to-sha.md#1047145-open-coefficient-rings-finite-quotients-and-adic-completeness) · [Sources](sources/SOURCES.md#chapter-10-1047145-open-coefficient-rings)

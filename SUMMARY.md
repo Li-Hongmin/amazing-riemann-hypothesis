@@ -67,6 +67,7 @@
 <!-- Chapter 10 includes §10.4.7.14.2 (#1047142-finite-cocycle-sets-and-nonboundary-lifts) on finite cocycle sets and nonboundary lifts. -->
 <!-- Chapter 10 includes §10.4.7.14.3 (#1047143-a-common-uniformizer-bound-for-a-divisible-cocycle) on the common uniformizer bound, linked from §10.4.7.14.2. -->
 <!-- Chapter 10 includes §10.4.7.14.4 (#1047144-how-finite-tate-pairings-detect-nonboundaries-in-a-divisible-target) on finite Tate detection in the divisible target. -->
+<!-- Chapter 10 includes §10.4.12.1 (#artin-rees-uniform-truncation) on Artin–Rees and a common truncation for all relations. -->
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
 <!-- Chapter 11 includes §11.4.3.19 (#114319-cyclic-cup-products-and-the-norm-criterion). -->
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->
