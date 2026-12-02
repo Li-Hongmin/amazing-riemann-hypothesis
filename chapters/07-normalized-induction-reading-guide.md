@@ -23,3 +23,5 @@ The chapter continues with [§7.4.3.17](07-chains-of-theta-lifts.md#74317-separa
 [§7.4.3.26](07-chains-of-theta-lifts.md#74326-how-gaussian-elimination-produces-double-coset-representatives) proves the Borel coverage used by the geometric lemma. The two sorts put its witnesses in the required block parabolic subgroups.
 
 [§7.4.3.27](07-chains-of-theta-lifts.md#74327-why-the-same-matrix-gives-only-one-permutation) proves Borel uniqueness and the quotient bijection, with the direct call that characterizes the Whittaker Borel cell label.
+
+[§7.4.3.28](07-chains-of-theta-lifts.md#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space) proves the finite average on an algebraic representation space and follows it into the single-cell kernel and graded descent.
