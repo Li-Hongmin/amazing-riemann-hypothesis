@@ -131,6 +131,7 @@
 <!-- Chapter 19 includes the §19.6 convergent Rallis pairing and seesaw Fubini subsection (#from-a-pairing-of-theta-lifts-to-a-nonvanishing-test). -->
 <!-- Chapter 19 includes §19.6.1 on conjugate orientations in the absolutely convergent range (#1961-conjugate-orientations-in-the-absolutely-convergent-range). -->
 <!-- Chapter 19 includes §19.6.4 on the two Fock Siegel–Weil ranges (#1964-two-ranges-for-the-fock-siegelweil-formula). -->
+<!-- Chapter 19 includes §19.6.6 on the bound from a bounded zonal function (#1966-how-bounded-zonal-functions-constrain-satake-parameters). -->
 - [19. Published layer case studies II](chapters/19-published-layer-case-studies-ii.md)
 <!-- Chapter 19 includes §19.3.6.1 on quantitative inverse bounds (#19361-quantitative-inverse-bounds-for-real-adelic-charts). -->
 

@@ -28,6 +28,7 @@ Within the Rallis case study, [§19.6.3](#1963-unfolding-the-doubling-basic-iden
 
 
 [§19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) assembles the Fock Siegel–Weil formula over both rank ranges. [§19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) evaluates the inert local integral for the same adelic section and coefficient in the local far-right half-plane.
+[§19.6.6](#1966-how-bounded-zonal-functions-constrain-satake-parameters) derives the Satake bound from boundedness and the inert local integral.
 
 ## 19.0 How the main path reaches the literature layer
 
@@ -4726,7 +4727,140 @@ Here `ParamBoundOn` asserts that at every such place and every certified coeffic
 
 **Literature and scope.** Harris–Kudla–Sweet, *Theta dichotomy for unitary groups*, JAMS 9 (1996), pp. 941–1004, printed p. 970, (6.16), give $b_n(s,\xi)=\prod_{j=0}^{n-1}L(2s+n-j,\xi^\circ\eta_v^j)$, with $\xi^\circ$ the restriction to the base field and $\eta_v$ the quadratic character. Since $\xi^\circ=\eta_v^b$, the $j$th character at this unramified inert place has value $(-1)^{b+j}$ on a base uniformizer, at the same argument $2s+n-j$. This is the factor-by-factor match of HKS's $b_n$ with the archive's $d_v$, also for odd $b$. The identification of the unramified **doubling zeta integral's** denominator with that literature normalization via Lapid–Rallis, *On the local factors of representations of classical groups* (2005), Remark 3, p. 334, remains [Open]. Gan–Qiu–Takeda v3, §11.6, p. 54, cite that page. The internal identity proved above concerns the fixed A2 declarations. [HKS (6.16)](https://doi.org/10.1090/S0894-0347-96-00198-1) · [Lapid–Rallis](https://doi.org/10.1515/9783110892703.309) · [Gan–Qiu–Takeda v3](https://arxiv.org/pdf/1207.4709v3)
 
-The public forwarder is `GlobalTheory.T.unramified_doubling_integral_inert_adelic`. Its result is used beside the split formula in the far-right Euler product (whose interface asks for $\operatorname{Re}s>n+1$). The source ledger records the local `UnramDoublingInert` producer, the parameter-bound supplier and the direct consumers. The conditional argument here is an author-level source reading of fixed A2, with the local chart, length and spherical Hecke inputs at the indicated interfaces. Independent review of this subsection and fixed-version Lean kernel replay remain [Open]. [Source ledger](../sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)
+The public forwarder is `GlobalTheory.T.unramified_doubling_integral_inert_adelic`. Its result is used beside the split formula in the far-right Euler product (whose interface asks for $\operatorname{Re}s>n+1$). The source ledger records the local `UnramDoublingInert` producer, the parameter-bound supplier and the direct consumers. The conditional argument here is an author-level source reading of fixed A2, with the local chart, length and spherical Hecke inputs at the indicated interfaces. The scoped same-source preliminary review accepted the internal A2 chain. Distinct-source review and fixed-version Lean kernel replay remain [Open]. [Source ledger](../sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)
+
+### 19.6.6 How bounded zonal functions constrain Satake parameters
+
+**Motivation.** The local formula in §19.6.5 needs a bound on the Satake parameters of the given matrix coefficient. In the standard inert model the bound comes from comparing two convergence statements. The constant zonal function counts cosets by degree. A single upper bound for the given zonal function $w$ then gives its weighted sum a common disk of absolute convergence. A parameter that is too large, or too small, puts a denominator zero inside that disk. The local integral formula gives the identity that makes such a zero impossible.
+
+**Two hand calculations.** Use the unramified quadratic extension $\mathbb Q_3(i)/\mathbb Q_3$. The polynomial $T^2+1$ is irreducible and separable modulo $3$. The involution preserves the valuation, fixes the uniformizer $3$, and sends $i$ to $-i$, with $-2i$ a unit. The upper residue field has nine elements, so $q=3$. Use the Hermitian anti-identity model and $w(g)=1$ on its unitary group. The A2 declaration `isZonal_one` gives the single coordinate $\alpha=3^{n-1}$ in each of the following ranks. Thus $C=1$ is a uniform bound for the actual function. Here $c=q^{n-1}$, $Y=cX$, $N$ is the numerator and $P$ the denominator of the closed form. The lower bound on the convergence radius is $R=c^{-2}$, and $\delta=(cM)^{-1}$ with $M=1+|\alpha|+|\alpha^{-1}|$ is an initial radius supplied by the proof. The calculations of the series use the local integral input specified below. [Expository] [`GaussianBinomialClosedForm.lean:125–140`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+- **Even dimension $n=2$.** Here $c=3$, $\alpha=3$, $M=13/3$, $\delta=1/13$ and $R=1/9$. The numerator and denominator are
+  $$
+  N(X)=(1-X)(1+3X),\qquad P(X)=(1-9X)(1-X).
+  $$
+  The raw candidate poles are $1/9$ and $1$. The numerator roots are $1$ and $-1/3$. The factor $1-X$ cancels, and the numerator at $X=1/9$ is $(8/9)(4/3)=32/27$. On the open disk the sum is
+  $$
+  \frac{1+3X}{1-9X}=1+\sum_{j\ge1}12\cdot 9^{j-1}X^j.
+  $$
+  For example $x=1/27$ lies in the initial interval, where $Y=1/9$ and the three domain moduli are $1/9,1/3,1/27$. The sum there is $(10/9)/(2/3)=5/3$. The grouped terms at $X=1/9$ are $12/9$ for every $j\ge1$, so the radius is exactly $1/9$ in this model. The bound reads $|3|=3$ and $|1/3|\le3$. The upper-place multiset is $\{3,1/3\}$ and the consumer's bound is $9^{2/2}=9$.
+
+- **Odd dimension $n=3$.** Now $c=9$, $\alpha=9$, $M=91/9$, $\delta=1/91$ and $R=1/81$. The numerator and denominator are
+  $$
+  N(X)=(1-X)(1+3X)(1-9X),\qquad
+  P(X)=(1-81X)(1-X)(1-9X).
+  $$
+  The raw candidate poles are $1/81$, $1$ and $1/9$. The last comes from the extra odd factor $1-Y$. The numerator roots are $1$, $-1/3$ and $1/9$. The two common factors cancel in the quotient near zero. At $X=1/81$ the numerator is $(80/81)(28/27)(8/9)$, which is nonzero. The sum on the open disk is
+  $$
+  \frac{1+3X}{1-81X}=1+\sum_{j\ge1}84\cdot81^{j-1}X^j.
+  $$
+  At $x=1/243$ the domain moduli are $1/27,1/3,1/243$. The sum is $(82/81)/(2/3)=41/27$. At $X=1/81$ the grouped terms are $84/81$ for every $j\ge1$, giving exact radius $1/81$. The bound reads $|9|=9$ and $|1/9|\le9$. The multiset is $\{9,1/9,1\}$, with upper-place bound $9^{3/2}=27$.
+
+For each series expansion, absolute convergence of the constant-function sum at any positive $r<R$ makes each degree fiber finite: every coset in degree $j$ contributes the same positive $r^j$. Grouping the sum by degree therefore gives a power series whose coefficients are the coset counts. Equality near zero and uniqueness of power-series coefficients give the displayed counts by expanding the geometric factor. In particular the first positive-degree counts are $12$ and $84$. The uncancelled poles on $|X|=R$ account for equality in the parameter bound. The proof below gives the absolute convergence used here.
+
+**Definitions and local input.** Fix a complete field $L$ with the archive's multiplicative discrete valuation into $\{0\}\cup\operatorname{Multiplicative}(\mathbb Z)$, a uniformizer $\varpi\in L^\times$, a ring endomorphism $\sigma$ and $q,n\in\mathbb N$. The hypothesis `IsUnramInv` says that $\sigma$ is an involution preserving the valuation, $\sigma(\varpi)=\varpi$, the order of $\varpi$ is $1$, and some integral element differs from its conjugate by a unit. Also $q\ge2$ and the residue field has cardinality $q^2$. Write $G=GU(\sigma,n)$ for the group preserving the Hermitian anti-identity matrix and $K=KU(\sigma,n)$ for its integral subgroup.
+
+For $\alpha=(\alpha_i)_{0\le i<\lfloor n/2\rfloor}$ in $\mathbb C^\times$, `IsZonal` for $w:G\to\mathbb C$ means $K$-bi-invariance, $w(1)=1$, and
+$$
+(h\cdot w)(1)=\operatorname{Sat}_U(h)(\alpha)
+$$
+for every spherical Hecke function $h$, with the action and normalized Satake evaluation of A2. The boundedness hypothesis is $\exists C\in\mathbb R\ \forall g\in G,\ |w(g)|\le C$. In particular $C\ge1$. The actual `TrivialBound` conclusion is
+$$
+(q^2)^{-(n-1)/2}\le|\alpha_i|\le(q^2)^{(n-1)/2}
+\qquad\text{for every }i.
+$$
+When $n\ge2$, positivity and $\alpha_i\ne0$ make this equivalent to $|\alpha_i|,|\alpha_i^{-1}|\le c=q^{n-1}$. The index set is empty for $n=0,1$, so the formal lower and upper bounds demand no comparisons there. [`StatementF.lean:14–27` · `GaussianBinomialClosedForm.lean:31–33` · `TrivialParameterBound.lean:10–11,25–29`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+The proof assumes `UnramDoublingInert`. In its domain clause, for the normalized Haar measure $\mu(K)=1$, an unramified character $\chi:L^\times\to\mathbb C^\times$, a complex $s$ and a spherical section $\Phi$ in the doubled group, put
+$$
+X=\chi(\varpi)q^{-(2s+n)},\qquad Y=\chi(\varpi)q^{-(2s+1)}.
+$$
+Unramified here means trivial on valuation units. The spherical section has value $\chi(a)q^{-2\operatorname{ord}(a)(s+n/2)}$ on a Siegel-parabolic times compact decomposition, with $a$ the Levi determinant. The domain is
+$$
+|Y|<1,\qquad |Y\alpha_i|<1,\qquad |Y/\alpha_i|<1\quad\text{for every }i.
+$$
+In this domain the graph-section integrand $\Phi(\operatorname{io1}(g))w(g)$ is integrable, and its integral is the closed form with numerator
+$$
+N(X)=\prod_{j=0}^{n-1}(1-(-q)^jX)
+$$
+and, when $Y=cX$, denominator
+$$
+P_\alpha(X)=\prod_i(1-cX\alpha_i)(1-cX/\alpha_i)
+\begin{cases}
+1 & n\text{ even},\\
+1-cX & n\text{ odd}.
+\end{cases}
+$$
+The full input also contains the signed-character Euler-factor comparison and a separate integral-equals-one clause for $n\le1$. The bound uses the integrability and closed-form components of the domain clause. It can therefore choose arbitrary nonzero $\chi(\varpi)$, including values of modulus different from one. The earlier section explains the local evaluation and the coset-integral conversion used here. [`GaussianBinomialClosedForm.lean:14–65`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function) · [Local calculation in §19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor)
+
+**Lemma 19.6.6a (one grading for the sections).** For $n\ge1$, the cosets $a=gK$ admit a degree $d(a)\in\mathbb N$ such that each $X\ne0$ can be realized by a spherical section with $Y=cX$ whose graph pullback is right $K$-invariant and has value $X^{d(a)}$ on $a$.
+
+**Proof.** Choose a representative $a_{\mathrm{out}}$ and a Cartan decomposition $a_{\mathrm{out}}=k_1 t k_2$ with $t=\operatorname{diag}(\varpi^{d_j})$. Set $d(a)=\sum_j\max(d_j,0)$ using these choices, before choosing $X$. For given $X\ne0$, set $s=0$ and $\chi(u)=(Xq^n)^{\operatorname{ord}(u)}$. Additivity of the order gives a character, trivial on units and with $\chi(\varpi)=Xq^n$. The section exists: two Siegel-parabolic times compact decompositions differ on the parabolic side by an element of the intersection, whose Levi determinant is a valuation unit. The determinant and the determinant of the inverse are integral there. Thus the section value is independent of the decomposition, and the A2 construction assigns zero outside this product set. The variable formulas give $\chi(\varpi)q^{-n}=X$ and $\chi(\varpi)q^{-1}=cX$. The graph diagonal formula evaluates the pullback as $X^{\sum_j\max(d_j,0)}$. Multiplying $k_2$ on the right by any element of $K$ gives the same value, so the graph pullback is constant on each coset. [`SatakeTrivialBoundOfBoundedZonalSphericalUnitary.lean:134–164` · `HasSumUnramifiedZetaSumUnitaryInert.lean:27–34,53–65,92–99` · `GaussianBinomialClosedForm.lean:83–110`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+**Lemma 19.6.6b (continue the product identity).** Let $d:I\to\mathbb N$, $b:I\to\mathbb C$, $\delta,R>0$, and let $P,N$ be entire. Suppose $\sum_a |b(a)|r^{d(a)}$ is finite for every $0<r<R$ and
+$$
+\left(\sum_a b(a)x^{d(a)}\right)P(x)=N(x)\qquad(0<x<\delta),
+$$
+with sums on the displayed initial interval understood where the identity is supplied. Then $F(X)=\sum_a b(a)X^{d(a)}$ is holomorphic on $|X|<R$ and $F(X)P(X)=N(X)$ there. In particular $P(X)\ne0$ at any point of that disk where $N(X)\ne0$.
+
+**Proof.** The sums over $I$ are limits over finite subsets. The summable majorant at any one positive radius below $R$ also implies that the support of $b$ is countable. For any $X_0$ with $|X_0|<R$ take $r=(|X_0|+R)/2$. On $|X|<r$ the polynomial terms are bounded by the summable family $|b(a)|r^{d(a)}$. The finite sums converge uniformly there, by the uniform bound on their tails, to a holomorphic function. The difference $FP-N$ is holomorphic on the whole disk. It vanishes on $0<x<\min(\delta,R)$, a sequence of zeros of which can tend to $0$ inside the disk. The identity theorem gives $FP=N$ on the connected disk. If $P(X)=0$ there, evaluating the product forces $N(X)=0$. [`GradedSeriesMulNeZero.lean:7–44`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+**Theorem 19.6.6 (bounded zonal functions give the trivial Satake bound).** Assume `UnramDoublingInert`. For every $L,\varpi,\sigma,q,n$ with the complete valued-field structure and `IsUnramInv` specified above, every $\alpha$ of length $\lfloor n/2\rfloor$ in $\mathbb C^\times$, and every $w:G\to\mathbb C$ satisfying `IsZonal` for this same $\alpha$ and admitting a single uniform bound on $G$, the tuple $\alpha$ satisfies `TrivialBound`. In dimensions $n\ge2$ this is the pair of inequalities $|\alpha_i|\le q^{n-1}$ and $|\alpha_i^{-1}|\le q^{n-1}$.
+
+**Proof.** For $n=0,1$ there is no index $i$, and the proof returns immediately. In dimension zero the polynomials are both $1$. In dimension one the odd factor remains: $c=1$, $N(X)=P_\alpha(X)=1-X$. The domain quotient is $1$ for $|X|<1$. The separate rank-at-most-one integral clause is an input and has no role in the vacuous parameter conclusion.
+
+For $n\ge2$, use the degree of Lemma 19.6.6a and set $R=q^{-2(n-1)}=c^{-2}$. The integral proof uses the Borel structure and Haar measure normalized by the open compact $K$. Each coset $gK$ has mass one by left invariance. We use the integral-to-summability and integral-equals-sum results of §19.6.5 for right $K$-invariant functions. The summability in this step is over individual cosets, with all their multiplicities. [`SatakeTrivialBoundOfBoundedZonalSphericalUnitary.lean:168–183`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+1. **Count with the constant zonal function.** The constant function $1$ has coordinates $\alpha_i^0=q^{n-1-2i}$ from `isZonal_one`. The index range gives $0\le n-1-2i\le n-1$. Hence both $|\alpha_i^0|$ and $|(\alpha_i^0)^{-1}|$ are bounded by $c$. For $0<r<R$, use Lemma 19.6.6a with $X=r$. Now $|Y|c=c^2r<1$, and $c\ge1$, so all three domain inequalities hold for $\alpha^0$. Apply the integrability clause of `UnramDoublingInert` to the section and the constant function. The sum of the norms of its coset values is finite:
+   $$
+   \sum_{a\in G/K} r^{d(a)}<\infty.
+   $$
+   With the original $w$ and its one bound $C$ we have
+   $$
+   \sum_{a\in G/K}|w(a_{\mathrm{out}})|r^{d(a)}
+   \le C\sum_{a\in G/K}r^{d(a)}<\infty.
+   $$
+   This estimate uses the local integral for the constant function before requiring any bound of size $c$ for the parameters of $w$. [`SatakeTrivialBoundOfBoundedZonalSphericalUnitary.lean:185–197,220–225`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+2. **Get the initial identity with that same $w$.** Take $M=1+\sum_i(|\alpha_i|+|\alpha_i^{-1}|)$. It bounds $1$ and every coordinate modulus and inverse modulus. Put $\delta=(cM)^{-1}$. For real $0<x<\delta$, choose the section for $X=x$ and $Y=cx$. Now $|Y|M<1$ gives the domain for this $\alpha$. The section times $w$ is right $K$-invariant by Lemma 19.6.6a and bi-invariance of $w$. The integrability and integral identity for this section and this $w$, converted to the coset sum, give $F_w(x)=N(x)/P_\alpha(x)$ with $F_w(X)=\sum_a w(a_{\mathrm{out}})X^{d(a)}$. Here integrability gives absolute summability even if $x\ge R$ lies in the initial interval. Each denominator factor is nonzero on $|X|<\delta$ by the same domain inequalities. Multiplying out the reciprocals gives
+   $$
+   F_w(x)P_\alpha(x)=N(x).
+   $$
+   The A2 proof starts with this identity on the positive real interval. By holomorphy and uniqueness it is also an identity on the small disk $|X|<\min(\delta,R)$. [`SatakeTrivialBoundOfBoundedZonalSphericalUnitary.lean:74–102,117–130,199–218`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+3. **Exclude zeros on the larger open disk.** The estimate in Step 1 gives Lemma 19.6.6b with the coefficients of $w$. Thus the product identity holds on $|X|<R$ regardless of whether the initial domain inequalities were available there. For $0\le j<n$ one has
+   $$
+   |(-q)^jX|=q^j|X|\le q^{2(n-1)}|X|<1.
+   $$
+   Every numerator factor is nonzero there, so $P_\alpha$ has no zero in the disk. This simultaneously excludes zeros of every paired factor and, in odd dimension, of $1-cX$. Its possible zero $X=1/c$ is outside the disk since $c>1$. The continued identity is between holomorphic $F_wP_\alpha$ and $N$. A2's total complex inverse gives an algebraic value at a zero of a denominator. That value has no role here: the reciprocal cancellation was on the initial domain, and uniqueness was applied to the product with the polynomial $P_\alpha$. Division on the larger disk is justified only after the zero exclusion. [`SatakeTrivialBoundOfBoundedZonalSphericalUnitary.lean:104–113,219–227` · `GradedSeriesMulNeZero.lean:24–44`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+4. **Read both reciprocal factors.** For each $i$, the points
+   $$
+   X_i^+=\frac{1}{c\alpha_i},\qquad X_i^-=\frac{\alpha_i}{c}
+   $$
+   annihilate $1-cX\alpha_i$ and $1-cX/\alpha_i$, respectively. If $|\alpha_i|>c$, then $|X_i^+|=(c|\alpha_i|)^{-1}<R$. If $|\alpha_i^{-1}|>c$, then $|X_i^-|=(c|\alpha_i^{-1}|)^{-1}<R$. Either strict violation would put a denominator zero inside the disk. The result is the weak bound on both moduli and hence the stated `TrivialBound`. The proof gives absolute convergence for radii strictly below $R$, and equality in the bound places the corresponding zero on the boundary. The examples exhibit that equality with an actual bounded $w$. [`SatakeTrivialBoundOfBoundedZonalSphericalUnitary.lean:24–70,219–227`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+**Deleting boundedness.** [Expository] In the same rank-two field model use the test tuple $\alpha=9$. Then $Y=3X$ and
+$$
+P_\alpha(X)=(1-27X)(1-X/3),\qquad N(X)=(1-X)(1+3X).
+$$
+Here $R=1/9$ and the candidate poles are $1/27$ and $3$. The initial bound from $M=1+9+1/9$ gives $\delta=3/91<1/27$. At $X=1/27$ the second factor is $80/81$, and $N(1/27)=(26/27)(10/9)=260/243$. Thus the first pole is inside the common disk with no numerator cancellation. Taking $\alpha=1/9$ switches the two denominator factors and tests violation by the inverse modulus.
+
+The unboundedness deletion has a zonal model. A2's `exists_zonalSphericalFunction_unramifiedUnitary` accepts every nonzero tuple in this chart. It defines the normalized value on $KgK$ by evaluating its Hecke indicator at $\alpha$ and dividing by the finite positive number of cosets in $KgK$. It supplies a function for $\alpha=9$ with all the required local and zonal data. Under the same integral input its initial sum has the displayed numerator and denominator. If this function admitted a uniform bound, the product would extend to $X=1/27$ and yield $0=260/243$. One can also see the growth on the degree fibers. Absolute summability for this witness at every $0<x<\delta$ follows from its own local integral. On a smaller disk the same positive-radius majorants justify grouping by degree and comparing coefficients at zero. The initial quotient decomposes as
+$$
+-\frac13+\frac{13/12}{1-27X}+\frac{1/4}{1-X/3}.
+$$
+In degree $j\ge1$ the sum of its values is $(13/12)27^j+(1/4)3^{-j}$. Dividing by the rank-two count $12\cdot9^{j-1}$ gives a mean at least $(13/16)3^j$. A common bound on the individual absolute values would bound all these means. This uses the same $w$ throughout, and singles out boundedness as the missing hypothesis. [`ExistsZonalSphericalFunctionUnramifiedUnitary.lean:52–95`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+**The original `ParamBoundOn` consumer.** Take any host $D:D7$, Hermitian space $A$ of rank $n$ with a self-dual lattice, nonsplit base place $v$, and the given `IsSphCoef` certificate for $(\operatorname{par},f)$ with $f(1)\ne0$. This certificate supplies a bounded $f$, a representation $\rho$, a vector $x$, a functional $\ell$ with $f(g)=\ell(\rho(g)x)$, left stabilizer invariance and a parameter certificate for each upper prime $\mathfrak w\mid v$. For this $\mathfrak w$, nonsplitting eliminates the split alternative. The inert certificate gives the chart $e:G_v\to GU(\sigma,n)$, the uniformizer and involution, the same vector $x$ as a Satake vector for $\rho'=\rho\circ e^{-1}$, and $\operatorname{par}(\mathfrak w)=B_n(\alpha)$. The chart matches the lattice stabilizer with $K$. The normalized zonal function is
+$$
+w(g)=\frac{\ell(\rho'(g)x)}{\ell x},
+$$
+with $\ell x=f(1)\ne0$. The finite Hecke-sum normalization of §19.6.5 gives `IsZonal` for this very $\alpha$. If $|f|\le C_f$, the bound on this $w$ is $C_f/|\ell x|$ since $\ell(\rho'(g)x)=f(e^{-1}g)$. The consumer calls `GlobalTheory.T.satakeTrivialBound_of_bounded_zonal_spherical_unitary` with this function, bound and the original `UnramDoublingInert` premise.
+
+Write $q=|\mathcal O_F/v|$ and $Q=|\mathcal O_E/\mathfrak w|=q^2$ at the same inert prime. The multiset $B_n(\alpha)$ consists of all the pairs $\alpha_i,\alpha_i^{-1}$, with multiplicities and one extra $1$ if $n$ is odd. Its cardinality is $2\lfloor n/2\rfloor+(n\bmod 2)=n$. Each paired entry has modulus at most $Q^{(n-1)/2}$. For the odd entry the same bound holds since $n\ge1$; in rank zero there is no entry. Monotonicity in the exponent yields the required $Q^{n/2}$ bound for each entry. This is `ParamInert.paramBoundOn_nonsplit` and its public forwarder `GlobalTheory.T.sphericalParameterBound_nonsplit_places`. In the archive `heckeForm_of_doubling₂` and `eulerRight_of_unramifiedDoubling` use the supplied inert integral both to get this parameter bound and to feed the nonsplit `LocalZetaOn` argument of §19.6.5. The first bound is deduced from the standard-model integral in its own `Domain`, which already follows on the small interval from finiteness of the tuple. The subsequent adelic integral uses the new bound to enter `Domain` at every $\operatorname{Re}s>n$. [`SphericalParameterBoundNonsplitPlaces.lean:20–64` · `IntegrandSZero.lean:131–150` · `HeckeFormOfDoubling.lean:47–56` · `DoublingEulerProductFarRightOfRapidDecayUnramifi.lean:29–44`](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+
+**Scope and references.** The theorem is a [Lean, read] explanation of `GlobalTheory.ZonalBound.trivialBound_of_bounded` and its public forwarder in fixed archive A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, with Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Its bound allows the moduli displayed in the constant-function examples. The integral premise stays explicit. The named deeper inputs, the literature comparison, and review status are recorded in the source ledger. Gan–Qiu–Takeda, arXiv:1207.4709v3, §11.6, p. 54, give context for the unramified zeta quotient and refer to Lapid–Rallis for the explicit factors. The normalization bridge at the cited Lapid–Rallis p. 334 remains [Open] as in §19.6.5. [Source ledger](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function) · [Gan–Qiu–Takeda v3, p. 54](https://arxiv.org/pdf/1207.4709v3#page=54)
 
 ## 19.7 Status of the open items
 
@@ -4763,7 +4897,8 @@ The public forwarder is `GlobalTheory.T.unramified_doubling_integral_inert_adeli
 | [19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range) | Orientation and convergent analytic supply for the low-weight consumer | `thetaKernelPair_flip_conjugate`, `exists_adelicMajorantFrame_for_cartanInvolutions`, `unitary_theta_innerProduct_formula_convergent_range` ($s_0=(b-a)/2=t/2>a/2$) and `convergentInnerProduct_conjugateOrientation_weil` are [Lean, read] at author-level local R3. Their deeper `*Statement.lean`, adjoint-law and Weil-existence suppliers remain [Lean] at interface level. The scoped distinct-source review is complete. Lean kernel replay remains [Open] |
 | [19.6.2](#1962-square-integrability-and-moderate-growth-of-theta-slices) | Target-slice $L^2$ and diagonal Petersson growth | Both production bodies are [Lean, read] at author-level local R3 with the two named analytic inputs. Independent review remains [Open] |
 | [19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) | Both ranges of the Fock Siegel–Weil formula | Author-level local R3 [Lean, read] for the range assembly, with the three named Published hypotheses. Independent review and kernel replay [Open]. |
-| [19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) | Inert local zeta integral | [Lean, read] at author-level local R3 for the conditional far-right evaluation, including the spherical-domain bound, coset transport and the exact archive ratio. Independent review, kernel replay and the Lapid–Rallis normalization bridge remain [Open]. |
+| [19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) | Inert local zeta integral | [Lean, read] at author-level local R3 for the conditional far-right evaluation, including the spherical-domain bound, coset transport and the exact archive ratio. A scoped same-source preliminary review accepted the internal A2 steps. Distinct-source review, kernel replay and the Lapid–Rallis normalization bridge remain [Open]. |
+| [19.6.6](#1966-how-bounded-zonal-functions-constrain-satake-parameters) | Trivial Satake bound from boundedness | [Lean, read] at author-level local R3 under `UnramDoublingInert`, with the same nonsplit `ParamBoundOn` consumer. Review and replay [Open]. |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in
 Sections 19.4 and 19.6 adds a case to the polarity table of Section 18.1.2: a literature slot

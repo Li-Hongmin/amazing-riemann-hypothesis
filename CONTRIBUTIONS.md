@@ -3070,6 +3070,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Michael Harris, Stephen S. Kudla and W. Jay Sweet.** The unramified factor in (6.16), used for the termwise comparison. [JAMS 9 (1996)](https://doi.org/10.1090/S0894-0347-96-00198-1)
 - **Hongmin Li with Codex.** The English conditional theorem and proof, the rank-two and rank-three calculations, the convergence and shift comparisons, and the production and consumer map. [§19.6.5](chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor)
 
+### Chapter 19 §19.6.6, the bound from a bounded zonal function
+
+- **Levent Alpöge with Claude.** The fixed A2 standard-model construction, bounded-zonal Satake proof and transport to the nonsplit `ParamBoundOn`. [Declarations](sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+- **Mathlib contributors.** The holomorphic limit and isolated-zero lemmas and the algebra, summation and integration infrastructure. [Declaration ledger](sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)
+- **Hongmin Li with Codex.** The textbook proof, parity examples, single-hypothesis deletion and source map. [§19.6.6](chapters/19-published-layer-case-studies-ii.md#1966-how-bounded-zonal-functions-constrain-satake-parameters)
+
 ### Chapter 6 §6.4.34 The de Rham fixed field
 
 - **Levent Alpöge with Claude** supply the two divisibility inductions, the crystalline scalar comparison, the fixed-element theorem and its forwarding into the concrete period datum in A2. [Declaration map](sources/SOURCES.md#bdr-fixed-field-source)
