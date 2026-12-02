@@ -1594,6 +1594,10 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 **P8, finite coset moments ([§8.4.35](../chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments)).** Local R3 [Lean, read] for MomentsCosetSum.lean:25–491 and the finite quotient, half-lattice, rational-translate and normalization bodies itemized in the [source ledger](../sources/SOURCES.md#ch08-coset-moment-sources). The all-order closure consumes PtMom on the original table and feeds type_p and JetMoments via RatIdx. Independent review remains open.
 
 
+### Chapter 3, §3.7.4 · Why a continuous multiplicative quasi-character has finite conductor
+
+[§3.7.4](../chapters/03-landau-window-criterion.md#multiplicative-character-open-kernel) follows `Complex.units_noSmallSubgroups`, `isOpen_ker_of_noSmallSubgroups` and `exists_unitFiltrationUnits_le_ker` [Lean, read]. The profinite branch goes through the clopen subgroup basis and the finite kernel quotient. The attained minimum is consumed at `LocalZetaGauss.lean:167–168` and the previous-level witness at `LocalZetaEpsilon.lean:393–396`. The published compact-open and Gauss arguments supply their existing interfaces. [Declaration register](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
+
 ### Chapter 3, §3.7.3 · How a ramified shell integral becomes a finite Gauss sum
 
 [§3.7.3](../chapters/03-landau-window-criterion.md#ramified-gauss-sums) follows `unitsModFiltration`, `setIntegral_units_eq_sum`, `multHaar_unitFiltrationUnits`, `gaussSum_term_mul_eq` and `localEpsilon_eq_gaussSum` at local R3 [Lean, read]. The finite sum evaluates the ramified shell used by `localZeta_fourier_oneAddValBallIndicator` and the ramified case of `exists_localZeta_test`. The general functional equation is used at its interface. Independent review and kernel replay are [Open]. [Declaration register](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)

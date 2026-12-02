@@ -30,7 +30,7 @@ remarks, Masullo's counterpart, and the Lean concordance.
 
 ---
 
-**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator. [§3.7.3 How a ramified shell integral becomes a finite Gauss sum](#ramified-gauss-sums) evaluates the ramified local epsilon factor on the unit quotient at the multiplicative conductor.
+**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator. [§3.7.3 How a ramified shell integral becomes a finite Gauss sum](#ramified-gauss-sums) evaluates the ramified local epsilon factor on the unit quotient at the multiplicative conductor. [§3.7.4 Why a continuous multiplicative quasi-character has finite conductor](#multiplicative-character-open-kernel) proves the open-kernel and conductor assertions used in that calculation.
 
 ## 3.1 Motivation
 
@@ -3960,7 +3960,7 @@ $$
  n=\min\{j\in\mathbb Z:\psi|_{B_j}=1\},\qquad
  m=n-c.
 $$
-The exponents are `quasiCharConductor χ` and `addCharConductor ψ`. Continuity puts the image of some $U_j$ inside a neighborhood of $1$ in $\mathbb C^\times$ containing no nontrivial subgroup. Thus the set defining $c$ is nonempty, and its minimum satisfies $U_c\subseteq\ker\chi$. Ramification gives $c\ge1$. For $n$ use the least trivial ball convention of §3.7.1. The signed difference $m$ is an integer. We write $S_j=B_j\setminus B_{j+1}=\pi^jU_0$, viewed in $K$ for additive integration and in $K^\times$ for multiplicative integration, where A2 calls it `ordShell K j`. The equality uses $v(\pi^j)=j$, including for negative $j$. [A2, `LocalZetaChar.lean:47–101`, `LocalFourierChar.lean:67–111`, `LocalZetaShell.lean:23–38,56–78`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+The exponents are `quasiCharConductor χ` and `addCharConductor ψ`. The open-kernel theorem in [§3.7.4](#multiplicative-character-open-kernel) gives the attained minimum $U_c\subseteq\ker\chi$ and gives $c\ge1$ in the ramified case. For $n$ use the least trivial ball convention of §3.7.1. The signed difference $m$ is an integer. We write $S_j=B_j\setminus B_{j+1}=\pi^jU_0$, viewed in $K$ for additive integration and in $K^\times$ for multiplicative integration, where A2 calls it `ordShell K j`. The equality uses $v(\pi^j)=j$, including for negative $j$. [A2, `LocalZetaChar.lean:47–101`, `LocalFourierChar.lean:67–111`, `LocalZetaShell.lean:23–38,56–78`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
 
 Write $dx_0$ for `haarIntegers K`, of mass $1$ on $\mathcal O$ and $q^{-j}$ on $B_j$. The measure `selfDualMeasure ψ` is $dx_\psi=q^{n/2}dx_0$. The measure `multHaar K` is
 $$
@@ -4094,3 +4094,81 @@ $$
 under the consumer's convergence condition $\Re s<1-\operatorname{quasiCharExponent}(\chi)$. The ramified branch of `exists_localZeta_test` uses this $f$ and has both local $L$-factors equal to $1$. For arbitrary Schwartz–Bruhat input on the common convergence strip we use `localZeta_functionalEquation` at its stated interface. [A2, `LocalZetaEpsilon.lean:428–464,474–509`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
 
 The exact finite reduction and its direct shell identities follow the fixed A2 bodies [Lean, read]. The two local examples and controls are this book's calculations [Expository]. The analytic commutation input `localZeta_mul_localZeta_fourier_comm`, its Fourier and zeta integrability, Fubini and scaling supplies, and the analytic shell-series infrastructure are named at their interfaces in the declaration register. Independent review and kernel replay are [Open]. Tate’s 1950 thesis, §2.5, folios 2.18–2.19, already gives the partition of the leading annulus for its standard additive character and a unit character extended trivially on the uniformizer. Poonen’s MIT 18.786 notes, Spring 2015, printed pp. 15–16 and 19–20, give the conductor, Haar and functional-equation conventions [Paper]. [Tate scan, PDF p. 25](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=25) · [Declaration register](../sources/SOURCES.md#chapter-3-ramified-gauss-sums) · [Poonen](https://math.mit.edu/~poonen/786/notes.pdf)
+
+<a id="multiplicative-character-open-kernel"></a>
+
+### 3.7.4 Why a continuous multiplicative quasi-character has finite conductor
+
+#### Motivation
+
+The ramified Gauss sum in §3.7.3 uses a least depth $c$ on which a given continuous quasi-character $\chi$ is trivial. Continuity gives a neighborhood where the values are *close* to $1$. To obtain exact equality, choose a whole subgroup in that neighborhood and keep track of its image as a subgroup. The target prevents a nontrivial subgroup from fitting close to $1$. The source filtration then measures how deep the kernel begins. [Gauss sum and its conductor](#ramified-gauss-sums)
+
+#### Two examples to keep in mind
+
+The normalized absolute value on $\mathbb Q_3^\times$ sends $3^k u$ to $3^{-k}$ for $u\in\mathbb Z_3^\times$. Its unit restriction is trivial, although the values on powers of $3$ are all distinct. Over $\mathbb Q_5$, the unit character used in §3.7.3 distinguishes $6=1+5$ from $1$ but takes the same value on every unit congruent to $1$ modulo $25$. Multiplying that quasi-character by the normalized absolute value leaves these unit values intact. The two computations below identify the exact depth, the inverse values and the image in each case. [The original five-adic unit character](#ramified-gauss-sums)
+
+#### Definitions and hypotheses
+
+Let $K$ be a nonarchimedean local field with valuation ring $\mathcal O$, maximal ideal $\mathfrak p$, uniformizer $\pi$, residue cardinal $q$ and normalized additive valuation $v(\pi)=1$. We use $|x|_K=q^{-v(x)}$ on $K^\times$. The unit filtration of $K^\times$ is
+$$
+U_0=\mathcal O^\times,\qquad U_j=1+\mathfrak p^j\qquad(j\ge 1).
+$$
+This is the descending family `unitFiltrationUnits K j`. Each $U_j$ is open, the family is a basis at $1$ in $K^\times$, and $U_0$ is compact. We use these valuation-topology facts at their stated interfaces. A quasi-character here is a continuous group homomorphism $\chi:K^\times\to \mathbb C^\times$ with the usual topology on the target. We call it unramified if $U_0\subseteq \ker\chi$. Its conductor exponent is
+$$
+c(\chi)=\min\{j\in\mathbb Z_{\ge0}:U_j\subseteq \ker\chi\}
+$$
+once the set is known to be nonempty. A2 uses the natural-number infimum and proves that it is attained. The conductor ideal is $\mathfrak p^{c(\chi)}$. [Fixed A2 definitions and topology](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
+
+For a group $H$ with a topology, *no small subgroups* means that some neighborhood $D$ of $1$ contains only the trivial subgroup among subgroups contained in $D$. For the source we use a separate condition on a topological group $G$. Every neighborhood $W$ of $1$ in $G$ contains an open subgroup $V$ of $G$. The neighborhood itself can be any set belonging to the neighborhood filter. [A2, `NoSmallSubgroups.lean:7–8,97–102`](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
+
+#### Lemma 1. The complex multiplicative group has no small subgroups [Lean, read]
+
+Take $D=\{z\in\mathbb C^\times:|z-1|<1/2\}$. It is an open neighborhood of $1$ by continuity of the inclusion of complex units and of the norm. If a subgroup $S$ lies in $D$, its image under the inclusion in $\mathbb C$ is closed under squaring and lies in the same radius-$1/2$ disk. The fixed small-neighborhood lemma `eq_one_of_sq_mem` says that every element of such a square-closed set is $1$. It applies in the complex plane, so the inclusion of $S$ has only the value $1$. Injectivity of the inclusion gives $S=\{1\}$. This is the transition from the square estimate recorded in Chapter 7 to `Complex.units_noSmallSubgroups`. [Chapter 7 small-neighborhood argument](07-chains-of-theta-lifts.md#74317-separating-mirabolic-vectors-by-small-box-averages) · [Fixed square lemma and complex-unit proof](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
+
+#### Lemma 2. An open subgroup in the preimage gives an open kernel [Lean, read]
+
+Let $G$ be a topological group with the open subgroup basis condition above and let the target group $H$ have no small subgroups. For every continuous homomorphism $f:G\to H$, the kernel is open. If $G$ is compact, Hausdorff and totally disconnected, its topology already gives the required basis, and $f(G)$ is finite. The target needs a topology and the indicated neighborhood property. The opening argument imposes no compactness on the source.
+
+*Proof.* Choose the target neighborhood $D$ with the defining property. Since $f(1)=1$, the continuous preimage $f^{-1}(D)$ is a neighborhood of $1$. Choose a single open subgroup $V\subseteq f^{-1}(D)$. The subgroup $f(V)$ lies in $D$, because every element of $f(V)$ comes from some element of this same $V$. Hence $f(V)=\{1\}$ and $V\subseteq \ker f$. The kernel is the union of the open translates $gV$ for $g\in \ker f$. This is `isOpen_ker_of_noSmallSubgroups`.
+
+For any identity neighborhood $W$ in the compact Hausdorff totally disconnected case, the clopen basis supplies $1\in C\subseteq W$ with $C$ clopen. The clopen-to-open-subgroup theorem supplies an open subgroup inside this $C$. Chapter 7 gives the underlying compact open basis argument. This gives `exists_openSubgroup_subset_of_profinite` and then `isOpen_ker_of_profinite`. For `finite_range_of_profinite`, the cosets of the open kernel cover the compact source, so finitely many suffice. The quotient by the kernel is finite and its map $g\ker f\mapsto f(g)$ is an isomorphism onto the image. $\square$ [A2, `NoSmallSubgroups.lean:100–130` and pinned Mathlib inputs](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel) · [Chapter 7 compact open basis](07-chains-of-theta-lifts.md#74330-how-local-compactness-and-total-disconnectedness-give-compact-open-subgroups)
+
+#### The conductor theorem [Lean, read]
+
+For every continuous quasi-character $\chi:K^\times\to \mathbb C^\times$, $\ker\chi$ is open in $K^\times$ and $\chi$ is locally constant, in particular on $U_0$. The unit image $\chi(U_0)$ is a finite subgroup of the unit circle. The exponent $c=c(\chi)$ exists and satisfies
+$$
+U_j\subseteq \ker\chi\quad\Longleftrightarrow\quad j\ge c\qquad(j\ge 0).
+$$
+In particular $c=0$ exactly in the unramified case. If $c>0$, some $w\in U_{c-1}$ has $\chi(w)\ne 1$. The inverse $\chi^{-1}$, defined by pointwise reciprocal, is continuous, has the same kernel and conductor, and the same $w$ witnesses nontriviality at the preceding level. The value $\chi(\pi)$ may have arbitrary nonzero complex modulus. [Fixed A2 conductor and inverse declarations](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
+
+*Proof.* Apply Lemmas 1 and 2 with source $K^\times$, using its unit filtration as the open subgroup basis. This is the first step in `exists_unitFiltrationUnits_le_ker`. Its call to `exists_unitFiltrationUnits_le` then puts some $U_j$ inside the open kernel of the same $\chi$. At each $x\in K^\times$, the translate $xU_j$ is an open neighborhood on which $\chi$ is constant with value $\chi(x)$.
+
+The nonempty set of qualifying indices has a least element $c$. Thus $U_c$ is killed by $\chi$, and every $U_j$ with $j\ge c$ lies in $U_c$. A smaller $j$ would contradict minimality. At $j=0$ this is precisely the unramified predicate. If $c>0$, failure of $U_{c-1}\subseteq \ker\chi$ gives the required $w$, including at $c=1$ where the preceding subgroup is $U_0$. Pointwise inversion is continuous and $\chi(w)^{-1}=1$ is equivalent to $\chi(w)=1$. The defining set of depths is therefore identical for $\chi$ and $\chi^{-1}$.
+
+For the finite-image assertion, restrict $\chi$ to the compact group $U_0$. This group is Hausdorff. Its inherited open subgroup basis separates points by clopen cosets, since the complement of each open coset is a union of open cosets. It is therefore totally disconnected, and the compact-source case of Lemma 2 applies. Equivalently, $U_c$ is open in $U_0$, and the finite unit quotient already used in §3.7.3 surjects onto $\chi(U_0)$. Every element of the finite subgroup $\chi(U_0)$ is a root of unity. This deduction concerns the compact unit group. In the decomposition $x=\pi^{v(x)}u$ with $u\in U_0$, one has $\chi(x)=\chi(\pi)^{v(x)}\chi(u)$. An arbitrary $a\in\mathbb C^\times$ is realized as $\chi(\pi)$ by the continuous unramified quasi-character $x\mapsto a^{v(x)}$, since valuation is locally constant. If $|a|\ne 1$, its powers already give infinitely many values. $\square$ [A2, `LocalZetaChar.lean:15–49,71–101,140–146`, `LocalZetaEpsilon.lean:50–57`](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
+
+#### Two hand calculations [Expository]
+
+**The absolute value on $\mathbb Q_3$.** Take $\chi(x)=|x|_3$. From $\chi(3^ku)=3^{-k}$, the full kernel is $\mathbb Z_3^\times$ and the unit image is $\{1\}$. Thus $c(\chi)=0$ and the conductor ideal is $\mathbb Z_3$. The inverse has value $3^k$ on $3^ku$ and has the same kernel and conductor. On the uniformizer powers the respective images are $\{3^{-k}:k\in\mathbb Z\}$ and $\{3^k:k\in\mathbb Z\}$. Both are infinite. For instance the original value at $3$ is $1/3$.
+
+**A depth-two unit character over $\mathbb Q_5$.** Let $\zeta=\exp(2\pi i/5)$ and use the unit character $\theta(u)=\zeta^{\alpha(u)}$ of §3.7.3, where $\alpha(u)=4(u^4-1)/5\bmod 5$. Fermat's little theorem modulo $5$ makes the quotient integral. If $u^4=1+5b$ and $u'^4=1+5b'$, the corresponding quotient for $uu'$ is $b+b'+5bb'$, so $\alpha$ is additive under unit multiplication. It depends only on $u\bmod 25$. On the five classes $1+5t$ with $0\le t<5$, the binomial expansion gives
+$$
+\alpha(1+5t)\equiv 4\cdot 4t\equiv t\pmod 5 .
+$$
+Thus $\theta$ kills $U_2$, takes the nontrivial value $\zeta$ at $6\in U_1$, and takes all five values $1,\zeta,\zeta^2,\zeta^3,\zeta^4$ on $U_1$. In particular it has exact conductor exponent $2$ and conductor ideal $25\mathbb Z_5$.
+
+The quasi-character in the five-adic Gauss calculation has value $\zeta$ at $5$. Multiply it by $|\cdot|_5$ to obtain $\chi(5^ku)=5^{-k}\zeta^{k+\alpha(u)}$. This is continuous because valuation and the unit class modulo $25$ are locally constant on $\mathbb Q_5^\times$. The twist is trivial on $U_0$, so the same $6$ and the same $U_2$ certify $c(\chi)=2$. The full kernel is the set of units with $\alpha(u)=0$, since $5^{-k}=1$ forces $k=0$. The unit image is exactly the five roots above, whereas $\chi(5^k)$ has absolute value $5^{-k}$ and the values are pairwise distinct. The inverse has $\chi^{-1}(6)=\zeta^{-1}$ and the same conductor. [Original unit formula and Gauss example](#ramified-gauss-sums)
+
+#### What the target hypothesis supplies [Expository]
+
+Take the compact group $G=\mathbb Z_5^\times$ and the target $H=\mathbb Z_5^\times$, both with the five-adic topology, and let $f$ be the identity. The source is Hausdorff and totally disconnected and has the open subgroup basis $1+5^j\mathbb Z_5$ for $j\ge 1$. Every target neighborhood of $1$ contains one of these subgroups, which contains the nonidentity element $1+5^j$. Hence $H$ fails the no-small-subgroups condition. The continuous homomorphism $f$ has kernel $\{1\}$, which is not open by the same neighborhood calculation. Its image is infinite, for example it contains the distinct units $1+5^j$ for all $j\ge 1$. Thus the open-kernel implication fails when the target condition is removed, even for this compact source.
+
+#### The same character in the Gauss sum and ramified test
+
+In `gaussSum_term_mul_eq` the hypotheses are continuity of $\chi$, ramification, and a continuous nontrivial additive character $\psi$. The proof takes $c=c(\chi)$, uses $c>0$ to express $w\in U_c$ by $w-1\in \mathfrak p^c$, and invokes `unitFiltrationUnits_quasiCharConductor_le_ker` at that same $w$. This gives $\chi(w)=1$, which pays for the multiplicative factor in the descent. The additive phase and the already published Haar comparison are those of §3.7.3. The sum is over $U_0/U_c$ and can still involve the uniformizer value in $\chi(\pi^{n-c}u)^{-1}$, where $n$ is the additive conductor exponent. [A2, `LocalZetaGauss.lean:151–202`](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel) · [Gauss sum proof](#ramified-gauss-sums)
+
+The other output of minimality goes to `localZeta_fourier_oneAddValBallIndicator`. It takes the witness $w\in U_{c-1}$ with $\chi(w)^{-1}\ne 1$ to kill the shells with $n-c<k<n$ by translation. At $c=1$ that range is empty. The attained kernel inclusion is used again to evaluate the original $1_{1+\mathfrak p^c}$ test. Its Fourier integral is taken at $\chi^{-1},1-s$ under $\Re s<1-\operatorname{quasiCharExponent}(\chi)$, and the same ramified epsilon factor is evaluated by the Gauss sum. At $c=0$ the test selection takes the unramified branch. [A2, `LocalZetaEpsilon.lean:363–446,474–491`](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel) · [The local functional-equation consumer](#ramified-gauss-sums)
+
+#### Notes on sources and scope
+
+Tate's Princeton thesis (1950), §2.3, printed folios 2.05–2.07, separates the compact unit character from the unramified power of the absolute value and passes to the finite unit quotient at the least depth. Poonen's *Tate's thesis*, MIT 18.786, Spring 2015, printed p. 9 and pp. 17–18, treats the compact unit restriction, the modulus factor and the least conductor ideal. The open-kernel proof above follows the fixed A2 formalization by Levent Alpöge with Claude, with the clopen and quotient interfaces supplied by Mathlib. The book supplies the worked calculations and the deleted-hypothesis example. Independent review of this subsection, kernel replay and compiled reachability are [Open]. [Tate scan, PDF pp. 12–14](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=12) · [Poonen, pp. 17–18](https://math.mit.edu/~poonen/786/notes.pdf#page=17) · [Declaration register](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
