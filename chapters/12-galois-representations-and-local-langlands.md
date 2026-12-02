@@ -533,7 +533,7 @@ number-theoretic map of what is formalized inside that cone:
      boundary and endoscopic terms legitimately;
    - Over $\mathbb C$, fixed points of Hecke correspondences on the Kuga–Sato variety are matched via
      complex period-lattice uniformization (`FixK_holds`) with orbital sums on **definite** unitary inner
-     forms. The [polynomial move](#how-an-odd-rank-polynomial-move-changes-the-hermitian-form) explains the role of quadratic reciprocity and odd rank. The [orbital comparison](#why-local-isometry-preserves-the-kottwitz-orbital-term) carries the tested terms to the definite representatives. An **algebraically proved Atiyah–Bott holomorphic Lefschetz formula** matches the sums with traces on coherent Hodge cohomology
+     forms. The [polynomial move](#how-an-odd-rank-polynomial-move-changes-the-hermitian-form) explains the role of quadratic reciprocity and odd rank. The [orbital comparison](#why-local-isometry-preserves-the-kottwitz-orbital-term) carries the tested terms to the definite representatives. The [regular twisted norm proof](#why-a-regular-twisted-norm-determines-a-compatible-twisted-conjugacy-class) explains why the tested term is independent of the choice of local norm data. An **algebraically proved Atiyah–Bott holomorphic Lefschetz formula** matches the sums with traces on coherent Hodge cohomology
      (`lefschetz_fixedPoint_finite_etale_correspondence`, `src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/WeightOneGeometricRealization.lean:9` `[Lean]`). The argument then transfers the resulting eigensystem occurrence to $\ell$-adic étale cohomology by a Faltings-style crystalline Hodge–Tate comparison
      (`PadicHodgeComparison/`, 538 files `[Open]`) [Community]!
 2. **All odd-rank forms via $\ell$-adic congruences and pseudo-characters (`CongFinOdd`, `limFinOdd_of`):**
@@ -3653,7 +3653,122 @@ The $\alpha$ input agrees by transport of $\mathrm{self}$, and the witness trans
   \qquad P.\mathrm{pol}=Q.\mathrm{pol}=Q'.\mathrm{pol}.
   $$
   `marked_field_pairs_sum_eq_definite_pairs_sum` uses both equalities at lines 13–19 to reindex the product of the polynomial weight and the term for `MoveDefInv`. At degree one, `markWeightedFixedPoint_definitePair_odd_of_counts` uses the same term equality at lines 87–94 to transport finite nonzero support through the inverse equivalence. That support proof uses its separate marked-side finiteness input. The definite form regrouping also uses `DPair.rel_pol_c_term` directly in `summand_toCls` at lines 174–179, with the actual pair built from the form and class representatives and its own `Quot.out`. [Consumer declarations](../sources/SOURCES.md#chapter-12-local-isometry-and-kottwitz-orbital-terms)
-- **Scope of the comparison.** The archive supplies the production proofs for both comparisons and both choices of pair representative. The local results in Lemma 2 retain their named regularity, norm-uniqueness and centralizer-transport interfaces. These proofs concern the same fixed pair data and levels at each call, and the two examples illustrate the necessity of the stated test invariances for descent of the general summand. A comparison of the weighted sums uses the quotient and stabilizer maps in Lemma 1 in addition to the class bijection. The source reading is author-level local R3. Independent review and a Lean kernel replay for this reading remain [Open]. [Declaration and dependency register](../sources/SOURCES.md#chapter-12-local-isometry-and-kottwitz-orbital-terms)
+- **Scope of the comparison.** The archive supplies the production proofs for both comparisons and both choices of pair representative. The [regular twisted norm proof](#why-a-regular-twisted-norm-determines-a-compatible-twisted-conjugacy-class) follows the norm-uniqueness production body. The separate regularity and twisted-centralizer identification supplies enter at their named interfaces. These proofs concern the same fixed pair data and levels at each call, and the two examples illustrate the necessity of the stated test invariances for descent of the general summand. A comparison of the weighted sums uses the quotient and stabilizer maps in Lemma 1 in addition to the class bijection. The source reading is author-level local R3. Independent review and a Lean kernel replay for this reading remain [Open]. [Declaration and dependency register](../sources/SOURCES.md#chapter-12-local-isometry-and-kottwitz-orbital-terms)
+
+#### Why a regular twisted norm determines a compatible twisted conjugacy class
+
+**Motivation.** The norm data of a Kottwitz orbital term include an element $\delta$ and a witness $z$ identifying its ordered Frobenius product with a conjugate of the ordinary element $\gamma$. Changing this choice changes both the input to the twisted test and the map from the ordinary centralizer into the local group. The same change of variables must account for both. We will find a single twisted conjugator by solving a norm-one equation in the commutative algebra generated by the regular norm. In the original counting setting, Kottwitz uses ordinary and twisted orbital integrals on the two sides of this distinction. [Kottwitz, JAMS 5 (1992), printed pp. 376–377](https://webusers.imj-prg.fr/~christophe.cornut/M2/Ref/Kottwitz_PointsShiModp.pdf#page=5) · [Pinned source map](../sources/SOURCES.md#chapter-12-regular-twisted-norm-uniqueness)
+
+**Example 1 (two distinct eigenvalues over a finite field) [Expository].** Let $k=\mathbb F_5$ and $L=k[\alpha]$ with $\alpha^2=2$. The polynomial is irreducible over $k$ and $\sigma(\alpha)=\alpha^5=-\alpha$. Set $r=2$, so $N(d)=d\sigma(d)$, with $\sigma$ entrywise. Write $a=1+\alpha$, $\bar a=1-\alpha$ and $\Gamma=\operatorname{diag}(4,1)$. Then $a\bar a=4$, $a^{-1}=4\bar a$ and $c=a^{-1}\bar a=2+2\alpha$. The characteristic polynomial $(X-4)(X-1)$ has distinct roots. Its commutant is diagonal because any off-diagonal entry commuting with $\Gamma$ is killed by $4-1$.
+
+Take $d=\operatorname{diag}(a,1)$ and $d'=\operatorname{diag}(\bar a,1)$. Both products are $\Gamma$. With $E=(\Gamma-I)/3=\operatorname{diag}(1,0)$, their lifts in $k[\Gamma]\otimes_k L$ are $u=1+(a-1)E$ and $u'=1+(\bar a-1)E$, using $E$ also for $E\otimes1$. Their inverse lifts are $1+(4\bar a-1)E$ and $1+(4a-1)E$. Their ratio is $u'u^{-1}=1+(c-1)E$. The unit $u$ itself solves the norm-one equation since $u^{-1}\sigma(u)=u'u^{-1}$. Thus $h=\operatorname{diag}(a,1)$ is a normalized conjugator.
+
+To see both changes of data, take $z=\begin{pmatrix}1&\alpha\\0&1\end{pmatrix}$ and $z'=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Set $\delta=z^{-1}d\sigma(z)$ and $\delta'=z'^{-1}d'\sigma(z')$. Multiplying the matrices gives
+$$
+\delta=\begin{pmatrix}a&-(a+1)\alpha\\0&1\end{pmatrix},\qquad
+\delta'=\operatorname{diag}(1,\bar a),\qquad
+N(\delta)=\begin{pmatrix}4&3\alpha\\0&1\end{pmatrix},\qquad
+N(\delta')=\operatorname{diag}(1,4).
+$$
+These are the norms $z^{-1}\Gamma z$ and $z'^{-1}\Gamma z'$. The single matrix
+$$
+g=z^{-1}hz'=\begin{pmatrix}-\alpha&a\\1&0\end{pmatrix}
+$$
+satisfies $\delta\sigma(g)=g\delta'=\begin{pmatrix}-\alpha&4\\1&0\end{pmatrix}$. For every $y=\operatorname{diag}(s,t)$ with $s,t\in k^\times$, multiplication also gives
+$$
+\begin{pmatrix}s&(s-t)\alpha\\0&t\end{pmatrix}g
+=g\operatorname{diag}(t,s)
+=\begin{pmatrix}-t\alpha&as\\t&0\end{pmatrix}.
+$$
+The matrix on the left of $g$ is $z^{-1}yz$ and the diagonal matrix on its right is $z'^{-1}yz'$.
+
+**Example 2 (a nonsplit ordinary commutant over a local field) [Expository].** Let $k=\mathbb Q_3$ and $L=k(i)$ with $i^2=-1$. The reduction of $X^2+1$ is irreducible and separable over $\mathbb F_3$, so this is the unramified quadratic extension with $\sigma(i)=-i$. In the matrix coordinate take
+$$
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+\Gamma=2J,\qquad d=I+J,\qquad h=3I+iJ.
+$$
+The characteristic polynomial of $\Gamma$ is $X^2+4$. The matrices commuting with $J$, hence with $\Gamma$, are exactly $bI+cJ$ by equating entries. Here $N(d)=d^2=2J$. In the tensor algebra $k[J]\otimes_k L=L[T]/(T^2+1)$ use the coordinates obtained by evaluating $T$ at $(i,-i)$. Frobenius fixes $T$ and acts on coefficients, hence sends $(v_+,v_-)$ to $(\overline{v_-},\overline{v_+})$. In particular the lift $v=3+iT=(2,4)$ is a unit, with inverse $(1/2,1/4)$, or $(3-iT)/8$ in the polynomial basis. Thus
+$$
+v^{-1}\sigma(v)=\frac{10-6iT}{8}=(2,1/2).
+$$
+The lift $u=1+T=(1+i,1-i)$ has inverse $(1-T)/2$. Put $u'=u\,v^{-1}\sigma(v)$, with coordinates $(2(1+i),(1-i)/2)$ and inverse coordinates $(1/(2(1+i)),2/(1-i))$. Then $\sigma(u')=((1+i)/2,2(1-i))$ and both tensor norms are $(2i,-2i)$. Evaluating at $J$ gives $d'=d(10I-6iJ)/8$, with actual matrix norm $2J$.
+
+In the matrix coordinate take $z=I$ and $z'=D=\operatorname{diag}(1,-1)$. Then $\delta=d$, $\delta'=D d' D=(I-J)(10I+6iJ)/8$ and $N(\delta')=-2J=D\Gamma D$. The same matrix $g=hD=\begin{pmatrix}3&i\\i&-3\end{pmatrix}$ works for both equations. Directly,
+$$
+g^{-1}\delta\sigma(g)=D h^{-1}(I+J)(3I-iJ)D
+=D (I+J)(10I-6iJ)D/8=\delta',
+$$
+and for every invertible $y=bI+cJ$ over $k$, $g^{-1}yg=D y D=bI-cJ$ since $h$ commutes with $y$. To include the separate scalar coordinate, take $(\delta_0,\delta'_0)=(i,-i)$, with norm $1$ for both, and take $z_0=z'_0=1$ and $g_0=i$. Then $g_0^{-1}\delta_0\sigma(g_0)=-i$, while all scalar comparisons are automatic. The pair $(i,hD)$ therefore satisfies both equations in this product model.
+
+The first example uses finite fields. The second realizes the scalar and matrix algebra calculations over a finite unramified coefficient field, with an ordinary commutant that splits only after tensoring. Neither example requires a global hermitian triple. The theorem below uses the actual $p$-adic groups, all their place coordinates, and the tensor coefficient ring at each place.
+
+**Definitions [Lean, read].** Fix a prime $p$, an archive $\mathrm{HTGroup}$ $G$ at $p$, and an integer $r>0$. Write $F=\mathbb Q_p$, $F_r=\mathrm{Qr}(p,r)$, and $K_w=G.\mathrm{Fw}(w)$ for the finite local coefficient fields, indexed by $w\in\mathrm{Fin}(G.m)$. Put $n=G.n$. The groups, inclusion $j$ and Frobenius $\sigma$ are the archive's `Gp`, `Gr`, `inclG` and `sigG`:
+$$
+G_p=F^\times\times\prod_w\mathrm{GL}_n(K_w),\qquad
+G_r=\mathrm{GL}_1(F_r)\times\prod_w\mathrm{GL}_n(K_w\otimes_F F_r).
+$$
+The inclusion is scalar extension, and $\sigma$ acts on the $F_r$ factor, by the archive's $\mathrm{GL}_1$ Frobenius on the scalar coordinate. On the matrix coefficient ring it is $1\otimes\mathrm{Frob}$. In a group with endomorphism $\theta$, define the ordered product $N_\theta(e)=e\theta(e)\cdots\theta^{r-1}(e)$. The notation $\mathrm{IsNrm}(\gamma,\delta,z)$ means $N_\sigma(\delta)=z^{-1}j(\gamma)z$. Write $\mathrm{carry}_z(y)=z^{-1}j(y)z$ and $C(\gamma)=\{y\in G_p:y\gamma=\gamma y\}$. Regularity here is `regular₂`: the characteristic polynomial of each matrix coordinate of $\gamma$ is separable.
+
+**Lemma 1 (ordered products and the polynomial commutant).** An equivariant group homomorphism preserves $N_\theta$, since it preserves every iterate and the product in its given order. On a commutative group, $N_\theta$ preserves multiplication by collecting the factors, and preserves inverses by applying multiplicativity to $ee^{-1}=1$. In any group,
+$$
+N_\theta(g^{-1}e\theta(g))=g^{-1}N_\theta(e)\theta^r(g),\qquad
+e\theta(N_\theta(e))=N_\theta(e)\theta^r(e).
+$$
+The first equation telescopes, and the second lists the same $r+1$ factors on both sides. In particular, with $\theta^r=1$ on the group and $N_\theta(e)=\Gamma$ fixed by $\theta$, $e$ commutes with $\Gamma$.
+
+For a matrix $A$ over a field $K$ with separable characteristic polynomial, the matrix commutant is $K[A]$. Over a splitting field, the eigenvalues are distinct and the eigenvectors give a basis. A commuting matrix is diagonal in that basis, and polynomial interpolation at the eigenvalues gives every such diagonal matrix. Equivalently the commutant there has dimension $n$. The original commutant is the kernel of $X\mapsto XA-AX$, and extending scalars to a field preserves the kernel and its dimension. The elements $1,A,\ldots,A^{n-1}$ are linearly independent by evaluation at the $n$ eigenvalues. Hence they span the original commutant. For the actual tensor-ring targets below we use the specific pinned map and its named surjectivity and injectivity inputs.
+
+**Lemma 2 (the equivariant map and two-sided unit lifts) [Lean, read].** At a place write $K=K_w$, $A=\gamma_w$ as a matrix, $R=K\otimes_F F_r$, $B=K[A]$ regarded as an $F$-algebra, and $S=B\otimes_F F_r$. The archive defines $B$ as `PolyAlg`, the singly generated subalgebra with scalars restricted to $F$. It is commutative and finite over $F$. The homomorphism $\phi:S\to M_n(R)$ is induced by the embedded matrices and the central scalar map. On pure tensors its formula is
+$$
+\phi(b\otimes q)=j_K(b)\,(1\otimes q)I,
+$$
+where $j_K$ extends matrix entries by $K\to R$. If $\tau=1\otimes\mathrm{Frob}$ on $S$, then $\phi(\tau x)=\sigma_w(\phi(x))$. Indeed $\sigma_w$ fixes the embedded entries of $b$ and applies Frobenius to $1\otimes q$. The pure-tensor identity extends by additivity, giving `phi_tw`. For any matrix $y$ over $K$ commuting with $A$, $j_K(y)$ commutes with every $\phi(x)$. It commutes with powers of $A$, with scalars, and hence with the displayed product. The property is preserved by addition, giving the tensor-induction proof of `phi_commute`.
+
+Use the named inputs `exists_matrixAdjoinTensorUnramified_of_commute_separable` (every matrix commuting with $j_K(A)$ has a $\phi$-preimage) and `matrixAdjoinTensorUnramifiedToMatrix_injective` ($\phi$ is injective). If $e$ is invertible and commutes with $j_K(A)$, then so does $e^{-1}$, by multiplying the commutation equality on both sides by $e^{-1}$. Lift both, say $\phi(x)=e$ and $\phi(x')=e^{-1}$. Injectivity applied to $xx'$ and $x'x$ gives $xx'=x'x=1$, so the lift is a unit with inverse $x'$. The induced unit homomorphism $\Phi:S^\times\to\mathrm{GL}_n(R)$ is injective because equality of units is determined by their values. It is Frobenius-equivariant by `phi_tw`. Hereafter $\tau$ also denotes its action on units.
+
+**Conditional theorem (a single compatible conjugator) [Lean, read].** For every prime $p$, archive $\mathrm{HTGroup}$ $G$ at $p$, integer $r>0$, regular $\gamma\in G_p$ and two pairs $(\delta,z),(\delta',z')\in G_r^2$ satisfying $\mathrm{IsNrm}(\gamma,\delta,z)$ and $\mathrm{IsNrm}(\gamma,\delta',z')$, assume the following pinned supplies at the specified data.
+
+- `twistedNormConj_normalize_and_degree_one` gives the normalized witness with transport element $1$. From `hermitianTripleFrobeniusTwist_order_fixed_points` use $\sigma^r(e)=e$ for every $e\in G_r$ and $\sigma(j(y))=j(y)$ for every $y\in G_p$. Its additional clauses assert that $j$ is injective and that every $\sigma$-fixed element of $G_r$ belongs to its range.
+- Use the surjectivity and injectivity supplies in Lemma 2 for each matrix coordinate. For the finite commutative $F$-algebra $B$ at that coordinate, `exists_unit_of_frobenius_norm_one_tensor_Qr` gives, for every $a\in S^\times$ with $N_\tau(a)=1$, a $v\in S^\times$ with $a=v^{-1}\tau(v)$.
+- In the scalar coordinate `twisted_conj_of_twistedNorm_eq_GL_one_unramified` gives a twisted conjugator for any two elements of $\mathrm{GL}_1(F_r)$ with identical ordered norms.
+
+Then there exists $g\in G_r$ such that both
+$$
+\delta'=g^{-1}\delta\sigma(g)
+\qquad\text{and}\qquad
+\forall y\in C(\gamma),\quad \mathrm{carry}_{z'}(y)=g^{-1}\mathrm{carry}_z(y)g.
+$$
+This is the quantifier order of `NrmUnique.nrm_unique`. The uniqueness is of the compatible class of the norm data. The assertion allows more than one $g$.
+
+*Proof.* Put $d=z\delta\sigma(z)^{-1}$ and $d'=z'\delta'\sigma(z')^{-1}$. Normalization gives $N_\sigma(d)=N_\sigma(d')=j(\gamma)$. This also follows by the first ordered-product identity with conjugators $z^{-1}$ and $z'^{-1}$ and $\sigma^r=1$. By the second identity and Frobenius fixedness, $d$ and $d'$ commute with $j(\gamma)$. Projection is equivariant at each place and at the scalar coordinate, so the projected ordered norms agree. The two commutation equalities also project to the matrix equalities required in Lemma 2.
+
+At a place lift $d_w,d'_w$ to $u,u'\in S^\times$. Equivariance gives
+$$
+\Phi(N_\tau(u))=N_{\sigma_w}(d_w)
+=N_{\sigma_w}(d'_w)=\Phi(N_\tau(u')).
+$$
+Using injectivity and then commutativity, we obtain $N_\tau(u'u^{-1})=N_\tau(u')N_\tau(u)^{-1}=1$. Apply tensor Hilbert 90 to $u'u^{-1}$ to get $v$ as in the hypotheses. Rearrangement in the commutative group gives $u'=v^{-1}u\tau(v)$. Thus $H_w=\Phi(v)$ satisfies $d'_w=H_w^{-1}d_w\sigma_w(H_w)$. Moreover the value of $H_w$ is $\phi(v)$, so `phi_commute` shows that this particular $H_w$ commutes with the embedded value of every invertible ordinary matrix centralizing $\gamma_w$.
+
+Choose the $H_w$ and take $h_0$ from the scalar supply. Their tuple $hh=(h_0,(H_w)_w)$ satisfies $d'=hh^{-1}d\sigma(hh)$ by coordinate equality. If $y\in C(\gamma)$, then each $y_w$ centralizes $\gamma_w$. The matrix commutation just proved and commutativity in $\mathrm{GL}_1(F_r)$ give $hh^{-1}j(y)hh=j(y)$ for all such $y$.
+
+Set $g=z^{-1}hhz'$. Substituting the definitions and using that $\sigma$ preserves products and inverses gives
+$$
+g^{-1}\delta\sigma(g)
+=z'^{-1}hh^{-1}\bigl(z\delta\sigma(z)^{-1}\bigr)\sigma(hh)\sigma(z')
+=z'^{-1}d'\sigma(z')=\delta'.
+$$
+For each $y\in C(\gamma)$, the same $g$ gives
+$$
+g^{-1}\mathrm{carry}_z(y)g
+=z'^{-1}hh^{-1}j(y)hhz'=z'^{-1}j(y)z'=\mathrm{carry}_{z'}(y).
+$$
+This proves both conclusions with a single witness. $\square$
+
+**Removing regularity [Expository].** In the first coefficient model let $\Gamma=I_2$ and use $z=z'=I_2$. Take $\delta=I_2$ and $\delta'=\operatorname{diag}(-1,1)$. Both have ordered norm $I_2$, and $h=\operatorname{diag}(\alpha,1)$ gives $\delta'=h^{-1}\sigma(h)$ since $\sigma(\alpha)=-\alpha$. Now $k[\Gamma]=kI_2$, whereas the commutant is all of $M_2(k)$ and the ordinary group centralizer is $\mathrm{GL}_2(k)$. Any compatible $g$ over $L$ would commute with every matrix in $\mathrm{GL}_2(k)$. Commuting with $\operatorname{diag}(2,1)$ makes $g$ diagonal, and commuting with $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ forces its two diagonal entries equal. For such a scalar $g$, $g^{-1}\sigma(g)$ is scalar and cannot equal $\delta'$. Ordinary matrix Hilbert 90 therefore gives a twisted conjugator in this example while the compatibility condition fails for every possible choice. The algebra lift in Lemma 2 would already fail on the nonscalar $\delta'$.
+
+**Return to the orbital term.** In `Pair.term_eq_termAt` the two witnesses are the supplied $(\delta,z)$ and the choice $(\delta_0,z_0)$ for the same `P.atP`. The regular-local-image input provides regularity and sends each $y$ of `P.cent` by `locC` into $C(P.\mathrm{atP})$. Line 26 takes the two conclusions of the theorem. Lines 37–41 apply the universal equation to each such image to obtain equality of the two `toQr` homomorphisms after conjugation by the inverse of the very same local element. Lines 44–46 use both this equality and the twisted conjugacy of $\delta$. The separate `map_centralizer_regular_twistedCentraliser` input puts the image of `toQr` in the twisted centralizer for the original $\delta$ at lines 54–57. The established [orbital comparison](#why-local-isometry-preserves-the-kottwitz-orbital-term) uses these facts with away-from-$p$ trivialization transport and the two test invariances. The no-witness branch in `Pair.term` is zero by definition.
+
+**Reading and attribution.** This is a local, author-level reading of the Alpöge–Claude A2 production proof and `PolySubComm`, including the forwarding theorem and its use in `Pair.term_eq_termAt`. Lemma 1 supplies the elementary group and field calculations behind the argument. The pinned tensor Hilbert 90, local normalization and Frobenius, matrix-map injectivity and surjectivity, and scalar Hilbert 90 enter through their named interfaces. The two examples and the deletion calculation are the book's exposition. The [Henselian fixed-unit norm](#lifting-fixed-units-as-norms-in-henselian-rings) and [idempotent lifting](#lifting-idempotents-in-finite-algebras) enter the earlier fixed-polynomial fiber argument. Independent review, section-specific kernel replay and compiled reachability remain [Open]. [Source register](../sources/SOURCES.md#chapter-12-regular-twisted-norm-uniqueness)
 
 ### 12.4.5 Compact-open fixed spaces and the smooth contragredient
 
@@ -4438,6 +4553,7 @@ The [§12.4.11 Lean source map](#12411-from-a-conductor-ball-average-to-the-mira
 | `weight_one_geometric_realization`, `geoOne_holds`; `UpperTheory.TP.K.tLiftK` | `src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/WeightOneGeometricRealization.lean:7,11`; `src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/ThetaKernels/TLiftK.lean:4` | Proposition 12.3 & Section 12.4.4: odd-rank Kuga–Sato / algebraic holomorphic Lefschetz seed (`geoOne_holds`, cone 45,859) and stable-range definite-unitary theta lift (`tLiftK`, cone 20,485) (top wrappers `R3`; internal cones `[Open]`). | [Lean, read] |
 | `MarkWeightedFixedPointEqDefinitePairOdd`; `exists_root_enum`, `markWeightedFixedPoint_definitePair_odd_of_counts` | `src/Development/AbelianVarietyTheory/Statements/PlaceShiftStatements/MarkWeightedFixedPointEqDefinitePairOdd.lean:50–56`; `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/MarkWeightedFixedPointDefinitePairOddOfCounts.lean:14–30,32–111` | Section 12.4.4 ([marked fixed-point counts](#from-marked-fixed-point-counts-to-root-weights-on-definite-pairs)): conditional reduction from marked fixed-point counts `cxTotalM` to definite-pair root-sum weights `dSumIrr` at $G.a=1$ and odd $G.n$ (local `R3`; three input producers read in the [regular fixed-line subsection](#why-regular-fixed-line-counts-become-marked-pair-sums); `FixK_holds` and `TraceDefinitePairsEqAutomorphicTrace` `[Open]`). | [Lean, read] |
 | `complex_count_regular_marked_points`, `finitely_many_marked_classes_term_degree_one`, `marked_field_pairs_sum_eq_definite_pairs_sum` | `src/Development/AutomorphicArithmetic/Foundations/EtaleClopenDescent/ComplexCountRegularMarkedPoints.lean:1–571`; `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/FinitelyManyMarkedClassesTermDegreeOne.lean:1–143`; `.../MarkedFieldPairsSumEqDefinitePairsSum.lean:11–19` | Section 12.4.4 ([regular fixed-line subsection](#why-regular-fixed-line-counts-become-marked-pair-sums)): producer bodies of `CxCountRegMark`, `FinitelyManyMarkedClassesTermDegreeOne`, and `MoveDefInv` (local `R3`). The [regular-test finiteness producer](#why-regular-tests-have-finite-marked-orbital-support) is read below the cutoff. The [polynomial move subsection](#how-an-odd-rank-polynomial-move-changes-the-hermitian-form) reads `move_definite`. The [local-isometry subsection](#why-local-isometry-preserves-the-kottwitz-orbital-term) reads both representative comparisons. The other imported orbital and fixed-point comparisons remain [Open]. | [Lean, read] |
+| `NrmUnique.nrm_unique`; `PolyTensor.phi_tw`, `phi_commute` | `TwistedConjOfTwistedNormConjHermitianTripleRegul.lean:19–149`; `PolySubComm.lean:14–78` | Section 12.4.4 ([regular twisted norm uniqueness](#why-a-regular-twisted-norm-determines-a-compatible-twisted-conjugacy-class)). Matrix and scalar conjugators assemble to one element carrying every ordinary centralizer image. Deeper local inputs enter at their named statements. | [Lean, read] |
 | `finite_cls_term_one_a_one`; `finite_markedPairClasses_degreeOne_term_ne_zero` | `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/FiniteMarkedPairClassesDegreeOneTermNeZero.lean:24–289`; `FiniteMarkedPairClassesDegreeOneTermNeZeroStatement.lean:7–8` | Section 12.4.4 ([finite marked orbital support](#why-regular-tests-have-finite-marked-orbital-support)). One denominator for the pair element and its inverse, bounded minimal polynomials and a finite union of fixed-polynomial class sets. The compact-support denominator, local orbit and fixed-polynomial inputs are used at statement level. | [Lean, read] |
 | `everyCharacter_of_row`, `everyCharacter`, `riemannHypothesis` | `src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean:7,10,13` | Proposition 12.2(2): master root assembly passing `Row0b recT` and `recTExists` into `OpenLiteratureStatements` and `vwin_of_row` (cone 175,173). | [Lean, read] |
 | `exists_locPrime_tied` | `src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/ExistsLocalPrimeAinf.lean:281` | Section 12.5.1: inhabits Fontaine period-ring tie `LocTied`, confirming non-vacuity of `PropsB.above` (`[Community]` vacuity check). | [Lean] |
