@@ -110,6 +110,7 @@
 <!-- Chapter 12, §12.4.4 includes the fixed-polynomial pair fibers (#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes). -->
 <!-- Chapter 12, §12.4.4 includes Why every finite-dimensional rational algebra has a full integral order (#why-every-finite-dimensional-rational-algebra-has-a-full-integral-order). -->
 
+<!-- Chapter 12, §12.4.4 includes Why tensoring a central simple ring with a simple algebra preserves simplicity (#why-tensoring-a-central-simple-ring-with-a-simple-algebra-preserves-simplicity). -->
 <!-- Chapter 12, §12.4.4 includes Why a fixed integral order is Azumaya at almost every prime (#why-a-fixed-integral-order-is-azumaya-at-almost-every-prime). -->
 <!-- Chapter 12, §12.4.4 includes the cofinite integral matrix model (#why-one-fixed-polynomial-has-a-separable-integral-matrix-model-at-almost-every-place). -->
 <!-- Chapter 12, §12.4.4 includes From residue-field cyclic vectors to one integral intertwiner (#from-residue-field-cyclic-vectors-to-one-integral-intertwiner). -->

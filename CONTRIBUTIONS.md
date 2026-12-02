@@ -2980,6 +2980,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib and classical background.** Johan Commelin is credited on module finiteness. Mario Carneiro, Kevin Buzzard and María Inés de Frutos-Fernández are credited on the Noetherian module file. John Voight supplies the classical left order construction and proof over a Noetherian domain. [Source register](sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
 - **Open book.** Hongmin Li with OpenAI Codex assistance supplies the English derivation, the matrix and dual-number calculations, the deletion controls and the traced consumer. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#why-every-finite-dimensional-rational-algebra-has-a-full-integral-order)
 
+### Chapter 12 §12.4.4, tensor product simplicity
+
+- **Levent Alpöge with Claude.** A2 supplies the right-basis coefficient lemmas, the coefficient-ideal normalization, the commutator argument and tensor simplicity, with the actual left and right action consumer. [Declaration register](sources/SOURCES.md#chapter-12-tensor-product-simplicity)
+- **Mathlib and classical background.** Jakob von Raumer is credited on tensor basis coordinates and Jujian Zhang on simple rings and two-sided ideals. John Voight gives a parallel proof of tensor simplicity and the field action isomorphism. [Source register](sources/SOURCES.md#chapter-12-tensor-product-simplicity)
+- **Open book.** Hongmin Li with OpenAI Codex assistance supplies the fixed-support exposition, the two complete hand calculations and deletion tests, and the link back to the same field action and local matrix. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#why-tensoring-a-central-simple-ring-with-a-simple-algebra-preserves-simplicity)
+
 ### Chapter 12 §12.4.4, local freeness and Azumaya orders
 
 - **Levent Alpöge with Claude.** A2 supplies the fixed-basis coordinate descent, the determinant calculation and its Azumaya instance, together with the call in the local matrix construction. [Declaration register](sources/SOURCES.md#chapter-12-local-freeness-and-azumaya-orders)
