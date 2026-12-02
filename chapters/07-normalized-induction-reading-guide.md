@@ -27,3 +27,5 @@ The chapter continues with [§7.4.3.17](07-chains-of-theta-lifts.md#74317-separa
 [§7.4.3.28](07-chains-of-theta-lifts.md#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space) proves the finite average on an algebraic representation space and follows it into the single-cell kernel and graded descent.
 
 [§7.4.3.29](07-chains-of-theta-lifts.md#74329-why-fixed-vectors-complement-the-coinvariant-relations) constructs the fixed coefficient projection along the coinvariant relations and applies it to the coefficient vanishing step of Lemma 7.3m.
+
+[§7.4.3.30](07-chains-of-theta-lifts.md#74330-how-local-compactness-and-total-disconnectedness-give-compact-open-subgroups) proves the compact open neighborhood and uniform right-multiplier lemmas that supply the initial compact open subgroup.

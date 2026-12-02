@@ -47,6 +47,7 @@
 <!-- Chapter 7 includes §7.4.3.27 (#74327-why-the-same-matrix-gives-only-one-permutation), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.28 (#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.29 (#74329-why-fixed-vectors-complement-the-coinvariant-relations), linked from the normalized-induction reading guide. -->
+<!-- Chapter 7 includes §7.4.3.30 (#74330-how-local-compactness-and-total-disconnectedness-give-compact-open-subgroups), linked from the normalized-induction reading guide. -->
 - [7. Chains of theta lifts](chapters/07-chains-of-theta-lifts.md)
   - [Normalized induction and Jacquet modules](chapters/07-normalized-induction-reading-guide.md)
 - [8. Divisibility at inert primes](chapters/08-divisibility-at-inert-primes.md)
