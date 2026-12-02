@@ -427,6 +427,8 @@ translates of a fixed lattice and explains the conditional Fubini step.
 
 **P11, §10.4.12.1.** Local R3 [Lean, read] for Mathlib's `Ideal.exists_pow_inf_eq_pow_smul`, `Stable.of_le`, `submodule_fg_iff_stable` and their Rees algebra and degree-bounded generation proofs. A2 uses $j=c+1$ for the original relation functional and the stable intersection on the original coefficient DVR in the GoodO separation step. [Textbook](../chapters/10-congruence-modules-to-sha.md#artin-rees-uniform-truncation) · [Declaration map](../sources/SOURCES.md#chapter-10-artin-rees)
 
+**P11, §10.4.12.2.** Author-level local R3 [Lean, read] for the pinned product and coextension supply, the same-presentation projections, both directions of the module-object comparison, and A2 at the call sites fixing the target before the functional. The prior quotient factorization and remaining arithmetic inputs retain their own reading scope. [Declaration ledger](../sources/SOURCES.md#chapter-10-injective-target) · [Subsection](../chapters/10-congruence-modules-to-sha.md#injective-target-for-selmer-relations)
+
 **P11, global Selmer presentation (§10.4.12).** R3 for the specified bodies of `oneMatrix_of_galoisCohomology`, `GlobalTheory.SelFun.Level.level`, `GlobalTheory.KRep.kernelRep`, the residual obstruction count, and `selC_transfer`, and for the indicated universal-evaluation and determinant consumers. The totally complex Poitou–Tate input, local/global finiteness and Euler inputs, crystalline comparison, signature and residual supplies retain their individual reading boundaries. [Chapter 10](../chapters/10-congruence-modules-to-sha.md#10412-a-square-presentation-of-the-global-selmer-functor)
 
 

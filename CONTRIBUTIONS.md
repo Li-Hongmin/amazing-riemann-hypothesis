@@ -1,5 +1,9 @@
 # Contributions
 
+## Chapter 10 One injective target for the relation functionals (2026-12-03)
+
+Levent Alpöge with Claude supplied the A2 residue embedding and extension consumer. Jujian Zhang and Junyan Xu supplied the Mathlib character separation and abelian-group embedding. Jujian Zhang supplied the module-category construction, and Jujian Zhang and Kevin Buzzard are credited in the categorical injectivity file. The Stacks Project records the classical comparison. Hongmin Li with OpenAI Codex supplied the English proofs, hand calculations, counterexample and call-site diagram. [Subsection](chapters/10-congruence-modules-to-sha.md#injective-target-for-selmer-relations) · [Sources](sources/SOURCES.md#chapter-10-injective-target)
+
 ## Chapter 10 Artin–Rees and relation truncation (2026-12-02)
 
 Andrew Yang is credited in the pinned Mathlib filtration and Rees-algebra files. Levent Alpöge with Claude supplied the A2 relation extension and the open coefficient-ring consumers. The Stacks Project gives the classical homogeneous-generator proof. Hongmin Li with OpenAI Codex supplied the English exposition of the pinned stabilization proof, the two exact calculations, the two hypothesis tests, and the declaration-to-consumer map. [Subsection](chapters/10-congruence-modules-to-sha.md#artin-rees-uniform-truncation) · [Sources](sources/SOURCES.md#chapter-10-artin-rees)
