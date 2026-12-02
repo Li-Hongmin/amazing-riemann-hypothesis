@@ -3621,10 +3621,13 @@ well as `weilRepresentationUnitaryPair` (`ImportsBis.lean:8–11`),
 (`HermitianAdjointLawsStandardCharacterStatement.lean:10–11`),
 `exists_isMaj_frameInv_eq` / `isMaj_iff`, `isSelfDualC_frameLat` and
 `rapidDec_of_cuspForm`, are used at `[Lean]` interface level here.
-`CuspRapidDecay`, `WeilSiegelFormulaUnitary` and
-`SiegelEisensteinContinuation` enter as explicit `Published` premises.
-Independent review of §19.6.1, Lean kernel replay, and the second-term
-identity and global field-reader exclusion from §19.6 remain `[Open]`.
+The two diagonal-growth and theta-average bodies are read in
+[§19.6.2](#1962-square-integrability-and-moderate-growth-of-theta-slices).
+`CuspRapidDecay`, `WeilSiegelFormulaUnitary` and `SiegelEisensteinContinuation` enter as explicit `Published` premises.
+A distinct-source review accepted five scoped claims of §19.6.1,
+including the conditional interface match and the quotient volume.
+Lean kernel replay, the second-term identity and the global field-reader
+exclusion from §19.6 remain [Open].
 [Pinned declarations and line ranges](../sources/SOURCES.md#chapter-19-conjugate-orientations-and-the-convergent-range)
 
 For the classical comparison, Li §2.4 (pp. 5–6) summarizes the same
@@ -3637,6 +3640,250 @@ their Theorem 1.3 (pp. 6–7) treats the complementary window
 $(n+\epsilon_0)<m\leq 2(n+\epsilon_0)$ and notes that the convergent range
 was established earlier. These are `[Paper]` comparisons under their
 respective normalizations. [Li2024](https://arxiv.org/pdf/2402.12159v2) · [GanQiuTakeda2014](https://arxiv.org/pdf/1207.4709v3)
+
+### 19.6.2 Square-integrability and moderate growth of theta slices
+
+**Motivation.** The seesaw exchange in [§19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range)
+uses two estimates on a theta kernel. For each source point $g$, the target
+slice must belong to $L^2([H])$. As $g$ varies, its squared $L^2$ norm must
+be bounded by a fixed power of the source height. The first estimate
+comes from absolute integrability of a doubled theta slice. The second
+comes from a uniform bound on the Eisenstein series that represents its
+target average.
+
+**Example 1 (phase and averaging).** Take a source character $k\mapsto i^k$ on
+$\mathbb Z/4\mathbb Z$ and fix $k=1$. On the three-point target group
+with counting Haar measure, a slice takes the values $1+i,\ 2-i,\ 0$.
+Its squared moduli are $2,5,0$. With phase $i$ the
+doubled slice has values $-2i,-5i,0$. Multiplication by $i$ recovers
+$2,5,0$ pointwise, and the absolute values of the doubled slice already
+give $2,5,0$. The doubled integral is $-7i$, whereas the doubled average is
+$-7i/3$. Multiplying the average by the phase and volume gives
+$3i(-7i/3)=7$, the squared $L^2$ norm. Halving the Haar measure changes
+the volume to $3/2$ and the squared norm to $7/2$, while the average
+stays $-7i/3$. This finite model illustrates the phase and the volume
+conversion. Its integrability comes from the finite domain. [Expository]
+
+**Example 2 (pulling a polynomial bound back to the diagonal).** At one
+real place, use the height
+$H(x)=\max(1,\|x\|_{\mathrm{op}},\|x^{-1}\|_{\mathrm{op}})$.
+For $x=\operatorname{diag}(3,1/2)$, its inverse is
+$\operatorname{diag}(1/3,2)$, so $H(x)=3$. The repeated block
+$X=\operatorname{diag}(x,x)$ and its inverse have the same operator norms
+as $x$ and $x^{-1}$, giving $H(X)=3\le H(x)^2=9$. Suppose a model
+Eisenstein bound is $|E(Y)|\le 2H(Y)^3$ and the target volume is $4$.
+At $X$ this gives $4|E(X)|\le 8\cdot 27=216$. Using just the product
+comparison gives $4|E(X)|\le 8H(x)^6=5832$. The comparison produces a
+uniform exponent $6$ from the doubled exponent $3$, even when the
+estimate is loose at individual points. At the identity the same
+constants give a bound of $8$. This matrix model illustrates the height
+calculation. Its height has one local factor and its Eisenstein bound is
+assumed. The archive's adelic $D7$ datum and its two analytic inputs require
+the hypotheses of the lemma below. [Expository]
+
+**Definitions.** Use the source-first $\mathrm{Pair}$ of §19.6.1 on a
+fixed archive datum $D:D7$. Write $a=\operatorname{rank} A$,
+$b=\operatorname{rank} B=a+t$, $r=\operatorname{wittIndex}(B)$, and
+$G=U(A)(\mathbb A)$, $H=U(B)(\mathbb A)$,
+$G^\square=U(A\oplus(-A))(\mathbb A)$. Write $M$ for the adelic majorant
+frame (the variable named `a` in Lean), and $\iota$ for the doubling
+embedding. The setting requires $a,t\ge 1$, the stipulated infinite
+place family, source signature and Cartan frame, and Cartan involutions
+$s_A,s_B$ with the source frame compatibility. The `Pair` also supplies
+the majorant condition on $M$ and its archimedean normalization
+$M_\tau^{\mathrm H}(G_\tau s_{A,\tau})M_\tau=I$, with $G_\tau$ the
+source Gram matrix. The Weil datum $\omega$ has additive character
+$\psi$ (standard by the datum) and circle-valued splitting characters
+$\chi_A,\chi_B$. The Fock hypothesis on $\Phi$ means that it is a theta
+function and that all words of some fixed length in the specified
+archimedean annihilation operators kill it.
+
+There are two measures. On the additive mixed space $WO(A,B)$, the
+Haar measure $\nu$ and fundamental domain $\mathcal F$ for the rational
+lattice satisfy $\nu(\mathcal F)=1$ (`IsCovolOne`). For a doubled vector $\delta$ the Siegel–Weil section is
+$$
+S_\delta(x)=\int_{\mathcal F}
+  [\omega^\square(x,1)\delta](w,-w)\,d\nu(w).
+$$
+Here $(w,-w)$ is the specified Lagrangian embedding of the mixed space. On $H$, take any Haar measure $m_H$ and let $\mu_H$ be its
+quotient measure on $[H]$, the left quotient of $H$ by $U(B)(F)$. Write
+$V=\mu_H([H])$, a finite positive real number. In this section
+`thetaMean` is the integral against $\mu_H/V$. The Petersson pairing
+uses $\mu_H$ itself and is linear in the first slot. The additive
+covolume normalization and the target quotient volume enter different
+integrals.
+
+Let $H_A(g)$ and $H_\square(x)$ be the archive group heights on $G$ and
+$G^\square$. Moderate growth for a complex function $P$ on $G$ means
+$|P(g)|\le C H_A(g)^d$ for some real $C$ and natural $d$, for every $g$.
+For a target slice, `MemL2Quotient` records rational left invariance
+and $L^2(\mu_H)$ membership of its descended function. [Lean, read]
+
+**Lemma 19.6.2 (diagonal theta-slice estimate).** Assume
+`Published.WeilSiegelFormulaUnitary` and
+`Published.SiegelEisensteinContinuation`. In the setting just defined,
+suppose $a<t$ and $r=0$ or $r<t$. For every Fock vector $\Phi$, put
+$K_g(h)=\Theta_\omega(g,h;\Phi)$. Then every $K_g$ belongs to
+`MemL2Quotient` on $[H]$. For some $C\ge0$ and $N\in\mathbb N$,
+uniformly in $g$,
+$$
+\langle K_g,K_g\rangle_{[H]}=\|K_g\|_{L^2(\mu_H)}^2
+\ \le\ VC H_A(g)^{2N}.
+$$
+The pairing on the left is real and nonnegative, so the inequality also
+bounds its complex modulus. [Lean, read]
+
+**Proof.**
+
+1. **Double the slice.** The doubled Weil datum $\omega^\square$ on
+   $(A\oplus(-A),B)$ has source character $1$ and target character
+   $\chi_B$. Put $\delta(x_L,x_R)=\Phi(x_L)\overline{\Phi(-x_R)}$.
+   The doubling theta clause makes $\delta$ a theta function and
+   gives the action identity before evaluation at zero, the operation
+   defining each theta kernel in the mixed model. Its proof
+   uses the negative-space Weil datum to conjugate the second factor,
+   then the orthogonal-sum tensor rule. The source characters multiply
+   to $\chi_A\chi_A^{-1}=1$. The negative-space action contributes
+   $\chi_B(\det g_2)^{-1}$ on the second block and both block projections
+   send zero to zero. Thus at $g_1=g_2=g$, with
+   $\xi(g)=\chi_B(\det g)$ and
+   $T_x(h)=\Theta_{\omega^\square}(x,h;\delta)$, one has
+   $$
+   |K_g(h)|^2=\xi(g)T_{\iota(g,g)}(h),
+   \qquad |K_g(h)|^2=|T_{\iota(g,g)}(h)|.
+   $$
+   The second equality follows from $|\xi(g)|=1$. The first equality
+   will also let us integrate the complex doubled kernel itself.
+   [Lean, read]
+
+2. **Descend and apply the convergent formula.** Since $b=a+t$ and
+   $a<t$, we have $2a<b$. The Witt condition is precisely
+   $r=0$ or $a+r<b$. In `thetaMean_eq_eis_of_weil` the equality of
+   `wittIdx` and `wittIndex` translates this hypothesis to the
+   spelling used in `Published.WeilSiegelFormulaUnitary`. The input's
+   doubled-datum clause gives absolute integrability of the descended
+   $T_x$ for *every* $x\in G^\square$. Its $2a<b$ clause also gives
+   rational parabolic invariance of the section, absolute coset
+   convergence and equality of the coset sum with the quotient
+   average. The production proof reads the integrability clause
+   directly and identifies the coset sum with $E(S_\delta)$.
+   Here `swSection_eq_swSec` identifies the two versions of the section
+   by comparing the two blocks of $(w,-w)$ under the same additive
+   $(\nu,\mathcal F)$. We obtain
+   $$
+   M_\delta(x):=\frac{1}{V}\int_{[H]}T_x(h)\,d\mu_H(h)
+   =E(S_\delta)(x).
+   $$
+
+   The Weil action preserves theta functions. Its rational
+   automorphy, applied to $(1,\gamma)(g,h)$ for $\gamma\in U(B)(F)$,
+   gives $K_g(\gamma h)=K_g(h)$. Continuity comes from the Weil
+   evaluation map. The quotient measurability lemma applied to this
+   continuous invariant lift gives almost-everywhere strong
+   measurability downstairs. Absolute integrability of $T_{\iota(g,g)}$
+   and the modulus identity in Step 1 now give integrability of
+   $|K_g|^2$. This proves the $L^2$ clause, with rational invariance
+   supplying the other part of `MemL2Quotient`. [Lean, read]
+
+3. **Find the holomorphic value and bound its height.** Compact
+   finiteness enters here. The doubled vector is a polynomial Fock
+   vector by the tensor-map supplier. The normalized majorant
+   gives a doubled Cartan involution commuting with $K_{\!M}$
+   (`Khat A M`). The compact-commuting-Cartan theorem therefore gives
+   a finite-dimensional span of the $K_{\!M}$ orbit of $\delta$.
+   This is the compact-finiteness input to the section-membership
+   theorem, which places $S_\delta$ in the degenerate principal series
+   at $s_0=(b-a)/2$ with inducing character $\chi_B^{-1}$.
+
+   The self-dual frame lattice and the majorant provide adelic
+   Iwasawa decomposition with this $K_{\!M}$. The decomposition
+   gives $x=pk$ with $p$ in the adelic Siegel parabolic and $k\in K_{\!M}$.
+   The associated positive parabolic height $h_M(x)$ gives the flat
+   family $S_s(x)=S_\delta(x)h_M(x)^{s-s_0}$. The inverse character is
+   Hecke because inversion preserves continuity and rational triviality. Its restriction to
+   the base-field ideles is still $\eta^b$, since $\eta$ is quadratic
+   (`resEta_inv`). These are the inputs to
+   `Published.SiegelEisensteinContinuation` for this family.
+
+   The convergence half-plane in the archive is
+   $\operatorname{Re}s>a/2$. At its own base point the flat section
+   equals $S_\delta$ (`flatH_self`), and
+   $s_0-a/2=(t-a)/2>0$. The convergent flat family is holomorphic
+   there, giving `EisValueAt` with value $M_\delta$ by Step 2.
+   Continuation supplies `EisRegularAt` with some order $k$ at
+   $s_0$. This means the family multiplied by $(s-s_0)^k$ extends
+   holomorphically on a disk and satisfies a uniform height-power
+   bound there. To use this at order zero, `EisRegularAt.of_eisValueAt`
+   uses holomorphy of the actual value to show that the regularized
+   family vanishes at the center whenever the order is positive.
+   Dividing out one factor uses the holomorphic divided difference,
+   with its center value given by the derivative. On a smaller disk
+   the Schwarz estimate bounds this divided difference by the same
+   height power with a changed constant. Repeating to order zero
+   and evaluating at the center gives
+   $$
+   |M_\delta(x)|\le C H_\square(x)^N
+   $$
+   with one $C,N$ for all $x$. The constant is nonnegative because the
+   height is positive and the bound holds at the identity. [Lean, read]
+
+4. **Return to the source height and measure.** Integrate the first
+   equality of Step 1 using $\mu_H$. The character is constant in
+   $h$, so
+   $$
+   \langle K_g,K_g\rangle_{[H]}
+     =\xi(g)V M_\delta(\iota(g,g)),
+   \qquad
+   \|K_g\|_{L^2(\mu_H)}^2=V|M_\delta(\iota(g,g))|.
+   $$
+   The group-height comparison `IoHeight.height_io_le` gives
+   $H_\square(\iota(g_1,g_2))\le H_A(g_1)H_A(g_2)$.
+   At each place the block diagonal and its inverse have matrix
+   norms bounded by the maximum of their corresponding block norms.
+   The heights include $1$ as well as the forward and inverse norms,
+   so the local maximum is bounded by the product of the two block
+   heights. Multiply over the places, using finite support of the
+   nontrivial finite-place factors. The archive packages the result
+   with witnesses $(C_2,c)=(1,1)$. In the general witness notation
+   the final bound is $VC C_2^N H_A(g)^{2cN}$, which gives the
+   claimed $VC H_A(g)^{2N}$ with those witnesses. [Lean, read]
+
+**Notes.** In the seesaw hypotheses of §19.6.1, this lemma supplies the
+target $L^2$ clause and the moderate-growth clause for the diagonal
+Petersson pairing, separately for each input vector. The consumer
+uses source rational invariance to pass the latter bound to the
+quotient height, and rapid decay to make the resulting weighted
+source integral finite. Source integrability at fixed target point
+uses the separate pointwise-in-$g$ bound from
+`theta_kernel_moderate_growth_both_variables`. The next doubling
+supplier is `doublingBasicIdentity_flatSection_cuspForms`, called at the
+same $s_0$ in §19.6.1.
+
+The reading is author-level local R3 for
+`ThetaKernelNormSqModerateGrowthLarge.lean:31–145` and
+`ThetaIntegralEqSiegelEisensteinOfWeilRange.lean:23–33`, with the
+direct doubling, compact-finiteness and height steps identified in the
+source record. The two `Published` propositions are named inputs.
+The remaining direct suppliers used through their interfaces are the
+Weil-model constructors and tensor rules, the deeper compact-Fock
+theorems, self-dual lattice Iwasawa and section membership, and the
+quotient measure and measurability results. Independent review of this
+subsection and Lean kernel replay are [Open]. [Source record](../sources/SOURCES.md#chapter-19-square-integrability-and-moderate-growth-of-theta-slices)
+
+Weil's original Proposition 8 (pp. 75–76) gives the convergence
+criterion in his classical-group notation. His Theorem 5 (pp. 76–77)
+uses a target quotient measure of mass one for the large-range identity.
+For the unitary comparison, Li's §2.3, pp. 4–5, gives the window
+and Theorem 2.3.1 gives $E=\tfrac12 I$ in the large-rank case with
+Tamagawa measure. Here the rank of the doubled source *space* is
+$2a$, so Li's $n$ for that space is $a$, and his $m$ is $b$. Gan–Qiu–Takeda,
+§2.5, pp. 10–11, give unitary Tamagawa volume $2$, and §3.1, p. 14,
+uses the quotient average and states the convergence window. This
+explains the archive's average convention and the single factor
+$V$ when returning to Petersson measure. Li's §2.4, p. 6, also shows
+the character twist in the doubled Weil tensor product. These are
+[Paper] comparisons under their stated conventions.
+[Weil1965](https://doi.org/10.1007/BF02391774) · [Li2024](https://arxiv.org/pdf/2402.12159v2) · [GanQiuTakeda2014](https://arxiv.org/pdf/1207.4709v3)
 
 ## 19.7 Status of the open items
 
@@ -3670,7 +3917,8 @@ respective normalizations. [Li2024](https://arxiv.org/pdf/2402.12159v2) · [GanQ
 | 19.4 | Does the RH proof consume the full `DoublingMethod`? How does the normalization compare? | Closed for the named full interface and `SiegelEisensteinSimplePole`: both are absent from the `riemannHypothesis` closure. Upstream `SiegelEisensteinContinuation`, the use of `DM` beyond the two bundle readers, and the $Z^*$ normalization remain [Open] |
 | [19.5.1](#1951-the-doubling-normalizing-factor-at-split-places) | Split-place comparison with the published normalization | Closed at split places: `LFun.dv` and `LvTw_div_dv_split` [Lean, read] give $\prod_{i=1}^n\zeta_v(2s+i)$, as in Li's restatement [Paper]. Harris–Kudla–Sweet (6.16) matches the local factor term by term, including odd $b$ [Paper]. The odd-$b$ doubling-zeta denominator comparison with [LapidRallis2005, Remark 3, p. 334] and the inert-place doubling statement remain [Open] |
 | [19.6](#from-a-pairing-of-theta-lifts-to-a-nonvanishing-test) | Second-term identity and Rallis field reader | Second-term identity stays [Open] (not stated by the inputs traced here). In §19.6, `seesaw_fubini`, `abstract_fubini_two_lifts`, `convergent_both_orientations` and `innerProductFormulaC_of_convergent` (consuming `SphericalVolumeLift.Convergent D` on $b=a+t>2a$) are [Lean, read] within the scope of the distinct-source review. Growth, height-integrability and adelic-integration suppliers remain [Lean], while the orientation and convergent analytic suppliers are read in [§19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range). Whole-bundle forwarding in the two Lemma 19.8 assembly bodies is [Lean, read]; global absence of a field reader in the export is an unverified author calculation and stays [Open] |
-| [19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range) | Orientation and convergent analytic supply for the low-weight consumer | `thetaKernelPair_flip_conjugate`, `exists_adelicMajorantFrame_for_cartanInvolutions`, `unitary_theta_innerProduct_formula_convergent_range` ($s_0=(b-a)/2=t/2>a/2$) and `convergentInnerProduct_conjugateOrientation_weil` are [Lean, read] at author-level local R3. Their deeper `*Statement.lean`, adjoint-law and Weil-existence suppliers remain [Lean] at interface level. Independent review and Lean kernel replay remain [Open] |
+| [19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range) | Orientation and convergent analytic supply for the low-weight consumer | `thetaKernelPair_flip_conjugate`, `exists_adelicMajorantFrame_for_cartanInvolutions`, `unitary_theta_innerProduct_formula_convergent_range` ($s_0=(b-a)/2=t/2>a/2$) and `convergentInnerProduct_conjugateOrientation_weil` are [Lean, read] at author-level local R3. Their deeper `*Statement.lean`, adjoint-law and Weil-existence suppliers remain [Lean] at interface level. The scoped distinct-source review is complete. Lean kernel replay remains [Open] |
+| [19.6.2](#1962-square-integrability-and-moderate-growth-of-theta-slices) | Target-slice $L^2$ and diagonal Petersson growth | Both production bodies are [Lean, read] at author-level local R3 with the two named analytic inputs. Independent review remains [Open] |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in
 Sections 19.4 and 19.6 adds a case to the polarity table of Section 18.1.2: a literature slot
