@@ -9393,7 +9393,7 @@ Thomas Browning supplied the index and relative-index machinery, the subgroup ch
 | `mco_one`, `mco_eq_zero`, `mco_norm_le`, `mollifier_identity` | J/`CountZMoll.lean:10–132` | Finite product, small-index cancellation and coefficient comparison, local R3 [Lean, read], using the Möbius divisor identity. |
 | `one_char_apply`, `block_pigeon`, `two_cpow_norm`, `one_sub_two_cpow_lower`, `two_cpow_norm_le`, `zero_detection_first` | J/`OneSubTwoCpowLower.lean:13–219` | Local R3 [Lean, read]. Detector chooses `c₀/24` and `ceil(96/c₀)`, then gets a block from the two cutoffs. |
 | `divSq_harm`, `divSq_count`, `divSq_lcm`, `divSq_cube`, `divisor_square_bound`, `coefficient_block_bound` | J/`PNTDensDiv.lean:12–end` | Local R3 [Lean, read]. Ordered divisor pairs, gcd reduction and harmonic cube give coefficient energy. |
-| `zero_spacing`; `off_diagonal_bound` | J/`PNTDensSpace.lean:60–130`; J/`PNTDensBlock.lean:108–156` | Inherited local R3 [Lean, read] from §4.10.28. `pair_same_bound` and `pair_cross_bound` (J/`PNTDensPair.lean:231,106`) remain named R2 [Lean] supplies here. |
+| `zero_spacing`; `off_diagonal_bound` | J/`PNTDensSpace.lean:60–130`; J/`PNTDensBlock.lean:108–156` | Inherited local R3 [Lean, read] from §4.10.28. `pair_same_bound` and `pair_cross_bound` (J/`PNTDensPair.lean:231,106`) are developed in [§4.10.31](#ch04-zero-pair-kernel-sources). |
 | `duality_inequality` | J/`CountZDual.lean:9–end` | Local R3 [Lean, read]. Cauchy–Schwarz and symmetric Gram row sums. |
 | `conj_natCast_cpow_neg'`, `dyadic_block_count` | J/`PNTDensBlock.lean:158–226` | Local R3 [Lean, read]. Split off the coefficient energy and absorb half of the detection lower bound. |
 | `log_pow_seven_le_sqrt`, `one_le_log_of_three_le'`, `dyadic_index_le_log`, `dyadic_size_le_pow_twelve`, `first_small_condition`, `rpow_neg_exponent_bound`, `rpow_pos_exponent_bound` | J/`OneLeLogOfThreeLe.lean:9–130` | Local R3 [Lean, read]. The prose uses the positive exponential series for the same uniform eventual bound supplied by Mathlib little-o in Lean. |
@@ -9405,6 +9405,63 @@ Thomas Browning supplied the index and relative-index machinery, the subgroup ch
 The production and direct detector members have SHA-256 `3860fecca57c4af7b326485306bc6ae0233555aeb23cdc6858455c40c4b132de` and `bd41c64ccf52a81ddab0b2c7355111681d948cbd50d6dd42fe559c0b3c2841e7` respectively. The author-level local R3 scope follows the table. The named analytic supplies, independent review, kernel replay and declaration-level Main reachability retain their recorded boundaries.
 
 [Gallagher1970] [Paper, bibliographic scope] and [Tao2015] [Community] are classical context. Crossref and Tao’s online Theorems 2 and 7 were checked on 2026-11-29. Retrieved SHA-256 values are `bd46e09f3c0332db8f103069a2558fc246dcb1c6c85d8c146808d34e2a9f44e4` and `03bff49eb551fa60bbeec5b565fded06119a8b1020095cfaa0420d4de2b8acaf`. The related Mathlib community credit and source links are in the [spacing ledger](#ch04-spaced-zero-density-sources). The two finite models and exact arithmetic checks are [Expository]. [Crossref](https://api.crossref.org/works/10.1007/BF01403187) · [Linnik lecture](https://terrytao.wordpress.com/2015/02/22/254a-notes-7-linniks-theorem-on-primes-in-arithmetic-progressions/)
+
+### Chapter 4 zero-pair kernels (§4.10.31) {#ch04-zero-pair-kernel-sources}
+
+**Primary source.** Levent Alpöge with Claude, A2, external joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The archive members used here were compared byte for byte with the read-only extraction. Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` are recorded in `lean-toolchain:1` and `lake-manifest.json:10–13`. The public author announcement retrieved on 2026-12-02 (SHA-256 `3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d`), p. 1 n. 1, lists the archive parts. [Announcement](https://alpo.ge/remark.pdf#page=1)
+
+Below, `J/` is `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/` and `Z/` is `src/Formalism/LandauZeroFreeBounds/`, both relative to `lean/`. The pair producers and their direct finite helpers have author-level local R3 status.
+
+| Declaration | A2 file:line | Role |
+|---|---|---|
+| `qd`, `pYd`, `pJd`, `pNd`, `blkD` | J/`PNTDensSt.lean:12–21` | Natural ceiling, detector parameters and coefficient polynomial. |
+| `PairCross` | J/`PNTDensSt.lean:31–33` | Nonprincipal quotient, lower real-part bound and $U\ge1$. |
+| `PairSame` | J/`PNTDensSt.lean:35–38` | Principal twist, closed real-part strip, nonzero imaginary part, $U\ge1$. |
+| `Spacing`, `Offdiag`, `BlockCnt` | J/`PNTDensSt.lean:40–42,49–65` | Spacing input, full row hypothesis and Gram consumer interface. |
+| `Detect0`, `Count0`, `Count1` | J/`PNTDensSt.lean:82–102` | Original-modulus thresholds, actual zero hypotheses and witness order. |
+| `IsLZero` | Z/`Statement.lean:12–13` | $L$-zero equation with principal-pole guard. |
+| `norm_cpow_neg_sub_le` | J/`PNTDensPair.lean:12–42` | Positive-base integral variation, with $w=0$ separate. |
+| `norm_natCast_cpow_neg_le_one` | J/`PNTDensPair.lean:44–47` | Positive integer base, norm at most one. Also used on the diagonal. |
+| `norm_cpow_step_le'` | J/`PNTDensPair.lean:49–64` | Difference at integer step $j\ge U$. |
+| `norm_sum_twist_le` | J/`PNTDensPair.lean:66–104` | Abel identity with two endpoints and the $U-1$ interior differences. |
+| `character_sum_range_modulus_eq_zero` | Z/`ExceptionalZeroBounds/LGrowth.lean:10–18` | Full nonprincipal period via residue bijection and orthogonality. |
+| `character_sum_range_add_modulus` | Z/`ExceptionalZeroBounds/LGrowth.lean:20–24` | Remove a full period. |
+| `norm_character_sum_range_le` | Z/`ExceptionalZeroBounds/LGrowth.lean:26–37` | Prefix bound $M$ for all prefix lengths. |
+| `pair_cross_bound` | J/`PNTDensPair.lean:106–112` | PairCross body, starts from $2M(1+\lvert w\rvert)$. |
+| `norm_sum_range_periodic_le` | J/`PNTDensPair.lean:114–142` | Prefix bound for a general centered periodic sequence. |
+| `norm_cpow_sub_prim_le` | J/`PNTDensPair.lean:144–181` | Right endpoint error on one interval with $1-w\ne0$. |
+| `norm_sum_cpow_sub_prim_le` | J/`PNTDensPair.lean:183–204` | Telescoping quadrature with the same denominator guard. |
+| `norm_prim_dyadic_le` | J/`PNTDensPair.lean:206–229` | Upper bound using $\lvert1-w\rvert\ge\lvert\Im w\rvert>0$. |
+| `pair_same_bound` | J/`PNTDensPair.lean:231–289` | PairSame body, principal average and common allowance. |
+| `char_mul_conj_self`, `char_mul_conj` | J/`PNTDensBlock.lean:14–17,19–22` | Character inversion as complex conjugation, also off the units. |
+| `offdiag_term` | J/`PNTDensBlock.lean:24–106` | Window at 38–52, diagonal at 55–74, PairSame at 76–95 (call 81), PairCross at 96–106 (call 99). |
+| `off_diagonal_bound` | J/`PNTDensBlock.lean:108–156` | Calls `offdiag_term` at 113–114. Injective ordinate map at 118–130, erased sum at 143–147 and common constant enlargement at 148–156. |
+| `zero_spacing` | J/`PNTDensSpace.lean:60–130` | Inherited second projection consumed at J/`PNTDensBlock.lean:131–142`. |
+| `conj_natCast_cpow_neg'`, `dyadic_block_count` | J/`PNTDensBlock.lean:158–162,164–226` | Conjugation and kernel equality at 179–191, row to duality at 192–198. Mean-square proof consumed from §4.10.29. |
+| `count_block0` | J/`ZeroCountFirst.lean:13–88` | Uses $K_0(1,T)\le16q$ at 57–61 and directly calls `off_diagonal_bound 1` at 72. |
+| `zero_count_first` | J/`ZeroCountFirst.lean:90–178` | Witnesses 91–97, image at 112–118, original-label detection 119–128, `count_block0` at 133–134. |
+| `log_pow_seven_le_sqrt`, `first_small_condition` | J/`OneLeLogOfThreeLe.lean:9,67` | Inherited Count0 threshold and absorption. |
+| `second_block_count`, `zero_count_second` | J/`SecondBlockCount.lean:13,71,87` | Actual call at 71 uses the original modulus. The full second count is a named supplier. |
+| `zero_detection_first`, `zero_detection_second` | J/`OneSubTwoCpowLower.lean:59–219`, J/`ZeroDetectionSecond.lean:16` | Existing detector input to Count0, and named detector for Count1. |
+| `principal_zeta_bound`, `eta_partial_sums` | J/`PNTDensLs.lean:155–176,133–153` | Detector calls at J/`OneSubTwoCpowLower.lean:106–109`. The analytic tail is consumed from §4.10.30. |
+| `zFRDirichlet` | Z/`NoZeroComplex.lean:32–33` | At J/`OneSubTwoCpowLower.lean:60,85–105`. Its named deeper components are `Formalism.ZF.zeroFreeRegion`, `trivialCharZerosOfZeta`, `noZeroComplex`, `realLargeT`, `realSmallT`, `twoReal`. The wrapper call is identified here. |
+| `re_lt_one_of_isLZero`, `log_density_bound` | J/`PNTDens.lean:13–17,19–109` | Inherited nonvanishing wrapper, Count0 unpack at 21 and principal filter call at 74–85. |
+
+#### Mathlib inputs at the pinned revision
+
+| Declaration | File:line and role |
+|---|---|
+| `Finset.sum_Ioc_by_parts` | Finite Abel endpoints and differences. [Mathlib/Algebra/BigOperators/Module.lean:47](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Module.lean#L47) |
+| `integral_cpow` | Power primitive on real intervals, with the exclusion when using the $r\ne-1$ branch. [Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean:116](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean#L116) |
+| `Complex.norm_cpow_eq_rpow_re_of_pos`, `Complex.norm_natCast_cpow_of_pos`, `Real.rpow_le_rpow_of_exponent_le` | Positive-base norms and monotone exponent bound. [Mathlib/Analysis/SpecialFunctions/Pow/Real.lean:337,355,615](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean#L337) |
+| `Complex.cpow_conj` | Conjugating powers at positive integer bases in the Gram consumer. [Mathlib/Analysis/SpecialFunctions/Pow/Complex.lean:243](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Pow/Complex.lean#L243) |
+| `MulChar.sum_eq_zero_of_ne_one`, `MulChar.sum_one_eq_card_units` | Period orthogonality and principal period sum. [Mathlib/NumberTheory/MulChar/Basic.lean:607,614](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/MulChar/Basic.lean#L607) |
+| `MulChar.star_apply'` | Character conjugation. [Mathlib/NumberTheory/MulChar/Lemmas.lean:79](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/MulChar/Lemmas.lean#L79) |
+| `DirichletCharacter.norm_le_one` | Pointwise character norm. [Mathlib/NumberTheory/DirichletCharacter/Bounds.lean:33](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/DirichletCharacter/Bounds.lean#L33) |
+| `Nat.totient_le`, `ZMod.card_units_eq_totient` | Principal period mean is at most one. [Mathlib/Data/Nat/Totient.lean:61,112](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Totient.lean#L61) |
+| `DirichletCharacter.LFunction_ne_zero_of_one_le_re` | Named inherited density-wrapper input. [Mathlib/NumberTheory/LSeries/Nonvanishing.lean:398](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/Nonvanishing.lean#L398) |
+
+The synthetic worked blocks and deletion controls are [Expository]. Author-level local reading covers the two A2 bodies and their finite suppliers. Independent review, Lean kernel replay and Main reachability remain [Open]. [Textbook section](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-zero-pair-kernel) · [Attribution](../CONTRIBUTIONS.md#ch04-zero-pair-kernel-credit)
 
 ### Chapter 4 spaced zero density {#ch04-spaced-zero-density-sources}
 
@@ -9423,7 +9480,7 @@ The first count now has its own [source entry](#ch04-first-zero-count-sources). 
 | `zero_spacing` | J/`PNTDensSpace.lean:60–83,84–130` | Author-level local R3, shifted floor count and both deleted-center sums |
 | `space_card_char_le`, `trivial_bound` | J/`PNTDensSpace.lean:132–138,140–177` | Author-level local R3, actual character fibers |
 | `char_mul_conj_self`, `char_mul_conj`, `offdiag_term`, `off_diagonal_bound` | J/`PNTDensBlock.lean:14–17,19–22,24–106,108–156` | Author-level local R3 of pair case split and row summation |
-| `pair_cross_bound`, `pair_same_bound`, `dyadic_block_count` | J/`PNTDensPair.lean:106,231`, J/`PNTDensBlock.lean:164` | Named [Lean] inputs, full proof reading [Open] |
+| `pair_cross_bound`, `pair_same_bound`, `dyadic_block_count` | J/`PNTDensPair.lean:106,231`, J/`PNTDensBlock.lean:164` | Pair bounds read in [§4.10.31](#ch04-zero-pair-kernel-sources). The block mean square is read in [§4.10.29](#ch04-first-zero-count-sources). |
 | `zero_count_first : Count0`, `zero_count_second : Count1` | J/`ZeroCountFirst.lean:90`, J/`SecondBlockCount.lean:87` | Named [Lean] inputs, detectors and mean-square count proofs [Open] |
 | Calls to `off_diagonal_bound` | J/`ZeroCountFirst.lean:72`, J/`SecondBlockCount.lean:71` | Call sites. The principal count uses modulus one in this block. |
 | `re_lt_one_of_isLZero`, `log_density_bound` | J/`PNTDens.lean:13–17,19–109` | Author-level local R3 through all four branches |

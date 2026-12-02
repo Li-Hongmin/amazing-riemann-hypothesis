@@ -2473,6 +2473,12 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 
 - **Levent Alpöge with Claude** supplied the first count and its detector and mean-square production bodies. **Mathlib contributors** supplied the Dirichlet and real-power infrastructure, alongside the community contributions credited for the inherited row estimate. **P. X. Gallagher and Terence Tao** supplied the classical large-sieve context and lecture exposition. **Hongmin Li with Codex assistance** supplied the English conditional proof, the threshold and consumer tracing, and two exact finite models with a detection deletion control. [§4.10.29 sources](sources/SOURCES.md#ch04-first-zero-count-sources)
 
+### Chapter 4 zero-pair kernels (§4.10.31) {#ch04-zero-pair-kernel-credit}
+
+- **Levent Alpöge with Claude** supplied the two finite kernel proofs, their shared row estimate and the block-count call sites in A2. [Pinned proof bodies](sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+- **Mathlib contributors** supplied character orthogonality and conjugation, finite summation by parts, positive-base power norms and interval integration. [Pinned declarations](sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+- **Hongmin Li with Codex assistance** supplied the English exposition, synthetic hand calculations, deletion controls and consumer tracing. [§4.10.31](chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-zero-pair-kernel)
+
 ### Chapter 11 cyclic cup vanishing (§11.4.3.19)
 
 - **Levent Alpöge with Claude** supply `galCupClass_eq_zero_iff`, its separable-closure wrapper, the two coefficient models and the Kummer call in the pinned A2 archive. **Riccardo Brasca and Amelia Livingston** authored the pinned finite Hilbert 90 file used by the inflation proof. [Declaration record](sources/SOURCES.md#chapter-11-114319-cyclic-cup-products-and-the-norm-criterion)

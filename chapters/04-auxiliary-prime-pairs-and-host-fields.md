@@ -26,7 +26,7 @@ statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bo
 
 [§4.10.28](#p13-spaced-zero-density) proves the character-fiber spacing estimates and assembles the far-range density witness from the two block counts. [§4.10.29](#p13-first-zero-count) proves the first count from its detector and the block mean square.
 
-[§4.10.30](#p13-eta-tail) produces the alternating continuation and uniform tail used by the two-cutoff detector.
+[§4.10.30](#p13-eta-tail) produces the alternating continuation and uniform tail used by the two-cutoff detector. [§4.10.31](#p13-zero-pair-kernel) proves the two finite pair-kernel estimates used in the Gram row.
 
 [Section 4.11](#411-from-separated-inertia-lines-to-residual-irreducibility) follows the bad-prime handoff to residual irreducibility. [Section 4.11.1](#4111-why-a-prime-cycle-forces-primitivity-in-small-degree) proves the small-degree primitivity input to its Jordan call. [Section 4.11.2](#4112-why-three-fixed-points-suffice-in-jordans-theorem) proves the alternating containment step.
 
@@ -5391,7 +5391,7 @@ The row bound is
 $$
 \sum_{p'\in S}|K(p,p')|\le U\bigl(9+8\log(2T+1)\bigr)+|S|\,8(M+1)(2+2T).
 $$
-Indeed the diagonal and inverse-distance parts cost at most $U+4U\cdot2(1+\log(2T+1))$. The remaining bound per pair is $4(M+1)(2+2T)$, widened to $8(M+1)(2+2T)$ in the producer. The first component of `zero_spacing` bounds the fibers for the trivial count. Its second component bounds these matrix rows. The pair estimates, the duality argument for the mean square and the block-detection proofs remain named inputs.
+Indeed the diagonal and inverse-distance parts cost at most $U+4U\cdot2(1+\log(2T+1))$. The remaining bound per pair is $4(M+1)(2+2T)$, widened to $8(M+1)(2+2T)$ in the producer. The first component of `zero_spacing` bounds the fibers for the trivial count. Its second component bounds these matrix rows. The two pair estimates are proved in [§4.10.31](#p13-zero-pair-kernel). The first count and its mean-square argument are developed in [§4.10.29](#p13-first-zero-count).
 
 #### Assembling LogDensityM [Lean, read]
 
@@ -5460,7 +5460,7 @@ $$
 \theta=\frac{c}{(J+1)\log q}.
 $$
 
-**Theorem (`Count0`) [Lean, read].** Assume `Detect0` and the row bound `off_diagonal_bound` of [§4.10.28](#p13-spaced-zero-density), with its named pair-estimate inputs. There exist a real $C$ and a natural $q_0$ such that for all natural $M\ge3$, real $T\ge2$, real $\sigma\ge3/4$ and $q\ge q_0$, the following holds. Let $S$ be a finite set of pairs $p=(\mathbf1_M,\rho)$ with $\sigma\le\Re\rho<1$, $|\Im\rho|\le T$ and `IsLZero` at the original modulus. Require $|\Im\rho-\Im\rho'|\ge1$ for distinct pairs in $S$. Then
+**Theorem (`Count0`) [Lean, read].** Assume `Detect0` and the row bound `off_diagonal_bound` of [§4.10.28](#p13-spaced-zero-density), whose pair-kernel inputs are proved in [§4.10.31](#p13-zero-pair-kernel). There exist a real $C$ and a natural $q_0$ such that for all natural $M\ge3$, real $T\ge2$, real $\sigma\ge3/4$ and $q\ge q_0$, the following holds. Let $S$ be a finite set of pairs $p=(\mathbf1_M,\rho)$ with $\sigma\le\Re\rho<1$, $|\Im\rho|\le T$ and `IsLZero` at the original modulus. Require $|\Im\rho-\Im\rho'|\ge1$ for distinct pairs in $S$. Then
 $$
 |S|\le Cx^{24(1-\sigma)}(\log x)^{10}.
 $$
@@ -5671,6 +5671,151 @@ For entirely rational checks, use $707/1000<1/\sqrt2<708/1000$, $577/1000<1/\sqr
 4. Delete bounded partial sums from the general supplier: taking $f(n)=1$ and $s=1/2$ gives the divergent ordinary series just exhibited. An individual-term bound $|f(n)|\le1$ cannot replace cancellation of its partial sums.
 
 **Reading and attribution.** This is a local author-level R3 reading of the Abel supplier, the alternating specialization and the exact consumer call, not a fresh Lean kernel replay or an independent mathematical audit. The A2 proof belongs to Levent Alpöge with Claude; the periodic/Hurwitz L-function and analytic uniqueness inputs belong to Mathlib's contributors. The textbook reconstruction, paired refinement and hand calculations are Hongmin Li's AI-assisted exposition, with no priority claim. Classical continuation and the pole distinction were checked against the online NIST DLMF §25.2 (especially (25.2.1), (25.2.3), and the accompanying domain statements). Independent review, deeper Mathlib supplier bodies and declaration-level reachability from `Main` remain outside this reading. [Pinned declaration map and credits](../sources/SOURCES.md#ch04-eta-tail-sources)
+
+### 4.10.31 The two zero-pair kernel estimates {#p13-zero-pair-kernel}
+
+**Motivation.** The mean square in [§4.10.29](#p13-first-zero-count) uses rows of a Gram matrix. Each entry is a finite sum on $U<n\le2U$. Conjugating the second vector introduces a quotient character and a difference of ordinates. A nonprincipal quotient cancels over full residue periods. A principal quotient has a nonzero mean, whose integral contributes a reciprocal distance. The spacing estimate of [§4.10.28](#p13-spaced-zero-density) sums those distances within the character fiber, with the diagonal handled separately.
+
+#### Two worked blocks [Expository]
+
+Both examples use genuine characters and prescribed complex locations. These synthetic labels satisfy the pair and row hypotheses. They give no $L$-zero or Count0 detection claim. In the Gram entry $K(p,p')$ the second factor is conjugated.
+
+**A. One character and a deleted center.** Set $M=3$, $T=2$, $U=2$, $\sigma=3/4$. The nonprincipal character $\chi$ has values $(0,1,-1)$ on $(0,1,2)$. Then $q_d=\lceil3\cdot2\rceil=6$, the block is $\{3,4\}$ and the labels are
+$$
+p=(\chi,3/4+i),\qquad p'=(\chi,3/4),\qquad S=\{p,p'\}.
+$$
+The real parts equal $\sigma<1$ and the heights $1,0$ are in $[-2,2]$ with gap one. The shifted exponents on the two diagonal entries are zero. For $(p,p')$ and $(p',p)$ they are $i$ and $-i$ because the second shift is conjugated. The products of character values on $3,4$ are $(0,1)$ in both orders. With $f(n)=n^{-i}$ the entries are
+$$
+K(p,p)=K(p',p')=1,\qquad K(p,p')=f(4)=\cos(\log4)-i\sin(\log4),\qquad
+K(p',p)=\overline{f(4)}.
+$$
+Each exact row has absolute sum $2$. For the distinct pair, $|w|=|\Im w|=1$ and $|1-w|=\sqrt2$ in either order.
+
+For the principal quotient the mean is $c=2/3$. The centered coefficients on $0,1,2$ are $(-2/3,1/3,1/3)$, with period sum zero. Their prefixes ending just before $3,4,5$ are $0,-2/3,-1/3$. The two boundary terms and the one difference term give
+$$
+-\tfrac13 f(4)-0+\tfrac23(f(4)-f(3))=\tfrac13 f(4)-\tfrac23 f(3).
+$$
+With the source's prefix bound $m=2M=6$, the endpoints and variation cost at most $6+6+6=18$, enlarged to $2m(1+|w|)=24$. The mean contributes $2(f(3)+f(4))/3$. Before multiplication by $c$, its integral is $(4^{1-i}-2^{1-i})/(1-i)$, of norm at most $6/\sqrt2\le6$. The two quadrature errors are at most $1/2$ and $1/3$, giving at most $1$ in total. Using $|c|\le1$, the source's split pays $24+1+6=31$, within the PairSame allowance $8+32=40$.
+
+At center $p$ the fiber ordinates are $\{1,0\}$. After erasing $1$ the reciprocal sum is $1/|1-0|=1$, which costs $4U=8$. The diagonal entry of norm $1$ costs at most $U=2$ separately. The common allowance is $B=4(3+1)(2+2\cdot2)=96$ per label, so the row with its actual reciprocal sum costs at most $2+8+2\cdot96=202$. The published allowance is $2(9+8\log5)+2\cdot192$, with $192=2B$.
+
+**B. Different characters at one ordinate.** Set $M=5$, $T=2$, $U=2$, $\sigma=3/4$, so $q_d=10$. On units set $\chi(2^j)=i^j$ and put $\chi(0)=0$. The values on $0,1,2,3,4$ are $(0,1,i,-i,-1)$. Take $p=(\mathbf 1_5,3/4+i)$ and $p'=(\chi,3/4+i)$. The real parts equal $\sigma<1$, each ordinate is $1$, and each fiber is a singleton. For either cross entry $w=i+\overline{i}=0$. The ordered quotient $\mathbf 1_5\chi^{-1}$ has values $(0,1,-i,i,-1)$. Its values on the block $3,4$ are $(i,-1)$ and reversing the order gives $(-i,-1)$. Thus
+$$
+K(p,p)=K(p',p')=2,\qquad K(p,p')=i-1,\qquad K(p',p)=-i-1.
+$$
+The quotient has period sum zero. Its prefixes ending just before $3,4,5$ are $1-i,1,0$. With $f=1$, the boundary and difference terms give $0-(1-i)-0=i-1$. The source uses $m=M=5$ and pays $5+5+0=10$, within the PairCross allowance $4(5+1)(1+0)=24$. The nonprincipal quotient admits equal ordinates without any division.
+
+Each exact row has absolute sum $2+\sqrt2$. The two singleton fibers have empty deleted-center sums. The diagonal costs at most $2$ and the common allowance is $B=4(5+1)(2+2\cdot2)=144$, so the row costs at most $2+0+2\cdot144=290$ before enlargement. The published allowance is $2(9+8\log5)+2\cdot288$, with $288=2B$.
+
+#### Definitions and hypotheses [Lean, read]
+
+Let $M\ge1$ be a natural number and let $\mathbf 1_M$ be the principal character, the indicator of the units, including the modulus-one convention that every residue is a unit. For $x>0$ put $x^z=\exp(z\log x)$. For each integer $U\ge1$ write $I_U=\{U+1,\ldots,2U\}$ and set
+$$
+F_U(\psi,w)=\sum_{n\in I_U}\psi(n)n^{-w}.
+$$
+Character values at integers are evaluated modulo $M$. For a finite set $S$ of distinct pairs $p=(\chi,\rho)$ modulo $M$ let $v_p(n)=\chi(n)n^{-(\rho-\sigma)}$. For $p'=(\chi',\rho')$ define
+$$
+w=(\rho-\sigma)+\overline{(\rho'-\sigma)},\qquad
+K(p,p')=\sum_{n\in I_U}v_p(n)\overline{v_{p'}(n)}.
+$$
+The row predicate `Offdiag` assumes $T\ge2$, $\sigma\ge1/2$, $\sigma\le\Re\rho\le1$ and $|\Im\rho|\le T$ on $S$, with $|\Im\rho-\Im\rho'|\ge1$ for distinct pairs of equal character. Its hypotheses concern only the labels and coordinates. The predicate `IsLZero` in the later count requires $L(\rho,\chi)=0$ and $(\chi\ne\mathbf 1_M\ \text{or}\ \rho\ne1)$. The natural ceiling $q_d(M,T)=\lceil MT\rceil_{\mathbb N}$ enters the detector and count thresholds. The pair estimates quantify over all $U\ge1$. [A2, PNTDensSt.lean:12,31–55,82–102 and Statement.lean:12–13](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+#### Lemma 4.31a. Variation and the two endpoints [Lean, read]
+
+For $f(x)=x^{-w}$ with $\Re w\ge0$ and $1\le a\le b$,
+$$
+|f(b)-f(a)|\le |w|(b-a)/a,\qquad |f(a)|\le1.
+$$
+If a sequence $g$ on the nonnegative integers has prefixes $A_k=\sum_{0\le n<k}g(n)$ with $|A_k|\le m$ for all $k$, then
+$$
+\left|\sum_{n\in I_U}g(n)f(n)\right|\le2m(1+|w|).
+$$
+
+**Proof.** The case $w=0$ is constant. Otherwise integrate $f'(x)=-w x^{-w-1}$ on $[a,b]$. Since $|x^{-w-1}|=x^{-\Re w-1}\le1/x\le1/a$, the variation bound follows. The positive-base norm identity also gives $|f(a)|=a^{-\Re w}\le1$. Taking $a=j$, $b=j+1$ gives the increment bound $|w|/U$ for $j\ge U$.
+
+Writing $g(n)=A_{n+1}-A_n$ and shifting the second sum yields
+$$
+\sum_{n\in I_U}g(n)f(n)=
+f(2U)A_{2U+1}-f(U+1)A_{U+1}
+-\sum_{j=U+1}^{2U-1}(f(j+1)-f(j))A_{j+1}.
+$$
+Each endpoint costs $m$. The $U-1$ differences together cost at most $m|w|$. The empty prefix gives $m\ge0$, so $2m+m|w|\le2m(1+|w|)$. At $U=1$ the difference sum is empty. [A2, PNTDensPair.lean:12–104](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+#### Lemma 4.31b. Period cancellation and the principal average [Lean, read]
+
+A function $h$ on $\mathbb Z/M\mathbb Z$ with period sum zero and $|h(a)|\le L$ has prefix norms at most $LM$. A nonprincipal character has prefix bound $M$. For $c=\varphi(M)/M$, the centered principal sequence $\mathbf 1_M-c$ has prefix bound $2M$.
+
+**Proof.** The first $M$ terms enumerate all residues. Full periods can be removed since the residue of $M+j$ is the residue of $j$. The remaining fewer than $M$ terms give the estimate by the triangle inequality. The Lean proof expresses this division into periods and a remainder by strong induction.
+
+For a nonprincipal character $\psi$ choose a unit $u$ with $\psi(u)\ne1$. Multiplication by $u$ permutes all residues, so the period sum equals $\psi(u)$ times itself and is zero. Each value has norm one on units by finite order and vanishes on nonunits. For the principal character, the sum counts the $\varphi(M)$ units and $0\le c\le1$ since $M>0$. Subtracting $c$ on every residue gives zero period sum and $|\mathbf 1_M(a)-c|\le2$. [A2, LGrowth.lean:10–37 and PNTDensPair.lean:114–142,239–258](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+#### Lemma 4.31c. The integral left by the principal mean [Lean, read]
+
+For $\Re w\ge0$, $1-w\ne0$ and integers $1\le U\le V$, put $J_{U,V}(w)=(V^{1-w}-U^{1-w})/(1-w)$. Then
+$$
+\left|\sum_{U<n\le V}n^{-w}-J_{U,V}(w)\right|\le (V-U)|w|/U.
+$$
+If moreover $\Im w\ne0$, then $|J_{U,2U}(w)|\le3U^{1-\Re w}/|\Im w|$.
+
+**Proof.** On $[j,j+1]$ with $j\ge U$, integrate $x^{-w}$ using $x^{1-w}/(1-w)$. The error made by using the right endpoint is the integral of $(j+1)^{-w}-x^{-w}$. Lemma 4.31a bounds the integrand's norm by $|w|(j+1-x)/x\le |w|/j\le |w|/U$. Sum the interval errors and telescope the primitive differences. This also gives the zero error at $V=U$. At $V=2U$ the budget is $|w|$.
+
+In that case the numerator has norm bounded by
+$$
+(2U)^{1-\Re w}+U^{1-\Re w}
+=(2^{1-\Re w}+1)U^{1-\Re w}\le3U^{1-\Re w}.
+$$
+The denominator satisfies $|1-w|\ge|\Im(1-w)|=|\Im w|>0$. Dividing gives the claim. Both estimates use just the lower real-part bound and the stated nonvanishing conditions. The PairSame interface includes the upper bound $\Re w\le1$. [A2, PNTDensPair.lean:144–229](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+#### Theorem 4.31. The pair estimates and their row bound [Lean, read]
+
+For every $M\ge1$, $U\ge1$ and $w\in\mathbb C$ the archive gives the following two implications.
+
+- If $\psi$ is a character modulo $M$ with $\psi\ne\mathbf 1_M$ and $\Re w\ge0$, then $|F_U(\psi,w)|\le4(M+1)(1+|w|)$ (`PairCross`).
+- If $0\le\Re w\le1$ and $\Im w\ne0$, then
+  $$
+  |F_U(\mathbf 1_M,w)|\le 4\frac{U^{1-\Re w}}{|\Im w|}+4(M+1)(1+|w|)
+  $$
+  (`PairSame`).
+
+Under the finite-set hypotheses of `Offdiag`, these estimates supply the published row bound for every $p\in S$,
+$$
+\sum_{p'\in S}|K(p,p')|\le U G(T)+|S|K_0(M,T),
+\qquad G(T)=9+8\log(2T+1),\qquad K_0(M,T)=8(M+1)(2+2T).
+$$
+[Definitions and producers in pinned A2](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+**Proof of the pair bounds.** For PairCross apply Lemma 4.31a with $g(n)=\psi(n)$ and $m=M$ from Lemma 4.31b. The bound $2M(1+|w|)$ is at most $4(M+1)(1+|w|)$. This branch allows every imaginary part.
+
+For PairSame, split into the twist of $\mathbf 1_M-c$ and $c$ times the unweighted sum. Lemmas 4.31a and 4.31b bound the centered twist by $4M(1+|w|)$. Nonzero $\Im w$ gives both $|\Im w|>0$ and $1-w\ne0$. Put $D=U^{1-\Re w}/|\Im w|\ge0$. Lemma 4.31c and $|c|\le1$ bound the mean part by $|w|+3D$. The combined bound satisfies
+$$
+4M(1+|w|)+|w|+3D\le4(M+1)(1+|w|)+4D.
+$$
+This produces the same coefficient $4(M+1)$ for the $1+|w|$ term in both statements. [A2, PNTDensPair.lean:106–112,231–289](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+**Proof of the row handoff.** Positive real bases give $\overline{n^{-z}}=n^{-\overline z}$. On units $\overline{\chi'(n)}=(\chi')^{-1}(n)$ by finite order, and both sides vanish off the units. Multiplying the two factors gives $K(p,p')=F_U(\chi(\chi')^{-1},w)$. The window gives
+$$
+0\le\Re w=\Re\rho+\Re\rho'-2\sigma\le1,\qquad
+\Im w=\Im\rho-\Im\rho',\qquad |w|\le1+2T.
+$$
+The norm estimate uses $|w|\le |\Re w|+|\Im w|$ and $|\Im w|\le2T$. Put $B=4(M+1)(2+2T)$ to bound the common $4(M+1)(1+|w|)$ term for the whole row.
+
+- For $p'=p$, each of the $U$ summands has norm at most one, so the diagonal costs at most $U$.
+- For $p'\ne p$ and $\chi'=\chi$, the quotient is principal. The gap gives $|\Im w|\ge1$. PairSame costs at most $4U/|\Im\rho-\Im\rho'|+B$, since $U^{1-\Re w}\le U$.
+- For $\chi'\ne\chi$, the quotient is nonprincipal by cancellation in the character group. PairCross costs at most $B$, including when $\Im\rho=\Im\rho'$.
+
+In the fiber of $\chi$, taking ordinates is injective by spacing. Write $P$ for its ordinate image and $t=\Im\rho$. The reciprocal sum runs over $P\setminus\{t\}$. The published `zero_spacing` estimate bounds it by $2(1+\log(2T+1))$. In Lean `off_diagonal_bound` includes a formal reciprocal at the center with $1/0=0$, then rewrites to the erased set. In the ordinary reciprocal sum every denominator is nonzero. The diagonal kernel still occurs once in the original row and has its separate $U$ charge. The resulting cost is at most $U+8U(1+\log(2T+1))+|S|B$. The source widens $B$ to $2B=K_0(M,T)$ and returns the stated allowance. [A2, PNTDensBlock.lean:14–156 and PNTDensSpace.lean:60–130](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+#### Remarks
+
+**Leaving the center in the reciprocal sum [Expository].** Take $S=\{(\mathbf 1_1,3/4)\}$ with $U=2$, $T=2$ and $\sigma=3/4$. All row hypotheses hold. Erasing the center gives an empty reciprocal sum. Leaving it gives $1/|0-0|$, undefined in ordinary real arithmetic. Under formal totalization the reciprocal is zero, while the diagonal kernel is $1+1=2$. Counting the diagonal kernel in both the diagonal and the supposedly deleted row would give $2+2=4$ for an exact row of $2$. This fails the decomposition into entries even though the published upper bound has slack.
+
+**Dropping the nonzero denominator [Expository].** Take $w=1$, $U=1$ and $V=2$ in the quadrature step. The true integral is $\log 2>0$, while the displayed quotient is $0/0$. Totalizing it to zero loses the primitive identity. Dropping just $\Im w\ne0$ in PairSame gives a separate failure with the totalized reciprocal. At $M=1$, $w=0$, $U=9$ the left side is $9$ and the proposed right side is $0+4(1+1)=8$. Here $1-w=1$ is nonzero. Such a diagonal in the actual row is covered by its $U$ budget.
+
+**The Count0 connection.** In `zero_count_first`, the original $M\ge3$ and $T\ge2$ determine $q=q_d(M,T)$ and the detector parameters. The count requires $\sigma\ge3/4$, genuine principal-character `IsLZero` labels with $\sigma\le\Re\rho<1$, $|\Im\rho|\le T$, and spacing of all distinct pairs. The injection $(\mathbf 1_M,\rho)\mapsto(\mathbf 1_1,\rho)$ preserves the complex coordinates and their gaps. Detection is applied to the original labels. For each detector filter of the image, `count_block0` calls `dyadic_block_count` with `off_diagonal_bound 1` as its row input. It uses $G(T)$ and $K_0(1,T)=16(2+2T)$, with $K_0(1,T)\le16q$ since $2+2T\le3T\le MT\le q$. The row uses modulus $1$ while its block limits $q^3\le U$, $2U\le q^{12}$ still use the original $q$.
+
+Writing $c>0$ for the detector constant, the published absorption uses $q\ge512$ and $(87880000/c^2)(\log q)^7\le\sqrt q$. The uniform threshold is $\max(\max(q_1,q_2),512)$, where $q_1$ supplies the last inequality and $q_2$ is the detector threshold. The constant and threshold are chosen before $M,T,\sigma,S$. With the zero-free-region constant $c_*>0$ used in the published detector one has $c=c_*/24$ and $q_2=\lceil96/c_*\rceil_{\mathbb N}$. Assuming `Detect0`, the conditional Count0 theorem of §4.10.29 therefore takes the row supplied here with the same conclusion $|S|\le C(MT)^{24(1-\sigma)}(\log(MT))^{10}$. The second count calls the same row theorem at the original modulus, retaining the distinction between equal and unequal nonprincipal character labels. [A2, ZeroCountFirst.lean:13–20,50–73,90–147, SecondBlockCount.lean:61–72 and PNTDensSt.lean:90–102](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+**Reading boundary.** This is a local reading of Levent Alpöge with Claude's two production bodies in A2 and their direct finite and calculus inputs. In the first count, `zero_detection_first` uses the zero-free-region theorem `zFRDirichlet`, the principal-zero bridge `principal_zeta_bound`, and `eta_partial_sums`. The last is developed in [§4.10.30](#p13-eta-tail) with its named periodic and Hurwitz continuation inputs. In the density assembly, `re_lt_one_of_isLZero` uses Mathlib's `DirichletCharacter.LFunction_ne_zero_of_one_le_re`. The second count `zero_count_second` and its `zero_detection_second` input remain named at this handoff. Independent review of this exposition, Lean kernel replay and reachability from Main remain [Open]. [Pinned source ledger](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
 
 ## 4.11 From separated inertia lines to residual irreducibility
 
