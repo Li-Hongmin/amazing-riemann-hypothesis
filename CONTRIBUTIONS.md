@@ -3342,3 +3342,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib.** The pinned Normal files credit Kenny Lau, Thomas Browning and Patrick Lutz. The extension and algebraicity library supplies the split-target construction and the passage from a self-embedding to an automorphism. [Pinned library](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Basic.lean#L182-L235)
 - **Archive A2.** Levent Alpöge with Claude use the lift in the restriction-to-embeddings proof, the coset equivalence and the fixed-unit norm comparison. [A2](sources/SOURCES.md#a2) · [Declaration map](sources/SOURCES.md#ch05-normal-host-lifting)
 - **This book.** Hongmin Li with OpenAI Codex explains the return from the closure and the in-host Lean construction, computes the full restriction fibres, and gives the failure of lifting without normality and the example of a restriction map with no group section. [§5.3.1.33](chapters/05-the-square-root-barrier-core-gm.md#normal-host-lifting)
+
+### Chapter 11 §11.4.9.11 Artinian kernels in small extensions
+
+- **Levent Alpöge with Claude** supplied A2's stabilization lemma and the two calls on the same small kernel. [Fixed declarations](sources/SOURCES.md#chapter-11-small-extension-artinian-kernel)
+- **Pierre-Alexandre Bazin, Johan Commelin, Chris Hughes and the Mathlib community** supplied the quotient action, finite-generation and Artinian module machinery. The Stacks Project contributors give the classical scalar comparison in terms of length. [Sources](sources/SOURCES.md#chapter-11-small-extension-artinian-kernel)
+- **Hongmin Li with OpenAI Codex** wrote the English proof exposition, calculated the two small-kernel chains, constructed the infinite-dimensional counterexample and traced the two original stable depths. [Expository] [§11.4.9.11](chapters/11-the-window-bound-vwin.md#small-extension-artinian-kernel)
