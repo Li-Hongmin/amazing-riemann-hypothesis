@@ -43,6 +43,7 @@
 <!-- Chapter 10 includes the tame inertia witness in §10.4.7.3.1 (#104731-choosing-a-tame-inertia-witness-for-the-auxiliary-prime-construction). -->
 - [10. From congruence modules to Tate–Shafarevich groups](chapters/10-congruence-modules-to-sha.md)
 <!-- Chapter 10 includes §10.4.7.14.1 (#1047141-from-finite-detectors-to-a-continuous-lattice-cocycle) on compatible finite detectors and lattice recovery, linked from §10.4.7.14. -->
+<!-- Chapter 10 includes §10.4.7.14.2 (#1047142-finite-cocycle-sets-and-nonboundary-lifts) on finite cocycle sets and nonboundary lifts. -->
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
 <!-- Chapter 11 includes §11.4.3.19 (#114319-cyclic-cup-products-and-the-norm-criterion). -->
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->
