@@ -2372,6 +2372,12 @@ Hongmin Li with AI assistance transcribed the conditional proof, traced the thre
 - **Classical sources.** Gian-Carlo Rota gives the incidence inversion and credits Philip Hall for the subspace weights. J. A. Green gives the finite-torus pairing and primary multiplicities, and cites Nathan Jacobson for the canonical form. [Rota](https://doi.org/10.1007/BF00531932) · [Green](https://doi.org/10.1090/S0002-9947-1955-0072878-2)
 - **Community and textbook.** LUMI supplies the surrounding community proof navigation and verification record at its reported scope. Hongmin Li with AI assistance supplies the local source correspondence, the two binary class tables and exact checks, and the deletion tests for cyclicity, primitivity, positive block length and separability. [LUMI proof map](https://github.com/aapolipponen/rh-lean-check-lumi/blob/main/docs/02-proof-map.md) · [§13.4.6.1](chapters/13-greens-theorem-and-the-literature-layer.md#13461-counting-invariant-subspaces-and-cyclic-vectors-for-the-gram-matrix)
 
+### Chapter 13 torsion lifts and right splittings
+
+- **J. A. Green and Nathan Jacobson.** Green's 1955 article uses the primary canonical blocks and cites Jacobson for the canonical form. [Green, §1, pp. 405–407](https://doi.org/10.1090/S0002-9947-1955-0072878-2)
+- **Levent Alpöge with Claude and Mathlib contributors.** A2 applies the pinned PID decomposition in the primary kernel comparison. The Mathlib files for PID structure and module biproducts credit Pierre-Alexandre Bazin and Kim Morrison respectively. [Sources](sources/SOURCES.md#chapter-13-torsion-lifts-and-right-splittings)
+- **Hongmin Li with Codex assistance.** The textbook follows the same quotient through its torsion corrections and right inverse, writes both product maps, and works the integer and polynomial examples and the nonsplit reduction. [§13.4.6.1.1](chapters/13-greens-theorem-and-the-literature-layer.md#134611-lifting-torsion-classes-and-splitting-off-a-cyclic-factor)
+
 ### Siegel separation and relative prime counts in Chapter 4
 
 - **Classical work.** Siegel supplied the lower bound at $1$. Walfisz applied it to primes in progressions. Page's work supplies the historical setting for the exceptional zero. [Historical sources](sources/SOURCES.md#chapter-4-siegel-and-relative-pnt)

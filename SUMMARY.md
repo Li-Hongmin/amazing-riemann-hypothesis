@@ -93,6 +93,7 @@
 <!-- Chapter 12, §12.4.4 includes Why a regular twisted norm determines a compatible twisted conjugacy class (#why-a-regular-twisted-norm-determines-a-compatible-twisted-conjugacy-class). -->
 <!-- Chapter 12, §12.4.4 includes How norm one produces a unit Frobenius coboundary (#how-norm-one-produces-a-unit-frobenius-coboundary). -->
 <!-- Chapter 13 includes the invariant-subspace counts for the Gram matrix in §13.4.6.1 (#13461-counting-invariant-subspaces-and-cyclic-vectors-for-the-gram-matrix). -->
+<!-- Chapter 13 includes the torsion lift and right splitting in §13.4.6.1.1 (#134611-lifting-torsion-classes-and-splitting-off-a-cyclic-factor). -->
 <!-- Chapter 13 includes §13.4.9.4 (#13494-block-test-matrices-torus-values-and-the-orbit-criterion-from-power-sums) on left-multiplication block test matrices, cuspVal_eq_torusValue, and the punctured-orbit power-sum criterion. -->
 <!-- Chapter 13 includes §13.4.9.5 (#13495-nonvanishing-of-character-times-level-idempotents-for-cuspidal-product-types) on the twisted base-level idempotent product. -->
 <!-- Chapter 13 includes §13.4.9.6 (#13496-from-whittaker-dimension-to-the-twisted-base-level-sum) on the Whittaker dimension and the twisted base-level sum. -->
