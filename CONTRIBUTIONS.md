@@ -2732,6 +2732,12 @@ Classical inputs are the complete DVR extension and norm comparison in Andrew V.
 - **Formal production.** Levent Alpöge with Claude supplies the A2 adelic proof, including the reduction to finite cosets, the trace-lattice comparison and the scaled theta call. Mathlib contributors supply the underlying lattice, Haar and torus Fourier APIs. [Fixed declaration sources](sources/SOURCES.md#ch02-adelic-poisson-sources)
 - **Textbook contribution.** Hongmin Li with Codex connects the exact finite and infinite constants, works out the two shifted or ramified lattice calculations and follows the result into the fixed theta normalization. [§2.5.2.9](chapters/02-functional-equations-and-primitive-characters.md#adelic-poisson)
 
+### Chapter 2 §2.5.2.10 · Global additive character
+
+- **Classical sources.** John Tate gives integral finite approximation and diagonal triviality in his 1950 Princeton thesis, Lemmas 4.1.3 and 4.1.5. J. S. Milne gives the quadratic integer basis criterion. [Tate scan](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=37) · [Milne, v3.08, Example 2.41](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=41)
+- **Pinned formal sources.** Levent Alpöge with Claude supplies the finite approximation and trace comparison leading to the chosen-character proof and the exact local and Fourier consumers. Mathlib contributors supply the restricted-product, valuation and trace-dual interfaces and the real circle exponential. [Fixed declaration sources](sources/SOURCES.md#ch02-adelic-character-choice-sources)
+- **Textbook contribution.** Hongmin Li with Codex gives the representative-independence proof in textbook notation, the quotient-topology argument and its kernel description, the two exact calculations and enlarged-error tests, and the connection to the existing Poisson step. [§2.5.2.10](chapters/02-functional-equations-and-primitive-characters.md#adelic-character-choice)
+
 ### Chapter 3, §3.7.2 · The unramified quadratic norm integral and the compact fixed vector
 
 Levent Alpöge with Claude supply the pinned norm Gauss integral, half-point scalar and compact fixed-vector proofs. Mathlib contributors supply the algebra, power and measure interfaces. Bjorn Poonen gives the local character, measure and Tate factor conventions. Hongmin Li with Codex presents the proofs and supplies the two norm tables, exact phases and controls. [Textbook section](chapters/03-landau-window-criterion.md#unramified-quadratic-norm-gauss) · [Source register](sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)

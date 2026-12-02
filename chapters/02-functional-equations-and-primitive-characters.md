@@ -24,6 +24,8 @@ declaration-by-declaration Lean concordance.
 
 The observation sequence in [§2.3.2.7.10](#l2-increasing-observations) gives the classical $L^2$ limit of successively refined predictions.
 
+The adelic character used in [the Poisson formula](#adelic-poisson) is constructed in [§2.5.2.10](#adelic-character-choice).
+
 Two supplementary sections return to the automorphic integrals used later in the book. [§2.3.4](#234-measurable-fundamental-domains-for-discrete-quotients) constructs a Borel fundamental domain and quotient measure. [§2.3.5](#235-why-the-adelic-unitary-group-is-locally-compact-and-second-countable) constructs the topology of the adelic unitary group on which they are used.
 
 ---
@@ -3130,7 +3132,7 @@ $$
 B(x,y)=\sum_{w\text{ real}}x_wy_w+2\sum_{w\text{ complex}}\Re(x_wy_w),
 \qquad d\mu_\infty=2^{r_2}\,dx,
 $$
-where $dx$ is real coordinate Lebesgue measure. In particular $B(\iota_\infty\xi,\iota_\infty\eta)=\operatorname{Tr}_{K/\mathbb Q}(\xi\eta)$. The fixed additive Haar measure $d\mu$ is the product of this measure with finite Haar $\mu_f$, for which $\mu_f(\prod_{v<\infty}\mathcal O_v)=\Delta^{-1/2}$. Write $\psi$ for A2's <code>adelicChar</code> and $\psi_f$ for its finite restriction. Then $\psi(xy)=e(-B(x_\infty,y_\infty))\psi_f(x_fy_f)$, and $\psi$ is trivial on $\iota(K)$. For precision, A2 computes $\psi(x)$ by choosing $k\in K$ with $x_f-\iota_f(k)$ in the finite codifferent and taking $e(-B(x_\infty-\iota_\infty(k),1))$, where $1$ is the vector with every coordinate one. In the rational example this gives the stated positive local fractional-part character by taking $k$ to be the local fractional part with denominator a power of $p$.
+where $dx$ is real coordinate Lebesgue measure. In particular $B(\iota_\infty\xi,\iota_\infty\eta)=\operatorname{Tr}_{K/\mathbb Q}(\xi\eta)$. The fixed additive Haar measure $d\mu$ is the product of this measure with finite Haar $\mu_f$, for which $\mu_f(\prod_{v<\infty}\mathcal O_v)=\Delta^{-1/2}$. Write $\psi$ for A2's <code>adelicChar</code> and $\psi_f$ for its finite restriction. Then $\psi(xy)=e(-B(x_\infty,y_\infty))\psi_f(x_fy_f)$, and $\psi$ is trivial on $\iota(K)$. For precision, A2 computes $\psi(x)$ by choosing $k\in K$ with $x_f-\iota_f(k)$ in the finite codifferent and taking $e(-B(x_\infty-\iota_\infty(k),1))$, where $1$ is the vector with every coordinate one. In the rational example this gives the stated positive local fractional-part character by taking $k$ to be the local fractional part with denominator a power of $p$. [Character construction](#adelic-character-choice)
 $$
 \widehat F(y)=\int_{\mathbb A_K}F(x)\psi(xy)\,d\mu(x).
 $$
@@ -3220,6 +3222,104 @@ $$
 This is the substitution in <code>thetaIntegrand_inv</code> (<code>TateTheta.lean:207–223</code>). The norm-one domain integral and the weak Mellin pair then consume this identity in §2.5.2.8. [Tate residues](#tate-norm-one-residues) · [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
 
 **Reading boundary.** [Lean, read] covers the complete <code>AdelePoisson.lean</code> body and the cited direct finite, infinite and scaling arguments in A2, joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>, with Mathlib <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. For <code>adelicFourier</code> the read covers the definition and the particular tensor, linearity, stability and scaling bodies cited in the ledger. [Lean] The ledger names deeper inputs individually, including torus Fourier reconstruction, the Schwartz Fourier API, valuation approximation, adelic character construction, Fourier inversion, compact-uniform adelic estimates and theta decay. The historical call correction identifies <code>TateMain.lean:77</code> as a continuity rewrite. [Paper] Tate's Princeton thesis (1950), Lemma 4.2.4 and Theorem 4.2.1, original folio 4.08, contains adelic Poisson and the inverse-module formula. Tate uses Fourier series on the adelic quotient. The fixed Lean route above computes the finite Fourier factors and uses a Euclidean lattice torus. [Open] Independent review, transitive proof review, Lean kernel replay and compiled reachability from <code>Main</code>. [Tate thesis, PDF p. 42](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=42) · [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+<a id="adelic-character-choice"></a>
+
+#### 2.5.2.10 Why every finite approximation gives the same adelic character
+
+The finite phase in the Poisson proof must cancel the infinite phase on diagonal field elements. One way to obtain it is to move the finite coordinates into the completed codifferent by subtracting a field element $k$. The infinite trace then measures the infinite coordinates after that same subtraction. The representative $k$ can change, so the construction needs to show that its trace can change only by an integer.
+
+**Example 1. One nonintegral component over $\mathbb Q$.** Write $e(t)=\exp(2\pi i t)$. The codifferent is $\mathbb Z$ because the trace is the identity, so the finite error subgroup is $\prod_p\mathbb Z_p$. Take $x=(1/4,a)$ with $a_3=1/3$ and $a_p=0$ for $p\ne3$. The representatives are precisely $1/3+\mathbb Z$. Indeed, $1/3$ works, and the difference of two representatives must be a rational number integral in every $\mathbb Z_p$. Such a number has denominator one in lowest terms.
+
+Take $k=1/3$ and $k'=4/3$. The errors at $3$ are $0$ and $-1$, both in $\mathbb Z_3$. At every other prime the errors are $-1/3$ and $-4/3$, both in $\mathbb Z_p$. The infinite exponents are $-1/4+1/3=1/12$ and $-1/4+4/3=13/12$. The finite phase alone is $e(1/3)=e(4/3)$, and multiplication by $e(-1/4)$ gives $e(1/12)$.
+
+For $x+x$, the representative $k+k'=5/3$ gives error $-1$ at $3$ and $-5/3$ elsewhere. Its exponent is $-1/2+5/3=7/6$, so the phase is $e(1/6)=e(1/12)^2$. For the diagonal element $d=1/3$, the finite phase $e(1/3)$ cancels $e(-1/3)$. Adding this diagonal element to $x$ moves the real coordinate to $7/12$ and permits the representative $2/3$. The finite errors for this new representative are the original errors for $k=1/3$, and the exponent remains $-7/12+2/3=1/12$. [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**Example 2. A nonintegral representative in the Gaussian codifferent.** Let $K=\mathbb Q(i)$, $R=\mathbb Z[i]$, and take the complex embedding sending $i$ to $i$. The field trace of $u+vi$ is $2u$, and its trace after multiplication by $i$ is $-2v$. The basis $1,i$ therefore gives codifferent $\frac12R$ and different $2R$. Write $\pi=1+i$ and $\mathfrak p=(\pi)$. Since $\pi^2=2i$, the error ideal at $\mathfrak p$ is $\pi^{-2}\mathcal O_{\mathfrak p}=\frac12\mathcal O_{\mathfrak p}$, and at all other finite primes it is $\mathcal O_v$.
+
+Take $x=(z,a)$ with $z=1/16+i/3$, $a_{\mathfrak p}=1/8$ and $a_v=0$ elsewhere. Put $k=1/8$ and $k'=1/8+\pi/2=(5+4i)/8$. The errors at $\mathfrak p$ are $0$ and $-\pi/2$. The second is of order $-1$ in the normalization $\operatorname{ord}_{\mathfrak p}(\pi)=1$, so it lies in the codifferent and is nonintegral. At the other places both errors are integral because their denominators divide a power of $2$. The difference $\pi/2$ has trace $1$. The infinite trace of $z$ is $2\Re z=1/8$, while the traces of $k,k'$ are $1/4,5/4$. The two exponents are $1/8$ and $9/8$, giving phase $e(1/8)$. The finite phase is $e(1/4)=i$.
+
+For $x+x$, use $k+k'=1/4+\pi/2$. At $\mathfrak p$ the error is $-\pi/2$ and at the other places it is integral. The trace of the representative is $3/2$, while $2\Re(2z)=1/4$. The new phase $e(5/4)$ equals $e(1/4)=e(1/8)^2$. For the diagonal element $d=1/8$, the finite phase $i$ cancels the infinite phase $e(-1/4)=-i$. After adding this diagonal to $x$, take the representative $k+d=1/4$. The finite errors for $k$ are unchanged, the infinite trace becomes $3/8$, and the exponent is $1/2-3/8=1/8$. [Milne, Algebraic Number Theory v3.08, Example 2.41, p. 39](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=41) · [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**Definitions.** Let $K$ be a number field, $R=\mathcal O_K$, and $\mathfrak D=\mathfrak D_{K/\mathbb Q}$ its different. Write $\mathbb A_K=K_\infty\times\mathbb A_{K,f}$ with the product topology and $\mathbb A_{K,f}=\prod_{v<\infty}' K_v$ with respect to the valuation rings $\mathcal O_v$. Denote the diagonal maps by $\iota_\infty$, $\iota_f$ and $\iota=(\iota_\infty,\iota_f)$. Write $\operatorname{Tr}$ for the field trace, viewed in $\mathbb R$ when it occurs in a phase. Define
+$$
+T(u)=\sum_{w\text{ real}}u_w+\sum_{w\text{ complex}}2\Re u_w .
+$$
+In <code>infiniteTrace</code> the terms are $w.\mathrm{mult}$ times the real part of the extension of the chosen embedding to the completion. Each term is continuous and additive, and there are finitely many. On the diagonal, $T(\iota_\infty k)=\operatorname{Tr}(k)$. The trace is the sum over complex embeddings, with a real embedding contributing once and each pair of conjugate complex embeddings contributing twice the real part of either member. This is the grouping by infinite place in the supplier of <code>infiniteTrace_algebraMap</code>. [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+At a finite place use the subgroup
+$$
+C_v=\{b\in K_v: by\in\mathcal O_v\ \text{for all }y\in\mathfrak D\},
+\qquad
+C=\{a\in\mathbb A_{K,f}: a_v\in C_v\text{ for every }v\}.
+$$
+These are <code>localInvDifferent</code> and <code>finiteInvDifferent</code>. If the completed different is $\pi_v^{\delta_v}\mathcal O_v$, the multiplication test is $C_v=\pi_v^{-\delta_v}\mathcal O_v$. The local definition tests global members of $\mathfrak D$, which generate its extension to $\mathcal O_v$. In particular $\mathcal O_v\subseteq C_v$. The whole-adele subgroup <code>invDifferentAdeles</code> is $K_\infty\times C$. Call $k$ a representative for $a$ when $a-\iota_f(k)\in C$. [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**Lemma 1 (open errors and representatives).** $C$ is an open additive subgroup. Every $a\in\mathbb A_{K,f}$ has a representative, and one can take its error in $\prod_v\mathcal O_v$.
+
+*Proof.* The local conditions are additive and closed under negation because $\mathcal O_v$ is a ring. The subgroup of everywhere integral finite adeles is open by the restricted-product topology. It lies in $C$, since each element of the different is integral. The translates of this open subgroup cover $C$, which proves openness.
+
+For existence, take the finite set $S$ where $a_v$ is nonintegral. At each $v\in S$, density of $K$ in $K_v$ gives $z_v\in K$ with $a_v-z_v\in\mathcal O_v$, by meeting the open coset $a_v+\mathcal O_v$. The finite valuation approximation interface <code>exists_valuation_sub_le_one</code> gives $k\in K$ with $k-z_v$ integral for $v\in S$ and $k$ integral at every finite place outside $S$. At $v\in S$, subtract $k-z_v$ from $a_v-z_v$. Outside $S$, both $a_v$ and $k$ are integral. This proves <code>exists_sub_mem_integralFiniteAdeles</code>, and passing to $C$ gives <code>exists_sub_mem_finiteInvDifferent</code>. [Tate, Princeton thesis (1950), Lemma 4.1.3, folio 4.03](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=37) · [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**Lemma 2 (integer traces on the diagonal intersection).** For $b\in K$,
+$$
+\iota_f(b)\in C
+\quad\Longleftrightarrow\quad
+b\mathfrak D\subseteq R
+\quad\Longleftrightarrow\quad
+\operatorname{Tr}(br)\in\mathbb Z\text{ for every }r\in R .
+$$
+In particular, $\operatorname{Tr}(b)\in\mathbb Z$ if $\iota_f(b)\in C$.
+
+*Proof.* The first condition says that $by$ is integral in every finite completion for every $y\in\mathfrak D$. Using the integrality criterion at all finite valuations, this is exactly $by\in R$ for each such $y$. The invertible ideal $\mathfrak D$ has inverse equal to the trace dual of $R$. In the A2 proof, <code>coeIdeal_differentIdeal</code> expresses the different as the inverse of that dual, <code>FractionalIdeal.mem_inv_iff</code> gives the multiplication test, and <code>FractionalIdeal.mem_dual</code> gives the trace test. These yield <code>algebraMap_mem_finiteInvDifferent_iff</code>. Setting $r=1$ and casting the rational equality to $\mathbb R$ gives <code>exists_trace_eq_intCast</code>. In particular, if $k$ represents $a$, then the full set of representatives is $k+\mathfrak D^{-1}$. For a second representative the difference lies in the diagonal intersection just computed. Conversely, adding any member of $\mathfrak D^{-1}$ changes the error by a member of $C$. [Trace-dual background](17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different) · [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**Theorem (the global trace character from finite approximation).** Given the finite approximation and trace-dual inputs of Lemmas 1 and 2, there is a unique continuous additive character $\psi\colon\mathbb A_K\to\mathbb S^1$ with
+$$
+\psi(u,a)=e\bigl(-T(u-\iota_\infty k)\bigr)
+\qquad\text{whenever }a-\iota_f(k)\in C .
+$$
+It is A2's <code>adelicChar</code>. Its finite restriction $\psi_f(a)=\psi(0,a)$ is locally constant, is trivial on $C$, and satisfies
+$$
+\psi_f(a)=e(\operatorname{Tr}(k))\quad(a-\iota_f(k)\in C),
+\qquad
+\psi_f(\iota_f b)=e(\operatorname{Tr}(b))\quad(b\in K).
+$$
+In particular $\psi(u,a)=e(-T(u))\psi_f(a)$ and $\psi(\iota b)=1$ for every $b\in K$. With the quotient topology on the additive quotient $\mathbb A_K/\iota(K)$, there is a unique continuous additive character $\overline\psi$ satisfying $\overline\psi([x])=\psi(x)$. The same character is determined by its infinite restriction and its triviality on both the diagonal and $\{0\}\times C$. [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+*Proof of independence.* Suppose $a-\iota_f(k)$ and $a-\iota_f(k')$ lie in $C$. Subtract them in that order:
+$$
+(a-\iota_f(k))-(a-\iota_f(k'))=\iota_f(k'-k)\in C .
+$$
+Lemma 2 gives $n=\operatorname{Tr}(k'-k)\in\mathbb Z$. Additivity of $T$ and its value on the diagonal give
+$$
+-T(u-\iota_\infty k)=-T(u-\iota_\infty k')-n.
+$$
+Because $e(s-n)=e(s)/e(n)$ and $e(n)=1$, both phases coincide. This is <code>fourierChar_infiniteTrace_eq</code>. The definition <code>adelicCharFun</code> chooses one witness of Lemma 1 for each $a$. The theorem <code>adelicCharFun_eq</code> compares that witness with the supplied $k$ and gives the displayed formula for every representative. Existence of at least one representative at every point also proves uniqueness for the formula.
+
+*Proof of the character law.* At zero take $k=0$. If $k_x$ represents $a$ and $k_y$ represents $b$, then $k_x+k_y$ represents $a+b$ because the two errors add in $C$. At $(u+v,a+b)$ use this sum, at $(u,a)$ use $k_x$, and at $(v,b)$ use $k_y$. The exponent at the sum is
+$$
+-T\bigl((u-\iota_\infty k_x)+(v-\iota_\infty k_y)\bigr)
+=-T(u-\iota_\infty k_x)-T(v-\iota_\infty k_y).
+$$
+Exponentiation turns addition into multiplication. The three evaluations by <code>adelicCharFun_eq</code> are the rewrites in <code>adelicChar</code>.
+
+*Proof of continuity.* Fix $(u_0,a_0)$ and a representative $k$ for $a_0$. The open neighborhood $K_\infty\times(\iota_f(k)+C)$ contains $(u_0,a_0)$. The same $k$ works on the whole neighborhood, where $\psi(u,a)=e(-T(u-\iota_\infty k))$. This expression is continuous in $u$ by the continuity of $T$ and $e$. Thus $\psi$ is continuous at every point. In <code>continuous_adelicChar</code>, the open set is the preimage of $C$ under $(u,a)\mapsto a-\iota_f(k)$, and equality on it transfers continuity at the point.
+
+*Proof of the comparisons and descent.* For $(u,a)\in K_\infty\times C$, take $k=0$. More generally on $\iota(d)+(K_\infty\times C)$ take $k=d$ to get $\psi(\iota(d)+(u,a))=e(-T(u))$. This gives both diagonal triviality and the infinite restriction, as in <code>adelicChar_algebraMap_add</code>, <code>adelicChar_algebraMap</code> and <code>adelicChar_infinite</code>. At $(0,a)$ the exponent is $-T(-\iota_\infty k)=+\operatorname{Tr}(k)$. For $a=\iota_f(b)$ the error is zero with $k=b$. Fixing $k$ on each open finite coset proves local constancy. Additivity gives the product of the two restrictions.
+
+If $x'=x+\iota(d)$, then $\psi(x')=\psi(x)\psi(\iota(d))=\psi(x)$, so the quotient formula defines a character. If $q$ denotes the quotient map, $\overline\psi\circ q=\psi$. Preimages of open subsets of the circle under $\overline\psi$ are open by the definition of the quotient topology, and $q$ is surjective, which proves continuity and uniqueness of the factor. For the characterization by restrictions, write $(u,a)=\iota(k)+(u-\iota_\infty k,0)+(0,a-\iota_f(k))$. The first and last terms have character value one under the specified triviality conditions. The middle term gives the formula. [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**Remark on the precise scope of descent.** The kernel on the quotient consists of the classes $[(u,a)]$ with $T(u)-\operatorname{Tr}(k)\in\mathbb Z$ for any representative $k$ of $a$. This follows from the kernel $\mathbb Z$ of $e$ and the comparison just proved. For $n=[K:\mathbb Q]$, the point $(\iota_\infty(1/(2n)),0)$ has phase $-1$ because the trace of the rational scalar is $1/2$. Thus the quotient character is nontrivial. This is the half-trace witness in <code>adelicChar_ne_one</code>. The quotient here is an additive group. The proof uses the quotient topology and the inclusion $\iota(K)\subseteq\ker\psi$. [Tate, Princeton thesis (1950), Lemma 4.1.5, folio 4.05](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=39) · [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**What the integer-trace hypothesis does.** Let $U\subseteq\mathbb A_{K,f}$ be an open additive subgroup and suppose every $a$ admits a representative modulo $U$. The formula of the theorem is independent of representatives precisely when $\operatorname{Tr}(b)\in\mathbb Z$ for every $b$ with $\iota_f(b)\in U$. Sufficiency is the subtraction argument. For necessity, at $(0,0)$ the choices $0$ and $b$ are legal and give $1$ and $e(\operatorname{Tr}(b))$. This criterion uses the ordinary trace. The completed codifferent provides it through the stronger integral trace-pairing condition. For instance $i/4$ over $\mathbb Q(i)$ has trace zero but pairing against $i$ gives trace $-1/2$, so its diagonal finite component fails the actual codifferent test.
+
+Over $\mathbb Q$ enlarge the local error subgroup at $3$ to $3^{-1}\mathbb Z_3$ and keep $\mathbb Z_p$ elsewhere. This is still an open additive subgroup containing the integral finite adeles. For the same $x$ as in Example 1, both $0$ and $1/3$ now satisfy its error conditions. They give $e(-1/4)$ and $e(1/12)$, whose ratio in the latter-to-former order is $e(1/3)\ne1$. Over $\mathbb Q(i)$ enlarge the error ideal at $\mathfrak p$ from $\pi^{-2}\mathcal O_{\mathfrak p}$ to $\pi^{-4}\mathcal O_{\mathfrak p}$, keeping the other places unchanged. For Example 2, $k=1/8$ and $k''=3/8$ now work. The latter error is $-1/4$ at $\mathfrak p$, of order $-4$, and is integral away from $\mathfrak p$. Their trace difference is $1/2$, so the phases are $e(1/8)$ and $e(5/8)=-e(1/8)$. Both enlargements retain openness and existence, and the failure in each is exactly the lost integer trace. [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**The same character in the Fourier and Poisson formulas.** In <code>AdelicCharLocal.lean:119–120,217–230</code>, the local character is the restriction of $\psi$ along the inclusion with zero infinite part and one possibly nonzero finite coordinate $y$ at $v$. For a comparison with $k\in K$, the finite errors are $y-k$ at $v$ and $-k$ at all other places. Thus the precise conditions are $y-k\in C_v$ and $k\in C_u$ in each other completion $K_u$. The resulting exponent is $+\operatorname{Tr}(k)$. In <code>adelicChar_eq_prod</code>, splitting off the finitely many nonintegral coordinates leaves an integral finite adele. Its phase is one. The remaining factors are exactly the one-place characters and the infinite character with negative trace. [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+In <code>SchwartzBruhatDual.lean:83–100</code>, <code>finiteAdelicChar</code> is $\psi_f$, and its value at a one-place finite adele is the local character just described. The completed codifferent triviality and this identification are the inputs to the finite annihilator comparison in <code>SchwartzBruhatDual.lean:118–155</code>. The kernel of the global Fourier integral in <code>SchwartzBruhat.lean:64–65</code> is $\psi(xy)$, with the negative infinite trace and positive finite comparison from <code>adelicChar_mul_eq</code> at lines 19–27. For diagonal products, <code>AdelePoisson.lean:79–93</code> cancels the negative infinite phase against the finite phase, giving $e(\operatorname{Tr}(\xi\eta))$ on $\iota_f(\xi)\iota_f(\eta)$. Lines 182–186 use this identity after applying the finite annihilator test to the error in the coset representative. The resulting Poisson identity is the one used at <code>TateTheta.lean:22</code>. [Scaled adelic Poisson](#adelic-poisson) · [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
+
+**Reading boundary.** [Lean, read] The construction through continuity is in <code>src/GroundTheory/GlobalFields/TateThesis/AdelicChar.lean:13–330</code> in A2, joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>. The ledger gives the fixed locations of the direct suppliers and consumers and the same-file nontriviality witness. [Lean] The deeper finite valuation approximation, the trace-dual and valuation integrality interfaces, and the pinned Mathlib APIs at <code>0df444a360eaa60ab8c11dca51a86af692955474</code> are identified there. [Expository] The quotient factorization uses only the quotient universal property, and the examples and enlarged-error test are hand calculations. [Open] Independent review of this section, transitive proof review, kernel replay and compiled reachability from <code>Main</code>. [Source ledger](../sources/SOURCES.md#ch02-adelic-character-choice-sources)
 
 ### 2.5.3 Masullo's counterpart
 
