@@ -3395,6 +3395,124 @@ For the denominator condition take $w=1/5$ in $E=\mathbb Q$. The integer $5$ cle
 
 **Reading and attribution.** The algebra and the norm comparison above follow Levent Alpöge with Claude, A2, SHA-256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc. The source register gives the production, wrapper and consumer line numbers and the pinned Mathlib inputs. The English derivation and the worked examples are the open book's contribution. The status is author-level local reading. The deeper arithmetic and completion interfaces and review status are recorded in the source register. [A2 declaration ledger](../sources/SOURCES.md#chapter-12-rational-approximation-of-local-units)
 
+#### Why every finite-dimensional rational algebra has a full integral order
+
+**Motivation [Expository].** To choose integral matrix units at almost every finite place, the archive first chooses one global subring of the rational algebra. It must span the whole algebra over $\mathbb Q$, and it must have finitely many integer generators so that one finite set of exceptional places works for the whole subring. A rational basis supplies a lattice, but its products can have fractional coordinates. The construction uses the elements of the algebra whose left multiplication preserves that lattice. [Source register](../sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
+
+**Example 1. A weighted matrix lattice [Expository].** In $C=M_2(\mathbb Q)$ let $e_{ij}$ be the usual matrix units. Take the $\mathbb Z$-span $L$ of the rational basis
+$$
+s_1=2e_{11},\qquad s_2=e_{12}/2,\qquad s_3=3e_{21},\qquad s_4=e_{22}.
+$$
+The coefficient of $I$ along $s_1$ is $1/2$, so $I\notin L$, whereas $2I=s_1+2s_4\in L$. Also $s_2s_3=(3/2)e_{11}=(3/4)s_1\notin L$. The full lattice fails multiplication closure.
+
+For $x=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ the four left products are
+$$
+\begin{aligned}
+xs_1&=a s_1+(2c/3)s_3, & xs_2&=a s_2+(c/2)s_4,\\
+xs_3&=(3b/2)s_1+d s_3, & xs_4&=2b s_2+d s_4.
+\end{aligned}
+$$
+Preservation of all four generators requires $a,d\in\mathbb Z$. As $c/2\in\mathbb Z$, write $c=2j$ and use $2c/3=4j/3\in\mathbb Z$ to get $3\mid j$. As $2b\in\mathbb Z$, write $b=k/2$ and use $3b/2=3k/4\in\mathbb Z$ to get $4\mid k$. Conversely $c\in6\mathbb Z$ and $b\in2\mathbb Z$ together with $a,d\in\mathbb Z$ make all the displayed coefficients integral. Hence the left multiplier ring is
+$$
+O=\begin{pmatrix}\mathbb Z&2\mathbb Z\\6\mathbb Z&\mathbb Z\end{pmatrix}.
+$$
+It has integer basis $p=e_{11}$, $u=2e_{12}$, $v=6e_{21}$, $q=e_{22}$, independent by their separate entries. The rule $e_{ij}e_{kl}=\delta_{jk}e_{il}$ gives the table, with left factors in the rows.
+$$
+\begin{array}{c|cccc}
+ &p&u&v&q\\ \hline
+p&p&u&0&0\\
+u&0&0&12p&u\\
+v&v&12q&0&0\\
+q&0&0&v&q
+\end{array}
+$$
+The identity is $p+q$. The element $v$ preserves $L$ on the left, while $s_2v=3e_{11}\notin L$. The order is full because its displayed basis also spans over $\mathbb Q$. It lies properly in the order $M_2(\mathbb Z)$, which also contains $e_{12}$.
+
+Take $B=\begin{pmatrix}1/2&2/3\\6/5&-1/7\end{pmatrix}$. The four products $Bs_i$ have coordinates
+$$
+(1/2,0,4/5,0),\quad (0,1/2,0,3/5),\quad
+(1,0,-1/7,0),\quad (0,4/3,0,-1/7)
+$$
+in the lattice basis. The least positive integers clearing these four lists separately are $10,10,7,21$. Their product gives
+$$
+14700 B=7350p+4900u+2940v-2100q\in O .
+$$
+In the order basis the coefficients of $B$ are $(1/2,1/3,1/5,-1/7)$, so the least positive clearing integer is $210$, giving $210B=105p+70u+42v-30q$. Evaluation at $2I$ sends $x$ to $2x$, with lattice coordinates $(a,4b,2c/3,2d)$. These are integral for $x\in O$, and they determine $x$.
+
+**Example 2. A lattice in the dual numbers [Expository].** Take $C=\mathbb Q[\varepsilon]/(\varepsilon^2)$ and $L=\mathbb Zs+\mathbb Zt$, where $s=1/2+\varepsilon/3$ and $t=2\varepsilon$. This pair is a rational basis because $s$ has nonzero constant term and $t$ generates the nilpotent direction. Here $1=2s-t/3$ is outside $L$, but $3=6s-t$ lies in it. The product $s^2=s/2+t/12$ is outside $L$.
+
+For $x=a+b\varepsilon$, the rule $\varepsilon^2=0$ gives
+$$
+xs=as+(b/4)t,\qquad xt=at .
+$$
+Thus $x$ preserves $L$ exactly when $a\in\mathbb Z$ and $b\in4\mathbb Z$. The full order $O=\mathbb Z\cdot1\oplus\mathbb Z\cdot w$, with $w=4\varepsilon$, has the table
+$$
+\begin{array}{c|cc}
+ &1&w\\ \hline
+1&1&w\\
+w&w&0
+\end{array}
+$$
+and is properly contained in the full order $\mathbb Z+\mathbb Z\varepsilon$. For $B=2/3+(4/5)\varepsilon$, the products are $Bs=(2/3)s+(1/5)t$ and $Bt=(2/3)t$. Their clearing integers $15,3$ give $45B=30+9w\in O$. The least clearing integer for $B$ in $O$ is $15$, since its order basis coefficients are $2/3$ and $1/5$. It gives $15B=10+3w$. The evaluation map at $3$ sends $x$ to $3x=6as+(3b/2-a)t$. Both coordinates are integral for $x\in O$, and they determine $x$.
+
+**Definitions.** A rational algebra $C$ is an associative unital ring with a unital scalar map from $\mathbb Q$ into its center. The ring may be noncommutative. A full lattice in $C$ is a $\mathbb Z$-submodule of $C$ which is finitely generated over $\mathbb Z$ and spans $C$ over $\mathbb Q$. A full $\mathbb Z$-order is such a lattice that is also a subring with the same identity as $C$. The qualifier *full* describes its rational span. A *maximal* order is maximal under inclusion among orders in $C$. Each order in the examples is full and admits a strictly larger order. [Voight, *Quaternion algebras*, v.1.0.7u, §10.2, pp. 152–153](https://jvoight.github.io/quat-book.pdf)
+
+Even including the identity in a full lattice leaves multiplication closure to check. In $M_2(\mathbb Q)$, take the integer span of $I,e_{11},e_{12}/2,e_{21}$. These four vectors span over $\mathbb Q$, since $e_{22}=I-e_{11}$. But $(e_{12}/2)e_{21}=e_{11}/2$ has coefficient $1/2$ in this basis, so the lattice is not an order.
+
+**Lemma. Clearing one rational span expression [Lean, read].** Let $V$ be a $\mathbb Q$-vector space, $S\subseteq V$, and $x\in\operatorname{span}_{\mathbb Q}S$. There is a natural number $m>0$ with $m\cdot x\in\operatorname{span}_{\mathbb Z}S$. Here $m\cdot x$ is repeated addition, which coincides with scalar multiplication by the rational integer $m$. [A2, ExistsNsmulMemSpan.lean:5–30](../sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
+
+**Proof.** Write $L=\operatorname{span}_{\mathbb Z}S$. The archive inducts on membership in the rational span. For a generator or zero, take $m=1$. If $mx\in L$ and $ny\in L$ for positive $m,n$, then
+$$
+mn(x+y)=n(mx)+m(ny)\in L .
+$$
+For the scalar step suppose $my\in L$ and $r=a/d\in\mathbb Q$ with $a\in\mathbb Z$ and $d>0$. Then $md(ry)=a(my)\in L$. This includes negative $a$. These cases cover the rational span even for infinite $S$. Conversely, $mx\in L$ with $m>0$ implies $x=(1/m)(mx)\in\operatorname{span}_{\mathbb Q}S$. Applied to the set of elements of a $\mathbb Z$-submodule, this also identifies fullness of its rational span with the existence of a positive integer multiple in the submodule for each element of the ambient space.
+
+**Lemma. Left multipliers form a unital subring [Lean, read].** For any $\mathbb Z$-submodule $L$ of the additive group of a ring $C$, put
+$$
+O(L)=\{x\in C:xy\in L\text{ for every }y\in L\}.
+$$
+Then $O(L)$ is a unital subring of $C$. [A2, ExistsNsmulMemSpan.lean:32–41](../sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
+
+**Proof.** Left multiplication by $1$ is the identity on $L$, and left multiplication by $0$ is the zero map. For $a,b\in O(L)$ and $y\in L$, $(a+b)y=ay+by$ and $(-a)y=-(ay)$ belong to $L$. Also $(ab)y=a(by)\in L$, since $by\in L$ and then $a$ preserves it. This uses associativity and keeps the multiplication order. For any fixed multiplier, preservation on the integer generators suffices by additivity and compatibility with integer scalar multiplication.
+
+**Theorem. Existence of a full integral order [Lean, read].** Let $C$ have the Lean assumptions `Ring C`, `Algebra ℚ C` and `FiniteDimensional ℚ C`. There is a unital subring $O\subseteq C$, finitely generated over $\mathbb Z$, such that
+$$
+\forall b\in C\ \exists m\in\mathbb N,\qquad m>0\quad\text{and}\quad (m1_C)b\in O .
+$$
+In particular, $O$ is a full $\mathbb Z$-order. [A2, ExistsNsmulMemSpan.lean:43–75](../sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
+
+**Proof.** Choose a finite rational generating set $S$ of $C$ and put $L=\operatorname{span}_{\mathbb Z}S$. This is finitely generated by $S$, with rational span $C$. Set $O=O(L)$.
+
+Apply the span lemma to $1_C$ to obtain $m_0>0$ with $m_0 1_C\in L$. For $x\in O$ evaluate the action on this element of $L$.
+$$
+O\longrightarrow L,\qquad x\longmapsto x(m_0 1_C).
+$$
+The map is additive by distributivity and therefore $\mathbb Z$-linear. Its value in $C$ is $m_0 x$. Indeed, left or right multiplication by the central element $m_0 1_C$ acts as the same repeated addition. If the images agree, then $m_0(x-x')=0$, so multiplication by the rational scalar $1/m_0$ gives $x=x'$. The image is a submodule of the finitely generated $\mathbb Z$-module $L$. Since $\mathbb Z$ is Noetherian, the image is finitely generated. The injection identifies $O$ with that image, proving finite generation. This works even when $1_C$ is outside $L$.
+
+Next fix $b\in C$. For each $s\in S$ apply the span lemma to $bs$ and choose $n_s>0$ with $n_s(bs)\in L$. Put
+$$
+m=\prod_{s\in S}n_s,\qquad m_s=\prod_{t\in S\setminus\{s\}}n_t \quad (s\in S).
+$$
+The product $m$ is positive and serves every generator at once. By associativity and the definition of the natural cast,
+$$
+((m1_C)b)s=(m1_C)(bs)=m(bs)=m_s\bigl(n_s(bs)\bigr)\in L .
+$$
+For $y=\sum_{s\in S}k_s s\in L$ with $k_s\in\mathbb Z$, the same left multiplication gives
+$$
+((m1_C)b)y=\sum_{s\in S}k_s\bigl(((m1_C)b)s\bigr)\in L .
+$$
+In the archive this last extension uses integer span induction with the zero, addition and integer-scalar cases. It establishes $(m1_C)b\in O$, with $m$ chosen after $b$ and before $y$. Finally $b=(1/m)\bigl((m1_C)b\bigr)$ in the rational vector space, so $O$ spans $C$. $\square$
+
+**Remarks on the hypotheses.** The cast of a natural number $m$ into $C$ is $m1_C$. The expression $(m1_C)b$ is repeated addition of $b$, called `nsmul` in Lean. This scalar multiplication commutes with left and right multiplication. The factor $b$ may be noncentral, and the defining condition tests $bs$. Any full lattice can serve as $L$ in the proof by taking $S$ to be a finite set of its integer generators. In the zero algebra one can use $S=\varnothing$, $L=O=\{0\}$, and the empty product $m=1$. Evaluation is injective on the singleton, and $1_C=0$ belongs to $O$.
+
+For a deletion test of finite dimension, take the unital rational algebra $\mathbb Q[T]$. Any finitely generated $\mathbb Z$-submodule is contained in the rational span of its finitely many generators. Their degrees have a common bound $D$ (use $D=0$ for the zero module). No positive integer multiple of $T^{D+1}$ lies in that submodule. Thus the theorem with finite dimension deleted is false. For a test of the lattice choice, keep the two-dimensional dual numbers but use the nonfull subgroup $L_0=\mathbb Z\varepsilon$. Its left multiplier ring is $\mathbb Z+\mathbb Q\varepsilon$, since $(a+b\varepsilon)\varepsilon=a\varepsilon$. This ring is not finitely generated over $\mathbb Z$. In any finite generating set the rational coefficients of $\varepsilon$ have a common denominator $D>0$, so their integer combinations cannot produce $\varepsilon/(2D)$. The finite-dimensional existence theorem still applies to the algebra with a full choice of lattice.
+
+**Return to the matrix-unit choice [Lean, read].** In A2, `MatrixUnits₂.exists_order` forwards the theorem with exactly the two conclusions just proved. For a fixed `HTGroup` $G$ at $p$, `matrixUnits_eventually` invokes it on $G.C$ and passes the chosen $O$, finite generation and elementwise positive-multiple property to `GlobalTheory.T.adjoinLocalOrderTensorPadic_matrix_almost_all`. That input uses the number-field center $G.F$, central simplicity and the dimension $G.n^2$ over $G.F$ to give a local order isomorphism away from the prime divisors of one positive integer. [A2, EventuallyIntegralMatrixUnitsAtPlaces.lean:15–23,105–115 and AdjoinLocalOrderTensorPadicMatrixAlmostAllStatement.lean:8–14](../sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
+
+The other use of finite generation occurs at lines 25–43. Choose finitely many integer generators of $O$ and take their rational coordinates in the fixed basis of $G.C$. Outside a finite set of places all those coordinates are integral. Every element of $O$ is an integer linear combination of these generators, so every $1\otimes x$ with $x\in O$ satisfies `IsIntV` on the *same* cofinite set. Intersect it with the places where the integral coordinates contain the identity and are closed under multiplication, and with the places covered by the local splitting input. Take the inverse images of the standard matrix units in the local order generated by $O$ over the local integers. The completion comparison sends that order into the coordinate-integral subring and transports the matrix units, their multiplication relations and their diagonal sum. The resulting choice is the input to the cofinite integral matrix model. [A2, EventuallyIntegralMatrixUnitsAtPlaces.lean:25–43,51–65,73–138 and EventuallyCompletedTensorMatrixSplitSemilocal.lean:30–38](../sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers) · [Cofinite integral model](#why-one-fixed-polynomial-has-a-separable-integral-matrix-model-at-almost-every-place)
+
+The local splitting chain retains `exists_order_containing_integers`, `localOrderTensorPadic_free_almost_all`, `localOrderTensorPadic_isAzumaya_almost_all`, `azumaya_matrix_of_finite_padic_algebra_of_local` and `azumaya_free_rank_sq_equiv_matrix_over_local` as named inputs. The matrix-unit extraction in one normalized $\Phi$, semilocal integral conjugacy, $p$-adic approximation and tensor Hilbert 90 enter through their existing results. [Source boundary](../sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
+
 #### Why one fixed polynomial has a separable integral matrix model at almost every place
 
 **Motivation.** The fixed-polynomial fiber argument compares a reference element with an ambient conjugate at a finite place. The integral conjugacy theorem needs a matrix ring over one semilocal coefficient ring and a separable characteristic polynomial over that ring. A rational splitting leaves two questions. Which matrices have the original integral coordinates, and where does the polynomial have a Bézout identity over the integral ring? The construction keeps the original polynomial and one pair of Bézout witnesses fixed while the place varies. At each good place it uses one set of matrix units for the coordinate test and the characteristic polynomial. [Fixed-polynomial fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes) · [Source register](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
@@ -3478,7 +3596,7 @@ There is a separable $Q_v\in R_v[X]$ that maps to $P$ extended along $\lambda_v$
 
 **Proof.** Choose $a,b\in F[X]$ with $aP+bP'=1$ before choosing the place. Intersect the three coefficient conditions for $P,a,b$ with the cofinite conditions making $L_v$ a unital subring and supplying integral matrix units $E_{ij}\in L_v$. There is one finite exceptional set for all five conditions. For the order condition, clear the rational coordinates of $1$ and of all products of pairs of basis elements. When these structure constants are integral, multiplying two integral coordinate vectors gives an integral coordinate vector. The order lemma also clears the coordinates of the images of the basis under the involution. This producer uses its unit and multiplication clauses.
 
-The matrix-unit supplier starts with a finite full $\mathbb Z$-order in $C$. The local-order splitting input gives a matrix-algebra isomorphism of local orders outside the prime divisors of a positive integer. The supplier makes every generator of the fixed order coordinate-integral on a cofinite set, hence also the algebra generated by the order over the local integers. It takes the inverse images of the standard matrix units and transports them to $B_v$. This gives integral $E_{ij}$ with $E_{ij}E_{kl}=\delta_{jk}E_{il}$ and $\sum_i E_{ii}=1$. [A2, order and matrix-unit producers](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+The matrix-unit supplier starts with a [finite full $\mathbb Z$-order](#why-every-finite-dimensional-rational-algebra-has-a-full-integral-order) in $C$. The local-order splitting input gives a matrix-algebra isomorphism of local orders outside the prime divisors of a positive integer. The supplier makes every generator of the fixed order coordinate-integral on a cofinite set, hence also the algebra generated by the order over the local integers. It takes the inverse images of the standard matrix units and transports them to $B_v$. This gives integral $E_{ij}$ with $E_{ij}E_{kl}=\delta_{jk}E_{il}$ and $\sum_i E_{ii}=1$. [A2, order and matrix-unit producers](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
 
 Fix a place in the intersection. Extension of scalars gives an injective central map $\iota_v$ and $\dim_{k_v}B_v=n^2\dim_{k_v}K_v$. Define
 $$
