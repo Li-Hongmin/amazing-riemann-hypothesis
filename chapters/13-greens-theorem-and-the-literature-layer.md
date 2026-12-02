@@ -1558,7 +1558,7 @@ Finite fields are perfect. The torus step uses distinct Frobenius roots of each 
 | `primary_endomorphism_cyclic_decomposition_finrank_ker` | `PrimaryEndomorphismCyclicDecompositionFinrankKerStatement.lean:6–7` | `PrimaryEndomorphismCyclicDecompositionFinrankKer.lean` · `primary_structure:104–126`, `finrank_ker_lsmul_pow_quotient:10–51`, `piDropTrivial:53–68`, `kerAevalEquivPi:70–102` | `ConjOfPrimaryFinrankKerPowEq.lean:26–27` |
 | `exists_perm_of_sum_min_eq_positive_family` | `ExistsPermOfSumMinEqPositiveFamilyStatement.lean:6–7` | `ExistsPermOfSumMinEqPositiveFamily.lean` · `exists_equiv_of_sum_min_eq:22–47`, `sum_min_succ_eq_add_card:7–11`, `card_gt_eq_card_eq_add_card_gt:13–20` | `ConjOfPrimaryFinrankKerPowEq.lean:34` |
 
-The recursion and conjugation transport use `CharpolyEqFinsumPsi.lean:9–33` and `InvariantSubspaceMobiusInverseCharpolyLinearEqui.lean:10–51`. The basis fibers use `CardSubspacesOfFinrankMulCardBases.lean:7–60`. The pinned Mathlib basis count is `Matrix/GeneralLinearGroup/Card.lean:39–58,74–93`, and the primary torsion theorem is `Algebra/Module/PID.lean:172–228`. Deeper suppliers `LinearMap.exists_extend`, `LinearMap.exists_rightInverse_of_surjective`, `Finset.sum_fiberwise` and `Module.natCard_eq_pow_finrank` remain [Lean], with full source comparison [Open]. [§13.4.6.1.1](#134611-lifting-torsion-classes-and-splitting-off-a-cyclic-factor) reads `Module.exists_smul_eq_zero_and_mk_eq` and the root declaration `lequivProdOfRightSplitExact` on the same PID quotient.
+The recursion and conjugation transport use `CharpolyEqFinsumPsi.lean:9–33` and `InvariantSubspaceMobiusInverseCharpolyLinearEqui.lean:10–51`. The basis fibers use `CardSubspacesOfFinrankMulCardBases.lean:7–60`. The pinned Mathlib basis count is `Matrix/GeneralLinearGroup/Card.lean:39–58,74–93`, and the primary torsion theorem is `Algebra/Module/PID.lean:172–228`. [§13.4.6.1.2](#134612-linear-extensions-right-inverses-and-hom-fibers) reads `LinearMap.exists_extend`, `LinearMap.exists_rightInverse_of_surjective` and `Module.natCard_eq_pow_finrank`, with the explicit parameters of the mixed and transversal fibers. `Finset.sum_fiberwise` remains a [Lean] input. [§13.4.6.1.1](#134611-lifting-torsion-classes-and-splitting-off-a-cyclic-factor) reads `Module.exists_smul_eq_zero_and_mk_eq` and the root declaration `lequivProdOfRightSplitExact` on the same PID quotient.
 
 Local R3 covers the nine forwarding and production proofs and the explicitly read local helpers. The exact finite example checks have their own evidence record. Same-source review of §13.4.6 applies to its original scope. Review of the new subsection, Lean kernel replay, and declaration reachability from Main are [Open]. [Source ledger](../sources/SOURCES.md#invariant-subspace-counts-for-the-gram-matrix)
 
@@ -1616,6 +1616,141 @@ The same consumer, `GlobalTheory.CuspGL.primary_structure` in `PrimaryEndomorphi
 In the polynomial example above, multiplication by $X$ is invertible since $X$ and $p$ are coprime, so it also gives a primary example for the Gram count. Multiplication by $p$ on each factor has kernel isomorphic to $R/(p)$, of dimension $2$ over $\mathbb F_2$. At $p^2$ the short factor contributes its full dimension $4$ and the long factor contributes $4$ from multiples of $p$ modulo $p^3$. At $p^3$ both factors contribute their full dimensions $6+4$. The dimensions for powers $0,1,2,3$ are $0,4,8,10$. The module isomorphism and its inverse commute with the polynomial action.
 
 **Source scope.** [Lean, read] covers the two suppliers, their local construction in the pinned files, and their connection through the PID induction to the A2 caller. The other Gram-count arguments have their own reading record in §13.4.6.1. Green's canonical primary blocks and attribution to Jacobson are in §1 of the published 1955 article, pp. 405–407, especially the footnote on p. 406. They give the classical context for the consumer. The two hand calculations and the explicit kernel–product maps are [Expository]. The source ledger lists the deeper interfaces and review status. [Green 1955](https://doi.org/10.1090/S0002-9947-1955-0072878-2) · [Pinned sources](../sources/SOURCES.md#chapter-13-torsion-lifts-and-right-splittings)
+
+##### 13.4.6.1.2 Linear extensions, right inverses and Hom fibers
+
+Two choices in the invariant-subspace count are made on the original quotient $V/A$. In the mixed case a prescribed map on the image of $W$ must extend to all of $V/A$. In the transversal case one chooses a section of $V\to V/A$, then varies both the graph above a fixed subspace of the quotient and the translation that makes that graph invariant. The difference between any two solutions with the same prescribed data vanishes on a subspace and takes values in a kernel. It therefore descends to a map from a quotient into that kernel. This gives the free parameters themselves, and their number follows over a finite field.
+
+For example, over $\mathbb F_2$ let $S$ be the first coordinate line in $\mathbb F_2^2$. The prescription $e_1\mapsto 1$ has extensions $(1,0)$ and $(1,1)$ as row matrices. Their difference has first entry zero and factors through the second coordinate. The projection $(1,0)$ onto the first coordinate has right inverses with column matrices $(1,0)^{\mathsf T}$ and $(1,1)^{\mathsf T}$. Their difference takes values in the second coordinate line, which is the kernel of the projection. Fixing a restriction constrains input columns. Fixing an output in a quotient constrains each output only modulo a kernel.
+
+**Definitions.** Write $\operatorname{Hom}_F(X,Y)$ for the space of linear maps. For $S\le X$ let $i_S:S\hookrightarrow X$ be inclusion and $\pi_S:X\to X/S$ the quotient. If $r:Y\to Z$ is linear, a lift of $b:X\to Z$ along $r$ is a linear map $L:X\to Y$ with $rL=b$. A right inverse, or section, of $r$ is a lift of $\operatorname{id}_Z$. A retraction onto $S$ is a map $p:X\to S$ with $pi_S=\operatorname{id}_S$. A torsor for an additive group is a nonempty set with an action in which exactly one group element carries any given point to any other point.
+
+**Lemma (bases, extensions and sections).** Over a field, a linear map on a subspace extends to the entire vector space, and a surjective linear map has a linear right inverse. These existence statements allow arbitrary dimension.
+
+**Proof.** To extend an independent set, order the independent sets containing it by inclusion. A union of a chain is independent, since the finitely many vectors in any relation already lie in one member. By Zorn's lemma there is a maximal set. If a vector is outside its span, adjoining it preserves independence: a relation with a nonzero coefficient at the new vector would express that vector in the old span. Maximality therefore gives a basis. Starting with the empty set gives a basis of any vector space. A basis of $S$, regarded in $X$, is still independent, and can be extended to a basis of $X$. The span $C$ of the added vectors gives $X=S\oplus C$ by uniqueness of the basis coefficients. The linear retraction $p(s+c)=s$ yields the extension $fp$ of $f:S\to Y$. Conversely, for any retraction, $C=\ker p$ gives this splitting since $x=i_Sp(x)+(x-i_Sp(x))$ and the two summands have zero intersection.
+
+For a surjection $r:Y\to Z$, choose one preimage $y_j$ of each vector $z_j$ of a basis of $Z$. Define $\sigma(\sum_j c_j z_j)=\sum_j c_j y_j$ using the unique finitely supported coefficients. It is linear and $r\sigma=\operatorname{id}_Z$ by evaluation on that basis. The map $y\mapsto (y-\sigma r(y),r(y))$ identifies $Y$ with $\ker r\oplus Z$, with inverse $(k,z)\mapsto k+\sigma(z)$. The empty basis gives the zero map when $Z=0$. The finite basis extension and prescription of values on a basis are the constructions in Axler, *Linear Algebra Done Right*, 4th ed. (2024), 2.32 and 3.4, printed pp. 41 and 54. [Author's edition](https://linear.axler.net/LADR4e.pdf)
+
+**Fixed production [Lean, read].** In Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, `LinearIndepOn.extend` chooses the independent extension obtained by the same maximal-set argument. `Basis.extend` forms the basis with vectors indexed by that set, and `Basis.ofVectorSpace` starts with the empty independent set. For an injection $j:X\to Y$, `LinearMap.exists_leftInverse_of_injective` starts with a basis of $X$, extends its image in $Y$, and assigns the values of the set-theoretic inverse `invFun j` to the extended basis using `Basis.constr`. On the original image basis these are the original basis vectors. The values off the image need no specific choice. Subspace inclusion is injective, so `LinearMap.exists_extend` composes the given map with the resulting retraction, and `Submodule.exists_isCompl` takes the kernel of that retraction. [Independent extension](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/LinearIndependent/Lemmas.lean#L773-L850) · [Bases, left inverse and extension](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Basis/VectorSpace.lean#L240-L292) · [Complement](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Projection.lean#L48-L67)
+
+The pinned `LinearMap.exists_rightInverse_of_surjective` assumes a projective target $P$ over a semiring and takes the hypothesis $\operatorname{im}r=P$. It applies `Module.projective_lifting_property` to the identity of $P$. In the source, projectivity supplies a section of the evaluation map $\epsilon:F^{(P)}\to P$, where $F^{(P)}$ denotes the free module on the underlying set of $P$ in the field case and $\epsilon([v])=v$. A basis $(v_i)$ supplies that section by $v_i\mapsto[v_i]$. To lift any $b:P\to Z$ through a surjection $r:Y\to Z$, the production proof chooses a preimage of each $b(v)$ and defines a map $\phi$ on the free module by sending $[v]$ to that preimage. Then $r\phi=b\epsilon$ on all generators, so composing $\phi$ with the section of $\epsilon$ gives the desired lift. Over a field, `Module.Free.of_divisionRing` and `Module.Projective.of_free` supply the projectivity instance. [Right inverse and lifting proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/Projective.lean#L65-L113) · [Free implies projective](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/Projective.lean#L151-L162) · [Vector spaces are free](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Basis/VectorSpace.lean#L147-L157)
+
+**Theorem (fixed restriction and quotient fiber).** Let $S\le X$ and let $r:Y\to Z$, $a:S\to Y$ and $b:X\to Z$ be linear maps over a field $F$. The set
+
+$$
+\mathcal L(a,b;r)=\{L\in\operatorname{Hom}_F(X,Y): Li_S=a,\ rL=b\}
+$$
+
+This set is nonempty exactly when $ra=bi_S$ and $b(X)\subseteq r(Y)$. When nonempty, it is a torsor for $\operatorname{Hom}_F(X/S,\ker r)$. For $F=\mathbb F_q$ and $X/S$ and $\ker r$ finite dimensional, its cardinality is exactly $q^{\dim(X/S)\dim\ker r}$. In the incompatible case the cardinality is zero.
+
+**Proof.** The two conditions follow from the two equations for $L$. Conversely, let $b_0$ be $b$ with codomain restricted to $r(Y)$, and take a section $\sigma$ of the surjection $Y\to r(Y)$. If $p:X\to S$ is a retraction, then
+
+$$
+L_0=ap+\sigma b_0(1_X-i_Sp)
+$$
+
+This map equals $a$ on $S$, and $rL_0=rap+b(1_X-i_Sp)=b$. Let $j:\ker r\hookrightarrow Y$. For $H:X/S\to\ker r$, define the new lift by
+
+$$
+H\longmapsto L_0+jH\pi_S
+$$
+
+Conversely, $L-L_0$ vanishes on $S$ and takes values in $\ker r$, so send $x+S$ to $(L-L_0)x$ regarded in $\ker r$. This is well-defined because two representatives differ by an element of $S$. It is linear by the quotient operations. Applying the two formulas in succession returns $L$ on each $x$ and returns $H$ on each class $x+S$. The difference map works between any two basepoints, so the translation action is free and transitive independently of the chosen $L_0$.
+
+For finite-dimensional $D$ and $K$, evaluation on a basis of $D$ gives a linear bijection $\operatorname{Hom}_F(D,K)\to K^{\dim D}$ with inverse taking the unique linear extension of the given basis values. Choosing a basis of $K$ gives exactly $\dim D\dim K$ scalar entries, each independently in $\mathbb F_q$. This proves the cardinality, including one lift whenever the fiber is nonempty and either parameter dimension is zero. An empty family of columns has one assignment, and each column in the zero vector space has one value. In particular the zero vector space has one element.
+
+**Consequences.** With $r:Y\to0$, every restriction extends, with parameters in $\operatorname{Hom}_F(X/S,Y)$. For lifts of $b$ alone take $S=0$. Taking $X=Z$ and $b=\operatorname{id}_Z$ gives all right inverses of $r$ as a torsor for $\operatorname{Hom}_F(Z,\ker r)$ when $r$ is onto. Taking $r=\pi_B:Y\to Y/B$ gives the fixed quotient condition. It can prescribe a map induced on $X/S$ by setting $b=d\pi_S$ for $d:X/S\to Y/B$. In that case the compatibility on $S$ is exactly $a(S)\subseteq B$.
+
+If a restriction is written $Lp=f$ for $p:D\to X$ and $f:D\to Y$, existence is equivalent to $\ker p\subseteq\ker f$. Necessity follows by evaluation. Under this inclusion the rule $p(u)\mapsto f(u)$ defines a linear map on $p(D)$: if $p(u)=p(v)$ then $f(u-v)=0$. Extend that map from $p(D)$ to $X$. All solutions are the fiber for $S=p(D)$ and $r:Y\to0$, with parameters $\operatorname{Hom}_F(X/p(D),Y)$. If $rL=b$ is imposed as well, apply the theorem to the descended restriction. This also describes the cases $p=0$ and $S=X$.
+
+**Finite cardinality in Mathlib [Lean, read].** `Module.natCard_eq_pow_finrank` in `FieldTheory/Finiteness.lean:96–99` assumes a division ring and a finitely generated module. Finite generation over the division ring gives a Noetherian module, so the vector-space basis has finitely many indices. The proof uses the finite basis obtained by reindexing `Basis.ofVectorSpace` along the finite set of its indices, then applies `Basis.equivFun`, `Nat.card_fun` and `finrank_eq_nat_card_basis` in order. The domain index of the function count is finite. The actual counting interpretation here uses a finite scalar field, where `Nat.card` agrees with ordinary finite cardinality. `Module.finrank_linearMap` uses a chosen basis of the source to identify a map with a tuple of target values, implemented by the finitely supported sum and the free rank-one evaluation equivalence. A2 combines these two theorems explicitly in `FinsumSubspaceStabilizerMulBlockFunctions.lean:77–80`, with the two diagonal maps fixed and the free map $V/W\to W$ varying. `FinsumCardCyclicVectorsInvariantSubspaces.lean:57–60` uses the same cardinal theorem for $V$ itself. The transversal producer uses an explicit equivalence to the whole Hom space even before finiteness is assumed. [Cardinality](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Finiteness.lean#L61-L103) · [Hom finrank](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FreeModule/Finite/Matrix.lean#L37-L61)
+
+**The mixed restriction on the actual quotient.** Let $A,W\le V$, $Q=V/A$, $\pi=\pi_A$ and $D=W\cap A$ regarded as a subspace of $W$. Write $N_A$ for A2's `nilRad A`, the set of linear endomorphisms of $V$ that take values in $A$ and kill $A$. The map $k\mapsto i_Ak\pi$ identifies $\operatorname{Hom}_F(Q,A)$ with $N_A$. Its inverse sends $n\in N_A$ to the map $v+A\mapsto n(v)$ regarded in $A$. Killing $A$ makes that map well-defined, and the two compositions are identities by evaluating at $v$ and $v+A$.
+
+Let $h'\in N_D$ on $W$. To lift it to $N_A$, set $p_W=\pi i_W:W\to Q$ and let $f:W\to A$ be $h'$ with values included in $V$ and then regarded in $A$. We have $\ker p_W=D\subseteq\ker f$. The prescribed restriction on $U=p_W(W)$ is therefore $a(p_Ww)=f(w)$. Each $k:Q\to A$ extending $a$ gives $n=i_Ak\pi$ with $ni_W=i_Wh'$, and each such $n$ recovers a $k$ extending $a$ by the inverse just given. For one solution $n_0$, the bijection with $\operatorname{Hom}_F(Q/U,A)$ sends $H$ to $n_0+i_AH\pi_U\pi$. Its inverse sends $(v+A)+U$ to $(n-n_0)(v)$ in $A$. A change of representative in $A$ contributes zero, and a change by an element of $U$ comes from some $w\in W$ modulo $A$ and also contributes zero. Thus the number of lifts is $q^{\dim A(\dim Q-\dim U)}$ over the finite field in finite dimension.
+
+In `SumPrimitiveEndClassFunctionRestrictMixedSubspac.lean:8–15`, `exists_comp_eq_of_ker_le` uses `liftQ` on $W/\ker p_W$ and the inverse of the actual `quotKerEquivRange` of $p_W$ to obtain the prescription on its image. It applies `LinearMap.exists_extend` there. Lines 17–32 form the restriction into $A$, check the kernel inclusion, and assemble $i_Ak\pi$. Line 74 uses one such lift for each $h'$ in the translation argument. Translation by $n$ preserves the stabilizing set because its restriction lands in $W$, and subtraction by $n$ preserves it for the same reason. This is the occurrence in the mixed branch of the Gram proof.
+
+**The transversal count above a fixed quotient subspace.** Suppose $g(A)\subseteq A$, write $\bar g$ for its induced map on $Q$, and fix a $\bar g$-stable subspace $U\le Q$. Set $g_U=\bar g|_U$. Choose a section $\sigma:Q\to V$ of $\pi$, a retraction $\rho:V\to A$ of $i_A$, and a retraction $p:Q\to U$ of $i_U$. Write $E=i_Up$ and $C=\ker p$. The choices $\rho$ and $\sigma$ can be made independently.
+
+For $\tau:U\to A$, set $\Gamma_\tau=\sigma i_U+i_A\tau$. Then $\pi\Gamma_\tau=i_U$, so $W_\tau=\Gamma_\tau(U)$ meets $A$ trivially and has image $U$ under $\pi$. Conversely, if $W\cap A=0$ and $\pi(W)=U$, then $\pi|_W:W\to U$ is a linear isomorphism. Its inverse, viewed as $\gamma:U\to V$, has $\pi\gamma=i_U$, so $\gamma-\sigma i_U$ takes values in $A$ and determines $\tau$. The uniqueness of the inverse of $\pi|_W$ gives both recovery identities for the graph and its parameter.
+
+For $n=i_Ak\pi$ with $k:Q\to A$, the maps $(g+n)\Gamma_\tau$ and $\Gamma_\tau g_U$ have the same image after $\pi$, namely $i_U g_U$. Hence $(g+n)W_\tau\subseteq W_\tau$ exactly when they agree: inside $W_\tau$ there is one vector over each specified quotient vector. Put $D_\tau=\Gamma_\tau g_U-g\Gamma_\tau$. Since $\pi D_\tau=0$, this map takes values in $A$. Stability is precisely $ki_U=\rho D_\tau$ as maps to $A$.
+
+For fixed $\tau$, all solutions are obtained by prescribing $ki_U=\rho D_\tau$ and freely choosing $\lambda=k|_C:C\to A$. Explicitly $k=(\rho D_\tau)p+\lambda(1_Q-E)$, where $1_Q-E$ is viewed as a map into $C$. Restricting this formula to $C$ recovers $\lambda$. To combine the two choices, the archive uses the following mutually inverse maps between admissible $(\tau,k)$ and all $h:Q\to A$:
+
+$$
+(\tau,k)\longmapsto h=\tau p+k(1_Q-E),\qquad
+h\longmapsto\bigl(hi_U,\ (\rho D_{hi_U})p+h(1_Q-E)\bigr).
+$$
+
+The first map recovers $\tau$ on $U$ and $k$ on $C$. The second prescribes the required restriction of $k$ on $U$ and recovers the original $h$ on both $U$ and $C$ when the maps are composed. In the other order it returns the original $\tau$ and the original $k$, because the latter agrees on both direct summands. Composing with the graph construction and the nil radical bijection gives all pairs $(n,W)$ over this $U$. The inverse recovers $\tau$ using $\pi|_W$ and $k$ by factoring $n$ through $\pi$. This establishes the bijection on the actual fiber.
+
+If $a=\dim A$, $b=\dim Q$ and $u=\dim U$, there are $q^{au}$ graph maps and $q^{a(b-u)}$ translations per graph, giving $q^{ab}$ pairs. If $U$ is not stable under $\bar g$, the fiber is empty since $\pi(g+n)=\bar g\pi$. For $U=0$ there is one graph and $k$ is wholly free. For $U=Q$ there is exactly one $k$ for each graph. For $A=0$ both types of Hom choices are unique. For $A=V$ the quotient and its only subspace are zero and the only pair is $(0,0)$.
+
+In `FinsumMobiusInverseCharpolyTransversalSubspaces.lean`, lines 13–22 compare the radical with Hom via the two quotient formulas, lines 31–36 choose $\rho,\sigma,p$ and form $D_\tau$, and lines 53–72 construct the two maps above. Lines 76–115 build the pair $(n,W)$ and lines 116–188 recover its data and check stability in both directions. Line 32 calls the right inverse on `A.mkQ` itself. The map to the stable quotient subspace at lines 250–252 sends $(n,W)$ to `W.map A.mkQ`, that is, $\pi(W)$. Lines 267–274 identify the fiber of this very map with the pairs just counted. The two branch results enter `IsPrimitiveEndClassFunctionInvariantSubspaceMobi.lean:111,128` through their forwarding declarations. [Pinned archive and declaration map](../sources/SOURCES.md#chapter-13-linear-extensions-right-inverses-and-hom-fibers)
+
+**Complete calculation over $\mathbb F_2$.** Work in $V=\mathbb F_2^3$ with standard basis $(e_1,e_2,e_3)$. Take $A=Fe_1$ and write the quotient in the basis $(\bar e_2,\bar e_3)$. Take $W_m=\langle e_1,e_2\rangle$ for the mixed restriction and prescribe $h'(e_1)=0$, $h'(e_2)=e_1$. Then the image $U$ is the first line of $Q$, and the required row map $k:Q\to A$ must have first entry $1$.
+
+$$
+\pi=\begin{pmatrix}0&1&0\\0&0&1\end{pmatrix},\qquad
+k=(1,b),\quad b=0,1,\qquad
+i_Ak\pi=
+\begin{pmatrix}0&1&b\\0&0&0\\0&0&0\end{pmatrix}.
+$$
+
+Both matrices have image in $A$ and kill $A$. They have the prescribed first two columns, and the image of $e_3$ can only be $0$ or $e_1$. This exhausts the lift set. Its dimension of free parameters is $1\cdot(2-1)=1$.
+
+All right inverses of $\pi$ are
+
+$$
+\sigma_{c,d}=\begin{pmatrix}c&d\\1&0\\0&1\end{pmatrix},
+\qquad (c,d)\in\{(0,0),(0,1),(1,0),(1,1)\}.
+$$
+
+Multiplication by $\pi$ forces the bottom two rows and leaves both top entries free. The kernel has dimension $1$, so there are $2^{2\cdot1}=4$ sections. If one also fixes $\sigma(\bar e_2)=e_2+e_1$, the two sections are $\sigma_{1,0}$ and $\sigma_{1,1}$. Prescribing $\sigma(\bar e_2)=e_3$ instead is incompatible with $\pi\sigma=\operatorname{id}_Q$.
+
+For the transversal consumer take
+
+$$
+g=\begin{pmatrix}0&1&0\\0&1&0\\0&0&1\end{pmatrix}
+$$
+
+Use the same $U$ and the section $\sigma_{0,0}$. The two graphs are $W_t=\langle e_2+t e_1\rangle$, $t=0,1$. If $k=(x,b)$ then $(g+i_Ak\pi)(e_2+t e_1)=e_2+(1+x)e_1$. Its quotient is $\bar e_2$, so stability requires $x=t+1$ in $\mathbb F_2$. For $t=0$ the rows are $(1,0),(1,1)$, and for $t=1$ they are $(0,0),(0,1)$. The graph and the image of $\bar e_3$ recover $(t,b)$, giving the four parameters $h=(t,b)$ in the archive bijection. In the mixed case $W_m$ is stable under $g$ and all of $N_A$. Each lift of $h'$ translates the rows $(x,y)$ indexing $N_A$ by $(1,b)$, a permutation with inverse subtraction.
+
+**Complete calculation over $\mathbb F_3$.** In $V=\mathbb F_3^3$ use the quotient described by $\pi(x,y,z)=(x+y,z)$, so $A=Fa$ for $a=(1,-1,0)^{\mathsf T}$. Let $v_1,v_2$ denote the standard basis of this quotient model. The classes of $s_1=e_1$ and $s_2=e_3$ are $v_1,v_2$. Take $W_m=\langle a,s_1\rangle$ and prescribe $h'(a)=0$, $h'(s_1)=2a$. Thus $U=Fv_1$ and again the matrix row of $k$ in the target basis $a$ has one fixed entry.
+
+$$
+\pi=\begin{pmatrix}1&1&0\\0&0&1\end{pmatrix},\qquad
+k=(2,b),\quad b=0,1,2,\qquad
+i_Ak\pi=
+\begin{pmatrix}2&2&b\\1&1&-b\\0&0&0\end{pmatrix}.
+$$
+
+Indeed $n(e_1)=2a$, $n(e_2)=n(e_1)$ since $e_1-e_2=a$, and $n(e_3)=ba$ with any $b$. There are exactly $3^{1\cdot(2-1)}=3$ lifts.
+
+All right inverses of this quotient are
+
+$$
+\sigma_{c,d}=\begin{pmatrix}1+c&d\\-c&-d\\0&1\end{pmatrix},
+\qquad
+(c,d)\in\{(0,0),(0,1),(0,2),(1,0),(1,1),(1,2),(2,0),(2,1),(2,2)\}.
+$$
+
+Multiplication by $\pi$ sums the first two rows and retains the third, giving the identity. Conversely each column is its chosen lift $s_i$ plus a unique kernel multiple. Hence the two free coefficients give $3^{2\cdot 1}=9$ sections. Fixing $\sigma(v_1)=s_1+a$ leaves $\sigma_{1,0},\sigma_{1,1},\sigma_{1,2}$. Fixing $\sigma(v_1)=a$ gives an empty fiber.
+
+For the transversal count take $g(a)=2a$, $g(s_1)=s_1+a$ and $g(s_2)=s_1+s_2$. Its standard matrix and quotient matrix are
+
+$$
+g=\begin{pmatrix}2&0&1\\2&1&0\\0&0&1\end{pmatrix},\qquad
+\bar g=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+$$
+
+Take $\sigma=\sigma_{0,0}$ and $U=Fv_1$. For $W_t=\langle s_1+t a\rangle$ and $k=(x,b)$, the image of its displayed generator is $s_1+(1+2t+x)a$. To lie in the graph, it must equal $s_1+t a$, so $x=-1-t$. For $t=0$ the rows are $(2,0),(2,1),(2,2)$. For $t=1$ they are $(1,0),(1,1),(1,2)$. For $t=2$ they are $(0,0),(0,1),(0,2)$. The unique graph vector over $v_1$ gives back $t$, and $n(e_3)=ba$ gives back $b$. These are the nine pairs parametrized by $h=(t,b)$. The mixed stabilizing set is again all of $N_A$, and each lift of $h'$ translates its rows by $(2,b)$.
+
+**Remark on the field hypothesis.** The reduction $r:\mathbb Z/4\to\mathbb Z/2$ is a surjective $\mathbb Z$-module map. Any linear right inverse would send $1\bmod 2$ to an element killed by $2$. Those elements are $0,2\bmod 4$, both projecting to zero, so the identity has no lift. This quotient is in the category of $\mathbb Z$-modules and lies outside the field hypotheses of the theorem. The issue is existence. Over modules, whenever one solution to the two linear equations exists, the same difference and quotient argument still gives the torsor over the module Hom group. The preceding subsection supplies the separate same-power argument for obtaining a section in its particular PID quotient.
+
+**Reading boundary.** The finite powers and the unified torsor theorem are textbook deductions from the indicated constructions. The local source comparison retains `zorn_subset_nonempty`, `Finsupp.sum_mapDomain_index`, `Finsupp.lsum`, `LinearMap.ringLmapEquivSelf`, `QuotientAddGroup.lift`, and `Finset.sum_fiberwise` as named library inputs [Lean]. Independent review of this subsection, Lean kernel replay and declaration reachability from Main are [Open]. [Source ledger](../sources/SOURCES.md#chapter-13-linear-extensions-right-inverses-and-hom-fibers)
 
 ### 13.4.7 Parabolic induction and the virtual-character subtraction
 
