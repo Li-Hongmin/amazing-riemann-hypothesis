@@ -51,7 +51,7 @@ statements (`[Community]`).
 
 ---
 
-The textbook chain at the original base level runs from the scalar sum in [§13.4.9.6](#13496-from-whittaker-dimension-to-the-twisted-base-level-sum) to the coefficient-field realization and GoodSet in [§13.4.9.7](#13497-realizing-a-character-over-its-coefficient-field-from-one-line) [Lean, read at the cited declarations].
+The textbook chain at the original base level runs from the scalar sum in [§13.4.9.6](#13496-from-whittaker-dimension-to-the-twisted-base-level-sum) to the coefficient-field realization in [§13.4.9.7](#13497-realizing-a-character-over-its-coefficient-field-from-one-line) and the same family's conversion in [§13.4.9.8](#13498-from-a-surjective-action-to-the-same-goodfamily) [Lean, read at the cited declarations].
 
 ## 13.1 Motivation
 
@@ -2703,6 +2703,114 @@ The second equality uses the first trace identity and reindexing by $x^{-1}$. Th
 [Lean, read] In `GlobalTheory.GoodSetOfChars.exists_goodSet` (`ExistsGoodSet.lean:20–53`), the inputs are a finite set $X$ of functions $G\to K$, a witness of `IsAbsIrrChar` for each member, and **one** original pair `P0` with subgroup `P0.H` and character `P0.chi`. Its sum premise is for every $\chi\in X$ on that pair. Line 29 calls the exported theorem for each $s\in X$ with these very arguments. Lines 30–43 keep the index type $X$, choose the original-field coordinate representations, use $n_s>0$ for nontriviality, use surjectivity for the field `irr`, and use equality of trace functions for injectivity and for the membership equivalence. Lines 44–48 apply the earlier trace-to-rank criterion on the same pair and identify `lvlIdem` with `eps`, yielding `M1 T P0`. Lines 49–53 use the trace at the identity for the dimension factor in each `eS` and obtain `eG T = idemOf X` by summing the character idempotents. The original-field `GoodSet`, its rank-one statement and its aggregate idempotent identity are the direct outputs of this call. One can see the preceding handoff in `PassIn3OfRows.lean:21–30`. The separate absolute-character premise there is `hOk.ok2.irr`, and `typeSum_base_eq_card` supplies the sum for the same family `A3.A.X` and base pair `(F.P0, F.ψ0)`. The application calls `exists_goodFamily_given_characters_multiplicityOne`, whose producer calls `exists_goodSet` on that data at `ExistsGoodFamilyGivenCharactersMultiplicityOne.lean:75`. Its immediate packaging uses the same spaces and actions and carries the same rank-one statement to `IndefiniteEpsilonOperator.M1`.
 
 **Reading notes.** The pinned Alpöge–Claude A2 archive has SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Local author-level R3 covers the realization body, the named trace, pairing and surjectivity helpers and the direct consumer. The split-block interpretation is classical exposition of the same image. The Whittaker and level-transport inputs retain their prior scope. Same-source initial review, different-source adjudication and a fresh Lean kernel replay for this realization reading are [Open]. [Source ledger](../sources/SOURCES.md#chapter-13-multiplicity-one-realization)
+
+The three family conversions are proved in [§13.4.9.8](#13498-from-a-surjective-action-to-the-same-goodfamily).
+
+### 13.4.9.8 From a surjective action to the same GoodFamily
+
+[§13.4.9.7](#13497-realizing-a-character-over-its-coefficient-field-from-one-line) ends with representations over the original field $K$. Their group-algebra actions are onto, their traces give the required character set, and each has a one-dimensional cut at the original pair $(P_0,\psi_0)$. The next consumer asks about stable subspaces, scalar self-intertwiners and the rank of an operator written as a sum over $P_0$. A group-algebra preimage of a rank-one map lets the action send a chosen nonzero vector anywhere. A self-intertwiner must commute with every endomorphism. And the two descriptions of the level cut agree on each term. Together these facts let us use the same spaces and actions in the next assembly.
+
+#### Two representations at one level
+
+**Example 13.4.9.8.1 (A plane and its reflection line).** [Expository] Let $K=\mathbb Q(\zeta)$ with $\zeta^2+\zeta+1=0$, and let $G=D_8\times C_3$. Use $r,s$ for the dihedral generators, with $r^4=s^2=1$ and $srs=r^{-1}$, and $z$ for the central generator of order three. Use one pair $P_0=\langle s,z\rangle$ and $\psi_0(s^a z^j)=\zeta^j$. On $K^2$ put
+$$
+ R=\tau_2(r)=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+ \qquad S=\tau_2(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+ \qquad \tau_2(z)=\zeta I.
+$$
+Indeed $R^2=-I$, $S^2=I$ and $SRS=-R=R^{-1}$, while $\zeta I$ is central and has order three. Write $[g]$ for a group-algebra basis element and $E_{ij}$ for a matrix unit. The four elements
+$$
+ a_{11}=\frac{[1]+[s]}2,\qquad a_{22}=\frac{[1]-[s]}2,\qquad
+ a_{21}=[r]a_{11},\qquad a_{12}=-[r]a_{22}
+$$
+act as $E_{11},E_{22},E_{21},E_{12}$, respectively. Their linear span maps onto $M_2(K)$. For instance, take $w=e_1+e_2$, $v=e_1+2e_2$ and $\phi(x_1,x_2)=x_1$. The rank-one map $x\mapsto\phi(x)v$ has matrix $E_{11}+2E_{21}$ and preimage $a_{11}+2a_{21}$. It takes $w$ to $v$. For arbitrary nonzero $w=w_1e_1+w_2e_2$, choose $w_i\ne0$. The map $\sum_k v_k w_i^{-1}E_{ki}$ takes $w$ to $v$ for every $v$. Hence a stable subspace containing $w$ is the whole space. Also, a map commuting with $S$ is diagonal, since $1$ and $-1$ are distinct. Commuting with $R$ forces the two diagonal entries to agree, so the commutant is $KI$. The matrix-unit argument remains valid over the algebraic closure and gives an irreducible coordinate witness there for the trace $\chi_2$.
+
+In the group-algebra definition the only nonzero terms are the six elements $s^a z^j$ for $a=0,1$ and $j=0,1,2$. Each coefficient before division by six is $\zeta^{-j}$. In the operator definition the same coefficient comes from $\psi_0((s^a z^j)^{-1})$. Thus both actions of the level cut are
+$$
+ \frac16\sum_{a=0}^1\sum_{j=0}^2\zeta^{-j}\zeta^j S^a
+ =\frac{I+S}{2}=E_{11}.
+$$
+Both ranges are $Ke_1$, of rank one. The inverse-weighted trace uses $\chi_2(s^a z^j)=\zeta^j\operatorname{tr}(S^a)$, with traces $2,0$ for $a=0,1$. It sums to $3(2+0)=6$. The inverse matters here. With forward weights the factor $\sum_{j=0}^2\zeta^{2j}$ is zero, so that sum of operators would be zero.
+
+**Example 13.4.9.8.2 (A nontrivial line with the same twist).** [Expository] Keep $K,G,P_0,\psi_0$ exactly as above. On $K$ define $\tau_1(r)=\tau_1(s)=1$ and $\tau_1(z)=\zeta$. The group-algebra action is the linear functional on coefficients $\sum_{i,a,j}c_{i,a,j}[r^i s^a z^j]\mapsto\sum_{i,a,j}c_{i,a,j}\zeta^j$, acting by multiplication. It hits every scalar via $c[1]$, so its image is $\operatorname{End}_K(K)$. Take $w=2$, $v=3$ and $\phi(x)=x$. The normalized rank-one map $x\mapsto(\phi(w))^{-1}\phi(x)v=3x/2$ has preimage $(3/2)[1]$ and sends $2$ to $3$. Every self-intertwiner is multiplication by its value at $1$, and a stable subspace is either $0$ or $K$. The line stays irreducible over the algebraic closure. At level $P_0$ both sums are $(1/6)\sum_{a,j}\zeta^{-j}\zeta^j=1$ times the identity, of rank one. The inverse-weighted trace sum is therefore $6$. With forward weights the operator is zero here as well.
+
+Take $X=\{\chi_1,\chi_2\}$ with $\chi_i=\operatorname{tr}\tau_i$. The traces at $1$ are $1$ and $2$, so the character map is injective. These explicit spaces, indexed by their characters, give a `GoodSet` with the original `M1`. The calculation also verifies all the target family properties on these very spaces. It gives two different ambient dimensions with a one-dimensional cut in each.
+
+#### Definitions and the three conversions
+
+**Definition 13.4.9.8.3 (The two family interfaces).** For a representation $\tau$ on a $K$-space $W$, let $A_\tau:K[G]\to\operatorname{End}_K(W)$ be the $K$-algebra map extending $[g]\mapsto\tau(g)$. The source `PrimeDegreeVariant.GoodSet` consists of a finite decidable index type `T.S`, nonzero finite-dimensional $K$-spaces $T.W(s)$ and actions $\tau_s=T.\mathrm{tau}(s)$. Its field `irr` asserts that every $A_{\tau_s}$ is surjective. Its field `inj` asserts that the functions $\chi_s(g)=\operatorname{tr}\tau_s(g)$ determine $s$. The target property `TransferLatticeStatement.IsGood` for a family on given spaces has four clauses. Each space is nonzero. Each $G$-stable subspace of $W_s$ is $0$ or $W_s$. Each linear self-intertwiner of $\tau_s$ equals $cI_{W_s}$ for some $c\in K$. Finally equality of trace functions implies equality of indices. Here a self-intertwiner $f$ satisfies $f\tau_s(g)=\tau_s(g)f$ for every $g$.
+
+For the level pair use $H\le G$ and $\psi:H\to K^\times$. The two records `PrimeDegreeVariant.Pair K G` and `IndefiniteEpsilonOperator.Pair G K` store the same subgroup and unit-valued homomorphism. Write $\widetilde h\in G$ for the element underlying $h\in H$. With $d_H=|H|$ viewed in $K$, the two definitions are
+$$
+\begin{aligned}
+ \varepsilon(H,\psi)&=d_H^{-1}\sum_{x\in G}
+ \begin{cases}
+   \psi(\widehat x)^{-1}[x],&x\in H,\\
+   0,&x\notin H,
+ \end{cases}\\
+ \operatorname{epOp}(\tau,(H,\psi))&=
+ d_H^{-1}\sum_{h\in H}\psi(h^{-1})\,\tau(\widetilde h).
+\end{aligned}
+$$
+Here $\widehat x$ is $x$ considered as an element of $H$ in the first branch, and unit coefficients are viewed as scalars. The archive uses the cardinality $\operatorname{Nat.card}(H)$ on both sides. The source `nS T (H,ψ) s` is $\dim_K\operatorname{im} A_{\tau_s}(\varepsilon(H,\psi))$. The target `epSp` is the range of `epOp`, and `nOf` is its $K$-dimension. The respective versions of `M1` require $n_S=1$ or $n_{\rm Of}=1$ for every $s$ at the given pair. These definitions use the field-valued twist for `IndefiniteEpsilonOperator.M1`. `TransferLatticeStatement` also has an integral-unit `M1`, with its own `epP` and `nS`.
+
+**Lemma 13.4.9.8.4 (From group elements to the algebra action).** [Lean, read] Let $K$ be a field and $G$ any group. If a subspace $U\le W$ is stable under all $\tau(g)$, then $A_\tau(a)U\subseteq U$ for each $a\in K[G]$. If a linear $f$ commutes with all $\tau(g)$, then $f$ commutes with each $A_\tau(a)$.
+
+*Proof.* A group-algebra element is a finite linear combination of basis elements, even for infinite $G$. On $[g]$ the assertions are the given stability and commutation. For a sum the endomorphisms add, and stability is preserved because $U$ is a subspace. Commutation is additive by distributivity of composition. For a scalar multiple the endomorphism is multiplied by that scalar, which preserves stability and commutation because the maps are $K$-linear. These are the three induction clauses in `asAlg_mem` and `asAlg_comm` at lines 31–43 of the producer. $\square$
+
+**Lemma 13.4.9.8.5 (Surjectivity forces irreducibility and a scalar commutant).** [Lean, read] Under the hypotheses of the previous lemma, assume $A_\tau$ is onto. Every stable subspace is $0$ or $W$, and every linear self-intertwiner equals $cI_W$ for some $c\in K$.
+
+*Proof of `irr_of_surj`.* Let $U$ be stable. If $U\ne0$, choose a nonzero $w\in U$. Choose $\phi\in W^\vee$ with $\phi(w)\ne0$. One can extend $w$ to a basis and use its coordinate functional. For every $v\in W$ the linear map
+$$
+ B_v:x\longmapsto \phi(w)^{-1}\phi(x)\,v
+$$
+sends $w$ to $v$. Its image is $Kv$, with rank one for $v\ne0$. Surjectivity supplies $a_v$ with $A_\tau(a_v)=B_v$. By Lemma 13.4.9.8.4 the image of $w$ under this action belongs to $U$. Hence $v\in U$ for all $v$, giving $U=W$. The source uses `Module.forall_dual_apply_eq_zero_iff` and the rank-one map `φ.smulRight v` scaled by $(\phi(w))^{-1}$. [Pinned Mathlib dual separation](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Dual/Lemmas.lean#L196-L210)
+
+*Proof of `scalar_of_surj`.* Algebra-action commutation from Lemma 13.4.9.8.4 and surjectivity put $f$ in the center of $\operatorname{End}_K(W)$. In finite positive dimension this is the center of the full matrix algebra. In a basis $(e_i)$, commutation with $E_{ii}$ implies $f(e_i)\in Ke_i$, so $f(e_i)=c_i e_i$. Applying $fE_{ij}=E_{ij}f$ to $e_j$ gives $c_i e_i=c_j e_i$, so the diagonal entries all coincide. Conversely scalar maps commute with all linear maps. The basis argument also works for an arbitrary nonzero vector space, with $E_{ij}:x\mapsto e_j^\vee(x)e_i$ and finite support for each vector. On the zero space the unique endomorphism is $0I_W$. The Lean proof calls `Module.End.mem_center_iff`. Its Mathlib proof picks one basis vector $e_i$ and commutes $f$ with $x\mapsto e_i^\vee(x)v$ for every $v$. Evaluation at $e_i$ gives $f(v)=e_i^\vee(f(e_i))v$. $\square$ [Pinned Mathlib center proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FreeModule/Basic.lean#L192-L204)
+
+The source lemmas at lines 45–61 and 63–71 work over every field, with arbitrary group and vector-space dimension. Nonzero dimension enters the family through `T.ntW`, so the stable-subspace conclusion there is irreducibility. Scalar uniqueness likewise holds on a nonzero space. For comparison, Serre’s complex version of Schur’s lemma extracts a scalar from an eigenvalue of the self-intertwiner. Here the full endomorphism action supplies the stronger commutation premise over the given field. The dual-coordinate calculation is the one in Axler’s Proposition 3.114. [Serre, §2.2 Proposition 4, printed p. 13](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf) · [Axler, 4th ed., §3F, printed p. 106](https://linear.axler.net/LADR4e.pdf)
+
+**Lemma 13.4.9.8.6 (Equality of the level operators on each original space).** [Lean, read] For any field $K$, finite $G$, `GoodSet` $T$, original pair $(H,\psi)$ and $s\in T.S$, one has
+$$
+ \operatorname{epOp}(\tau_s,(H,\psi))=A_{\tau_s}(\varepsilon(H,\psi)).
+$$
+Consequently `nOf (T.tau s) ⟨H, ψ⟩ = nS T ⟨H, ψ⟩ s`.
+
+*Proof.* Apply $A_{\tau_s}$ to the definition of $\varepsilon$. It preserves scalar multiplication and finite sums, so $d_H^{-1}$ remains the same scalar in front of the sum. For $x\notin H$ the summand is zero and stays zero. The inclusion $H\hookrightarrow G$ enumerates the remaining terms exactly once. In Lean its image finset is built by mapping the full subtype finset into the full group finset. `Finset.sum_subset` drops the zeros, and `Finset.sum_map` returns the sum over the subtype. For the term at $h\in H$, $A_{\tau_s}([\widetilde h])=\tau_s(\widetilde h)$ and the coefficient from $\varepsilon$ is $\psi(h)^{-1}$. The coefficient in `epOp` is $\psi(h^{-1})$. Since $\psi$ is a homomorphism into units, $\psi(h^{-1})=\psi(h)^{-1}$ in $K^\times$ and the coerced scalars agree. This compares the sums term by term with the same denominator, representation and subgroup element. Equality of the linear maps gives equality of their ranges inside $T.W(s)$, hence equality of dimensions and transfer of `M1` on that index. This is `nOf_eq_nS` at lines 12–27. $\square$
+
+If $d_H$ is zero in positive characteristic, Lean’s totalized inverse gives zero for both operators, and the equality still holds. When $d_H$ is a unit, the common average is the projection onto $\{v:\tau_s(h)v=\psi(h)v\text{ for all }h\in H\}$ by the inverse-twist calculation of [§13.4.9.6](#13496-from-whittaker-dimension-to-the-twisted-base-level-sum). The characteristic-zero finite-group setting of the assembly supplies both the relevant cardinality inverses and the trace-to-natural-rank interpretation used upstream. The equality itself uses the definitions alone. Serre’s Theorem 8 gives the classical character-weighted projection over $\mathbb C$. Here the average is on the subgroup, with its one-dimensional character, and we compare two definitions over $K$. [Serre, §2.6, printed p. 21](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
+
+#### What fails without surjectivity
+
+**Example 13.4.9.8.7 (One cut line in a reducible space).** [Expository] Keep the same field, group and pair as in the two examples. On $W=K^2$ let $\sigma(r)=\sigma(s)=I$ and $\sigma(z)=\operatorname{diag}(\zeta,\zeta^2)$. These operators satisfy the group relations. The image is the diagonal algebra. Every group element acts diagonally, and $I$ and $\sigma(z)$ span the diagonals since $\zeta\ne\zeta^2$. The commutant is exactly the diagonal algebra as well, by the two distinct eigenvalues of $\sigma(z)$. In particular $E_{11}$ is a nonscalar self-intertwiner. The proper subspace $Ke_1$ is stable. The rank-one map $E_{21}$ sends $e_1$ to $e_2$ and lies outside the image.
+
+The singleton index set is finite and decidable, $W$ is a nonzero finite-dimensional $K$-space, and the trace map from the index set is injective. Put $X=\{\operatorname{tr}\sigma\}$ for the exact character-image equivalence. On this same index and pair both level operators give
+$$
+ \frac16\sum_{a=0}^1\sum_{j=0}^2
+ \operatorname{diag}(1,\zeta^j)=\operatorname{diag}(1,0).
+$$
+Both ranges have rank one, and the inverse-weighted trace sum is $6$. Thus all the remaining local family data, including the same base-level `M1`, hold after deleting the surjectivity field. The stable-subspace and scalar clauses fail. This is a deletion from the conversion input. The trace here equals the sum of two distinct linear characters and fails the separate absolute-character hypothesis of the upstream theorem. In fact any coordinate witness over the closure would have dimension two by the trace at $1$. The traces at $r$ and $s$ are both $2$, so both operators would be identities. Their orders divide four and two, respectively, and each is diagonalizable in characteristic zero. Two eigenvalues of modulus one sum to $2$ only when both are $1$, as seen by viewing the roots of unity in $\mathbb C$. The witness would therefore factor through $C_3$, whose generator has an eigenline over the closure.
+
+#### Conditional assembly and its consumer
+
+**Theorem 13.4.9.8.8 (GoodFamily at the given base level).** [Lean, read] Let $K$ be any characteristic-zero field and $G$ a finite group. Let $X$ be a finite set of functions $G\to K$. Assume each $\chi\in X$ has `IsAbsIrrChar`, meaning that there is an irreducible coordinate representation over the algebraic closure of $K$ whose trace is the image of $\chi$. Fix one subgroup $P_0\le G$ and one homomorphism $\psi_0:P_0\to K^\times$. Assume that for every $\chi\in X$,
+$$
+ \sum_{h\in P_0}\chi(\widetilde h)\psi_0(h)^{-1}=|P_0| \quad\text{in }K .
+$$
+Then there exist a finite index set $S$, finite-dimensional $K$-spaces $W_s$ and representations $\tau_s$ on them such that the family satisfies all four clauses of `IsGood` and
+$$
+ \forall \chi:G\to K,\quad
+ \bigl(\chi\in X\ \Longleftrightarrow\ \exists s\in S,\ \operatorname{tr}\tau_s(-)=\chi\bigr).
+$$
+The family satisfies $n_{\rm Of}(\tau_s,(P_0,\psi_0))=1$ for every $s\in S$. The empty family is allowed when $X$ is empty. The assembly can take exactly the index type, spaces and representations of the original `GoodSet` returned by `exists_goodSet` for these inputs.
+
+*Proof.* Invoke [§13.4.9.7](#13497-realizing-a-character-over-its-coefficient-field-from-one-line), in the form `GlobalTheory.GoodSetOfChars.exists_goodSet`, on $X$ and the original pair. It supplies $T$, the trace-membership equivalence, the source `M1 T ⟨P0, ψ0⟩` and the aggregate algebra idempotent identity. The first three are the inputs used here. Choose $S=T.S$, $W_s=T.W(s)$ and $\tau_s=T.\mathrm{tau}(s)$, with the given group, module and finite-dimensional structures. Nontriviality comes from `T.ntW`. Apply `irr_of_surj` and `scalar_of_surj` to `T.irr s` for the second and third clauses. The trace function `TransferLatticeStatement.charOf` is definitionally the trace used by `T.inj`, so that field supplies the fourth clause.
+
+For each $\chi\in X$, the old equivalence gives an $s$ with $\chi=\operatorname{tr}\tau_s(-)$, and symmetry gives the requested orientation. Conversely a family trace belongs to $X$ by the reverse implication of the old equivalence applied to that very index. For each $s$, Lemma 13.4.9.8.6 identifies the new rank with the old rank, which equals one by the original `M1`. These are the two directions and final rewrite at lines 82–87. The exported Statement at lines 7–8 forwards `GlobalTheory.GoodFamilyOfChars.exists_goodFamily` to `GlobalTheory.T.exists_goodFamily_given_characters_multiplicityOne`. $\square$
+
+**Remark 13.4.9.8.9 (The direct return to the row-side package).** [Lean, read] `GlobalTheory.passIn3_of_rows` uses the field `D.what₂.LL`, the set `A3.A.X` and the pair `(F.P0, F.ψ0)`. At `PassIn3OfRows.lean:23`, `hOk.ok2.irr` supplies the absolute-character witnesses. At lines 27–28 the separately supplied `typeSum_base_eq_card` gives the inverse-weighted sums at that pair. Lines 29–30 unpack the Statement. Lines 33–34 use its very same $S,W_s,\tau_s$ and install `hgood`, `hchars` and `hm1` in the `isGood`, `chars` and `m1` fields of `CxPassIn3` (`NearConstantMultiplicities.lean:25–29`). The later `ColumnMultSum.columnMult` and `multiplicity_linearCharacter_eq_characterSum` calls at lines 32 and 38 supply the separate rank comparison at $(F.P1,F.\psi_1)$. The row test `ratMuP_of_rowTest` and those later supplies retain their named hypotheses.
+
+**Reading notes.** This is a local author-level R3 reading of the Alpöge–Claude A2 proof, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The proofs of the three conversions and the examples explain the pinned declarations. The earlier realization and Whittaker inputs retain their existing review scopes. Same-source initial review, different-source adjudication and fresh Lean kernel replay for this subsection are [Open]. [Declaration ledger](../sources/SOURCES.md#chapter-13-good-family-conversion)
 
 ### 13.4.10 From a norm-one virtual character to a positive irreducible character
 

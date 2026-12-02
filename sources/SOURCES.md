@@ -10844,6 +10844,26 @@ The fixed Alpöge–Claude A2 archive has joined SHA-256 `9631b4f020199e580ba861
 - **Classical text [Paper].** Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), pp. 20–21 for $S_3$ and §2.6 Theorem 8, pp. 92–94 for §12.2 and Exercise 12.3 on the quaternion division block. The course copy was checked online 2026-12-02, SHA-256 `09c605bbe28070a6d485cf70390bf63ad39491e6aa7db38f4d9f091ba2e33642`. [Serre](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
 - **Evidence.** The two rational realizations and quaternion twist comparison are [Expository], with exact arithmetic checks. The predecessor has a same-source initial verdict on selected claims. A same-source initial review, different-source adjudication and fresh Lean kernel replay for this section remain [Open].
 
+<a id="chapter-13-good-family-conversion"></a>
+
+### Chapter 13 §13.4.9.8 — From a surjective action to the same GoodFamily
+
+[§13.4.9.8](../chapters/13-greens-theorem-and-the-literature-layer.md#13498-from-a-surjective-action-to-the-same-goodfamily) reads Levent Alpöge with Claude's [A2](#a2), SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Implementation filenames below are relative to `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/`.
+
+| Author-level local R3 [Lean, read] | Declaration location and role |
+|---|---|
+| `GoodFamilyOfChars.nOf_eq_nS` | `ExistsGoodFamilyGivenCharactersMultiplicityOne.lean:12–27`. Map the group-algebra sum, remove its zero terms, reindex by the same subgroup and identify the inverse unit weights. |
+| `GoodFamilyOfChars.asAlg_mem`, `asAlg_comm` | Same file, 31–36,38–43. Extend stability and commutation by group-algebra induction. |
+| `GoodFamilyOfChars.irr_of_surj`, `scalar_of_surj` | Same file, 45–61,63–71. Lift a normalized rank-one map and use the center of the full endomorphism algebra, respectively. |
+| `GoodFamilyOfChars.exists_goodFamily`, `T.exists_goodFamily_given_characters_multiplicityOne` | Same file, 73–87, and `ExistsGoodFamilyGivenCharactersMultiplicityOneStatement.lean:7–8`. Consume `exists_goodSet` at 75 and keep its indices, spaces, actions, traces and original base-level rank. |
+| Direct consumer `passIn3_of_rows` | `PassIn3OfRows.lean:21–30,33–38`. Inherit the base sum and absolute-character premises, then supply the same family and the three receiving fields in `CxPassIn3`. |
+
+- **Definitions and inherited inputs.** `src/Formalism/SharpRestriction/Divisibility/PrimeDegreeVariant.lean:184–220` defines `GoodSet`, `Pair`, `eps`, `nS` and `M1`. In `src/Formalism/LocalToGlobal/IndefiniteReal/`, `TransferStatement.lean:16–17,38–43` gives `charOf` and `IsGood`. `IndefiniteEpsilonOperator.lean:10–14,20–25,34–36,102–105` gives the other pair, operator, range and ranks. `CxPass.lean:55–59` and `NearConstantMultiplicities.lean:17–35` state the receiving predicates. The coefficient-field realization and base-level sum enter through the published readings. [§13.4.9.7](#chapter-13-multiplicity-one-realization) · [§13.4.9.6](#chapter-13-whittaker-to-base-level)
+- **Pinned Mathlib.** `RepresentationTheory/Basic.lean:121–135` gives the group-algebra extension and its basis evaluation. `Algebra/MonoidAlgebra/Defs.lean:732–738` supplies induction. `LinearAlgebra/Dual/Lemmas.lean:196–210` supplies dual separation (file credits Johan Commelin, Fabian Glöckle and Kyle Miller). `Algebra/Module/LinearMap/End.lean:314–326` defines `smulRight`. `LinearAlgebra/FreeModule/Basic.lean:192–204` supplies the endomorphism center (file credit Riccardo Brasca). The reindexing uses the additive lemmas generated in `Algebra/BigOperators/Group/Finset/Basic.lean:194–198` and `Defs.lean:365–368,395–398`. [Pinned representation action](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RepresentationTheory/Basic.lean#L121-L135) · [Dual](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Dual/Lemmas.lean#L196-L210) · [Center](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FreeModule/Basic.lean#L192-L204)
+- **Original texts [Paper].** Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §2.2 Proposition 4 (printed p. 13) and §2.6 Theorem 8 (printed p. 21), SHA-256 `09c605bbe28070a6d485cf70390bf63ad39491e6aa7db38f4d9f091ba2e33642`. Axler, *Linear Algebra Done Right*, 4th ed. (2024), author PDF dated 26 November 2026, §3F, 3.112 and 3.114 (printed p. 106), SHA-256 `e294ae085e71de212c2bac9d36c9b4af40310d97ee0970c67334bb9794a3ba71`. Cited pages checked online on 2026-12-02. [Serre](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf) · [Axler](https://linear.axler.net/LADR4e.pdf)
+- **Evidence.** The two representations and deletion control are [Expository], with exact arithmetic certificates. Prior initial reviews of the preceding substeps retain their same-source scope. Same-source initial review, different-source adjudication and fresh Lean kernel replay of this subsection are [Open].
+
+
 <a id="chapter-11-onechar-unramified-rigidity"></a>
 ### Chapter 11 §11.4.9.1, how an unramified single character enters the rigidity bound
 
