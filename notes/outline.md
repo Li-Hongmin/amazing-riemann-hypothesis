@@ -226,6 +226,8 @@ Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and
 
 **Chapter 18 §18.3.32 (P18).** Transport the field and its finite places to obtain the global cohomological-dimension bound, apply it to prime-power coefficients, and return to the original cohomology through `cohDict`. Two arithmetic examples and the periodic calculation at a real place illustrate the hypotheses. [§18.3.32](../chapters/18-auditing-the-published-layer-case-studies.md#18332-higher-global-cohomology-vanishes-under-the-poitoutate-hypotheses)
 
+**Chapter 18 §18.3.33 (P18).** Transport categorical local Tate duality across the coefficient, cohomology and trace comparisons. The four raw adjoints, exchange sign, finite hypothesis and exact local-field specialization are proved conditionally, with hand calculations at $9$ and $8$. [§18.3.33](../chapters/18-auditing-the-published-layer-case-studies.md#18333-from-categorical-local-tate-duality-to-four-cochain-cup-bijections)
+
 - **Chapter 12, P14, §12.4.4.** Teach the odd-rank seed’s finite étale holomorphic Lefschetz input using a permutation matrix, then prove the conditional formula by clopen trace gluing and the integral Čech assembly. Follow the actual Hecke specialization to `GeoOne`. [Chapter 12](../chapters/12-galois-representations-and-local-langlands.md#the-holomorphic-lefschetz-input-to-the-odd-rank-seed)
 
 - **P14, Chapter 12.** After the two-leg formula, compute the local weight in dimensions one and two, then prove the chart identity through the cochain lift, exterior trace, Koszul comparison and reduced-fibre trace. [Local Lefschetz weight](../chapters/12-galois-representations-and-local-langlands.md#from-a-finite-étale-chart-to-the-local-lefschetz-weight)
