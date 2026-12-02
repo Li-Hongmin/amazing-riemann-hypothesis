@@ -3031,6 +3031,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **John Tate and J. S. Milne.** Tate gives the evaluated cup and local invariant pairing. Milne gives the valuation and Frobenius construction and the restriction law. [Paper] [Original references](sources/SOURCES.md#chapter-18-18335-the-root-trace-and-the-brauer-coordinate)
 - **This book.** Hongmin Li with OpenAI Codex presents the equality on each cup class, the two finite coordinate and second-dual calculations, and the rescaled-trace and dropped-hypothesis examples. [Expository] [§18.3.35](chapters/18-auditing-the-published-layer-case-studies.md#18335-why-the-same-local-cup-has-the-same-brauer-coordinate)
 
+### Chapter 18 §18.3.36 Lifting finite-field roots to unramified layers
+
+- **Levent Alpöge with Claude.** A2 supplies the primitive roots, the unramifiedness and degree proofs, and the arithmetic layers used in `InvariantDefs` and `InvariantSplit`. [Lean, read] [Source ledger](sources/SOURCES.md#chapter-18-18336-lifting-finite-field-roots-to-unramified-layers)
+- **Mathlib contributors.** Johan Commelin supplies the Henselian and primitive-root files, Michael Stoll the separably closed root instance, Andrew Yang the local-field file and María Inés de Frutos-Fernández the spectral-norm file. [Pinned library references](sources/SOURCES.md#chapter-18-18336-lifting-finite-field-roots-to-unramified-layers)
+- **J. S. Milne.** The notes give the classical simple-root lifting, Teichmüller representatives and residue-field correspondence used for comparison. [Paper] [Editions and pages](sources/SOURCES.md#chapter-18-18336-lifting-finite-field-roots-to-unramified-layers)
+- **This book.** Hongmin Li with OpenAI Codex explains the quantified valuation structures and exact arithmetic call sites and gives the residue-first proof, the two field calculations and the residue-prime test. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18336-lifting-finite-field-roots-to-unramified-layers)
+
 ### Chapter 19 §19.6.3, the convergent doubling identity
 
 - **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
