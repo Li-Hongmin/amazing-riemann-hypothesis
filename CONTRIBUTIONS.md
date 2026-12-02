@@ -2828,6 +2828,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **This book.** Hongmin Li with OpenAI Codex assistance traced the production proof through its ideal-class and unit-square argument, checked the hypothesis usage, and supplied two exact matrix models and hypothesis checks. The reading is local and author-level. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes)
 
 
+
+### Chapter 12 §12.4.4, semilocal integral conjugacy
+
+- **Levent Alpöge with Claude.** A2 supplies residue-field cyclicity, the finite maximal-spectrum lift, the common-companion construction, and the good-place integral unit call. [Declaration register](sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy)
+- **Mathlib and classical background.** Kenny Lau and Patrick Massot are credited on the finite CRT file. Pierre-Alexandre Bazin is credited on the PID module file, David Kurniadi Angdinata on the maximal-spectrum file, and Anne Baanen and Lu-Ming Zhang on the matrix inverse file. Keith Conrad supplies the cited integer CRT explanation. [Sources](sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy)
+- **This book.** Hongmin Li with OpenAI Codex assistance supplies the English proof, the irreducible-factor explanation of the field annihilator, the two complete matrix calculations, the separability deletion, and the same-unit good-place trace at author-level local R3. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#from-residue-field-cyclic-vectors-to-one-integral-intertwiner)
+
 ### Chapter 12 §12.4.4, odd-rank polynomial move
 
 - **Levent Alpöge with Claude.** Archive A2 supplies `move_definite`, its public wrapper, `DMove` and `MoveMark` helpers, and the sign, eigenbasis and norm-transport suppliers. [Source register](sources/SOURCES.md#chapter-12-odd-rank-polynomial-move)

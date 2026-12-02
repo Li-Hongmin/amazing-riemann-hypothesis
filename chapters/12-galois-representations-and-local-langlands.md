@@ -3227,7 +3227,7 @@ $$
 kYk^{-1}=h_w,\qquad kY^{-1}k^{-1}=h_w^{-1},\qquad
 k\beta\,\mathrm{sh}_w(k)=\lambda,\quad \lambda=t_w/\nu_w.
 $$
-The good-place lattice input factors $k^{-1}=zm$ with $z$ centralizing $Y$ and $m,m^{-1}$ coordinate-integral. Its producer compares the conjugate with $Y$ in a semilocal split matrix model, obtains an integral conjugating unit $U$, and takes $m=U$ and $z=k^{-1}U^{-1}$. The signature takes integrality of the conjugate and inverse. The production proof reads only the conjugate's integrality at that call.
+The good-place lattice input factors $k^{-1}=zm$ with $z$ centralizing $Y$ and $m,m^{-1}$ coordinate-integral. Its producer compares the conjugate with $Y$ in a semilocal split matrix model, obtains an integral conjugating unit $U$, and takes $m=U$ and $z=k^{-1}U^{-1}$. The signature takes integrality of the conjugate and inverse. The production proof reads only the conjugate's integrality at that call. [Semilocal integral conjugacy](#from-residue-field-cyclic-vectors-to-one-integral-intertwiner)
 
 Set $b=m\,\mathrm{sh}_w(m)\beta_1^{-1}$. Substitution gives $a=\lambda z b\,\tau_w(z)$, so $b=z^{-1}(a/\lambda)\tau_w(z^{-1})$ centralizes $Y$. Reversal of multiplication gives $\tau_w(b)=b$. The multiplication and involution preserve integral coordinates outside finitely many places, and $\beta_1,\beta_1^{-1}$ are integral there. Thus both $b$ and $b^{-1}=\beta_1\,\mathrm{sh}_w(m^{-1})m^{-1}$ are integral. The good-place norm input gives $b=v\tau_w(v)$ in the centralizer. Its producer passes to the fixed algebra. With a central anti-fixed $j$ from $F$, it writes $b=d_0^2-j^2d_1^2$ for fixed $d_0,d_1$ and takes $v=d_0+jd_1$. Its inverse is $(d_0-jd_1)b^{-1}$. For the binary norm step, the archive adjoins the integral elements $b,b^{-1},j^2,j^{-2}$ to the local integers to get a finite algebra. It applies the Henselian norm input to its quadratic algebra with generator of square $j^2$, at places of odd residue characteristic. The next subsection proves the [Henselian lifting and finite-quotient norm](#lifting-fixed-units-as-norms-in-henselian-rings) and identifies the local-base inputs. Now $a=\lambda(zv)\tau_w(zv)$. The two inputs and stability of the integral coordinates are cofinite for the fixed reference data. Combine their exceptional sets with the support exceptions and include $p$. Each remaining rational prime $\ell$ gives a completion identified with $\mathbb Q_\ell$. The scalar-extended commutator kernel is $\mathbb Q_\ell\otimes_{\mathbb Q}E$, and one lifts both a local centralizing unit and its inverse to that tensor product. [Local scalar-norm production and retained inputs](../sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
 
@@ -3276,6 +3276,128 @@ For the public statement, unfold a nonzero orbital term. Its zero branch is excl
 **Remarks on the interface.** The pair's own regularity is consumed in rational conjugacy, the étale centralizer and the two good-place inputs. The separate regularity condition on nonzero arguments of $f$ is forwarded by `finite_fixed` and discarded by `local_pair_scalar_norm`. The away-from-$p$ `IsTest` contributes its finite-double-coset cover, together with compactness of the level. The production signature also keeps $G.a=1$ and the local `IsTest` at $p$, both discarded at entry, and the mark predicate, which is never selected. Nonvanishing of the term supplies the away-from-$p$ evaluation. The signature of `classes_mod_rat_norms` retains an anti-fixed unit and its two hypotheses. The body discards all three, while the good-place norm producer uses an anti-fixed central element.
 
 The public `GlobalTheory.T.finite_kottwitz_classes_per_minpoly_a_eq_one` dispatches to `finite_classes_of_pol_a_one`. At line 286 of `FiniteMarkedPairClassesDegreeOneTermNeZero.lean`, `finite_cls_term_one_a_one` passes $G.a=1$, both tests and the pointwise regularity condition to this wrapper for each polynomial in the previously bounded list. The subset step uses the same `Quot.out`, mark and nonzero term. The signature count and the local test still have work in the preceding polynomial bound. The source register locates the production bodies through number-field finiteness and the deeper local and foundational inputs. [Finite marked orbital support](#why-regular-tests-have-finite-marked-orbital-support) · [Source register](../sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
+
+#### From residue-field cyclic vectors to one integral intertwiner
+
+**Motivation.** At a good place in the fixed-polynomial fiber argument, the reference element and its tested conjugate have integral matrix entries in a supplied split model. The ambient conjugator can have denominators. The lattice step needs an intertwiner whose entries and inverse entries belong to the integral coefficient ring. We will build a basis from one vector for each matrix. Their common characteristic polynomial gives the same matrix for the two actions in those bases. [Fixed-polynomial pair fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes)
+
+**Example 1. A nilpotent coefficient in a local Artin ring [Expository].** Take $R=\mathbb F_5[\epsilon]/(\epsilon^2)$, with $\epsilon\ne0$. The unique maximal ideal is $(\epsilon)$, since $a+b\epsilon$ has inverse $a^{-1}-a^{-2}b\epsilon$ when $a\ne0$, and is nilpotent otherwise. This finite ring is Artinian. Put
+$$
+\gamma=\begin{pmatrix}0&0\\1+\epsilon&1\end{pmatrix},
+\qquad
+\delta=\begin{pmatrix}0&\epsilon\\0&1\end{pmatrix}.
+$$
+Both characteristic polynomials are $P=X(X-1)$ by triangularity. The Bézout identity $(2X-1)P'-4P=1$ proves separability over $R$. In the residue field, choose $\bar v=(1,0)^{\mathsf T}$ for $\bar\gamma$ and $\bar w=(1,1)^{\mathsf T}$ for $\bar\delta$. Both second columns $\bar\gamma\bar v$ and $\bar\delta\bar w$ are $(0,1)^{\mathsf T}$, and both determinants are $1$. With one maximal ideal the CRT step is the quotient map on each coordinate. Lift to $v=(1,\epsilon)^{\mathsf T}$ and $w=(1,1+\epsilon)^{\mathsf T}$. Then $\gamma v=(0,1+2\epsilon)^{\mathsf T}$ and $\delta w=(\epsilon,1+\epsilon)^{\mathsf T}$, giving
+$$
+A=[v,\gamma v]=\begin{pmatrix}1&0\\\epsilon&1+2\epsilon\end{pmatrix},
+\qquad
+B=[w,\delta w]=\begin{pmatrix}1&\epsilon\\1+\epsilon&1+\epsilon\end{pmatrix}.
+$$
+Their determinants are $1+2\epsilon$ and $1$. Since $(1+2\epsilon)(1-2\epsilon)=1$, the adjugate formula gives
+$$
+A^{-1}=\begin{pmatrix}1&0\\-\epsilon&1-2\epsilon\end{pmatrix},
+\qquad
+B^{-1}=\begin{pmatrix}1+\epsilon&-\epsilon\\-1-\epsilon&1\end{pmatrix}.
+$$
+For $P=X^2-X$, multiplication by $X$ on the ordered basis $1,X$ modulo $P$ has matrix $C=\begin{pmatrix}0&0\\1&1\end{pmatrix}$. Multiplying the displayed matrices gives $\gamma^2=\gamma$ and $\delta^2=\delta$. Thus $\gamma A=AC$ and $\delta B=BC$, each side having two copies of the corresponding second basis column. Now
+$$
+u=AB^{-1}=\begin{pmatrix}1+\epsilon&-\epsilon\\-1-2\epsilon&1+2\epsilon\end{pmatrix},
+\qquad
+u^{-1}=BA^{-1}=\begin{pmatrix}1&\epsilon\\1&1-\epsilon\end{pmatrix}.
+$$
+The products in both orders cancel to $I$. Direct multiplication using $\epsilon^2=0$ gives $u\delta=\gamma u=\begin{pmatrix}0&0\\0&1+\epsilon\end{pmatrix}$.
+
+**Example 2. Two residue fields with different choices [Expository].** Take $R=\mathbb F_3\times\mathbb F_5$. Its maximal ideals $\mathfrak m_3=0\times\mathbb F_5$ and $\mathfrak m_5=\mathbb F_3\times0$ are the kernels of the projections. Every maximal ideal contains one of the coordinate idempotents, since their product is zero, so this is the entire list. In the two matrix factors use
+$$
+D=\begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad
+D'=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+C=\begin{pmatrix}0&0\\1&1\end{pmatrix},\qquad
+\gamma=(D,C),\quad \delta=(C,D').
+$$
+Both characteristic polynomials are $P=X(X-1)$ by triangularity in both factors, and $(2X-1)P'-4P=1$ again. In characteristic $3$ choose $v_3=(1,1)^{\mathsf T}$ and $w_3=(1,0)^{\mathsf T}$. In characteristic $5$ choose $v_5=(1,0)^{\mathsf T}$ and $w_5=(1,2)^{\mathsf T}$. The CRT selectors are $e_3=(1,0)$ and $e_5=(0,1)$. Each first coordinate lifts to $e_3+e_5=(1,1)$. The second coordinates lift to $e_3=(1,0)$ and $2e_5=(0,2)$ respectively. Thus
+$$
+v=\begin{pmatrix}(1,1)\\(1,0)\end{pmatrix},\quad
+w=\begin{pmatrix}(1,1)\\(0,2)\end{pmatrix},\quad
+\gamma v=\begin{pmatrix}(0,0)\\(1,1)\end{pmatrix},\quad
+\delta w=\begin{pmatrix}(0,1)\\(1,0)\end{pmatrix}.
+$$
+Equivalently, in $\mathbb Z/15\mathbb Z$ the two selectors are $10$ and $6$, so the lifted columns have entries $(1,10)$ and $(1,12)$. [Conrad, *The Chinese Remainder Theorem*, Theorem 3.1, pp. 2–3](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/crt.pdf)
+
+Writing $A=[v,\gamma v]$ and $B=[w,\delta w]$ in the two factors gives
+$$
+A_3=\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad A_5=I,\qquad
+B_3=I,\quad B_5=\begin{pmatrix}1&1\\2&0\end{pmatrix}.
+$$
+The determinants are $(1,1)$ and $(1,3)$, so every chosen residue vector is cyclic. The inverse of $3$ in $\mathbb F_5$ is $2$, and taking adjugates gives
+$$
+A_3^{-1}=\begin{pmatrix}1&0\\2&1\end{pmatrix},\quad A_5^{-1}=I,\qquad
+B_3^{-1}=I,\quad B_5^{-1}=\begin{pmatrix}0&3\\1&2\end{pmatrix}.
+$$
+The operators square to themselves in both components. In each basis the first column maps to the second, and the second maps to itself, giving the common companion matrix $(C,C)$. The intertwiner and its inverse are
+$$
+u=AB^{-1}=\left(\begin{pmatrix}1&0\\1&1\end{pmatrix},
+                   \begin{pmatrix}0&3\\1&2\end{pmatrix}\right),\qquad
+u^{-1}=BA^{-1}=\left(\begin{pmatrix}1&0\\2&1\end{pmatrix},
+                   \begin{pmatrix}1&1\\2&0\end{pmatrix}\right).
+$$
+In either order their products are the two identity matrices. Direct multiplication gives
+$$
+u\delta=\gamma u=\left(\begin{pmatrix}0&0\\1&1\end{pmatrix},
+                         \begin{pmatrix}0&0\\1&0\end{pmatrix}\right).
+$$
+
+**Definitions.** A commutative ring $R$ is semilocal if its set $\mathcal M$ of maximal ideals is finite. For $n\ge0$, $g\in M_n(R)$ and a column $v\in R^n$, the Krylov matrix is
+$$
+K_g(v)=[v,gv,\ldots,g^{n-1}v].
+$$
+For $n=0$ this is the empty square matrix. A vector is cyclic when the displayed columns are a basis, equivalently when $\det K_g(v)$ is a unit. A polynomial $P$ is separable in the sense of `Polynomial.Separable` if $P$ and its formal derivative $P'$ generate the unit ideal in $R[X]$. This Bézout condition survives every coefficient map, in particular $R\to R/\mathfrak m$. The characteristic polynomial $\chi_g(X)=\det(XI-g)$ also commutes with reduction by the determinant formula. [Definitions and pinned declarations](../sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy)
+
+**Lemma 1. A cyclic vector over a field [Lean, read].** If $g\in M_n(k)$ over a field $k$ has separable characteristic polynomial $P$, some $v\in k^n$ has $\det K_g(v)\ne0$.
+
+**Proof.** For $n=0$ the empty determinant is $1$. For $n>0$, any polynomial $q$ annihilating $g$ vanishes at every root of $P$ in an algebraic closure, since an eigenvector with eigenvalue $\lambda$ is acted on by $q(g)$ through the scalar $q(\lambda)$. Separability gives distinct roots, so $P$ divides $q$ over the closure. Division by monic $P$ has the same zero remainder in $k[X]$, giving $P\mid q$. Cayley–Hamilton gives $P(g)=0$.
+
+Factor $P=\prod_i f_i$ into distinct monic irreducibles over $k$. For each $i$ the operator $(P/f_i)(g)$ is nonzero by the divisibility just proved, and its image is in $\ker f_i(g)$ by Cayley–Hamilton. Choose $0\ne x_i\in\ker f_i(g)$ and put $v=\sum_i x_i$. Polynomial CRT gives $E_i\equiv1\bmod f_i$ and $E_i\equiv0\bmod f_j$ for $j\ne i$. Then $E_i(g)v=x_i$. If $q(g)v=0$, applying $E_i(g)$ gives $q(g)x_i=0$. If $f_i$ did not divide $q$, a Bézout identity for $q$ and $f_i$ would give $x_i=0$. Thus $P\mid q$. A dependence among the Krylov columns would give a nonzero such $q$ of degree less than $n$, which is impossible.
+
+The Lean producer regards $k^n$ as a $k[X]$-module with $X$ acting by $g$. It uses a library lemma giving a vector whose annihilator equals that of the whole module. The factor argument above constructs such a vector in this separable case. In Lean a nonzero kernel column of $K_g(v)$ supplies the coefficients of $q$. The producer applies the divisibility lemma and reads the coefficients of $q=0$ to contradict the choice of a nonzero column. [Field producer and annihilator input](../sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy)
+
+**Lemma 2. Simultaneous lifting of cyclic vectors [Lean, read].** Let $R$ be commutative with $\mathcal M$ finite. For $n\ge0$ and $g\in M_n(R)$ with $\chi_g$ separable over $R$, some $v\in R^n$ has $\det K_g(v)\in R^\times$.
+
+**Proof.** For each $\mathfrak m\in\mathcal M$ let $\pi_{\mathfrak m}:R\to k_{\mathfrak m}=R/\mathfrak m$ be the quotient map. The reduced characteristic polynomial is separable. Lemma 1 yields a column $w_{\mathfrak m}\in k_{\mathfrak m}^n$ with $\det K_{\bar g}(w_{\mathfrak m})\ne0$.
+
+Distinct maximal ideals are comaximal because their sum properly contains either ideal. For each $\mathfrak m\ne\mathfrak l$ choose $b_{\mathfrak m,\mathfrak l}\in\mathfrak l$ congruent to $1$ modulo $\mathfrak m$. Then $e_{\mathfrak m}=\prod_{\mathfrak l\ne\mathfrak m}b_{\mathfrak m,\mathfrak l}$ has residue $1$ at $\mathfrak m$ and $0$ at every other maximal ideal. For each coordinate $i$ lift $w_{\mathfrak m,i}$ to $a_{\mathfrak m,i}\in R$ and set
+$$
+v_i=\sum_{\mathfrak m\in\mathcal M}e_{\mathfrak m}a_{\mathfrak m,i}.
+$$
+This is the finite CRT surjectivity used in Lean, applied once per coordinate. It gives $\pi_{\mathfrak m}(v)=w_{\mathfrak m}$ simultaneously at all maximal ideals.
+
+Powers, matrix–vector products and determinants commute with the quotient map. Hence
+$$
+\pi_{\mathfrak m}(\det K_g(v))=\det K_{\bar g}(w_{\mathfrak m})\ne0
+\qquad(\mathfrak m\in\mathcal M).
+$$
+If $\det K_g(v)$ were a nonunit, its principal ideal would lie in a maximal ideal, where the residue would be zero. This proves the unit claim. [A2, `exists_cyclic_of_finite_maximal`, and Mathlib's finite CRT](../sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy)
+
+**Lemma 3. The companion action [Lean, read].** For $n>0$ over a nonzero commutative ring, write $P=\chi_g=X^n+\sum_{i=0}^{n-1}p_iX^i$. Let $C(P)$ send $e_j$ to $e_{j+1}$ for $0\le j<n-1$, and send $e_{n-1}$ to $-\sum_{i=0}^{n-1}p_i e_i$. Then $gK_g(v)=K_g(v)C(P)$ for every $v$.
+
+**Proof.** For $j<n-1$ the $j$-th column on either side is $g^{j+1}v$. The last equality is $g^nv=-\sum_i p_i g^iv$ by Cayley–Hamilton. The archive defines column $j$ by the coefficients of the monic remainder of $X^{j+1}$ modulo $\chi_g$, giving exactly the shift and last-column formulas. [A2, `companionMat` and `mul_krylov_eq`](../sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy)
+
+**Theorem. Semilocal integral conjugacy [Lean, read].** For every commutative ring $R$ with finitely many maximal ideals, every $n\ge0$ and all $\gamma,\delta\in M_n(R)$ with $\chi_\gamma=\chi_\delta=P$ separable over $R$, there exists $u\in\mathrm{GL}_n(R)$ such that $u\delta=\gamma u$.
+
+**Proof.** Apply Lemma 2 once to each matrix. Write $A=K_\gamma(v)$ and $B=K_\delta(w)$ for the resulting bases. Their unit determinants give integral inverses by the adjugate formula. For $n>0$ and $R$ nonzero, Lemma 3 gives $\gamma A=AC(P)$ and $\delta B=BC(P)$. Thus $u=AB^{-1}$, with inverse $BA^{-1}$, satisfies
+$$
+u\delta=AB^{-1}\delta BB^{-1}=AC(P)B^{-1}=\gamma AB^{-1}=\gamma u .
+$$
+The columns of $B$ are sent to the corresponding columns of $A$. The archive forms $u$ directly in the group of matrix units.
+
+For $n=0$ there is a single empty matrix, the identity, with determinant and characteristic polynomial both $1$. For the zero ring there are no maximal ideals, $0=1$ is a unit, and every matrix ring is a singleton, so its unique element is also its identity and a unit. In both cases the identity works. The production and forwarding signatures include both cases. The companion proof uses `nontriviality` for the subsingleton case and then obtains positivity of the dimension from a column index. The determinant proof covers the empty maximal spectrum as well, because a nonunit witness would produce a maximal ideal. [A2 production and public forwarding declaration](../sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy)
+
+**Deleting separability [Expository].** Over $\mathbb F_5$ take $\gamma=I_2$ and $\delta=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Both are units of the same size over a semilocal ring and have characteristic polynomial $(X-1)^2$. This polynomial and its derivative share $X-1$. If $u\delta=\gamma u=u$ with $u$ invertible, cancellation would give $\delta=I_2$, contrary to its off-diagonal entry. For $\gamma$, both columns of every Krylov matrix coincide. The semilocal hypothesis in the theorem supplies a finite CRT patch for the residue columns.
+
+**Return to the good-place lattice step.** Keep the supplied model $\Phi:M_n(K)\simeq A_w$ over a commutative ring $K$, the subring $R\subseteq K$ with finitely many maximal ideals, and the separable $Q\in R[X]$ whose image is the ambient characteristic polynomial of the reference unit $\gamma_0$. At the original call, $\gamma_0$ and $k\gamma_0k^{-1}$ both have entries in $R$ after applying $\Phi^{-1}$. Let $\Gamma,\Delta$ denote those two matrices over $R$ respectively. Their characteristic polynomials agree over $K$ by ambient conjugacy. Injectivity of the coefficient inclusion gives $\chi_\Gamma=\chi_\Delta=Q$ over $R$. Apply the theorem over $R$ and map $u$ into $A_w^\times$. The image $U$ satisfies
+$$
+U(k\gamma_0k^{-1})=\gamma_0U.
+$$
+Both $U$ and $U^{-1}$ have entries in $R$ in the supplied model, because both are images of matrices over $R$. The original lattice producer takes $m=U$ and $z=k^{-1}U^{-1}$. The displayed equation gives $z\gamma_0=\gamma_0z$, and $zm=k^{-1}$. The supplied coordinate comparison gives the required integrality of $m$ and $m^{-1}$. At this call the signature also carries integrality of the inverse tested conjugate, which the body discards. The cofinite model and its coordinate comparison remain supplied by their named archive interfaces. [Good-place call and retained inputs](../sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy) · [Fixed-polynomial pair fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes)
 
 #### Lifting fixed units as norms in Henselian rings
 
