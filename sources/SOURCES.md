@@ -8519,6 +8519,56 @@ The inherited Gauss and unramified supplies are indexed in [§6.4.18](#crystalli
 
 **Classical texts [Paper].** Jean-Marc Fontaine, *Le corps des périodes p-adiques*, *Astérisque* 223 (1994), Exposé II, §§4.1.2–4.1.3, pp. 82–84, for the embeddings and §4.3.1, p. 87, for the fraction-field setting. Olivier Brinon and Brian Conrad, *CMI Summer School Notes on p-adic Hodge Theory*, Definition 5.1.1, Example 5.1.3 and Theorem 5.2.1(1), pp. 66–68, for regularity, the de Rham fixed field and the dimension bound, and Theorem 9.1.5 and Proposition 9.1.6, p. 131, for the crystalline fixed fraction field and regularity. Their proof discussion records the gap in the printed scalar-extension injectivity argument for ramification index greater than one. PDFs rechecked 2026-12-02, SHA-256 `74b6bfbaa3a5b5a1eb1f1cd33b0e49aaffa5bde1b8761a91f7cb51a550e9a46e` and `f27d508bc64b3c9e2e9de5041429b2cb6a909b2cd72ff8096c20493f27b5a187`, respectively. [Fontaine](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad](https://math.stanford.edu/~conrad/papers/notes.pdf)
 
+<a id="bdr-field-production-source"></a>
+
+### Chapter 6 §6.4.31 The de Rham field
+
+[Back to the section](../chapters/06-stepanovs-method-and-multiplicity.md#bdr-field-production)
+
+A2 external archive `lean.tar.gz` SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths below are relative to `lean/src`.
+
+- **I** = `Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition`
+- **V** = `Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues`
+- **C** = `Development/AbelianVarietyTheory/CrystallinePeriods`
+- **A** = `Development/AutomorphicArithmetic/IntegralCasts/CrystallinePeriods`
+- **L** = `Formalism/LocalRingCardinality/AdicCompletionLocal`
+
+| Declaration and location | Mathematical role | Reading boundary |
+|---|---|---|
+| `BdRField.eq_pow_mul_unit` — I/`BdRPlusIsDomainBdRIsField.lean:15–37` | Least failing exponent and unit quotient | Complete body, local author R3 |
+| `BdRField.general` — same file `:39–87` | Powers regular, domain, regular denominators, injection, field and elementwise clearing | Complete body, local author R3 |
+| `BdRField.exists_isEps` — same file `:89–100` | Uses root identities at zero and one | Complete body, local author R3 |
+| `BdRField.of_isEps` — same file `:102–122` | Chooses the power monoid, takes Hausdorff clause, evaluates the theta kernel test in degree one and supplies both monoid hypotheses | Complete body, local author R3 |
+| `BdRField.bdR_isField` — same file `:124–128` | One witness for the three structural conclusions, arbitrary witness for denominator clearing | Complete body, local author R3 |
+| `GlobalTheory.T.bdRPlus_isDomain_bdR_isField` — I/`BdRPlusIsDomainBdRIsFieldStatement.lean:8–9` | Public forwarder, identical quantifiers | Complete body, local author R3 |
+| `IsEps`, `rootT`, `xi`, `aDp` — `Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/IsCrisP.lean:13–24` | Correct namespace and inverse Frobenius normalization | Definitions read |
+| `Per.OC`, `Per.Fl`, `Per.kerP`, `Per.BdRp`, `Per.θD`, `Per.BdR` — L/`InstIsAdicCompleteOCSpanSingletonSetCast.lean:21–24,31–57,84` | Notation, imported valuation-ring completeness, algebra and fraction-ring interface | Definitions and instance forwarding read |
+| `zeta_pow_iter` and `zeta_exists_system` — I/`ExistsCompatibleRootsOfUnityAndTiltPadic.lean:10–30` | Primitive root from cyclotomic polynomial, exact recursive powers | Complete bodies, local author R3 |
+| `zeta_coeff_root_iterate` and `zeta_exists_tilt` — same file `:36–54` | Inverse Frobenius shifts every coefficient, exact compatible tails give their untilts | Complete bodies, local author R3 |
+| `exists_zeta_eps` and `GlobalTheory.T.exists_compatible_rootsOfUnity_and_tilt_padic` — same file `:58–74` and I/`ExistsCompatibleRootsOfUnityAndTiltPadicStatement.lean:8–9` | Valuation puts roots into the unit ball, then construct the tilt witness; forwarder | Complete bodies, local author R3 |
+| `filtration_eq_xi_pow` — I/`BdRPlusFiltrationEqFontaineXiPow.lean:85–106`, Statement `:8–9`, its direct helpers `:16–26,37–64,68–79` | `hF` transports evaluation-kernel divisibility, `hreg` cancels in the localized domain one quotient level higher, `hc` transports principal adic completeness | Inherited principal-filtration/adic supply; call and projections read. `GlobalTheory.T.usage`, completion equivalence and adic evaluation facts remain named |
+| `ker_localizedTheta_eq_span_xi` — I/`KerThetaLocalizedEqSpanFontaineXiElement.lean:30–32`, Statement `:8–9` | Localized Fontaine kernel principal with the specified generator | Inherited kernel supply, new use in Away bridge |
+| `thetaD_props` — I/`ThetaBdRPlusSurjectiveKerUnitsEquivariant.lean:129–164`, Statement `:8–9` | Kernel from level-one evaluation, units from lifting a residue inverse and applying `isUnit_of_evalₐ` | Inherited theta-unit supply; new use in `of_isEps`. Comparison on Witt elements, equivariance and evaluation surjectivity are unused by `of_isEps` |
+| `CrisLoc.bdR_away` and `DeRhamAway.Bridge.CrisLoc.bdR_away` — C/`CrisLoc.lean:26–28` and C/`CrystallineLogarithm/MemAcris0OfFactorialMul.lean:649–654` | Maps the principal kernel identity to the completed theta kernel | Complete bodies, local author R3 |
+| `BdRPlus`, `BdRPlus.theta` and `BdR` — A/`TruncLogEqOfPowEqZero.lean:90–97,111–123,149–157` | Actual completion and total fraction ring, plus standard instances | Definitions and instances read |
+| `BdRPlus.ker_theta_eq_map` — A/`DeRham.lean:125–130` | Choose a `PFlat` parameter; map the localized principal ideal and identify its generator by the scalar tower | Complete body, local author R3 for bridge |
+| `BdRPlus.exists_associated_xi_pow`, `BdRPlus.isDomain`, `BdRPlus.isDiscreteValuationRing` — same file `:157–207` | Lower route through separation, cancellation, primeness and unit-power factorization | Complete direct bodies read; algebraically closed/valuation hypotheses and lower Fontaine-kernel supply remain named |
+| `BdRPlus.irreducible_iff`, `BdR.field`, `BdR.algebraMap_injective`, `BdR.algebraMap_ne_zero`, `BdR.isLocalization_away` — same file `:222–223,259–270,302–315` | Irreducibility from kernel generator, field/injection from fraction ring, inverse and denominator representation, equality with witness exponent zero | Complete direct bodies, local author R3 |
+| `AinfInv.kerTheta_eq` — A/`Kernel.lean:464–475`; `Nonempty (PFlat p R)` — A/`MapEqPadicPowCyclotomicCharacter.lean:278–300` | Lower localized-kernel input and compatible lift of the prime; distinct parameter choice from `e` | Direct supplies traced, underlying tilt/Witt results named |
+| `isField_of_tied`, `frac_dR` — V/`LinearIndepOnOfInvariant.lean:114–120,143–144` | Field projection transported through `T.eD`, division requires separate `PD.invdR` | Consumer only |
+| `tied_field` — V/`ExistsInvFilD.lean:28–44` | Field projection via `T.eD`; crystalline embedding injectivity is a period-datum field | Consumer only |
+| `norm_of_ratio` — V/`MemMaxUnramifiedOfCrystallineRatio.lean:58–75` | Plus-to-field injection reflects the equality after the separate crystalline denominator step | Consumer only |
+| `isField_of_tied` — V/`FontaineFormalismOfRegular.lean:670–675` | Same projection for the Regular route | Consumer only |
+
+Mathlib at the pinned revision supplies `IsLocalization.map_units`, `surj`, `exists_of_eq` and `injective` in `Mathlib/RingTheory/Localization/Defs.lean` (lines 127–144, 941–942), the one-element constructor `IsLocalization.Away.mk` in `Mathlib/RingTheory/Localization/Away/Basic.lean:104–111`, `IsAdicComplete.toIsHausdorff` and `IsHausdorff.haus` in `Mathlib/RingTheory/AdicCompletion/Basic.lean:44–65`, `PreTilt.coeff_frobeniusEquiv_symm` in `Mathlib/RingTheory/Perfection.lean:683–685` and `IsDiscreteValuationRing.eq_unit_mul_pow_irreducible` in `Mathlib/RingTheory/DiscreteValuationRing/Basic.lean:338ff`. The tilt lifting body calls the library property `Perfection.teichmuller_spec`. Attribution here is to Mathlib for those supplies, with no declaration-author inference from file headers.
+
+The finite-family exponent and its failure for a whole localization at a nonunit are textbook deductions. The worked models and two deletion examples are book exposition. The author reading and standalone arithmetic certificate have no inferred independent-review or kernel-replay status.
+
+#### Classical sources [Paper]
+
+- Jean-Marc Fontaine, *Le corps des périodes p-adiques*, Exposé II in *Astérisque* 223 (1994), §§1.5.1–2 (printed p. 71), §1.5.5 (printed p. 73). Localized principal theta kernel, separated completion, DVR and fraction-field definition. Live PDF retrieved 2026-12-02, SHA-256 `74b6bfbaa3a5b5a1eb1f1cd33b0e49aaffa5bde1b8761a91f7cb51a550e9a46e`. [NUMDAM](https://www.numdam.org/item/AST_1994__223__59_0/)
+- Olivier Brinon and Brian Conrad, *CMI Summer School Notes on p-adic Hodge Theory*, Proposition 4.4.6 and Definition 4.4.7 (printed p. 60). Compatible quotient division proves regularity, and the inverse-limit description gives separation. Live PDF retrieved 2026-12-02, SHA-256 `f27d508bc64b3c9e2e9de5041429b2cb6a909b2cd72ff8096c20493f27b5a187`. [Stanford](https://math.stanford.edu/~conrad/papers/notes.pdf)
+
 ### Chapter 12 — A positive radius for the inverse series
 
 The four consecutive sections in §12.4.4 use Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, pinned by archive A2 (joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`). This identity applies to every row. The pinned originals and declaration history were checked online on 2026-11-28. R3 denotes scoped comparison with the proof body. The quantitative radius $t_0$ and endpoint summability are textbook deductions from the pinned inequalities. [Chapter 12](../chapters/12-galois-representations-and-local-langlands.md#a-positive-radius-for-the-inverse-series)

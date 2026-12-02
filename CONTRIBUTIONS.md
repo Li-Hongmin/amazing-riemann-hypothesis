@@ -2829,3 +2829,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Xavier Roblot and Alex J. Best.** Roblot is credited in the fixed Mathlib number-field files and Best in the general geometry-of-numbers file. [Declaration ledger](sources/SOURCES.md#ch05-strict-minkowski-place-bounds)
 - **Levent Alpöge with Claude.** A2 consumes the pinned unit lattice in unit approximation and the strict ordinary product body in additive approximation. [A2 and source handoffs](sources/SOURCES.md#ch05-strict-minkowski-place-bounds)
 - **Textbook contribution.** Hongmin Li with Codex derives the disk and rectangle volume thresholds, follows the same ideal element through the proof, and gives exact calculations and counterexamples for the boundary and arithmetic hypotheses. [§5.3.1.27](chapters/05-the-square-root-barrier-core-gm.md#53127-strict-minkowski-bounds-at-individual-infinite-places)
+
+### Chapter 6 §6.4.31 The de Rham field
+
+- **A2 authors.** Levent Alpöge with Claude supply the generic localization proof, the compatible-root and tilt argument, the Fontaine specialization, and the concrete localization bridges. [Pinned declarations](sources/SOURCES.md#bdr-field-production-source)
+- **Classical sources.** Jean-Marc Fontaine supplies the de Rham period-ring construction. Olivier Brinon and Brian Conrad give the compatible-residue proof of regularity in the completion. [Classical references](sources/SOURCES.md#bdr-field-production-source)
+- **Mathlib community.** The pinned library supplies localization, Hausdorff adic congruences, the tilt shift and the DVR factorization used by the lower bridge. [Library declarations](sources/SOURCES.md#bdr-field-production-source)
+- **Hongmin Li with AI assistance.** The book contributes the English proof, the common-exponent deduction, the exact model fractions, the two deletion examples and the declaration-by-declaration boundary at author-level local R3. Community archive verification retains its published scope. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#bdr-field-production)
