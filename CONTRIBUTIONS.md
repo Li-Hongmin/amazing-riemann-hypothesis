@@ -2771,6 +2771,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Review record.** The independent review of the preceding subsection identified the reducible polynomial in its finite unitary example and requested the `MoveDefInv` clarification. That review covers the earlier subsection.
 - **This book.** Hongmin Li with OpenAI Codex wrote the [finite-support proof](chapters/12-galois-representations-and-local-langlands.md#why-regular-tests-have-finite-marked-orbital-support), worked out the two exact polynomial sets and the unbounded-denominator family, and clarified the `MoveDefInv` analogy. The production spine was read at local R3. The exact arithmetic checks cover the teaching models. [Source register](sources/SOURCES.md#chapter-12-finite-marked-orbital-support)
 
+### Chapter 12 §12.4.4, Henselian norms of fixed units
+
+- **Levent Alpöge with Claude.** A2 supplies finite-ring Hilbert 90, the finite norm count, the Henselian lifting and the two entries to the binary norm construction. [Source register](sources/SOURCES.md#chapter-12-henselian-norms-of-fixed-units)
+- **Mathlib and classical sources.** Johan Commelin supplies the Henselian interface. Kenny Lau, Devon Tuma and Wojciech Nawrocki are credited on the Jacobson unit test, Thomas Browning and Kexing Ying on the group counts, and Yunzhou Xie, Kenny Lau, Jiayang Hong and Antoine Chambert-Loir on the quadratic algebra files. Milne gives the field comparison and the Stacks Project gives the Henselian-pair background. [Pinned declarations and original pages](sources/SOURCES.md#chapter-12-henselian-norms-of-fixed-units)
+- **Open book.** Hongmin Li with AI assistance presents the residue norm and principal correction, checks both call sites, and gives two truncated-ring calculations and two deletion controls. The production-body reading is author-level local R3. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#lifting-fixed-units-as-norms-in-henselian-rings)
+
 ### Chapter 12 §12.4.4, fixed-polynomial pair fibers
 
 - **Levent Alpöge with Claude.** A2 supplies the regular conjugacy and pair transport, the good-place scalar-norm reduction, the fixed-unit class argument and the quotient finiteness proof. [Declaration ledger](sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
