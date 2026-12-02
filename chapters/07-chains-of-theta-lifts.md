@@ -3293,9 +3293,121 @@ For $\beta$ the forbidden entries are $(1,2),(3,2)$, and for $\gamma$ they are $
 
 **Use in the geometric lemma.** `GeometricLemmaCells.lean:322–341` passes $\dot s^{-1}g\dot t$ to `exists_mem_doubleCoset_permGL` at line 333. It unpacks the left and right Borel factors at line 334 and returns the witnesses in $P\dot v Q$ at lines 335–341. `GeometricLemmaFiltration.lean:132` takes this membership for its original $g$. The finite set there is the image of permutations under their rank arrays. At lines 133–140 the code finds the index of the array for $v$, uses the chosen permutation for that array, and transfers the membership to the chosen cell using `cellRank_of_mem_doubleCoset` and `mem_doubleCoset_of_cellRank_eq`. The uniqueness at lines 141–150 is uniqueness of the **index** in this enumeration. `GeometricLemmaUnnormalized.lean:54–69` uses the resulting cover to identify the last support union with $G$. The rank-array criterion and the passage to the Jacquet support filtration are supplied by [§7.4.3.4](#7434-from-one-cell-to-the-full-bruhat-filtration), with the level and support inputs in [§7.4.3.5](#7435-levels-in-the-unipotent-radical-and-supports-on-a-cell).
 
+[§7.4.3.27](#74327-why-the-same-matrix-gives-only-one-permutation) proves that the Borel permutation is unique and identifies the double-coset quotient.
+
 **Reading scope and classical sources.** The coverage proof above follows `FiniteBruhat.lean:11–81,90–287` and `GeometricLemmaCells.lean:304–341`, with the block subgroup from `Iwasawa.lean:19–34`. These are paths under `lean/src/GroundTheory/AutomorphicForms` in Alpöge with Claude’s A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. This is local proof-body reading (R3). The archive’s separate Borel uniqueness chain is `perm_eq_one_of_forall_le`, `borel_diag_ne_zero`, `eq_of_permGL_mem_doubleCoset`, `doubleCoset_permGL_injective` and `bruhat_decomposition` (`FiniteBruhat.lean:54–59,83–88,289–325`). The proposition here asserts existence. For the block groups, permutation matrices supported inside a single block can already represent the same double coset as the identity. The inherited criterion for equality of cells uses `cellRank_of_mem_doubleCoset`, `cellRank_permGL`, `permGL_mem_doubleCoset_of_card` and `mem_doubleCoset_of_cellRank_eq`. The downstream averages and surjectivity retain their conditions from §§7.4.3.3–5. Lean kernel replay, proof-term reachability from `Main` and independent review of this reading remain pending. The separate compact-subgroup factorization is in [§7.4.3.25](#74325-from-restricted-pivot-elimination-to-iwahori-factorization). For the column-reduction proof with a monomial core used elsewhere in A2, see [§13.4.23](13-greens-theorem-and-the-literature-layer.md#13423-column-reduction-and-the-unique-monomial-core-bruhat-decomposition).
 
 The classical rational Bruhat decomposition appears in Borel and Tits (1965), §5.15, pp. 100–101, using the unipotent radical and the normalizer of a maximal split torus. Bernstein and Zelevinsky (1977), §6.4, p. 468, use parabolic double cosets in the reductive local-field setting. Zelevinsky (1980), §1.6, pp. 171–172, uses matrices of block intersection sizes to index the $\mathrm{GL}_n$ geometric-lemma pieces. The row calculations above explain the particular A2 construction. [Borel–Tits](https://www.numdam.org/item/PMIHES_1965__27__55_0.pdf) · [Bernstein–Zelevinsky](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0.pdf) · [Zelevinsky](https://www.numdam.org/item/ASENS_1980_4_13_2_165_0.pdf) · [Declaration table](#borel-elimination-and-parabolic-cell-coverage)
+
+#### 7.4.3.27 Why the same matrix gives only one permutation
+
+Gaussian elimination in [§7.4.3.26](#74326-how-gaussian-elimination-produces-double-coset-representatives) places each invertible matrix in a Borel double coset. Does a different pair of triangular factors give a different permutation? The proof compares two proposed representatives after cancelling the outside factors. At one entry in each column, a diagonal entry of an invertible triangular matrix forces an inequality between the two proposed row positions. A permutation cannot send every index to a weakly smaller one and at least one index to a strictly smaller one.
+
+**First example.** Take the same rational matrix $g=\begin{pmatrix}5&7\\2&3\end{pmatrix}$ as in §7.4.3.26. The standard line is $F_1=\mathbb Q e_1$. The first column spans $gF_1=\mathbb Q(5,2)^{\mathsf T}$, which meets $F_1$ in dimension $0$. Any invertible upper triangular left factor preserves $F_1$, and a right factor of the same kind preserves the span of the first column. Thus this matrix cannot come from the identity permutation, whose first column spans $F_1$. In three dimensions the same calculation with a single line can leave several candidates. Using every pair of flag steps will distinguish them.
+
+**Definitions.** Let $F$ be any field, $n\ge 0$, $G=\mathrm{GL}_n(F)$ and $B$ its upper triangular subgroup. Write $S_n$ for the permutations of $\{1,\ldots,n\}$. In A2 the ordered indices are zero-based and denoted by `Fin n`. We use the column-to-row convention $\dot w e_a=e_{w(a)}$, so $\dot u\dot v=\dot{uv}$ with $uv(a)=u(v(a))$. In particular,
+
+$$
+(X\dot w)_{r,a}=X_{r,w(a)},\qquad
+(\dot wY)_{r,a}=Y_{w^{-1}(r),a}.
+$$
+
+Write $B g B=\{x g y:x,y\in B\}$, and write $[g]$ for the class of $g$ in the set $B\backslash G/B$ of double cosets. Two matrices have the same class exactly when one is in the double coset of the other. Indeed, if $h=xgy$ with $x,y\in B$, then $BhB=B x g y B=BgB$ by subgroup closure and inverses. The reverse implication follows from $h\in BhB$.
+
+**Lemma (two representatives) [Lean, read].** If $\dot\tau\in B\dot\sigma B$, then $\sigma=\tau$.
+
+**Proof.** Write $\dot\tau=x\dot\sigma y$ with $x,y\in B$. Then $x\dot\sigma=\dot\tau y^{-1}$ and $y^{-1}\in B$. At row $\tau(a)$ and column $a$ this gives
+
+$$
+x_{\tau(a),\sigma(a)}
+=(y^{-1})_{\tau^{-1}(\tau(a)),a}
+=(y^{-1})_{a,a}\ne 0 .
+$$
+
+The last inequality holds because the determinant of an invertible upper triangular matrix is the nonzero product of its diagonal entries. The entry of $x$ must be on or above the diagonal, so $\tau(a)\le\sigma(a)$ for every $a$. Set $\pi=\tau\sigma^{-1}$. Substituting $a=\sigma^{-1}(r)$ gives $\pi(r)\le r$. Since $\pi$ is bijective, $\sum_r \pi(r)=\sum_r r$ as a sum of natural-number indices. Consequently the nonnegative differences $r-\pi(r)$ sum to zero and each difference vanishes, regardless of the characteristic of $F$. Therefore $\pi=1$ and $\tau=\sigma$. The determinant step is `borel_diag_ne_zero` and the finite-order step is `perm_eq_one_of_forall_le`. [A2 declaration ledger](#borel-uniqueness-and-the-double-coset-quotient)
+
+**Theorem (unique Borel label and double-coset bijection) [Lean, read].** For every field $F$ and every $n\ge 0$, each $g\in G$ has a unique $w\in S_n$ such that $g\in B\dot wB$. In particular,
+
+$$
+G=\coprod_{w\in S_n} B\dot w B,\qquad
+S_n\xrightarrow{\ \sim\ }B\backslash G/B,\quad w\longmapsto[\dot w].
+$$
+
+**Proof.** Suppose $g\in B\dot\sigma B\cap B\dot\tau B$. The equality of cosets through $g$ gives $B\dot\sigma B=BgB=B\dot\tau B$. Thus $\dot\tau\in B\dot\sigma B$, and the lemma gives $\sigma=\tau$. This is the archive's `doubleCoset_permGL_injective`, which starts with a common matrix $g$. Existence is the Borel case of §7.4.3.26, used directly by `bruhat_decomposition`. The cover and the empty intersections for distinct indices give the disjoint union.
+
+For the quotient map, equality $[\dot\sigma]=[\dot\tau]$ supplies $x,y\in B$ with $\dot\tau=x\dot\sigma y$. Apply the lemma to obtain injectivity. Given a quotient class $q$, choose a representative $g$ in $G$. Coverage gives $g\in B\dot wB$. Then $[\dot w]=[g]=q$, proving surjectivity. The inverse sends $[g]$ to the unique label of $g$. It is independent of the representative because every element of $BgB$ lies in the same $B\dot wB$. In `bijective_mk_permGL` the chosen representative is `q.out` and `out_eq'` identifies its class with $q$. Also, if $\dot\sigma=\dot\tau$, then $\dot\tau\in B\dot\sigma B$, so $\sigma=\tau$. This last consequence gives the separate matrix-map statement `permGL_injective`.
+
+When $n=0$, the zero-dimensional vector space has one automorphism, and $G$, $B$ and $S_0$ are all singletons. The determinant is the empty product $1$ and the sum of indices is empty. Both the disjoint union and the quotient assertion still hold.
+
+**Reading the label from two complete flags.** Let $F_i=\operatorname{span}(e_1,\ldots,e_i)$ for $0\le i\le n$, with $F_0=0$. Put $d_{ij}(g)=\dim(F_i\cap gF_j)$. If $g=X\dot wY$ with $X,Y\in B$, then $YF_j=F_j$ and $X^{-1}F_i=F_i$. Applying $X^{-1}$ to the intersection gives
+
+$$
+d_{ij}(g)=\dim(F_i\cap\dot w F_j)
+=\#\{a\le j:w(a)\le i\}.
+$$
+
+Equivalently, project $gF_j$ onto the last $n-i$ coordinates. The map has kernel $F_i\cap gF_j$ and is represented in the first $j$ columns of $g$ by the southwest rectangle with rows $i+1,\ldots,n$. Hence $d_{ij}(g)$ is $j$ minus its rank, with zero rank for an empty rectangle. The difference $d_{ij}-d_{i,j-1}$ first reaches $1$ at $i=w(j)$. Equivalently, the mixed difference $d_{ij}-d_{i-1,j}-d_{i,j-1}+d_{i-1,j-1}$ is $1$ precisely at $(w(j),j)$. This explains how complete-flag data recover the column-to-row label used in the theorem.
+
+**The two hand calculations.** We keep the Borel factors from §7.4.3.26. In each array below the row and column indices start at $0$.
+
+*In $\mathrm{GL}_2(\mathbb Q)$*, put $s=(12)$, $X=\begin{pmatrix}-1/2&5\\0&2\end{pmatrix}$ and $Y=\begin{pmatrix}1&3/2\\0&1\end{pmatrix}$. The lower entries of $X$ and $Y$ vanish, and their determinants are $-1$ and $1$. Multiplying by $\dot s$ on the right swaps the columns of $X$. The next multiplication adds $3/2$ times the first column to the second:
+
+$$
+X\dot s=\begin{pmatrix}5&-1/2\\2&0\end{pmatrix},\qquad
+(X\dot s)Y=\begin{pmatrix}5&5(3/2)-1/2\\2&2(3/2)\end{pmatrix}
+=\begin{pmatrix}5&7\\2&3\end{pmatrix}.
+$$
+
+The nonempty southwest rectangles for $i=1$ are $(2)$ and $(2,3)$, of rank $1$ each. For $i=0$ the first column is nonzero and the full matrix has determinant $1$. For $i=2$ all projected ranks vanish. Including the empty first column of the array gives
+
+$$
+(d_{ij}(g))=\begin{pmatrix}0&0&0\\0&0&1\\0&1&2\end{pmatrix}.
+$$
+
+The first rises occur at rows $2,1$ for columns $1,2$ respectively, giving $s$ alone. For the single block of size $2$, the block group is $P=\mathrm{GL}_2(\mathbb Q)$ and $\dot s$ belongs to $P$. In fact replacing the right Borel by $P$ alone already suffices. The formula $g=X I(\dot sY)$ has right factor $\dot sY=\begin{pmatrix}0&1\\1&3/2\end{pmatrix}$ in $P$, with determinant $-1$. Thus $B\dot s P=BIP$, while $X$ is still upper triangular. With $P$ on both sides the same two representatives give $P\dot sP=PIP$. The surviving flag steps $0,V$ give intersection dimensions $0,0,0,2$ in row order for either label.
+
+*In $\mathrm{GL}_3(\mathbb Q)$*, take $w=(123)$, with list $(2,3,1)$. The factors and both products are
+
+$$
+\begin{aligned}
+X&=\begin{pmatrix}2&-3&5\\0&3&-10\\0&0&5\end{pmatrix},&
+Y&=\begin{pmatrix}1&0&3\\0&1&2\\0&0&1\end{pmatrix},\\
+X\dot w&=\begin{pmatrix}-3&5&2\\3&-10&0\\0&5&0\end{pmatrix},&
+(X\dot w)Y&=\begin{pmatrix}
+-3&5&-9+10+2\\
+3&-10&9-20\\
+0&5&0+10
+\end{pmatrix}
+=\begin{pmatrix}-3&5&3\\3&-10&-11\\0&5&10\end{pmatrix}.
+\end{aligned}
+$$
+
+The factors are upper triangular with determinants $30$ and $1$. The first product lists columns $2,3,1$ of $X$, and $Y$ fixes the first two and adds three times column $1$ and twice column $2$ to column $3$. For $i=1$ the southwest ranks at $j=1,2,3$ are $1,2,2$: the projection of column $1$ is $(3,0)^{\mathsf T}$ and the first two projected columns have determinant $15$. For $i=2$ the bottom row gives ranks $0,1,1$. For $i=0$ the first $j$ columns are independent since $\det g=30$, and for $i=3$ the projection is zero. Thus
+
+$$
+(d_{ij}(g))=
+\begin{pmatrix}
+0&0&0&0\\
+0&0&0&1\\
+0&1&1&2\\
+0&1&2&3
+\end{pmatrix}.
+$$
+
+The rises give $(2,3,1)$. In particular $w^{-1}$ has list $(3,1,2)$ and would give $d_{2,1}=0$ in place of $1$. In entry terms its first column has its $1$ in row $3$, so the $(3,1)$ entry of any $X'\dot w^{-1}Y'$ with $X',Y'\in B$ is $X'_{33}Y'_{11}\ne0$, whereas $g_{31}=0$.
+
+Now let $P$ preserve $F_2$, the block group for $(2,1)$. Put $t=(12)$ within the first block. Then $\dot t\in P$ and $tw=(23)$ with list $(1,3,2)$. The same $g$ has the factorization
+
+$$
+g=(X\dot t)\dot{(tw)}Y,\qquad
+X\dot t=\begin{pmatrix}-3&2&5\\3&0&-10\\0&0&5\end{pmatrix}.
+$$
+
+Here the two lower-left entries vanish, the leading block has determinant $-6$ and the final diagonal block is $5$. The right factor $Y$ remains upper triangular. The columns of $X\dot t$ in order $1,3,2$ give the same $X\dot w$ displayed above. This is a failure of uniqueness after weakening just the left triangular hypothesis to block upper triangularity. At the level of representatives, $P\dot wB=P\dot{(tw)}B$, and the equality also holds with $P$ on the right. Both representatives give $d_{2,2}=1$ for the surviving nontrivial pair of partial flag steps. More generally, left and right permutations supported in blocks can be absorbed into the corresponding block groups. For the existing block rank criterion see [§7.4.3.4](#7434-from-one-cell-to-the-full-bruhat-filtration).
+
+**Borel use in Chapter 7.** In `WhittakerCells.lean:282–287`, `bruhatCell g` takes the label supplied by coverage and comes with its membership witness. At :289–295, `bruhatCell_eq_iff` invokes `doubleCoset_permGL_injective` on that witness and any proposed membership. The specialization `bruhatCell_permGL` evaluates the label on a permutation matrix, and `bruhatCell_mul_mul` makes the label invariant under the two Borel factors. For Borel cells the southwest rank `llRank` measures the quotient projection in the complete-flag calculation. For zero-based $i,j<n$, `llRank i j g` is the rank of rows $i,\ldots,n-1$ and columns $0,\ldots,j$, so in the flag notation above it is $(j+1)-d_{i,j+1}(g)$. The separate rank interface `bruhatCell_eq_iff_llRank` is listed under the [Borel declaration ledger](#borel-uniqueness-and-the-double-coset-quotient).
+
+**Sources and reading status.** Borel and Tits give the rational Bruhat decomposition with disjoint cells in §5.15, pp. 100–101 of their 1965 paper. The entry proof and quotient argument here follow `FiniteBruhat.lean:54–59,83–88,289–325,331–356` in Alpöge with Claude's A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The determinant, finite sum and double-coset interfaces are from Mathlib. The flag interpretation and calculations explain the same label in ordinary linear algebra. The reading grade is local author-level R3. Same-source review of this subsection, different-source review, kernel replay and proof-term reachability from `Main` are pending. [Borel–Tits](https://www.numdam.org/item/PMIHES_1965__27__55_0.pdf) · [Pinned declarations](../sources/SOURCES.md#ch07-borel-uniqueness)
 
 ### 7.4.4 Top-level P17 $\to$ P7 $\to$ P4 assembly (`HypsAlt` $\to$ `TopG` $\to$ `EveryCharacter`)
 
@@ -3572,6 +3684,19 @@ The frame hypotheses hYo, hCY, hYP and hYQ of the declarations are the four cond
 | `FiniteBruhat.lean:236–287` | `exists_eq_mul_permGL_of_rowsReduced`, `exists_mem_doubleCoset_permGL` | [Lean, read] Inversion of the pivot permutation and the two Borel witnesses |
 | `Iwasawa.lean:19–34` and `GeometricLemmaCells.lean:304–341` | `blockUpper`, `mem_blockUpper`, `conj_permGL_mem_blockUpper_iff`, `exists_permGL_mem_doubleCoset` | [Lean, read] Independent sorts and the original-coordinate witnesses in $P\dot vQ$ |
 | `GeometricLemmaCells.lean:343–355`, `GeometricLemmaFiltration.lean:113–151` and `GeometricLemmaUnnormalized.lean:54–69` | `mem_doubleCoset_of_cellRank_eq`, `exists_cellEnumeration` and the last support union | [Lean, read] Inherited from §7.4.3.4 with the coverage call traced in §7.4.3.26 |
+
+#### Borel uniqueness and the double-coset quotient
+
+The A2 paths below start at `lean/src/GroundTheory/AutomorphicForms/`. The indicated production bodies have local author-level R3. [Pinned sources](../sources/SOURCES.md#ch07-borel-uniqueness)
+
+| Declaration | A2 lines | Role |
+|---|---|---|
+| `borel_diag_ne_zero`, `perm_eq_one_of_forall_le` | `FiniteBruhat.lean:54–59,83–88` | [Lean, read] The nonzero diagonal provides an inequality at each selected entry. The finite index sum forces equality. |
+| `eq_of_permGL_mem_doubleCoset` | `FiniteBruhat.lean:289–310` | [Lean, read] A permutation representative in a Borel double coset equals its label. |
+| `doubleCoset_permGL_injective`, `bruhat_decomposition` | `FiniteBruhat.lean:312–320,322–325` | [Lean, read] Common membership forces equal labels, and §7.4.3.26 supplies existence. |
+| `pairwise_disjoint_doubleCoset_permGL`, `bijective_mk_permGL`, `permGL_injective` | `FiniteBruhat.lean:331–337,339–350,352–356` | [Lean, read] Pairwise empty intersections, the bijection onto the quotient and injectivity into matrices. |
+| `bruhatCell`, `mem_doubleCoset_bruhatCell`, `bruhatCell_eq_iff`, `bruhatCell_permGL`, `bruhatCell_mul_mul` | `WhittakerCells.lean:282–306` | [Lean, read] Choose the label by coverage and characterize it by the common-member theorem. |
+| `rowsFrom`, `colsTo`, `llRank`, `bruhatCell_eq_iff_llRank` | `WhittakerCells.lean:15–20,314–323` | [Lean] Southwest rank definition and the separate Borel rank interface. Its inputs are `llRank_eq_llRank_bruhatCell` and `perm_eq_of_llRank`. |
 
 #### Filtration supply for Theorems 7.3o–7.3r
 

@@ -3068,3 +3068,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude.** A2 uses the assembled criterion at the same upper prime in its restricted-ramification discriminant argument. [Consumer](sources/SOURCES.md#ch05-local-different)
 - **Andrew V. Sutherland and J. S. Milne.** The cited lecture gives the classical criterion under residue separability, and the cited notes supply the Eisenstein basis background. [Classical references](sources/SOURCES.md#ch05-local-different)
 - **This book.** Hongmin Li with Codex supplies the English proofs, the four DVR computations and the pinned declaration map. [§5.3.1.31](chapters/05-the-square-root-barrier-core-gm.md#53131-how-the-different-detects-ramification-and-residue-separability)
+
+### Chapter 7 §7.4.3.27 — Borel uniqueness and the double-coset quotient
+
+- **Armand Borel and Jacques Tits** give the rational disjoint Bruhat decomposition. [Original, §5.15, pp. 100–101](https://www.numdam.org/item/PMIHES_1965__27__55_0.pdf)
+- **Levent Alpöge with Claude** give the finite entry comparison, the disjointness and quotient proofs, and the Borel cell label in A2. **Chris Birkbeck and the Mathlib community** provide the double-coset API, permutation matrices, determinant and finite-sum algebra. [Pinned sources](sources/SOURCES.md#ch07-borel-uniqueness)
+- **Hongmin Li with Codex** explain the entry and quotient proofs and work out the complete flag intersections and the one-sided block comparisons on the two matrices from §7.4.3.26. [Subsection](chapters/07-chains-of-theta-lifts.md#74327-why-the-same-matrix-gives-only-one-permutation)

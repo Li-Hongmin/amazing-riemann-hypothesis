@@ -21,3 +21,5 @@ The chapter continues with [§7.4.3.17](07-chains-of-theta-lifts.md#74317-separa
 [§7.4.3.25](07-chains-of-theta-lifts.md#74325-from-restricted-pivot-elimination-to-iwahori-factorization) proves the scalar elimination and both local factorization inputs to §7.4.3.24, with exact rank-two and rank-three matrices.
 
 [§7.4.3.26](07-chains-of-theta-lifts.md#74326-how-gaussian-elimination-produces-double-coset-representatives) proves the Borel coverage used by the geometric lemma. The two sorts put its witnesses in the required block parabolic subgroups.
+
+[§7.4.3.27](07-chains-of-theta-lifts.md#74327-why-the-same-matrix-gives-only-one-permutation) proves Borel uniqueness and the quotient bijection, with the direct call that characterizes the Whittaker Borel cell label.
