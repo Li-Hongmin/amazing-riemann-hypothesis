@@ -2654,6 +2654,12 @@ Classical inputs are the complete DVR extension and norm comparison in Andrew V.
 
 - [Open] Independent mathematical review of this increment.
 
+### Chapter 2 §2.5.2.7 — Dedekind zeta continuation
+
+- **Classical sources.** Hecke for the continuation and functional equation, Tate for the adelic zeta integral, and Dirichlet's analytic class number formula for the right-hand residue. Andrew Sutherland's MIT lecture supplies the textbook normalization and residue comparison. [Sources](sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+- **Pinned formal sources.** Levent Alpöge with Claude supplies the completed-Hecke specialization and pole removal in A2. Mathlib contributors include Xavier Roblot for the ideal series and right-hand residue theorem, David Loeffler for the archimedean Gamma factors, Yury Kudryashov for removable singularities, and David Loeffler and Stefan Kebekus for the meromorphicity interface. [Sources](sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+- **Textbook contribution.** Hongmin Li with Codex gives the conditional proof, the two exact field calculations, the omitted-limit and mismatched-normalization examples, and the explanation of why the total-function witness uses a square. [§2.5.2.7](chapters/02-functional-equations-and-primitive-characters.md#dedekind-zeta-continuation)
+
 ### Chapter 3, §3.7 · Local Fourier inversion and Plancherel
 
 Tate supplies the classical local Fourier setting. Bjorn Poonen's notes give the general Plancherel theorem and the trace-character normalization. Bernstein and Zelevinsky use additive Fourier analysis in the representation-theoretic setting taken up in Chapter 12. The A2 authors supply the scalar conductor, Haar and reflection proof bodies. Mathlib supplies finite additive character orthogonality and the separately scoped real-domain inversion and Hilbert extension. Our exposition assembles the weighted quotient matrix, its compatibility under refinement, the local density and surjectivity arguments, and two exact test cases with a Haar rescaling check. [Chapter and source map](sources/SOURCES.md#chapter-3-local-fourier-and-plancherel).

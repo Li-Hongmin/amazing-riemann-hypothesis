@@ -2735,7 +2735,7 @@ final theorem shapes against stock Mathlib in seconds [Lean, read].
 
 - [Lean, read] `UpperTheory.EveryCharacter` (`src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean:13`) and Theorem 2.6 (§2.4.2). Both concern Dirichlet $L$-functions over $\mathbb Q$ only; no declaration in nodes P1 and P3 mentions a number field other than $\mathbb Q$.
 - [Lean] Mathlib at the pinned commit `0df444a` defines `NumberField.dedekindZeta` (`Mathlib/NumberTheory/NumberField/DedekindZeta.lean:47`) as the $L$-series of the ideal-counting function. By the definition of `LSeries` (`Mathlib/NumberTheory/LSeries/Basic.lean:161–165`) its value is $0$ wherever the series does not converge absolutely, in particular throughout $0<\Re s<1$. A Lean statement "every zero of `dedekindZeta K` in the strip has real part $1/2$" would therefore be false, not a form of ERH. Any formal ERH must be stated for a continuation.
-- [Lean, read] Outside nodes P1 and P3, the archive builds such a continuation through Tate's thesis, `continuedDedekindZeta` (`src/GroundTheory/GlobalFields/TateThesis/DedekindZetaContinuation.lean:40`). It agrees with `dedekindZeta` on $\Re s>1$ (line 47) and is differentiable off $s=1$ (line 52). For quadratic fields it proves the factorization $\zeta_K=\zeta\cdot L(\cdot,\chi_K)$, on $\Re s>1$ as `dedekindZeta_eq_mul` and on $\mathbb C\setminus\{1\}$ as `continuedDedekindZeta_eq_mul` (`src/GroundTheory/GlobalFields/AnalyticClassNumber/Quadratic.lean:156,165`). We read these two proof bodies. The Artin-series input `artinL_leftRegular` (`src/GroundTheory/GlobalFields/Artin/Regular.lean:75`), previously read at statement level (R2), is followed to its proof in [§2.5.2.6](#artin-regular-dedekind-zeta). The continuation remains a named input here. Whether `src/Main.lean` reaches these files is [Open].
+- [Lean, read] Outside nodes P1 and P3, the archive builds such a continuation through Tate's thesis, `continuedDedekindZeta` (`src/GroundTheory/GlobalFields/TateThesis/DedekindZetaContinuation.lean:40`). It agrees with `dedekindZeta` on $\Re s>1$ (line 47) and is differentiable off $s=1$ (line 52). For quadratic fields it proves the factorization $\zeta_K=\zeta\cdot L(\cdot,\chi_K)$, on $\Re s>1$ as `dedekindZeta_eq_mul` and on $\mathbb C\setminus\{1\}$ as `continuedDedekindZeta_eq_mul` (`src/GroundTheory/GlobalFields/AnalyticClassNumber/Quadratic.lean:156,165`). We read these two proof bodies. The Artin-series input `artinL_leftRegular` (`src/GroundTheory/GlobalFields/Artin/Regular.lean:75`), previously read at statement level (R2), is followed to its proof in [§2.5.2.6](#artin-regular-dedekind-zeta). The continuation is proved from its analytic inputs in [§2.5.2.7](#dedekind-zeta-continuation). Whether `src/Main.lean` reaches these files is [Open].
 - [Expository] Composing the quadratic factorization with Theorem 2.6 into ERH for quadratic fields, and the general abelian argument of §2.5.2.3, are not formalized anywhere in the archive or in Mathlib. They are the classical arguments, written out below.
 - [Paper] The following are cited, not formalized here: the exact factorization with primitive characters (R. Sharifi, *Iwasawa Theory* lecture notes, Ch. 4, Proposition 4.1.21; L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Theorem 4.3), the Kronecker–Weber theorem (A. V. Sutherland, MIT 18.785 Fall 2019, Lecture 20, Theorem 20.1), Hecke's continuation of $\zeta_K$ (Neukirch, *Algebraic Number Theory*, Ch. VII), Artin's factorization and Brauer's theorem, and the Chebotarev density theorem (Sutherland, Lecture 28, Theorem 28.9). Exact locations are in the [source record](../sources/SOURCES.md#ch02-dedekind-grh-sources).
 
@@ -2903,7 +2903,89 @@ In `SeriesEuler.lean:26–50`, `artinL_one` uses the constant inertia average $1
 
 **Two boundary checks.** Dropping inertia invariants already gives a wrong answer at $2$ in $\mathbb Q(i)$. The identity lift on the entire regular space would give $(1-T)^{-2}$, while the lift $c$ would give $(1-T^2)^{-1}$. The actual prime factor is $(1-T)^{-1}$. Dropping $\Re s>1$ also changes the assertion. Mathlib's total `LSeries` is assigned $0$ when the series fails to converge absolutely. For example at $s=1/2$ for $F=\mathbb Q$, the series $\sum_{n\ge1}n^{-1/2}$ diverges and `NumberField.dedekindZeta` has value $0$ there. The archive's total `artinL` is the exponential of a total logarithmic sum and is nonzero at every input by `Complex.exp_ne_zero`. In particular, for the trivial extension of $\mathbb Q$, the two total functions differ at $1/2$. This behavior of the definitions is separate from the analytic behavior of the continued functions. [Source ledger](../sources/SOURCES.md#ch02-artin-regular-sources).
 
-**Return to §2.5.2.** The previously statement-level (R2) `artinL_leftRegular` input is now read locally (R3) at its producer. In `Quadratic.lean:156–163` it is used in reverse on $\Re s>1$ before splitting the character and invoking the one-dimensional comparison. The separate proof in `Quadratic.lean:165–181` uses agreement with the continued Dedekind zeta function and the identity theorem. `continuedDedekindZeta`, its agreement on $\Re s>1$, and its differentiability off $1$ remain named inputs here. The new local proof concerns the Euler product in the convergent half-plane. A statement about strip zeros uses a continuation and a further zero-location result, and Artin holomorphy concerns the continued factors of nontrivial irreducible representations. The regular-series identity identifies the corresponding series in the domain where their coefficients and Euler factors can be compared. [Source ledger](../sources/SOURCES.md#ch02-artin-regular-sources).
+**Return to §2.5.2.** The previously statement-level (R2) `artinL_leftRegular` input is now read locally (R3) at its producer. In `Quadratic.lean:156–163` it is used in reverse on $\Re s>1$ before splitting the character and invoking the one-dimensional comparison. The separate proof in `Quadratic.lean:165–181` uses agreement with the continued Dedekind zeta function and the identity theorem. `continuedDedekindZeta`, its agreement on $\Re s>1$, and its differentiability off $1$ are explained in [§2.5.2.7](#dedekind-zeta-continuation). The local proof here concerns the Euler product in the convergent half-plane. A statement about strip zeros uses a continuation and a further zero-location result, and Artin holomorphy concerns the continued factors of nontrivial irreducible representations. The regular-series identity identifies the corresponding series in the domain where their coefficients and Euler factors can be compared. [Source ledger](../sources/SOURCES.md#ch02-artin-regular-sources).
+
+<a id="dedekind-zeta-continuation"></a>
+
+#### 2.5.2.7 Removing the singularity at zero in Dedekind zeta
+
+The regular Artin identity in [§2.5.2.6](#artin-regular-dedekind-zeta) identifies two convergent series on $\Re s>1$. To use that identity in the quadratic factorization outside this half-plane, we need a continuation of the ideal-counting series. Tate's completed function has singularities at $0$ and $1$. Dividing out the completion introduces an inverse Gamma factor that vanishes at $0$. At $1$ the inverse factor is nonzero, so the pole survives. [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+
+**Example 1 ($\mathbb Q$).** The signature is $(1,0)$ and the absolute discriminant is $1$. On $\Re s>1$ the completed function is $C(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$. The Gamma recurrence gives
+$$
+s\pi^{-s/2}\Gamma(s/2)=2\pi^{-s/2}\Gamma(1+s/2)\longrightarrow 2.
+$$
+Thus the inverse multiplier $H$ has $H(0)=0$ and $H(s)/s\to 1/2$. At $1$ the multiplier is $\pi^{-1/2}\Gamma(1/2)=1$, so $H(1)=1$. For the class number formula, $\mathbb Z$ is a principal ideal domain, the rank-zero regulator is $1$, and the roots of unity are $\pm 1$. The real right-hand residue is $\rho_{\mathbb Q}=2/(2\sqrt{1})=1$. The complex residue of the completed function is then $1$, by the comparison proved below. Reflection $C(s)=C(1-s)$ gives $sC(s)\to-1$ at $0$. The continued uncompleted value at $0$ is $(1/2)(-1)=-1/2$, and the residue at $1$ is $1\cdot 1=1$.
+
+**Example 2 ($\mathbb Q(i)$).** The integral basis $(1,i)$ has trace-pairing matrix with diagonal $(2,-2)$ and off-diagonal entries zero. The absolute discriminant is $4$ and the signature is $(0,1)$. The archive's completion multiplier is
+$$
+4^{s/2}\,2(2\pi)^{-s}\Gamma(s)=2\pi^{-s}\Gamma(s).
+$$
+Multiplying by $s$ gives $2\pi^{-s}\Gamma(1+s)\to 2$. Hence $H(0)=0$ and $H(s)/s\to 1/2$. At $1$ the multiplier is $2/\pi$, so $H(1)=\pi/2$. The Gaussian integers are norm-Euclidean by rounding the two coordinates of a quotient to nearest integers, with squared error at most $1/2$. Thus the class number is $1$. The four norm-one units are $1,-1,i,-i$, and the rank-zero regulator is $1$. The classical residue input is
+$$
+\rho_{\mathbb Q(i)}=\frac{2\pi}{4\sqrt{4}}=\frac{\pi}{4}.
+$$
+The completed residue is $(2/\pi)(\pi/4)=1/2$. Reflection gives $sC(s)\to-1/2$ at $0$, so the continued uncompleted value at $0$ is $(1/2)(-1/2)=-1/4$. The residue at $1$ is $(\pi/2)(1/2)=\pi/4$. In both examples the class number formula supplies the real right-hand limit. The completed residue and the value at $0$ follow from comparison and cancellation. [Sutherland, Fall 2021, Lecture 19, Theorem 19.12 and Remark 19.13, pp. 9–10](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_full_lec.pdf#page=198)
+
+**Definitions and analytic inputs.** Fix a number field $K$. Let $D=|\operatorname{disc}K|$, let $(r_1,r_2)$ be its signature, and put
+$$
+\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s),\qquad
+G(s)=\Gamma_{\mathbb R}(s)^{r_1}\Gamma_{\mathbb C}(s)^{r_2}.
+$$
+Complex places are counted once per conjugate pair. Use the real logarithm of the positive number $D$ for $D^{s/2}=\exp((s/2)\log D)$. Set $H(s)=D^{-s/2}G(s)^{-1}$, with the entire reciprocal value at Gamma poles. On $\Re s>1$ let $Z_K(s)$ be the sum of $N(\mathfrak a)^{-s}$ over nonzero integral ideals $\mathfrak a$. A2 specializes the completed Hecke function to the trivial character of this same field. Its conductor is the unit ideal of norm $1$, and both archimedean parameters are zero. Consequently the discriminant times conductor norm is $D$ and the archimedean factor is $G$. Write $C$ for `completedDedekindZeta` and $N=HC$ for `normalizedDedekindZeta`. In $C$, the multiplier $\pi^{-r_2}D^{s/2}$ is applied to the Tate integral on the trivial character's test function. The convergent integral has local factors whose product cancels this $\pi^{-r_2}$ in the half-plane formula below. [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+
+1. **Tate completion.** $C$ is holomorphic off $0$ and $1$, and $C(s)=D^{s/2}G(s)Z_K(s)$ on $\Re s>1$. The trivial character's root number $W$ satisfies $W^2=1$ and $C(s)=W C(1-s)$ off $0$ and $1$.
+2. **Tate limit at zero.** Through the punctured complex plane at $0$, $sC(s)\to -V\pi^{-r_2}$, where $V>0$ is the real total mass of the norm-one idele class measure in the archive's normalization.
+3. **Right-hand class number limit.** For real $x>1$ tending to $1$,
+   $$
+   (x-1)Z_K(x)\longrightarrow
+   \rho_K=\frac{2^{r_1}(2\pi)^{r_2}h_K R_K}{w_K\sqrt D}>0,
+   $$
+   where $h_K$, $R_K$, and $w_K$ are the class number, regulator, and number of roots of unity. The rank-zero regulator is $1$.
+
+The completed-Hecke wrappers use `tateZeta_eq_globalZeta` and `globalZeta_testFunction` in the half-plane, `differentiableAt_tateZeta` off the poles, `tateZeta_eq_tateZeta_one_sub` and the Fourier test-function comparison for reflection, and `tendsto_mul_tateZeta_neg` at zero. The deeper Poisson and integral arguments enter as named inputs. For the third input, pinned Mathlib proves the real limit for the ideal-counting series in `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`. That limit identifies the value of an existing complex limit. The completed-function calculation establishes its existence here. [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+
+**Lemma (inverse factor and matched limits).** The function $H$ is entire, $H(0)=0$, and $H'(0)=1/2$ if $r_1+r_2=1$ and $0$ if $r_1+r_2>1$. Also $H(1)=D^{-1/2}\pi^{r_2}$. Under the three inputs, $W=1$, $V=\sqrt D\,\rho_K$, and the punctured limits are
+$$
+\lim_{s\to 0,\ s\ne 0}sC(s)=-\sqrt D\,\rho_K\pi^{-r_2},
+\qquad
+\lim_{s\to 1,\ s\ne 1}(s-1)N(s)=\rho_K .
+$$
+
+*Proof.* The reciprocal Gamma function is entire. Near zero, $\Gamma(z)^{-1}=z/\Gamma(1+z)$, so both inverse place factors are $s/2+O(s^2)$. The discriminant factor is entire and nonvanishing, and has value $1$ at zero. Thus $H$ has leading term $2^{-(r_1+r_2)}s^{r_1+r_2}$. Every number field has an infinite place, so $r_1+r_2\geq 1$. The archive uses total Gamma functions with value zero at their poles and total inversion with $0^{-1}=0$. Its `discr_cpow_mul_gamma_inv_zero` obtains $H(0)=0$ from one vanishing place factor via `gammaFactor_neg_of_forall`. Differentiability of the reciprocal product is supplied separately. At $1$ the two Gamma factors are $1$ and $1/\pi$, giving the stated $H(1)$. [DLMF Gamma function](https://dlmf.nist.gov/5.2#i) · [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+
+For $s$ near $1$ with $s\ne 1$, also take $s\ne 0$. The substitution $t=1-s$ takes this punctured neighborhood to one of $0$, and
+$$
+(s-1)C(s)=-W\,tC(t)\longrightarrow WV\pi^{-r_2}.
+$$
+Multiplying by $H(s)\to H(1)$ gives the complex limit $D^{-1/2}WV$ of $(s-1)N(s)$. On $\Re s>1$, the completion formula gives $N(s)=Z_K(s)$ because the factors being divided out are nonzero there. Restrict the complex limit to the real ray $x>1$. Uniqueness of limits gives $D^{-1/2}WV=\rho_K$. Positivity of $V,D,\rho_K$ and $W^2=1$ give $W=1$ and $V=\sqrt D\,\rho_K$. Substitute this mass into the original Tate limit at zero. The source follows this order in `DedekindContinuation.lean:56–89,107–168,185–190` and compares the restricted limit again at the final $s=1$ call site. [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+
+**Theorem (Dedekind zeta continuation with the matched normalization).** Under the three inputs there is a unique holomorphic $F$ on $\mathbb C\setminus\lbrace 1\rbrace$ agreeing with $Z_K$ at every point of $\Re s>1$. It is meromorphic on $\mathbb C$ with exactly one pole, a simple pole at $1$ of residue $\rho_K$. For $s\ne 0,1$ it equals $N(s)$, and
+$$
+F(0)=-H'(0)\sqrt D\,\rho_K\pi^{-r_2}.
+$$
+The restriction of A2's `continuedDedekindZeta K` to $\mathbb C\setminus\lbrace 1\rbrace$ gives this $F$.
+
+*Proof.* On $s\ne 0,1$, $N$ is a product of holomorphic functions. Since $H(0)=0$, the difference quotient at zero is $H(s)/s$. For sufficiently small nonzero $s$ we can therefore write
+$$
+N(s)=\frac{H(s)}{s}\,\bigl(sC(s)\bigr)\longrightarrow
+-H'(0)\sqrt D\,\rho_K\pi^{-r_2}.
+$$
+The slope factor records the zero that cancels the pole. The limit runs through every complex direction, with zero excluded both for division and to ignore the provisional value $N(0)$. Lean writes `𝓝[≠] 0` for the neighborhood filter restricted to the complement of the singleton.
+
+In `DedekindZetaContinuation.lean:23–38` the derivative theorem supplies the slope limit. Multiplication of limits and equality on the punctured filter give the displayed result. At lines 40–45, `limUnder` selects the limit and `Function.update` assigns it at $0$, leaving the other values equal to $N$. The punctured limit makes the update continuous at $0$. Apply the removable singularity theorem on a disk about $0$ disjoint from $1$, since the updated function is holomorphic on that punctured disk. This is the use of `Complex.differentiableOn_compl_singleton_and_continuousAt_iff` at lines 52–62. Continuity forces the value of any holomorphic extension across the puncture. The update is outside $\Re s>1$, so $F=Z_K$ there. The identity theorem on $\mathbb C\setminus\lbrace 1\rbrace$ gives uniqueness among all holomorphic continuations from the half-plane. [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+
+Near $1$ the update at $0$ is irrelevant, and the lemma gives $(s-1)F(s)\to\rho_K$ through a punctured disk. Let $B$ equal $(s-1)F(s)$ off $1$ and set $B(1)=\rho_K$. The same removable singularity theorem makes $B$ entire. Since $B(1)>0$, $B(s)/(s-1)$ has a simple pole with Laurent principal part $\rho_K/(s-1)$.
+
+Lean also has a total value `continuedDedekindZeta K 1`. Multiplication of that total function by $s-1$ gives zero at $1$, while the holomorphic repair $B$ takes the nonzero value $\rho_K$. Accordingly lines 82–91 prove differentiability of a second `Function.update`, this time of the product at $1$. For `MeromorphicOn` at lines 93–107 the source uses exponent $2$. The function $(s-1)B(s)$ is analytic and equals $(s-1)^2$ times the total function throughout a neighborhood of $1$, including at $1$ where both products vanish. This is a witness that clears a pole in the total-function representation. The Laurent expansion on the punctured disk gives the actual order $1$. At every other point holomorphy gives meromorphicity. [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
+
+**Two checks on the hypotheses.**
+
+- A zero of the inverse factor and punctured holomorphy alone allow a pole to remain. On a punctured disk take $H(s)=s$ and $C(s)=1/s^2$. Then $N(s)=1/s$, and no value at zero repairs it. Here $sC(s)$ has no finite limit. A real right-hand limit alone also gives no complex limit at $1$. The function $1+\exp(-1/(s-1))$ tends to $1$ from the right along the real line and is unbounded from the left.
+- Keep the completion of $\mathbb Q(i)$ fixed and use $\Gamma_{\mathbb C}(s)/2$ in the denominator of the inverse factor. Then $H$ doubles, so the puncture can still be filled. On $\Re s>1$ the result is $2Z_K(s)$, with a discrepancy at $s=2$ where the ideal series is positive. Its residue at $1$ is $\pi/2$, so the two products even have different right-hand residues. A simultaneous rescaling of the completion and its inverse factor would preserve the product.
+
+**Return to the regular Artin identity.** Use this continuation for the top field of the extension in [§2.5.2.6](#artin-regular-dedekind-zeta). The existing quadratic proof at `AnalyticClassNumber/Quadratic.lean:156–163` supplies the half-plane equality. At lines 165–181 it uses `continuedDedekindZeta_eq` and `differentiableOn_continuedDedekindZeta` to identify this same function with the quadratic product by the identity theorem. The class number consumer at lines 183–192 then compares the residue with the Dirichlet value at $1$. The local construction and indicated calls were read in fixed A2 [Lean, read]. Main reachability, transitive proof review, independent audit of this subsection, and kernel replay remain [Open]. General Artin holomorphy and non-abelian GRH are separate questions. [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
 
 ### 2.5.3 Masullo's counterpart
 

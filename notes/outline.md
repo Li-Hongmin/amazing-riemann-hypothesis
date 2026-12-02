@@ -840,6 +840,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 **Chapter 2, [§2.5.2.6](../chapters/02-functional-equations-and-primitive-characters.md#artin-regular-dedekind-zeta).** Frobenius cycles on inertia orbits give the regular and fixed-field permutation Euler factors on $\Re s>1$. The regular identity feeds the already-read quadratic factorization.
 
 
+**Chapter 2, [§2.5.2.7](../chapters/02-functional-equations-and-primitive-characters.md#dedekind-zeta-continuation).** Match the Tate completion and its inverse Gamma normalization, fill the puncture at zero, and identify the simple pole at one. The calculations over the rationals and Gaussian rationals prepare the continuation used in the quadratic factorization.
+
 ### Chapter 3 reader's reference
 
 [§3.7](../chapters/03-landau-window-criterion.md#local-fourier-plancherel) develops finite-quotient Fourier inversion, compatibility of levels, and local additive Plancherel for the Chapter 12 reader.
