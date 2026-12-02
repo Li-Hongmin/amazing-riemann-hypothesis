@@ -3667,9 +3667,148 @@ Even the order of the filtration can fail under equality of total spans alone. K
 | The resulting $1\le j$ | `normal_form_of_identity_cell` puts it into the implication $u=u'\Rightarrow1\le j$ in `NF`. This theorem's input predicate is relevance, zero defect and **nonidentity**, regardless of the theorem's name. `rank_index_bounds` and `JPosC_holds` also pass the positive bound onward. |
 | `NF X t` for a same-word term | `amplitude_scalar_on_diagonal` passes it to the last clause of `AmpOK` with the same nonidentity predicate. That clause makes $\delta x-x$ lie in the primed isotropic span on $V_0^\perp$. Along with the frame identifications, comparison isometry, covariance and irreducibility supplied by `AmpOK`, this lets `tj_Jt_diag` set the quotient twist to the identity and apply Schur's lemma to $J_t$. |
 
-**Arithmetic boundary.** In `cIdFlag_of_steps`, the two flags have the same parameter $T_u\ne0$. The `IdScal` input uses the stage and full-span equalities, relevance and the trace identity to obtain a scalar of norm one and lower-triangular differences, including the terminal one. This is a fresh existential scalar in the proof. The two consumers reach this step with stage and full-span equalities. The `IdUnit` input uses the conjugation compatibility, the right terminal vector in the lattice, and the fixed flag's integrality test on scalar multiples of its terminal vector in `Lsub Λ F`, the perpendicular lattice enlarged by the isotropic field span inside $X^\perp$. With the norm and terminal congruences and $X'=X$, it supplies an integral representative $o$ and $o^N=1$ for $N>0$. The congruence step uses unimodularity, lattice membership of the left terminal vector, admissibility at $g_0g_1$, and the integral terminal congruence. At each prime over $g_i$ the product lies in the prime ideal, whereas $T_u$ does not, by primality and $T_u\ne g_i$. Take primes above both distinct rational primes $g_0,g_1$. The two congruences $o\equiv1$ and the root-of-unity input give $o=1$. Finally, fixedness, lift and fixed-convolution data let `id_lift` use the unitriangular differences to supply a lattice unipotent matching the prefix frame. Its action changes the terminal vector by an element of $X$, so the remaining terminal discrepancy lies in $X$. The identity predicate is asserted with this unipotent witness, and in the representative-level test with the chosen representative as well. [Pinned arithmetic interfaces and call sites](../sources/SOURCES.md#chapter-9-the-zero-index-normal-form)
+**Arithmetic boundary.** The proofs of the first three arithmetic producers below are given in [§9.4.42](#9442-how-the-same-flag-scalar-becomes-a-root-of-unity). In `cIdFlag_of_steps`, the two flags have the same parameter $T_u\ne0$. The `IdScal` input uses the stage and full-span equalities, relevance and the trace identity to obtain a scalar of norm one and lower-triangular differences, including the terminal one. This is a fresh existential scalar in the proof. The two consumers reach this step with stage and full-span equalities. The `IdUnit` input uses the conjugation compatibility, the right terminal vector in the lattice, and the fixed flag's integrality test on scalar multiples of its terminal vector in `Lsub Λ F`, the perpendicular lattice enlarged by the isotropic field span inside $X^\perp$. With the norm and terminal congruences and $X'=X$, it supplies an integral representative $o$ and $o^N=1$ for $N>0$. The congruence step uses unimodularity, lattice membership of the left terminal vector, admissibility at $g_0g_1$, and the integral terminal congruence. At each prime over $g_i$ the product lies in the prime ideal, whereas $T_u$ does not, by primality and $T_u\ne g_i$. Take primes above both distinct rational primes $g_0,g_1$. The two congruences $o\equiv1$ and the root-of-unity input give $o=1$. Finally, fixedness, lift and fixed-convolution data let `id_lift` use the unitriangular differences to supply a lattice unipotent matching the prefix frame. Its action changes the terminal vector by an element of $X$, so the remaining terminal discrepancy lies in $X$. The identity predicate is asserted with this unipotent witness, and in the representative-level test with the chosen representative as well. [Pinned arithmetic interfaces and call sites](../sources/SOURCES.md#chapter-9-the-zero-index-normal-form)
 
-**Reading boundary.** The proof of `normalFormZero` and the two direct consumers are [Lean, read] at author-level local R3. The arithmetic proof below the named `IdScal`, `IdUnit`, congruence, prime, root and lift producers and the entrance supplies `p_starConj`, `p_posX` and `tie_Tu_pos` retain their named interfaces here. The existence dispatch and A/B/C production are covered by the preceding subsections within their recorded review scopes. Upstream supplies for `AmpOK`, `AmpF` and `ATie`, independent review of this new reading, and fixed-version Lean replay and fresh axiom output are [Open]. [Source ledger](../sources/SOURCES.md#chapter-9-the-zero-index-normal-form)
+**Reading boundary.** The proof of `normalFormZero` and the two direct consumers are [Lean, read] at author-level local R3. The scalar, torsion and one-prime congruence proofs are read in [§9.4.42](#9442-how-the-same-flag-scalar-becomes-a-root-of-unity). The prime-existence, two-prime and lift producers enter at their interfaces, as do the entrance supplies `p_posX` and `tie_Tu_pos`. The existence dispatch and A/B/C production are covered by the preceding subsections within their recorded review scopes. Upstream supplies for `AmpOK`, `AmpF` and `ATie`, independent review of this new reading, and fixed-version Lean replay and fresh axiom output are [Open]. [Source ledger](../sources/SOURCES.md#chapter-9-the-zero-index-normal-form)
+
+### 9.4.42 How the same-flag scalar becomes a root of unity
+
+Two adapted frames can have identical flag subspaces while their vectors differ by a phase. The relevant trace character tests adjacent levels, so it can compare the ratios of successive diagonal coefficients. The terminal norm then controls the common coefficient at infinity. Lattice primitivity turns that coefficient into an algebraic integer, and a separate test on the last admissible column detects its residue at a specified prime. These steps explain the arithmetic handoff in [§9.4.41](#9441-the-identity-parameters-of-a-repeated-flag).
+
+#### A Gaussian example
+
+Use $E=\mathbb Q(i)$, $K=\mathbb Q$, $O=\mathbb Z[i]$, and complex conjugation as the involution. In the ordered basis $(p,d,q)$ take the Hermitian matrix
+$$
+J=\begin{pmatrix}0&1&0\\1&0&0\\0&0&-1\end{pmatrix},
+\qquad H(u,v)=\bar u^{\,t}Jv .
+$$
+The two embeddings send $i$ to $\pm i$, so both respect conjugation. The matrix of multiplication by $a+bi$ in $(1,i)$ has trace $2a$, equal to $(a+bi)+(a-bi)$. The lattice $\Lambda=Op+Od+Oq$ is self-dual, since testing a vector $(x,y,w)$ against $p,d,q$ yields $y,x,-w$. Take the frames $(p,q)$ and $(-p,-q+2p)$ with $z=q$, $z'=-q+2p$ and $T=1$. Their prefix is $X=Ep$, their full span is $Ep+Eq$, their terminal norms are both $-1$, and both terminals are orthogonal to $p$.
+
+Every common lowering operator has $Yp=0$ and $Yq=A p$. Thus $Yz'=-A p=A(-p)$ and the two adjacent coefficients are both $A$. The geometric scalar is $c=-1$, with differences $0$ and $2p$ on the prefix and terminal. One trace probe is $Y_{p,-q}$, defined below, which sends $q$ to $p$ and gives the ratio $(-1)/(-1)=1$ in the adjacent test.
+
+Here $X^\perp=Ep\oplus Eq$, so the enlarged lattice used for primitivity is $Ep\oplus Oq$. Its intersection with $Eq$ is $Oq$, giving the required integrality test. The integer representative is $o=-1$, with $o^2=1$. Use $g=2$, the ideal $\mathfrak p=(1+i)$ with residue field $\mathbb F_2$, and $\xi=\begin{pmatrix}1&2\\0&1\end{pmatrix}$. The column differences are $-2p,-2q$, already in $2\Lambda$, so all local admissibility tests hold with multiplier $s=1$. The last difference pairs with $q$ to give $2=-(o-1)T$. Since $2=-i(1+i)^2$ and $T=1$, the congruence is $o-1=-2\in\mathfrak p$. This example has $o\ne1$ even with both the root-of-unity and one-prime conclusions.
+
+#### Definitions and conditional statement
+
+Let $E$ be a number field with involution $x\mapsto\bar x$, and let $K$ be a field over which $E$ is an algebra. In the geometry use a finite-dimensional $E$-space $V$ with nondegenerate Hermitian form $H$, conjugate linear in its first slot. This is the convention of A2's `HSpace.hT` and `FlagG`, after the slot conversion in §9.4.41. Put $X_j=\langle e_0,\ldots,e_{j-1}\rangle_E$ for $j\le r$, with $X_j=X_r$ thereafter, $X=X_r$, and $X^+=X+Ez$. Write $f_j=e_j$ for $j<r$ and $f_r=z$. A frame has an independent totally isotropic prefix and $z\perp X$ with $H(z,z)=-T$. Use primes to denote the corresponding objects of the second frame with the same $T$.
+
+The lowering space $\mathfrak n_F$ consists of skew-adjoint $E$-linear operators $Y$ with $Y X_a\subset X_{a-1}$ for $1\le a\le r$, and $Y X^\perp\subset X$, where $X^\perp=\{v:H(X,v)=0\}$. For such $Y$, let $\ell_F(Y)$ be the sum, over $0\le i<r$, of the $e_i$-coordinate of $Y f_{i+1}$. In particular, the last summand uses $Yz$. The predicate `Relevant` requires
+$$
+\operatorname{Tr}_{E/K}\ell_F(Y)=\operatorname{Tr}_{E/K}\ell_{F'}(Y)
+\quad\text{for every }Y\in\mathfrak n_F\cap\mathfrak n_{F'}.
+$$
+
+For the arithmetic let $O=\mathcal O_E$ and $\Lambda$ be an $O$-lattice. In A2 an `LFlag` wraps `FlagG` with a representative coordinate; the frame map uses the underlying `FlagG`, and `IsLift` supplies terminal membership in $\Lambda$ along with equality of the representative coordinate to the terminal. The module `Lsub` is
+$$
+L=\big((\Lambda\cap X^\perp)+X\big)\cap X^\perp ,
+$$
+where the field subspaces are viewed as $O$-modules. The fixed flag's terminal integrality test is $d z\in L\Rightarrow d\in O$ for every $d\in E$.
+
+For a natural number $g$, admissibility means that one upper unitriangular matrix $\xi=(\xi_{ab})$ over $O$ works for all columns and all height-one primes $\mathfrak p$ of $O$ containing $g$. In each column $b$ there must exist an $s\in O\setminus\mathfrak p$, allowed to depend on $b$ and $\mathfrak p$, such that
+$$
+s\left(f'_b-\sum_{a=0}^r \xi_{ab} f_a\right)\in g\Lambda.
+$$
+This spells out `IsAdmissible`, `AdmWit` and `ModG`. The Hermitian dual is $\Lambda^\#=\{y:H(\Lambda,y)\subset O\}$.
+
+**Conditional theorem (common scalar, torsion and reduction).** Suppose $T\ne0$, $X'_j=X_j$ for every $j$, $X^{\prime+}=X^+$, and the two frames are relevant. Assume
+$$
+\operatorname{Tr}_{E/K}(x)=x+\bar x\quad (x\in E),
+$$
+where the trace value is mapped back into $E$. Then there is a unique $c\in E$ with
+$$
+c\bar c=1,\qquad e'_i-ce_i\in X_i\ (0\le i<r),\qquad z'-cz\in X .
+$$
+If in addition every complex embedding respects the involution, $z'\in\Lambda$, and the terminal integrality test holds, then there is a unique $o\in O$ mapping to $c$ and there exists $N>0$ with $o^N=1$. Finally, if $T$ is the image of a natural number, $\Lambda^\#=\Lambda$, $z\in\Lambda$, and the frames are admissible at $g$, then for every height-one prime $\mathfrak p$ of $O$ with $g\in\mathfrak p$ and $T\notin\mathfrak p$, that same $o$ satisfies $o-1\in\mathfrak p$. The reduction assertion in isolation uses only the integral terminal congruence $z'-oz\in X$ and these last lattice and prime hypotheses.
+
+#### From adjacent coefficients to the common scalar
+
+**Lemma (one adjacent test).** For each $0\le j\le r$ choose $c_j$ with $f'_j-c_j f_j\in X_j$. Then $c_{i+1}=c_i$ for every $i<r$.
+
+**Proof.** For $j<r$, the equality of stage $j+1$ gives $f'_j\in X_j+E e_j$. For $j=r$ use equality of the full spans to write $z'\in X+Ez$. These choices are possible because the earlier part and the next vector generate the indicated stage. Independence implies $c_i\ne0$ for $i<r$, as $e'_i$ is outside its own previous stage. The next vector $f_{i+1}$ lies outside $X_{i+1}$ by independence in a prefix step, and by $H(z,z)=-T\ne0$ in the terminal step.
+
+Fix $i$ and choose $v$ with $H(v,X_{i+1})=0$. Define the linear operator
+$$
+Y_{e_i,v}(y)=H(v,y)e_i-H(e_i,y)v.
+$$
+Hermitian symmetry cancels the four terms of $H(Y_{e_i,v}x,y)+H(x,Y_{e_i,v}y)$ in pairs. On $X^\perp$ its second term vanishes and its image is in $Ee_i$. On $X_a$ for $a\le i+1$ it is zero. For $i+1<a\le r$ its image belongs to $Ee_i\subset X_{a-1}$. Thus it lies in both lowering spaces, which use the same stages and perpendicular.
+
+Write $\kappa=H(v,f_{i+1})$. In $\ell_F(Y_{e_i,v})$, all summands earlier than $i$ vanish because their input vectors are in $X_{i+1}$. In each later summand, the image lies in $Ee_i$ and has zero coefficient on the later basis vector. The single surviving coordinate is $\kappa$. On the primed side, $e_i=c_i^{-1} e'_i$ modulo $X_i$, and $H(v,f'_{i+1})=c_{i+1}\kappa$ because the error term is in $X_{i+1}$. Earlier terms vanish by the common stages, and later terms have image in $X_{i+1}$ and therefore zero later coordinate. The two sums are $\kappa$ and $\rho\kappa$, where $\rho=c_{i+1}/c_i$.
+
+The parameter $\kappa$ ranges over all of $E$. Indeed, the perpendicular to $X_{i+1}$ has larger dimension than the perpendicular to $X_{i+1}+E f_{i+1}$. This follows from nondegeneracy and $\dim U^\perp=\dim V-\dim U$. Take $v_0$ in the larger perpendicular but outside the smaller, and for prescribed $\kappa$ scale $v_0$ by $\overline{\kappa/H(v_0,f_{i+1})}$. Relevance and the trace identity now give
+$$
+\kappa+\bar\kappa=\rho\kappa+\overline{\rho\kappa}\quad\text{for all }\kappa\in E .
+$$
+With $\kappa=\overline{1-\rho}$ this says that $2(1-\rho)\overline{1-\rho}=0$. The field has characteristic zero and conjugation is an involution, so $\rho=1$. This proves the lemma. $\square$
+
+**Proof of the geometric conclusion.** All $c_j$ equal the terminal coefficient $c_r$. At $r=0$ there are no adjacent tests and the only coefficient is already the terminal one. Write $z'=cz+x$ with $x\in X$. Both cross terms and $H(x,x)$ vanish by terminal orthogonality and total isotropy. Hence $-T=H(z',z')=-\bar c cT$ and $T\ne0$ gives $c\bar c=1$. The terminal congruence uniquely determines $c$: the difference of any two choices times $z$ lies in $X$. Pairing with $z$ forces the difference to vanish.
+
+In A2, `scal_Xa_succ` uses span induction and `scal_e_notMem` uses the coefficient $1$ of $e_i$ on itself. `scal_xv_skew`, `scal_xv_val` and `scal_mem_LieN` construct the probe and put it in the common test space. `scal_ell` kills the early and late summands, and `scal_exists_v` uses the two opposite dimension bounds on perpendiculars. `scal_alg` performs the last trace calculation, `scal_step` obtains the adjacent equality, and `id_scal` uses finite induction and terminal norm cancellation. For the term consumers, `tie_trace` supplies the trace identity via the two automorphisms of the quadratic CM extension, the identity and star.
+
+#### From the terminal line to a root of unity
+
+**Proof of the integral and torsion conclusions.** Both terminals lie in $X^\perp$ by their frame orthogonality and the common prefix $X'=X$. The equation $cz=z'-(z'-cz)$ puts $cz$ in $(\Lambda\cap X^\perp)+X$ because $z'\in\Lambda$ and the terminal error lies in $X$. It also lies in $X^\perp$, so $cz\in L$. The terminal integrality test gives $o\in O$ mapping to $c$, unique by injectivity.
+
+For every embedding $\sigma:E\hookrightarrow\mathbb C$,
+$$
+|\sigma(o)|^2=|\sigma(c)|^2
+=\sigma(\bar c)\sigma(c)=\sigma(\bar c c)=1.
+$$
+The norm is nonnegative, hence $|\sigma(o)|=1$. Kronecker's theorem for an algebraic integer with all conjugates of modulus one gives a positive power of $c$ equal to $1$ in $E$. One can see the finiteness behind this theorem by considering $\prod_{\sigma}(U-\sigma(c)^m)$ for positive integers $m$. These polynomials are monic of fixed degree, with rational algebraic-integer coefficients and bounded elementary symmetric coefficients. They range over a finite set of integer polynomials. The powers $c^m$, viewed in one fixed complex embedding, lie among finitely many roots, so two powers agree. Since $c\bar c=1$, cancellation gives a positive power equal to $1$.
+
+The actual library call is `NumberField.Embeddings.pow_eq_one_of_norm_eq_one`, applied to the image of this very $o$ with its integrality proof and the norm identities. Injectivity descends the equality to $o^N=1$ in $O$. In particular $o$ is a unit with inverse $o^{N-1}$ and $c^{-1}=\bar c$. The archive passes the integer $o$ and its positive exponent onward. The unit and the coefficient on every level refer to the same field scalar. $\square$
+
+#### The last column at a specified prime
+
+**Proof of the reduction conclusion.** Fix a height-one prime $\mathfrak p$ containing $g$. The last column of $\xi$ has terminal coefficient $1$, so its error vector is
+$$
+D=z'-z-\sum_{a<r}\xi_{ar} e_a .
+$$
+The primed terminal is $oz$ modulo $X$. Pairing in the second slot with $z$ fixed in the first slot kills the prefix and yields
+$$
+H(z,z')=-oT,\qquad H\left(z,z+\sum_{a<r}\xi_{ar}e_a\right)=-T,\qquad H(z,D)=-(o-1)T .
+$$
+Admissibility at $\mathfrak p$ gives $s\notin\mathfrak p$ and $sD=g\lambda$ with $\lambda\in\Lambda$. Self-duality and $z\in\Lambda$ give $a=H(z,\lambda)\in O$. Linearity in the second slot gives
+$$
+s(o-1)T=-g a\in\mathfrak p.
+$$
+This equality holds in $O$ by injectivity into $E$. Primality and $s,T\notin\mathfrak p$ imply $o-1\in\mathfrak p$. Equivalently $T$ is a unit in the local ring $O_{\mathfrak p}$, and its residue is cancellable. The proof uses the integral pairing consequence of self-duality and only the last admissible column. It applies even when the other arithmetic conclusion $o^N=1$ is unavailable. $\square$
+
+#### An Eisenstein example and premise comparisons
+
+Use $E=\mathbb Q(\omega)$ with $\omega^2+\omega+1=0$, $K=\mathbb Q$ and $O=\mathbb Z[\omega]$. Its two embeddings exchange $\omega$ and $\bar\omega=\omega^2$. Multiplication by $a+b\omega$ has matrix $\begin{pmatrix}a&-b\\b&a-b\end{pmatrix}$ in $(1,\omega)$ and trace $2a-b$. In the ordered basis $(p_0,d_0,p_1,d_1,q,h)$ take two hyperbolic blocks $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ followed by diagonal entries $-1,1$. The full $O$-span $\Lambda$ is self-dual: basis pairings exchange the two coordinates in each hyperbolic block, negate the $q$-coordinate and preserve the $h$-coordinate.
+
+Put $z=(1-\omega)q+h$ and use
+$$
+F=(p_0,p_1,z),\qquad F'=(p_0,p_1+\omega p_0,z+4p_0+2p_1).
+$$
+The common stages are $0,Ep_0,X=Ep_0+Ep_1$, and the common full span is $X+Ez$. The prefixes are independent and isotropic, the terminals perpendicular to $X$, and both norms are $-3+1=-2$. The three diagonal coefficients are $1,1,1$. To check relevance for every common lowering operator, write $Yp_0=0$, $Yp_1=A p_0$ and $Yz=B p_0+C p_1$. The primed adjacent coefficients are $A$ on $p_0$ and $C$ on $p_1+\omega p_0$, since $Y(z+4p_0+2p_1)=(B+2A)p_0+C p_1$. The two sums equal $A+C$. The adjacent probes can take $v=d_1$ for $i=0$ and $v=h$ for $i=1$, giving next-vector pairings $1,1$ and the required earlier zeros.
+
+Here $X^\perp=X\oplus Eq\oplus Eh$ and $L=X\oplus Oq\oplus Oh$. If $d z\in L$ then its $h$-coordinate $d$ lies in $O$. Thus $o=1$ with $N=1$. Use $g=3$ and $\mathfrak p=(1-\omega)$ with residue field $\mathbb F_3$, where $\omega$ reduces to $1$ and $T=2$ has nonzero residue. The unitriangular matrix
+$$
+\xi=\begin{pmatrix}1&\omega&1\\0&1&2\\0&0&1\end{pmatrix}
+$$
+gives column differences $0,0,3p_0$. They lie in $3\Lambda$ with $s=1$ at every prime containing $3$. The terminal error is nonzero but pairs with $z$ to give $0=-(o-1)T$. In both examples one may take the auxiliary coordinates of the `LFlag`s equal to their respective terminals.
+
+**With the terminal integrality test removed.** In the Gaussian space and self-dual lattice above, replace the two frames by $(5p,5q)$ and $((3+4i)p,(3+4i)q)$. Now $T=25$, the stages agree, and both flags are relevant because both columns scale by $c=(3+4i)/5$. More explicitly, common $Y$ gives $Y(5q)=A(5p)$, hence $Y((3+4i)q)=A((3+4i)p)$. Both terminal vectors are integral and $c\bar c=1$, but $cz=(3+4i)q\in L$ with $c\notin O$. Its rational trace is $6/5$, whereas an algebraic integer has integral rational trace. It cannot be a root of unity. At $g=2$ the identity matrix witnesses admissibility, as the differences $(-2+4i)p,(-2+4i)q$ lie in $2\Lambda$ and $T$ is outside $(1+i)$.
+
+**With $T$ in the specified prime.** For the isolated reduction assertion, take Gaussian frames $(3p,3q)$ and $(3ip,3iq)$, $g=3$ and $\mathfrak p=(3)$. This is prime since $U^2+1$ is irreducible over $\mathbb F_3$. Common scaling gives relevance by the same adjacent calculation. The field scalar is $i$ and has integer representative $o=i$ with $o^4=1$. The terminals are in the self-dual lattice, the terminal error $z'-iz$ is zero, and the identity matrix gives admissible differences $3(i-1)p,3(i-1)q$. Now $T=9\in\mathfrak p$, and $s(o-1)T=9(i-1)\in\mathfrak p$ with $s=1$, whereas $i-1\notin\mathfrak p$. This comparison concerns `ScalarCongruentOne`, which takes $o$ as input. The separate terminal integrality test of `ScalarRootOfUnity` also fails for $z=3q$, since $(1/3)z=q$ lies in $L$. The two examples and comparisons are local frame and lattice models of the scalar statements.
+
+#### The two consumers and the limits of the reading
+
+The consumers from §9.4.41 pass equal stages and equal full spans with relevance. The normal-form coefficient served to pass from a terminal relation to full-span equality. In the actual calls a fresh existential witness from `id_scal` supplies $c$, and the equality $o\mapsto c$ from `id_unit` rewrites its terminal congruence for `id_cong`. The repeated-record parameters $(j,c)=(0,1)$ in §9.4.41 belong to the earlier specialization.
+
+| Field | Origin in the two arithmetic calls |
+|---|---|
+| $T_u\ne0$, trace, stages, full span, relevance | `UnitriangularFrameLift.lean:63–66` uses `tie_Tu_pos`, `tie_trace` and `(X.rel_iff t).1`. `IsIdentityOfEqualFlags.lean:20–69` obtains the same inputs for the chosen representative. |
+| $c$, $c\bar c=1$, all prefix differences and terminal difference | `IdScal.lean:208–266`, output of `EqualFlagsScalar`. The common prefix follows by taking stage $r$. |
+| $o$ mapping to $c$, $N>0$, $o^N=1$ | `IdUnit.lean:9–39`, output of `ScalarRootOfUnity`. The term pair supplies conjugation compatibility via `p_starConj`, primed lattice membership via the first lift projection, and terminal integrality via the last fixed-convolution projection. |
+| $o-1\in\mathfrak p$ for the same $o$ | `IdUnit.lean:41–93`, output of `ScalarCongruentOne`. The term pair supplies the fixed lattice's unimodularity and left lift membership, admissibility of that pair at $g_0g_1$, and the terminal difference rewritten with $o\mapsto c$. |
+
+At a prime above $g_i$, the product $g_0g_1$ belongs to the ideal. The coprimality exclusion for $T_u$ is paid by the primality of $g_i,T_u$ and the hypothesis $T_u\ne g_i$, through `id_coprime_notMem`. The two-prime identity and the subsequent lattice unipotent are the named interfaces `IdRoot.lean:14,45` (`id_root`, `id_over`) and `IdLift.lean:249` (`id_lift`). The consumer still needs its original two distinct rational primes, primes above them, and the fixed, lift and fixed-convolution hypotheses. The scalar theorem here ends with torsion and the indicated residue conditions. The amplitude normalization still enters through the original `AmpOK` clause.
+
+**Sources and reading level.** [Lean, read] Author-level local R3 on the full A2 bodies `IdScal.lean:13–266` and `IdUnit.lean:9–93`, with `UnitriangularFrameLift.lean:12–44,46–101` and direct support listed in the source ledger. The fixed archive by Levent Alpöge with Claude has joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` and Mathlib pin `0df444a360eaa60ab8c11dca51a86af692955474`. The library torsion theorem is in `Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.lean:138`. Gan, Gross and Prasad, *Astérisque* 346 (2012), §12, printed pp. 43–45, give the Bessel flag and character coordinates. Andrew V. Sutherland, MIT 18.785 (Fall 2019), Lecture 15, pp. 4 and 7, Lemma 15.7 and Proposition 15.11, gives the classical finiteness and archimedean unit-kernel argument. [Source ledger](../sources/SOURCES.md#chapter-9-the-same-flag-scalar) · [GGP](https://www.numdam.org/item/AST_2012__346__1_0.pdf) · [Sutherland](https://math.mit.edu/classes/18.785/2019fa/LectureNotes15.pdf)
+
+The conditional synthesis, hand calculations and premise comparisons are [Expository]. The term data supplying the fixed hypotheses and the deeper host construction enter through their recorded interfaces. The `IdRoot` and `IdLift` bodies enter by name. The predecessor's five-point same-source preliminary verdict covers the stated geometric and consumer conclusions. Independent review of this section, fixed-toolchain kernel replay, fresh axiom output and compilation reachability remain [Open], along with the upstream `AmpOK`, `AmpF` and `ATie` supply.
 
 ## 9.5 Remarks, formalization notes, and Masullo's counterpart
 
@@ -3738,6 +3877,7 @@ In the local representation rows, the abbreviations for pinned archive paths are
 | `NFCaseC`, `normalFormDegenerateImpossible`, `Dl_zeroL`, `gram_zero`, `isAnisotropicOfPosDef` | `MemOfOrthogonalAnisotropic.lean:188–191`, `ExistsHasLeadingCoeffOfMemSpanBelow.lean:675–690,709–723,868–922,1336–1341,1431–1435` ([source ledger](../sources/SOURCES.md#chapter-9-the-degenerate-normal-form-branch)) | [§9.4.38](#9438-why-the-degenerate-flag-branch-is-impossible): exclusion of the singular mixed minor under trivial intersection and zero defect. | [Lean, read] |
 | `normalFormStep`, `nFCaseA_of_lastVectorNotMemSup`, `normalFormMeetNeBot` | `ExistsHasLeadingCoeffOfMemSpanBelow.lean:215–289,295–370,441–639` ([source ledger](../sources/SOURCES.md#chapter-9-the-common-direction-normal-form-branch)) | [§9.4.39](#9439-normal-forms-when-the-isotropic-flags-meet): common levels, proportionality and direct-sum decompositions for nonzero intersection. | [Lean, read] |
 | `NFJZero`, `Final.S6.nFJZero`, `normalFormZero`, `nf_j_pos`, `one_le_index_of_relevant` | `MemOfOrthogonalAnisotropic.lean:228–233`, `AutBoundOfMinkowskiBound.lean:15–18`, `ExistsHasLeadingCoeffOfMemSpanBelow.lean:1118–1182`, `KappaEndpoints.lean:285–308`, `IsIdentityOfEqualFlags.lean:20–86` ([source ledger](../sources/SOURCES.md#chapter-9-the-zero-index-normal-form)) | [§9.4.41](#9441-the-identity-parameters-of-a-repeated-flag): all-stage equality, common scalar on each successive quotient, terminal congruence and the same-word nonidentity index bound. | [Lean, read] |
+| `EqualFlagsScalar`, `ScalarRootOfUnity`, `ScalarCongruentOne`, `id_scal`, `id_unit`, `id_cong` | `BruhatCellsKronecker/UnitriangularFrameLift.lean:12–31`, `IdScal.lean:13–266`, `IdUnit.lean:9–93` in the same directory | [§9.4.42](#9442-how-the-same-flag-scalar-becomes-a-root-of-unity) gives one common scalar, its integral torsion representative, and its reduction at each eligible prime. | [Lean, read] |
 | `orbit_hasSum_taylor`, `closure_genSub_stable` | `DS/AnalyticVectors/Taylor.lean:37–117`, `Growth.lean:17–115`, `Analytic.lean:21–67`, `Closure.lean:61–133`, `ClosureK.lean:77–100`, `DS/RigidityTheorems/MultOneA.lean:92–137` and `ClosGenStable.lean:13–21` | [§9.4.8, analytic orbits](#948-analytic-orbits-and-conditional-schur-formal-degree) | [Lean, read] |
 | `fdeg_of_DS`, `schurH` | `SC/BridgeCSchur.lean:18–137,146–385,549–629`, `SC/ExpansionFromLemmaB.lean:20–94`, `SC/CayleyDegreeNondegeneracy/DegIsFdegCayley.lean:16–58,74–133`, `SC/UnimodularSchurMeasures/SchurRelationAddSecond.lean:22–164` and `src/Formalism/LocalToGlobal/SiegelLatticeTheory/TraceIntegralEstimates/MomSchur.lean:46–173` | [§9.4.8, conditional Schur](#conditional-schur-orthogonality-and-formal-degree) | [Lean, read] |
 | `dτ_irred` | `DS/HighestWeights/SingleMulJmComm.lean:67–157`, `OneParam.lean:13–142`, `OpEqExp.lean:14–29`, `REAL/RealPlaceTaylor/CompactExponentialSurjective.lean:10–123`, `DS/DiscreteSeriesExistence/Compact.lean:148–170` and `DatumIrr.lean:13–77` | [§9.4.9](#949-derived-irreducibility-of-a-compact-k-type) | [Lean, read] |
