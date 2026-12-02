@@ -2725,6 +2725,10 @@ Classical inputs are the complete DVR extension and norm comparison in Andrew V.
 - **Formal production.** Levent Alpöge with Claude supplies the A2 adelic proof, including the reduction to finite cosets, the trace-lattice comparison and the scaled theta call. Mathlib contributors supply the underlying lattice, Haar and torus Fourier APIs. [Fixed declaration sources](sources/SOURCES.md#ch02-adelic-poisson-sources)
 - **Textbook contribution.** Hongmin Li with Codex connects the exact finite and infinite constants, works out the two shifted or ramified lattice calculations and follows the result into the fixed theta normalization. [§2.5.2.9](chapters/02-functional-equations-and-primitive-characters.md#adelic-poisson)
 
+### Chapter 3, §3.7.2 · The unramified quadratic norm integral and the compact fixed vector
+
+Levent Alpöge with Claude supply the pinned norm Gauss integral, half-point scalar and compact fixed-vector proofs. Mathlib contributors supply the algebra, power and measure interfaces. Bjorn Poonen gives the local character, measure and Tate factor conventions. Hongmin Li with Codex presents the proofs and supplies the two norm tables, exact phases and controls. [Textbook section](chapters/03-landau-window-criterion.md#unramified-quadratic-norm-gauss) · [Source register](sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
 ### Chapter 3, §3.7.1 · The different and the trace-character conductor
 
 Levent Alpöge with Claude supply the pinned trace-conductor proofs, standard-character normalizations and local consumers. Mathlib contributors supply the integral trace-dual and different interfaces credited in Chapter 5, and the real additive phase. Bjorn Poonen gives the classical standard character and inverse square-root different mass. Hongmin Li with Codex presents the threshold proof, two exact trace-matrix calculations, and the hypothesis controls. [Textbook section](chapters/03-landau-window-criterion.md#trace-character-conductor) · [Source register](sources/SOURCES.md#chapter-3-trace-character-conductor)

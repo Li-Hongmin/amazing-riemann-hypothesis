@@ -30,7 +30,7 @@ remarks, Masullo's counterpart, and the Lean concordance.
 
 ---
 
-**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace.
+**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator.
 
 ## 3.1 Motivation
 
@@ -3745,3 +3745,191 @@ measure in the second transform returns $4\mathbf 1_R$.
   Independent review of this section, kernel replay and compiled
   reachability from `Main` are [Open].
   [Poonen, *Tate's thesis*](https://math.mit.edu/~poonen/786/notes.pdf) · [Declaration register](../sources/SOURCES.md#chapter-3-trace-character-conductor)
+
+<a id="unramified-quadratic-norm-gauss"></a>
+
+### 3.7.2 The unramified quadratic norm integral and the compact fixed vector
+
+#### Motivation
+
+The field model of the local Weil operator acts by an integral when the lower-left matrix entry is nonzero. Its quadratic term is the field norm and its linear term is the trace pairing. To prove that the indicator of the integers is fixed, we need the exact support, phase and magnitude of the integral and the value of the scalar $\lambda_E$ in front of it. The trace-character calculation in §3.7.1 supplies the character and the measure for these calculations. [Fixed A2 declarations](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+#### An example to keep in mind
+
+Over the unramified quadratic extension of $\mathbb Q_3$, the norm modulo $3$ is $a^2+b^2$. Its values $0,1,2$ have multiplicities $1,4,4$. With the positive-phase character of conductor zero, the integral with quadratic coefficient $1/3$ and zero linear term is $(1+4\zeta_3+4\zeta_3^2)/9=-1/3$, where $\zeta_3=\exp(2\pi i/3)$. At coefficient $1/9$ the answer is $1/9$. These are the two initial orders in a recursion that lowers the depth of the coefficient by two.
+
+#### Definitions and hypotheses
+
+Let $F$ and $E$ be nonarchimedean local fields with the valuation topologies and Borel measurable structures, and give $E$ the structure of a valued extension of $F$. Assume $\operatorname{char}F=0$, $[E:F]=2$, and continuity of the field embedding $\iota:F\to E$. For the base uniformizer $\pi$ used by A2 assume $v_E(\iota(\pi))=1$. Here each order $v_K$ on nonzero elements assigns value $1$ to a uniformizer. Write $q$ for the residue cardinality of $F$, and set $|\delta|_F=q^{-v_F(\delta)}$ for $\delta\ne0$, with $|0|_F=0$. The embedding has ramification index $1$, so the residue degree is $2$ and the residue field of $E$ has size $q^2$. Put $P=\iota(\pi)$, $N=N_{E/F}$, $T=\operatorname{Tr}_{E/F}$, and write $\bar u$ for quadratic conjugation. Finite dimension follows from the degree hypothesis and separability from characteristic zero.
+
+Scalars from $F$ inside $E$ act through $\iota$. After embedding their values we have $N(u)=u\bar u$ and $T(u)=u+\bar u$, and $N(\iota(c))=c^2$ holds in $F$. Conjugation preserves the valuation lattice. Norm and trace send upper integers into base integers. For $u\ne0$ we have $v_F(N(u))=2v_E(u)$, and $|u|_E=|N(u)|_F$ with the residue-cardinality normalization upstairs. [A2, IntegrableMulIntInd.lean:96–152 and quadratic identities](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+For a circle-valued additive character $\psi$, `IsStd` means continuous, nontrivial and of conductor exponent zero in the minimum-trivial-ball convention of §3.7. Assume `IsStd` for both $\chi$ on $F$ and its trace pullback $\chi_E=\chi\circ T$ on $E$. Write $du$ for the self-dual additive Haar for $\chi_E$, which gives $\mathcal O_E$ mass $1$, and use mass $1$ on $\mathcal O_F$ for the base additive Haar $dx$. Multiplication by $P$ scales upstairs mass by $q^{-2}$. The $\chi_E$-annihilator of $\mathcal O_E$ under multiplication is $\mathcal O_E$. [§3.7.1](#trace-character-conductor) · [A2, UnramifiedQuadraticUniformizerOrder.lean:29–32](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+Define $s_E(t)=\operatorname{nsg}_E(t)$ to be $+1$ if $t=N(u)$ for some $u\in E^\times$ and $-1$ otherwise. Retain the full character hypothesis of `gauss_main`. The specified homomorphism $\eta:F^\times\to\mathbb C^\times$ satisfies $\eta(a)=s_E(a)$ on $F^\times$, is unramified (trivial on $\mathcal O_F^\times$), satisfies $\eta^2=1$, and comes with $s_E(-1)=1$. The last equality concerns the value at $-1$. The first two facts give the unit-norm preimage used below: for $\epsilon\in\mathcal O_F^\times$, $s_E(\epsilon)=\eta(\epsilon)=1$, so there is a $t\in E^\times$ with $N(t)=\epsilon$. The modulus identity then gives $t\in\mathcal O_E^\times$. The integral proof uses agreement with the norm sign and unramifiedness. The half-point calculation uses the square-one relation, and the fixed-vector proof evaluates the sign on units, including $-1$. The construction of the character is supplied to `rwkf` by `exists_quadChar_unramified`. [A2, UnramifiedQuadraticUniformizerOrder.lean:506–525](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+Put
+$$
+G(\delta,y)=\int_{\mathcal O_E}\chi\bigl(\delta N(u)-T(yu)\bigr)\,du,\qquad
+I(\delta)=G(\delta,0),\qquad
+H(\delta)=\int_{\mathcal O_E^\times}\chi\bigl(\delta N(u)\bigr)\,du .
+$$
+We view character values as complex numbers. Integration over the integers is the whole-field integral with the factor $1_{\mathcal O_E}(u)$, called `intInd` in A2. The phases are continuous and have absolute value one. The cutoffs give compact support in each single integral and in the product integral below, so all are absolutely integrable. [A2, UnramifiedQuadraticUniformizerOrder.lean:45–46,164–189,256–264,331–337](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+#### The two branches of the integral [Lean, read]
+
+Under the stated hypotheses, for every $\delta\in F$ and $y\in E$,
+$$
+G(\delta,y)=
+\begin{cases}
+1_{\mathcal O_E}(y), & \delta\in\mathcal O_F,\\
+s_E(\delta)|\delta|_F^{-1}\chi\bigl(-N(y)/\delta\bigr)\,
+1_{\mathcal O_E}\bigl(y\,\iota(\delta^{-1})\bigr), & \delta\notin\mathcal O_F .
+\end{cases}
+$$
+In particular, the nonintegral branch has support $\iota(\delta)\mathcal O_E$ in $y$. This is `gauss_main`, also exported as `GlobalTheory.T.unramified_quadratic_uniformizer_order`. [A2, UnramifiedQuadraticUniformizerOrder.lean:506–539 and UnramifiedQuadraticUniformizerOrderStatement.lean:9–10](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+**Integral coefficient (`gInt_of_mem`).** For $u\in\mathcal O_E$ the product $\delta N(u)$ is integral, so its $\chi$-value is one. The remaining character on $\mathcal O_E$ is $u\mapsto\chi_E(-yu)$. Its integral is one if $-y$ is in the annihilator $\mathcal O_E$. Otherwise translation by an integer on which this character is nontrivial multiplies the integral by a scalar different from one, so it is zero. Since $\mathcal O_E$ is closed under negation this gives $1_{\mathcal O_E}(y)$. This includes $\delta=0$ and gives $I(\delta)=1$ for every integral $\delta$. [A2, UnramifiedQuadraticUniformizerOrder.lean:17–20,48–72](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+**Translation on the support (`gInt_shift`).** Assume $\delta\ne0$ and let $y'=y\,\iota(\delta^{-1})$. If $y'\in\mathcal O_E$, then $b=\overline{y'}=\bar y\,\iota(\delta^{-1})$ is integral. In the expansion $N(u-b)=N(u)-T(u\bar b)+N(b)$, we have $\delta T(u\bar b)=T(yu)$ and $\delta N(b)=N(y)/\delta$. Consequently
+$$
+\delta N(u)-T(yu)=\delta N(u-b)-N(y)/\delta.
+$$
+Translation by $b$ preserves Haar measure and $\mathcal O_E$. Pulling the constant character outside gives $G(\delta,y)=\chi(-N(y)/\delta)I(\delta)$. The conjugate in $b$ produces the trace pairing $T(yu)$ used by the operator. [A2, UnramifiedQuadraticUniformizerOrder.lean:74–104](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+**Cancellation off the support (`gInt_eq_zero`).** Assume $\delta\notin\mathcal O_F$, so $\delta\ne0$ and $\delta^{-1}\in\mathcal O_F$. If $y'\notin\mathcal O_E$, the annihilator test gives $a\in\mathcal O_E$ with $\chi(T(a y'))\ne1$. Use the integral shift $v=a\,\iota(\delta^{-1})$. For $f(u)=\delta N(u)-T(yu)$ the norm expansion gives
+$$
+f(u+v)-f(u)=T(u\bar a)+\delta^{-1}N(a)-T(a y').
+$$
+For $u\in\mathcal O_E$ the first two terms are in $\mathcal O_F$, since $u,\bar a$ are integral and $N(a)$ and $\delta^{-1}$ are base integers. Translation preserves the integral and multiplies it by $\chi(T(a y'))^{-1}\ne1$. Thus it is zero. In the whole-field form the indicator is unchanged by the shift and vanishes on both sides outside $\mathcal O_E$. [A2, UnramifiedQuadraticUniformizerOrder.lean:106–156](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+#### Unit-shell averaging and the two-step recurrence
+
+**The linear unit average (`four_int`, `uAvg`).** The conductor-zero annihilator test gives $\int_{\mathcal O_F}\chi(ax)\,dx=1_{\mathcal O_F}(a)$. Subtract the integral over $\pi\mathcal O_F$ using $x=\pi t$ and $dx=q^{-1}dt$. This gives
+$$
+A(a):=\int_{\mathcal O_F^\times}\chi(ax)\,dx
+=1_{\mathcal O_F}(a)-q^{-1}1_{\mathcal O_F}(\pi a).
+$$
+The additive masses of the unit shells are $A(0)=1-q^{-1}$ over $F$ and $1-q^{-2}$ over $E$. Multiplication by any upper unit preserves $du$ and the shell. Given $N(t)=\epsilon\in\mathcal O_F^\times$ with $t\in\mathcal O_E^\times$, the change of variable $u\mapsto tu$ shows $H(\delta\epsilon)=H(\delta)$. [A2, UnramifiedQuadraticUniformizerOrder.lean:191–242,308–325](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+**The nonlinear shell (`hInt_avg`, `hInt_neg_one`, `hInt_low`).** For nonzero $\delta$, integrate $\chi(\delta xN(u))$ on $\mathcal O_F^\times\times\mathcal O_E^\times$ using the product of the two additive measures. Integrating in $u$ first gives $(1-q^{-1})H(\delta)$ by the preceding invariance. Integrating in $x$ first gives $A(\delta N(u))=A(\delta)$, since $N(u)$ is a base unit and both indicators in $A$ are invariant under multiplication by it. Fubini gives
+$$
+(1-q^{-1})H(\delta)
+=(1-q^{-2})\bigl(1_{\mathcal O_F}(\delta)-q^{-1}1_{\mathcal O_F}(\pi\delta)\bigr).
+$$
+Here $q>1$ makes $1-q^{-1}$ nonzero. If $v_F(\delta)=-1$ the indicators are $0$ and $1$, giving $H(\delta)=-(1+q^{-1})q^{-1}$. If $v_F(\delta)\le-2$ both indicators vanish and $H(\delta)=0$. [A2, UnramifiedQuadraticUniformizerOrder.lean:327–378,390–428](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+**Split off the smaller ball (`gInt_rec`).** The disjoint partition $\mathcal O_E=\mathcal O_E^\times\sqcup P\mathcal O_E$ gives, after $u=Pt$ on the second part,
+$$
+I(\delta)=H(\delta)+q^{-2}I(\pi^2\delta).
+$$
+Indeed $P$ is an upper uniformizer, $N(P)=\pi^2$, and the mass multiplier is $|P|_E=q^{-2}$. The smaller ball includes the origin. For nonzero $\delta$ of negative order, the shifted coefficient has order $v_F(\delta)+2$, so its depth $-v_F(\delta)$ drops by two. [A2, UnramifiedQuadraticUniformizerOrder.lean:268–306](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+**Strong induction (`gInt_val`).** Multiplying a nonzero $\delta$ by $\pi^2=N(P)$ preserves $s_E(\delta)$, since a norm preimage can be multiplied by $P$ or divided by $P$ for the two implications. An order-$-1$ coefficient has sign $-1$, since all nonzero norms have even order. An order-$-2$ coefficient has sign $+1$, because $\pi^2\delta$ is a unit. Put $m=-v_F(\delta)-1\ge0$.
+
+- For $m=0$, the shifted coefficient is integral and the recurrence gives $I(\delta)=-(1+q^{-1})q^{-1}+q^{-2}=-q^{-1}$.
+- For $m=1$, the shifted coefficient is a unit and the shell vanishes. Thus $I(\delta)=q^{-2}$.
+- For $m\ge2$, the shell vanishes and $\pi^2\delta$ has index $m-2$. The induction hypothesis gives
+  $$
+  I(\delta)=q^{-2}s_E(\pi^2\delta)q^{v_F(\delta)+2}=s_E(\delta)q^{v_F(\delta)}.
+  $$
+
+Both initial values have the required form $s_E(\delta)q^{v_F(\delta)}=s_E(\delta)|\delta|_F^{-1}$. This proves the zero-frequency evaluation at every negative order. For nonintegral $\delta$ and $y=0$, the phase and support indicator in the theorem both equal $1$. For arbitrary $y$ apply translation on the support and cancellation off it. Together with the integral branch this proves the two-branch theorem. [A2, UnramifiedQuadraticUniformizerOrder.lean:430–502,526–539](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+#### Two hand calculations [Expository]
+
+Use $E_p=\mathbb Q_p(\alpha)$ with $\alpha^2=d$, where $(p,d)=(3,-1)$ or $(5,2)$. In each case $d$ is nonsquare mod $p$. The order $\mathbb Z_p[\alpha]$ is finite over $\mathbb Z_p$, and every maximal ideal lies over $(p)$. Its quotient by $p$ is the field $\mathbb F_p[X]/(X^2-d)$, so the sole maximal ideal is generated by $p$. The order is a one-dimensional Noetherian local domain with principal maximal ideal, hence a DVR and integrally closed. Its fraction field is $E_p$, so it equals $\mathcal O_{E_p}$. Conjugation sends $\alpha$ to $-\alpha$, giving the coordinate formulas
+$$
+N(a+b\alpha)=a^2-db^2,\qquad T((\beta+\gamma\alpha)(a+b\alpha))=2(\beta a+d\gamma b).
+$$
+
+Take $\chi_p(k/p^j)=\zeta_{p^j}^k$, where $\zeta_{p^j}=\exp(2\pi i/p^j)$. Extend this formula by taking the class modulo $\mathbb Z_p$ of any $p$-adic input. The base conductor is zero, since $\chi_p$ is trivial on $\mathbb Z_p$ and $\chi_p(1/p)=\zeta_p\ne1$. The trace Gram matrix for $(1,\alpha)$ is $\operatorname{diag}(2,2d)$, whose determinant is a unit at both primes. Thus the trace-dual lattice is the integer lattice and the different exponent is zero. By §3.7.1 the upper conductor is zero as well. Explicitly the upper character is trivial on the integers and takes value $\zeta_p^2\ne1$ at $1/p$. The base and upper self-dual Haar masses of the integer rings are both $1$. An upper coset mod $p^j$ has mass $p^{-2j}$, and the upper unit shell has mass $1-p^{-2}$. For the sign use the supplied unramified norm character, which has value $-1$ at $p$ by the odd norm-order obstruction and value $1$ on units. In particular its square is one and its value at $-1$ is one. [A2 positive-phase character, LocalFourierPadic.lean:143–222](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+**Over $\mathbb Q_3$.** Rows are $b$, columns are $a$, and the entries are $a^2+b^2\bmod 3$.
+
+| $b\backslash a$ | $0$ | $1$ | $2$ |
+|---|---:|---:|---:|
+| $0$ | 0 | 1 | 1 |
+| $1$ | 1 | 2 | 2 |
+| $2$ | 1 | 2 | 2 |
+
+The counts for $0,1,2$ are $(1,4,4)$. For any base unit $k$ the order-$-1$ integral at $y=0$ is $(1+4\zeta_3^k+4\zeta_3^{2k})/9=-1/3$. Its unit-shell part is $4(\zeta_3^k+\zeta_3^{2k})/9=-4/9$. For order $-2$, write $a=a_0+3a_1$, $b=b_0+3b_1$ with digits mod $3$. The exponent in the sum with denominator $9$ is
+$$
+k(a_0^2+b_0^2)+6k(a_0a_1+b_0b_1)\pmod 9.
+$$
+The sum over the two upper digits vanishes unless $a_0=b_0=0$, by geometric summation of $\zeta_3^{2ka_0a_1}$ and $\zeta_3^{2kb_0b_1}$. At that residue pair all $9$ terms are one. The integral is $9/81=1/9$ and the unit part is zero.
+
+**Over $\mathbb Q_5$.** Rows are $b$, columns are $a$, and the entries are $a^2-2b^2\bmod 5$.
+
+| $b\backslash a$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+|---|---:|---:|---:|---:|---:|
+| $0$ | 0 | 1 | 4 | 4 | 1 |
+| $1$ | 3 | 4 | 2 | 2 | 4 |
+| $2$ | 2 | 3 | 1 | 1 | 3 |
+| $3$ | 2 | 3 | 1 | 1 | 3 |
+| $4$ | 3 | 4 | 2 | 2 | 4 |
+
+The counts for $0,1,2,3,4$ are $(1,6,6,6,6)$. For any unit $k$ the order-$-1$ integral at $y=0$ is $(1+6\sum_{r=1}^4\zeta_5^{kr})/25=-1/5$. Its unit-shell part is $-6/25$. At order $-2$ write $a=a_0+5a_1$ and $b=b_0+5b_1$. The exponent with denominator $25$ is
+$$
+k(a_0^2-2b_0^2)+10k(a_0a_1-2b_0b_1)\pmod {25}.
+$$
+The two upper-digit sums vanish unless $a_0=b_0=0$, since $2k$ and $4k$ are units mod $5$. At that residue pair there are $25$ terms all equal to one. Thus the integral is $25/625=1/25$ and the unit part is zero.
+
+**Recover the linear term in both calculations.** Let $y=\beta+\gamma\alpha$. If $\delta$ is integral its norm term contributes phase one and the two coordinate integrals are those of $\chi_p(-2\beta a)$ and $\chi_p(-2d\gamma b)$ over $\mathbb Z_p$. If one coefficient has denominator $p^M$ in lowest terms, its finite geometric sum mod $p^M$ vanishes. Otherwise both integrals are one. This gives support $\mathcal O_{E_p}$ and phase one for all integral $\delta$, including zero.
+
+For $\delta=k/p^j$ with $j=1,2$ and $k\in\mathbb Z_p^\times$, first take $y=(A+B\alpha)/p^j$ with $A,B\in\mathbb Z_p$. The phase numerator mod $p^j$ is $k(a^2-db^2)-2Aa-2dBb$. Completing the two squares on the finite quotient translates $a$ by $A/k$ and $b$ by $-B/k$, and leaves the constant $-(A^2-dB^2)/k$. Thus the exact integral on this support is the zero-frequency value computed above times $\zeta_{p^j}^{-(A^2-dB^2)/k}$, with exponents interpreted mod $p^j$. If a coordinate of $y$ has strictly deeper denominator, write $y=(A+B\alpha)/p^M$ with $M>j$ and at least one of $A,B$ a unit. Compute the sum modulo $p^M$. Translating $a$ by $p^{M-1}$ when $A$ is a unit, or $b$ by $p^{M-1}$ when $B$ is a unit, leaves the quadratic part unchanged modulo $p^M$. It multiplies the sum by $\zeta_p^{-2A}$ or $\zeta_p^{-2dB}$ respectively. This factor is nontrivial, so the sum vanishes. The resulting supports and phases are
+
+| Field | Coefficient | Support in $y$ | Value on support |
+|---|---|---|---|
+| $E_3$ | $\delta\in\mathbb Z_3$ | $\mathcal O_{E_3}$ | $1$ |
+| $E_3$ | $k/3$ | $3^{-1}\mathcal O_{E_3}$ | $-\zeta_3^{-(A^2+B^2)/k}/3$ |
+| $E_3$ | $k/9$ | $9^{-1}\mathcal O_{E_3}$ | $\zeta_9^{-(A^2+B^2)/k}/9$ |
+| $E_5$ | $\delta\in\mathbb Z_5$ | $\mathcal O_{E_5}$ | $1$ |
+| $E_5$ | $k/5$ | $5^{-1}\mathcal O_{E_5}$ | $-\zeta_5^{-(A^2-2B^2)/k}/5$ |
+| $E_5$ | $k/25$ | $25^{-1}\mathcal O_{E_5}$ | $\zeta_{25}^{-(A^2-2B^2)/k}/25$ |
+
+For example with $k=A=B=1$, the phases at both boundary depths are $\zeta_3^{-2}$ and $\zeta_9^{-2}$ for $E_3$, and $\zeta_5$ and $\zeta_{25}$ for $E_5$. With $A=B=0$ the phases are one. The finite computations check the coefficients and the sign of completion of the square in these models. The strong induction above gives the arbitrary-depth result.
+
+**Controls for the hypotheses.** For a ramified comparison put $L=\mathbb Q_3(\rho)$ with $\rho^2=3$. Here $v_L(3)=2$, so $3\mathcal O_L$ misses the order-one shell and cannot stand in for $\rho\mathcal O_L$. The basis $(1,\rho)$ is integral because the orders of nonzero terms $a$ and $b\rho$ have opposite parity, and their sum is integral exactly when both coefficients are in $\mathbb Z_3$. The trace Gram matrix is $\operatorname{diag}(2,6)$, yielding trace dual $\rho^{-1}\mathcal O_L$, different exponent $1$, upper conductor $-1$, and self-dual mass $3^{-1/2}$. At $\delta=0$, take $y=\rho^{-1}$. Then $T(y(a+b\rho))=2b$ is integral for every $u=a+b\rho\in\mathcal O_L$. The integral equals $3^{-1/2}$, whereas $1_{\mathcal O_L}(\rho^{-1})=0$. The unramified unit-sign input also fails here: a norm of an upper unit reduces to a nonzero square mod $3$, while $-1$ reduces to $2$. In either unramified example, using $2du$ multiplies every integral by $2$. At $(\delta,y)=(0,0)$ it yields $2$ in place of $1$, and at $(p^{-1},0)$ it yields $-2/p$ in place of $-1/p$. The normalized measure is essential even when the support is correct. [§3.7.1](#trace-character-conductor)
+
+#### Why the scalar at the half-point is one [Lean, read]
+
+For a local field $K$ with residue cardinality $Q>1$, let $\mu:K^\times\to\mathbb C^\times$ be unramified with $\mu^2=1$. The explicit factor and epsilon branch in A2 give
+$$
+L(\mu,s)=\bigl(1-\mu(\pi_K)Q^{-s}\bigr)^{-1},\qquad
+\epsilon(\mu,\psi,s)=\mu(\pi_K)^{-c(\psi)}Q^{c(\psi)(s-1/2)}.
+$$
+At $s=1/2$, $\mu(\pi_K)^2=1$, so $|\mu(\pi_K)|=1$ and $|\mu(\pi_K)Q^{-1/2}|=Q^{-1/2}<1$. Thus the denominator cannot vanish and its inverse is nonzero. This proves `localLFactor_half_ne_zero`. For $c(\psi)=0$ the epsilon factor is $1$. Also $\mu^{-1}=\mu$ and $1-1/2=1/2$, so the A2 definition gives
+$$
+\gamma(\psi,\mu,1/2)
+=\epsilon(\mu,\psi,1/2)\frac{L(\mu^{-1},1-1/2)}{L(\mu,1/2)}
+=\frac{L(\mu,1/2)}{L(\mu,1/2)}=1 .
+$$
+The nonzero result justifies the cancellation in `gam_half_eq_one`. The trivial multiplicative character is unramified and squares to one. Apply the result over $F$ to that character and to $\eta$, and over $E$ to the trivial character and $\chi_E$. The three gamma factors in
+$$
+\lambda_E=\frac{\gamma(\chi,1,1/2)\gamma(\chi,\eta,1/2)}
+{\gamma(\chi_E,1,1/2)}
+$$
+are all one. This is `lamE_eq_one`; its own hypotheses are the local fields and algebra structure, the two standard characters, and the unramified square-one character. [A2, LocalLFactorHalfNeZero.lean:16–64](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+#### Return to the same compact fixed vector [Lean, read]
+
+The fixed theorem `rwkf` asserts that $1_{\mathcal O_E}$ is fixed by each $k=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ of determinant one with entries in $\mathcal O_F$, in the A2 field Weil operator. Its field datum has characteristic zero, a continuous embedding of degree two, a nonidentity $F$-automorphism $\sigma$, and the standard character $\chi$ with the specified norm sign $\eta$. The residue cardinality hypothesis is $q_E=q_F^2$. Together with degree two this gives $v_E(\iota(\pi))=1$. The theorem obtains `IsStd` for $\chi_E$ using `isStd_chE_of_ord_unif`, takes the supplied character from `exists_quadChar_unramified` and identifies it with the character already in the Weil datum by their common pointwise norm sign. Lines 217–218 then instantiate `lamE_eq_one` and `gauss_main` on this exact datum. In particular `muE` is the same self-dual measure as $du$. [A2, FieldWeilMaxCompactFixedVector.lean:203–218](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+Here is how the three cases use those results. When $c=0$, $ad=1$ gives a base unit $a$. The operator multiplies the indicator evaluated at $az$ by $s_E(a)|a|_F\chi(abN(z))$. The first two factors are one. Multiplication by $a$ preserves the support and the phase is one on it since $abN(z)$ is integral. This is `rW_fix_zero`.
+
+When $c\ne0$, with the automorphism $\sigma$ of the Weil datum, `rW_ne` writes the operator after the rewrite $\lambda_E=1$ as
+$$
+s_E(-c)|c|_F^{-1}\chi(aN(z)/c)\,G\bigl(d/c,\sigma(z)\iota(c^{-1})\bigr).
+$$
+If $d/c\in\mathcal O_F$, the determinant gives $c^{-1}=a(d/c)-b\in\mathcal O_F$, so $c$ is a unit. The integral branch gives $1_{\mathcal O_E}(\sigma(z)\iota(c^{-1}))=1_{\mathcal O_E}(z)$. The sign and modulus are one and the outer phase is one on that support. This is `rW_fix_big`.
+
+If $d/c\notin\mathcal O_F$, we have $d\ne0$ and $c/d\in\mathcal O_F$. Now $d^{-1}=a-b(c/d)$ is integral, so $d$ is a unit. The Gauss support argument is $\sigma(z)\iota(d^{-1})$ and gives $1_{\mathcal O_E}(z)$. The magnitude factors multiply to $|d|_F^{-1}=1$. By $\eta=s_E$ on the nonzero elements the sign factors multiply to $s_E(-d)=1$. Since $N(\sigma(z)\iota(c^{-1}))=N(z)c^{-2}$, the total phase argument is
+$$
+aN(z)/c-N(z)/(cd)=bN(z)/d,
+$$
+which is integral on the support. This is `rW_fix_small`. The concluding case split in `rwkf` uses exactly these three lemmas with the two branches of the displayed integral theorem. [A2, FieldWeilMaxCompactFixedVector.lean:81–199,219–246](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+#### Remarks on supplies and attribution
+
+The general proof follows Alpöge with Claude's A2 declarations. The worked tables, the coordinate residue calculations and the failure controls are the book's exposition. Mathlib provides the foundational algebra, complex powers and integration interfaces. The supplied unramified norm character is recorded in Chapter 15. The trace conductor and self-dual mass come from §3.7.1. The norm integral uses additive shell averaging. A2's separate ramified epsilon and finite-quotient Gauss sum calculation and its local zeta functional equation are named at their interfaces in the source register. For comparison, Poonen's Spring 2015 notes give the conductor convention and self-dual normalization on printed pp. 15–16 and the normalized Tate functional equation on printed pp. 19–20. The status here is local reading of the cited production bodies, with independent review, kernel replay and compiled dependency reachability [Open]. [Poonen, Tate's thesis](https://math.mit.edu/~poonen/786/notes.pdf) · [Declaration register](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)

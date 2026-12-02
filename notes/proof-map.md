@@ -1573,6 +1573,10 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 **P8, finite coset moments ([§8.4.35](../chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments)).** Local R3 [Lean, read] for MomentsCosetSum.lean:25–491 and the finite quotient, half-lattice, rational-translate and normalization bodies itemized in the [source ledger](../sources/SOURCES.md#ch08-coset-moment-sources). The all-order closure consumes PtMom on the original table and feeds type_p and JetMoments via RatIdx. Independent review remains open.
 
 
+### Chapter 3, §3.7.2 · The unramified quadratic norm integral and the compact fixed vector
+
+[§3.7.2](../chapters/03-landau-window-criterion.md#unramified-quadratic-norm-gauss) reads the fixed A2 bodies `gInt_of_mem`, `gInt_shift`, `gInt_eq_zero`, `hInt_avg`, `hInt_neg_one`, `hInt_low`, `gInt_rec`, `gInt_val`, `gauss_main`, `localLFactor_half_ne_zero`, `gam_half_eq_one` and `lamE_eq_one` at local R3 [Lean, read]. Both outputs feed `rwkf` on the same character and measure. The trace-character and norm-character constructions are inherited. Independent review, kernel replay and compiled Main reachability are [Open]. [Declaration register](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
 ### Chapter 3, §3.7.1 · The trace-character conductor
 
 [§3.7.1](../chapters/03-landau-window-criterion.md#trace-character-conductor) follows the pinned proof from the trace dual to the full ball criterion and the exact conductor. The local reading traces the direct standard-character, Haar and unramified Weil calls. Chapter 5 supplies the different. [Declarations and boundaries](../sources/SOURCES.md#chapter-3-trace-character-conductor)
