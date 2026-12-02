@@ -3010,3 +3010,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude.** A2 supplies the fixed framed functor, the weighted relative presentation, and the obstruction and kernel-detection proof. [Declaration ledger](sources/SOURCES.md#chapter-11-weighted-deformation-relations-and-obstructions)
 - **Mathlib contributors and the Stacks Project.** The residue-field unit test is in a file credited to Kenny Lau, Chris Hughes and Mario Carneiro. Stacks records the classical Nakayama step. [Library and literature](sources/SOURCES.md#chapter-11-weighted-deformation-relations-and-obstructions)
 - **Hongmin Li with Codex.** The English proof, the two finite form-preserving examples and small-extension calculations, and the two premise deletions. [Chapter text](chapters/11-the-window-bound-vwin.md#11498-why-obstruction-dimensions-bound-weighted-deformation-relations)
+
+### Chapter 5 §5.3.1.30 · The codifferent in a tower
+
+- **Levent Alpöge with Claude.** A2 applies the different product to its fixed upper prime in the finite ramification argument. [A2 declaration](sources/SOURCES.md#ch05-trace-dual-tower)
+- **Mathlib community.** Andrew Yang supplies the two trace-dual transport lemmas, codifferent multiplication and the integral different theorem. Anne Baanen supplies the trace matrix and tower trace infrastructure. James Sundstrom and Xavier Roblot supply fractional-ideal extension. [Pinned declaration map](sources/SOURCES.md#ch05-trace-dual-tower)
+- **Andrew V. Sutherland and J. S. Milne.** The cited lecture states the classical tower formula and the cited notes supply the local Eisenstein setup. [Literature](sources/SOURCES.md#ch05-trace-dual-tower)
+- **This book.** Hongmin Li with Codex supplies the proof exposition, the two explicit dual-lattice calculations and the premise checks, and identifies the same upper ideal in the A2 consumer. [§5.3.1.30](chapters/05-the-square-root-barrier-core-gm.md#53130-how-codifferents-multiply-in-a-tower)

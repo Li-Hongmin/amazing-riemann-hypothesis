@@ -27,6 +27,8 @@
 
 <!-- Chapter 5 includes §5.3.1.28, From a small primitive integer to Hermite finiteness (#53128-from-a-small-primitive-integer-to-hermite-finiteness). -->
 <!-- Chapter 5 includes §5.3.1.29, How finite ramification bounds the discriminant (#53129-how-finite-ramification-bounds-the-discriminant). -->
+
+<!-- Chapter 5 includes §5.3.1.30, How codifferents multiply in a tower (#53130-how-codifferents-multiply-in-a-tower). -->
 - [6. Stepanov's method and multiplicity over the integers](chapters/06-stepanovs-method-and-multiplicity.md)
   - [Local period comparison, crystalline matrices, norms and fixed field (§§6.4.24–34)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.25.1 (#determinant-norm-units) and §6.4.25.2 (#norm-selection-equivariance). -->

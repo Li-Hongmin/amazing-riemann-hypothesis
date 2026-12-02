@@ -905,6 +905,8 @@ Chapter 16, [§16.6.8](../chapters/16-open-problems-and-what-remains.md#1668-sam
 
 **Chapter 5, §5.3.1.29.** Finite ramification controls the support of the absolute different. The CRT trace argument bounds its prime exponents, and the absolute ideal norm gives one discriminant bound for the bounded-degree family. A tame quadratic field and a wild quadratic tower show the calculation prime by prime. [Subsection](../chapters/05-the-square-root-barrier-core-gm.md#53129-how-finite-ramification-bounds-the-discriminant)
 
+**Chapter 5, §5.3.1.30.** Trace transitivity sends the absolute trace dual into the middle codifferent. Extending the inverse of that codifferent gives the reverse inclusion for the product. Two quadratic-step towers compute the different exponents before and after extension. [Subsection](../chapters/05-the-square-root-barrier-core-gm.md#53130-how-codifferents-multiply-in-a-tower)
+
 **Chapter 19, [§19.6.4](../chapters/19-published-layer-case-studies-ii.md#1964-two-ranges-for-the-fock-siegelweil-formula).** After the doubling identity, explain how the Witt condition and the rank split give one theta-slice integral and the holomorphic value of the same flat family. Work out the two rank margins, the equality case, and the two normalization operations. [Source record](../sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
 
 ### Chapter 16 divisor-stage embeddings and the reference section

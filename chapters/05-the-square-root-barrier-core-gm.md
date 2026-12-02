@@ -184,6 +184,8 @@ against a fixed archimedean degree cost $x$ plus a congruence/Selmer error from 
 
 [How finite ramification bounds the discriminant](#53129-how-finite-ramification-bounds-the-discriminant)
 
+[How codifferents multiply in a tower](#53130-how-codifferents-multiply-in-a-tower)
+
 [Finite-place completion and tensor norm transport](#53117-finite-place-completion-embeddings-and-tensor-norm-transport)
 
 [Real-place tensor norms in the Hermitian descent prerequisite](#53118-the-same-tensor-norm-witness-at-a-real-place)
@@ -3256,7 +3258,7 @@ $$
  \qquad
  N_K(\mathfrak D_{K/\mathbb Q})=|\Delta_K|.
 $$
-For a nonzero $P$ of $B$ over $\mathfrak p$ of $\mathcal O_F$, the prime $P$ is unramified over $\mathfrak p$ exactly when $P\nmid\mathfrak D_{E/F}$. Unramified means index one and separable residue extension, with separability automatic for finite residue fields. The condition at $\mathfrak p$ asks for this at every $P$ over $\mathfrak p$. [Different and integral trace duals, §17.4.18.2](17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different) · [Relative different, §19.3.21](19-published-layer-case-studies-ii.md#19321-from-trivial-inertia-to-the-unit-relative-different)
+The tower product is proved from trace duals in [§5.3.1.30](#53130-how-codifferents-multiply-in-a-tower). For a nonzero $P$ of $B$ over $\mathfrak p$ of $\mathcal O_F$, the prime $P$ is unramified over $\mathfrak p$ exactly when $P\nmid\mathfrak D_{E/F}$. Unramified means index one and separable residue extension, with separability automatic for finite residue fields. The condition at $\mathfrak p$ asks for this at every $P$ over $\mathfrak p$. [Different and integral trace duals, §17.4.18.2](17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different) · [Relative different, §19.3.21](19-published-layer-case-studies-ii.md#19321-from-trivial-inertia-to-the-unit-relative-different)
 
 **Lemma (trace of an idempotent modulo a prime power).** Let $B$ be a commutative ring free of rank $d$ over $\mathbb Z$, and let $q=p^m>d$ for a rational prime $p$ and $m\ge1$. If $x^2-x\in qB$ and $x\notin qB$, then $q\nmid\operatorname{Tr}_{B/\mathbb Z}(x)$, where the trace is that of multiplication by $x$.
 
@@ -3309,6 +3311,129 @@ Prime by prime, the norm gives $v_p(|\Delta_E|)=\sum_{P\mid p} f_Pv_P(\mathfrak 
 - **Deleting the degree bound.** Fix $F=\mathbb Q$ and $S=\{(2)\}$. In the tower $E_m=\mathbb Q(\zeta_{2^m})$ for $m\ge2$, put $d_m=2^{m-1}$. The cyclotomic polynomial is $X^{d_m}+1$ and the power basis is integral. The reduction modulo $2$ is $(X-1)^{d_m}$, so there is a unique prime $P_m=(1-\zeta_{2^m})$ over $2$, with residue degree one and $2\mathcal O_{E_m}=P_m^{d_m}$. The derivative $d_m\zeta_{2^m}^{\,d_m-1}$ generates the different and the root of unity is a unit. The different is therefore $P_m^{(m-1)d_m}$ and has zero exponent away from $2$. It follows that $v_2(|\Delta_{E_m}|)=(m-1)d_m$. The exact ramification support is $\{(2)\}$ for every $m$, and $b=2$ is fixed. The exponent tends to infinity, so these discriminants cannot all divide any fixed power of $b$. [Milne, v3.08, Proposition 6.2, pp. 96–98](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 - **Return to finiteness.** In the fixed algebraic closure of $F$ used by A2, the preceding Hermite theorem gives finitely many actual $\mathbb Q$-subfields with absolute discriminant at most $M$. The underlying subfield determines the subextension over the specified embedded $F$, so restricting scalars to $\mathbb Q$ is injective on these intermediate fields. This is the handoff in A2's bounded-degree unramified-extension consumer. Milne's Theorem 8.42 gives the classical finiteness result through local-field finiteness and the relative discriminant. [§5.3.1.28](#53128-from-a-small-primitive-integer-to-hermite-finiteness) · [Milne, v3.08, Theorem 8.42, p. 151](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 - **Reading scope.** Local author-level [Lean, read] covers the A2 support, prime-power and trace-idempotent bodies and their forwarding declarations, and the assembly in HermiteFinitelyManyUnramifiedExtensions.lean at lines 11–36. The direct Mathlib handoffs and named deeper interfaces are listed in the source register. The Chapter 17 trace dual and the §5.3.1.28 finiteness proof retain their recorded review levels. Independent review of this subsection, Lean kernel replay and compiled reachability from Main are [Open]. [Pinned declarations, rings and norms](../sources/SOURCES.md#ch05-ramification-discriminant)
+
+### 5.3.1.30 How codifferents multiply in a tower
+
+**Motivation.** In the [finite ramification argument](#53129-how-finite-ramification-bounds-the-discriminant), a prime $P$ of the upper integer ring divides the absolute different. To use primality, we need a product of two ideals in that same ring. One comes from the relative trace upstairs. The other comes from the base different and acquires its upper-ring exponent only after extension. The different formula comes from a product of two trace duals. We will prove that product by tracing into the middle codifferent and using its inverse ideal to recover the relative trace condition. [§17.4.18.2, the absolute trace dual](17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different) · [Pinned production and consumer](../sources/SOURCES.md#ch05-trace-dual-tower)
+
+#### Two calculations with quadratic steps
+
+**Example 1. A tame Laurent series tower.** Take $K=mathbb F_5((t))$, $L=mathbb F_5((s))$, $M=mathbb F_5((u))$, with $t=s^2$ and $s=u^2$. The corresponding valuation rings are $A=mathbb F_5[[t]]$, $B=mathbb F_5[[s]]$, and $C=mathbb F_5[[u]]$. Grouping series by exponents modulo two gives the bases $(1,s)$ of $B/A$ and $(1,u)$ of $C/B$. Grouping exponents modulo four gives $(1,u,u^2,u^3)$ of $C/A$. The same groupings for Laurent series give field bases, so both steps have degree two. The upper valuation rings are finite over the lower rings and integrally closed in their own fraction fields, so they are the stated integral closures.
+
+For a monomial $u^j$, multiplication permutes the four basis positions cyclically by $j$ modulo four, with coefficients supplied by $u^4=t$. Its trace is zero when $4$ does not divide $j$ and equals $4t^{j/4}$ otherwise. The same argument modulo two gives the two relative traces. Hence the three trace matrices, whose entries are traces of products of basis elements, are
+$$
+ G_{L/K}=\begin{pmatrix}2&0\\0&2t\end{pmatrix},
+ \qquad G_{M/L}=\begin{pmatrix}2&0\\0&2s\end{pmatrix},
+ \qquad G_{M/K}=\begin{pmatrix}
+ 4&0&0&0\\0&0&0&4t\\0&0&4t&0\\0&4t&0&0
+ \end{pmatrix}.
+$$
+The first matrix says that $a+bs$ is in the middle trace dual if $2a,2tb\in A$. The relative test is $2a,2sb\in B$ for $a+bu$. The absolute tests on the coefficients of $1,u,u^2,u^3$ use $4,4t,4t,4t$, with the last three read in reverse order. The resulting dual lattices are
+$$
+ \begin{aligned}
+ J_{L/K}&=A\cdot\tfrac12\oplus A\cdot\tfrac{s}{2t}=(2s)^{-1}B,\\
+ J_{M/L}&=B\cdot\tfrac12\oplus B\cdot\tfrac{u}{2s}=(2u)^{-1}C,\\
+ J_{M/K}&=A\cdot\tfrac14\oplus A\cdot\tfrac{u}{4t}
+       \oplus A\cdot\tfrac{u^2}{4t}\oplus A\cdot\tfrac{u^3}{4t}=(4u^3)^{-1}C.
+ \end{aligned}
+$$
+For instance, multiplying the power basis of $C$ by $1/(4u^3)$ gives the last four generators in reverse order. Inverting gives different ideals $(s)$, $(u)$ and $(u^3)$ in their respective upper rings, since $2$ and $4$ are units. With $v_s(s)=v_u(u)=1$, the three exponents are $1,1,3$. In the upper ring the middle contribution is $v_u(s)=2$, so the product gives $1+2\cdot1=3$.
+
+**Example 2. A wild $2$-adic tower.** Let $K=mathbb Q_2$, $s^2=2$, $u^2=s$, $L=K(s)$ and $M=L(u)$. The polynomials $X^2-2$, $X^2-s$ and $X^4-2$ are Eisenstein over their respective base rings. Thus $s$ and $u$ are uniformizers and $A=mathbb Z_2$, $B=A[s]$, $C=B[u]=A[u]$. One can see the last integral basis directly: the terms $a_j u^j$ for $0\le j<4$ and $a_j\in K$ have valuations $4v_2(a_j)+j$, distinct modulo four, so a nonzero sum is integral exactly when all its terms are. The degree-two bases follow by the same valuation test modulo two. [Milne, *Algebraic Number Theory*, v3.08, Proposition 7.55 and Remark 7.56, pp. 129–130](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+On the bases $(1,s)$, $(1,u)$ and $(1,u,u^2,u^3)$, multiplication shifts the powers as before, now with $u^4=2$. The trace matrices and their dual lattices are
+$$
+ G_{L/K}=\begin{pmatrix}2&0\\0&4\end{pmatrix},
+ \qquad G_{M/L}=\begin{pmatrix}2&0\\0&2s\end{pmatrix},
+ \qquad G_{M/K}=\begin{pmatrix}
+ 4&0&0&0\\0&0&0&8\\0&0&8&0\\0&8&0&0
+ \end{pmatrix},
+$$
+$$
+ \begin{aligned}
+ J_{L/K}&=A\cdot\tfrac12\oplus A\cdot\tfrac{s}{4}=(2s)^{-1}B,\\
+ J_{M/L}&=B\cdot\tfrac12\oplus B\cdot\tfrac{u}{2s}=(2u)^{-1}C,\\
+ J_{M/K}&=A\cdot\tfrac14\oplus A\cdot\tfrac{u}{8}
+       \oplus A\cdot\tfrac{u^2}{8}\oplus A\cdot\tfrac{u^3}{8}=(4u^3)^{-1}C .
+ \end{aligned}
+$$
+For the last equality, $u^4=2$ converts $1/(4u^3)$ into $u/8$, and multiplying by $u,u^2,u^3$ gives $u^2/8,u^3/8,1/4$. The three differents are $(2s)=(s^3)$ in $B$, $(2u)=(u^5)$ in $C$, and $(4u^3)=(u^{11})$ in $C$. The exponents are $3,5,11$. Upstairs $v_u(s)=2$, so the middle different extends to $(u^6)$. The product has exponent $5+6=11$, as the absolute trace matrix requires.
+
+#### Definitions and hypotheses
+
+Fix a tower of fields $K\subseteq L\subseteq M$ with $M/K$ finite separable. Let $A$ be an integrally closed domain with fraction field $K$. Let $B$ and $C$ be its integral closures in $L$ and $M$, with fraction fields $L$ and $M$, and assume that $B$ and $C$ are Dedekind domains. Assume $B$ and $C$ are finite over $A$ and $C$ is finite over $B$, as in the integral-ideal theorem used below. The ring $C$ is the integral closure of $B$ in $M$: one implication uses $A\subseteq B$, and the other uses transitivity of integrality. The separability hypothesis supplies the two stepwise separability hypotheses.
+
+For a step $T/S$ in the tower, write $R_S,R_T$ for its two rings and
+$$
+ J_{T/S}=\{x\in T:\operatorname{Tr}_{T/S}(xy)\in R_S\text{ for all }y\in R_T\},
+ \qquad
+ \mathfrak D_{T/S}=J_{T/S}^{-1}.
+$$
+The first is the **codifferent**, the trace dual of the unit fractional ideal $R_T$. It is an $R_T$-module because an $R_T$-multiple can be moved from $x$ to the test element $y$. It contains $R_T$: the trace of an integral element is integral over $R_S$ and belongs to $S$, and $R_S$ is integrally closed. The inverse here is the fractional-ideal inverse. For a nonzero fractional ideal $I$ of $R_T$, it is
+$$
+ I^{-1}=\{a\in T:aI\subseteq R_T\}.
+$$
+In a Dedekind domain the named invertibility theorem gives $II^{-1}=R_T$. Since $J_{T/S}$ contains $R_T$, the different is an integral ideal of $R_T$. Extension of a fractional ideal $I$ of $B$ to $C$, written $IC$, is the $C$-span in $M$ of the image of $I$ under $L\hookrightarrow M$.
+
+**Lemma 1 (trace and dual bases).** Write $T_{M/L}$ for $\operatorname{Tr}_{M/L}$ and use analogous notation for the other steps. Then the $K$-valued trace in the tower is given by
+$$
+ T_{M/K}=T_{L/K}\circ T_{M/L}.
+$$
+For field bases $(b_i)$ of $L/K$ and $(c_j)$ of $M/L$, the trace-dual basis of $(b_i c_j)$ is $(b_i^\vee c_j^\vee)$, with each step's dual taken using that step's trace pairing.
+
+*Proof.* On the $L$-basis $(c_j)$, let $(a_{ij})$ be the matrix of multiplication by $z\in M$. On the product $K$-basis of $M$, the block at $(i,j)$ is the matrix of multiplication by $a_{ij}$ on $L$. Hence the $K$-trace is $\sum_i T_{L/K}(a_{ii})=T_{L/K}(\sum_i a_{ii})$. This proves trace transitivity. Nondegeneracy of the trace pairing for finite separable extensions gives stepwise dual bases and
+$$
+ T_{M/K}(b_i^\vee c_j^\vee b_k c_\ell)
+ = T_{L/K}\big(b_i^\vee b_k\,T_{M/L}(c_j^\vee c_\ell)\big)
+ =\delta_{ik}\delta_{j\ell}.
+$$
+For any integral lattice spanned by a field basis over its base ring, the coefficient of a dual basis vector in $x$ is the trace of $x$ against the corresponding basis vector. Thus the dual lattice is the base-ring span of the dual basis. In particular the codifferent is fractional even without a free integral basis: choose a field basis with entries in $R_T$ by clearing denominators, and the codifferent is contained in the $R_S$-span of its dual basis. A single nonzero denominator in $R_T$ clears the finitely many dual basis vectors. Together with $R_T\subseteq J_{T/S}$ this gives a nonzero fractional ideal. $\square$ [Trace and dual-basis declarations](../sources/SOURCES.md#ch05-trace-dual-tower)
+
+When $B$ has an $A$-basis and $C$ a $B$-basis, the product-basis result already computes $J_{M/K}$: its $A$-span on $(b_i^\vee c_j^\vee)$ is exactly the set of finite sums of products from $J_{L/K}$ and $J_{M/L}$. This set is a $C$-module because $J_{M/L}$ is one. For the classical argument using local generators of the middle codifferent over a DVR, see [§19.3.13, Lemma 1](19-published-layer-case-studies-ii.md#19313-the-discriminant-of-the-second-hosts-real-subfield). The pinned Mathlib proof works globally with invertibility.
+
+#### The tower product
+
+**Theorem [Lean, read].** For every tower with the hypotheses above, the following equalities hold in the fractional-ideal monoid of $C$ in $M$ and in the integral-ideal monoid of $C$, respectively:
+$$
+ J_{M/K}=J_{M/L}(J_{L/K}C),
+ \qquad
+ \mathfrak D_{M/K}=\mathfrak D_{M/L}(\mathfrak D_{L/K}C).
+$$
+
+*Proof.* Put $J=J_{L/K}$. For every $x\in M$,
+$$
+ x\in J_{M/K}
+ \quad\Longleftrightarrow\quad
+ T_{M/L}(xm)\in J\text{ for every }m\in C.
+$$
+Indeed, for $b\in B$, the product $bm$ lies in $C$ and
+$$
+ T_{L/K}\big(b\,T_{M/L}(xm)\big)=T_{M/K}(xbm).
+$$
+This proves the forward direction, including the map of $J_{M/K}$ to $J$ under $T_{M/L}$ by setting $m=1$. For the reverse direction, test the defining condition for $J$ at $b=1$.
+
+Take $b\in J$, $y\in J_{M/L}$. For $m\in C$ the element $T_{M/L}(ym)$ belongs to $B$, so $T_{M/L}(bym)=bT_{M/L}(ym)$ belongs to $J$. It follows that $by\in J_{M/K}$. These products generate $J_{M/L}(JC)$ over $C$, proving its inclusion in $J_{M/K}$. This is the product-generator argument in lines 463–467, using the helper at lines 427–438.
+
+For the reverse inclusion, take $x\in J_{M/K}$ and $a\in J^{-1}$. For every $m\in C$,
+$$
+ T_{M/L}(xam)=aT_{M/L}(xm)\in B
+$$
+by the inverse-ideal membership test. Hence $xa\in J_{M/L}$. Taking the $C$-span gives $(xC)(J^{-1}C)\subseteq J_{M/L}$. Extending $JJ^{-1}=B$ gives $(JC)(J^{-1}C)=C$, so multiplying the inclusion by $JC$ gives $xC\subseteq J_{M/L}(JC)$ and in particular $x\in J_{M/L}(JC)$. Lines 451–462 perform this argument by rewriting membership as the inclusion of the principal fractional ideal $xC$, moving the invertible extended factor across the inclusion, and reducing the resulting inclusion to generators. The trace helper at lines 417–423 is applied to $xm$.
+
+At lines 445–449 the localization is at $B\setminus\{0\}$. Inverting those elements in $C$ yields $M$: a polynomial for any $z\in M$ over $L$ has finitely many denominators, so some nonzero $d\in B$ makes $dz$ integral over $B$ and hence an element of $C$. Explicitly, in a monic equation for $z$, the coefficient of degree $n-i$ for $dz$ is multiplied by $d^i$. Choose $d$ clearing all coefficients. The localization map on $a/b\in L$ sends it to the quotient of the images of $a$ and $b$ in $M$. This is the given field inclusion. Thus the $C$-span used by Lean's fractional-ideal extension contains precisely the finite sums of the embedded generators with $C$-coefficients.
+
+Finally, extension is multiplicative, carries the unit ideal to the unit ideal, and sends $I^{-1}$ to $(IC)^{-1}$ for nonzero $I$ by extending $II^{-1}=B$. Invert the codifferent equality in $M$ to obtain
+$$
+ J_{M/K}^{-1}=J_{M/L}^{-1}(J^{-1}C).
+$$
+Each inverse is the image of an integral different. Extension of the lower integral ideal is its ideal map along $B\to C$ and agrees with fractional extension after coercion. The coercion of integral ideals of $C$ into fractional ideals is injective, so the integral equality follows. In lines 569–586 Mathlib starts from that integral equality, supplies finite-dimensionality and stepwise separability for the fraction fields, coerces the equality into fractional ideals and rewrites each different as an inverse by `coeIdeal_differentIdeal`. It moves inversion past extension and combines the two inverses. Involutivity of inversion reduces the resulting goal to the first equality of the theorem. $\square$ [Pinned Mathlib declaration map](../sources/SOURCES.md#ch05-trace-dual-tower)
+
+#### Remarks
+
+- **If the lower exponent is carried upstairs without extension.** For DVRs with middle and upper maximal ideals $\mathfrak p$ and $P$, extension sends $\mathfrak p^d$ to $P^{e(P/\mathfrak p)d}$ because a middle uniformizer has upper valuation $e(P/\mathfrak p)$. In Example 2 the unextended middle different lives in $B$, so the displayed product of ideals of $C$ requires its image and $C$-span. Reading its exponent $3$ as an upper exponent would give $5+3=8$, while the absolute trace pairing gives $11$.
+- **If separability is deleted.** Let $K=L=\mathbb F_2((t))$, $M=\mathbb F_2((u))$ and $t=u^2$, with rings $A=B=\mathbb F_2[[t]]$ and $C=\mathbb F_2[[u]]$. The step $M/L$ is purely inseparable of degree two. Multiplication by $a+bu$ in basis $(1,u)$ has diagonal entries $a,a$, so its trace is zero. The trace pairing is the zero matrix, and the trace-integrality test gives all of $M$. This module has elements of arbitrarily negative valuation and is not fractional over $C$. Thus the statement about nonzero invertible trace-dual fractional ideals cannot be used in this tower.
+- **Return to the same prime in A2.** In `RamifiedPrimeContainsDiscriminant.lean:29–41` take $A=\mathbb Z$, $B=\mathcal O_F$, $C=\mathcal O_E$ and $P$ the given nonzero upper prime dividing $\mathfrak D_{E/\mathbb Q}$. At line 31 the theorem rewrites this very divisibility hypothesis in $C$. Line 32 applies primality to the two upper ideals. In the branch under consideration $P$ is unramified over its contraction, so line 33 excludes the relative factor by `not_dvd_differentIdeal_iff`. In the other branch, line 38 contracts the containment of the extended base different in $P$ to a containment in $P\cap B$. Lines 40–41 use the base absolute norm to finish. This supplies the tower input for the support step in [§5.3.1.29](#53129-how-finite-ramification-bounds-the-discriminant).
+- **Reading scope.** The named Dedekind fractional-ideal invertibility and number-ring instances supply the ambient algebra. The proof uses fraction-field localization. Local freeness and prime decomposition are unnecessary for the global product. The three deeper ramification inputs in the [preceding source map](../sources/SOURCES.md#ch05-ramification-discriminant) retain their named status. The present [Lean, read] tag records author-level reading of the pinned bodies. Independent review, Lean kernel replay, and compiled reachability from Main are [Open]. [Source ledger and classical references](../sources/SOURCES.md#ch05-trace-dual-tower)
 
 ## 5.4 Lemmas and proofs
 
