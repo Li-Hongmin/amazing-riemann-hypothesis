@@ -28,7 +28,7 @@ statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bo
 
 [§4.10.30](#p13-eta-tail) produces the alternating continuation and uniform tail used by the two-cutoff detector. [§4.10.31](#p13-zero-pair-kernel) proves the two finite pair-kernel estimates used in the Gram row.
 
-[§4.10.32](#p13-second-zero-count) derives the second detector and the nonprincipal count at the original modulus.
+[§4.10.32](#p13-second-zero-count) derives the second detector and the nonprincipal count at the original modulus. [§4.10.33](#p13-derivative-limit) explains why the locally uniform derivative limit differentiates the original Abel sum.
 
 [Section 4.11](#411-from-separated-inertia-lines-to-residual-irreducibility) follows the bad-prime handoff to residual irreducibility. [Section 4.11.1](#4111-why-a-prime-cycle-forces-primitivity-in-small-degree) proves the small-degree primitivity input to its Jordan call. [Section 4.11.2](#4112-why-three-fixed-points-suffice-in-jordans-theorem) proves the alternating containment step.
 
@@ -5587,7 +5587,7 @@ $$
 \bigl(n^{-\sigma}-(n+1)^{-\sigma}\bigr).
 \tag{4.30c}
 $$
-The first majorant is summable. On a compact subset $K$ of $\Re s>0$, choose $\delta=\min_{s\in K}\Re s>0$ and $R=\max_{s\in K}|s|$. The majorant $BRn^{-\delta-1}$ is uniform on $K$. Each summand is entire in $s$, so the locally uniform sum is holomorphic. This is the production of `G_differentiableOn`; its proof uses a ball about $s_0$ intersected with $\Re s>\Re s_0/2$ and the summable majorant $B(|s_0|+1)n^{-\Re s_0/2-1}$.
+The first majorant is summable. On a compact subset $K$ of $\Re s>0$, choose $\delta=\min_{s\in K}\Re s>0$ and $R=\max_{s\in K}|s|$. The majorant $BRn^{-\delta-1}$ is uniform on $K$. Each summand is entire in $s$, so the locally uniform sum is holomorphic. The [derivative-limit step](#p13-derivative-limit) completes the holomorphic limit argument. This is the production of `G_differentiableOn`; its proof uses a ball about $s_0$ intersected with $\Re s>\Re s_0/2$ and the summable majorant $B(|s_0|+1)n^{-\Re s_0/2-1}$.
 
 Finite summation by parts, with both endpoints retained, gives
 $$
@@ -5990,6 +5990,89 @@ The six block logarithms and the one from $J\le48\log x$ account for seven. Fina
 **The density call.** In `log_density_bound`, Lean unpacks the Count0 and Count1 witnesses before introducing $M,T,\sigma,S$. In the large-$q$, $\sigma\ge3/4$ branch it sends the filter $\chi\ne\mathbf1_M$ to `Count1`, projects $L(\rho,\chi)=0$ from `IsLZero`, uses `re_lt_one_of_isLZero` for the strict endpoint, and passes spacing within each character. This is the call at `PNTDens.lean:86–95`. The complementary principal filter goes to `Count0`. These two character filters are disjoint and exhaustive. See the [density assembly](#p13-spaced-zero-density) for the resulting `LogDensityM` witness $(24,10,|C_0|+|C_1|+3+3Q)$ with $Q$ the maximum of the two count thresholds. The resulting witness passes through `logDensityM_proof'` to `zero_sum_bound_lossy`. After `density_norm`, the call in `zeroSum_core` uses height $M^{A_1}+3$ and layer parameter $j+1$. [A2, PNTDens.lean:13–109, PNTFinal.lean:18,24 and PNTZSum.lean:482](../sources/SOURCES.md#ch04-second-zero-count-sources)
 
 **Reading boundary.** The local reading covers the two producers, the block specialization and their direct finite and dyadic inputs. The named nonprincipal continuation input is `LFunctionPartialSum.LFunction_eq_G`, with `G_differentiableOn`, `LFunction_eq_G_of_one_lt` and Mathlib's `DirichletCharacter.differentiable_LFunction` behind the half-plane identification. The latter uses `DirichletCharacter.differentiableAt_LFunction` and `ZMod.differentiableAt_LFunction`, with the Hurwitz inputs `differentiableAt_hurwitzZeta` and `differentiableAt_hurwitzZeta_sub_one_div`. The mean-square supply is `duality_inequality` with `coefficient_block_bound` and `divisor_square_bound`, consumed via the [first count](#p13-first-zero-count). The row supply `off_diagonal_bound` uses `pair_same_bound`, `pair_cross_bound` and `zero_spacing` from the preceding sections. The principal branch separately inherits `zFRDirichlet`, `principal_zeta_bound` and `eta_partial_sums`. The density wrapper inherits Mathlib's `DirichletCharacter.LFunction_ne_zero_of_one_le_re`. Independent review of this new section, Lean kernel replay and declaration-level reachability from Main remain [Open]. [Pinned declarations and credits](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+### 4.10.33 Passing to the limit in a derivative {#p13-derivative-limit}
+
+**Motivation.** The Abel series in [§4.10.30](#p13-eta-tail) supplies a function on the right half-plane. Analytic uniqueness there requires its holomorphy. [Chapter 17, §17.4.14.1](17-behrends-sphere-lemma-and-host-geometry.md#174141-why-dirichlet-series-can-be-differentiated-term-by-term) already explains how the Cauchy circle comparison produces a local uniform limit of derivatives. To identify that candidate with the derivative of the limit, we need a bound that survives division by the distance between the endpoints of a difference quotient. A derivative bound controls the *increment* of the approximation error in proportion to that distance. [Pinned declaration map](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+**Two examples [Expository].** Both use the cofinite filter on positive integers, so an eventual set contains all $n\ge N$ for some $N$.
+
+1. On $\mathbb R$ let $f_n(t)=t^2+(1+t^2)/n$. The derivatives are $2t+2t/n$ by expanding the square. Set $g(t)=t^2$ and $d(t)=2t$. On $[a-1,a+1]$, with $M=|a|+1$, the two errors are at most $(1+M^2)/n$ and $2M/n$. Taking $N=1+\lfloor\max(1+M^2,2M)/\varepsilon\rfloor$ ensures both errors are below $\varepsilon$ throughout that interval for $n\ge N$. For each fixed $n$ the derivative error grows without bound on $\mathbb R$. At the endpoints $-1,2$ of a sample segment, the values are $1+2/n,4+5/n$ and the derivatives are $-2-2/n,4+4/n$. Their increment is $3+3/n$, equal to the integral of $2(1+1/n)t$ from $-1$ to $2$. At any $a$ the quotient of $f_n$ is $(1+1/n)(2a+h)$ for $h\ne0$. The quotient of $g$ is $2a+h$, and its error from $d(a)$ is $|h|$ in norm. This gives the two-sided derivatives at both sample endpoints, which are interior to $\mathbb R$.
+
+2. On $|z|<1$ let $F_n(z)=\sum_{k=0}^n z^k$. Finite telescoping gives $(1-z)F_n(z)=1-z^{n+1}$. Differentiating this polynomial identity gives
+   $$
+   F_n'(z)=\frac{1-z^{n+1}}{(1-z)^2}-\frac{(n+1)z^n}{1-z}.
+   $$
+   On $|z|\le r$ with $0<r<1$, the candidates $g(z)=1/(1-z)$ and $d(z)=1/(1-z)^2$ satisfy
+   $$
+   |F_n-g|\le\frac{r^{n+1}}{1-r},\qquad
+   |F_n'-d|\le r^n\left(\frac{n+1}{1-r}+\frac{r}{(1-r)^2}\right).
+   $$
+   Put $q=\sqrt r$ and $C=2/(1-r)^2$. Since $(n+1)q^n\le\sum_{j\ge0}(j+1)q^j=1/(1-q)^2$ by multiplying two geometric series, both errors are bounded by $Cq^n/(1-q)^2$. Any $N$ with $q^N<\varepsilon(1-q)^2/C$ suffices. Every point of the open disk has a neighbourhood in one such closed disk. At the endpoints $0,1/2$ of a sample segment, the values are $1,2-2^{-n}$ and the derivatives are $1,4-(2n+4)2^{-n}$ for $n\ge1$. The increment is $1-2^{-n}$, giving the normalized increment $2-2^{1-n}$. At any base point $a$ in the disk the quotient of $g$ is $1/((1-a-h)(1-a))$. Its difference from $d(a)$ is $h/((1-a-h)(1-a)^2)$, bounded by $2|h|/|1-a|^3$ when $|h|<|1-a|/2$ and $a+h$ lies in the disk. This gives the complex derivatives at the sample endpoints. At the boundary point $1$, the finite values and derivatives are $n+1$ and $n(n+1)/2$, illustrating the restriction to the open disk.
+
+**Definitions.** The scalar field $\mathbb K$ is nontrivially normed and carries `IsRCLikeNormedField`, the real-or-complex normed-field structure used in the proof. Let $V$ be a normed $\mathbb K$-vector space. The map $v\mapsto L_v$, where $L_v(h)=hv$, is linear and isometric into the continuous linear maps from $\mathbb K$ to $V$. Indeed $\|L_v(h)\|=|h|\|v\|$, with equality in the operator-norm bound at $h=1$. A scalar derivative with value $v$ is the Fréchet derivative $L_v$. For general normed $\mathbb K$-spaces $E,V$, the Fréchet derivative of $f$ at $x$ is a bounded $\mathbb K$-linear map $A:E\to V$ with
+$$
+\lim_{y\to x}\frac{\|f(y)-f(x)-A(y-x)\|}{\|y-x\|}=0.
+$$
+Set the normalized remainder to zero at $y=x$, as in Lean's totalized inverse. [Pinned derivative definitions and criterion](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+A proper filter $\ell$ on $I$ is a family of subsets containing $I$, closed under supersets and finite intersections, and omitting the empty set. A predicate holds eventually when its truth set belongs to $\ell$. Pointwise convergence to $g$ on $U$ means that for every $z\in U$ and $\eta>0$ there is $A\in\ell$ such that $\|f_i(z)-g(z)\|<\eta$ for $i\in A$. For an open $U$, locally uniform convergence of $D_i$ to $D$ means that for every $x\in U$ and $\eta>0$ there are $r>0$ and $A\in\ell$ with $B(x,r)\subset U$ and
+$$
+\|D_i(z)-D(z)\|<\eta\qquad (i\in A,\ z\in B(x,r)).
+$$
+This is a product-filter estimate at $x$, with a common rectangle for each tolerance. In a curried filter the estimate holds for eventual $i$, then for $z$ sufficiently close to $x$ in a neighbourhood allowed to depend on $i$. A product-filter estimate implies the curried one. [Pinned convergence and filter declarations](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+#### Theorem 4.10.33. The locally uniform derivative limit [Lean, read]
+
+Let $U\subset\mathbb K$ be open, $f_i,g:\mathbb K\to V$ and $d:\mathbb K\to V$, with $i$ ranging along a proper filter $\ell$. Suppose that
+
+1. $\operatorname{deriv} f_i$ converges locally uniformly to $d$ on $U$.
+2. There is an eventual set of indices $i$ for which $f_i$ is differentiable everywhere on $U$.
+3. For every $z\in U$, $f_i(z)\to g(z)$ along $\ell$.
+
+Then at every $x\in U$, $g$ has derivative $d(x)$. The target $V$ may be incomplete. In the source, `DifferentiableOn` first supplies derivatives within $U$. Since $U$ is open, these are ordinary derivatives at its points. [UniformLimitsDeriv.lean:447–449,458,476–507](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+**Lemma. Mean value inequality along a segment.** If $H$ is Fréchet differentiable on a ball containing $x,y\in E$ and $\|DH(z)\|\le C$ throughout the ball, then
+$$
+\|H(y)-H(x)\|\le C\|y-x\|.
+$$
+The case $x=y$ holds directly. Otherwise the real segment $\gamma(t)=x+t(y-x)$ for $0\le t\le1$ stays in the ball by convexity. Restrict scalars to $\mathbb R$. The chain rule gives $p'(t)=DH(\gamma(t))(y-x)$ for $p=H\circ\gamma$, with norm at most $M=C\|y-x\|$. The composite is continuous on $[0,1]$. For $t<1$ the upper limit of the right difference quotients of $u(t)=\|p(t)-p(0)\|$ is at most $M$, because $u(t+s)-u(t)\le\|p(t+s)-p(t)\|$ for $s>0$.
+
+For $\lambda>0$ put $b(t)=(M+\lambda)t$. The set of $t$ where $u(t)\le b(t)$ is closed in $[0,1]$ and contains $0$. Take its largest point $t$. If $t<1$ and $u(t)<b(t)$, continuity gives a further point below the bound. If $t<1$ and $u(t)=b(t)$, take $s>0$ with $s<1-t$ so small that the right difference quotient of $u$ is less than $M+\lambda$. Then $u(t+s)<b(t+s)$, also contradicting maximality. Thus $u(1)\le M+\lambda$. Let $\lambda$ tend to zero. The pinned proof also restricts to a real affine segment and bounds the endpoint increment. Its fencing lemma uses a frequent small right slope at contact and adds a positive tilt before taking the limit. For continuously differentiable paths the same estimate follows by integrating $p'$ on $[0,1]$. The slope argument applies with arbitrary derivatives on the ball. [MeanValue.lean:75–107,137–155,224–231,280–321,326–332,346–350,424–441](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+**Proof of the theorem.** Use the local Fréchet argument at $x$. Suppose $D_i(z)$ is the derivative of $f_i$ on a product rectangle of eventual indices and a neighbourhood of $x$, $D_i\to D$ locally uniformly at $x$, and $f_i(z)\to g(z)$ at every point of a neighbourhood of $x$. For the scalar theorem use $E=\mathbb K$, $D_i(z)=L_{\operatorname{deriv}f_i(z)}$, and $D(z)=L_{d(z)}$. The isometry carries over the local uniform estimate.
+
+Write $Q_i(y)=(f_i(y)-f_i(x))/\|y-x\|$ and $Q(y)=(g(y)-g(x))/\|y-x\|$, with division by a positive real interpreted as scalar multiplication. Put both equal to zero at $x$. Given $\varepsilon>0$, choose $0<q<\varepsilon/3$. Take $r>0$ and $A\in\ell$ so the derivatives exist on $B(x,r)$ for $i\in A$, the function limits hold throughout that ball, and $\|D_i(z)-D(z)\|<q/2$ there for $i\in A$. These choices use a finite intersection of eventual sets and the minimum of the available radii. For $i,j\in A$ the derivative difference has norm at most $q$ on the ball. The segment lemma applied to $f_i-f_j$ gives
+$$
+\|Q_i(y)-Q_j(y)\|\le q\qquad (i,j\in A,\ y\in B(x,r)).
+$$
+At $y=x$ both quotients are zero. At each fixed $y\ne x$, convergence at $x$ and $y$ gives $Q_j(y)\to Q(y)$. More explicitly, for tolerance $\tau>0$ require both endpoint errors to be less than $\tau\|y-x\|/2$, intersect their eventual sets with $A$, and select $j$ from the resulting nonempty set. Thus $\|Q_i(y)-Q(y)\|\le q+\tau$ for every $\tau>0$, hence at most $q$. The choice of $j$ can depend on $y,\tau$. The resulting bound holds on the original ball for every $i\in A$. This is the passage from uniformly Cauchy normalized quotients to uniform comparison with their given limit. [UniformLimitsDeriv.lean:259–298](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+For each $i\in A$, differentiability at $x$ supplies $\delta_i>0$ with
+$$
+\frac{\|f_i(y)-f_i(x)-D_i(x)(y-x)\|}{\|y-x\|}<\varepsilon/3
+\qquad (0<\|y-x\|<\delta_i).
+$$
+With $h=y-x$ and $0<\|h\|<\min(r,\delta_i)$, add the increment error, the approximant's remainder and the linear-map error to get
+$$
+\frac{\|g(y)-g(x)-D(x)h\|}{\|h\|}
+\le \|Q(y)-Q_i(y)\|
++\frac{\|f_i(y)-f_i(x)-D_i(x)h\|}{\|h\|}
++\|D_i(x)-D(x)\|
+<q+\varepsilon/3+q/2<\varepsilon.
+$$
+The final summand uses the operator-norm inequality at $h$. The remainder at $y=x$ is zero. The first and third bounds are on product rectangles and the middle radius can depend on $i$. This is the code's curried estimate: for each $\varepsilon$ there is an eventual set of indices, each with a suitable radius. The left side is independent of $i$. Choose any member of the nonempty eventual set and use its radius to obtain the ordinary derivative limit. All limits used in this argument have prescribed values in $V$. Returning to $L_{d(x)}$ proves the scalar conclusion. $\square$ [UniformLimitsDeriv.lean:309–395,476–507](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+**Hypothesis tests [Expository].**
+
+- **Pointwise convergence of derivatives in place of local uniform convergence.** On $\mathbb R$, let $f_n(t)=\sqrt{t^2+n^{-2}}$. These smooth functions converge uniformly to $|t|$ because $0\le\sqrt{t^2+n^{-2}}-|t|\le1/n$. The derivatives $t/\sqrt{t^2+n^{-2}}$ tend pointwise to $\operatorname{sgn}(t)$, with value $0$ at $0$. At $t=1/n$ the derivative error is $1-1/\sqrt2$, which persists on every ball about zero for arbitrarily late indices. Both other hypotheses hold, including $f_n(0)\to0$. The limit has left and right slopes $-1,1$ at zero. The separate Runge control for weakening **function** convergence in the holomorphic-limit theorem is in [§17.4.14.1](17-behrends-sphere-lemma-and-host-geometry.md#174141-why-dirichlet-series-can-be-differentiated-term-by-term).
+- **Omit the prescribed value limit only at the base point.** Take $f_n(t)=0$, $d(t)=0$, and $g(t)=0$ except $g(0)=1$ on $\mathbb R$. The derivatives converge uniformly everywhere and the approximants are differentiable. Pointwise agreement holds at every $t\ne0$. The quotient at $0$ is $-1/h$, so the conclusion fails there. Conversely, a single matching value at zero cannot identify a *prescribed* $g$: take the same $f_n,d$ and $g(t)=t$. A classical one-base-value theorem instead constructs a limit. Trench treats real functions with continuous derivatives on a compact interval and integrates the uniform derivative limit, obtaining one-sided derivatives at its endpoints. [Trench, Free Edition 1 (March 2009), Theorem 4.4.11, printed pp. 244–245](https://people.math.sc.edu/girardi/book/TRENCH_REAL_ANALYSIS.PDF)
+
+**Return to the holomorphic limit and the same Abel series [Lean, read].** In `TendstoLocallyUniformlyOn.differentiableOn` keep the original filter, open set $U$, holomorphic approximants $F_i$ and locally uniform limit $F$. At $x\in U$, choose the compact neighbourhood $K\subset U$ used in the original proof. The Cauchy comparison of Chapter 17 chooses a positive radius $\delta$ with the closed thickening of $K$ inside $U$ and gives uniform convergence of $\operatorname{deriv}F_i$ on $K$ to $\operatorname{cderiv}_\delta F$, the Cauchy circle expression. On $\operatorname{int}K$ the approximants are eventually differentiable, and function values converge pointwise by their original local uniform convergence. Theorem 4.10.33 on this interior identifies the Cauchy expression as the derivative, in particular at $x$. The complex theorem uses a complete target for its Cauchy-integral step. The same Chapter 17 route identifies the derivative limit on compact sets and uses the finite-subset sums in `hasSum_deriv_of_summable_norm` in the original `LSeries_hasDerivAt` argument. [Chapter 17 source map and original differentiation calls](../sources/SOURCES.md#p13-termwise-differentiation-of-dirichlet-series)
+
+For `G_differentiableOn` keep $G_f=\sum_n d_n$ from [§4.10.30](#p13-eta-tail), with the same Abel summands and bounded partial sums. At $s_0$ with $\Re s_0>0$, its call to `Complex.differentiableOn_tsum_of_summable_norm` uses $B(s_0,1)\cap\{\Re w>\Re s_0/2\}$ and the summable majorant $B(|s_0|+1)n^{-1-\Re s_0/2}$ for $n\ge1$, with the zero summand handled separately. The finite subsets of natural indices, ordered by inclusion, give the `atTop` filter. Their sums are holomorphic and converge uniformly on this neighbourhood by the majorant. The preceding Cauchy comparison and derivative-limit step give the holomorphy used by the same `G_differentiableOn`. In `LFunction_eq_G` this supplies `analyticOnNhd` on the connected right half-plane. The existing agreement with the same periodic $L$-function on a neighbourhood of $2$ supplies the identity theorem. The original `eta_partial_sums` then uses that equality with $G_\epsilon$. The Count1 argument uses the inherited nonprincipal continuation input in [§4.10.32](#p13-second-zero-count). [Pinned A2 consumers](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+**Reading scope.** The scalar wrapper, normalized-increment and Fréchet limit proofs, segment estimate and displayed calls have author-level R3 reading. The Cauchy formula and finite-subset summation retain the scope credited in Chapter 17. The periodic and Hurwitz continuation and analytic uniqueness supplies retain their Chapter 4 status. Independent mathematical review of this subsection, Lean kernel replay and declaration-level reachability from Main remain [Open]. [Source and review record](../sources/SOURCES.md#ch04-derivative-limit-sources)
 
 ## 4.11 From separated inertia lines to residual irreducibility
 
