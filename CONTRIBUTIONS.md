@@ -3382,6 +3382,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad.** Their cited works supply the classical context for the power limits in the $p$-adic setting. [Printed references](sources/SOURCES.md#perfection-teichmuller-limit-source)
 - **Hongmin Li with AI assistance.** The book explains the pinned production proof, the uniform endpoint estimate, two model calculations and the effect of removing each completeness premise. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#perfection-teichmuller-limit)
 
+### Chapter 6 §6.4.39 Recovering exact root towers from their residues
+
+- **Mathlib.** Kenny Lau is credited in the pinned perfection and Teichmüller files, and Jiedong Jiang in the untilt wrapper. [Pinned declarations](sources/SOURCES.md#perfection-exact-root-towers-source)
+- **Levent Alpöge with Claude.** A2 supplies the fixed cyclotomic data and the actual `eps_root` and fitted-core consumers. [Original declaration numbers](sources/SOURCES.md#perfection-exact-root-towers-source)
+- **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad.** The cited texts give the classical compatible-root description and the transported operations in the $p$-adic case. [Printed references](sources/SOURCES.md#perfection-exact-root-towers-source)
+- **Hongmin Li with AI assistance.** The book explains every inverse coordinate and the two composite identities, computes two exact examples, proves the premise-deletion counterexample and traces the original scalar consumer. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#perfection-exact-root-towers)
+
 ### Chapter 5 §5.3.1.33 · Lifting subfield isomorphisms in a normal host
 
 - **Mathlib.** The pinned Normal files credit Kenny Lau, Thomas Browning and Patrick Lutz. The extension and algebraicity library supplies the split-target construction and the passage from a self-embedding to an automorphism. [Pinned library](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Basic.lean#L182-L235)

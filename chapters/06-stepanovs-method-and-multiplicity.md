@@ -48,7 +48,7 @@ The host geometry supplies the pure signatures used by `gram0Def` and the finite
 
 The crystalline period module follows the fixed-ratio and stable-line inputs to the local comparison. [Tensor injectivity and stable lines (§6.4.18)](#crystalline-tensor-and-lines) · [Gauss endpoint and slope (§6.4.19)](#acris-gauss-slope) · [Localization and completion (§6.4.20)](#acris-gauss-extension)
 
-The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core) · [The integral crystalline logarithm (§6.4.33)](#integral-crystalline-logarithm) · [The Teichmüller lift (§6.4.38)](#perfection-teichmuller-limit)
+The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core) · [The integral crystalline logarithm (§6.4.33)](#integral-crystalline-logarithm) · [The Teichmüller lift (§6.4.38)](#perfection-teichmuller-limit) · [Exact root towers (§6.4.39)](#perfection-exact-root-towers)
 
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field)
 
@@ -4618,6 +4618,98 @@ Delete precompleteness by taking $R=\mathbb Z$, $I=(5)$. This ring is separated,
 **The same tail in `eps_root`.** Fix the prime $\ell$, the given $P$ and $AI:\mathrm{LocAinf}(\ell,P)$, and let $R=\mathcal O_{\mathbb C_\ell}$ and $I=(\ell)$. The archive supplies the $I$-adically complete ring of integers. In `rootT`, take $x=(\varphi^{-1})^m AI.\varepsilon$, where $\varphi$ is Frobenius on the perfection. Inverse Frobenius shifts the sequence one place to the left because taking the $\ell$-th power restores the original coordinates. Therefore $x_n=q(AI.\zeta(m+n))$, by `zeta_coeff_root_iterate` and `AI.ε_coeff`. The witnesses in `eps_root` are the representatives $AI.\zeta(m+n)$. Iterating `AI.ζ_succ` gives their $\ell^n$-th powers *equal* to $AI.\zeta(m)$, also for $n=0$. They supply the witnesses at all the required precisions for `Perfection.teichmuller_spec`. Thus $\operatorname{rootT}(AI.\varepsilon,m)=AI.\zeta(m)$ in $R$. Moreover, every other representative of that shifted coordinate has $\ell^n$-th power congruent to this same root modulo $(\ell)^{n+1}$. Finally `AI.ζ_eq` takes the equality to $\mathbb C_\ell$ and returns the image of $P.\zeta_Q(m)$ for the same $P$. The fit in §6.4.32 uses `eps_root AI` directly, including its zero-index evaluation. [Lean, read] [`ExistsFinExt.lean:29–38,159–167` and the input instances](../sources/SOURCES.md#perfection-teichmuller-limit-source)
 
 **Classical context.** Fontaine constructs the compatible lifts by taking power limits in the $p$-adically complete setting. Brinon and Conrad prove the representative-independent shifted limit and describe its multiplication and addition. The pinned Lean construction above uses an arbitrary ideal $I$ under the stated adic hypotheses. Its source is `Mathlib/RingTheory/Teichmuller.lean`, and the map lands in $R$. The separate `WittVector.teichmuller` lands in a Witt-vector ring. [Paper] [Fontaine, *Astérisque* 223 (1994), Exposé II, §1.2.2, pp. 62–63](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad, CMI summer school preliminary notes (2009), Proposition 4.3.1 and Remark 4.3.2, p. 52](https://math.stanford.edu/~conrad/papers/notes.pdf) · [Pinned source record](../sources/SOURCES.md#perfection-teichmuller-limit-source)
+
+<a id="perfection-exact-root-towers"></a>
+
+### 6.4.39 Recovering exact root towers from their residues
+
+**Motivation.** The Teichmüller map of §6.4.38 takes a compatible sequence of residues and gives one element of the original ring. To recover a whole tower of roots, apply that map to each tail. The resulting elements must satisfy the power relations as equalities in the ring. We will show that they do and that every compatible sequence of residues has exactly one such lift. [The Teichmüller lift](#perfection-teichmuller-limit)
+
+#### Two examples
+
+**Constant residues in the three-adic integers.** Take $R=\mathbb Z_3$ and $I=3R$. The inverse-limit description by $\mathbb Z/3^k\mathbb Z$ gives completeness and separation. Frobenius on $\mathbb F_3$ fixes every element, since $0^3=0$, $1^3=1$ and $2^3\equiv2\pmod3$. Every residue tower is therefore constant. For the residues $0$ and $1$, take the same representatives at all depths. All their positive powers are unchanged, so their exact lifts are constant $0$ and constant $1$. For the residue $2$, the tail beginning at any position $m$ is again constant $2$. Using $-1$ as a representative at every depth $k$, its $3^k$-th power is $-1$ since $3^k$ is odd. Thus every recovered coordinate is $-1$, with $(-1)^3=-1$. With the representative $2$ at depths $0,1,2$, the powers $2,8,512$ reduce to $2,8,26$ modulo $3,9,27$, respectively. These are the same three residues of $-1$. At every higher depth the previously proved estimate applies to $2$ and $-1$. [Expository]
+
+**A tower of square roots in a complete extension.** Let $K=\mathbb C_2$, the completion of an algebraic closure of $\mathbb Q_2$. Normalize the extended valuation by $v(2)=1$, with $v(0)=+\infty$. Take $R=\{a\in K:v(a)\ge0\}$ and $I=2R$. For $k\ge1$, $I^k=\{a\in R:v(a)\ge k\}$ by division by $2^k$. An $I$-adic Cauchy sequence converges in $K$, the limit belongs to the closed unit ball $R$, and the bounds at each $I^k$ pass to the limit. The intersection of the $I^k$ is zero since a nonzero element has finite valuation. The quotient has characteristic $2$ because $2$ vanishes and $1$ survives. [Expository]
+
+Start with $a_0=2$ and choose $a_{m+1}$ in the algebraic closure with $a_{m+1}^2=a_m$. The relation $2v(a_{m+1})=v(a_m)$ gives $v(a_m)=2^{-m}$. All terms lie in $R$. The residue tower $x_m=q(a_m)$ has $x_0=0$ and $x_m\ne0$ for every $m\ge1$, since $v(a_m)<1$. In particular $x_1$ is nonzero and square-zero in $R/I$. For the coordinate at $m$, take the representatives $a_{m+k}$ at each depth $k$ of the tail. Repeated squaring gives
+$$
+a_{m+k}^{2^k}=a_m.
+$$
+The recovered tower is $(2,a_1,a_2,\ldots)$, with $a_1^2=2$, $a_2^2=a_1$ and $a_2^4=2$. The depth-one perturbed representative yields
+$$
+(a_{m+1}+2)^2=a_m+4(a_{m+1}+1),
+$$
+so it recovers $a_m$ modulo $4R$ for every $m$. At depth two, $a_{m+2}+2$ first squares to $a_{m+1}+4(a_{m+2}+1)$. Squaring again gives $a_m$ modulo $8R$, since the cross term is a multiple of $8$ and the squared error a multiple of $16$. The zero residue tower and $x$ both start at residue zero. Their recovered zeroth terms are $0$ and $2$, respectively. [Expository]
+
+#### Definitions and the shift
+
+Let $p$ be prime, let $R$ be any commutative ring with identity, and let $I$ be an ideal such that $S=R/I$ has characteristic $p$. Assume that $R$ is $I$-adically precomplete and separated, as bundled by `IsAdicComplete I R`. Write $q:R\to S$ for reduction. For a commutative monoid $M$ put
+$$
+T_M=\operatorname{Perfection}(M,p)
+=\{(v_n)_{n\ge0}:v_n\in M,\ v_{n+1}^p=v_n\text{ for all }n\}.
+$$
+Multiplication and the identity tower are coordinatewise. Use the multiplicative monoids of $R$ and $S$ to form $T_R$ and $T_S$. The root relations in $T_R$ are equalities in $R$. In $T_S$, addition is also coordinatewise because Frobenius on $S$ preserves addition. The general hypotheses give $T_R$ the coordinatewise multiplicative structure used here. [Lean, read] [Perfection, multiplication and coefficients](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+**Shift lemma.** For $v\in T_M$ set $(sv)_n=v_{n+1}$. The root relation at $n+1$ makes $sv$ a tower, and the shift preserves products and the identity. The coordinatewise $p$-power map on $T_M$ has $s$ as its inverse. At each $n$, both $(s(v^p))_n$ and $((sv)^p)_n$ equal $v_{n+1}^p=v_n$. Induction gives $(s^m v)_n=v_{n+m}$. On $T_S$ this is inverse Frobenius on the perfection. It exists by compatibility in the perfection without requiring Frobenius bijectivity on $S$ itself. [Lean, read] [The monoid shift and its Frobenius form](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+#### Theorem (reduction of exact root towers)
+
+Under the stated hypotheses, coordinatewise reduction is a multiplicative equivalence
+$$
+Q:T_R\xrightarrow{\sim}T_S,\qquad Q(v)_n=q(v_n).
+$$
+For $x\in T_S$ its inverse $L$ is given at every $m\ge0$ by
+$$
+L(x)_m=(s^m x)^\sharp.
+$$
+Equivalently, for any sequence $(r_j)_{j\ge0}$ in $R$ with $q(r_j)=x_j$,
+$$
+L(x)_m=\lim_{k\to\infty}r_{m+k}^{p^k},
+\qquad L(x)_m-r_{m+k}^{p^k}\in I^{k+1}\quad(k\ge0).
+$$
+Thus there is exactly one sequence in $R$ whose successive $p$-th powers agree exactly and whose reduction is $x$. The operations in the equivalence are those of monoids, as in `Perfection.quotientMulEquiv`. [Lean, read] [The pinned equivalence and coefficient formulas](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+**Proof.** Use the preceding Teichmüller theorem as an input. For $y\in T_S$ the sharp map is a monoid homomorphism to $R$, and for every representative $b$ of $y_k$ it gives $y^\sharp-b^{p^k}\in I^{k+1}$. The criterion `teichmuller_spec` identifies $y^\sharp$ with any scalar that agrees at those precisions with some such representative power at each depth $k$. We need the two scalar identities that follow from this input. For any $y\in T_S$ and $v\in T_R$ they are
+$$
+q(y^\sharp)=y_0,\qquad Q(v)^\sharp=v_0.
+$$
+The first is `mk_teichmuller`, whose proof uses the existing bound at depth zero, where $p^0=1$ and $I^{0+1}=I$. The theorem `mk_comp_teichmuller` packages the resulting equality of monoid homomorphisms. The second identity is `teichmuller₀_mapMonoidHom_idealQuotientMk`. Its witness in the old specification is the actual $v_k$, with $q(v_k)=Q(v)_k$ and $v_k^{p^k}=v_0$ by $k$ successive root relations, including the identity for $k=0$. The monoid and monoid-with-zero versions of the sharp map have the same values. [Lean, read] [The two scalar identities](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+Since $q$ preserves powers, $q(v_{m+1})^p=q(v_m)$ and $Q$ is well defined. It preserves products and the identity coordinatewise. For $L$ use $(s^{m+1}x)^p=s^m x$ and the old multiplicativity of the Teichmüller map. Then
+$$
+L(x)_{m+1}^p
+=\big((s^{m+1}x)^\sharp\big)^p
+=\big((s^{m+1}x)^p\big)^\sharp
+=(s^m x)^\sharp
+=L(x)_m.
+$$
+Thus $L(x)$ is an exact tower. Each $s^m$ and the sharp map preserve products and the identity, so $L$ does too. The bound and the limit for $L(x)_m$ follow by applying the already established theorem to $s^m x$. Its coordinate at depth $k$ is $x_{m+k}$, so the exponent and precision are $p^k$ and $I^{k+1}$ at every starting index $m$. [Lean, read] [The lift constructor and the inherited precision](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+The composite on the residue side is the identity, since $Q(L(x))_m=q((s^m x)^\sharp)=(s^m x)_0=x_m$. For the other composite, $Q$ commutes with $s$ by coordinatewise reduction. Thus
+$$
+L(Q(v))_m=(s^m Q(v))^\sharp=Q(s^m v)^\sharp=(s^m v)_0=v_m.
+$$
+Equality at every coordinate is equality of towers. Any exact $v$ reducing to $x$ must therefore be $L(Q(v))=L(x)$. This proves existence and uniqueness for every $x$. [Lean, read] [The two inverse identities](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+**How Lean packages the inverse.** For commutative monoids $M,N$ with bijective $p$-power map on $M$, `liftMonoidHom` sends a monoid homomorphism $f:M\to N$ to the monoid homomorphism into $T_N$ whose $n$-th coordinate at $u\in M$ is $f(P_{p^n}^{-1}(u))$, where $P_d$ denotes $d$-th powering on $M$. Since $P_{p^n}=P_p^n$ by composition of power maps, its inverse is the $n$-fold iterate of $P_p^{-1}$. Consecutive coordinates satisfy the root relation by applying $f$ to $(P_{p^{n+1}}^{-1}(u))^p=P_{p^n}^{-1}(u)$. Products and the identity are preserved coordinatewise. The inverse on homomorphisms is composition with coefficient zero. In one direction, at $n=0$ the inverse power map is the identity. In the other, given a monoid homomorphism $h:M\to T_N$, set $w=P_{p^n}^{-1}(u)$. The reconstructed $n$-th coefficient is $h(w)_0=h(w)_n^{p^n}=h(w^{p^n})_n=h(u)_n$. The lift also preserves pointwise products of homomorphisms since evaluation at $P_{p^n}^{-1}(u)$ preserves them at every $n$. In particular, two such homomorphisms into $T_N$ are equal if their coefficient-zero homomorphisms agree. [Lean, read] [The complete lift body](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+Lean uses $M=T_S$, $N=R$ and $f(y)=y^\sharp$, so the inverse power on $M$ is the shift. In `quotientMulEquiv` the identities for the two composite homomorphisms are proved by injectivity of coefficient-zero composition on the corresponding homomorphism spaces. At coefficient zero the composites reduce to the two scalar identities above. The standalone theorem `coeff_quotientMulEquiv` reads off reduction at every $n$, and `coeff_zero_symm_quotientMulEquiv` identifies inverse coefficient zero with `teichmuller₀`. The full inverse coordinate formula follows directly from the body of `liftMonoidHom`. [Lean, read] [The constructor and its two coefficient lemmas](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+#### Remarks and application
+
+**Addition on exact towers.** The equivalence can transport addition from $T_S$ to the set $T_R$. For exact towers $v,w$ in $R$, the transported sum at $m$ is $L(Q(v)+Q(w))_m$. The elements $v_{m+k}+w_{m+k}$ represent the required tail residues, so the theorem computes this coordinate as $\lim_{k\to\infty}(v_{m+k}+w_{m+k})^{p^k}$. In the three-adic example two constant unit towers have coordinatewise sum $(2,2,\ldots)$. This sequence fails the cubic relation since $8\ne2$ in $\mathbb Z_3$. Their sum in $T_S$ is the constant residue $2$, and its exact lift has every coordinate $-1$. Coordinatewise multiplication remains the multiplication in the theorem. [Expository] [Classical formulas for the two operations](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+**Dropping precompleteness.** Take $R=\mathbb Z_{(5)}$, the rationals whose denominators are prime to $5$, and $I=5R$. Then $R/I=\mathbb F_5$ and $\bigcap_k5^kR=0$ by the $5$-adic valuation on nonzero rationals. Consider the constant residue tower $2$. If $v$ were an exact lift, $v_0$ would be nonzero and $v_0=v_n^{5^n}$ for every $n$. For every rational prime $\lambda$, let $v_\lambda$ denote its integer exponent in the prime factorization of a nonzero rational. Then $v_\lambda(v_0)=5^n v_\lambda(v_n)$ is divisible by $5^n$ for every $n$, so it is zero. It follows that $v_0=1$ or $v_0=-1$, neither of which reduces to $2$. Thus reduction fails to be surjective. To see precompleteness fail directly, choose the compatible residues of an element of $\mathbb Z_5\setminus\mathbb Z_{(5)}$ at all powers of $5$. The inclusion is proper since $\mathbb Z_{(5)}$ is countable and the independent base-five digit sequences make $\mathbb Z_5$ uncountable. Integer representatives of these residues form an adic Cauchy sequence in $R$ whose limit with those residues would have to be the chosen element of $\mathbb Z_5$. [Expository]
+
+**The same cyclotomic tower in `FitsEx.eps_root`.** Fix the original prime $\ell$, $P$ and $AI:\mathrm{LocAinf}(\ell,P)$. In the ring $O=\mathcal O_{\mathbb C_\ell}$ take $I=(\ell)$ and write $\varepsilon=AI.\varepsilon$. The scoped A2 instances supply the hypotheses for `PreTilt.untilt`, which is the sharp map for this principal ideal. The fields `AI.ε_coeff` and `AI.ζ_succ` say that the complete residue tower $\varepsilon$ is the reduction of the exact tower $m\mapsto AI.\zeta(m)$. Hence for the same data the inverse equivalence gives
+$$
+L(\varepsilon)_m=AI.\zeta(m),\qquad
+L(s^m\varepsilon)_n=AI.\zeta(m+n)
+\quad(m,n\ge0).
+$$
+The definition `rootT` evaluates `PreTilt.untilt` on $s^m\varepsilon$, so its value is $L(s^m\varepsilon)_0=L(\varepsilon)_m$. The actual proof of `FitsEx.eps_root AI m` invokes `Perfection.teichmuller_spec` with the same tail as its witness, as shown in §6.4.38, and applies `AI.ζ_eq m` to identify the value in $\mathbb C_\ell$ with the image of $P.\zeta_Q(m)$. For fixed $m$ its *output* reads only coordinate zero of the shifted exact tower. Its input proof uses every depth of that tail. In `exists_fits`, the call at $m=0$ supplies $\varepsilon^\sharp=1$, and the field `Core.ε_root` stores the family of equalities for all $m$ using `eps_root AI`. This family reads all coordinates by evaluating coefficient zero on successive shifts. The archived consumer uses the scalar specification directly. [Lean, read] [The original consumer and call sites](../sources/SOURCES.md#perfection-exact-root-towers-source)
+
+**Literature.** Fontaine gives the shifted limit, the bijection and the two operation laws in the $p$-adically complete setting. Brinon and Conrad give the bijection in Proposition 4.3.1 and the transported operations in Remark 4.3.2. Their ideal $\mathfrak a$ satisfies $pO\subseteq\mathfrak a$ and $\mathfrak a^N\subseteq pO$ for some $N$. The arbitrary $I$-adic statement above follows the pinned Mathlib declaration. [Paper] [Fontaine, *Astérisque* 223 (1994), Exposé II, §1.2.2, pp. 62–63](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad, CMI preliminary notes (24 June 2009), p. 52](https://math.stanford.edu/~conrad/papers/notes.pdf)
 
 ---
 
