@@ -29,3 +29,5 @@ The chapter continues with [§7.4.3.17](07-chains-of-theta-lifts.md#74317-separa
 [§7.4.3.29](07-chains-of-theta-lifts.md#74329-why-fixed-vectors-complement-the-coinvariant-relations) constructs the fixed coefficient projection along the coinvariant relations and applies it to the coefficient vanishing step of Lemma 7.3m.
 
 [§7.4.3.30](07-chains-of-theta-lifts.md#74330-how-local-compactness-and-total-disconnectedness-give-compact-open-subgroups) proves the compact open neighborhood and uniform right-multiplier lemmas that supply the initial compact open subgroup.
+
+[§7.4.3.31](07-chains-of-theta-lifts.md#74331-recovering-the-cell-modulus-from-integral-matrices-and-diagonal-powers) computes the five diagonal factors of the cell scalar, proves reduction from arbitrary cell matrices using the integral subgroup, and returns the equality to the coefficient intertwiner.
