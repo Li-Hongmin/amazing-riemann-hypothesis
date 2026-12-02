@@ -61,6 +61,7 @@
 <!-- Chapter 12, §12.4.4 includes Why regular fixed-line counts become marked pair sums (#why-regular-fixed-line-counts-become-marked-pair-sums). -->
 <!-- Chapter 13 includes the invariant-subspace counts for the Gram matrix in §13.4.6.1 (#13461-counting-invariant-subspaces-and-cyclic-vectors-for-the-gram-matrix). -->
 <!-- Chapter 13 includes §13.4.9.4 (#13494-block-test-matrices-torus-values-and-the-orbit-criterion-from-power-sums) on left-multiplication block test matrices, cuspVal_eq_torusValue, and the punctured-orbit power-sum criterion. -->
+<!-- Chapter 13 includes §13.4.9.5 (#13495-nonvanishing-of-character-times-level-idempotents-for-cuspidal-product-types) on the twisted base-level idempotent product. -->
 - [13. Green's theorem and the literature layer](chapters/13-greens-theorem-and-the-literature-layer.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
