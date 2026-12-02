@@ -167,6 +167,8 @@ as Chapter 2 through `chapters/05-the-square-root-barrier-core-gm.md` as Chapter
 cites `sources/SOURCES.md`, Part II, by entry ID.
 
 Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and its named inputs at the stated reading levels. §13.4.9 proves choice invariance on the general linear group using the common splitting layer and the fixed-lift Gram and expansion identities. §13.4.10 proves that the signed candidate is the character of a simple representation: the integral norm-one lattice fact, the identity value by a count over the subspace lattice, and the `FDRep` interface, all on the general linear group as in §13.4.9.
+**Chapter 10, §10.4.12.5.** Use an Artin–Rees shift to lift a compatible kernel element into the intrinsic completion of the original relation module. The two endpoints and the elimination of the original tensor-comparison kernel are explicit. [Subsection](../chapters/10-congruence-modules-to-sha.md#adic-completion-exactness)
+
 **Chapter 10, §10.4.12.1.** Rees finite generation bounds the generator degrees of the intersected filtration. The resulting recurrence gives one cutoff for all relation functionals and supplies the stability step used in the GoodO separation argument. [Subsection](../chapters/10-congruence-modules-to-sha.md#artin-rees-uniform-truncation)
 
 **Chapter 10, §10.4.12.2.** Construct an injective target by evaluating additive characters and coextending scalars. Prove the equivalence between categorical and linear extension and trace the fixed residue embedding into the original Selmer coefficient sequence. [Subsection](../chapters/10-congruence-modules-to-sha.md#injective-target-for-selmer-relations)

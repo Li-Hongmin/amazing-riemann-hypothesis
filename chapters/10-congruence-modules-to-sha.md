@@ -22,6 +22,7 @@
 > and the [open coefficient-ring proof](#1047145-open-coefficient-rings-finite-quotients-and-adic-completeness) in §10.4.7.14.5,
 > the [Artin–Rees proof and common relation truncation](#artin-rees-uniform-truncation) in §10.4.12.1,
 > the [Hilbert basis theorem for the Rees algebra](#hilbert-basis-for-rees) in §10.4.12.4,
+> [exactness of adic completion](#adic-completion-exactness) in §10.4.12.5,
 > [finite-module adic completion](#finite-modules-along-the-same-ideal) in §10.4.12.3,
 > the [construction of one injective target](#injective-target-for-selmer-relations) in §10.4.12.2,
 > the [compatible Tate generator](#10414-a-compatible-tate-generator-for-torsion-coefficients) and its local top-degree consumer in §10.4.14,
@@ -5037,7 +5038,7 @@ All archive references are to A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6
 
 ### 10.4.12 A square presentation of the global Selmer functor
 
-The coefficient-ring completeness supply and the intrinsic completion of the finite relation module are developed in [§10.4.12.3](#finite-modules-along-the-same-ideal).
+The coefficient-ring completeness supply and the intrinsic completion of the finite relation module are developed in [§10.4.12.3](#finite-modules-along-the-same-ideal). The exactness input to its tensor comparison is proved in [§10.4.12.5](#adic-completion-exactness).
 
 #### Motivation
 
@@ -5378,7 +5379,7 @@ For $P=R^d$ with $d$ finite, $I^nP=(I^n)^d$ by expansion in the coordinate vecto
 
 Finite generation of $M$ now gives a surjection $p:R^d\to M$ sending each $e_i$ to a chosen generator. The composite $\widehat p\,T_P$ is surjective. Naturality identifies it with $T_M(1\otimes p)$. Explicitly, lift $c$ to $\widehat P_I$, take its coordinates $(a_i)_i$, and apply $T_M$ to $\sum_i a_i\otimes p(e_i)$. This gives $c$ in every degree. The argument works over any commutative $R$, for every ideal $I$. [Pinned tensor map and its surjectivity proof](../sources/SOURCES.md#chapter-10-finite-adic-completion)
 
-**The Noetherian tensor comparison.** The pinned library also proves that $T_M$ is bijective for finite $M$ over Noetherian $R$. With $K=\ker p$, tensor right exactness gives $\widehat R\otimes_R K\to\widehat R\otimes_R P\to\widehat R\otimes_R M\to0$. The completed row $\widehat K_I\to\widehat P_I\to\widehat M_I\to0$ is exact by the named `AdicCompletion.map_exact` and the surjectivity of $\widehat p$. The exactness uses the [Artin–Rees comparison](#artin-rees-uniform-truncation) of the induced and intrinsic filtrations on $K$. Given $t\in\ker T_M$, lift it to $s$ in the middle tensor term. Then $T_P(s)$ comes from $\widehat K_I$. Since $K$ is finite by Noetherianity, that preimage is $T_K(r)$ for some $r$. Subtracting the image of $r$ from $s$ gives an element with zero $T_P$ image by naturality. Injectivity of $T_P$ makes this difference zero, so $t=0$. The resulting equivalence sends $\eta_M(z)$ back to $1\otimes z$. For this stronger declaration, Lean places $R$ and $M$ in the same universe. The surjectivity lemma has independently polymorphic ring and module types. [Fixed exactness and tensor comparison](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+**The Noetherian tensor comparison.** The pinned library also proves that $T_M$ is bijective for finite $M$ over Noetherian $R$. With $K=\ker p$, tensor right exactness gives $\widehat R\otimes_R K\to\widehat R\otimes_R P\to\widehat R\otimes_R M\to0$. The completed row $\widehat K_I\to\widehat P_I\to\widehat M_I\to0$ is exact by [the shifted lift in §10.4.12.5](#adic-completion-exactness), which proves `AdicCompletion.map_exact` and tracks the right surjectivity separately. Given $t\in\ker T_M$, lift it to $s$ in the middle tensor term. Then $T_P(s)$ comes from $\widehat K_I$. Since $K$ is finite by Noetherianity, that preimage is $T_K(r)$ for some $r$. Subtracting the image of $r$ from $s$ gives an element with zero $T_P$ image by naturality. Injectivity of $T_P$ makes this difference zero, so $t=0$. The resulting equivalence sends $\eta_M(z)$ back to $1\otimes z$. For this stronger declaration, Lean places $R$ and $M$ in the same universe. The surjectivity lemma has independently polymorphic ring and module types. [Fixed exactness and tensor comparison](../sources/SOURCES.md#chapter-10-finite-adic-completion)
 
 ##### Lemma 10.4.12.3e. Completeness of the ring supplies the Jacobson condition [Lean, read]
 
@@ -5504,6 +5505,120 @@ Chapter 12 consumes the very same finite-type theorem directly. In `GlobalTheory
 **Reading note.** Chapter 17 supplies ACC and finite modules, and [§11.4.9.12](11-the-window-bound-vwin.md#formal-power-series-noetherian) supplies Cohen's criterion and the formal power series theorem. The polynomial proof uses finitely many coefficients in each polynomial and a finite descent in degree. The Stacks Project proves the polynomial result by stabilizing coefficient ideals for a chain of polynomial ideals and then descending on degree, in *Commutative Algebra*, version 14 July 2026, printed p. 63, Lemma 31.1. [Paper] [Stacks 00FN](https://stacks.math.columbia.edu/tag/00FN)
 
 The declaration map records the fixed source bodies, direct imported interfaces and reading status. The worked examples and the strict chain are book exposition. [Sources and scope](../sources/SOURCES.md#chapter-10-hilbert-basis-for-rees)
+
+#### 10.4.12.5 Why adic completion preserves this exact sequence {#adic-completion-exactness}
+
+**Motivation.** In the [finite-module tensor comparison](#finite-modules-along-the-same-ideal), a tensor in $\ker T_M$ lifts to the tensor term of a finite free presentation. To remove that lift we need to lift its completed image into the completion of the original relation submodule. A relation that vanishes modulo $I^n$ in the ambient module can survive modulo the intrinsic $n$-th power in the relation module. The Artin–Rees bound tells us how far to advance in the ambient tower to obtain an intrinsic lift at the desired precision.
+
+##### Example A. Multiplication by $p^2$ over the integers [Expository]
+
+Fix a prime $p$. Take $R=\mathbb Z$, $I=(p)$ and
+$$0\longrightarrow\mathbb Z\xrightarrow{p^2}\mathbb Z
+ \xrightarrow{\mathrm{red}}\mathbb Z/p^2\longrightarrow0.$$
+The middle and left quotients at level $n$ are $\mathbb Z/p^n$. The right quotient is $\mathbb Z/p^{\min(n,2)}$. The induced right map reduces to that modulus and is onto. For every $n\ge0$,
+$$
+\ker f_n=p^{\max(n-2,0)}\mathbb Z/p^n\mathbb Z,\qquad
+\operatorname{im}f_n=\ker g_n
+  =p^{\min(n,2)}\mathbb Z/p^n\mathbb Z .
+$$
+Indeed $p^2a$ vanishes modulo $p^n$ precisely when $p^{\max(n-2,0)}$ divides $a$, while the reductions of multiples of $p^2$ are exactly the indicated kernel of reduction. In particular $f_1=f_2=0$ although their left modules are nonzero. In the middle term $K=p^2\mathbb Z$, so $F_n=K\cap p^n\mathbb Z=p^{\max(n,2)}\mathbb Z$ and $p^nK=p^{n+2}\mathbb Z$. The induced quotient $K/F_n$ identifies with the image above via the same integer representative. Ambient depth $n+2$ suffices for intrinsic depth $n$, and for $n\ge1$ any smaller ambient depth is insufficient.
+
+The first two completions are $\mathbb Z_p$ by the compatible residue description, and the right completion is $\mathbb Z/p^2$ by stabilization at level $2$. For any compatible $c=(c_j)_j$ with $c_2=0$, choose a representative $b_{n+2}$ of $c_{n+2}$. For $n\ge0$ it is divisible by $p^2$. Set $a_n=b_{n+2}/p^2$. A change of representative alters $a_n$ by a multiple of $p^n$. Also $b_{n+3}-b_{n+2}$ is a multiple of $p^{n+2}$, so $a_{n+1}-a_n$ is a multiple of $p^n$. Thus $(a_n\bmod p^n)_n$ is compatible, and multiplying by $p^2$ gives $c$ at every level by reduction from $n+2$ to $n$. If multiplication by $p^2$ gives zero, using level $n+2$ shows that the original level $n$ is zero. A right class lifts via any integer representative. Hence the completed maps are still multiplication by $p^2$ and reduction, with middle kernel $p^2\mathbb Z_p$. For a concrete input take $b_{n+2}=p^2\sum_{j=0}^{n-1}p^j$, with empty sum zero. The lifted digits are all $1$, giving $1/(1-p)$, since multiplying the partial sum by $1-p$ gives $1-p^n$.
+
+##### Example B. Completion with a torsion summand [Expository]
+
+Let $k=\mathbb Q$, $R=k[t]$, $I=(t)$. The polynomial ring over a field is Euclidean, hence Noetherian. Put $M=R\oplus R/(t^2)$, $N=R\oplus R/(t^3)$, $P=k^2$ with $tP=0$. Define
+$$
+f(a,\bar b)=(ta,\overline{tb}),\qquad
+g(c,\bar d)=(c(0),d(0)).
+$$
+Multiplication by $t$ from $R/(t^2)$ into $R/(t^3)$ is well-defined and injective by coefficient comparison. Thus $f$ is injective, its image is $tN=\ker g$, and constant pairs show $g$ is onto. The second summands have nonzero $I$-torsion. At level $n\ge1$, the source is $R/(t^n)\oplus R/(t^{\min(n,2)})$, the middle term is $R/(t^n)\oplus R/(t^{\min(n,3)})$, and the target is $k^2$. The quotient maps $f_n,g_n$ use the same formulas. Their kernel and image are
+$$
+\begin{aligned}
+\ker f_n&=(t^{n-1})/(t^n)\ \oplus\
+ \begin{cases}(t^{n-1})/(t^n),& n=1,2,\\ 0,& n\ge3,\end{cases}\\
+\operatorname{im}f_n=\ker g_n&=(t)/(t^n)\ \oplus\
+ (t)/(t^{\min(n,3)}),\qquad \operatorname{im}g_n=k^2 .
+\end{aligned}
+$$
+The first kernel summand consists of the degree-$n-1$ term that multiplication by $t$ discards. In the torsion summand there is one discarded degree for $n=1,2$, and every source coefficient survives for $n\ge3$. A pair in the middle kernel has zero constants and can therefore be divided by $t$ to give a source representative. All level-zero terms are zero. For $K=tN$ the induced layers are $F_0=K$ and $F_n=t^nN$ for $n\ge1$, and $t^nK=t^{n+1}N$. Consequently $K/F_n$ maps isomorphically onto the displayed middle kernel, and the least shift in the uniform bound $F_{n+c}\subseteq t^nK$ is $1$, as seen in the free coordinate.
+
+The free coefficients are recovered one by one in $k[[t]]$, and the torsion quotients stabilize at levels $2$ and $3$. This gives completions $k[[t]]\oplus R/(t^2)$, $k[[t]]\oplus R/(t^3)$ and $k^2$. The maps are still multiplication by $t$ and evaluation of constants. Any completed middle element with zero constants has an exact preimage obtained by shifting the first series down by one degree and sending the second coordinate $\alpha t+\beta t^2$ to $\alpha+\beta t$ modulo $t^2$. Both divisions are unique, so the completed left map is injective. The right map is onto by constant pairs.
+
+For instance take the completed middle element $(t/(1-t),\overline{t+t^2})$. At ambient depth $j=n+1$, use the truncations of these two entries below degree $j$, and add $t^j(1,\overline 1)$ as an error in $N$. Subtract that error as the deep lift of its zero right image. Division by $t$ gives the first partial sum $\sum_{r=0}^{n-1}t^r$ and the truncation of $1+t$ below degree $n$ modulo $t^2$. The adjacent differences are in $t^n M$, including the torsion increment at $n=1$. The resulting completion element is $(1/(1-t),\overline{1+t})$. Applying $\widehat f$ and reducing at any depth gives the original pair.
+
+##### Definition. Two filtrations of one image [Lean, read]
+
+Let $R$ be commutative and $I\subseteq R$ any ideal. For a module $X$ put $Q_n(X)=X/I^nX$ for $n\ge0$, with $Q_0(X)=0$. The completion $\widehat X=\varprojlim_n Q_n(X)$ consists of compatible families with respect to quotient reduction. For $h:X\to Y$ linear, write $h_n:Q_n(X)\to Q_n(Y)$ for the map on quotients and $\widehat h$ for its coordinatewise action. A family $x\in\widehat X$ has representatives $b_j\in X$ with $x_j=[b_j]_j$. Compatibility gives $b_j-b_i\in I^iX$ for $i\le j$. Conversely these congruences, or just the adjacent congruences, give an element of the completion. In the adjacent case the general congruence follows by adding successive differences. This is the Cauchy sequence model already used in the finite-module comparison. The maps on completions are linear over $\widehat R$ by scalar multiplication in the quotients. [Pinned definitions and functoriality](../sources/SOURCES.md#chapter-10-adic-completion-exactness)
+
+##### Lemma. Induced layers and shifted precision [Lean, read]
+
+Take an exact pair of $R$-linear maps $f:M\to N$, $g:N\to P$ with $f$ injective and $g$ surjective. Set $K=f(M)=\ker g$ and $F_j=K\cap I^jN$. The intrinsic filtration on $K$ is $I^jK=f(I^jM)$, since ideal multiplication consists of finite sums and $f$ is linear. Surjectivity likewise gives $g(I^jN)=I^jP$: in each scalar multiple in $I^jP$, lift the element being multiplied. In particular, for every $j$ there is a short exact row
+$$0\longrightarrow K/F_j\xrightarrow{[v]\mapsto[v]_j}Q_j(N)
+ \xrightarrow{g_j}Q_j(P)\longrightarrow0.$$
+The left map is injective by the definition of $F_j$. If $[b]_j$ is killed by $g_j$, take $d\in I^jN$ with $g(d)=g(b)$. Then $b-d\in K$ and represents $[b]_j$. Every image from $K$ is killed by $g_j$, and surjectivity follows from surjectivity of $g$. The map $f_j$ is the reduction $M/I^jM\simeq K/I^jK\to K/F_j$ followed by this injection. In general $\ker f_j=f^{-1}(F_j)/I^jM$. These comparisons commute with the quotient transitions. The pinned production stays with $M,N,P,f,g$ and uses the representative $b-d$ in $N$ directly.
+
+If $R$ is Noetherian and $N$ is finite, the [Artin–Rees theorem](#artin-rees-uniform-truncation) gives one $k\ge0$ such that $F_j=I^{j-k}F_k$ for all $j\ge k$. In particular, for every $n\ge0$,
+$$I^nK\subseteq F_n,\qquad
+F_{k+n}=I^nF_k\subseteq I^nK,\qquad
+f^{-1}(F_{k+n})\subseteq I^nM.$$
+The last inclusion uses $I^nK=f(I^nM)$ and injectivity of $f$. In the induced tower, a class at level $k+n$ can now be read modulo $I^nK$. These reductions invert the natural tower comparison on compatible families: in either composite, the coordinate at $n$ is the transition from $k+n$ to $n$. We will use the inclusions directly on representatives to produce the preimage in the original $\widehat M$. [Pinned Artin–Rees call and shifted inclusion](../sources/SOURCES.md#chapter-10-adic-completion-exactness)
+
+##### Theorem. Exactness of adic completion [Lean, read]
+
+Let $R$ be a commutative Noetherian ring, $I$ any ideal and $M,N,P$ $R$-modules with $N$ finitely generated. Suppose $f:M\to N$ is injective, $\operatorname{im}f=\ker g$ for $g:N\to P$, and $g$ is surjective. Then
+$$0\longrightarrow\widehat M\xrightarrow{\widehat f}\widehat N
+ \xrightarrow{\widehat g}\widehat P\longrightarrow0$$
+is exact. The pinned middle-exactness declarations in `Exactness.lean` put $R,M,N,P$ in the same universe. Take `R : Type u` with `CommRing R` and `IsNoetherianRing R`, and `M N P : Type u` each with `AddCommGroup` and `Module R`. They use `I : Ideal R` and `Module.Finite R N`. The pair is `f : M →ₗ[R] N`, `g : N →ₗ[R] P` with `Function.Injective f`, `Function.Exact f g`, `Function.Surjective g`. In this statement the middle assertion is `AdicCompletion.map_exact`. The two endpoints are separate declarations. [Fixed signatures and production bodies](../sources/SOURCES.md#chapter-10-adic-completion-exactness)
+
+*Proof at the middle term.* The composite $\widehat g\widehat f$ is zero since $gf=0$ and the completed maps act coordinatewise. Now take an arbitrary $x\in\ker\widehat g$ and Cauchy representatives $b_j$ of its coordinates. Thus $g(b_j)\in I^jP$ for **each** $j$. Fix the Artin–Rees shift $k$ for $K\subseteq N$ once. At each shifted depth $j=k+n$ choose $d_j\in I^jN$ with $g(d_j)=g(b_j)$, and then choose $y\in M$ with $f(y)=b_j-d_j$. The first choice uses surjectivity of $g$ on the ideal powers, and the second uses exactness at $N$.
+
+At $n=0$ take $a_0$ to be such a $y$ at depth $k$. Inductively assume
+$$f(a_n)-b_{k+n}\in I^{k+n}N.$$
+At depth $j=k+n+1$, make the new choices $d_j,y$ as above. The difference has image
+$$
+f(y-a_n)=(b_j-b_{k+n})-d_j-(f(a_n)-b_{k+n})\in I^{k+n}N .
+$$
+The first term is in $I^{k+n}N$ by Cauchy compatibility, the second by descent of powers, and the third by the induction hypothesis. The image also lies in $K$, hence it belongs to $F_{k+n}$. The shifted inclusion and injectivity of $f$ give $\delta_n=y-a_n\in I^nM$. Set $a_{n+1}=a_n+\delta_n$. This absorbs the difference at the new layer while preserving the previous intrinsic class. Indeed $f(a_{n+1})-b_j=-d_j\in I^jN$ and $a_{n+1}-a_n\in I^nM$. This is the recursion of `mapExactAux` and its delta helper.
+
+Adding the successive differences for $m\le n$ gives $a_n-a_m\in I^mM$, so $a=([a_n]_n)_n$ belongs to $\widehat M$. At every level,
+$$
+(\widehat f(a))_n=[f(a_n)]_n=[b_{k+n}]_n=[b_n]_n=x_n .
+$$
+The middle equality reduces the shifted error modulo $I^nN$, and the last uses compatibility at depths $n$ and $k+n$. Thus the preimage maps to the given $x$ itself. In particular the two completed submodules $\operatorname{im}\widehat f$ and $\ker\widehat g$ coincide. [Pinned lift, delta and coordinate equality](../sources/SOURCES.md#chapter-10-adic-completion-exactness)
+
+*Left endpoint.* For an injective $f$ the same Artin–Rees comparison applies to $K=f(M)\subseteq N$ independently of any $g$. If $a\in\widehat M$ maps to zero, a representative $a_{k+n}$ at level $k+n$ has $f(a_{k+n})\in F_{k+n}$. The shifted inclusion forces $a_{k+n}\in I^nM$, so the level-$n$ coordinate of $a$ vanishes. This works for every $n$. Thus $\widehat f$ is injective. The module and ring hypotheses are used here to guarantee the shifted inclusion. The separation of $M$ itself plays no role.
+
+*Right endpoint.* The [existing Cauchy lifting lemma](#finite-modules-along-the-same-ideal) applies verbatim to $g$ for any commutative $R$, arbitrary $I$ and arbitrary modules. Given a target family with representatives $z_n$, first choose $u_0$ with $g(u_0)=z_0$. Given $g(u_n)=z_n$, the difference $z_n-z_{n+1}$ belongs to $I^nP$. Take $d\in I^nN$ mapping to that difference and put $u_{n+1}=u_n-d$. Then $g(u_{n+1})=z_{n+1}$ and $u_{n+1}-u_n\in I^nN$. Reduction gives the desired family in $\widehat N$. The adjustment uses the equality $g(I^nN)=I^nP$ at every depth. It supplies a specific lift for this quotient tower. [Fixed endpoint proofs](../sources/SOURCES.md#chapter-10-adic-completion-exactness)
+
+##### Return to the same tensor comparison [Lean, read]
+
+Take $p:L\to M$ for the finite free presentation (its free module was denoted $P$), $K=\ker p$ and $i:K\hookrightarrow L$. The Lean producer writes `f` for $p$ and passes `(LinearMap.ker f).subtype`, then `f`, to `map_exact`. The two rows and the vertical maps used there are
+$$
+\begin{array}{ccccc}
+\widehat R\otimes_R K&\xrightarrow{1\otimes i}&\widehat R\otimes_R L&\xrightarrow{1\otimes p}&\widehat R\otimes_R M\longrightarrow 0\\
+\downarrow T_K&&\downarrow T_L&&\downarrow T_M\\
+\widehat K&\xrightarrow{\widehat i}&\widehat L&\xrightarrow{\widehat p}&\widehat M\longrightarrow 0.
+\end{array}
+$$
+The top row uses the named tensor right-exactness supply. The two bottom assertions use the middle and right endpoint statements just proved. Let $t\in\ker T_M$. Lift it to $s$ in $\widehat R\otimes_R L$ along $1\otimes p$. Naturality gives $\widehat p(T_L(s))=0$, so $T_L(s)=\widehat i(a)$ for some $a\in\widehat K$. Since $L$ is finite over a Noetherian ring, $K$ is finite, and the existing tensor-comparison surjectivity gives $a=T_K(r)$. Then
+$$T_L\bigl(s-(1\otimes i)(r)\bigr)=0.$$
+The established finite free comparison makes $T_L$ injective. Therefore $s=(1\otimes i)(r)$, and $t=(1\otimes p)(s)=0$ since $pi=0$. This removes exactly $\ker T_M$ of the original comparison `AdicCompletion.ofTensorProduct I M`. The surjectivity already proved for the same $T_M$ gives its bijectivity. The free term occurs only in this application. [Fixed tensor consumer and predecessor](../sources/SOURCES.md#chapter-10-adic-completion-exactness)
+
+##### Remarks on the hypotheses and the source
+
+**Deleting middle finiteness [Expository].** Keep $R=\mathbb Z$, $I=(p)$, and take
+$$
+N=\bigoplus_{j\ge1}(\mathbb Z/p^{j+1}) e_j,\qquad
+K=\bigoplus_{j\ge1}\langle p^j e_j\rangle,\qquad P=N/K .
+$$
+Use the inclusion and the quotient, a short exact pair. The middle term has infinitely many summands and any finite generating family is supported on a finite set of indices. Since $pK=0$ its intrinsic completion is $K$ itself. The induced layers are $F_n=\bigoplus_{j\ge\max(1,n)}\langle p^j e_j\rangle$, since a generator $p^j e_j$ is in $p^nN$ precisely when $j\ge n$. Thus for intrinsic depth $1$ every finite ambient depth misses some relation: $F_n$ contains $p^{\max(1,n)}e_{\max(1,n)}\ne0$, whereas $pK=0$. The full completed left map is nevertheless injective here: a nonzero finitely supported vector with a nonzero $j$-component survives at level $j+1$ in that component.
+
+Now set $x_n=[\sum_{1\le j<n}p^j e_j]_n$. The adjacent difference is $p^n e_n$ for $n\ge1$, and level zero imposes no restriction. So $x$ is a completed element, and every coordinate maps to zero in $Q_n(P)$. If $x$ were the completed image of some $a\in K$, choose $j$ outside the support of $a$. The projection of level $j+1$ onto $\mathbb Z/p^{j+1}$ in coordinate $j$ sends $x_{j+1}$ to $p^j e_j\ne0$ and the image of $a$ to zero. This contradicts equality of the two families. Hence middle exactness itself fails with $R,I,f,g$ as specified and the middle finiteness hypothesis dropped. The completed right map is still onto by its general lift.
+
+**Left endpoint and the shift.** For the earlier Artin–Rees deletion example $\mathbb Z\hookrightarrow\mathbb Z[1/p]$ with quotient $\mathbb Z[1/p]/\mathbb Z$, the middle module is again nonfinite and $p^n\mathbb Z[1/p]=\mathbb Z[1/p]$ for all $n$. The completed left map is $\mathbb Z_p\to0$, so injectivity can also fail. In the positive examples the intrinsic and induced layers differ at individual levels, yet the shifted bounds hold uniformly. For the proof above it is even enough to have, for every $n$, some $j(n)\ge n$ with $F_{j(n)}\subseteq I^nK$. Increase the indices to be nondecreasing and make the same choices at $j(n)$; the difference of the lifts has image in $F_{j(n)}$ and the coordinate calculation still works. The finite-middle theorem supplies the specific uniform choice $j(n)=k+n$. [Earlier Artin–Rees deletion example](#artin-rees-uniform-truncation)
+
+**Literature and scope.** The Stacks Project, *Commutative Algebra*, PDF build 14 July 2026 UTC, Lemma 51.2, printed p. 121, gives Artin–Rees; Lemma 96.1(2), p. 223, gives preservation of surjections; Lemma 97.1, pp. 226–227, gives the finite-module sequence and tensor comparison using the induced quotient tower. The pinned production gives the completed lift by adjacent corrections. Judith Ludwig and Christian Merten are credited in the pinned exactness file. The proof-body reading here is author-level local R3. The finite-module comparison and Artin–Rees have their own same-source preliminary reviews. Review of this exactness exposition, independent final adjudication and kernel replay are [Open]. The arithmetic supplies for the Selmer presentation retain their recorded scopes. [Stacks, Lemma 10.97.1](https://stacks.math.columbia.edu/tag/00MA) · [Pinned declaration ledger](../sources/SOURCES.md#chapter-10-adic-completion-exactness)
 
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
