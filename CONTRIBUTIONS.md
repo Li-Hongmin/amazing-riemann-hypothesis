@@ -2769,6 +2769,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib contributor.** `stepan2698-cpu` introduced the representation-level character isomorphism and invariant-rank averaging statements used here. [Mathlib PR #35100](https://github.com/leanprover-community/mathlib4/pull/35100)
 - **This book.** Hongmin Li with OpenAI Codex assistance documented the block and Whittaker proof, calculated the rank-two examples and denominator control in exact arithmetic, and applied the independent audit’s §13.4.9.4 corrections. [§13.4.9.5](chapters/13-greens-theorem-and-the-literature-layer.md#13495-nonvanishing-of-character-times-level-idempotents-for-cuspidal-product-types)
 
+### Chapter 13, §13.4.9.6 — Whittaker dimension and the twisted base-level sum
+
+- **Levent Alpöge with Claude.** A2 supplies the zero-cut dimension proof, the local twisted trace, the product of weighted sums, and the return to the original coefficient field and face. It also proves the trace criterion for a rank-one level projector. [Declaration ledger](sources/SOURCES.md#chapter-13-whittaker-to-base-level)
+- **Serre and Mathlib contributors.** Serre gives the classical projector, external tensor character and induction formulas. Mathlib supplies the coinduction model (file credit Amelia Livingston), invariant averaging, and the projection trace. The invariant character average declaration is credited to `stepan2698-cpu`. [Serre](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf) · [Mathlib PR #35100](https://github.com/leanprover-community/mathlib4/pull/35100)
+- **Community and book contribution.** James Shore's earlier closure inventory is inherited at the scope documented in the ledger. Hongmin Li with OpenAI Codex assistance wrote the conditional textbook proof and independently computed the two finite models and their controls. The current reading is author-level local R3. [§13.4.9.6](chapters/13-greens-theorem-and-the-literature-layer.md#13496-from-whittaker-dimension-to-the-twisted-base-level-sum)
+
 ### Chapter 18 §18.3.31, continuous-to-categorical cochain comparison (`GcohCmp`)
 
 - **Jürgen Neukirch, Alexander Schmidt and Kay Wingberg; J. S. Milne.** Classical formulation of continuous inhomogeneous group cochains, low-degree crossed homomorphisms and factor sets, and the equivalence of continuity and local constancy into discrete $G$-modules (*Cohomology of Number Fields*, 2nd ed., v2.3, Ch. I §2, pp. 12–18, 21; *Arithmetic Duality Theorems*, 2nd ed., Ch. I, pp. 1–2). [Paper]

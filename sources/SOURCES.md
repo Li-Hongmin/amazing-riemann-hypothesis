@@ -10422,6 +10422,26 @@ The quadratic class-field compatibility, finite-adele norm assembly and orbital 
 - **Proof-term membership [Community].** The hash-verified cached Shore `v0.2.1` inventory `cone-decls.txt.gz` contains both coefficient lemmas and the nonvanishing chain through `isCuspProdChar_typeChar`, `isProdCuspChar_of_idemTie`, `typeSum_base_eq_card` and `chiIdem_mul_lvlIdem_base_ne_zero`. The digest matches the inventory recorded for §13.4.9.4. Independent review and fresh Lean replay are [Open].
 - **Classical source [Paper].** Serre [SerreLinearReps], §2.5 Proposition 6 (p. 19) and §2.6 Theorem 8 (pp. 21–22), for class-function homotheties and isotypic projectors. The course-hosted PDF was checked at SHA-256 `09c605bbe28070a6d485cf70390bf63ad39491e6aa7db38f4d9f091ba2e33642`. The two examples and modular control use exact elementary computations. [Serre’s text](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
 
+<a id="chapter-13-whittaker-to-base-level"></a>
+
+### Chapter 13 §13.4.9.6 — Whittaker dimension and the twisted base-level sum
+
+[§13.4.9.6](../chapters/13-greens-theorem-and-the-literature-layer.md#13496-from-whittaker-dimension-to-the-twisted-base-level-sum) reads the following local A2 bodies (archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`). The table paths are relative to `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/`.
+
+| Local R3 [Lean, read] | File and proof lines |
+|---|---|
+| `GlobalTheory.T.whittakerSpaceDim_parabolicInduction_cuspidal_eq_one`; `GlobalTheory.FinGL.degenerateWhittakerDim_zero_eq_whittakerDim`, `numBlockSetsOfTotalSize_zero_eq_one` and `whDim_parInd_eq_one` | `WhittakerSpaceDimParabolicInductionCuspidalEqOneStatement.lean:6–7` and `WhittakerSpaceDimParabolicInductionCuspidalEqOne.lean:10–41` |
+| `GlobalTheory.GenericProduct.twistInv`, `twistInv_apply`, `sum_trace_mul_inv`, `sum_unip_eq`, `piEquiv`, `genericMultOne` | `GenericMultOneDimOf.lean:13–111` |
+| `GlobalTheory.CuspidalIdempotentCharacters.isIndCuspChar_iff`, `sum_eq_lvlSum`, `genericMultOne_iff`, `eps_eq_lvlIdem`, `asAlgebraHom_lvlIdem`, `isIdempotentElem_lvlIdem` and `finrank_eq_one_iff` | `CuspidalIdempotentCharacters.lean:11–88` |
+| `GlobalTheory.GenericProduct.oneGenericVector`, `genericMultOne_holds`, `oneWhittakerVector_holds` | `OneWhittakerVectorDimHolds.lean:8–13` |
+| `GlobalTheory.OneForm.one_vector_of_multiplicity_one`, `oneVector_of_whittaker` with `typeSum`, `OneVector` and `GoodInduced` | `OneVectorOfMultiplicityOne.lean:77,258–259,309–318,377–394` |
+| `GlobalTheory.RealOneVector.isCuspIndProdChar_of_isProdCuspChar`, `typeSum_base_eq_card` | `IsCuspIndProdCharOfIsProdCuspChar.lean:15–29` |
+
+- **Definitions and inherited inputs.** `Definitions/Divisors/SplitDoublingNBlock.lean:10–53`, `BlockTheory/DivisorBase/GenericMultiplicityOne.lean:14–52`, `CuspidalInducedCharacter.lean:13–55` and `CuspidalProductMultiplicity.lean:31–38` in the same Abelian variety theory tree fix the eigenspaces, coinduction and character witnesses. `src/Formalism/LocalToGlobal/Divisibility/DefGroup.lean:571–611` defines the model pair, `src/Formalism/LocalToGlobal/IndefiniteReal/LinksDefs.lean:202–204,504,645` transports it and `LinksChar.lean:106–110` supplies the level condition. The degeneracy formula (`DegenerateWhittakerDimParabolicInductionCuspidal.lean:188–246`) and the Levi dimension (`FinrankLeOne.lean:393–397`) are inherited at the reading scope of §§13.4.24–25.
+- **Pinned Mathlib.** `Representation.coindV` and `Representation.coind` in `Coinduced.lean:62–86`, `Representation.card_inv_mul_sum_char_eq_finrank` in `Character.lean:104–108`, `Representation.isProj_averageMap` in `Invariants.lean:124–145`, and `LinearMap.IsProj.trace` in `Mathlib/LinearAlgebra/Trace.lean:327–330`. [Representation theory files](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RepresentationTheory) · [Trace](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Trace.lean#L327-L330)
+- **Classical text [Paper].** Serre, *Linear Representations of Finite Groups*, §2.6 Theorem 8 (printed p. 21), §3.2 (p. 27), and §3.3 (pp. 28–29). The course-hosted text was rechecked on 2026-12-02, SHA-256 `09c605bbe28070a6d485cf70390bf63ad39491e6aa7db38f4d9f091ba2e33642`. [Serre](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
+- **Evidence.** The examples and deletion controls are [Expository] with exact calculations. Shore's inventory [Community] is inherited at the scope of the preceding source entry. Same-source initial review, different-source adjudication and fresh Lean replay of this subsection are [Open].
+
 <a id="chapter-11-onechar-unramified-rigidity"></a>
 ### Chapter 11 §11.4.9.1, how an unramified single character enters the rigidity bound
 

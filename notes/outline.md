@@ -857,4 +857,6 @@ Chapter 16, [§16.6.8](../chapters/16-open-problems-and-what-remains.md#1668-sam
 
 **Chapter 13, [§13.4.9.5](../chapters/13-greens-theorem-and-the-literature-layer.md#13495-nonvanishing-of-character-times-level-idempotents-for-cuspidal-product-types).** Reads `SumCoeffChiIdemMul.lean` and `ChiIdemMulLvlIdemBaseNeZero.lean` at author-level local R3. The block radical test gives a zero untwisted sum. The Whittaker line gives a nonzero twisted sum at base level. The rank-two examples compute the resulting projectors over the rationals and a cyclotomic field.
 
+**Chapter 13, [§13.4.9.6](../chapters/13-greens-theorem-and-the-literature-layer.md#13496-from-whittaker-dimension-to-the-twisted-base-level-sum).** Specialize the published Mackey formula at cut zero and use the Levi line. Convert each local dimension to a twisted trace sum, factor over all places, then transport the pair of subgroup and character back to the original face. Two finite-group models compute projector ranks before and after degeneration.
+
 **Chapter 11, [§11.4.9.2](../chapters/11-the-window-bound-vwin.md#11492-from-square-zero-deformations-to-unique-derivations).** Reads the square-zero derivation suppliers of the model lower bound, gives finite-ring examples of both sign actions, and corrects the weight-zero ring and `M1` check in §11.4.9.1 Example 3.
