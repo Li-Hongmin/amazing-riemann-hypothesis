@@ -3412,6 +3412,8 @@ $$
  \sum_m\int_I |F_m(y)|\,dy\le \tfrac12\int_I(D_k(y)+D_{k'}(y))\,dy<\infty.
 $$ The pointwise series converges absolutely by the same bound and its partial sums are dominated by that integrable half-sum. Dominated convergence permits the exchange. The pointwise Parseval formula with $A=k(y)$ and $B=k'(y)$ gives the asserted integrand, in particular the order $k',k$. Lean uses the bound by the full sum of squares and the library integral-of-sum theorem. Its proof finishes by uniqueness of the sum. [Lean, read] `ContAdj.lean:104–130`.
 
+The Banach-valued exchange, including the integrability of the pointwise sum and the finite-sum tail bound, is proved in [§14.4.2.10.1](#countable-bochner-exchange).
+
 **Remarks on endpoints and square control.** A change at finitely many interval endpoints does not alter the operators, the cut classes or either scalar integral. If $a=b$, the interval is empty, the operators and products are zero, and all identities give zero. For $a>b$, the set $I$ is empty and the set-integral identities give zero. An oriented integral with reversed endpoints instead uses a minus sign. The oriented-integral interface `kp` requires $a\le b$.
 
 Continuity and finite cut length supply square integrability here. More generally let $k$ be strongly measurable in operator norm on $I$ with $\int_I D_k<\infty$. Evaluation and the adjoint are continuous, so the evaluated integrand and adjoint cut are strongly measurable. The bound $\lVert k(y)\rVert\le\sqrt{D_k(y)}$ gives
@@ -3467,6 +3469,110 @@ Hilbert–Schmidt conclusion. The mixed trace-class conclusion applies
 to the product of the two cut factors. Trace class for Masullo's
 positive-width strip and strip-parameter independence remain [Open]
 in this route. [Sources](../sources/SOURCES.md#chapter-14-truncated-integral-operators)
+
+<a id="countable-bochner-exchange"></a>
+
+##### 14.4.2.10.1 Integrating a countable sum of Bochner integrable functions
+
+**Motivation.** In the mixed trace formula, each Hilbert-basis diagonal is an integral over the same cut. The sum of those diagonals is a trace, while the sum inside the integral is a kernel pairing. To connect them we need convergence of the complex sums as well as an estimate for their norms. The same argument also permits termwise evaluation of a vector-valued operator given by an expansion of its kernel.
+
+**Example 1 (a separable exponential kernel).** Let $I=(0,\log 2]$, $V=\mathbb C$, $H=L^2(\mathbb R;\mathbb C)$, and $J=1$. Fix a unit vector $q\in H$. On $I$ put
+$$
+ k(y)z=qz\sum_{n=0}^\infty 2^{-n}e^{-ny},
+ \qquad u(y)=\mathbf1_I(y)e^{-y}.
+$$
+The kernel extends continuously to all of $\mathbb R$ by using $\max(y,0)$ in the series, whose terms are uniformly bounded in operator norm by $2^{-n}$. On the cut the evaluated summands are $f_n(y)=2^{-n}e^{-(n+1)y}q$. Integrating the scalar exponential gives
+$$
+ \int_I\|f_n(y)\|\,dy
+ =\frac{2^{-n}(1-2^{-n-1})}{n+1},
+ \qquad
+ \int_I f_n(y)\,dy
+ =\frac{2^{-n}(1-2^{-n-1})}{n+1}\,q.
+$$
+For the tail starting at $N\ge 0$ the sum of the norm integrals is at most $2^{1-N}/(N+1)$. The pointwise sum on $I$ is $q e^{-y}/(1-e^{-y}/2)$. With $t=e^{-y}$ the direct kernel calculation gives
+$$
+ Y_k u=q\int_{1/2}^{1}\frac{dt}{1-t/2}=2\log(3/2)\,q.
+$$
+For the termwise calculation, $\sum_{n\ge0}x^{n+1}/(n+1)=-\log(1-x)$ for $0\le x<1$, by integrating the geometric series on $[0,x]$, where it is uniformly convergent. The integrated coefficients are $2(1/2)^{n+1}/(n+1)-2(1/4)^{n+1}/(n+1)$. Their sum is $2\big(\log 2-\log(4/3)\big)=2\log(3/2)$, with the same norm bound for the integrated tail. [Expository]
+
+**Example 2 (complex orthogonal columns).** Use the same $V,H,J$ on the cut $I=(0,1]$. Take the orthonormal output vectors $c_n=\mathbf1_{(n+2,n+3]}$ for $n\ge0$ and write $z_y=e^{2\pi i y}$. Define the two kernels by their columns
+$$
+ k(y)1=\sum_{n\ge0}2^{-n}z_y^n c_n,\qquad
+ k'(y)1=\sum_{n\ge0}i3^{-n}(z_y^n+z_y^{n+1})c_n.
+$$
+The two series are uniformly convergent in norm on $\mathbb R$, by the geometric bounds $2^{-n}$ and $2\cdot 3^{-n}$ on the terms. Their sums are continuous. Extend the $c_n$ to a Hilbert basis of $H$. The additional basis directions contribute zero to both adjoint columns. With the first inner-product slot conjugate-linear, the terms in the mixed diagonal are
+$$
+ F_n(y)=\langle k(y)^\dagger c_n,k'(y)^\dagger c_n\rangle
+       =-i\,6^{-n}(1+\overline{z_y}).
+$$
+The adjoints applied to $c_n$ give the conjugates of the two displayed coefficients, and taking their inner product conjugates the first of those again. Now $|1+\overline{z_y}|=2|\cos(\pi y)|$, and the integrals of $|\cos(\pi y)|$ on the two half intervals are each $1/\pi$. Also $\int_0^1\overline{z_y}\,dy=0$. Thus
+$$
+ \int_I |F_n|=\frac4\pi\,6^{-n},\qquad
+ \int_I F_n=-i\,6^{-n},\qquad
+ \sum_{n\ge N}\int_I |F_n|=\frac{24}{5\pi}\,6^{-N}.
+$$
+Summing the integrals gives $-6i/5$. Summing first gives $-(6i/5)(1+\overline{z_y})$, with integral $-6i/5$ and pointwise tail bounded by $(12/5)6^{-N}$.
+
+The same value can be read from the input diagonal of $Y_{k'}^\dagger Y_k$. Write $p_n(y)=\mathbf1_I(y)\overline{z_y}^{\,n}$ for $n\ge0$. These vectors are orthonormal by integration of the integer exponentials. The two series of kernels converge uniformly, so integrating their finite sums against $u\in L^2$ on $I$ incurs an error bounded by the uniform kernel error times $\|u\|_{L^1(I)}$. Consequently $Y_k p_n=2^{-n}c_n$, and $Y_{k'}p_n$ has the coefficient $i3^{-n}$ on $c_n$, with only the additional coefficient $i3^{-(n-1)}$ on $c_{n-1}$ if $n\ge1$. The orthogonal complement of the closed span of the $p_n$ is killed by $Y_k$, since all its coefficients $\int_I z_y^n u(y)\,dy$ vanish there. Thus the trace-class product from §14.4.2.10 has input diagonal entries $\langle Y_{k'}p_n,Y_k p_n\rangle=-i6^{-n}$ and zero entries in the complementary basis. Reversing the factors to $Y_k^\dagger Y_{k'}$ conjugates the value to $6i/5$. [Expository]
+
+**Definitions.** Let $(X,\mathcal A,\mu)$ be a measure space and $E$ a Banach space over $\mathbb R$ or $\mathbb C$. A strongly measurable function is a pointwise limit of measurable finite-valued simple functions. Almost-everywhere strong measurability means agreement off a measurable null set with such a function. Bochner integrability means almost-everywhere strong measurability together with $\int_X\|f\|\,d\mu<\infty$. We use the Bochner integral as the $L^1$ extension of simple-function integration. Its linearity and norm inequality $\|\int f\|\le\int\|f\|$ follow first for integrable simple functions by taking a common measurable partition and applying the triangle inequality, and then extend by $L^1$ approximation. The construction uses the real norm and applies to a complex Banach space viewed as a real Banach space. [Bochner extension in Chapter 2](02-functional-equations-and-primitive-characters.md#banach-dense-extension)
+
+For a set of indices $D$, `HasSum` with value $v$ means that the net of sums over finite $A\subset D$, directed by inclusion, converges to $v$. `Summable` means that such a value exists. For a nonnegative real family, the sum is equivalently the supremum of its finite sums, with finiteness giving real summability. We use `tsum` for Lean's totalized sum and ordinary infinite-sum notation for the value once convergence is known.
+
+**Lemma (absolute Bochner exchange).** Let $D$ be countable, including the finite and empty cases. Suppose every $f_d:X\to E$ is Bochner integrable and
+$$
+ C=\sum_{d\in D}\int_X\|f_d(x)\|\,d\mu(x)<\infty.
+$$
+Then the pointwise series converges absolutely and has an unordered sum $S(x)$ for almost every $x$. The sum is Bochner integrable, with arbitrary values allowed on the exceptional null set. For every finite $A\subset D$,
+$$
+ \int_X\left\|S(x)-\sum_{d\in A} f_d(x)\right\|\,d\mu(x)
+ \le \sum_{d\notin A}\int_X\|f_d(x)\|\,d\mu(x).
+$$
+The family $(\int_X f_d\,d\mu)_{d\in D}$ has `HasSum` with value $\int_X S\,d\mu$. In particular
+$$
+ \sum_{d\in D}\int_X f_d(x)\,d\mu(x)
+ =\int_X \left(\sum_{d\in D} f_d(x)\right)d\mu(x).
+$$
+
+**Proof.** Choose a strongly measurable representative $g_d$ of each $f_d$. The exceptions can be covered by a single measurable null set $Z$, the countable union of the individual null sets. Countability also gives an increasing exhaustion $(A_N)$ of $D$ by finite sets. For an infinite $D$ choose any bijection with $\mathbb N$ and use its first $N$ elements. For finite $D$ use an ordering that stops once exhausted, and for empty $D$ take all $A_N=\varnothing$. Every finite subset is contained in some $A_N$, so the supremum over these initial sets recovers the supremum over all finite sets of a nonnegative sum.
+
+The measurable functions $\sum_{d\in A_N}\|g_d(x)\|$ increase to the extended nonnegative function $B(x)=\sum_{d\in D}\|g_d(x)\|$. Scalar monotone convergence gives $\int_X B\,d\mu=C$. Hence the measurable set $\{B=\infty\}$ is null. On the common conull set $X\setminus (Z\cup\{B=\infty\})$ the triangle inequality gives, for $M\ge N$,
+$$
+ \left\|\sum_{d\in A_M}g_d(x)-\sum_{d\in A_N}g_d(x)\right\|
+ \le\sum_{d\in A_M\setminus A_N}\|g_d(x)\|.
+$$
+The right side tends to zero uniformly in $M\ge N$ for each such $x$, so completeness gives a limit $S(x)$. For any finite $A$, let $M$ grow with $A\subset A_M$. The same triangle inequality gives
+$$
+ \left\|S(x)-\sum_{d\in A}g_d(x)\right\|
+ \le \sum_{d\notin A}\|g_d(x)\|.
+$$
+This proves convergence of the full finite-subset net, since for $A\supset A_N$ the right side is bounded by the tail outside $A_N$. In particular every enumeration and every exhaustion yield the same limit.
+
+To check measurability, set the partial sums and their limit to zero on the common measurable exceptional set. The modified partial sums are strongly measurable. The closed linear span of the union of the values of all simple approximants, with zero included, is separable and contains the partial sums and their limit. A pointwise limit of measurable maps to this metric space is measurable, as can be checked by taking the limits of distances to closed sets. In that separable space, selecting a closest member among the first $m$ points of a fixed dense sequence, with ties resolved by first occurrence, gives finite-valued measurable approximations converging pointwise to the limit. Hence $S$ is almost everywhere strongly measurable. The bound $\|S\|\le B$ off the exceptional set gives its Bochner integrability.
+
+Apply scalar monotone convergence to the nonnegative norm series on $D\setminus A$ and integrate the last pointwise inequality. This gives the claimed $L^1$ tail bound for the original $f_d$. Finite linearity and the Bochner norm inequality now give
+$$
+ \left\|\int_X S\,d\mu-\sum_{d\in A}\int_X f_d\,d\mu\right\|
+ \le\int_X\left\|S-\sum_{d\in A}f_d\right\|\,d\mu
+ \le\sum_{d\notin A}\int_X\|f_d\|\,d\mu.
+$$
+The upper bound tends to zero along the finite-subset net. Also $\sum_d\|\int_X f_d\,d\mu\|\le C$. The two limit identifications permit the two uses of infinite-sum notation in the equality. Scalar monotone convergence was used only for the nonnegative norms, and the vector limit comes from completeness, the tail estimate, and continuity of the integral in $L^1$. $\square$
+
+**The pinned production.** Mathlib's `hasSum_integral_of_summable_integral_norm` has a countable index, values in a real normed space, integrable terms and real summability of the integrated norms. Each `Integrable` hypothesis supplies almost-everywhere strong measurability and a finite lower integral of the norm. Its conclusion is `HasSum` of the integrals with target the integral of the pointwise `tsum`. The statement has no completeness instance. The proof splits on completeness because the definition of the integral in an incomplete value space gives zero. Thus the incomplete branch is a `HasSum` of zeros. In the complete branch, the proof casts each scalar norm integral to the extended nonnegative integral of the norm and converts summability to finiteness of the extended sum. This meets the hypotheses of `integral_tsum`. The bound $\|\int f_d\|\le\int\|f_d\|$ then supplies absolute summability of the integrals, yielding `HasSum` at the rewritten target. Passing from the proved `HasSum` to a `tsum` equality is the corollary at lines 111–114. At almost every $x$ the inner `tsum` represents the pointwise sum by the absolute norm test. Its values on the exceptional null set are immaterial to the integral. [Lean, read] [DominatedConvergence.lean:88–114](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean#L88-L114) · [Bochner/Basic.lean:154–159](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L154-L159)
+
+The producer `setToFun_tsum` first uses `lintegral_tsum` to put the integrated norms under one lower integral. A finite lower integral makes the norm series finite almost everywhere, so the absolute norm test gives the pointwise `HasSum`. It then shows the real-valued norm sum is integrable by comparing it almost everywhere with the extended sum. In `hasSum_setToFun_of_dominated_convergence`, the countable intersection supplies simultaneous domination of every term. Finite sums have the same integrable majorant, and finite linearity changes the net of sums of integrals to a net of integrals of finite sums. Countable-filter dominated convergence reduces to the sequence theorem, which proves convergence of the $L^1$ norm of the difference before applying the continuous integral map. The proof above obtains that $L^1$ convergence directly from the available absolutely integrable tail. [Lean, read] [SetToL1.lean:1252–1375](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/SetToL1.lean#L1252-L1375) · [Lebesgue/Add.lean:341–372](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean#L341-L372)
+
+**Return to the A2 cut trace.** In `ContAdj.lean:104–130` the index is the index type of the standard Hilbert basis $(c_m)$ of $H$. The onto isometry $J:L^2(\mathbb R;V)\to H$ transports separability from $L^2(\mathbb R;V)$, with finite-dimensional $V$, and `cnt` makes the orthonormal family countable. Hence the choice of an enumeration for the proof has no effect on the sum or the trace. Use $\mu=\mathrm{vol}|_{(a,b]}$ and
+$$
+ F_m(y)=\langle k(y)^\dagger c_m,k'(y)^\dagger c_m\rangle.
+$$
+These functions are continuous and integrable on the bounded cut. In the actual call, Cauchy–Schwarz bounds $|F_m|$ by the sum of the two adjoint squares, and `normEq` and `summ` bound the sum of their integrals. Those are the two premises at lines 117–126. The kernel functions are canonical continuous representatives. If one instead starts with representatives of the $L^2$ adjoint classes in `innEq`, choose representatives of both families on one common conull set by taking the countable union of their exceptions. The two inner products then agree there for every $m$, so the pointwise series and the trace calculation use the same integrands.
+
+In scalar input with column coefficients $a_m(y)=\langle c_m,k(y)1\rangle$ and $b_m(y)=\langle c_m,k'(y)1\rangle$, the complex term is $a_m(y)\overline{b_m(y)}$. Conjugation preserves the norm and is continuous and real-linear, so it commutes with finite sums, their limits, and the complex Bochner integral by simple approximation. The interchange keeps the pairing in the order fixed by `ptSum`, namely $\sum_i\langle k'(y)e_i,k(y)e_i\rangle$. Lean uses that pointwise `HasSum` via its `tsum_eq` and `innEq` at line 127. After trace cyclicity at line 128, the trace-basis `HasSum` and the integral `HasSum` have the same terms, so uniqueness identifies their limits at lines 129–130. The existing `kp` consumes this equality in the mixed case and again in the diagonal case. The two calls to `kp` in `BandHS.lean:41–42` use the cut operators $XP(I)$ and $\mathrm{av}(\phi)P(I)$ with the orbit columns from §14.4.2.9. The first uses the two distinct columns. The second repeats the averaging column and keeps the square. [Lean, read] [Cut formulas and their uses](#144210-hilbertschmidt-norms-and-mixed-traces-of-truncated-integral-operators) · [Source map](../notes/proof-map.md#chapter-14-countable-bochner-exchange)
+
+**What fails without summable norm integrals.** On $\mathbb R$ with Lebesgue measure let $g_n=\mathbf1_{[n,n+1)}$ for $n\ge0$ and $f_n=g_n-g_{n+1}$. Each $f_n$ is integrable, $\int f_n=0$, and $\int |f_n|=2$ by disjointness of the two intervals. At each $x$ at most two $f_n(x)$ are nonzero. The sum is $g_0$, by telescoping or by inspecting each interval, and it is integrable. Yet $\sum_n\int f_n=0$ while $\int\sum_n f_n=1$. The initial sum is $g_0-g_N$, whose difference from $g_0$ has $L^1$ norm one. The translated negative term escapes to infinity. Both unordered sums exist in this example, so the discrepancy persists without any convention for divergent sums. [Expository]
+
+**Why completeness enters the pointwise assertion.** On a one-point space of mass one use $E=c_{00}$ with the $\ell^1$ norm and take the constant simple functions with values $2^{-n}e_n$, where $e_n$ is the sequence unit at index $n$. The integrated norms sum to $2$. The partial sums are Cauchy, but continuity of each coordinate forces their limit to have every coordinate $2^{-n}$, which lies outside $c_{00}$. The incomplete Lean branch owes its conclusion to the totalized integral convention described above. [Expository]
 
 #### Absolute Cauchy products in a Banach algebra
 

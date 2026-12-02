@@ -114,6 +114,7 @@
 
 - [14. Masullo's trace-formula route](chapters/14-masullos-trace-formula-route.md)
 <!-- Chapter 14 includes §14.4.2.2.1 (#144221-bernstein-polynomials-and-interval-weierstrass-approximation). -->
+<!-- Chapter 14 includes §14.4.2.10.1 (#countable-bochner-exchange) on integrating a countable sum of Bochner integrable functions. -->
 <!-- Chapter 15 includes §15.4.3.14 (#154314-integrating-nonnegative-functions-against-mixtures-of-measures). -->
 - [15. Two proofs side by side](chapters/15-two-proofs-side-by-side.md)
 - [16. Open problems and what remains to be checked](chapters/16-open-problems-and-what-remains.md)

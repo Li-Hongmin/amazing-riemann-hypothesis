@@ -1450,6 +1450,20 @@ The `bandHS` outputs enter `BandTC.lean:73–76`, `TraceNear.lean:65` and `Trace
 
 The same-source first review accepted five items under the stated hypotheses and named suppliers. The independent review accepted the cut formulas and their consumer and established the full-line boundary from the growing Hilbert–Schmidt square for a nonzero kernel. The boundary proposition and the strongly measurable square-integrable extension are paper arguments [Expository]. Right composition uses `HilbertSchmidt.lean:160–165` as a named input [Lean]. The finite examples have a separate exact certificate. Kernel replay and Main reachability remain pending. Positive-width strip trace class and strip-parameter independence remain [Open].
 
+## Chapter 14 countable Bochner exchange
+
+[§14.4.2.10.1](../chapters/14-masullos-trace-formula-route.md#countable-bochner-exchange) opens the library producer used by `ContAdj.trEq`. Local R3 records author proof-body reading at the locations below. [Pinned sources](../sources/SOURCES.md#chapter-14-countable-bochner-exchange)
+
+| Declaration | Pinned site | Production or consumer |
+| --- | --- | --- |
+| `hasSum_integral_of_summable_integral_norm`, `integral_tsum_of_summable_integral_norm` | `MeasureTheory/Integral/DominatedConvergence.lean:96–114` | Splits on completeness. In the complete branch it switches to lower norm integrals, rewrites the target via `integral_tsum` and applies absolute norm comparison to the integrated family. The corollary uses `HasSum.tsum_eq`. |
+| `integral_tsum`, `setToFun_tsum` | `DominatedConvergence.lean:88–94`, `MeasureTheory/Integral/SetToL1.lean:1347–1375` | Passes through the integral's `setToFun` representation. Scalar lower integration gives almost-everywhere summability of the norm series and integrability of its real sum. Completeness gives a pointwise `HasSum` by the norm test. |
+| `hasSum_setToFun_of_dominated_convergence`, `tendsto_setToFun_filter_of_dominated_convergence`, `tendsto_setToFun_of_dominated_convergence` | `SetToL1.lean:1252–1345` | Common almost-everywhere bounds dominate every finite partial sum. Finite linearity and countable-filter convergence reduce the limit to the sequence theorem on $L^1$. |
+| `lintegral_tsum`, `lintegral_iSup_directed`, `ae_lt_top'` | `MeasureTheory/Integral/Lebesgue/Add.lean:149–199,341–372`, `MeasureTheory/Integral/Lebesgue/Markov.lean:148–151` | Nonnegative finite sums are directed by union and lift to their supremum by monotone convergence. The finite lower integral excludes infinite values almost everywhere. |
+| `trEq`, `UpperTheory.V.Z.IntegralApplyAeEq.kp`, `UpperTheory.V.Z.IntegralApplyAeEq.bandHS` | A2 `ContAdj.lean:104–148`, `BandHS.lean:28–42` | The standard Hilbert basis is countable by separability. The two adjoint-square series dominate the norm integrals on the restricted cut. `innEq` and `ptSum` identify the terms and sums before trace cyclicity and uniqueness. Both existing `kp` calls retain the same cut representations. |
+
+Named inputs beyond this reading include the general extensions `L1.setToL1` and `L1.tendsto_setToL1`, `aestronglyMeasurable_of_tendsto_ae`, `tendsto_iff_seq_tendsto`, `eventually_countable_forall`, `NNReal.summable_coe`, `lintegral_add_left'`, `measure_eq_top_of_lintegral_ne_top`, and the trace interfaces listed in the preceding map. The textbook derives the vector limit by a direct integrated tail estimate. Kernel replay and reachability from Main are separate checks.
+
 ### Chapter 9 compact lowering words
 
 In A2, **IsInfUnitary.lean:15–29,50,72–79** fixes the brackets, highest equations, root and compact stability. **CFCoreA.lean:16–144** gives the word recursions, diagonal shift, compact raising exchange and stable span at author-level local R3. Line 235 uses stability with supplied irreducibility. Line 248 uses stability and independently supplied finite dimension to assemble the compact type. The adjoint argument for irreducibility retains its separate hypotheses.
