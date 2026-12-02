@@ -37,6 +37,7 @@
 <!-- Chapter 6 includes §6.4.25.1 (#determinant-norm-units) and §6.4.25.2 (#norm-selection-equivariance). -->
 <!-- Chapter 6 includes §6.4.35, the nonzero Tate twist argument (#nonzero-tate-twist-vanishing), linked from the local period comparison reading guide. -->
 <!-- Chapter 6 includes §6.4.36 on Ax approximation (#ax-nearby-fixed-points), linked from the local period comparison reading guide. -->
+<!-- Chapter 6 includes §6.4.37 on Krull closure and subgroup recovery (#krull-closure-fixed-field), linked from the local period comparison reading guide. -->
 <!-- Chapter 7 includes §7.4.3.21 (#74321-why-mirabolic-derivatives-have-finite-length) and §7.4.3.22 (#74322-smooth-actions-on-twisted-jacquet-quotients). -->
 <!-- Chapter 7 includes §7.4.3.23 (#74323-from-an-integral-lattice-basis-to-ordered-iwasawa-decomposition), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.24 (#74324-jacquets-lemma-and-admissibility-at-congruence-level) on Jacquet fixed-class lifting and admissibility, linked from the normalized-induction reading guide. -->

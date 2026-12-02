@@ -50,7 +50,7 @@ The crystalline period module follows the fixed-ratio and stable-line inputs to 
 
 The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core) · [The integral crystalline logarithm (§6.4.33)](#integral-crystalline-logarithm)
 
-The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points)
+The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field)
 
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)
 
@@ -4445,13 +4445,92 @@ Use the algebraic theorem with radius $2\delta$. Its $y$ is fixed by $H$, and $|
 
 **Testing the radius and the loss.** Keep $\Omega$, its norm and the genuine absolute action in the $2$-adic example. If the displacement premise is deleted, taking $r=0$ demands $y=\sqrt{2}$ even though the nontrivial quadratic restriction moves it. With the displacement premise restored and $r=2^{-3/2}$, replacing $16$ by $1$ still fails, since every fixed point is at distance at least $2r$. The two examples measure losses in specific orbits. The theorem uses the uniform bound obtained from the binary proof.
 
-**Where Krull closedness enters.** Each algebraic stabilizer is open and closed in $G$, since it contains the open subgroup fixing a finite normal extension containing the point. Consequently $\Omega^H=\Omega^{\overline H}$, where $\overline H$ denotes the Krull closure in $G$. Infinite Galois correspondence recovers $\overline H$ as $\operatorname{Gal}(\Omega/\Omega^H)$. For an explicit test, take the unramified quotient $G\to\operatorname{Gal}(\mathbb Q_p^{\mathrm{nr}}/\mathbb Q_p)=\widehat{\mathbb Z}$. The residue Frobenius generates each finite cyclic layer, so the image of $\mathbb Z$ is dense in this inverse limit and proper, since the limit maps onto the uncountable $\mathbb Z_p$. The inverse image $H$ of $\mathbb Z$ is dense by openness of the quotient map, and proper by surjectivity. Here $\Omega^H=\mathbb Q_p$ and $F^H=\mathbb Q_p$. Dropping closedness breaks $H=\operatorname{Gal}(\Omega/\Omega^H)$, while the completed fixed-field equality still holds. [Closed-subgroup formulation and background](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+**Where Krull closedness enters.** Each algebraic stabilizer is open and closed in $G$, since it contains the open subgroup fixing a finite normal extension containing the point. Consequently $\Omega^H=\Omega^{\overline H}$, where $\overline H$ denotes the Krull closure in $G$. Infinite Galois correspondence recovers $\overline H$ as $\operatorname{Gal}(\Omega/\Omega^H)$. For an explicit test, take the unramified quotient $G\to\operatorname{Gal}(\mathbb Q_p^{\mathrm{nr}}/\mathbb Q_p)=\widehat{\mathbb Z}$. The residue Frobenius generates each finite cyclic layer, so the image of $\mathbb Z$ is dense in this inverse limit and proper, since the limit maps onto the uncountable $\mathbb Z_p$. The inverse image $H$ of $\mathbb Z$ is dense by openness of the quotient map, and proper by surjectivity. Here $\Omega^H=\mathbb Q_p$ and $F^H=\mathbb Q_p$. Dropping closedness breaks $H=\operatorname{Gal}(\Omega/\Omega^H)$, while the completed fixed-field equality still holds. [Finite-layer proof in §6.4.37](#krull-closure-fixed-field) · [Closed-subgroup formulation and background](../sources/SOURCES.md#ax-nearby-fixed-points-source)
 
 **The cyclotomic call in §6.4.35.** For the given core $C$, let $E_\infty$ be the union of its cyclotomic layers and $H_\infty$ its pointwise fixing subgroup. It is closed as an intersection of algebraic stabilizers. The character is trivial on $H_\infty$, so a vector satisfying the full-group twisted fixed equation is ordinarily fixed there. `TateTwist.full` invokes `GlobalTheory.MemLoc.ax_sen_tate` with exactly this subgroup. The algebraic identity $\Omega^{H_\infty}=E_\infty$ turns the closure witness into the algebraic approximant in the tower required by the two approximation steps. [Nonzero-twist consumer](#nonzero-tate-twist-vanishing) · [Exact call and algebraic input](../sources/SOURCES.md#ax-nearby-fixed-points-source)
 
 **The weight-zero call in §6.4.34.** For the given finite intermediate field $K$, use $H=G_K$. `invariants_finExt` invokes `GlobalTheory.T.ax_sen_tate_complex_padic_fixed_closure` and uses $\Omega^{G_K}=K$. The $p$-adic base is complete and $K$ is finite-dimensional, so the isometric image of $K$ is complete and closed in $F$. Thus the closure witness gives an actual scalar of the same $K$. This supplies `cLTate_invariants_finiteExtension_mem` for the fixed residue; the existing two signed uses of twists and the filtration argument are in §§6.4.34–35. [Fixed-field consumer](#bdr-fixed-field) · [Exact call and completeness input](../sources/SOURCES.md#ax-nearby-fixed-points-source)
 
 **Classical antecedent and reading scope.** Ax's original paper obtains the fixed field by finding zeros of derivatives in controlled disks and using induction and completion. A2 uses the binary loss bound given here. The pinned source map records the direct root proof, the algebraic and completion bodies, and the library interfaces for the norm and Galois correspondence. Full dependency replay, compiled `Main` reachability and independent review remain [Open]. [Original pages and exact declarations](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+---
+
+<a id="krull-closure-fixed-field"></a>
+
+### 6.4.37 What the fixed field remembers about a subgroup
+
+An automorphism of an algebraic extension can be tested on finitely many algebraic elements at a time. Suppose that on every such test an automorphism agrees with some member of a subgroup $H$. Then any element fixed by all of $H$ is also fixed by that automorphism. The Krull topology makes these finite tests into neighbourhoods. The fixed field determines precisely the Krull closure of $H$. [Pinned declarations and classical references](../sources/SOURCES.md#krull-closure-fixed-field-source)
+
+#### A finite example by signs
+
+Take $L=\mathbb Q(a,b)$ with $a^2=2$ and $b^2=3$. If $b=r+sa$ for rational $r,s$, squaring gives $2rs=0$ and $r^2+2s^2=3$. The resulting possibilities require $3$ or $3/2$ to be a rational square, which their odd $3$-adic valuation excludes. Thus $1,a,b,ab$ is a basis. The field $L$ splits the separable polynomial $(X^2-2)(X^2-3)$ over $\mathbb Q$. Its four automorphisms are the independent sign changes of $a$ and $b$. Write $s$ for the change of sign of $a$ and $t$ for that of $b$.
+
+On the last three coordinates of $u+va+wb+zab$, the sign triples for $s,t,st$ are respectively $(-,+,-)$, $(+,-,-)$ and $(-,-,+)$. Equating coefficients gives all five fixed fields. The product of two different nonidentity elements gives the third, so a proper nontrivial subgroup contains just one of them. Fixing any of the three quadratic fields amounts to fixing its displayed generator.
+
+| Subgroup $H$ | Fixed coefficients allowed | $L^H$ | Automorphisms fixing $L^H$ |
+|---|---|---|---|
+| $\{1\}$ | $u,v,w,z$ | $L$ | $1$ |
+| $\langle s\rangle$ | $u,w$ | $\mathbb Q(b)$ | $1,s$ |
+| $\langle t\rangle$ | $u,v$ | $\mathbb Q(a)$ | $1,t$ |
+| $\langle st\rangle$ | $u,z$ | $\mathbb Q(ab)$ | $1,st$ |
+| $\langle s,t\rangle$ | $u$ | $\mathbb Q$ | $1,s,t,st$ |
+
+The three quadratic fields are pairwise incomparable by the basis computation. Together with the top and bottom fields they give the entire intermediate-field lattice by finite Galois correspondence. The Krull topology here is discrete, because the fixing subgroup of the finite layer $L$ is $\{1\}$. For a smaller separating layer, take $H=\langle s\rangle$, $g=t$ and $E=\mathbb Q(b)$. The restriction image of $H$ on $E$ is trivial and $g|_E$ changes the sign of $b$. The element $b$ itself witnesses the separation.
+
+#### The Krull topology and finite restriction
+
+Let $L/k$ be an algebraic Galois extension, so it is normal and separable, and put $G=\operatorname{Gal}(L/k)$. For an intermediate field $M$ write $G_M$ for its pointwise fixing subgroup of $G$. For a subgroup $H\le G$ write $L^H$ for the field of elements fixed by every member of $H$. These operations reverse inclusions, and $M\subseteq L^H$ if and only if $H\subseteq G_M$.
+
+**Definition.** A neighbourhood basis at $1$ in the Krull topology consists of $G_D$ for finite intermediate extensions $D/k$. At $g$ the basis consists of the left cosets $gG_D$. The compositum of two finite intermediate fields is finite, and its fixing subgroup is the intersection of the two fixing subgroups. Each $G_D$ is open, and each is closed since its complement is a union of other open left cosets.
+
+One may refine these neighbourhoods to finite Galois layers. Choose finitely many generators of a given $D/k$, for instance a $k$-basis of $D$. Adjoin to $k$ all roots in $L$ of their minimal polynomials. Normality of $L/k$ puts these roots in $L$ and separability makes each minimal polynomial separable. The resulting splitting field $E$ is finite Galois over $k$, contains $D$, and satisfies $gG_E\subseteq gG_D$. This construction applied to $D=k(x)$ gives a finite Galois layer through any specified $x\in L$. [Krull basis and normal-closure construction](../sources/SOURCES.md#krull-closure-fixed-field-source)
+
+**Lemma (restriction and fixed fields).** For a normal intermediate extension $E/k$, restriction gives a homomorphism $\rho_E:G\to\operatorname{Gal}(E/k)$ with kernel $G_E$. For every subgroup $H\le G$, put $H_E=\rho_E(H)$. Inside $L$ one has
+$$
+E^{H_E}=E\cap L^H.
+$$
+The coset $gG_E$ is the full fiber of $\rho_E(g)$ and meets $H$ exactly when $\rho_E(g)\in H_E$.
+
+**Proof.** Normality makes $E$ stable under every $k$-automorphism of $L$ and its inverse. Consequently restrictions are automorphisms of $E$, composition restricts, and the kernel consists precisely of the automorphisms acting as the identity on $E$. For $x\in E$, the equations $\rho_E(h)(x)=x$ for all $h\in H$ say exactly $h(x)=x$ for all $h\in H$. Equality of the restrictions of $g$ and $h$ is equivalent to $g^{-1}h\in G_E$. This proves the assertions about the fiber and the image, using only restrictions of actual members of $H$. [Restriction and the lifted fixed field](../sources/SOURCES.md#krull-closure-fixed-field-source)
+
+#### Recovery from the algebraic fixed field
+
+**Theorem.** For every subgroup $H\le G$, with $\overline H$ its Krull closure in $G$,
+$$
+L^H=L^{\overline H},
+\qquad G_{L^H}=\overline H .
+$$
+In particular $G_{L^H}=H$ if and only if $H$ is closed. The closed-subgroup equality is `InfiniteGalois.fixingSubgroup_fixedField` [Lean, read]. Its parameter `H : ClosedSubgroup Gal(K/k)` includes the closedness proof `H.isClosed'`, and `[IsGalois k K]` is the ambient hypothesis. The right side `H.1` is the underlying subgroup. [Exact Lean signature and proof](../sources/SOURCES.md#krull-closure-fixed-field-source)
+
+**Proof.** The neighbourhood basis and the restriction lemma show that $g\in\overline H$ if and only if $\rho_E(g)\in H_E$ for every finite Galois layer $E/k$. The intersection of these inverse images is a subgroup, so $\overline H$ is a subgroup. For $x\in L$, choose a finite Galois layer containing $x$. Its fixing subgroup $G_E$ lies in the stabilizer of $x$, so the stabilizer and its complement are unions of open left cosets of $G_E$. Hence the stabilizer is closed. Every stabilizer containing $H$ contains $\overline H$. This proves $L^H\subseteq L^{\overline H}$, and the reverse inclusion follows from $H\subseteq\overline H$. Intersecting point stabilizers also shows that $G_M$ is closed for every intermediate field $M$, and that $\overline H\subseteq G_{L^H}$.
+
+Now take $g\notin\overline H$. Choose a neighbourhood $gG_D$ disjoint from $H$, and then choose a finite Galois $E/k$ containing $D$ by the normal-closure construction. The refined coset $gG_E$ is still disjoint from $H$. Thus $g|_E\notin H_E$. The finite subgroup-side Galois theorem gives $\operatorname{Gal}(E/E^{H_E})=H_E$ as a subgroup of $\operatorname{Gal}(E/k)$. By definition of this fixing subgroup there exists $x\in E^{H_E}$ with $g|_E(x)\ne x$. The restriction lemma places that same $x$ in $L^H$, and $g(x)\ne x$ in $L$. Thus $g\notin G_{L^H}$.
+
+The pinned proof starts with a closed $H$ and uses $G\setminus H$ as the neighbourhood of $g$. It chooses $D$, refines to its normal closure $E$, and argues by contradiction. If $g$ fixed $L^H$, it would fix $E^{H_E}$. Finite recovery would give $h\in H$ with $h|_E=g|_E$, hence $h=g(g^{-1}h)\in gG_E$. The proof above gives the corresponding finite field witness for each $g$ outside the closure. [Finite separation in the production body](../sources/SOURCES.md#krull-closure-fixed-field-source)
+
+For any intermediate field $M$, the already established field-side identity is $L^{G_M}=M$. Together with closedness of $G_M$ and the theorem just proved, this gives inverse inclusion-reversing maps between intermediate fields and closed subgroups. For an open subgroup $H$, the separate finite-degree statement gives $[G:H]=[L^H:k]<\infty$. A closed subgroup can have infinite index and fix a field of infinite degree. [Both directions and the open-subgroup scope](../sources/SOURCES.md#krull-closure-fixed-field-source)
+
+#### The Frobenius tower and the role of closedness
+
+Let $k=\mathbb F_q$, where $q$ is a prime power, and $L=\overline{\mathbb F}_q$. For $n\ge1$ write $E_n$ for the roots of $X^{q^n}-X$ in $L$. The derivative is $-1$, so there are $q^n$ distinct roots. They form a field because the $q^n$-power map is a field endomorphism. Hence $E_n/k$ is finite Galois of degree $n$. Every element of $L$ generates a finite field over $k$. A field of cardinality $q^n$ satisfies the Frobenius equation by the order of its multiplicative group, and thus equals $E_n$ inside $L$.
+
+Let $F:x\mapsto x^q$ be arithmetic Frobenius. On $E_n$ it has order $n$, since $F^n$ is the identity there and for $0<j<n$ the polynomial $X^{q^j}-X$ has too few roots to vanish on $E_n$. Thus $F|_{E_n}$ generates the order-$n$ Galois group. For $n\mid m$ one has $E_n\subseteq E_m$ by iteration of $F^n$. Conversely inclusion implies divisibility by the degree formula. Restriction takes the exponent of $F$ modulo $m$ to its reduction modulo $n$. Each compatible family of exponents acts on the union by the corresponding powers, with inverse given by the negative exponents. Every automorphism gives such a family. Since the $E_n$ exhaust the finite layers, this identifies $G$ with $\widehat{\mathbb Z}=\varprojlim_n\mathbb Z/n\mathbb Z$ in its inverse-limit topology.
+
+On $E_n$, the group generated by $F^d$ has fixed field $E_{\gcd(d,n)}$. Indeed, Bézout's identity writes $F^{\gcd(d,n)}$ as a product of powers of $F^d$ and $F^n$, so any element of $E_n$ fixed by $F^d$ is fixed by $F^{\gcd(d,n)}$. Conversely $\gcd(d,n)$ divides $d$, so fixedness under $F^{\gcd(d,n)}$ implies fixedness under $F^d$. This also covers $d=0$.
+
+**A closed subgroup of infinite index.** Let $J$ be the intersection of the kernels of reduction modulo $2^r$ for $r\ge1$, so $J$ is closed. For $n=2^e m$ with $m$ odd, its image $J_n$ in $\mathbb Z/n\mathbb Z$ consists exactly of the multiples of $2^e$. To attain any prescribed residue modulo $m$, choose an integer representing it, use that integer at every odd modulus, and impose zero at all powers of $2$. The Chinese remainder theorem gives a compatible tuple. Taking $d=2^e$ in the fixed-field calculation gives
+$$
+E_n^{J_n}=E_{2^e},\qquad L^J=\bigcup_{e\ge0}E_{2^e}.
+$$
+Fixing the union is equivalent to having zero residue modulo every $2^e$, so its fixing subgroup is precisely $J$. The union has unbounded finite degrees, and reduction modulo $2^r$ exhibits at least $2^r$ cosets of $J$ for every $r$. The element $1$ of $\widehat{\mathbb Z}$ acts as $F$ and is separated from $J$ at $n=2$. At $q=2$ a root $u$ of $X^2+X+1$ lies in $E_2$ and $F(u)=u^2=u+1$, an explicit moved element of $L^J$.
+
+**Delete closedness.** In the same extension take $H=\mathbb Z\subset\widehat{\mathbb Z}$, the subgroup of integer powers of $F$. At every $n$, every residue is attained by an integer, so the image is the whole cyclic group and the neighbourhood test gives $\overline H=G$. The inclusion is strict. The tuple with zero residues at powers of $2$ and residues $1$ at odd moduli is compatible by the Chinese remainder theorem. An integer representing it would be divisible by every power of $2$, hence zero, and would also be $1$ modulo $3$. At every layer $E_n$, both $H$ and $G$ therefore fix exactly $\mathbb F_q$, by the calculation for $d=1$. Passing to the union gives $L^H=L^G=\mathbb F_q$ and $G_{L^H}=G\supsetneq H$. The failed conclusion is subgroup recovery. Ax–Sen–Tate concerns the completed fixed field of a $p$-adic action and remains valid for arbitrary subgroups in §6.4.36. [Finite fields and the classical infinite correspondence](../sources/SOURCES.md#krull-closure-fixed-field-source)
+
+#### The two closures in the $p$-adic setting
+
+Return to $\Omega=\overline{\mathbb Q}_p$, $G=\operatorname{Gal}(\Omega/\mathbb Q_p)$ and the isometric embedding $\iota:\Omega\to\mathbb C_p$. For an arbitrary subgroup $H$, §6.4.36 gives $\mathbb C_p^H=\operatorname{cl}_{\mathbb C_p}(\iota(\Omega^H))$, with closure in the $p$-adic metric. The result here says that the algebraic fixed field determines the subgroup $\operatorname{cl}_G(H)$ in the Krull topology. For a closed $H$ and $M=\Omega^H$, this gives $H=\operatorname{Gal}(\Omega/M)$.
+
+In the existing `TateTwist.full` call, $M$ is the union of the cyclotomic layers and $H=G_M$. This subgroup is Krull closed, and the field-side identity identifies $\Omega^H$ with that same $M$. Ax–Sen–Tate then supplies the metric closure used to select an approximant from the tower. The weight-zero call `invariants_finExt` uses the same field-side identity with the given finite intermediate field $K$ and $H=G_K$. There finite-dimensional completeness makes the image of $K$ closed in $\mathbb C_p$. These calls use the field-side identity and the completion theorem. The subgroup-side result explains the algebraic recovery assertion in the Ax remark. [Ax–Sen–Tate section](#ax-nearby-fixed-points) · [Exact consumer sites](../sources/SOURCES.md#krull-closure-fixed-field-source)
 
 ---
 

@@ -3116,6 +3116,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **James Ax** supplies the classical derivative argument and fixed-field theorem. **Olivier Brinon and Brian Conrad** give the closed-subgroup formulation. [Original versions and pages](sources/SOURCES.md#ax-nearby-fixed-points-source)
 - **Hongmin Li with Codex** read the production bodies and wrote the textbook proof, the two finite orbit calculations, the premise tests and the connections to the two closure consumers. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#ax-nearby-fixed-points)
 
+### Chapter 6 §6.4.37 Krull closure and the fixed field
+
+- **Nailin Guan and the Mathlib community** supply infinite Galois recovery and its finite inputs. **Sebastian Monnet** is credited in the Krull topology file. [Pinned source map](sources/SOURCES.md#krull-closure-fixed-field-source)
+- **J. S. Milne** gives the classical finite and infinite correspondence and the Frobenius layers. **Levent Alpöge with Claude** supply the A2 completion theorem and its two consumers. [Sources and pages](sources/SOURCES.md#krull-closure-fixed-field-source)
+- **Hongmin Li with Codex** read the pinned subgroup-side proof and wrote the finite separation argument, the two worked calculations, and the connection to the existing Ax remark. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#krull-closure-fixed-field)
+
 ### Chapter 11 11.4.9.8 weighted deformation relations
 
 - **Levent Alpöge with Claude.** A2 supplies the fixed framed functor, the weighted relative presentation, and the obstruction and kernel-detection proof. [Declaration ledger](sources/SOURCES.md#chapter-11-weighted-deformation-relations-and-obstructions)
