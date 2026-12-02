@@ -1,4 +1,4 @@
-# Local period comparison (§§6.4.24–32)
+# Local period comparison (§§6.4.24–33)
 
 - [§6.4.24 The rank of potentially semistable periods](06-stepanovs-method-and-multiplicity.md#dpst-unramified-rank-bound) proves the unramified rank bound and traces its crystalline consumer.
 - [§6.4.25 From full-rank periods to a comparison isomorphism](06-stepanovs-method-and-multiplicity.md#period-ring-full-rank-surjectivity) uses the determinant's stable line to invert the period matrix over its coefficient ring.
@@ -13,5 +13,6 @@
 
 - [§6.4.31 The de Rham field](06-stepanovs-method-and-multiplicity.md#bdr-field-production) constructs the field and the plus-ring injection from the adic parameter.
 - [§6.4.32 Constructing a compatible core for one local period model](06-stepanovs-method-and-multiplicity.md#fitted-local-period-core) constructs the scalar lift and the crystalline restriction, identifies the roots, period, Frobenius and character, and traces their use in two period arguments.
+- [§6.4.33 Why the integral crystalline logarithm is μ times a unit](06-stepanovs-method-and-multiplicity.md#integral-crystalline-logarithm) derives integral coefficients, a uniform adic cutoff, and the unit factor of the logarithm used by the fitted core.
 
 [Chapter 6, P7](./06-stepanovs-method-and-multiplicity.md) · [Proof map](../notes/proof-map.md#chapter-6-period-comparison)

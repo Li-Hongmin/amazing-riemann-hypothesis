@@ -27,7 +27,7 @@
 
 <!-- Chapter 5 includes §5.3.1.28, From a small primitive integer to Hermite finiteness (#53128-from-a-small-primitive-integer-to-hermite-finiteness). -->
 - [6. Stepanov's method and multiplicity over the integers](chapters/06-stepanovs-method-and-multiplicity.md)
-  - [Local period comparison, crystalline matrices and norms (§§6.4.24–32)](chapters/06-period-comparison-reading-guide.md)
+  - [Local period comparison, crystalline matrices and norms (§§6.4.24–33)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.25.1 (#determinant-norm-units) and §6.4.25.2 (#norm-selection-equivariance). -->
 <!-- Chapter 7 includes §7.4.3.21 (#74321-why-mirabolic-derivatives-have-finite-length) and §7.4.3.22 (#74322-smooth-actions-on-twisted-jacquet-quotients). -->
 <!-- Chapter 7 includes §7.4.3.23 (#74323-from-an-integral-lattice-basis-to-ordered-iwasawa-decomposition), linked from the normalized-induction reading guide. -->

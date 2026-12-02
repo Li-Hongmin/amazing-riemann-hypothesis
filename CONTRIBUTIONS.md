@@ -2898,3 +2898,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib community.** Xavier Roblot is credited in the discriminant and convex-body files. The embedding, coefficient and finite-root producers are credited by their file headers in the [declaration ledger](sources/SOURCES.md#ch05-hermite-finiteness).
 - **Levent Alpöge with Claude.** The fixed A2 proof uses the Mathlib theorem for the family of extensions of bounded relative degree that are unramified outside a finite set. [A2 call site](sources/SOURCES.md#ch05-hermite-finiteness)
 - **This book.** Hongmin Li with Codex gives the complete English proof, the real and complex hand computations, the single-embedding comparison and the local declaration map. [§5.3.1.28](chapters/05-the-square-root-barrier-core-gm.md#53128-from-a-small-primitive-integer-to-hermite-finiteness)
+
+### Chapter 6 §6.4.33 The integral crystalline logarithm
+
+- **Levent Alpöge with Claude.** A2 supplies the crystalline envelope witness, the integral coefficients and completion argument, and the consumers of the same logarithm. [Pinned declaration map](sources/SOURCES.md#integral-crystalline-logarithm-source)
+- **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad.** The cited texts provide the classical divided-power completion and crystalline logarithm. [Original publications](sources/SOURCES.md#integral-crystalline-logarithm-source)
+- **Mathlib contributors.** The pinned library supplies prime-power factorization, factorial and Bell identities, the adic completion and Jacobson lemmas, and the theta and tilt identities. The source register identifies the credited files and declarations. [Pinned Mathlib sources](sources/SOURCES.md#integral-crystalline-logarithm-source)
+- **Hongmin Li with AI assistance.** The book provides the English proof, denominator and convergence budget, exact calculations in two formal DVRs, two hypothesis tests, and the link back to the existing fitted core. This is an author-level source reading. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#integral-crystalline-logarithm)

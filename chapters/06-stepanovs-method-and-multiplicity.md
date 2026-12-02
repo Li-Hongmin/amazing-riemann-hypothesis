@@ -48,7 +48,7 @@ The host geometry supplies the pure signatures used by `gram0Def` and the finite
 
 The crystalline period module follows the fixed-ratio and stable-line inputs to the local comparison. [Tensor injectivity and stable lines (§6.4.18)](#crystalline-tensor-and-lines) · [Gauss endpoint and slope (§6.4.19)](#acris-gauss-slope) · [Localization and completion (§6.4.20)](#acris-gauss-extension)
 
-The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core)
+The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core) · [The integral crystalline logarithm (§6.4.33)](#integral-crystalline-logarithm)
 
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)
 
@@ -3991,6 +3991,160 @@ $$
 Apply $e_D$ and rewrite using `Fits.ι` and `Fits.o`. The equivalence $e_B$ preserves the nonzero denominator, so this is the input to `norm_of_ratio` for the same $y$. The rest of the descent uses the norm and unramified criterion of §6.4.30. [Lean, read] [MemMaxUnramifiedOfCrystallineRatio.lean:79–94](../sources/SOURCES.md#fitted-local-period-core-source) · [Ratio descent](#crystalline-ratio-descent)
 
 **Classical context and reading scope.** Fontaine describes the compatible roots and their logarithm in Exposé II, §1.5.4, p. 72, and the crystalline embeddings in §§4.1.2–4.1.3, pp. 83–84. Brinon–Conrad describe the all-level cyclotomic character in §1.1, p. 5, the lifting of algebraic scalars in Lemma 4.4.10, pp. 62–63, and the crystalline logarithm in Proposition 9.1.3, p. 130. The direct reading of `ExistsFinExt.lean` and the specified bridges has author-level local R3 status at the archive and Mathlib pins in the source register. The underlying supplies have the individual boundaries recorded there. Independent review, compiled `Main` reachability and Lean kernel replay for this module remain open. [Paper] [Fontaine](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad](https://math.stanford.edu/~conrad/papers/notes.pdf) · [Pinned source map](../sources/SOURCES.md#fitted-local-period-core-source)
+
+<a id="integral-crystalline-logarithm"></a>
+
+### 6.4.33 Why the integral crystalline logarithm is μ times a unit
+
+#### Motivation
+
+The fitted core in §6.4.32 needs a crystalline logarithm of the given tilt element $e=AI.\varepsilon$. Formally the logarithm is $\mu$ times a series beginning with $1$, where $\mu=[e]-1$. Two issues arise in the crystalline ring. The coefficient of $\mu^k$ in the remaining series has denominator $k+1$, which may be divisible by $\ell$. Also, a series beginning with $1$ can sum to a nonunit. The archive first constructs the divided coefficients in the crystalline envelope. A single bound controls every later truncation at a prescribed precision, and the higher terms lie in a radical that makes the sum a unit. [Fitted core](#fitted-local-period-core) · [Pinned declarations](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+#### Two hand calculations
+
+Use the model $D_\ell=\mathbb Z_\ell[\pi]$ with $\pi^E=\ell$, where $E=\ell(\ell-1)$ and $\pi$ is a root of the Eisenstein polynomial $X^E-\ell$. This is a complete DVR with $v_\pi(\pi)=1$ and $v_\pi(\ell)=E$. One can see the valuation directly in the integral basis $1,\pi,\ldots,\pi^{E-1}$. The nonzero terms $a_i\pi^i$ have distinct orders $E v_\ell(a_i)+i$. An element of smallest order $s$ factors as $\pi^s$ times an element nonzero modulo $\pi$. Such an element is a unit by the geometric series, since $D_\ell$ is finite free over $\mathbb Z_\ell$ and the $\pi$-adic and $\ell$-adic filtrations are cofinal. Take $m=\pi^{\ell+1}$ and $w=\pi^{\ell-1}$. Then $\ell w=m^{\ell-1}$ and $w^\ell=\ell$. These complete DVRs are formal models of the coefficient lemma. The period-ring specialization uses the separate divided-power input in Lemma 3. [Expository]
+
+In either model write $k+1=\ell^v a$ with $\ell\nmid a$. The signed coefficient is $d_k=(-1)^k\pi^{(\ell+1)k-Ev}/a$ and its exact order is $(\ell+1)k-Ev$. Division by $a$ means multiplication by its inverse in $\mathbb Z_\ell$. The proofs below construct the coefficients and supply the uniform cutoff $N(r)=r\ell(\ell-1)$. Here the bound $\ell^{\lfloor k/E\rfloor}\mid d_k$ also follows directly: with $q=\lfloor k/(\ell-1)\rfloor$, $s=k\bmod(\ell-1)$ and $v\le q$, the order is
+$$
+E(q-v)+(\ell+1)s+(\ell-1)q\ \ge\ E\lfloor q/\ell\rfloor.
+$$
+
+**Example A ($\ell=2$, precision $2^3=\pi^6$).** Here $m=\pi^3$, $w=\pi$, and $N(3)=6$. The first six entries, including their residues, are as follows.
+
+| $k$ | $k+1=2^v a$ | $d_k$ | $v_\pi(d_k)$ | $d_k\bmod\pi^6$ |
+|---|---:|---:|---:|---:|
+| 0 | $1$ | $1$ | $0$ | $1$ |
+| 1 | $2$ | $-\pi$ | $1$ | $-\pi$ |
+| 2 | $3$ | $\pi^6/3$ | $6$ | $0$ |
+| 3 | $4$ | $-\pi^5$ | $5$ | $-\pi^5$ |
+| 4 | $5$ | $\pi^{12}/5$ | $12$ | $0$ |
+| 5 | $2\cdot3$ | $-\pi^{13}/3$ | $13$ | $0$ |
+
+For each $k\ge6$, the bound gives $v_\pi(d_k)\ge2\lfloor k/2\rfloor\ge6$. Thus for **every** $n\ge6$ the remainder from length $6$ to length $n$ is $\sum_{k=6}^{n-1}\pi^6(d_k/\pi^6)$, with every parenthesized quotient in $D_2$. The sum $u$ is $1-\pi-\pi^5\bmod\pi^6$. The truncations multiplied by $m$ give $t\equiv\pi^3-\pi^4-\pi^8\bmod\pi^9$. The last nonzero coefficient modulo $2^3$ occurs at $k=3$, so the smallest stable truncation length at this precision is $4$. The noninitial term at $k=1$ survives modulo $2$ but vanishes modulo $\pi$.
+
+**Example B ($\ell=3$, precision $3=\pi^6$).** Here $m=\pi^4$, $w=\pi^2$, and $N(1)=6$. The first six entries are as follows.
+
+| $k$ | $k+1=3^v a$ | $d_k$ | $v_\pi(d_k)$ | $d_k\bmod\pi^6$ |
+|---|---:|---:|---:|---:|
+| 0 | $1$ | $1$ | $0$ | $1$ |
+| 1 | $2$ | $-\pi^4/2$ | $4$ | $\pi^4$ |
+| 2 | $3$ | $\pi^2$ | $2$ | $\pi^2$ |
+| 3 | $4$ | $-\pi^{12}/4$ | $12$ | $0$ |
+| 4 | $5$ | $\pi^{16}/5$ | $16$ | $0$ |
+| 5 | $3\cdot2$ | $-\pi^{14}/2$ | $14$ | $0$ |
+
+The residue of $-1/2$ is $1\bmod3$. For each $k\ge6$, the bound gives $v_\pi(d_k)\ge6\lfloor k/6\rfloor\ge6$. For every $n\ge6$, the remainder is $\sum_{k=6}^{n-1}\pi^6(d_k/\pi^6)$ with the quotients in $D_3$. Hence $u\equiv1+\pi^2+\pi^4\bmod\pi^6$ and $t\equiv\pi^4+\pi^6+\pi^8\bmod\pi^{10}$. The last nonzero coefficient modulo $3$ occurs at $k=2$, giving smallest stable length $3$. In both examples $u\equiv1\bmod\pi$ makes $u$ a unit. The first coefficient after $1$ can have higher order than a later one, as the indices $1$ and $2$ show at $\ell=3$. For any $r$ in either model, each $k\ge N(r)$ has order at least $Er$, so the same termwise argument controls every longer truncation modulo $\ell^r$. [Expository]
+
+#### Rings and the predicate
+
+Fix a prime $\ell$. Put $L=A_{\inf}[1/\ell]$, $R=A_{\mathrm{cris},0}$ and $A=A_{\mathrm{cris}}$. Here $R$ is the crystalline subalgebra of $L$, and $A$ is its $\ell$-adic completion. Write $a_0:A_{\inf}\to R$, $f:R\to A$, and $a_A=f\circ a_0$. For an element $e$ of the tilt with $e^\sharp=1$, put $\mu(e)=[e]-1\in A_{\inf}$, $m=a_0(\mu(e))$, and let $\mu_L$ be the image in $L$. The predicate `IsLogA e t` requires that for every $r\ge0$ there exists $N$ such that for every $n\ge N$ there exist $s\in R$ and $z\in A$ with
+$$
+n!\,s=\sum_{k=0}^{n-1}(-1)^k\left(\frac{n!}{k+1}\right)\mu_L^{k+1}\quad\text{in }L,\qquad
+t-f(s)=\ell^r z\quad\text{in }A.
+$$
+In the first formula $s$ is viewed in $L$, and $n!/(k+1)$ is the natural-number quotient. The formula involves a witness in $R$ and a residue of one element $t$ in $A$ at every precision. [Lean, read] [IsCrisP.lean:21, 30–35 and the structural maps](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+#### Lemma 1. Integral coefficients and their budget
+
+Let $R$ be any commutative ring in which every natural number prime to $\ell$ maps to a unit. Assume $m,w\in R$ satisfy $\ell w=m^{\ell-1}$ and $\ell\mid w^\ell$ in $R$. For every $k\ge0$ there is a $c_k\in R$ such that
+$$
+(k+1)c_k=m^k,\qquad
+\ell^{\lfloor\lfloor k/(\ell-1)\rfloor/\ell\rfloor}\mid c_k,\qquad
+k>0\ \Longrightarrow\ c_k\in\sqrt{\ell R}.
+$$
+
+**Proof.** First, $(\ell-1)v+1\le\ell^v$ for $\ell\ge1$ and $v\ge0$. Write $d=\ell-1$. The zeroth case is equality. Multiplying the inductive lower bound by $1+d$ gives $1+(v+1)d+vd^2$, at least $1+(v+1)d$. This is `mul_pred_lt_pow`, whose conclusion is weak inequality.
+
+Factor $k+1=\ell^v a$, with $\ell\nmid a$ and $a\ge1$. Since $1+v(\ell-1)\le\ell^v\le k+1$, we have $v\le q$ for $q=\lfloor k/(\ell-1)\rfloor$. Set $s=k\bmod(\ell-1)$ and take $b=a^{-1}$ in $R$. Define
+$$
+c_k=b\,\ell^{q-v}m^s w^q.
+$$
+Multiplying by $k+1$ gives $\ell^q w^q m^s=m^{q(\ell-1)+s}=m^k$. Write $w^\ell=\ell h$ in $R$. If $q=\ell j+i$ with $0\le i<\ell$, then $w^q=\ell^j h^j w^i$. This gives the asserted power of $\ell$, with the unused $\ell^{q-v}$ also available. Finally, $m^{\ell-1}\in\ell R$ and $w^\ell\in\ell R$, so both $m$ and $w$ belong to $\sqrt{\ell R}$. For $k>0$, either $q>0$ and $w^q$ lies in that ideal, or $q=0$ and $s=k>0$, so $m^s$ lies in it. For $k=0$ the equation gives $c_0=1$. This construction uses products and a unit inverse in $R$ and works with zero divisors. [Lean, read] [mul_pred_lt_pow and exists_term](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+| Input | Budget inside the ring | Use |
+|---|---|---|
+| $k+1=\ell^v a$ | Invert $a$ in $R$. The inequality $v\le q$ allows $\ell^v$ to be paid by the $q$ copies of $\ell$ in $(\ell w)^q$. | Construct $c_k$ in $R$. |
+| $w^\ell=\ell h$ | Even after paying the denominator, blocks of $\ell$ copies of $w$ give at least $\ell^{\lfloor q/\ell\rfloor}$ in $c_k$. | Uniform cutoff $N(r)=r\ell(\ell-1)$. |
+| $\ell w=m^{\ell-1}$ and $\ell\mid w^\ell$ | For $k>0$ a positive power of $m$ or $w$ puts $c_k$ in $\sqrt{\ell R}$. | The noninitial part of a finite truncation maps into $\sqrt{\ell A}$. |
+| $0\le k<n$ | $k+1\mid n!$ in $\mathbb N$. | Identify the integral truncation by a factorial equation in $L$. |
+
+#### Lemma 2. One sum and a unit
+
+Let $A$ be a commutative ring with $p$-adic completeness in the sense of `IsAdicComplete (Ideal.span {p}) A`, for an element $p\in A$. Suppose $N:\mathbb N\to\mathbb N$ is monotone and $p^r\mid d_k$ whenever $k\ge N(r)$. Then there is one $u\in A$ such that $p^r\mid u-\sum_{k<n}d_k$ for all $r$ and all $n\ge N(r)$. In particular, for the hypotheses of Lemma 1 and a unital ring map $f:R\to A$ with $A$ $\ell$-adically complete, take $p=\ell$ and $d_k=f((-1)^k c_k)$. The resulting $u$ is a unit.
+
+**Proof.** Write $S_n=\sum_{k<n}d_k$. For $n\ge N(r)$ the difference $S_n-S_{N(r)}$ is a finite sum with indices $N(r)\le k<n$, so it lies in $p^r A$. The sequence $S_{N(r)}\bmod p^r$ is compatible. Indeed, if $r'\ge r$, then $N(r')\ge N(r)$ and $S_{N(r')}-S_{N(r)}\in p^r A$. The precomplete part of `IsAdicComplete` lifts these residues together to $u$ with $u-S_{N(r)}\in p^r A$ for every $r$. Subtract $S_n-S_{N(r)}$ to conclude. This is `exists_sum`. Adic separation, also part of `IsAdicComplete`, implies that any two such sums for the same sequence agree, by taking a common sufficiently long truncation at every precision. [Lean, read] [exists_sum and Mathlib's completeness interface](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+For the coefficients of Lemma 1, put $N(r)=r\ell(\ell-1)$. For every $k\ge N(r)$,
+$$
+r\le\lfloor\lfloor k/(\ell-1)\rfloor/\ell\rfloor.
+$$
+Thus $d_k\in\ell^r A$ because $f$ preserves products and natural-number casts. This is one cutoff for all omitted terms and all longer truncations. To test $u$, take $n=N(1)+1$ as in `exists_unit`. Then $u-S_n\in\ell A$. The initial term is $d_0=1$. For $1\le k<n$, a power of $c_k$ belongs to $\ell R$, so a power of its signed image belongs to $\ell A$. Their finite sum belongs to $\sqrt{\ell A}$. It follows that
+$$
+u-1=(u-S_n)+\sum_{1\le k<n}d_k\in\sqrt{\ell A}.
+$$
+The ideal $\ell A$ lies in the Jacobson radical $J(A)$ by adic completeness. Equivalently, for $x\in\ell A$ and $y\in A$, the geometric sum for $xy$ gives an inverse of $1-xy$. Indeed, a finite geometric sum times $1-xy$ is $1-(xy)^n$, and $(xy)^n\in\ell^n A$ forces the product of the limiting sum and $1-xy$ to be $1$ by separation. Since $J(A)$ is the intersection of maximal ideals, it is radical and $\sqrt{\ell A}\subseteq J(A)$. Therefore $u$ reduces to $1$ modulo every maximal ideal and is a unit. The radical argument only needs a finite truncation at this step. [Lean, read] [exists_unit and the Jacobson lemmas](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+#### The divided-power input for the actual crystalline envelope
+
+**Lemma 3.** For every $e$ with $e^\sharp=1$, the divided-power envelope supplies a $w\in R$ with $\ell w=\mu_L^{\ell-1}$ in $L$ and $\ell\mid w^\ell$ in $R$. The first equality reflects to $\ell w=m^{\ell-1}$ in $R$ by the inclusion $R\hookrightarrow L$. This is the precise scope of `exists_teichmullerTiltMinusOne_pow_div_envelope`.
+
+**Proof.** First suppose $(\varphi^{-1}e)^\sharp\ne1$, where $\varphi$ is the tilt Frobenius. Put $x=[\varphi^{-1}e]$ and $\eta=\sum_{i=0}^{\ell-1}x^i$. By multiplicativity $x^\ell=[e]$, and $\mu(e)=(x-1)\eta$. Fontaine evaluation sends $\mu(e)$ to zero and $x-1$ to a nonzero element of the integral domain $\mathcal O_{\mathbb C_\ell}$, so $\theta(\eta)=0$.
+
+In $\mathbb Z[X]$, put $Y=X-1$. The binomial theorem gives $X^\ell-1=Y^\ell+\ell Y b$ for some polynomial $b$. The geometric identity and cancellation of $Y$ give $\sum_{i<\ell}X^i=Y^{\ell-1}+\ell b$. Consequently $(X^\ell-1)^{\ell-1}$ and $(\sum_{i<\ell}X^i)^\ell$ both reduce to $Y^{\ell(\ell-1)}$ modulo $\ell$. Evaluate at $x$ to obtain
+$$
+\mu(e)^{\ell-1}=\eta^\ell+\ell z,\qquad z\in A_{\inf}.
+$$
+Applying $\theta$ and cancelling $\ell$ in $\mathcal O_{\mathbb C_\ell}$ shows $\theta(z)=0$.
+
+The divided-power interface places $\gamma_\ell(\eta)$, $\gamma_{\ell^2}(\eta)$ and $\gamma_\ell(z)$ in $R$. For any such kernel element $y$, the interface characterizes $\gamma_b(y)$ by $b!\gamma_b(y)=y^b$ after mapping to $L$. With the images understood, set
+$$
+a=(\ell-1)!\gamma_\ell(\eta),\qquad w=a+a_0(z).
+$$
+Then $\ell w=\eta^\ell+\ell z=\mu_L^{\ell-1}$ in $L$. To show $\ell\mid a^\ell$ in $R$, let $B$ count partitions of $\ell^2$ labels into $\ell$ unlabeled blocks each of size $\ell$. Ordering the labels and then forgetting the orders within blocks and among blocks gives $(\ell^2)!=B(\ell!)^\ell\ell!$. Multiplying $\gamma_\ell(\eta)^\ell$ by $(\ell!)^\ell$ gives $\eta^{\ell^2}$ in $L$. Using the factorial identity and cancelling the unit $(\ell!)^\ell$ in $L$ gives
+$$
+\gamma_\ell(\eta)^\ell=B\,\ell!\,\gamma_{\ell^2}(\eta).
+$$
+Both sides are in $R$, so this is also an equality there. It provides the needed factor $\ell$ in $a^\ell$. Likewise $a_0(z)^\ell=\ell!\gamma_\ell(z)$ in $R$ gives the factor in that power. All mixed binomial coefficients in $(a+a_0(z))^\ell$ are divisible by $\ell$, proving $\ell\mid w^\ell$ in $R$.
+
+For the general case, if some inverse Frobenius shift has untilt different from $1$, use the first such shift. The preceding shift has untilt $1$ and satisfies the case just proved. At each step back toward $e$, the geometric identity $\mu(e')=\xi(e')\,\mu(\varphi^{-1}e')$ holds with $\xi(e')=\sum_{i<\ell}[\varphi^{-1}e']^i$. Multiply the witness for $\varphi^{-1}e'$ by $a_0(\xi(e')^{\ell-1})$. This gives the required equation at $e'$ and preserves divisibility of its $\ell$-th power. The source implements this by induction on the length of a shift with untilt different from $1$. If all inverse shifts have untilt $1$, all tilt coordinates are $1$: the zeroth coordinate is the reduction of the untilt, and the zeroth coordinate of the $j$-th shift is the $j$-th coordinate of $e$. Thus $e=1$, $\mu(e)=0$, and $w=0$ works. [Lean, read] [The envelope producer and its divided-power and tilt inputs](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+#### Theorem. Existence of the integral logarithm with a unit factor
+
+For every prime $\ell$ and every $e$ in the tilt with $e^\sharp=1$, under the fixed crystalline-ring interfaces above, there exist $t,u\in A_{\mathrm{cris}}$ such that
+$$
+\operatorname{IsLogA}(e,t),\qquad u\in A_{\mathrm{cris}}^\times,\qquad t=a_A(\mu(e))\,u.
+$$
+The construction has one sequence $s_n\in A_{\mathrm{cris},0}$ witnessing the factorial identities, with $t-f(s_n)\in\ell^r A_{\mathrm{cris}}$ for all $r\ge0$ and all $n\ge r\ell(\ell-1)$.
+
+**Proof.** The prime-to-$\ell$ integers are units in $\mathbb Z_\ell$ by the norm criterion, and the map $\mathbb Z_\ell\xrightarrow{z_A}A_{\inf}\xrightarrow{a_0}R$ carries them to units. The first projection of `acris_basic` supplies $\ell$-adic completeness of $A$. Use Lemma 3 for $w$, and Lemmas 1 and 2 for $c_k$ and the one unit $u$. Set
+$$
+s_n=m\sum_{k<n}(-1)^k c_k\in R,\qquad t=f(m)u.
+$$
+For each $k<n$ we have $k+1\mid n!$. The equality
+$$
+n!\,m(-1)^k c_k=(-1)^k\left(\frac{n!}{k+1}\right)m^{k+1}
+$$
+holds in $R$ by $(k+1)c_k=m^k$. Sum and apply the inclusion into $L$ to get the first clause of `IsLogA`. If $u-f(\sum_{k<n}(-1)^k c_k)=\ell^r z$, multiplication by $f(m)$ gives
+$$
+t-f(s_n)=\ell^r f(m)z.
+$$
+This is the second clause with witness $f(m)z$. The scalar tower identifies $f(m)=a_A(\mu(e))$. The coefficients and truncations were constructed in the envelope, and the two equalities use the very same truncations and the same sum. In the case $e=1$, the construction gives $t=0$, and the unit can be taken to be $1$. [Lean, read] [isUnit_nat_acris0, algebraMap_acris, factorial_mul_sum and exists_isLogA](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+#### Remarks, failure cases and consumers
+
+**Convergence alone allows a nonunit.** In $R=A=\mathbb Z_2$ with $m=-2$, the equation $2w=m$ holds for $w=-1$. The condition $2\mid w^2$ fails. The signed coefficients are $d_k=2^k/(k+1)$, where the odd part of the denominator is inverted after cancelling its power of $2$. For $k\ge2$, $k+1<2^k$ by induction, so $v_2(k+1)<k$ and each $d_k$ lies in $2\mathbb Z_2$. More generally $v_2(k+1)\le(k+1)/2$ when the valuation is positive, since $2^v\ge2v$ for $v\ge1$. Thus $v_2(d_k)\ge(k-1)/2$ and every term with $k\ge2r+1$ vanishes modulo $2^r$. But $d_0=d_1=1$, so $u\equiv0\bmod2$. This deletes the $w^\ell$ condition while retaining integrality and convergence. [Expository]
+
+**Radical membership alone gives no sum.** For the abstract sum lemma take the complete ring $\mathbb Z_\ell[\delta]/(\delta^2)$ and set $d_0=1$, $d_k=\delta$ for $k\ge1$. Every higher term belongs to $\sqrt{\ell A}$, with square zero. Yet $\delta$ is nonzero modulo $\ell$, and the difference between any two consecutive positive-length truncations is $\delta$. No common residue modulo $\ell$ can agree with every sufficiently long truncation. This example tests the uniform tail input to `exists_sum`. [Expository]
+
+**The same local model.** In §6.4.32 fix the original $P,AI,T$. At `ExistsFinExt.lean:159–163` the inherited root comparison gives $(AI.\varepsilon)^\sharp=1$. The actual call takes $e=AI.\varepsilon$ and records the returned `IsLogA` as the field `Core.t_log` for exactly this $t$. The symbol $u$ above is a crystalline unit. The separately named `Core.u` is the scalar map from the unramified extension. The existing fit compares this $t$ via $j$ with the logarithm of the same tilt in `T.t`, and identifies its crystalline image with $T.e_B(P.t_B)$. [Lean, read] [The inherited fit](#fitted-local-period-core) · [Calls and fields](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+| Actual consumer | Data it uses |
+|---|---|
+| `FitsEx.exists_fits` | This $t$ and `IsLogA` for $AI.\varepsilon$. The call discards the unit and the factorization. |
+| `core_t_unit_fil` | The public statement wrapper gives $t$, its logarithm predicate and the unit factor. Crystalline log uniqueness identifies $t=C.t$. The factorization is then used in the separate crystalline unit and de Rham filtration arguments. |
+| `BcrisEqAcrisLocalizationPeriodT.lean`, `l_dvd` and `mu_dvd_pt` | `l_dvd` uses the factorization and the envelope equation to show $\ell\mid C.t^{\ell-1}$. `mu_dvd_pt` uses the logarithm witness and the unit factor along with the named eigenline and localization inputs. |
+
+**Classical sources and scope.** Fontaine treats the compatible-root logarithm in Exposé II, §1.5.4, p. 72, gives the completed divided-power description and the integral logarithm in §§2.3.3–2.3.4, pp. 78–79, and discusses the crystalline expansions in §4.1.2, p. 83. Brinon–Conrad, §9.1, Proposition 9.1.3, p. 130, prove crystalline integrality for the compatible-root period by rewriting the logarithm in the divided-power expansion and using the coefficients $(n-1)!$. The integer-coefficient construction, uniform cutoff and unit argument here follow the cited A2 production bodies. The underlying period-ring instances, the Mathlib construction of adic completion, and the downstream de Rham comparison retain the boundaries in the source register. The local R3 records reading of the listed proof bodies. Independent review of this subsection, compiled `Main` reachability and Lean kernel replay remain open. [Paper] [Fontaine](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad](https://math.stanford.edu/~conrad/papers/notes.pdf) · [Source register](../sources/SOURCES.md#integral-crystalline-logarithm-source)
 
 ## 6.5 Remarks and formalization notes
 
