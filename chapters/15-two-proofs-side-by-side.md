@@ -528,6 +528,8 @@ Why $\frac{1}{2}$, and not $\frac{2}{3}$ or $\frac{3}{4}$? Compare the two mecha
 
 For a finite extension of a local factor, see [§15.4.3.15](#154315-finite-local-extensions-field-norms-and-the-haar-modulus) for the field norm, both real normalizations and the resulting half-density weight.
 
+For the two cosets of the quadratic field norm and their Weil sign character, see [§15.4.3.16](#quadratic-local-norm-image).
+
 #### 15.4.3.1 Half-densities: the modulus, the multiplicative Haar measure and the diagonal weight
 
 > **Reading boundary.** This subsection explains only existing measure theory. The Lean
@@ -3448,6 +3450,92 @@ For $x\ne0$, the lemma gives $q_K^{-v_K(Nx)}=(q_K^f)^{-v_L(x)}=\Delta_L(x)$. The
 
 [ch15-fnm-suth]: https://math.mit.edu/classes/18.785/2021fa/LectureNotes10.pdf
 [ch15-fnm-milne]: https://www.jmilne.org/math/CourseNotes/ANT.pdf
+
+<a id="quadratic-local-norm-image"></a>
+
+#### 15.4.3.16 Quadratic norm images and their sign character
+
+**Motivation.** The quadratic Weil calculation attaches a sign to $t\in K^\times$ according to whether $t$ is the norm of an element of $E^\times$. To use that sign as a character in a local zeta integral, we need multiplication, continuity and a point where the sign is $-1$. The additive Haar modulus from [§15.4.3.15](#154315-finite-local-extensions-field-norms-and-the-haar-modulus) has a different job. It measures the change of volume on the additive field under multiplication. The Weil calculation uses both kinds of factor.
+
+**Two examples to keep in view.** Over $K=\mathbb Q_3$, the norm from $K(i)$ takes $1+i$ to $2$ and $3$ to $9$. The element $3\in K^\times$ has odd order and cannot occur as a norm from this unramified extension. In the ramified field $K(\pi)$ with $\pi^2=3$, the norm takes $\pi$ to $-3$. Thus a norm can have odd order, and the unit $-1$ gives the missing coset. We will determine both norm groups in full.
+
+**Definition.** Let $K$ be a nonarchimedean local field and $E/K$ a separable quadratic extension, with its compatible local-field valuation and topology. Write $N=N_{E/K}$ for the determinant over $K$ of multiplication on $E$. On field units, $N:E^\times\to K^\times$ is a group homomorphism and
+$$
+H=N(E^\times)\subseteq K^\times.
+$$
+Lean writes this homomorphism as `normUnits K E` and its image as `(normUnits K E).range`. The notation $E^\times$ includes uniformizer powers of every integer order. The restriction to the group of units of the valuation ring is $N:O_E^\times\to O_K^\times$, called `normIntegerUnits`. The two maps agree on integer units after inclusion into the fields. [A2 declaration ledger](../sources/SOURCES.md#chapter-15-quadratic-local-norm-image)
+
+**Lemma 1 (transport and index).** [Lean, read] If $u:E\simeq L$ is a $K$-algebra isomorphism of finite extensions, their field norm images in $K^\times$ coincide. In the quadratic local setting, $[K^\times:H]=2$.
+
+**Proof.** For $x\in E^\times$, multiplication by $u(x)$ on $L$ is $u\circ m_x\circ u^{-1}$ as a $K$-linear map. Its determinant gives $N_{L/K}(u(x))=N_{E/K}(x)$. This supplies an $L^\times$ witness for every norm from $E^\times$. Conversely, if $t=N_{L/K}(y)$ for $y\in L^\times$, take $x=u^{-1}(y)$ and apply the same identity to get $t=N_{E/K}(x)$. In Lean these witnesses are `Units.map` along the algebra equivalence and its inverse. Equality after coercion to $K$ gives equality in $K^\times$ by unit extensionality.
+
+Choose a $K$-embedding $\phi:E\hookrightarrow K^{\mathrm{sep}}$ using separability and put $L=\phi(E)$. The image equivalence $u:E\simeq L$ transports the dimension, so $[L:K]=2$. Each minimal polynomial over $K$ of an element of $E$ has degree at most two. Over $E$ it has one root and hence splits, because dividing off the corresponding linear factor leaves degree at most one. This gives normality, hence Galoisness by separability. The automorphism group has two elements and is abelian. Transport to $L$ preserves these properties. The archive obtains the embedding from `IsSepClosed.lift`, the equivalence from `AlgHom.equivFieldRange`, and the abelian Galois instance on $L$ through `IsAbelianGalois.of_algHom` applied to $u^{-1}$.
+
+The finite abelian reciprocity input `localReciprocityAbelian L` is a multiplicative equivalence oriented from $\mathrm{Gal}(L/K)$ to $K^\times/N_{L/K}(L^\times)$. In `NormCorrespondence.lean:15–18`, `index_range_normUnits_of_isAbelianGalois` unfolds the subgroup index as a quotient cardinality, uses the inverse cardinality equality of this equivalence and identifies the cardinality of the Galois group with $[L:K]$. Thus the index for $L$ is two. The two witness constructions transport that index to $H$. This is `WeilRepQuadratic.lean:219–238`. $\square$
+
+**Scope of the reciprocity input.** [Lean] `LocalReciprocityUniversal.lean:293–306` removes the abelianization via `bijective_abelianizationOf` and composes with `localReciprocity`. The finite supply `LocalReciprocityFinite.lean:115–117` calls `transportReciprocity` with `baseQuotientEquiv`, `baseUnitsEquiv` and `map_baseUnitsEquiv_range_norm`. The deeper supplies `localClassFieldData`, `classFieldAxiom_units` and `ClassFieldData.reciprocityAbEquiv` enter through their stated interfaces. The proof above reads the index extraction and the quadratic transport. The finite reciprocity theorem itself is a class field theory input here. [A2 declaration ledger](../sources/SOURCES.md#chapter-15-quadratic-local-norm-image) · [Milne, *Class Field Theory*, v4.03, I Theorem 1.1(b), p. 20][ch15-qni-cft]
+
+**Lemma 2 (closedness and openness).** [Lean, read] The subgroup $H$ is closed and open in $K^\times$.
+
+**Proof.** The norm is continuous, since multiplication in a fixed basis gives a continuous matrix and the determinant is a polynomial. For the field-unit topology the formal proof checks continuity of both the value and its inverse, using $N(x)^{-1}=N(x^{-1})$. The integer-order shell $v_K^{-1}(m)$ is an open translate of the compact open integer-unit group. Similarly each order shell in $E^\times$ is compact and open. A compact subset $C$ of $K^\times$ therefore meets only finitely many shells, by taking a finite subcover. The norm-order identity $v_K(N(x))=f\,v_E(x)$ from [§15.4.3.15](#154315-finite-local-extensions-field-norms-and-the-haar-modulus), with $f=[k_E:k_K]>0$, puts $N^{-1}(C)$ in finitely many compact shells in $E^\times$. A shell of order $m$ with $f\nmid m$ has empty preimage. Since $K^\times$ is Hausdorff, $C$ is closed and continuity gives that $N^{-1}(C)$ is a closed subset of this compact union. Thus $N$ is proper by the compact-preimage criterion in this locally compact Hausdorff setting. Proper maps here are closed, giving closedness of $H$.
+
+The index is finite by Lemma 1. Each coset is a translate of $H$ by a homeomorphism and is closed. The complement of $H$ is the finite union of the other cosets, hence closed. This is the argument at `WeilRepQuadratic.lean:240–244`, using the properness proof at `ExistsUnitFiltrationUnitsLeRangeNormUnits.lean:215–254`. $\square$
+
+**Lemma 3 (the quadratic character).** [Lean, read] Assign $+1$ on $H$ and $-1$ on $K^\times\setminus H$, as elements of $\mathbb C^\times$. The resulting map $\eta_{E/K}:K^\times\to\mathbb C^\times$ is a nontrivial, locally constant homomorphism with kernel $H$.
+
+**Proof.** Since $K^\times$ is abelian, $H$ is normal. The quotient has two elements, so the nonidentity coset $cH$ has square $H$. Equivalently, $ab\in H$ precisely when $a,b$ have the same membership in $H$. The multiplication table includes all four cases.
+
+| Coset of $a$ | Coset of $b$ | Coset of $ab$ | $\eta_{E/K}(a)\eta_{E/K}(b)=\eta_{E/K}(ab)$ |
+|---|---|---|---|
+| $H$ | $H$ | $H$ | $1$ |
+| $H$ | $cH$ | $cH$ | $-1$ |
+| $cH$ | $H$ | $cH$ | $-1$ |
+| $cH$ | $cH$ | $H$ | $1$ |
+
+The value at $1$ is $1$. Lean defines `quadChar` by membership and uses Mathlib's `Subgroup.mul_mem_iff_of_index_two` in its four branches. The signs are distinct in $\mathbb C^\times$, as one sees after coercing to $\mathbb C$. Hence the kernel is exactly $H$. The second coset is nonempty, so the character is nontrivial. In particular it is $1$ on every norm, and its pointwise square is $1$, so $\eta_{E/K}(t^2)=1$ for every $t$. Finally, the open coset $aH$ is a neighborhood of $a$ on which the value is constant. This proves local constancy and continuity into $\mathbb C^\times$ with its usual topology. The formal endpoint `isOpen_ker_quadChar` identifies the kernel with the already open norm range. See `WeilRepQuadratic.lean:248–298`. $\square$
+
+**Worked example 1 (the unramified extension of $\mathbb Q_3$).** [Expository] Use $E=K(i)$ and $i^2=-1$. The polynomial $X^2+1$ is irreducible modulo $3$, so $i$ generates a quadratic extension with residue degree two and ramification index one. In the basis $(1,i)$ the matrix of multiplication by $a+bi$ has columns $(a,b)$ and $(-b,a)$, so $N(a+bi)=a^2+b^2$. Put $v_3(0)=+\infty$ for this calculation. For $x=a+bi\ne0$ set $m=\min(v_3(a),v_3(b))$. In $3^{-m}x$ at least one coefficient is a $3$-adic unit. The sum of the two reduced squares is $1$ or $2$ modulo $3$, giving $v_3(Nx)=2m$. Thus $3$ is a uniformizer upstairs, $v_E(x)=m$, and $O_E=\mathbb Z_3[i]$.
+
+For the unit part, the surjectivity $N(O_E^\times)=\mathbb Z_3^\times$ is the result of [Chapter 11, §11.4.3.5](11-the-window-bound-vwin.md#11435-norms-of-local-units-in-unramified-extensions). For explicit preimages in this example, take $w\in\mathbb Z_3^\times$ and let $r=1$ if $w\equiv 1\bmod 3$, or $r=2$ if $w\equiv 2\bmod 3$. The ratio $w/r$ is $1$ modulo $3$, so simple-root Hensel lifting at $1$ gives $s\in\mathbb Z_3^\times$ with $s^2=w/r$. Then $N(s)=w$ when $r=1$, and $N(s(1+i))=2s^2=w$ when $r=2$. For $3^{2j}w$, multiply the chosen preimage by $3^j$, allowing $j<0$ as well. [Milne, *Algebraic Number Theory*, v3.08, §7 Proposition 7.31, p. 120][ch15-qni-ant]
+
+Consequently $H=3^{2\mathbb Z}\mathbb Z_3^\times$, with representatives $1=N(1)$ and $3\notin H$. The norm $2=N(1+i)$ and the nonnorm $6=3\cdot 2$ give concrete elements of opposite sign. For $t=3^n w$, $\eta_{E/K}(t)=(-1)^n$. Parity gives the product table below. The last entry uses $3^2=9=N(3)$.
+
+| $\eta_{E/K}(ab)$ | $b\in H$ | $b\in 3H$ |
+|---|---|---|
+| $a\in H$ | $+1$ | $-1$ |
+| $a\in 3H$ | $-1$ | $+1$ |
+
+Surjectivity on integer units accounts for the entire order-zero shell. The two cosets in the field group result from $v_3(N(E^\times))=2\mathbb Z$.
+
+**Worked example 2 (the ramified extension of $\mathbb Q_3$).** [Expository] Use $E=K(\pi)$, $\pi^2=3$. The polynomial $X^2-3$ is Eisenstein. Multiplication by $a+b\pi$ has columns $(a,b)$ and $(3b,a)$ on $(1,\pi)$, giving $N(a+b\pi)=a^2-3b^2$. The two nonzero terms have orders of opposite parity, so
+$$
+v_3(N(a+b\pi))=\min(2v_3(a),1+2v_3(b)).
+$$
+Here $v_E(\pi)=1$, $v_E(3)=2$, and $f=1$. The displayed minimum is $v_E(a+b\pi)$, including when one coefficient vanishes. It gives $O_E=\mathbb Z_3+\mathbb Z_3\pi$ and shows that $a+b\pi$ is an integer unit precisely when $a$ is a $3$-adic unit and $b\in\mathbb Z_3$.
+
+The norm of such a unit reduces to $\bar a^2=1$ modulo $3$. Every unit congruent to $1$ is a square in $\mathbb Z_3^\times$ by the same Hensel lift, so it is a norm of a base-field unit. Thus the unit norm image is exactly $1+3\mathbb Z_3$. Also $N(\pi)=-3$, so the field norm image has every order. Writing $t=3^n w$ with $w\in\mathbb Z_3^\times$, divide by $N(\pi^n)=(-3)^n$. This gives
+$$
+t\in H \quad\Longleftrightarrow\quad (-1)^n w\equiv 1\bmod 3.
+$$
+For a norm with these coordinates, an explicit preimage is $\pi^n s$ with $s^2=(-1)^nw$ obtained by Hensel lifting. Conversely, any preimage must have order $n$, and division by $\pi^n$ leaves an integer unit. This proves both directions for every integer $n$.
+
+Write $\varepsilon(w)=1$ for units congruent to $1$ and $\varepsilon(w)=-1$ for units congruent to $2$. Then $\eta_{E/K}(3^nw)=(-1)^n\varepsilon(w)$, and multiplication of residues gives the following table. The two representatives may be $1$ and $-1$, with $(-1)^2=1=N(1)$ in the norm group. Concrete norm elements are $-3=N(\pi)$ and $-2=N(1+\pi)$. Both $-1$ and $3=(-1)N(\pi)$ have sign $-1$.
+
+| $\eta_{E/K}(ab)$ | $b\in H$ | $b\in (-1)H$ |
+|---|---|---|
+| $a\in H$ | $+1$ | $-1$ |
+| $a\in (-1)H$ | $-1$ | $+1$ |
+
+**Deleting the degree-two hypothesis.** [Expository] Let $E$ be the extension of $\mathbb Q_3$ generated by a root of $X^3-X-1$. The reduction takes the value $-1$ at every element of $\mathbb F_3$, so the cubic is irreducible. Its integral root has residue degree three, giving an unramified extension of degree three. It is separable and cyclic, as are finite unramified extensions of a local field. Chapter 11 again gives surjectivity on integer units, and $v_3(Nx)=3v_E(x)$ and $N(3)=27$ give $H=3^{3\mathbb Z}\mathbb Z_3^\times$. Both factors in $3\cdot3=9$ and the product lie outside $H$. The membership rule assigns $-1$ to the product while the product of the two signs is $+1$. This preserves the local-field and abelian Galois hypotheses and shows exactly where the index-two multiplication argument fails. [Milne, *Class Field Theory*, v4.03, I §1, p. 20][ch15-qni-cft]
+
+**The additive modulus and the Weil consumer.** [Lean, read] The already published norm–modulus identity is $\Delta_E(x)=\Delta_K(Nx)$, with $\Delta_K(t)=q_K^{-v_K(t)}$ for $t\ne0$. For additive Haar measure $\nu_E$, $\Delta_E(x)$ measures the image scaling $\nu_E(xS)=\Delta_E(x)\nu_E(S)$ when $x\ne0$. These are the identities of [§15.4.3.15](#154315-finite-local-extensions-field-norms-and-the-haar-modulus), including the inverse factor for pushforward. They supply a positive real factor. The sign character on $K^\times$ detects the full norm coset. For instance, in the ramified example the norm $-3$ and nonnorm $3$ both have $\Delta_K=1/3$, while their signs differ. Also $N(\pi)=-3$ gives $\Delta_E(\pi)=1/3$ and $\eta_{E/K}(N(\pi))=1$.
+
+In `WeilGaussConstantHypothesis.lean:95–134`, `wGaussLam` starts with a multiplicative character $\eta$ agreeing on $K^\times$ with `nsg`, the sign defined by existence of a field-norm preimage. It uses `coe_normUnits` and unit extensionality to identify that existence predicate with membership in $H$. It then identifies the supplied $\eta$ with `quadChar`. The open kernel makes the character constant near $1$, so it is continuous at $1$ and hence continuous everywhere. The sign values give unit modulus as a complex character. Nontriviality gives $t$ with $\eta(t)=-1$, and line 138 passes that $t$ to `exists_schwartz_zeta_separating_character`. The pointwise square identity at lines 166–174 gives $\eta^{-1}=\eta$ for the local zeta functional equation. The hypothesis of `WGaussLam` supplies the quadratic Fourier identity with a scalar $\gamma$. Its separate factor $\Delta_K(a)^{-1}$ scales the integral alongside the sign. The conclusion identifies $\gamma$ with `lamE E χ η`. The [declaration ledger](../sources/SOURCES.md#chapter-15-quadratic-local-norm-image) records the analytic inputs at their interfaces.
+
+A second direct call, `ExistsQuadCharUnramified.lean:14–70`, uses index two to prove that a unit or any element of even order is a norm in its unramified setting. Indeed, if an even-order element were a nonnorm, multiplying by the nonnorm uniformizer would give a norm of odd order. The resulting character, trivial on integer units and of square one, is passed to the compact-fixed-vector construction in `FieldWeilMaxCompactFixedVector.lean:212`. That formal parity proof and the Chapter 11 unit-surjectivity calculation explain the same unramified cosets by different inputs.
+
+[ch15-qni-cft]: https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=29
+[ch15-qni-ant]: https://www.jmilne.org/math/CourseNotes/ANT.pdf
 
 ### 15.4.4 Axis IV: Arithmetic geometry versus nuclear functional analysis — and the opposite fate of $\mathbb F_q(X)$
 

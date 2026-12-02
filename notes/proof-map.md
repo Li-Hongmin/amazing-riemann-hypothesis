@@ -1543,6 +1543,10 @@ In **CFCore.lean:17–142**, the componentwise product supplies a finite-dimensi
 
 Local R3 covers the short-vector supplier, the scaled-Gram denominator and finite interval, the genus scale and upper covolume bound, and the finite-cover assembly and wrapper. The exact-equality genus covolume theorem has a separate endpoint. The global finiteness wrapper is consumed by the definite class-representative argument. Its declaration-level reachability from Main and kernel replay are [Open]. [Chapter 1 §1.2.2.16](../chapters/01-statement-and-fidelity.md#12216-short-vectors-genus-covolume-and-the-finiteness-of-the-class-set) · [Pinned source record](../sources/SOURCES.md#chapter-1-12216-short-vectors-and-class-set-finiteness)
 
+### Chapter 15 quadratic local norm images
+
+[§15.4.3.16](../chapters/15-two-proofs-side-by-side.md#quadratic-local-norm-image) follows the A2 field-unit norm through `NormCorrespondence.lean:15–18` and `WeilRepQuadratic.lean:219–298`. Finite abelian reciprocity supplies the index after the two-way range transport. Properness and finite index give an open subgroup. Its two cosets give the nontrivial locally constant sign. The direct calls in `wGaussLam` identify the norm sign, use the open kernel for continuity, and use nontriviality and square one in the zeta argument. `exists_quadChar_unramified` supplies the compact-fixed-vector call. Author-level local R3 applies to these specified bodies. The deeper reciprocity and analytic inputs are named in the source entry. [Source ledger](../sources/SOURCES.md#chapter-15-quadratic-local-norm-image)
+
 ### Chapter 15 integration against mixtures
 
 In pinned Mathlib, `Measure/GiryMonad.lean:190–217` reduces the join exchange to simple levels and then moves the increasing supremum. The null hull and a.e. fibre passage are at 159–178. `lintegral_bind` at 285–287 follows join with `Integral/Lebesgue/Map.lean:36–47`. `bind_bind` at 293–300 tests each measurable set and applies the exchange with the a.e. second family.
