@@ -3140,6 +3140,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **J. S. Milne.** The Dedekind prime-power count and complete discrete local comparison furnish the classical references. [Paper] [Version and print pages](sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree)
 - **This book.** Hongmin Li with OpenAI Codex gives the length and dimension proof in textbook order, the split and ramified calculations in one Gaussian field, the relative example and three hypothesis controls. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18337-how-the-prime-layers-add-up-to-the-extension-degree)
 
+### Chapter 18 §18.3.38 How compatible local fractions give one global element
+
+- **Levent Alpöge with Claude.** A2 supplies the relative local-integer-ring specialization and the primitive-root consumers at the same call sites read in §18.3.37. [Lean, read] [Source record](sources/SOURCES.md#ch18-principal-open-gluing)
+- **Mathlib contributors.** The away-localization file credits Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston and Anne Baanen. David Kurniadi Angdinata is credited on the maximal-spectrum localization file, and Johan Commelin on the prime-spectrum topology file. The pinned source register traces their library's principal-open gluing, localization detection and canonical product. [Lean, read] [Fixed declarations](sources/SOURCES.md#ch18-principal-open-gluing)
+- **The Stacks Project contributors.** The finite affine equalizer, local detection, and the structure sheaf give the literature comparisons. [Paper] [Versions and printed pages](sources/SOURCES.md#ch18-principal-open-gluing)
+- **This book.** Hongmin Li with OpenAI Codex presents the fraction calculations, the general proof in textbook order, the hypothesis controls, and the comparison on the same arithmetic fiber. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18338-how-compatible-local-fractions-give-one-global-element)
+
 ### Chapter 19 §19.6.3, the convergent doubling identity
 
 - **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)

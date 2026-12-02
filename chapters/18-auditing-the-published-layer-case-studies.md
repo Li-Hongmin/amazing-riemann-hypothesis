@@ -264,6 +264,7 @@ and passes to the required inclusion of ranges. This gives the $K$-algebra embed
 
 [§18.3.36](#18336-lifting-finite-field-roots-to-unramified-layers) constructs the degree-$n$ unramified layer from a primitive residue root and traces its use in the local class formation.
 [§18.3.37](#18337-how-the-prime-layers-add-up-to-the-extension-degree) derives the relative degree identity by summing the dimensions of the local prime-power quotients.
+[§18.3.38](#18338-how-compatible-local-fractions-give-one-global-element) proves the principal-open gluing that produces those same local blocks in the fixed Mathlib proof.
 
 ### 18.3.1 Motivation: where $p$-adic and cohomological edge hypotheses hide
 
@@ -3654,7 +3655,7 @@ For the Dedekind form, let $R\subseteq S$ be Dedekind domains with $S$ finite as
 
 **Lemma 18.3.37B (dimension is the sum of the local dimensions).** A finite-dimensional commutative $k$-algebra $C$ is the product of the localizations $C_q$ at its primes and satisfies $\dim_k C=\sum_q\dim_k C_q$.
 
-**Proof.** All primes are maximal: a finite-dimensional domain over $k$ is a field because multiplication by a nonzero element is an injective endomorphism and hence is surjective. For any finite list of distinct maximal ideals the CRT surjects onto the product of the residue fields, so the list has length at most $\dim_k C$. The set of maximal ideals is therefore finite. Their intersection $J$ is the nilradical. A finite vector-space basis of $J$ generates it as an ideal. Each basis element is nilpotent, so a large enough power $J^N$ vanishes: choose exponents annihilating the generators and take $N$ to be the sum of those exponents. Every degree-$N$ monomial then contains an annihilating power. By the finite CRT for comaximal powers, the intersection of the $q^N$ is their product, which equals $J^N=0$. Thus $C\simeq\prod_q C/q^N$. Each factor is local because a prime containing $q^N$ contains $q$. Localizing at $q$ preserves the $q$-factor, whose denominators are units, and kills the other factors. Indeed the idempotent that is $1$ in the $q$-factor and $0$ in the other factors lies outside $q$ and becomes $1$ after localization. The zero algebra gives the empty sum. Finite products of vector spaces have additive dimension. Mathlib uses the canonical product of localizations in `IsArtinianRing.finrank_eq_sum_primeSpectrum`; the comaximal powers here give that same product in the finite-dimensional setting. [Finite CRT in §17.4.18.4](17-behrends-sphere-lemma-and-host-geometry.md#174184-how-one-element-controls-finitely-many-prime-places) · [Mathlib `Spectrum/Prime/Noetherian.lean:78–86`](../sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree)
+**Proof.** All primes are maximal: a finite-dimensional domain over $k$ is a field because multiplication by a nonzero element is an injective endomorphism and hence is surjective. For any finite list of distinct maximal ideals the CRT surjects onto the product of the residue fields, so the list has length at most $\dim_k C$. The set of maximal ideals is therefore finite. Their intersection $J$ is the nilradical. A finite vector-space basis of $J$ generates it as an ideal. Each basis element is nilpotent, so a large enough power $J^N$ vanishes: choose exponents annihilating the generators and take $N$ to be the sum of those exponents. Every degree-$N$ monomial then contains an annihilating power. By the finite CRT for comaximal powers, the intersection of the $q^N$ is their product, which equals $J^N=0$. Thus $C\simeq\prod_q C/q^N$. Each factor is local because a prime containing $q^N$ contains $q$. Localizing at $q$ preserves the $q$-factor, whose denominators are units, and kills the other factors. Indeed the idempotent that is $1$ in the $q$-factor and $0$ in the other factors lies outside $q$ and becomes $1$ after localization. The zero algebra gives the empty sum. Finite products of vector spaces have additive dimension. Mathlib uses the canonical product of localizations in `IsArtinianRing.finrank_eq_sum_primeSpectrum`; the comaximal powers here give that same product in the finite-dimensional setting. [§18.3.38](#18338-how-compatible-local-fractions-give-one-global-element) proves the principal-open gluing used by the library and identifies the two canonical maps. [Finite CRT in §17.4.18.4](17-behrends-sphere-lemma-and-host-geometry.md#174184-how-one-element-controls-finitely-many-prime-places) · [Mathlib `Spectrum/Prime/Noetherian.lean:78–86`](../sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree)
 
 **Lemma 18.3.37C (the contribution of one prime).** [Lean, read] In the finite fiber,
 $$
@@ -3708,6 +3709,127 @@ The local-units proof uses the same dimension comparison at $e=1$. There $\mathf
 - **If only the upper ring loses integral closedness.** The order $B=\mathbb Z[5i]$ is finite free of rank $2$ over $\mathbb Z$, with fraction field $\mathbb Q(i)$, and misses its integral element $i$. Write $y=5i$. The fiber at $5$ is $\mathbb F_5[\bar y]/(\bar y^2)$ with one prime, the image of $P=(5,y)$. The length formula still gives $2\cdot1=2$. But $P^2=(25,5y)$ while $5B=(5,5y)$, so $P^2\subsetneq5B\subsetneq P$. Since higher powers are contained in $P^2$, no exponent gives the Dedekind ideal factorization of $5B$ in this order. Normalizing to $\mathbb Z[i]$ recovers the two split primes of the first example.
 
 The full source ledger gives the read boundaries for the length, localization and rank inputs. The Hensel lift, Newton argument and completion limit are consumed from the earlier sections. [Fixed declarations and reading boundary](../sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree)
+
+### 18.3.38 How compatible local fractions give one global element
+
+**Motivation.** The fiber in [§18.3.37](#18337-how-the-prime-layers-add-up-to-the-extension-degree) contributes one local ring at each prime. The textbook obtained the canonical product of these rings by applying [the finite Chinese remainder theorem for coprime powers](17-behrends-sphere-lemma-and-host-geometry.md#174184-how-one-element-controls-finitely-many-prime-places). The fixed Mathlib proof obtains the product from a structure-sheaf calculation. Each prime in the discrete spectrum has a principal open containing only that prime. To recover a single element from the corresponding local fractions, we need both a way to combine fractions and a test for equality of the resulting global elements. [Fixed Mathlib declarations](../sources/SOURCES.md#ch18-principal-open-gluing)
+
+<!-- BEGIN GLUING CALCULATIONS -->
+**Example 1 (two different denominators).** Take $R=\mathbb Q[t]$, $a=t$, and $b=1-t$. The equation $a+b=1$ gives a cover. Prescribe $(t+t^2)/a$ on $D(a)$ and $(1-t-t^2+t^3)/b^2$ on $D(b)$. The common denominator exponent is $N=2$. The new numerators are
+$$
+ u_a=t^2+t^3,\qquad u_b=1-t-t^2+t^3.
+$$
+Both $b^2u_a$ and $a^2u_b$ expand to $t^2-t^3-t^4+t^5$. Thus the overlap exponent is $L=0$. The identity
+$$
+ (3-2t)t^2+(1+2t)(1-t)^2=1
+$$
+follows by expanding the two terms as $3t^2-2t^3$ and $1-3t^2+2t^3$. With these coefficients the numerator sum is
+$$
+ (3-2t)u_a+(1+2t)u_b
+ =(3t^2+t^3-2t^4)+(1+t-3t^2-t^3+2t^4)=1+t.
+$$
+Multiplication by $a$ or $b^2$ gives the respective original numerator, so the one polynomial $1+t$ restricts to both fractions. The proof below shows why this procedure produces a polynomial whenever the two fractions agree on $D(ab)$.
+
+**Example 2 (an overlap that needs an annihilating power).** Let $A=\mathbb Q[\epsilon]/(\epsilon^2)$ and $R=A\times A$. Put $a=(1,\epsilon)$ and $b=(\epsilon,1)$. The element $a+b=(1+\epsilon,1+\epsilon)$ has inverse $(1-\epsilon,1-\epsilon)$, so $(a,b)=R$. In $R_a$ the second factor dies because $a^2=(1,0)$ becomes a unit, and the first projection gives $R_a\simeq A$. The inverse sends $x\in A$ to the image of $(x,0)$, since the identity of the surviving factor maps to $1$. Interchanging the two factors gives $R_b\simeq A$. The overlap $R_{ab}$ is the zero ring because $ab=(\epsilon,\epsilon)$ squares to zero. Prescribe the fractions
+$$
+ f_a=\frac{(2+\epsilon,1)}{a},\qquad
+ f_b=\frac{(1,3+\epsilon)}{b^2}.
+$$
+They agree in the zero overlap ring. At $N=2$ their numerators become $u_a=(2+\epsilon,\epsilon)$ and $u_b=(1,3+\epsilon)$. In $R$ the cross products are
+$$
+ b^2u_a=(0,\epsilon),\qquad a^2u_b=(1,0).
+$$
+Multiplying by $ab$ gives $(0,0)$ and $(\epsilon,0)$. The least overlap exponent at this choice of numerators is $L=2$, when both products vanish. At final exponent $M=N+L=4$ the adjusted numerators are
+$$
+ v_a=a^2u_a=(2+\epsilon,0),\qquad v_b=b^2u_b=(0,3+\epsilon).
+$$
+Now $b^4v_a=a^4v_b=0$ and $a^4+b^4=1$. With weights $1,1$ the global element is $(2+\epsilon,3+\epsilon)$. Its projections give the prescribed fractions. This calculation retains the nilpotents in both local factors.
+<!-- END GLUING CALCULATIONS -->
+
+**Definitions.** Let $R$ be a commutative ring with identity, allowing $1=0$. For a multiplicative set $U$ containing $1$, write $U^{-1}R$ for the ring of fractions. Its equality rule is
+$$
+ \frac{x}{u}=\frac{y}{v}
+ \quad\Longleftrightarrow\quad
+ \text{some } w\in U \text{ satisfies } w(vx-uy)=0.
+$$
+This is the defining equivalence on numerator-denominator pairs, so it applies also when $0\in U$. Every element is represented by a pair, $u/1$ has inverse $1/u$, and a map taking $U$ to units sends $x/u$ to the image of $x$ times the inverse image of the denominator. The equality rule proves that this formula is well defined by multiplying in the target by inverses of the images of $w,u,v$. The fraction formulas $(x/u)+(y/v)=(xv+yu)/(uv)$ and $(x/u)(y/v)=xy/(uv)$ show that the extension is a ring map. It is the unique extension because it is forced on numerators and denominator inverses. Write $R_a$ for the choice $U=\{1,a,a^2,\ldots\}$ and $\iota_a:R\to R_a$ for $x\mapsto x/1$. In particular
+$$
+ \iota_a(x)=\iota_a(y)
+ \quad\Longleftrightarrow\quad
+ a^j x=a^j y\text{ for some }j\ge 0 .
+$$
+In $R_{ab}$ both $a$ and $b$ become units, with inverses $b/(ab)$ and $a/(ab)$. The two restriction maps $R_a\to R_{ab}$ and $R_b\to R_{ab}$ therefore exist and send images of $R$ to the same images in $R_{ab}$. For example, the first takes $x/a^n$ to $xb^n/(ab)^n$. These are the maps used in the compatibility premise. [Stacks, *Commutative Algebra*, Definitions 9.1–9.2 and Proposition 9.3, printed pp. 14–15](https://stacks.math.columbia.edu/tag/00CM) · [Mathlib, Localization/Defs.lean:126–166 and Localization/Away/Basic.lean:79–101,140–198](../sources/SOURCES.md#ch18-principal-open-gluing)
+
+Write $D(a)=\{\mathfrak p\in\operatorname{Spec} R:a\notin\mathfrak p\}$. Primality gives $D(a)\cap D(b)=D(ab)$. The ideal generated by a set $s\subset R$ consists of finite $R$-linear combinations of members of $s$: such sums form an ideal containing $s$ and lie in every ideal containing $s$. Hence it is the unit ideal precisely when there is a finite set $T\subseteq s$ with $1=\sum_{a\in T}d_a a$. Repeated generators can be grouped by adding coefficients. This condition is equivalent to the opens $D(a)$ for $a\in s$ covering the spectrum. Indeed, such a sum cannot lie in a proper ideal. Conversely a proper generated ideal is contained in a maximal ideal, which is prime, so that point is missed. For the maximal-ideal fact, a chain of proper ideals containing the given ideal has a proper union, since $1$ would already belong to a member. Zorn's lemma gives a maximal member. To see it is prime, if $xy$ belongs to it and $x$ lies outside, write $1=cx+m$ with $m$ in the ideal by maximality. Then $y=cxy+my$ lies in it. [Mathlib, Ideal/Maximal.lean:71–82,154–179 and Spectrum/Prime/Topology.lean:544–545,620–631](../sources/SOURCES.md#ch18-principal-open-gluing) · [Stacks, *Schemes*, Lemma 5.1, printed p. 6](https://stacks.math.columbia.edu/tag/01HS)
+
+**Lemma 18.3.38A (powers of the cover generate the unit ideal).** If a finite family $(a_i)_{i\in I}$ generates the unit ideal, so does $(a_i^m)_{i\in I}$ for every $m\ge0$.
+
+*Proof.* An empty generating family forces $1=0$. Otherwise for $m=0$ use any one generator $a_i^0=1$. For $m>0$ put $d=|I|(m-1)+1$ and expand $1=(\sum_i d_i a_i)^d$ as the sum of products indexed by ordered $d$-tuples from $I$. In each product some $a_i$ occurs at least $m$ times, for otherwise the tuple would have length at most $|I|(m-1)$. Choose one such index per product and factor $a_i^m$ from it. Grouping all terms by the chosen index gives $1=\sum_i c_i a_i^m$ in $R$. This supplies coefficients without division. The pinned proof expands by induction on a multiset of summands. For $m>0$ and $d=|I|(m-1)+1$, write the sum as $x+y$ with $x$ the first term. In the binomial expansion, if the exponent of $x$ is at least $m$, the term is divisible by $x^m$. Otherwise the exponent of $y$ is at least $(|I|-1)(m-1)+1$, so the induction hypothesis applies to the remaining summands. The empty multiset has sum zero and the required exponent is one. Applying this argument to the summands $d_i a_i$ works because $(d_i a_i)^m=d_i^m a_i^m$. [Mathlib, Ideal.span_pow_eq_top and Submodule.mem_span_range_iff_exists_fun](../sources/SOURCES.md#ch18-principal-open-gluing)
+
+**Lemma 18.3.38B (equality can be checked locally).** [Lean, read] For a generating set $s$, the map $R\to\prod_{a\in s}R_a$ is injective. For every commutative ring $R$, the maps to $\prod_{\mathfrak m\text{ maximal}}R_{\mathfrak m}$ and to $\prod_{\mathfrak p\in\operatorname{Spec}R}R_{\mathfrak p}$ are injective as well, where $R_{\mathfrak p}=(R\setminus\mathfrak p)^{-1}R$.
+
+*Proof.* For $x,y\in R$ let $J=\{u\in R:ux=uy\}$. It is an ideal since $0$ belongs to it, the equality is preserved by addition and additive inversion, and multiplying by any scalar preserves it. In Lean this is the equalizer ideal for multiplication on the module $R$. If $x\ne y$, then $1\notin J$. Choose a maximal ideal $\mathfrak m$ containing $J$. For the principal-open assertion choose $a\in s\setminus\mathfrak m$, which exists because $s$ generates the unit ideal. No power of $a$ lies in $\mathfrak m$, so no power lies in $J$. The fraction equality rule now says $x/1\ne y/1$ in $R_a$. For the assertion about maximal ideals, equality in $R_{\mathfrak m}$ would produce $u\in R\setminus\mathfrak m$ with $ux=uy$, hence $u\in J\subseteq\mathfrak m$, a contradiction. Equality at all primes implies equality at all maximal ideals. The proof includes the zero ring, where there are no distinct $x,y$. [Mathlib, Localization/Away/Basic.lean:558–565 and Spectrum/Maximal/Localization.lean:67–83,163–174](../sources/SOURCES.md#ch18-principal-open-gluing) · [Stacks, *Commutative Algebra*, Lemma 23.1(1), printed p. 44](https://stacks.math.columbia.edu/tag/00HN)
+
+**Theorem 18.3.38 (principal-open gluing).** [Lean, read] Let $s\subseteq R$ generate the unit ideal. Suppose that for each $a\in s$ an element $f_a\in R_a$ is given and that for every $a,b\in s$ the two restrictions of $f_a,f_b$ to $R_{ab}$ coincide. There exists exactly one $r\in R$ with $\iota_a(r)=f_a$ for every $a\in s$. Equivalently, the global restriction is an isomorphism onto the subring of compatible tuples in $\prod_{a\in s}R_a$.
+
+*Proof.* Lemma 18.3.38B gives uniqueness. For existence first assume $s=T$ is finite. If the generating family is empty then $R$ is the zero ring and its unique element suffices. For nonempty $T$ choose a fraction $f_a=x_a/a^{n_a}$ on each open. Put $N=\max_{a\in T}n_a$ and $u_a=a^{N-n_a}x_a$. Multiplication by $\iota_a(a^N)$ then carries $f_a$ to $\iota_a(u_a)$.
+
+On $D(ab)$, write the common restriction as $F\in R_{ab}$. Multiplying it by the image of $a^Nb^N$ gives both the image of $u_ab^N$ and the image of $u_ba^N$. The equality rule for the two images from $R$ gives $L_{ab}\ge0$ with
+$$
+ (ab)^{L_{ab}}u_ab^N=(ab)^{L_{ab}}u_ba^N\qquad\text{in }R.
+$$
+Choose $L=\max_{a,b\in T} L_{ab}$. For each pair, multiplying its equality by $(ab)^{L-L_{ab}}$ makes the same $L$ work. Set $M=N+L$ and $v_a=a^L u_a$. In $R_a$ we have $f_a\,\iota_a(a^M)=\iota_a(v_a)$. In $R$ each of the equal cross products can now be written as
+$$
+ b^Mv_a=(ab)^L b^Nu_a=(ab)^L a^Nu_b=a^Mv_b .
+$$
+The annihilating powers have been incorporated into both the numerators and the denominator exponent.
+
+By Lemma 18.3.38A take $1=\sum_{b\in T}c_b b^M$ and define $r=\sum_{b\in T}c_b v_b$. The equalities just proved give
+$$
+ a^M r=\sum_{b\in T}c_b a^Mv_b
+ =v_a\sum_{b\in T}c_b b^M=v_a .
+$$
+Applying $\iota_a$ gives $\iota_a(a^M)\iota_a(r)=\iota_a(a^M) f_a$. Here $\iota_a(a^M)$ is a unit, so multiplication by its inverse in $R_a$ proves the desired equality. The identities in $R$ used only multiplication, addition and distributivity. The ring $R_a$ can itself be zero, in which case the restriction is automatically satisfied. [Mathlib, Localization/Away/Basic.lean:584–616](../sources/SOURCES.md#ch18-principal-open-gluing)
+
+For arbitrary $s$, use a finite sum representing $1$ to extract a finite generating subset $T\subseteq s$. The restrictions of the family to $T$ satisfy the finite hypotheses, so they give a unique $r_T$. Fix any $a\in s$. The finite set $T\cup\{a\}$ still generates and inherits compatibility. Its glued element restricts to the given family on $T$ and equals $r_T$ by uniqueness for $T$. In particular $\iota_a(r_T)=f_a$. This argument works for each $a$, without requiring a bound on all denominators or overlap exponents of the infinite family. Every global element maps to a compatible tuple since both restrictions are induced from $R$. Addition and multiplication preserve compatibility because the restrictions are ring maps, and the injective homomorphism onto this subring is an isomorphism. [Mathlib, Localization/Away/Basic.lean:567–585](../sources/SOURCES.md#ch18-principal-open-gluing) · [Stacks, *Commutative Algebra*, Lemmas 24.1–24.2, printed p. 47](https://stacks.math.columbia.edu/tag/00EJ)
+
+<!-- BEGIN GLUING CONTROLS -->
+**Failure controls.** [Expository]
+
+- **Delete the cover, retain compatibility.** In $\mathbb Q[t]$ with $s=\{t\}$, the tuple $1/t$ is automatically compatible with itself. A lift $r$ would satisfy $tr=1$ in $\mathbb Q[t]$, since its localization map is injective by the equality rule and the nonzero powers of $t$ in this domain. Evaluating at $0$ contradicts this. Uniqueness can also fail without a cover: with $R=\mathbb Q\times\mathbb Q$ and $s=\{(1,0)\}$, the ideal it generates is proper, its localization is the first factor, and the compatible zero section has the two distinct lifts $(0,0)$ and $(0,1)$.
+- **Delete overlap compatibility, retain the cover.** In $\mathbb Q[t]$ with $s=\{t,1-t\}$, prescribe $0$ on the first open and $1$ on the second. Their overlap localization embeds into $\mathbb Q(t)$ by the fraction equality rule and inversion of the nonzero polynomial $t(1-t)$. Its $0$ and $1$ are distinct. Any global element would give the same image via both restrictions, so no such lift exists.
+<!-- END GLUING CONTROLS -->
+
+**The discrete spectrum.** [Lean, read] Suppose the Zariski topology on $\operatorname{Spec}R$ is discrete. At each prime $\mathfrak q$ choose $a_{\mathfrak q}$ with $D(a_{\mathfrak q})=\{\mathfrak q\}$, using the basis of principal opens. Indeed, if an open containing a prime is the complement of the common vanishing set of a set of elements, at least one of those elements lies outside that prime. Its principal open lies in the given open. Distinct primes require distinct chosen generators because their singletons differ. This gives an indexing bijection from the primes to the set of chosen generators. Since the opens cover, those generators span the unit ideal.
+
+For $a=a_{\mathfrak q}$, the map $R_a\to R_{\mathfrak q}$ exists because $a\notin\mathfrak q$. To get its inverse, take $u\notin\mathfrak q$. If $u/1$ were a nonunit in $R_a$, some maximal ideal of $R_a$ would contain it. The inverse image of that maximal ideal in $R$ is prime, contains $u$, and avoids $a$ since the image of $a$ is a unit. This prime belongs to the singleton $D(a)$, contradicting $u\notin\mathfrak q$. Thus every $u\notin\mathfrak q$ becomes a unit in $R_a$. The reverse map exists by the universal property, and both compositions fix numerators and denominator inverses. This gives the canonical $R$-algebra isomorphism. In the pinned proof the same unit test is formulated as divisibility by some power of $a$: if $u$ divides no such power, $(u)$ is disjoint from those powers and is contained in a prime disjoint from them. In fraction language, if $(u/1)(v/a^n)=1$ in $R_a$, some $a^j$ satisfies $a^{n+j}=u(a^jv)$, which gives exactly the divisibility in the pinned statement. [Mathlib, Spectrum/Prime/Topology.lean:562–573,633–648,733–750](../sources/SOURCES.md#ch18-principal-open-gluing)
+
+For distinct $\mathfrak q,\mathfrak q'$ set $a=a_{\mathfrak q}$, $b=a_{\mathfrak q'}$. Their intersection is empty, so $ab$ belongs to every prime and is nilpotent. Indeed, if $ab$ were not nilpotent, $R_{ab}$ would be nonzero by the equality rule applied to $1/1$ and $0/1$. A maximal ideal there would contract to a prime avoiding $ab$. If $(ab)^j=0$, its image in $R_{ab}$ is at once a unit and zero, so $R_{ab}$ is the zero ring. The distinct local coordinates therefore agree on their intersections, and agreement within the same coordinate uses the identical restriction. Theorem 18.3.38 glues any family after transport from the $R_{\mathfrak q}$ to the $R_{a_{\mathfrak q}}$. Under each inverse transport, the image of the glued element remains its canonical germ. Lemma 18.3.38B now gives
+$$
+ R\xrightarrow{\ \sim\ }\prod_{\mathfrak q\in\operatorname{Spec}R}R_{\mathfrak q},
+ \qquad r\longmapsto (r/1)_{\mathfrak q}.
+$$
+This is the forward discrete-spectrum result in `PrimeSpectrum.toPiLocalization_surjective_of_discreteTopology`, combined with the prime-local injectivity to give `toPiLocalizationEquiv`. Projecting to maximal ideals gives the maximal-spectrum version. Extend a maximal tuple by zero at other primes, glue it, and apply maximal-local injectivity. In a discrete spectrum every prime is maximal since its closure is the set of primes containing it. The construction retains the full local rings, including their nilpotents. [Mathlib, Spectrum/Prime/Topology.lean:586–590,733–808](../sources/SOURCES.md#ch18-principal-open-gluing) · [Stacks, *Commutative Algebra*, Lemma 53.5, printed p. 125, for the maximal-ideal product](https://stacks.math.columbia.edu/tag/00JA)
+
+**The same fiber and its degree count.** Return to $R\to S$, the base prime $p$, $k=\kappa(p)$, and the same finite-dimensional fiber $C=k\otimes_R S$ of §18.3.37. By Lemma 18.3.37B the spectrum has finitely many points and every prime is maximal. Each point is closed because no other prime contains it, so the finite spectrum is discrete. Use the prime correspondence of Lemma 18.3.37A to index the factors. Applying the discrete-spectrum result to $C$ gives the top arrow in the following square. The vertical arrow on the right is the product of the localization identifications of Lemma 18.3.37A.
+$$
+ \begin{array}{ccc}
+ C & \xrightarrow{\ \Phi\ } & \displaystyle\prod_{q\in\operatorname{Spec} C} C_q\\
+ \big\downarrow{\scriptstyle\mathrm{id}} && \big\downarrow{\scriptstyle\sim}\\
+ C & \xrightarrow{\ \Psi\ } & \displaystyle\prod_{P\mid p} S_P/pS_P .
+ \end{array}
+$$
+Here $\Psi$ is the product of the canonical fiber maps. To check the square on a tensor $\lambda\otimes z$, write $\lambda=\bar r/\bar u$ in $\kappa(p)=\operatorname{Frac}(R/p)$ with $u\notin p$. Going across and down gives the class of $(rz)/u$ in each $S_P/pS_P$, using the images of $r,u$ in $S_P$. The bottom map gives the same value because it is induced by the scalar map $k\to S_P/pS_P$ and $z\mapsto z/1$. These tensors additively generate $C$. Also, the previous finite CRT product in Lemma 18.3.37B and the top arrow both send every $c\in C$ to $(c/1)_q$. Thus their inverses recover the same element of $C$ for any tuple of blocks.
+
+In `IsArtinianRing.finrank_eq_sum_primeSpectrum` Mathlib restricts this product equivalence to the field $k$ and takes the dimension of the resulting finite product. At $C$, `Ideal.sum_ramification_inertia_eq_finrank_fiber` uses that dimension sum before reindexing by $P\mid p$. Lemmas 18.3.37C and D supply the terms and the rank comparison, yielding
+$$
+ \dim_k C=\sum_{q}\dim_k C_q
+ =\sum_{P\mid p}e(P/p)f(P/p)
+ =\operatorname{finrank}_R S ,
+$$
+where the final equality uses the domain, finite and flat hypotheses of Lemma 18.3.37D. For the local-field application the original inputs are $R=\mathcal O_K$, $S=\mathcal O_L$ with their compatible valuations and $p=\mathfrak m_K$. The established unique prime is $P=\mathfrak m_L$. In that same fiber $C\simeq S/pS$, both product descriptions restrict to its sole block, and the finite sum reduces to $e(L/K)f(L/K)=[L:K]$. The degree identity enters the primitive-root argument at the same call sites in `UnramifiedGalois.lean`. [Mathlib, Spectrum/Prime/Noetherian.lean:46–55,78–86 and RamificationInertia/Basic.lean:41–75](../sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree) · [A2, LocalFields/Integers.lean:107–128 and UnramifiedGalois.lean:91–119](../sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree)
+
+**Structure-sheaf interpretation.** The sections on $D(a)$ form $R_a$, and the stalk at $\mathfrak p$ is $R_{\mathfrak p}$. The theorem is the equalizer condition for the principal-open cover of the whole affine spectrum. Applied to the ring $R_a$, it gives the same condition for principal opens of $D(a)$: inverting the image of $b$ in $R_a$ inverts both $a,b$, which is the same as inverting $ab$ by the universal property. In the discrete case all pairwise intersections of distinct singleton opens are empty. This accounts for the arbitrary tuple of stalk elements admitted by the product map. [Stacks, *Schemes*, Lemma 5.1 and Definitions 5.2–5.3, printed pp. 6–8](https://stacks.math.columbia.edu/tag/01HR) · [Fixed source register and review scope](../sources/SOURCES.md#ch18-principal-open-gluing)
 
 ## 18.4 Cluster III — Automorphic purity, unitary base change, Siegel–Weil, and $p$-adic Hodge theory
 
