@@ -36,6 +36,7 @@
 <!-- Chapter 7 includes §7.4.3.23 (#74323-from-an-integral-lattice-basis-to-ordered-iwasawa-decomposition), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.24 (#74324-jacquets-lemma-and-admissibility-at-congruence-level) on Jacquet fixed-class lifting and admissibility, linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.25 (#74325-from-restricted-pivot-elimination-to-iwahori-factorization), linked from the normalized-induction reading guide. -->
+<!-- Chapter 7 includes §7.4.3.26 (#74326-how-gaussian-elimination-produces-double-coset-representatives), linked from the normalized-induction reading guide. -->
 - [7. Chains of theta lifts](chapters/07-chains-of-theta-lifts.md)
   - [Normalized induction and Jacquet modules (§§7.4.3.8–13)](chapters/07-normalized-induction-reading-guide.md)
 - [8. Divisibility at inert primes](chapters/08-divisibility-at-inert-primes.md)

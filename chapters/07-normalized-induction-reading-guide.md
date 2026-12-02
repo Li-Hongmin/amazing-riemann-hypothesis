@@ -19,3 +19,5 @@ The chapter continues with [§7.4.3.17](07-chains-of-theta-lifts.md#74317-separa
 [§7.4.3.24](07-chains-of-theta-lifts.md#74324-jacquets-lemma-and-admissibility-at-congruence-level) proves Jacquet fixed-vector lifting at Iwahori-factorized levels and deduces normalized Jacquet admissibility, with two explicit rank-two projections.
 
 [§7.4.3.25](07-chains-of-theta-lifts.md#74325-from-restricted-pivot-elimination-to-iwahori-factorization) proves the scalar elimination and both local factorization inputs to §7.4.3.24, with exact rank-two and rank-three matrices.
+
+[§7.4.3.26](07-chains-of-theta-lifts.md#74326-how-gaussian-elimination-produces-double-coset-representatives) proves the Borel coverage used by the geometric lemma. The two sorts put its witnesses in the required block parabolic subgroups.

@@ -954,7 +954,7 @@ the image of the sections vanishing off $Y_j$. Write $\rho$ for right translatio
 
 *Proof.* (1) Let $p\in P$ and let $i$ be a row with $\beta(i)\ge a$. Row $i$ of $pg$ is $\sum_kp_{ik}$ times row $k$ of $g$, and $p_{ik}\ne0$ only if $\beta(k)\ge\beta(i)\ge a$. So the rows of $pg$ with label at least $a$ are obtained from those of $g$ by multiplying by the square block of $p$ on these rows and columns. That block is invertible, because the same block of $p^{-1}$ is its inverse. The columns of $gq$ with label at most $b$ are treated in the same way, and multiplication by invertible matrices preserves rank.
 
-(2) The submatrix of $w$ has a $1$ in column $j$ exactly when $\gamma(j)\le b$ and $\beta(w(j))\ge a$, and these entries lie in distinct rows and columns; this gives the count. That every $g$ lies in some $PwQ$ is the Bruhat decomposition. The archive reduces it to the Borel case by sorting the labels and keeps that case, `exists_mem_doubleCoset_permGL`, as a named input. Suppose $w$ and $w'$ have the same counts for all $a$ and $b$. Differencing first in $b$ and then in $a$ shows that, for every pair $(a,b)$, the number of $j$ with $\beta(w(j))=a$ and $\gamma(j)=b$ is the same for $w$ and $w'$. Choose a bijection $v$ of the coordinates matching these fibres, so that $\gamma(v(j))=\gamma(j)$ and $\beta(w'(v(j)))=\beta(w(j))$ for all $j$. Then $u=w'vw^{-1}$ preserves $\beta$ and $v^{-1}$ preserves $\gamma$. A permutation matrix preserving the labels is block diagonal, so $u\in P$, $v^{-1}\in Q$ and $w'=uwv^{-1}\in PwQ$. Finally, if $r_x=r_g$, choose permutation matrices $w\in PgQ$ and $w'\in PxQ$. By (1) they have the rank arrays of $g$ and $x$, hence equal counts, so $x\in PwQ=PgQ$.
+(2) The submatrix of $w$ has a $1$ in column $j$ exactly when $\gamma(j)\le b$ and $\beta(w(j))\ge a$, and these entries lie in distinct rows and columns; this gives the count. That every $g$ lies in some $PwQ$ is the Bruhat decomposition. The archive sorts the left and right labels separately, then applies `exists_mem_doubleCoset_permGL`. The elimination and the two sorting maps are proved in [§7.4.3.26](#74326-how-gaussian-elimination-produces-double-coset-representatives). Suppose $w$ and $w'$ have the same counts for all $a$ and $b$. Differencing first in $b$ and then in $a$ shows that, for every pair $(a,b)$, the number of $j$ with $\beta(w(j))=a$ and $\gamma(j)=b$ is the same for $w$ and $w'$. Choose a bijection $v$ of the coordinates matching these fibres, so that $\gamma(v(j))=\gamma(j)$ and $\beta(w'(v(j)))=\beta(w(j))$ for all $j$. Then $u=w'vw^{-1}$ preserves $\beta$ and $v^{-1}$ preserves $\gamma$. A permutation matrix preserving the labels is block diagonal, so $u\in P$, $v^{-1}\in Q$ and $w'=uwv^{-1}\in PwQ$. Finally, if $r_x=r_g$, choose permutation matrices $w\in PgQ$ and $w'\in PxQ$. By (1) they have the rank arrays of $g$ and $x$, hence equal counts, so $x\in PwQ=PgQ$.
 
 (3) If a matrix $A_0$ has rank $k$, there are matrices $L_0$ and $R_0$ with $L_0A_0R_0$ the identity of size $k$. The condition $\det(L_0AR_0)\ne0$ is open in $A$ and forces $\operatorname{rank}A\ge k$. Hence each set $\{x:\ r_x(a,b)\ge k\}$ is open, and
 $$
@@ -1017,7 +1017,7 @@ indexed by the double cosets of $P$ and $Q$ in an order of non-increasing height
 
 *Step 5 (multiplicities).* `jhMult_eq` adds extended multiplicities in $\mathbb N_\infty$ along the finite filtration (`jhMult_filtration`, Lemma 7.3w(3) in [§7.4.3.6](#7436-composition-factors-of-a-cell-module)) and replaces each graded piece by the isomorphic cell module; finiteness under finite length is Lemma 7.3w(5). $\square$
 
-The conditions are the following named inputs, whose statements were read and whose bodies were not. Theorem 7.3o uses the Bruhat decomposition for the Borel subgroup, `exists_mem_doubleCoset_permGL`. Lemma 7.3p uses the averaging identities of `GeometricLemmaAverage.lean`; its level supplies `exists_unipotentCompactG_of_isCompact`, `exists_cellSupp` with `exists_unipotentCompactG_support`, and `exists_compactOpen_unipotentRadical` are read in [§7.4.3.5](#7435-levels-in-the-unipotent-radical-and-supports-on-a-cell), down to the Iwasawa decomposition and Mathlib's open mapping theorem. Theorem 7.3q uses Theorems 7.3l and 7.3n with the named inputs listed in §7.4.3.3. Theorem 7.3r uses the normalization intertwiners `indTwistHom` and `indCongrHom`, the coordinate transports called by `jacquetOfInducedFiltration`, `cell_iso` and `cellFunctor_congr` at the read levels of §7.4.3.2; `jhMult_of_le` is read through `jhMult_exact` in [§7.4.3.6](#7436-composition-factors-of-a-cell-module).
+Theorem 7.3o uses Borel coverage from [§7.4.3.26](#74326-how-gaussian-elimination-produces-double-coset-representatives). The following conditions retain their own reading boundaries. Lemma 7.3p uses the averaging identities of `GeometricLemmaAverage.lean`; its level supplies `exists_unipotentCompactG_of_isCompact`, `exists_cellSupp` with `exists_unipotentCompactG_support`, and `exists_compactOpen_unipotentRadical` are read in [§7.4.3.5](#7435-levels-in-the-unipotent-radical-and-supports-on-a-cell), down to the Iwasawa decomposition and Mathlib's open mapping theorem. Theorem 7.3q uses Theorems 7.3l and 7.3n with the named inputs listed in §7.4.3.3. Theorem 7.3r uses the normalization intertwiners `indTwistHom` and `indCongrHom`, the coordinate transports called by `jacquetOfInducedFiltration`, `cell_iso` and `cellFunctor_congr` at the read levels of §7.4.3.2; `jhMult_of_le` is read through `jhMult_exact` in [§7.4.3.6](#7436-composition-factors-of-a-cell-module).
 
 **Example 7 through the theorem.** For $P$ of type $(2,1)$ and $Q=B$ in $\mathrm{GL}_3$ the size matrices have rows of sums $2$ and $1$ and three columns of sum $1$. They are determined by the column in which the second row has its $1$: the first column for $w_0$, the second for $w_1$ and the third for $w_2$. The row Jacquet module of $\chi\circ\det$ for the refinement $(1,1)$ is $\chi|\cdot|^{-1/2}\boxtimes\chi|\cdot|^{1/2}$, and every column induction is trivial because the blocks of $B$ have size one. The theorem therefore returns the three characters computed by hand in Example 7. For $\tau=(\chi|\cdot|^{-1/2},\eta,\chi|\cdot|^{1/2})$ with the three characters distinct, the multiplicity sum has exactly one nonzero term, the middle cell. For $\eta=\chi|\cdot|^{1/2}$ the middle and closed cells both contribute and the multiplicity is $2$.
 
@@ -3168,6 +3168,135 @@ There is also a subgroup over a field for which the two projections and the nonz
 
 The two local factorizations at lines 336–353 feed `jacquetFixedMap_surjective_congruenceSubgroup` at lines 521–524 and `jacquetFixedMap_surjective_iwahori` at lines 528–531, respectively. Each consumer supplies compactness and openness separately. The [averaging and rank-torus contraction arguments](#74324-jacquets-lemma-and-admissibility-at-congruence-level) and the [finite-length chain](#74319-why-normalized-jacquet-modules-have-finite-length) are developed in their respective sections.
 
+#### 7.4.3.26 How Gaussian elimination produces double-coset representatives
+
+The geometric lemma uses pieces supported on $P\dot wQ$. Before ordering these pieces, we need to put an arbitrary matrix $g$ in one of them. Ordinary Gaussian elimination allows row swaps. Here a row swap generally changes the left coset under the upper triangular group, so we record the locations of the pivots in a permutation and do the clearing with triangular matrices. The calculation works over any field. For the geometric lemma, take that field to be the non-Archimedean local field of §7.4.3.4.
+
+**Example ($\mathrm{GL}_2$).** Work over $\mathbb Q$, which also gives matrices over $\mathbb Q_p$. Let $g=\begin{pmatrix}5&7\\2&3\end{pmatrix}$, of determinant $1$, and write $E_{ij}$ for the matrix with a $1$ at $(i,j)$ and zeros elsewhere. Start with the last row. Its first entry, $2$, is the pivot. Subtract $3/2$ times column $1$ from column $2$, then subtract $5/2$ times row $2$ from row $1$:
+
+$$
+g\underbrace{\begin{pmatrix}1&-3/2\\0&1\end{pmatrix}}_{R}
+=\begin{pmatrix}5&-1/2\\2&0\end{pmatrix},\qquad
+\underbrace{\begin{pmatrix}1&-5/2\\0&1\end{pmatrix}}_{L}gR
+=\begin{pmatrix}0&-1/2\\2&0\end{pmatrix}.
+$$
+
+The first row now has its only nonzero entry in column $2$, which has no other nonzero entry. The two clearing matrices for that row are identities. The reduced matrix is $D\dot w$, with $D=\operatorname{diag}(-1/2,2)$ and $\dot w=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The factors $b_{\mathrm L}=L^{-1}D$ and $b_{\mathrm R}=R^{-1}$ are invertible upper triangular. Their product with $\dot w$ recovers all four original entries.
+
+$$
+\begin{aligned}
+b_{\mathrm L}\dot w
+&=\begin{pmatrix}-1/2&5\\0&2\end{pmatrix}
+  \begin{pmatrix}0&1\\1&0\end{pmatrix}
+=\begin{pmatrix}5&-1/2\\2&0\end{pmatrix},\\
+(b_{\mathrm L}\dot w)b_{\mathrm R}
+&=\begin{pmatrix}5&-1/2\\2&0\end{pmatrix}
+  \begin{pmatrix}1&3/2\\0&1\end{pmatrix}
+=\begin{pmatrix}5&5(3/2)-1/2\\2&2(3/2)+0\end{pmatrix}
+=\begin{pmatrix}5&7\\2&3\end{pmatrix}.
+\end{aligned}
+$$
+
+**Example ($\mathrm{GL}_3$).** Let $g=\begin{pmatrix}-3&5&3\\3&-10&-11\\0&5&10\end{pmatrix}$, of determinant $30$. The pivot in row $3$ is $5$ in column $2$. Right multiplication by $C_3=I-2E_{23}$ replaces column $3$ by column $3$ minus twice column $2$. Left multiplication by $A_3=I-E_{13}+2E_{23}$ then uses row $3$ to clear column $2$ in rows $1$ and $2$.
+
+$$
+gC_3=\begin{pmatrix}-3&5&-7\\3&-10&9\\0&5&0\end{pmatrix},
+\qquad A_3gC_3=\begin{pmatrix}-3&0&-7\\3&0&9\\0&5&0\end{pmatrix}.
+$$
+
+The pivot in row $2$ is now $3$ in column $1$. Right multiplication by $C_2=I-3E_{13}$ clears the $9$ to its right. Left multiplication by $A_2=I+E_{12}$ clears the $-3$ above it. Row $1$ then has its pivot in column $3$, with all other entries of its row and column already zero. The third step uses identity multipliers.
+
+$$
+A_3gC_3C_2=\begin{pmatrix}-3&0&2\\3&0&0\\0&5&0\end{pmatrix},
+\qquad A_2A_3gC_3C_2=\begin{pmatrix}0&0&2\\3&0&0\\0&5&0\end{pmatrix}.
+$$
+
+The row-to-pivot-column list is $(3,1,2)$, so the permutation sending columns to rows is $w=(123)$, with list $(2,3,1)$. Put $D=\operatorname{diag}(2,3,5)$. The accumulated multipliers and the factors obtained by inversion are
+
+$$
+\begin{aligned}
+L=A_2 A_3&=\begin{pmatrix}1&1&1\\0&1&2\\0&0&1\end{pmatrix},
+& R=C_3 C_2&=\begin{pmatrix}1&0&-3\\0&1&-2\\0&0&1\end{pmatrix},\\
+b_{\mathrm L}=L^{-1}D&=\begin{pmatrix}2&-3&5\\0&3&-10\\0&0&5\end{pmatrix},
+& b_{\mathrm R}=R^{-1}&=\begin{pmatrix}1&0&3\\0&1&2\\0&0&1\end{pmatrix}.
+\end{aligned}
+$$
+
+Right multiplying $b_{\mathrm L}$ by $\dot w$ takes its columns in order $2,3,1$. The first two columns of the subsequent product with $b_{\mathrm R}$ stay fixed. The third is three times the first plus twice the second plus the third.
+
+$$
+\begin{aligned}
+b_{\mathrm L}\dot w
+&=\begin{pmatrix}2&-3&5\\0&3&-10\\0&0&5\end{pmatrix}
+  \begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}
+=\begin{pmatrix}-3&5&2\\3&-10&0\\0&5&0\end{pmatrix},\\
+(b_{\mathrm L}\dot w)b_{\mathrm R}
+&=\begin{pmatrix}
+-3&5&3(-3)+2(5)+2\\
+3&-10&3(3)+2(-10)+0\\
+0&5&3(0)+2(5)+0
+\end{pmatrix}
+=\begin{pmatrix}-3&5&3\\3&-10&-11\\0&5&10\end{pmatrix}.
+\end{aligned}
+$$
+
+**Definitions.** Let $F$ be a field, $n\ge 0$, and $G=\mathrm{GL}_n(F)$. We use indices $1,\ldots,n$ in formulas. A2 uses `Fin n`, starting at zero. The Borel subgroup $B$ consists of the invertible matrices $b$ satisfying $b_{ij}=0$ for $j<i$. For a permutation $w$ set $(\dot w)_{ij}=\delta_{i,w(j)}$. Thus $\dot w e_j=e_{w(j)}$, $\dot u\dot v=\dot{uv}$ with $uv(j)=u(v(j))$, and
+
+$$
+(M\dot w)_{rc}=M_{r,w(c)},\qquad
+(\dot w M)_{rc}=M_{w^{-1}(r),c}.
+$$
+
+For subgroups $P,Q\subseteq G$, the double coset $P\dot wQ$ consists of all $p\dot wq$ with $p\in P$ and $q\in Q$. For a block labeling $\beta$ on the coordinates, $P_\beta$ consists of those $p\in G$ with $p_{ij}=0$ when $\beta(j)<\beta(i)$. If the labels are weakly increasing, this is the usual standard block upper triangular subgroup. Arbitrary labels allow the same condition in reordered coordinates. We take $P=P_\beta$ and $Q=P_\gamma$ for labelings $\beta,\gamma$ with nonnegative integer values.
+
+**Lemma (one more reduced row) [Lean, read].** Call row $i$ reduced if it has precisely one nonzero entry, at column $p(i)$, and that entry is the only nonzero entry in column $p(i)$. If $H\in G$ has all rows below $i$ reduced, there exist upper unitriangular matrices $A,C$ for which $AHC$ has all rows from $i$ to $n$ reduced.
+
+**Proof.** Invertibility rules out a zero row. Let $j$ be the least column with $H_{ij}\ne0$ and set $a=H_{ij}$. The columns of the previously reduced pivots have zero entry in row $i$, so $j$ is a new pivot column. In each row below $i$, the entry in column $j$ is zero.
+
+First put $C=I+\sum_{c>j}v_c E_{jc}$ with $v_c=-H_{ic}/a$ for $c>j$ and $v_c=0$ otherwise. For $M=HC$ we have $M_{rc}=H_{rc}+H_{rj}v_c$. The entries of row $i$ to the left of $j$ are already zero, those to its right become zero and $M_{ij}=a$. Every row below $i$ stays fixed since $H_{rj}=0$ there. Every old pivot column stays fixed since its coefficient $v_{p(r)}$ vanishes, even when that column lies to the right of $j$.
+
+Next put $A=I+\sum_{r<i}u_r E_{ri}$ with $u_r=-M_{rj}/a$ for $r<i$ and $u_r=0$ otherwise. Then $(AM)_{rc}=M_{rc}+u_r M_{ic}$. Only column $j$ can change, and every entry above row $i$ in that column becomes zero. Row $i$ and the rows below it stay fixed. Both multipliers have diagonal $1$, so they belong to $B$. In `RowsReduced` the witness is a function $p$ on all coordinates with its conditions imposed only on the processed rows. The step updates $p(i)$ to $j$ and leaves each previously assigned pivot unchanged.
+
+**Proposition (Borel and block-parabolic coverage) [Lean, read].** For every $g\in G$, some $w$ and $b_{\mathrm L},b_{\mathrm R}\in B$ satisfy $g=b_{\mathrm L}\dot w b_{\mathrm R}$. For every pair of labelings $\beta,\gamma$ as above, some $v$ and $p\in P_\beta$, $q\in P_\gamma$ satisfy $g=p\dot v q$. In particular, as sets of matrices,
+
+$$
+G=\bigcup_{w\in S_n} B\dot wB
+ =\bigcup_{v\in S_n} P_\beta\dot v P_\gamma .
+$$
+
+**Proof.** Start with the empty set of reduced rows. Move from the last row to the first by the lemma. If $H=LgR$, after a step we have $AHC=(AL)g(RC)$. New row multipliers accumulate on the left of $L$ and new column multipliers on the right of $R$. The archive inducts on the number $d$ of processed rows. `RowsReduced` holds from the zero-based index $n-d$, and $d=n$ gives the condition on every row. This includes $n=0$, for which the empty permutation and identity matrices suffice.
+
+At the end, two different rows cannot have the same pivot column because each such column has only one nonzero entry. Therefore $p$ is injective and hence bijective on the finite coordinate set. Set $w=p^{-1}$ and $D_{ii}=(LgR)_{i,p(i)}$, with $D$ diagonal. In row $i$, the entry of $D\dot w$ in column $c$ is $D_{ii}$ when $w(c)=i$, equivalently $c=p(i)$, and zero otherwise. Hence $LgR=D\dot w$. The pivot entries make $D$ invertible, so $L^{-1}D$ and $R^{-1}$ are in $B$ and give the required factors.
+
+For the block groups, choose permutations $s,t$ such that $\beta\circ s$ and $\gamma\circ t$ are weakly increasing. A2 uses `Tuple.sort` for these two independent changes of coordinates. Apply Borel coverage to $\dot s^{-1} g\dot t$ and write the result as $b_{\mathrm L}\dot w b_{\mathrm R}$. If $\delta$ is weakly increasing and $\delta(j)<\delta(i)$, then $j<i$. This implies that every matrix in $B$ lies in $P_\delta$ in the sorted coordinates. For any $b\in G$ the entry of $\dot s b\dot s^{-1}$ at $(r,c)$ is $b_{s^{-1}(r),s^{-1}(c)}$. It follows that $\dot s b\dot s^{-1}\in P_\beta$ exactly when $b\in P_{\beta\circ s}$, and the same calculation with $t,\gamma$ works on the right. Undoing the changes of coordinates now gives
+
+$$
+g=\underbrace{(\dot s b_{\mathrm L}\dot s^{-1})}_{p\in P_\beta}\,
+  \underbrace{\dot{(swt^{-1})}}_{\dot v}\,
+  \underbrace{(\dot t b_{\mathrm R}\dot t^{-1})}_{q\in P_\gamma}.
+$$
+
+Each product on either right-hand union lies in $G$, since both outer factors and the permutation matrix are invertible. This proves the reverse inclusions.
+
+**The two sorts in the $\mathrm{GL}_3$ example.** Take $\beta=(1,0,1)$, $\gamma=(0,1,0)$, $s=(12)$ and $t=(23)$. These give $\beta\circ s=(0,1,1)$ and $\gamma\circ t=(0,0,1)$. For $\widetilde g=\dot s g\dot t^{-1}$ the sorted input is exactly the matrix $g$ in the example. The central permutation for $\widetilde g$ is $s(123)t^{-1}=1$. The two factors, expressed in the original coordinates, give
+
+$$
+\widetilde g
+=\begin{pmatrix}3&0&-10\\-3&2&5\\0&0&5\end{pmatrix}
+ \begin{pmatrix}1&3&0\\0&1&0\\0&2&1\end{pmatrix}
+=\begin{pmatrix}3&-11&-10\\-3&3&5\\0&10&5\end{pmatrix}.
+$$
+
+For $\beta$ the forbidden entries are $(1,2),(3,2)$, and for $\gamma$ they are $(2,1),(2,3)$. These zeros occur in the respective factors.
+
+**Why the conventions matter.** In the $\mathrm{GL}_2$ example, exchanging the roles of the two displayed Borel factors gives $(b_{\mathrm R}\dot w b_{\mathrm L})_{21}=-1/2$, whereas $g_{21}=2$. An upper triangular left multiplier adds a later row to an earlier row. An upper triangular right multiplier adds an earlier column to a later column. With lower triangular subgroups the identity double coset changes. For instance $I+E_{12}$ belongs to the upper triangular identity coset, and lies outside the lower triangular identity coset. In $\mathrm{GL}_3$, interpreting the row-to-column list as the column-to-row permutation would give $\dot w^{-1}$. Its $(3,1)$ entry is $1$, while $g_{31}=0$. For upper triangular factors $X,Y$ we have $(XMY)_{31}=X_{33}M_{31}Y_{11}$. Thus no upper triangular invertible factors on the two sides of $\dot w^{-1}$ can recover this $g$. Finally, deleting invertibility allows $\begin{pmatrix}1&2\\0&0\end{pmatrix}$, whose last row supplies no pivot. Its determinant also prevents membership in any $B\dot wB$ or $P_\beta\dot vP_\gamma$.
+
+**Use in the geometric lemma.** `GeometricLemmaCells.lean:322–341` passes $\dot s^{-1}g\dot t$ to `exists_mem_doubleCoset_permGL` at line 333. It unpacks the left and right Borel factors at line 334 and returns the witnesses in $P\dot v Q$ at lines 335–341. `GeometricLemmaFiltration.lean:132` takes this membership for its original $g$. The finite set there is the image of permutations under their rank arrays. At lines 133–140 the code finds the index of the array for $v$, uses the chosen permutation for that array, and transfers the membership to the chosen cell using `cellRank_of_mem_doubleCoset` and `mem_doubleCoset_of_cellRank_eq`. The uniqueness at lines 141–150 is uniqueness of the **index** in this enumeration. `GeometricLemmaUnnormalized.lean:54–69` uses the resulting cover to identify the last support union with $G$. The rank-array criterion and the passage to the Jacquet support filtration are supplied by [§7.4.3.4](#7434-from-one-cell-to-the-full-bruhat-filtration), with the level and support inputs in [§7.4.3.5](#7435-levels-in-the-unipotent-radical-and-supports-on-a-cell).
+
+**Reading scope and classical sources.** The coverage proof above follows `FiniteBruhat.lean:11–81,90–287` and `GeometricLemmaCells.lean:304–341`, with the block subgroup from `Iwasawa.lean:19–34`. These are paths under `lean/src/GroundTheory/AutomorphicForms` in Alpöge with Claude’s A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. This is local proof-body reading (R3). The archive’s separate Borel uniqueness chain is `perm_eq_one_of_forall_le`, `borel_diag_ne_zero`, `eq_of_permGL_mem_doubleCoset`, `doubleCoset_permGL_injective` and `bruhat_decomposition` (`FiniteBruhat.lean:54–59,83–88,289–325`). The proposition here asserts existence. For the block groups, permutation matrices supported inside a single block can already represent the same double coset as the identity. The inherited criterion for equality of cells uses `cellRank_of_mem_doubleCoset`, `cellRank_permGL`, `permGL_mem_doubleCoset_of_card` and `mem_doubleCoset_of_cellRank_eq`. The downstream averages and surjectivity retain their conditions from §§7.4.3.3–5. Lean kernel replay, proof-term reachability from `Main` and independent review of this reading remain pending. The separate compact-subgroup factorization is in [§7.4.3.25](#74325-from-restricted-pivot-elimination-to-iwahori-factorization). For the column-reduction proof with a monomial core used elsewhere in A2, see [§13.4.23](13-greens-theorem-and-the-literature-layer.md#13423-column-reduction-and-the-unique-monomial-core-bruhat-decomposition).
+
+The classical rational Bruhat decomposition appears in Borel and Tits (1965), §5.15, pp. 100–101, using the unipotent radical and the normalizer of a maximal split torus. Bernstein and Zelevinsky (1977), §6.4, p. 468, use parabolic double cosets in the reductive local-field setting. Zelevinsky (1980), §1.6, pp. 171–172, uses matrices of block intersection sizes to index the $\mathrm{GL}_n$ geometric-lemma pieces. The row calculations above explain the particular A2 construction. [Borel–Tits](https://www.numdam.org/item/PMIHES_1965__27__55_0.pdf) · [Bernstein–Zelevinsky](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0.pdf) · [Zelevinsky](https://www.numdam.org/item/ASENS_1980_4_13_2_165_0.pdf) · [Declaration table](#borel-elimination-and-parabolic-cell-coverage)
+
 ### 7.4.4 Top-level P17 $\to$ P7 $\to$ P4 assembly (`HypsAlt` $\to$ `TopG` $\to$ `EveryCharacter`)
 
 Finally, we connect `P17` all the way back to Part I (`EveryCharacter`) by reading the four short
@@ -3434,6 +3563,16 @@ All paths start at the root of A2, SHA-256 9631b4f020199e580ba86178cb56c6e9b09f6
 
 The frame hypotheses hYo, hCY, hYP and hYQ of the declarations are the four conditions on $Y$ in the definitions of §7.4.3.3. Theorem 7.3l uses all four; Theorem 7.3n uses hYo, hCY and hYQ. Smoothness of $\sigma$ enters Theorem 7.3l through exists_congruence_fixed and Lemma 7.3m through isSmooth_cellRepA. The reading is of the proof bodies against the named interfaces; it is not a kernel check, and no Lean was compiled for this subsection.
 
+#### Borel elimination and parabolic cell coverage
+
+| A2 path under `lean/src/GroundTheory/AutomorphicForms/` | Declaration | Use |
+|---|---|---|
+| `FiniteBruhat.lean:11–29,33–52` | `borel`, `mem_borel_iff`, `permGL` and its entry and product formulas | [Lean, read] Upper triangular subgroups and column-to-row permutation action |
+| `FiniteBruhat.lean:61–81,90–234` | `exists_borel_of_isUpperTriangular`, the two rank-one product formulas, `RowsReduced`, `rowsReduced_step` | [Lean, read] Least nonzero pivot, column clearing on the right, row clearing on the left and preservation of older pivots |
+| `FiniteBruhat.lean:236–287` | `exists_eq_mul_permGL_of_rowsReduced`, `exists_mem_doubleCoset_permGL` | [Lean, read] Inversion of the pivot permutation and the two Borel witnesses |
+| `Iwasawa.lean:19–34` and `GeometricLemmaCells.lean:304–341` | `blockUpper`, `mem_blockUpper`, `conj_permGL_mem_blockUpper_iff`, `exists_permGL_mem_doubleCoset` | [Lean, read] Independent sorts and the original-coordinate witnesses in $P\dot vQ$ |
+| `GeometricLemmaCells.lean:343–355`, `GeometricLemmaFiltration.lean:113–151` and `GeometricLemmaUnnormalized.lean:54–69` | `mem_doubleCoset_of_cellRank_eq`, `exists_cellEnumeration` and the last support union | [Lean, read] Inherited from §7.4.3.4 with the coverage call traced in §7.4.3.26 |
+
 #### Filtration supply for Theorems 7.3o–7.3r
 
 All paths start at the root of A2, SHA-256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc. [Archive provenance](../sources/SOURCES.md#1-the-lean-archive-primary-source) File hashes: GeometricLemmaCells.lean ba853ff3a312edc142e82a0c78a4cb9b656067dcfd515b86a12e0b7e48117b1e, GeometricLemmaFiltration.lean 4bad875c57ee45fad3e72e893119c7f287102018ac2deaa58246fd019f835dc6, GeometricLemmaGraded.lean df9a16e4b81679afaf56539824b6a2a1fb75afd6128c535bbed3f8cd77aa99fb, BernsteinZelevinskyGeometricLemma.lean 12244c79a749899a52ae1525c5b279ff4a00b51d64955661ecdbba43e8ce6a55, JacquetOfInducedFiltration.lean 7800f6b0ef5dab1e2a0a70eb13446167073175ba0b883117dbb23f2c02a4beda.
@@ -3443,7 +3582,7 @@ All paths start at the root of A2, SHA-256 9631b4f020199e580ba86178cb56c6e9b09f6
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCells.lean:18–75 | exists_mul_mul_eq_one_of_rank, isOpen_setOf_le_rank | Openness of rank conditions in Theorem 7.3o(3) | [Lean, read] R3 |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCells.lean:85–155 | cellRank, submatrix_mul_of_mem_blockUpper, mul_submatrix_of_mem_blockUpper, isUnit_det_submatrix_of_mem_blockUpper, cellRank_mul_mul, cellRank_of_mem_doubleCoset | Rank array and Theorem 7.3o(1) | [Lean, read] R3 |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCells.lean:163–302 | cellRank_permGL, permGL_mem_blockUpper, permGL_mem_doubleCoset_of_card | Theorem 7.3o(2): counts and fibre matching | [Lean, read] R3 |
-| lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCells.lean:304–355 | conj_permGL_mem_blockUpper_iff, exists_permGL_mem_doubleCoset, mem_doubleCoset_of_cellRank_eq | Theorem 7.3o(2): reduction to the Borel case; rank arrays determine cells | [Lean, read] R3, with the Borel case named |
+| lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCells.lean:304–355 | conj_permGL_mem_blockUpper_iff, exists_permGL_mem_doubleCoset, mem_doubleCoset_of_cellRank_eq | Theorem 7.3o(2): reduction to the Borel case; rank arrays determine cells | [Lean, read] R3 |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCells.lean:363–449 | cellHeight, cellRank_eq_zero_of_lt, cellRank_eq_of_le, cellRank_clip, cellRank_eq_of_le_of_cellHeight_le, isOpen_setOf_le_cellRank, closure_doubleCoset_subset, cellHeight_of_mem_doubleCoset | Height and Theorem 7.3o(3) | [Lean, read] R3 |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaFiltration.lean:18–105 | cellUnion, cellUnion_zero, cellUnion_mono, cellUnion_succ, cellUnion_of_cover, isOpen_cellUnion, closure_inter_cellUnion_succ, disjoint_cellUnion | Theorem 7.3o(4) | [Lean, read] R3 |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaFiltration.lean:113–179 | exists_cellEnumeration, closure_doubleCoset_subset_of_antitone | Height enumeration; Theorem 7.3o(4) | [Lean, read] R3 |
@@ -3471,7 +3610,7 @@ All paths start at the root of A2, SHA-256 9631b4f020199e580ba86178cb56c6e9b09f6
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCompact.lean:224–309 | exists_unipotentCompactG_support | Ambient support supply | [Lean, read] R3 in §7.4.3.5 |
 | lean/src/GroundTheory/AutomorphicForms/InductionParabolicLocal.lean:33–34, 152–154 | rankTorus, exists_compactOpen_unipotentRadical | Levels $t_e$; compact open exhaustion of $N$ | [Lean, read] definition; exists_compactOpen_unipotentRadical R3 in §7.4.3.5 |
 | lean/src/GroundTheory/AutomorphicForms/InductionParabolicGroups.lean:210 | blockRank | Cumulative block ranks | [Lean, read] definition |
-| lean/src/GroundTheory/AutomorphicForms/FiniteBruhat.lean:262–263 | exists_mem_doubleCoset_permGL | Bruhat decomposition for the Borel subgroup | [Lean] statement read; body named |
+| lean/src/GroundTheory/AutomorphicForms/FiniteBruhat.lean:262–287 | exists_mem_doubleCoset_permGL | Borel coverage | [Lean, read] R3 in [§7.4.3.26](#74326-how-gaussian-elimination-produces-double-coset-representatives) |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemma.lean:46–79 | indTwistHom, indCongrHom, indTwistHom_surjective, indCongrHom_injective, indCongrHom_surjective | Normalization in Step 3 | [Lean] statements read |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaAverage.lean:60–61, 184, 253, 286, 353 | avgOver, avgOver_comp_mul_right, avgOver_mem, avgOver_avgOver, avgFinite_of_isOpen | Averaging identities | [Lean] statements read |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCount.lean:17, 223 | avgOver_eq_zero_of_forall, avgOver_map_mulEquiv | Averaging identities | [Lean] statements read |
