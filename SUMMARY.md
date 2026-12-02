@@ -128,6 +128,7 @@
 <!-- Chapter 13 includes §13.4.9.6 (#13496-from-whittaker-dimension-to-the-twisted-base-level-sum) on the Whittaker dimension and the twisted base-level sum. -->
 <!-- Chapter 13 includes §13.4.9.7 (#13497-realizing-a-character-over-its-coefficient-field-from-one-line) on realizing a character over its coefficient field from one line. -->
 <!-- Chapter 13 includes §13.4.9.8 (#13498-from-a-surjective-action-to-the-same-goodfamily) on the same GoodFamily and base-level rank. -->
+<!-- Chapter 13 includes §13.4.9.9 (#13499-why-the-full-space-trace-equals-the-trace-on-the-image) on restriction trace and the same image representation. -->
 - [13. Green's theorem and the literature layer](chapters/13-greens-theorem-and-the-literature-layer.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)

@@ -53,6 +53,8 @@ statements (`[Community]`).
 
 The textbook chain at the original base level runs from the scalar sum in [§13.4.9.6](#13496-from-whittaker-dimension-to-the-twisted-base-level-sum) to the coefficient-field realization in [§13.4.9.7](#13497-realizing-a-character-over-its-coefficient-field-from-one-line) and the same family's conversion in [§13.4.9.8](#13498-from-a-surjective-action-to-the-same-goodfamily) [Lean, read at the cited declarations].
 
+[§13.4.9.9](#13499-why-the-full-space-trace-equals-the-trace-on-the-image) explains the passage from the regular-module trace to the same image representation and the tensor trace used in its self-intertwiner calculation [Lean, read].
+
 The primary kernel count uses a PID construction of its cyclic factors. [§13.4.6.1.1](#134611-lifting-torsion-classes-and-splitting-off-a-cyclic-factor) follows the torsion lifts and the right splitting on the original quotient [Lean, read].
 
 ## 13.1 Motivation
@@ -2894,9 +2896,9 @@ The second equality uses the first trace identity and reindexing by $x^{-1}$. Th
 
 [Lean, read] In `GlobalTheory.GoodSetOfChars.exists_goodSet` (`ExistsGoodSet.lean:20–53`), the inputs are a finite set $X$ of functions $G\to K$, a witness of `IsAbsIrrChar` for each member, and **one** original pair `P0` with subgroup `P0.H` and character `P0.chi`. Its sum premise is for every $\chi\in X$ on that pair. Line 29 calls the exported theorem for each $s\in X$ with these very arguments. Lines 30–43 keep the index type $X$, choose the original-field coordinate representations, use $n_s>0$ for nontriviality, use surjectivity for the field `irr`, and use equality of trace functions for injectivity and for the membership equivalence. Lines 44–48 apply the earlier trace-to-rank criterion on the same pair and identify `lvlIdem` with `eps`, yielding `M1 T P0`. Lines 49–53 use the trace at the identity for the dimension factor in each `eS` and obtain `eG T = idemOf X` by summing the character idempotents. The original-field `GoodSet`, its rank-one statement and its aggregate idempotent identity are the direct outputs of this call. One can see the preceding handoff in `PassIn3OfRows.lean:21–30`. The separate absolute-character premise there is `hOk.ok2.irr`, and `typeSum_base_eq_card` supplies the sum for the same family `A3.A.X` and base pair `(F.P0, F.ψ0)`. The application calls `exists_goodFamily_given_characters_multiplicityOne`, whose producer calls `exists_goodSet` on that data at `ExistsGoodFamilyGivenCharactersMultiplicityOne.lean:75`. Its immediate packaging uses the same spaces and actions and carries the same rank-one statement to `IndefiniteEpsilonOperator.M1`.
 
-**Reading notes.** The pinned Alpöge–Claude A2 archive has SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Local author-level R3 covers the realization body, the named trace, pairing and surjectivity helpers and the direct consumer. The split-block interpretation is classical exposition of the same image. The Whittaker and level-transport inputs retain their prior scope. Same-source initial review, different-source adjudication and a fresh Lean kernel replay for this realization reading are [Open]. [Source ledger](../sources/SOURCES.md#chapter-13-multiplicity-one-realization)
+**Reading notes.** The pinned Alpöge–Claude A2 archive has SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Local author-level R3 covers the realization body, the named trace, pairing and surjectivity helpers and the direct consumer. The split-block interpretation is classical exposition of the same image. The Whittaker and level-transport inputs retain their prior scope. An initial same-source review found the selected realization claims sound at their stated scope. Different-source adjudication and a fresh Lean kernel replay remain [Open]. [Source ledger](../sources/SOURCES.md#chapter-13-multiplicity-one-realization)
 
-The three family conversions are proved in [§13.4.9.8](#13498-from-a-surjective-action-to-the-same-goodfamily).
+The restriction and tensor trace steps are proved in [§13.4.9.9](#13499-why-the-full-space-trace-equals-the-trace-on-the-image). The three family conversions are proved in [§13.4.9.8](#13498-from-a-surjective-action-to-the-same-goodfamily).
 
 ### 13.4.9.8 From a surjective action to the same GoodFamily
 
@@ -3003,6 +3005,133 @@ For each $\chi\in X$, the old equivalence gives an $s$ with $\chi=\operatorname{
 **Remark 13.4.9.8.9 (The direct return to the row-side package).** [Lean, read] `GlobalTheory.passIn3_of_rows` uses the field `D.what₂.LL`, the set `A3.A.X` and the pair `(F.P0, F.ψ0)`. At `PassIn3OfRows.lean:23`, `hOk.ok2.irr` supplies the absolute-character witnesses. At lines 27–28 the separately supplied `typeSum_base_eq_card` gives the inverse-weighted sums at that pair. Lines 29–30 unpack the Statement. Lines 33–34 use its very same $S,W_s,\tau_s$ and install `hgood`, `hchars` and `hm1` in the `isGood`, `chars` and `m1` fields of `CxPassIn3` (`NearConstantMultiplicities.lean:25–29`). The later `ColumnMultSum.columnMult` and `multiplicity_linearCharacter_eq_characterSum` calls at lines 32 and 38 supply the separate rank comparison at $(F.P1,F.\psi_1)$. The row test `ratMuP_of_rowTest` and those later supplies retain their named hypotheses.
 
 **Reading notes.** This is a local author-level R3 reading of the Alpöge–Claude A2 proof, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The proofs of the three conversions and the examples explain the pinned declarations. The earlier realization and Whittaker inputs retain their existing review scopes. Same-source initial review, different-source adjudication and fresh Lean kernel replay for this subsection are [Open]. [Declaration ledger](../sources/SOURCES.md#chapter-13-good-family-conversion)
+
+### 13.4.9.9 Why the full-space trace equals the trace on the image
+
+In §13.4.9.7, the trace we can compute is the trace of $L_tR_f$ on the regular module $K[G]$. The trace we need is the character of $L_t$ acting on the left ideal $K[G]f$. These are different operators on different spaces. The link is that $L_tR_f$ takes **every** vector into that left ideal and agrees there with $L_t$. Passing to the quotient by the ideal records exactly what happens to the missing part of the trace.
+
+#### Two worked examples
+
+**An oblique projection over $\mathbb Q$.** [Expository] On $V=\mathbb Q^2$ with its usual coordinates set
+$$
+ E=\begin{pmatrix}1&0\\1&0\end{pmatrix},\qquad
+ A=\begin{pmatrix}3&0\\-2&5\end{pmatrix}.
+$$
+The map $E(x,y)=(x,x)$ satisfies $E^2=E$. Its image $U$ has basis $u=(1,1)$ and its kernel has basis $(0,1)$. Their dot product is $1$, so this is an oblique projection. Both $AE$ and $EA$ send $(x,y)$ to $(3x,3x)$. Use the basis $(u,v)$ with $v=(1,0)$, whose second vector has nonzero class in $V/U$. In these coordinates $Au=3u$, $Av=-2u+5v$, $Eu=u$ and $Ev=u$. Hence
+$$
+ [A]_{u,v}=\begin{pmatrix}3&-2\\0&5\end{pmatrix},\qquad
+ [E]_{u,v}=\begin{pmatrix}1&1\\0&0\end{pmatrix},\qquad
+ [AE]_{u,v}=\begin{pmatrix}3&3\\0&0\end{pmatrix}.
+$$
+The upper-right entry measures the $U$-component of $(AE)v$. On $U$, $AE$ has matrix $(3)$. On $V/U$, it sends $[v]$ to $[3u]=0$, so its matrix is $(0)$. Its ambient trace is $3+0=3$, also obtained in the original coordinates from $AE=\begin{pmatrix}3&0\\3&0\end{pmatrix}$. On the same spaces $A$ itself has traces $3$, $5$ and $8$, respectively. The quotient supplies the extra $5$.
+
+**A nonsplit upper triangular representation.** [Expository] Let $V=\mathbb F_3^3$ and let a generator $s$ of $C_3$ act by $J=I+N$, where
+$$
+ [N]_{e_1,e_2,e_3}=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}.
+$$
+Here $J^3=I$ by $N^3=0$ and characteristic three. The stable plane $U=\langle e_1,e_2\rangle$ has quotient generated by $[e_3]$, on which $J$ is the identity. An invariant complementary line would have a generator $w=e_3+a e_1+b e_2$ fixed by $J$, since the quotient action is trivial. But $Nw=e_2+b e_1$ is nonzero. The sequence of representations therefore does not split. Every simple $\mathbb F_3[C_3]$-module is trivial, since the kernel of $s-1$ is nonzero by $(s-1)^3=0$ and is invariant. In particular $V$ is not semisimple.
+
+Take $T=J-I=N$. Its columns are $0,e_1,e_2$, so its image is exactly $U$. In the basis $(e_1,e_2)$ its restriction has matrix $\begin{pmatrix}0&1\\0&0\end{pmatrix}$, and its quotient matrix is $(0)$ since $Ne_3=e_2$. Its full trace is $0+0+0=0$, the sum of the restriction trace $0+0$ and the quotient trace $0$. The off-diagonal block from the quotient lift $e_3$ into $U$ is $\begin{pmatrix}0\\1\end{pmatrix}$. The restriction itself is a nonzero nilpotent, hence cannot be diagonalized. For $J$ the corresponding blocks are $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $(1)$, with the same off-diagonal block. Its traces on $U$, $V/U$ and $V$ are $2$, $1$ and $0$ in $\mathbb F_3$.
+
+#### Restriction, quotient, and trace
+
+**Definition (two endomorphisms from an invariant subspace).** [Lean, read] Let $V$ be finite-dimensional over a field $K$, $U\subseteq V$ a subspace, and $T$ an endomorphism with $T(U)\subseteq U$. Write $i:U\hookrightarrow V$ and $q:V\to Q=V/U$. The restriction $T_U$ sends $u$ to $Tu$ in $U$, so $iT_U=Ti$. The quotient endomorphism $\bar T$ sends $[v]$ to $[Tv]$. If $v-v'\in U$, then $Tv-Tv'\in U$, so the formula is well-defined and $\bar Tq=qT$. These are the operations `LinearMap.restrict` and `Submodule.mapQ`. Both spaces are finite-dimensional. Over a field a basis of $U$ extends to a basis of $V$, and the classes of the appended basis vectors form a basis of $Q$.
+
+**Lemma (trace on a subspace and its quotient).** [Lean, read] For every such $T$,
+$$
+ \operatorname{tr}_V T=\operatorname{tr}_U T_U+\operatorname{tr}_{Q}\bar T.
+$$
+
+*Proof.* Use the extended basis just described, with the basis of $U$ first. The columns for $T(U)$ have zero entries in the quotient coordinates. In each of the remaining columns, applying $q$ drops the $U$-coordinates and leaves exactly the column for $\bar T$. Thus the matrix is
+$$
+ [T]=\begin{pmatrix}[T_U]&B\\0&[\bar T]\end{pmatrix}.
+$$
+The diagonal sum gives the equality, also for empty diagonal blocks. The arbitrary block $B$ accounts for the possibility that the chosen lifts are sent partly into $U$. This is the basis argument already used for character additivity in §13.4.11.
+
+The actual A2 producer behind that earlier argument, `GlobalTheory.trace_eq_add_of_shortExact`, uses a section and cyclicity. For a short exact sequence $0\to U\xrightarrow{i}V\xrightarrow{q}Q\to0$ and compatible endomorphisms $a,T,c$, choose linear maps $s:Q\to V$ and $r_0:V\to U$ with $qs=1$ and $r_0i=1$. A section comes from lifting a basis of $Q$. A left inverse comes from extending the image of a basis of $U$ and setting the map to zero on the other basis vectors. With $r=r_0(1-sq)$, exactness gives $ir=1-sq$ because $v-sqv$ lies in $\ker q=\operatorname{im}i$. Also $ri=1$, using $qi=0$. Thus
+$$
+ T=(Ti)r+(Ts)q,\qquad r(Ti)=a,\qquad q(Ts)=c.
+$$
+Taking traces uses the rectangular identity $\operatorname{tr}(XY)=\operatorname{tr}(YX)$ for maps between two finite-dimensional spaces. In bases both traces sum the products $X_{ij}Y_{ji}$ over the same pairs of indices. Applying it across $r,Ti$ and across $q,Ts$ gives the two terms above. A2 calls `LinearMap.trace_comp_comm'` twice. The splittings here are linear maps of vector spaces. The endomorphism $T$ can have off-diagonal block $B$ throughout. $\square$
+
+**Corollary (trace supported in a subspace).** [Lean, read] Assume the stronger condition $T(V)\subseteq U$. On each class $[v]$, $\bar T[v]=[Tv]=0$, since $Tv\in U$. Every class has such a representative, so $\bar T=0$ and the lemma gives
+$$
+ \operatorname{tr}_V T=\operatorname{tr}_U(T_U).
+$$
+In particular one may take $U=\operatorname{im}T$. The argument uses bases and linear maps of finite-dimensional vector spaces in any characteristic. It applies to the nilpotent map in the second example.
+
+**How the pinned Mathlib proof works.** [Lean, read] `LinearMap.trace_restrict_eq_of_forall_mem` is in `Mathlib/LinearAlgebra/PID.lean:35–48`. It assumes a commutative principal ideal domain $R$ and a finitely generated free $R$-module $M$. Its premises are a submodule $U$, an endomorphism $T$, and $h:\forall x\in M,\ Tx\in U$. Its optional restriction witness is $h':\forall x\in U,\ Tx\in U$, supplied by $h$. The equality is written with the restricted trace first. A field is a principal ideal domain, and a finite-dimensional vector space is finite and free, so the preceding corollary has exactly the premises needed to apply this declaration.
+
+Over a PID the quotient need not be free. The source uses `Submodule.smithNormalForm` to choose finite bases $(b_j)$ of $M$ and $(u_i)$ of $U$ with
+$$
+ u_i=a_i b_{\sigma(i)}
+$$
+in $M$, where $\sigma$ injects the indices of the second basis into those of the first. Only the inclusion is put in Smith form. The matrix of $T$ can have arbitrary off-diagonal entries allowed by the image condition. Let $B$ be its matrix in $(b_j)$ and $A$ the restricted matrix in $(u_i)$. If $j$ lies outside the image of $\sigma$, every vector in $U$ has zero $b_j$-coordinate. Applying this to $T b_j$ gives $B_{jj}=0$. For each $i$, write
+$$
+ T b_{\sigma(i)}=\sum_k c_k u_k.
+$$
+This is where the all-vectors hypothesis is used even when the ambient basis vector $b_{\sigma(i)}$ does not belong to $U$. The $b_{\sigma(i)}$-coordinate is $a_i c_i$, by the Smith relation and injectivity of $\sigma$. Meanwhile $T_U u_i=a_i T b_{\sigma(i)}$, whose $u_i$-coordinate is also $a_i c_i$. Hence $B_{\sigma(i),\sigma(i)}=A_{ii}$. The proof filters the ambient diagonal sum to the image of $\sigma$ and uses injectivity to sum these matching entries once each. This completes the proof of the PID declaration.
+
+The finite free assumptions allow `trace_eq_matrix_trace` to read the ambient map in a finite basis. The Smith bases supply the finite basis for the restriction. Over a field each $a_i$ is nonzero, since $u_i$ is a basis vector, and rescaling the corresponding $b_{\sigma(i)}$ turns the Smith pair into an adapted basis. Over $\mathbb Z$, take $U=2\mathbb Z$ in $M=\mathbb Z$ and $T$ multiplication by $2$. Both traces are $2$ in their respective bases. The quotient $\mathbb Z/2\mathbb Z$ is torsion, which explains why the PID proof compares the two free-module matrices directly.
+
+#### The tensor trace used for self-intertwiners
+
+**Lemma (trace by contraction).** [Lean, read] Let $M,N$ be finite free over a commutative ring $R$. Then for endomorphisms $F,H$ of $M,N$,
+$$
+ \operatorname{tr}_{M\otimes_R N}(F\otimes H)
+ =\operatorname{tr}_M F\,\operatorname{tr}_N H.
+$$
+
+*Proof.* For $\lambda\in M^\vee=\operatorname{Hom}_R(M,R)$ and $m\in M$, the tensor $\lambda\otimes m$ defines the operator $D_{\lambda,m}:x\mapsto\lambda(x)m$. This is `dualTensorHom`. In a finite basis $(b_i)$ with dual basis $(b^i)$, the tensors $b^j\otimes b_i$ map to the matrix units in row $i$, column $j$. Thus $\operatorname{tr}D_{\lambda,m}=\lambda(m)$ by linearity, since the trace and evaluation both have value $\delta_{ij}$ on those tensors. This is `trace_eq_contract_of_basis`, with `contractLeft` the evaluation map. Every $F$ is the sum $\sum_i D_{b^i,Fb_i}$, by the basis expansion of a vector. The same argument applies to $N$, and the tensor product has the basis of pairwise tensors of the two bases.
+
+For the generating operators $D_{\lambda,m}$ and $D_{\mu,n}$ on $M,N$, their tensor sends
+$$
+ x\otimes y\longmapsto \lambda(x)\mu(y)(m\otimes n).
+$$
+The functional $\lambda\otimes\mu$ on $M\otimes_R N$ here is the one that takes $x\otimes y$ to $\lambda(x)\mu(y)$. Consequently the tensor operator has trace $\lambda(m)\mu(n)$ by contraction. Bilinearity and the spanning sums give the formula for all $F,H$. In `Trace.lean:229–238`, `trace_tensorProduct` pulls back both bilinear maps along the two surjective `dualTensorHom` maps and checks the pure tensors. `map_dualTensorHom` gives the displayed operator and `dualDistrib_apply` gives the indicated functional. The pointwise `trace_tensorProduct'` evaluates that bilinear identity at $F,H$. $\square$
+
+For representations $\rho,\sigma$ on finite-dimensional $V,W$, the Hom action sends $D$ to $\sigma(g)D\rho(g^{-1})$. Under $V^\vee\otimes W\to\operatorname{Hom}_K(V,W)$ it sends $\lambda\otimes w$ to $(\lambda\circ\rho(g^{-1}))\otimes\sigma(g)w$, as one sees by applying the transformed operator to a vector. The trace of the dual operator is the trace of the original operator by transposition in dual bases. Thus the tensor lemma gives the Hom character $\chi_\rho(g^{-1})\chi_\sigma(g)$, with the inverse on the **source** representation. This is the use of `char_tensor` and `char_dual` in `char_linHom`. When the finite group order is invertible in $K$, the invariant-averaging identity used in §13.4.9.7 turns this Hom character into the finite sum for the dimension of the intertwiners.
+
+#### The same right-multiplication image in the consumer
+
+[Lean, read] Fix the original characteristic-zero $K$, finite group $G$, and one $\chi$, $P$ and $\psi$ satisfying the two premises of §13.4.9.7. Keep the element $f$ made from the original convolution coefficients
+$$
+ c(y)=\frac{\chi(1)}{|G||P|}\sum_{h\in P}\psi(h)^{-1}\chi(hy^{-1}).
+$$
+The inherited coefficient computation supplies $f^2=f$ and $\operatorname{tr}_{K[G]}(L_tR_f)=\chi(t)$ for every $t$. Let $W=\operatorname{im}R_f=K[G]f$. For each $t$ and each $x\in K[G]$,
+$$
+ (L_tR_f)x=[t](xf)=([t]x)f\in W.
+$$
+This proves the all-vectors premise on the same $W$ for every $t$. The induced endomorphism on $K[G]/W$ is zero. If $w=xf$ belongs to $W$, then $R_fw=(xf)f=xf=w$, so $(L_tR_f)|_W=L_t|_W$. The left action preserves $W$ by the same multiplication formula. This is the precise input to `isChar_trace_mul_idempotent` at lines 14–26. The identity that results is
+$$
+ \operatorname{tr}_{W}(L_t|_W)=\operatorname{tr}_{K[G]}(L_tR_f)=\chi(t).
+$$
+Now choose the coordinate map $b:W\to K^{\operatorname{Fin}(n)}$ from a basis, with $n=\dim_K W$. It is one map for all $t$. The representation supplied by the proof has $\tau(t)=b(L_t|_W)b^{-1}$ for every $t$. The inherited trace transport by `trace_conj'` gives $\operatorname{tr}\tau(t)=\chi(t)$. In particular, at $t=1$, the trace of the identity gives $n=\chi(1)$ in $K$.
+
+The consumer of this trace equality is the **self**-intertwiner calculation at `ExistsRepRealisingCharOfMultiplicityOne.lean:267–274`. Write $\iota:K\hookrightarrow\overline K$. Apply the character-pairing theorem to the **same** coordinate representation in both slots, using the Hom character above. It gives
+$$
+ \bigl(\dim_K\operatorname{Intertw}_G(\tau,\tau)\bigr)_{\overline K}
+ =\frac{1}{|G|}\sum_{t\in G}
+    \iota(\chi(t))\,\iota(\chi(t^{-1}))
+ =1.
+$$
+The last equality is the inherited self-pairing of the absolute witness. Injectivity of the natural-number cast gives dimension one over $K$. Conjugation by $b$ identifies these intertwiners with the self-intertwiners of $W$ over $K$. The span of the identity and the existing surjectivity proof then give the action used at `ExistsGoodSet.lean:27–40`.
+
+| Step | Quantifiers and objects in the call |
+|---|---|
+| Image trace | For the already fixed $f$ and $W=\operatorname{im}R_f$, for **every** $t\in G$ and **every** $x\in K[G]$, $(L_tR_f)x\in W$. `IsCharTraceMulIdempotent.lean:19–26` uses this before identifying the restriction on each $w\in W$. |
+| Coordinates | There is one $n$ and one $\tau$ for this $\chi,P,\psi$, with trace $\chi(t)$ for **every** $t$. The trace identity is used as a function equality in **both** slots of `pair_character_eq_finrank`. `ExistsRepRealisingCharOfMultiplicityOne.lean:251–274`. |
+| Original family | For **each** $s\in X$, line 29 of `ExistsGoodSet.lean` supplies the absolute witness and the weighted sum for $s$ on the **fixed** pair $(P_0.H,P_0.\mathrm{chi})$. The family uses the resulting $\tau_s$ with its trace and surjective action. The rank-one assertion at lines 44–48 concerns the level operator on each realized space, while the self-intertwiner result concerns endomorphisms commuting with the full $G$-action. |
+
+#### Hypotheses and sources
+
+**Image containment.** [Expository] If one retains only $T(U)\subseteq U$, the quotient may contribute a nonzero trace. Use $T=A$ on the plane of the first example, with the same line $U$. Then $\bar T[v]=5[v]$, so $\operatorname{tr}_U T_U=3$ and $\operatorname{tr}_V T=8$. Equality of the two traces under mere stability is equivalent to the quotient having trace zero.
+
+**Finite dimension.** [Expository] Take $V=\bigoplus_{j\ge0}\mathbb Q e_j$, $U=\mathbb Q e_0$, and $T(x)=x_0 e_0$. All vectors map into $U$, and the quotient map induced by $T$ is zero. The restriction has trace $1$. There is no finite basis of $V$. With the totalized definition in `Trace.lean:75–76`, the ambient value is $0$, so the statement with that definition fails if ambient finiteness is deleted. The finite-rank trace convention that would give this operator trace $1$ is a different definition.
+
+**Reading scope.** The classical tensor-basis calculation is in Jean-Pierre Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §2.1, Proposition 2(ii), printed p. 11. The exact-sequence rule in §18.1(iii), printed p. 148, concerns Brauer characters. The ordinary linear trace decomposition used here is the argument above. [Serre's text](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
+
+The local reading covers the restricted-trace production, the direct Smith-coordinate comparisons, the short-exact trace calculation and the tensor contraction used by the Hom character. The existence construction for Smith bases, the earlier averaging, coordinate conjugation, Maschke and density retain their named roles. The new reading is author-level local R3 [Lean, read] at the registered declarations. A same-source initial review, different-source adjudication and fresh Lean replay of this section are [Open]. [Declaration ledger](../sources/SOURCES.md#chapter-13-trace-on-the-image)
 
 ### 13.4.10 From a norm-one virtual character to a positive irreducible character
 
@@ -3473,7 +3602,7 @@ Paths start at the extracted Lean project root. Joined archive SHA-256 `9631b4f0
 | R3 | Invariant range and quotient trace | `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/ExistsCharacterQuotientOfInjectiveIntertwining.lean:8–22` and `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/ExistsCharacterQuotientOfInjectiveIntertwiningStatement.lean:6–7` |
 | R3 | Coordinate action, trace and subspace transport | `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/IsCharacterOverSubfieldOfRepresentation.lean:10–48,51–67` and `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/IsCharacterOverSubfieldOfRepresentationStatement.lean:6–7` |
 | Already read in §13.4.10 | Difference and induction consumers, finite support and norm handoff | `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/MemVirtualCharactersIffSubCharacters.lean:7–24`, `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/IsCharacterOverSubfieldInductionIrreducible.lean:32–50`, `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/VirtualCharacterIrreducibleExpansionNormSq.lean:14–46,67–76` and `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/IrreducibleOfVirtualCharacterNormOne.lean:57–65` |
-| R2 / [Lean] | Short exact trace production `GlobalTheory.trace_eq_add_of_shortExact` through its interface | `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/LinearMapShortExactCommuteStatement.lean:5–6` |
+| [Lean, read] in [§13.4.9.9](#13499-why-the-full-space-trace-equals-the-trace-on-the-image) | Short exact trace production `GlobalTheory.trace_eq_add_of_shortExact` and its forwarding declaration | `src/Development/AbelianVarietyTheory/Proofs/CharacterTheory/LinearMapShortExactCommute.lean:5–47` and `LinearMapShortExactCommuteStatement.lean:5–6` |
 | [Lean], Mathlib interfaces | `trace_conj'`, `trace_prodMap'`, `Submodule.finrank_map_subtype_eq`, `Submodule.eq_top_of_finrank_eq`. Deeper Schur inputs `Representation.char_orthonormal`, `card_inv_mul_sum_char_mul_char_eq_finrank` and `finrank_intertwiningMap_self` | Mathlib pin `0df444a360eaa60ab8c11dca51a86af692955474`. For the last three interfaces see `Mathlib/RepresentationTheory/Character.lean:115,134` and `Mathlib/RepresentationTheory/Irreducible.lean:81`. |
 
 ---

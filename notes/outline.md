@@ -975,6 +975,8 @@ Chapter 16, [§16.6.8](../chapters/16-open-problems-and-what-remains.md#1668-sam
 
 **Chapter 13, [§13.4.9.8](../chapters/13-greens-theorem-and-the-literature-layer.md#13498-from-a-surjective-action-to-the-same-goodfamily).** The original surjective actions give irreducibility by a rank-one map and scalar self-intertwiners by the center of the full endomorphism algebra. Comparing the inverse-twist sums on each original space transfers the base-level rank and completes the same family for the row-side package.
 
+**Chapter 13, [§13.4.9.9](../chapters/13-greens-theorem-and-the-literature-layer.md#13499-why-the-full-space-trace-equals-the-trace-on-the-image).** Restrict an operator with image in a fixed subspace, identify the zero quotient action, and compare Smith coordinates in the pinned PID proof. A tensor contraction calculation gives the Hom character on the same coordinate image. An oblique projection and a nonsplit modular representation exhibit the two diagonal blocks.
+
 **Chapter 11, [§11.4.9.2](../chapters/11-the-window-bound-vwin.md#11492-from-square-zero-deformations-to-unique-derivations).** Reads the square-zero derivation suppliers of the model lower bound, gives finite-ring examples of both sign actions, and corrects the weight-zero ring and `M1` check in §11.4.9.1 Example 3.
 
 **Chapter 11, [§11.4.9.3](../chapters/11-the-window-bound-vwin.md#11493-how-finite-cohomology-supplies-a-graded-deformation-model).** Finite degree-one cohomology gives open-subgroup finiteness on the killed-inertia quotient. Weighted presentations give the normalized ring its graded cover, counted equations, chart, and derivation fields under the named arithmetic inputs.

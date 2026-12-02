@@ -3070,6 +3070,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib contributors, Serre and Axler.** The pinned utility proofs supply the group-algebra action, dual separation and endomorphism center. The cited printed pages give the classical complex Schur and isotypic results and the dual-coordinate formula. [Declaration ledger](sources/SOURCES.md#chapter-13-good-family-conversion)
 - **This book.** Hongmin Li with OpenAI Codex assistance gives the rank-one and matrix-unit arguments, compares the two exact level operators, and works a shared cubic twist on a two-dimensional and a one-dimensional representation with a deletion control. Prior same-source reviews retain their recorded scopes. [§13.4.9.8](chapters/13-greens-theorem-and-the-literature-layer.md#13498-from-a-surjective-action-to-the-same-goodfamily)
 
+### Chapter 13, §13.4.9.9 — Why the full-space trace equals the trace on the image
+
+- **Levent Alpöge with Claude.** A2 supplies the short-exact trace producer, the character of the commuting projector's image, and its consumer on the original regular representation. [Declaration ledger](sources/SOURCES.md#chapter-13-trace-on-the-image)
+- **Mathlib contributors and Jean-Pierre Serre.** Oliver Nash's PID trace file uses the Smith bases in Anne Baanen's file. The trace and contraction files supply the rectangular and tensor identities, and the character file uses the Hom action. Serre gives the classical tensor character calculation. [Declaration ledger](sources/SOURCES.md#chapter-13-trace-on-the-image)
+- **This book.** Hongmin Li with OpenAI Codex assistance explains both trace arguments and the all-vectors premise, works the oblique and nonsplit examples, and follows the exact coordinate image into the self-intertwiner dimension. [§13.4.9.9](chapters/13-greens-theorem-and-the-literature-layer.md#13499-why-the-full-space-trace-equals-the-trace-on-the-image)
+
 ### Chapter 18 §18.3.31, continuous-to-categorical cochain comparison (`GcohCmp`)
 
 - **Jürgen Neukirch, Alexander Schmidt and Kay Wingberg; J. S. Milne.** Classical formulation of continuous inhomogeneous group cochains, low-degree crossed homomorphisms and factor sets, and the equivalence of continuity and local constancy into discrete $G$-modules (*Cohomology of Number Fields*, 2nd ed., v2.3, Ch. I §2, pp. 12–18, 21; *Arithmetic Duality Theorems*, 2nd ed., Ch. I, pp. 1–2). [Paper]
