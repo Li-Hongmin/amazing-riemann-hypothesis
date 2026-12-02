@@ -3002,6 +3002,11 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude.** A2 consumes the localized étale factorization through Mathlib's fiber projector. [A2 call and scope](sources/SOURCES.md#chapter-12-finiteness-of-the-universal-monic-factorization-ring)
 - **Open book.** Hongmin Li with Codex gives the textbook coefficient transport, bounded generating sets, explicit fibers and hypothesis checks. The fixed-source reading is author-level local R3. The cubic example's column order is corrected using the existing same-source preliminary review. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#why-the-universal-monic-factorization-ring-is-finite)
 
+### Chapter 12 §12.4.4, localization fractions and the extension map
+
+- **Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston and Anne Baanen** are credited on the pinned Mathlib ring-localization files. The Stacks Project supplies the classical localization construction and universal property. Andrew Yang's factorization construction and the Alpöge–Claude A2 application retain their original credits. [Fixed declarations and print references](sources/SOURCES.md#chapter-12-localization-fractions-and-the-extension-map)
+- **Hongmin Li with OpenAI Codex** give the representative proof, comparison with any localization model, two complete zero-divisor calculations, and the evaluation of the original coprime extension on the inverse resultant. The source reading is author-level. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#how-localization-fractions-determine-the-extension-map)
+
 ### Chapter 12 §12.4.4, universal coprime factorization and residue points
 
 - **Levent Alpöge with Claude.** A2 uses the residue-preserving étale isolation and specializes its projector to the Henselian base. [Source register](sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)

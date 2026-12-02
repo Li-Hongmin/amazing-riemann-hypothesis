@@ -4586,7 +4586,106 @@ For a field $K$, the $K$-algebra $K[x_1,x_2,\ldots]/(x_ix_j\mid i,j\ge 1)$ is in
 
 In the fixed code, <code>Module.Finite</code> consumes the finite map at the very tensor product defining $A_p$. In the separate residue-point application, <code>Etale/QuasiFinite.lean</code> uses $p=X\operatorname{minpoly}_R(s)$ for its chosen integral separator $s$ and the ordered residue pair $(X^{r+1},b)$ with $b(0)\ne0$. It uses the lifted pair $a',b'$ of this same $p$ over $A_p[1/\Delta]$, whose reductions at the specified point give $(X^{r+1},b)$. From $ca'+db'=1$ it builds the projector by evaluating $ca'$ at $1\otimes s$. A2 uses the inverse composite of the two residue-field identifications to obtain a Henselian lift $\sigma:R'\to R$, where $R'$ is the further localized étale base from fiber isolation. It sends the same projector to the original finite algebra by $a\otimes t\mapsto\sigma(a)t$. This downstream argument uses the étale wrapper and the earlier fiber-isolation proof. The direct finite-module consumer is the instance on $A_p$. [Fixed declarations and reading scope](../sources/SOURCES.md#chapter-12-finiteness-of-the-universal-monic-factorization-ring)
 
+#### How localization fractions determine the extension map
+
+**Motivation.** The universal coprime factorization ring is formed by inverting one Jacobian. Evaluation first gives a map on the coefficient ring of the two factors. To obtain a point on the localized ring, we must extend that very map, with a forced value for the inverse of the Jacobian. The coefficient ring can have zero divisors, so clearing denominators in the original ring requires a witness of annihilation. The same issue occurs when the base ring maps into a prime localization. [Coprime factorization](#the-universal-coprime-factorization-ring-and-its-residue-points) · [The prime-localization product](18-auditing-the-published-layer-case-studies.md#18339-when-every-tuple-of-local-elements-comes-from-the-ring)
+
+**Example 1. Inverting $3$ modulo $12$ [Expository].** The powers of $3$ in $R=\mathbb Z/12\mathbb Z$ are $1,3,9$, with positive exponents alternating between $3$ and $9$. For $s,t$ in this set the pairs $(a,s)$ and $(b,t)$ represent the same fraction exactly when $4$ divides $at-bs$. Indeed, if a power of $3$ annihilates the cross difference modulo $12$, reduce modulo $4$ and cancel the odd power of $3$. Conversely, if $4$ divides the difference, the multiplier $3$ annihilates it modulo $12$.
+
+Reduction modulo $4$ sends $1,3,9$ to units whose inverses are $1,3,1$. The map $a/s\mapsto \bar a\bar s^{-1}$ has the following values. The row is the residue of the numerator modulo $4$.
+
+| $a\bmod 4$ | $a/1$ | $a/3$ | $a/9$ |
+|---|---|---|---|
+| $0$ | $0$ | $0$ | $0$ |
+| $1$ | $1$ | $3$ | $1$ |
+| $2$ | $2$ | $2$ | $2$ |
+| $3$ | $3$ | $1$ | $3$ |
+
+The equality test makes this a bijection with inverse $\bar j\mapsto j/1$. The sum and product of fractions reduce to the sum and product in $\mathbb Z/4\mathbb Z$ because $\bar s,\bar t$ are units. For example, $1/3+1/9=0/3=0/1$ and $(1/3)(1/9)=1/3$, where $27=3$ in $R$. The base map is reduction modulo $4$, with kernel $\{0,4,8\}$ and image all four classes. The inverse of $3/1$ is $1/3=3/1$. For every unital $f:R\to B$ with $f(3)$ a unit, $3\cdot4=0$ implies $f(4)=0$. Thus the extension sends the four displayed classes to $0,1_B,2\cdot1_B,3\cdot1_B$, respectively, and sends $a/3^n$ to $f(a)f(3)^{-n}$. Its image consists exactly of those four listed values, counted with any coincidences in $B$.
+
+**Example 2. Inverting $2$ modulo $6$ [Expository].** In $R=\mathbb Z/6\mathbb Z$, the powers of $2$ are $1,2,4$, with positive exponents alternating between $2$ and $4$. Equality of fractions is equivalent to $3$ dividing $at-bs$. Reduction modulo $3$ proves necessity since every power of $2$ is a unit there. For sufficiency use the multiplier $2$. The inverses of the three denominator residues modulo $3$ are $1,2,1$.
+
+| $a\bmod 3$ | $a/1$ | $a/2$ | $a/4$ |
+|---|---|---|---|
+| $0$ | $0$ | $0$ | $0$ |
+| $1$ | $1$ | $2$ | $1$ |
+| $2$ | $2$ | $1$ | $2$ |
+
+The map to $\mathbb Z/3\mathbb Z$ is $a/s\mapsto\bar a\bar s^{-1}$, with inverse $\bar j\mapsto j/1$. In this comparison the fraction operations are the ordinary operations modulo $3$. For example $1/2+1/4=0/2=0/1$ and $(1/2)(1/4)=1/2$, using $8=2$ in $R$. The base map has kernel $\{0,3\}$ and image all three classes. The inverse of $2/1$ is $1/2=2/1$. In every unital target where $f(2)$ is a unit, $2\cdot3=0$ gives $f(3)=0$. The extension has image $\{0,1_B,2\cdot1_B\}$, sends $\bar j$ to $j\cdot1_B$, and has value $f(a)f(2)^{-n}$ on $a/2^n$.
+
+**Definition.** Let $R$ be any commutative ring with identity, including the zero ring, and let $S\subseteq R$ contain $1$ and be closed under multiplication. On $R\times S$ put
+$$
+(a,s)\sim(b,t)\quad\Longleftrightarrow\quad
+\exists u\in S,\quad u(at-bs)=0.
+$$
+Write $a/s$ for the class of $(a,s)$, $Q$ for the quotient and $\iota(a)=a/1$. We use unital ring homomorphisms throughout.
+
+**Lemma A (the fraction ring).** The relation is an equivalence. The following operations make $Q=S^{-1}R$ a commutative ring with identity:
+$$
+\frac a s+\frac b t=\frac{at+bs}{st},\qquad
+\frac a s\,\frac b t=\frac{ab}{st},\qquad
+-\frac a s=\frac{-a}{s},\qquad 0_Q=\frac 0 1,\quad 1_Q=\frac 1 1.
+$$
+The map $\iota$ is unital, and $\iota(s)$ is a unit with inverse $1/s$ for each $s\in S$.
+
+**Proof.** Reflexivity uses $u=1$. Symmetry uses the same witness on the negative cross difference. If $u(at-bs)=v(bw-ct)=0$, where $u,v\in S$, then
+$$
+t(aw-cs)=w(at-bs)+s(bw-ct).
+$$
+Multiplication by $uv$ kills the right side, so $uvt\in S$ witnesses $(a,s)\sim(c,w)$.
+
+For the operations, suppose $u(as'-a's)=0$ and $v(bt'-b't)=0$. The cross difference for the two proposed sums is
+$$
+tt'(as'-a's)+ss'(bt'-b't).
+$$
+For the two proposed products it is
+$$
+bt'(as'-a's)+a's(bt'-b't).
+$$
+In both cases $uv$ annihilates the difference. For negation use $u$ on $-(as'-a's)$. All proposed denominators lie in $S$.
+
+Here are the ring laws on representatives. Commutativity comes from the symmetric formulas. The two three-term sums have representative $(atw+bsw+cst,stw)$ and the two three-term products have representative $(abc,stw)$. The pair $(0,1)$ acts as additive identity and $(1,1)$ as multiplicative identity. Adding $a/s$ and $(-a)/s$ gives $0/s^2$, equivalent to $0/1$ with witness $1$. For distributivity, multiplying $a/s$ by $b/t+c/w$ gives the pair $(a(bw+ct),stw)$. Adding the two products gives $(sa(bw+ct),s^2tw)$, the same class since $(d,r)\sim(dk,rk)$ for every $k\in S$ by witness $1$. Substitution of denominator $1$ shows that $\iota$ preserves addition, multiplication, $0$ and $1$. Finally $(s/1)(1/s)=s/s=1/1$ and $a/s=\iota(a)(1/s)$. $\square$
+
+**Lemma B (kernel and the zero ring).** The kernel of $\iota$ is the $S$-torsion ideal
+$$
+\ker\iota=\{a\in R:\ \exists u\in S,\ ua=0\}.
+$$
+For every $s\in S$, $a/s=0$ exactly when $a$ belongs to that ideal. The ring $Q$ is the zero ring exactly when $0\in S$.
+
+**Proof.** Compare $(a,1)$ with $(0,1)$ to compute the kernel. Comparing $(a,s)$ with $(0,1)$ gives exactly the same cross difference $a$. If $0\in S$, it witnesses equivalence of every pair with $(0,1)$. If $Q$ is the zero ring, comparing $(1,1)$ with $(0,1)$ gives $u\in S$ with $u=0$. In this branch a target admitting a denominator-inverting map is itself the zero ring, since the image of the denominator $0$ is a unit. The unique map from $Q$ to that target is unital. $\square$
+
+**Theorem C (extension and uniqueness).** For every ring $B$ with identity and every unital $f:R\to B$, a unital $F:Q\to B$ with $F\iota=f$ exists exactly when $f(s)\in B^\times$ for every $s\in S$. In that case it is unique. For every $a\in R$, $s\in S$ and $v\in B$ it satisfies
+$$
+F(a/s)=f(a)f(s)^{-1},\qquad F(a/s)=v\ \Longleftrightarrow\ f(a)=f(s)v.
+$$
+
+**Proof.** A unital extension must send $\iota(s)$ to a unit. For existence assume the unit condition. All elements of $f(R)$ commute with one another. If $x$ commutes with a unit $y$, multiplying $xy=yx$ on both sides by $y^{-1}$ shows that $x$ commutes with $y^{-1}$. Applying this twice shows that the inverses of the denominator images commute with each other as well. Thus all the factors in the following computations commute. Applying $f$ to $u(at-bs)=0$ gives $f(u)(f(a)f(t)-f(b)f(s))=0$. Cancel $f(u)$ in $B$, then multiply by $f(s)^{-1}f(t)^{-1}$. Thus the displayed formula for $F$ is independent of representatives. The product of two values is $f(ab)f(st)^{-1}$. Their sum is $(f(a)f(t)+f(b)f(s))f(st)^{-1}=f(at+bs)f(st)^{-1}$. The formula sends $0/1$ to $0$, $1/1$ to $1$, and $a/1$ to $f(a)$. Multiplication by the unit $f(s)$ gives the stated test for a value $v$.
+
+For uniqueness, a proposed $G$ with $G\iota=f$ must send $1/s$ to the inverse of $f(s)$, since $(1/s)\iota(s)=1$. Applying $G$ to $a/s=\iota(a)(1/s)$ forces its value on every fraction. In particular restriction along $\iota$ is injective on unital maps into any such $B$. $\square$
+
+**Comparison with every localization model.** Let $j:R\to L$ make the commutative ring $L$ an $R$-algebra. The three conditions of <code>IsLocalization</code> are that $j(s)$ is a unit for each $s\in S$, that for every $z\in L$ some $a\in R,s\in S$ satisfy $zj(s)=j(a)$, and that $j(a)=j(b)$ implies $ua=ub$ for some $u\in S$. The quotient satisfies them by Lemmas A–B and the equality test on $(a,1),(b,1)$.
+
+Theorem C gives $\theta:Q\to L$ with $\theta(a/s)=j(a)j(s)^{-1}$. The second condition gives surjectivity. Equality of the images of $a/s$ and $b/t$ implies $j(at)=j(bs)$ after multiplication by the two units. The third condition then gives $u(at-bs)=0$, so $\theta$ is injective. Conversely this relation gives equality in $L$ by cancelling $j(u)$ and the two denominators. Hence $\theta$ is a unital $R$-algebra isomorphism. The inverse sends $z$ to $a/s$ using any solution of $zj(s)=j(a)$. This prescription is independent of the solution by injectivity. For any $f$ as in Theorem C the extension on $L$ is $F\theta^{-1}$ and evaluates on that $z$ to $f(a)f(s)^{-1}$. Thus the quotient comparison identifies the actual maps across every model.
+
+For a map $g:R\to P$ and multiplicative $T\subseteq P$ with $g(S)\subseteq T$, compose $g$ with the structure map $P\to T^{-1}P$. Every denominator becomes a unit, so its lift sends $a/s$ to $g(a)/g(s)$ and is uniquely determined by that composite. For instance the reduction $\mathbb Z/12\mathbb Z\to\mathbb Z/6\mathbb Z$ sends powers of $3$ to powers of $3$. Localizing at those powers gives a map $\mathbb Z/4\mathbb Z\to\mathbb Z/2\mathbb Z$: modulo $6$ the powers of $3$ are $1,3$, multiplication by $3$ kills the even residues, and both denominators reduce to $1$ modulo $2$. The fraction law gives $1/3\mapsto1/3$, which in the two identified rings is $3\mapsto1$. [Fixed class and fraction equality](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/Defs.lean#L98-L166) · [Fraction and map laws](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/Defs.lean#L598-L627)
+
+**Away from one element and algebra maps.** For $d\in R$ take $S=\{d^n:n\ge0\}$. The resulting model is $R[1/d]$, where equality $a/d^m=b/d^n$ requires some $k\ge0$ with $d^k(ad^n-bd^m)=0$. Since $d=d^1$ and every power of a unit is a unit, the exact extension condition is that $f(d)$ be a unit. The extension takes $a/d^n$ to $f(a)f(d)^{-n}$ and its value at $1/d$ is the actual inverse of $f(d)$. The kernel consists of the elements killed by some power of $d$. The zero ring case occurs precisely when $d$ is nilpotent. In particular it includes $d=0$.
+
+Let $A$ be a commutative ring, with $R$ and $B$ commutative $A$-algebras and with the $A$-structure on $L$ induced by the tower $A\to R\to L$. If $f:R\to B$ is an $A$-algebra map, then the extended $F$ satisfies $F(j(\alpha_R(c)))=f(\alpha_R(c))=\alpha_B(c)$ for each $c\in A$. This is the algebra-map condition. Any two $A$-algebra maps out of $L$ with the same restriction along $j$ have the same underlying ring homomorphism by Theorem C, hence are equal. The restriction here is along $R\to L$, so it compares their values on every element of the unlocalized algebra. [Away lift](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/Away/Basic.lean#L142-L180) · [Algebra extensionality](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/Basic.lean#L671-L690)
+
+**Two tests of the hypotheses [Expository].** First retain $R=\mathbb Z/12\mathbb Z$ and $S=\{1,3,9\}$ and use the bare equality $at=bs$ as a proposed relation. Both $(0,1)$ and $(4,1)$ have cross difference zero against $(0,3)$, since $3\cdot4=0$. The two pairs with denominator $1$ have cross difference $-4\neq0$, so the bare relation fails transitivity. In the true quotient all three are equal. In particular $4/1=0/1$ has witness $3$. The reduction $\mathbb Z/12\mathbb Z\to\mathbb Z/4\mathbb Z$ inverts every denominator in this test. Second retain the true quotient for $R=\mathbb Z/6\mathbb Z$ and the powers of $2$, but take $f$ to be the unital identity on $R$. Its denominator image $2$ has no inverse since every product with $2$ has even residue. An extension would give $2F(1/2)=1$ in $\mathbb Z/6\mathbb Z$, which is impossible. Here $0$ is outside the denominator set and the source localization is the nonzero ring $\mathbb Z/3\mathbb Z$.
+
+**The pinned production [Lean, read].** <code>IsLocalization.toLocalizationMap</code> packages the underlying multiplicative map. Its <code>sec</code> chooses a pair satisfying the denominator equation. <code>Submonoid.LocalizationMap.lift</code> evaluates that pair using the inverse unit, and <code>lift_spec</code> is the equation after multiplying by the chosen denominator. <code>lift₀</code> adds preservation of zero to the multiplicative lift. Mathlib's <code>IsLocalization.lift</code> adds the additive proof by clearing unit denominators and carrying the resulting equation back through <code>eq_of_eq</code>. The proof of <code>IsLocalization.lift_unique</code> applies the multiplicative uniqueness result to the same section equation. The fraction map <code>IsLocalization.map_mk'</code> uses the multiplicative fraction map for the specified target localization. For algebra maps <code>IsLocalization.algHom_ext</code> reduces equality to ring-homomorphism extensionality and then to cancellation of one fraction denominator. The pinned declarations allow the indicated semiring hypotheses. The textbook construction uses subtraction in commutative rings. [Multiplicative lift and specification](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/MonoidLocalization/Maps.lean#L80-L145) · [Preservation of zero](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/MonoidLocalization/MonoidWithZero.lean#L91-L105) · [Ring lift and uniqueness](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/Defs.lean#L467-L567)
+
+**The same map in the coprime factorization.** Write $C$ for the ordinary universal factorization ring in the coprime construction, $J$ for its presentation's Jacobian, and $r$ for the resultant of its two universal factors. There the existing identity is $J=\varepsilon r$ with $\varepsilon=(-1)^n$ and $\varepsilon^2=1$. For an ordered coprime pair over a target $B$, the ordinary factorization equivalence gives its specific coefficient map $f:C\to B$. The established resultant criterion supplies that $f(r)$ is a unit. The fixed <code>homEquiv.invFun</code> applies <code>IsLocalization.Away.liftAlgHom</code> to this $f$ and this $J$. The extension sends $a/J^m$ to $f(a)f(J)^{-m}$. In particular $1/J$ goes to $f(J)^{-1}$, and the inverse of the image of $r$ is represented by $\varepsilon/J$. Its image is $f(\varepsilon)f(J)^{-1}=f(r)^{-1}$. Thus the fraction formula recovers the same inverse-resultant value for the actual map, including the sign in the source denominator. The fixed <code>left_inv</code> uses <code>IsLocalization.algHom_ext</code> after comparing restrictions to $C$, so equality holds on the entire localized ring.
+
+For the specified ordered pair in the residue field $\kappa(P)$, the existing construction uses exactly this extension as $\varphi$ and takes $Q=\ker\varphi$. The wrapper passes the same factors and residue map to the quasi-finite fiber argument, whose idempotent feeds the A2 lifting consumer. In lying over, the existing localization square lifts the algebra map between the two quotient rings, with the image of the prime complement as target denominators. In Chapter 18, the ring map from the localization at a maximal ideal $M$ to the one at a prime $I\subseteq M$ is the lift along $R\setminus M\subseteq R\setminus I$. Both arrows have the fraction values just proved. [Coprime construction and its calls](../sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring) · [Lying-over localization square](#how-an-integral-map-lifts-a-prescribed-prime) · [Chapter 18 consumer](18-auditing-the-published-layer-case-studies.md#18339-when-every-tuple-of-local-elements-comes-from-the-ring)
+
+**Remarks on sources and scope.** The Stacks Project gives the fraction relation and ring operations in *Commutative Algebra*, §9, printed pp. 14–15, the universal property in Proposition 9.3 and the zero-ring criterion in Lemma 9.4, both on p. 15 of version <code>ed88ff78</code>, compiled 14 July 2026. The representative identities, model comparison, hand calculations and hypothesis tests above are the book's exposition. The pinned production has author-level local R3 [Lean, read]. Independent review of this section, kernel replay and compiled <code>Main</code> reachability remain [Open]. [Stacks §9](https://stacks.math.columbia.edu/tag/00CM) · [Declaration map](../sources/SOURCES.md#chapter-12-localization-fractions-and-the-extension-map)
+
 #### The universal coprime factorization ring and its residue points
+
+The [fraction construction](#how-localization-fractions-determine-the-extension-map) explains the general localization used here, including the unique extension of the same coefficient map after the Jacobian becomes a unit.
 
 **Motivation.** A monic polynomial over a ring $R$ may have two specified coprime monic factors after passage to the residue field at a prime $P$. The preceding [finiteness theorem](#why-the-universal-monic-factorization-ring-is-finite) concerns the ring of all ordered monic factorizations. To use the decomposition in a polynomial quotient over the base, we need actual polynomials whose product is the image of the original polynomial. We also need a point at which these particular factors give back the specified pair. In [idempotent lifting](#lifting-idempotents-in-finite-algebras), this point keeps the base residue field fixed while the factors give a Bézout projector. That projection is used in the simple-root construction behind [Henselian norms of fixed units](#lifting-fixed-units-as-norms-in-henselian-rings). [Pinned declarations](../sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)
 
