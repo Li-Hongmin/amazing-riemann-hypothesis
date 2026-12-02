@@ -53,6 +53,7 @@
 <!-- Chapter 11 includes §11.4.9.3 (#11493-how-finite-cohomology-supplies-a-graded-deformation-model). -->
 
 <!-- Chapter 11 includes §11.4.9.2 (#11492-from-square-zero-deformations-to-unique-derivations). -->
+<!-- Chapter 11 includes §11.4.9.5 (#11495-how-nine-adjoint-weights-give-the-local-finite-cocycle-dimensions). -->
 
 # Part III. Foundations built inside the archive
 

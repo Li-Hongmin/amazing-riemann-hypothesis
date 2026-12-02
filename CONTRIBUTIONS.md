@@ -2884,3 +2884,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude.** The A2 absolute convergence, open and complementary orbit proofs, flat specialization and consumer. [Declaration ledger](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
 - **Mathlib contributors.** Product and countable-sum integration and fundamental-domain measure theory at the pinned revision. [Library references](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
 - **Hongmin Li with Codex.** The English proof, the two exact worked models and premise deletions, and the declaration-level correspondence at author-level local R3. [§19.6.3](chapters/19-published-layer-case-studies-ii.md#1963-unfolding-the-doubling-basic-identity)
+
+### Chapter 11 §11.4.9.5, nine adjoint weights and finite cocycles
+
+- **Levent Alpöge with Claude.** The A2 coordinate equivalence, the finite-cocycle and boundary decomposition, the rank-one and unramified Frobenius arguments, and the applications to the tangent chart. [Archive declarations](sources/SOURCES.md#chapter-11-nine-adjoint-weights-and-finite-cocycles)
+- **Spencer Bloch and Kazuya Kato.** The classical local finite condition and de Rham dimension identity. [Printed pp. 353 and 355](https://virtualmath1.stanford.edu/~conrad/BSDseminar/refs/BKTamagawa.pdf)
+- **Mathlib contributors.** The pinned finite-product rank and module-topology linear continuity lemmas. [Source ledger](sources/SOURCES.md#chapter-11-nine-adjoint-weights-and-finite-cocycles)
+- **This book.** Hongmin Li with Codex presents the conditional proof, the boundary and quotient columns, the two procyclic hand calculations and the continuity deletion. [Textbook section](chapters/11-the-window-bound-vwin.md#11495-how-nine-adjoint-weights-give-the-local-finite-cocycle-dimensions)
