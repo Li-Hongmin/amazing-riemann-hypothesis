@@ -895,6 +895,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 **Chapter 17, [§17.4.18.3](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174183-why-the-different-and-codifferent-quotients-have-the-same-index).** A scalar chosen at the primes of a finite ideal factorization gives a linear isomorphism of fractional ideal quotients. Worked quadratic examples include a nonprincipal ideal. The different specialization connects the ideal norm and the trace determinant. [Source register](../sources/SOURCES.md#ch17-fractional-ideal-quotient)
 
+**Chapter 17, [§17.4.18.4](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174184-how-one-element-controls-finitely-many-prime-places).** Prove coprimality of powers and the equality of a finite intersection with its product. Construct one lift of a residue tuple, compute the kernels in an integer model and a nonprincipal quadratic model, and identify the exact intersection–product step in the previous scalar choice.
+
 
 Chapter 16, §16.6.6: row conditions, active-row copied lattices, pointwise pairing/scalar/index transport and conditional DivInputs0R assembly; two integer models and deleted-integrality control. [Module](../chapters/16-open-problems-and-what-remains.md#1666-row-conditions-copied-lattices-and-the-divisor-input).
 

@@ -2774,6 +2774,12 @@ Tate supplies the classical local Fourier setting. Bjorn Poonen's notes give the
 - **Levent Alpöge with Claude.** A2 consumes the prime exponents in the Tate thesis files and the absolute different norm in finite ramification. [Archive calls](sources/SOURCES.md#ch17-fractional-ideal-quotient)
 - **Textbook contribution.** Hongmin Li with Codex gives the inverse on representatives, the quadratic quotient maps, and the failure controls. [§17.4.18.3](chapters/17-behrends-sphere-lemma-and-host-geometry.md#174183-why-the-different-and-codifferent-quotients-have-the-same-index)
 
+### Chapter 17, §17.4.18.4 · Coprime ideal powers and finite Chinese remainders
+
+- **Mathlib community.** The ideal operations file credits Kenny Lau and the quotient operations file credits Kenny Lau and Patrick Massot. The pinned production supplies coprime powers, finite ideal products, and the finite quotient-ring equivalence. [Pinned sources](sources/SOURCES.md#ch17-coprime-powers-crt)
+- **Levent Alpöge with Claude.** A2 consumes the absolute different norm in the finite ramification argument. The scalar selection and the different norm comparison are supplied by the pinned Mathlib dependency. [Source chain](sources/SOURCES.md#ch17-coprime-powers-crt)
+- **Classical and textbook contributions.** J. S. Milne gives the classical CRT and generation modulo a subideal. Hongmin Li with Codex explains the representative formula and its connection to the scalar choice, with concrete kernels, indices and failure controls. [§17.4.18.4](chapters/17-behrends-sphere-lemma-and-host-geometry.md#174184-how-one-element-controls-finitely-many-prime-places)
+
 ### Chapter 16: row conditions and copied lattices
 
 Levent Alpöge with Claude supplies the archived row, copied-lattice, norm, Gram, index and fixed-scale constructions. Nielsen v16 §§8–9 motivates the copy question; Tong and DeDeo retain the earlier community provenance without a new kernel claim. Classical dual/Smith/index–determinant background is credited to Lewis and his Conway–Sloane reference. Hongmin Li with OpenAI GPT supplies the conditional assembly theorem, pointwise comparison, two integer models and deleted-integrality control; no new RH or nonvanishing result. [Source windows and hashes](sources/SOURCES.md#chapter-16-row-conditions-and-copied-lattices) · [§16.6.6](chapters/16-open-problems-and-what-remains.md#1666-row-conditions-copied-lattices-and-the-divisor-input)
