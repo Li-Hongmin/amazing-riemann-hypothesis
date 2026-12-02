@@ -3413,3 +3413,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **The Stacks Project contributors and J. S. Milne** supply the classical localization and integral-extension references and the monogenic number-ring calculation, respectively. [Printed references](sources/SOURCES.md#chapter-12-lying-over-for-integral-homomorphisms)
 - **Levent Alpöge with Claude** authored the A2 complex-point argument and the number-field application in Chapter 9. [A2](sources/SOURCES.md#a2) · [Consumer declarations](sources/SOURCES.md#chapter-12-lying-over-for-integral-homomorphisms)
 - **Hongmin Li with OpenAI Codex** explains the original-ideal membership tests and the two commuting squares, gives the Gaussian and nilpotent-ring calculations and premise tests, and traces the selected ideals into the existing consumers. [Chapter 12](chapters/12-galois-representations-and-local-langlands.md#how-an-integral-map-lifts-a-prescribed-prime)
+
+### Chapter 11 formal power series Noetherianity
+
+- **Levent Alpöge with Claude** supplied the A2 complete local algebra construction and its calls on the original weighted presentations. [A2 declarations](sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
+- **Riccardo Brasca, Anthony Fernandes, Marc Robin, Bingyu Xia, Wenrong Zou and the Mathlib community** supplied the pinned prime-ideal proof, Cohen criterion and finite-variable equivalences and induction. **I. S. Cohen** supplied the classical ideal criterion. **John J. Watkins** gives the prime-ideal comparison attributed to Kaplansky that the Mathlib file cites. [Source register](sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
+- **Hongmin Li with OpenAI Codex** supplied the textbook reading, residual calculations, deletion examples and references to the original consumers. [Expository] [§11.4.9.12](chapters/11-the-window-bound-vwin.md#formal-power-series-noetherian)

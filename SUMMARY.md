@@ -91,6 +91,7 @@
 <!-- Chapter 11 includes §11.4.9.9 (#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form). -->
 <!-- Chapter 11 includes §11.4.9.10 (#114910-from-coefficient-limits-to-complete-local-power-series-and-quotients) on adic completeness of finite series and local quotients. -->
 <!-- Chapter 11 includes §11.4.9.11 (#small-extension-artinian-kernel) on Artinian small kernels. -->
+<!-- Chapter 11 includes §11.4.9.12 (#formal-power-series-noetherian) on Noetherianity of finite formal power series rings. -->
 
 # Part III. Foundations built inside the archive
 

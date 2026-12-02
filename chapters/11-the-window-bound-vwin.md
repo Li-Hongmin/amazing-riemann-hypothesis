@@ -61,7 +61,7 @@ because $\frac{\varepsilon}{4} < \frac{4\varepsilon}{5} < \varepsilon$ — closi
 
 ## 11.1 Motivation
 
-**Weighted lifting algebra.** The continuous lift and its form correction are in [§11.4.9.9](#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form). [§11.4.9.11](#small-extension-artinian-kernel) explains why both descending chains in that lift stabilize inside its kernel.
+**Weighted lifting algebra.** The continuous lift and its form correction are in [§11.4.9.9](#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form). [§11.4.9.11](#small-extension-artinian-kernel) explains why both descending chains in that lift stabilize inside its kernel. [§11.4.9.12](#formal-power-series-noetherian) proves the Noetherianity input on the original finite weighted presentation ring.
 
 ### 11.1.1 Why a subexponential bound $\exp(x^\varepsilon / 2)$ suffices to beat prime-window growth
 
@@ -4916,7 +4916,7 @@ Every summand belongs to $I^{a_0}$ because $i\ge a_0$. Precompleteness provides 
 
 In particular if $O$ is Noetherian and $\mathfrak m_O$-adically complete, then every quotient by a proper ideal of $O[[X_s:s\in S]]$ on a finite set $S$ is complete for its own maximal ideal and has residue field canonically $k_O$ via the original structure map.
 
-*Proof.* For part 1 the series ring is local by the constant-coefficient unit criterion, and Noetherian by the finite-variable formal power series theorem (`MvPowerSeries.isNoetherianRing`). Proposition 11.4.9.10c gives completeness. If the image of $a\in O$ in $P$ is a unit, its constant coefficient $\iota_A(a)$ is a unit in $A$, so $a$ is a unit. For any $F\in P$ choose $a\in O$ whose image agrees with the constant coefficient modulo $\mathfrak m_A$. Then $F-\iota_P(a)$ belongs to $\mathfrak m_P$, proving the residue-surjectivity requirement, hence also the specified residue identity. [Lean, read] `CommutativeAlgebra/CoMvps.lean:21–40`.
+*Proof.* For part 1 the series ring is local by the constant-coefficient unit criterion, and Noetherian by the finite-variable formal power series theorem proved in [§11.4.9.12](#formal-power-series-noetherian) (`MvPowerSeries.isNoetherianRing`). Proposition 11.4.9.10c gives completeness. If the image of $a\in O$ in $P$ is a unit, its constant coefficient $\iota_A(a)$ is a unit in $A$, so $a$ is a unit. For any $F\in P$ choose $a\in O$ whose image agrees with the constant coefficient modulo $\mathfrak m_A$. Then $F-\iota_P(a)$ belongs to $\mathfrak m_P$, proving the residue-surjectivity requirement, hence also the specified residue identity. [Lean, read] `CommutativeAlgebra/CoMvps.lean:21–40`.
 
 For part 2 the kernel is proper and contained in $\mathfrak m_A$. The maximal ideals of $B$ correspond to maximal ideals of $A$ containing the kernel, so $B$ is local with maximal ideal $q(\mathfrak m_A)$, with preimage $\mathfrak m_A$. In particular $q$ reflects units. Noetherianity passes to $B$ by the correspondence of ideals. The equality of powers follows from $q(I^n)=q(I)^n$. Thus the inverse image of $\mathfrak m_B^n$ is $\mathfrak m_A^n+\ker q$, and the quotient topology has exactly the indicated maximal ideal powers as a basis. Lemma 11.4.9.10d produces precompleteness. For separation apply the Noetherian local Krull intersection theorem to the finite $B$-module $B$ at $\mathfrak m_B$. This is the `IsHausdorff` instance used in `co_quot`. Since $\iota_B=q\circ\iota_A$, reflection of units descends along the two local maps. If $b=q(u)$, choose $a\in O$ with $u-\iota_A(a)\in\mathfrak m_A$ and apply $q$ to this difference. Thus $b$ and $\iota_B(a)$ have the same residue. The map $B/\mathfrak m_B\to k_O$ sends the class of $q(u)$ to the same element as the class of $u$ in $A/\mathfrak m_A$. For the stated consequence use `IsCO.self`, then take the quotient map of part 2. [Lean, read] `CommutativeAlgebra/CoQuot.lean:27–46`.
 
@@ -5088,6 +5088,132 @@ At $D=\max(N_0,N_1)$ the established equality $p(\mathfrak m^D)=\mathfrak m_{R'}
 
 **Notes on scope and sources.** The local Krull intersection input is the same separation theorem used for the local subgroup argument in Chapter 6 and in the book's Artin–Rees discussion. The Stacks Project, *Commutative Algebra*, 14 July 2026 UTC PDF build, printed p. 123, Lemmas 52.5–6, describes the scalar change and the residue-field case in terms of length. Here the Artinian module argument works over an Artinian ring before specializing to a residue field. Independent review and pinned Lean kernel replay of this reading are [Open]. [Chapter 6 local subgroup proof](06-stepanovs-method-and-multiplicity.md#6413-split-local-groups-and-the-pro-g-transport) · [Artin–Rees and separation](10-congruence-modules-to-sha.md#artin-rees-uniform-truncation) · [Declaration and literature register](../sources/SOURCES.md#chapter-11-small-extension-artinian-kernel)
 
+<a id="formal-power-series-noetherian"></a>
+
+#### 11.4.9.12 Why finite formal power series rings are Noetherian
+
+**Motivation.** A weighted presentation uses a formal power series ring on the given variables. For the complete local algebra property `IsCO`, its Noetherianity is a separate field from its maximal-ideal-adic completeness. Which coefficients give generators for the original ideal? For a prime ideal the constant coefficients suffice, with one possible extra generator, the variable itself. This supplies the Noetherian field used in [§11.4.9.10](#114910-from-coefficient-limits-to-complete-local-power-series-and-quotients).
+
+**Two examples.** Over $\mathbb Z$, the prime $(p,X)$ has constant-coefficient ideal $(p)$ and requires the variable as well as the constant generator $p$. The prime $(p)$ also has constant-coefficient ideal $(p)$, but it is generated by the single lift $p(1-X)$. A series such as $p/(1-X)$ requires a series multiplier for that lift. With dual-number coefficients and two variables we will recover two series multipliers at once. [Expository]
+
+**Definitions.** Let $R$ be a commutative ring with identity. Write $D=R[[X]]$, $[X^j]f=f_j$, $c(f)=f_0$, and $C(a)$ for the constant series with value $a$. A formal series is a sequence of elements of $R$ and multiplication is defined by $[X^j](fg)=\sum_{r+s=j}f_rg_s$. Define the shift $Sf$ by $(Sf)_j=f_{j+1}$. For $n\ge0$, put
+$$
+T_n f=\sum_{k=0}^{n-1}C(f_k)X^k.
+$$
+This is the truncation to degrees strictly below $n$, viewed in $D$ via the polynomial inclusion. In particular $T_0f=0$, and $f=C(c(f))+X Sf$. The constant-coefficient map is a surjective ring homomorphism with section $C$. For an ideal $I\subset D$, write $c(I)$ for its image, which is an ideal: multiplication by any $a\in R$ can be lifted to multiplication by $C(a)$. Parentheses around a set denote the ideal it generates, consisting of finite linear combinations. A ring is Noetherian if every ideal is finitely generated. [Lean, read] Mathlib `PowerSeries/Basic.lean:118–119,143–152,249–251,339–340,429–442`, `PowerSeries/Trunc.lean:51–81` and `Noetherian/Defs.lean:194–207`, all under `Mathlib/RingTheory/`. [Fixed sources](../sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
+
+**Lemma 11.4.9.12a (the branch containing $X$).** If $X\in I$ and $c(I)=(S)$ for a subset $S\subset R$, then
+$$
+I=(\{X\}\cup C(S)).
+$$
+
+*Proof.* For $f\in I$, $C(c(f))=f-X Sf$ belongs to $I$. Thus each $s\in S$, being a constant coefficient of some member of $I$, has $C(s)\in I$. Conversely, write $c(f)$ as a finite $R$-linear combination of elements of $S$. Apply $C$ to that combination and add $X Sf$. This gives the stated generators for $f$. The result holds for every ideal containing $X$, with an arbitrary generating set $S$. [Lean, read] `PowerSeries.map_constantCoeff_le_self_of_X_mem` and `PowerSeries.eq_span_insert_X_of_X_mem_of_span_eq`, `PowerSeries/Ideal.lean:60–74`.
+
+**Lemma 11.4.9.12b (the branch avoiding $X$).** Let $P$ be prime in $D$ and $X\notin P$. If $J\subseteq P$ is finitely generated and $c(P)\subseteq c(J)$, then $P=J$.
+
+*Proof.* Choose generators $F_1,\ldots,F_m$ of $J$. The image $c(J)$ is generated by $c(F_1),\ldots,c(F_m)$, by applying $c$ to finite combinations and lifting their scalar coefficients through $C$. Hence for each $G\in P$ choose $t_i(G)\in R$ such that
+$$
+c(G)=\sum_{i=1}^m t_i(G)c(F_i).
+$$
+Extend these choices to all $G\in D$ by setting $t_i(G)=0$ outside $P$. For $g\in P$ define $G_0=g$ and recursively specify every coefficient of $G_{n+1}$ by
+$$
+[X^j]G_{n+1}=[X^{j+1}]G_n-\sum_{i=1}^m t_i(G_n)[X^{j+1}]F_i
+\qquad(j,n\ge0).
+$$
+When $G_n\in P$, the combination cancels its constant coefficient. By the shift identity,
+$$
+G_n-\sum_{i=1}^m C(t_i(G_n))F_i=XG_{n+1}. \tag{1}
+$$
+The left side lies in $P$. Primality and $X\notin P$ put $G_{n+1}$ in $P$, proving membership and (1) at every stage.
+
+Define $H_i$ by $[X^n]H_i=t_i(G_n)$ for all $n\ge0$. Then for every $n\ge0$,
+$$
+g-\sum_{i=1}^m (T_n H_i)F_i=X^nG_n. \tag{2}
+$$
+For $n=0$ this is $g=G_0$. Since $T_{n+1}H_i=T_nH_i+C(t_i(G_n))X^n$, subtracting the extra terms in (2) gives
+$$
+g-\sum_{i=1}^m (T_{n+1}H_i)F_i
+=X^n\left(G_n-\sum_{i=1}^m C(t_i(G_n))F_i\right)
+=X^{n+1}G_{n+1}.
+$$
+For each $d\ge0$ take $n=d+1$. Equation (2) gives
+$$
+T_{d+1}\left(g-\sum_{i=1}^m(T_{d+1}H_i)F_i\right)=0,\qquad
+[X^d]g=\sum_{i=1}^m\sum_{k=0}^d t_i(G_k)[X^{d-k}]F_i
+=[X^d]\sum_{i=1}^m H_iF_i.
+$$
+The middle equality uses the finite coefficient convolution and $k<d+1$. Thus $g=\sum_i H_iF_i$, a finite sum of products in $D$, and $g\in J$. The $H_i$ were defined directly by their coefficients in $R$. This argument uses finite sums in $R$ and equality of formal coefficients. Its only hypothesis on the coefficients at this stage is that $R$ is a commutative ring. If $m=0$, the same induction gives $g=X^nG_n$ for every $n$, which kills every coefficient of $g$. [Lean, read] `PowerSeries.eq_of_le_of_X_notMem_of_fg_of_isPrime`, `PowerSeries/Ideal.lean:97–125`.
+
+**Corollary 11.4.9.12c (lifting a finite set without changing its cardinality).** For prime $P$ avoiding $X$, let $S\subset R$ be finite with $c(P)=(S)$. For every $s\in S$ choose $F_s\in P$ with $c(F_s)=s$. The set $U=\{F_s:s\in S\}$ has $\lvert U\rvert=\lvert S\rvert$ because distinct constants distinguish the lifts. Its span $J=(U)$ is in $P$, and $c(J)=(S)$ since applying $c$ gives one inclusion and lifting the scalar coefficients through $C$ gives the other. Lemma 11.4.9.12b gives $P=J$. The size comparison is for the chosen sets, so a redundant set downstairs can give a redundant set upstairs. The actual existential witness in Lean is a finite set in $R[[X]]$. [Lean, read] `PowerSeries.exist_eq_span_eq_ncard_of_X_notMem`, `PowerSeries/Ideal.lean:130–150`.
+
+For every prime $P$, finite generation of $P$ implies finite generation of $c(P)$ by taking the images of its generators. For the converse take a finite generating set for $c(P)$ and apply Lemma 11.4.9.12a or Corollary 11.4.9.12c according to whether $X$ belongs to $P$. This is `PowerSeries.fg_iff_of_isPrime`. Primality is used in the branch avoiding $X$. [Lean, read] `PowerSeries/Ideal.lean:167–168,179–193`.
+
+**Lemma 11.4.9.12d (Cohen's ideal criterion).** A commutative ring $B$ is Noetherian if every prime ideal of $B$ is finitely generated.
+
+*Proof.* Suppose a non-finitely-generated ideal exists. A nonempty chain of such ideals has its union as an ideal and an upper bound of the same kind. Indeed, if the union were generated by finitely many elements, every generator would belong to one common chain member, so that member would equal the union and be finitely generated. For an empty generating set, take any member of the nonempty chain. Zorn's lemma now gives a maximal non-finitely-generated ideal $I$. It is proper because $(1)=B$.
+
+For $a\in B$ write $(I:a)=\{b\in B:ab\in I\}$. The finite-generation step used in Mathlib is the following implication. If $I+(a)$ and $(I:a)$ are both finitely generated, write generators for $I+(a)$ as $p_j+r_ja$ with $p_j\in I$, and take generators $u_k$ of $(I:a)$. Then $I$ is generated by the $p_j$ and $au_k$. All these elements lie in $I$. For $y\in I$, write $y=\sum_j b_j(p_j+r_ja)$. Now $a\sum_j b_jr_j=y-\sum_j b_jp_j\in I$, so $\sum_j b_jr_j\in(I:a)$ and a finite combination of the $u_k$ supplies the required expression for $y$. This implication and finite generation of the unit ideal constitute the Oka property for finite generation.
+
+If $ab\in I$ with $a,b\notin I$, then $I+(a)$ strictly contains $I$ by $a$ and $(I:a)$ strictly contains $I$ by $b$. By maximality both are finitely generated. The implication just proved gives a contradiction. Thus $I$ is prime, contradicting the hypothesis. This proves the criterion. The Lean proof factors the same argument through `Ideal.isOka_fg`, `Ideal.IsOka.isPrime_of_maximal_not` and the Zorn step `Ideal.IsOka.forall_of_forall_prime'`. [Lean, read] `Noetherian/OfPrime.lean:33–59,65–75` and `Ideal/Oka.lean:38–56,63–79`. [Classical references and fixed declarations](../sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
+
+**Theorem 11.4.9.12 (Noetherianity of formal series).** [Lean, read] If $R$ is any commutative Noetherian ring, then $R[[X]]$ is Noetherian. For any finite type $\sigma$ of variable labels the ring $R[[X_s:s\in\sigma]]$ is also Noetherian.
+
+*Proof.* In one variable apply `fg_iff_of_isPrime` to every prime $P$: $c(P)$ is finitely generated because $R$ is Noetherian. Cohen's criterion applies to $R[[X]]$ and gives the univariate instance in `PowerSeries/Ideal.lean:195–198`.
+
+In several variables, a series assigns a coefficient in $R$ to each finite-support exponent $\alpha:\sigma\to\mathbb N$. Multiplication uses the finite set of pairs of exponents adding to $\alpha$. The empty type has only the zero exponent, so its series ring is the coefficient ring via the constant map. For $\sigma=\operatorname{Fin}(n+1)$, move the coordinate numbered $0$ to the outer variable and name the remaining coordinates with $\operatorname{Fin}(n)$. An exponent now has two components $(k,\alpha)$, so regroup the coefficients as $[X^k]f=f_k$ with $[X^\alpha]f_k=f_{k,\alpha}$. The inverse sends the coefficient of the nested series at $(k,\alpha)$ to the original exponent. Addition and constants agree under this reindexing. For multiplication the coefficient at $(k,\alpha)$ is the sum over $i+j=k$ and $\beta+\gamma=\alpha$, exactly the same pairs of original exponent arrays. This proves the algebra isomorphism
+$$
+R[[X_s:s\in\operatorname{Fin}(n+1)]]
+\simeq R[[X_s:s\in\operatorname{Fin}(n)]][[X_0]] .
+$$
+In Lean the split is `finSuccEquiv`, built by renaming to `Option (Fin n)` and collecting the exponent on `none` in `optionEquivLeft`.
+
+Induct on $n$. The empty case transports Noetherianity from $R$ along the inverse of `isEmptyEquiv`. At the successor take the one-variable instance over the Noetherian ring for $\operatorname{Fin}(n)$ and transport it back along the inverse of `finSuccEquiv`. Transport here means pulling an ideal back by the isomorphism, choosing finite generators there, and pushing them forward to generate the given ideal. For general finite $\sigma$ choose a numbering $e:\sigma\simeq\operatorname{Fin}(n)$. The map `renameEquiv R e` sends exponents by reindexing along $e$, preserving the sum relation and constants. Transport Noetherianity along its inverse to the original labeled ring. The same coefficient ring is used throughout. [Lean, read] `MvPowerSeries/Equiv.lean:55–59,67–74,91–129,170–178,215–229` and `MvPowerSeries/Rename.lean:121–133,193–198`.
+
+**Worked calculation 1 ($\mathbb Z[[X]]$, both prime branches).** [Expository] Let $p$ be a positive prime integer. The map $f\mapsto c(f)\bmod p$ has kernel $P_+=(p,X)$ by the shift identity and has field quotient. Thus $P_+$ is prime, contains $X$, and $c(P_+)=(p)$. For example
+$$
+g_+=p+2X+\frac{X^2}{1-X}
+=p+X\left(2+\frac{X}{1-X}\right)
+$$
+is the constant-plus-shift expression from Lemma 11.4.9.12a. The fractions here and below are shorthand for formal inverses, justified by multiplying the geometric series by $1-X$ or $1+X$. Neither generator can be dropped from this pair, as reduction modulo $p$ detects $X$ and taking the constant coefficient detects $p$ modulo $(X)$.
+
+Coefficientwise reduction modulo $p$ has kernel $P_-=(p)$ and is onto $\mathbb F_p[[X]]$: choose integer representatives coefficient by coefficient. The target is a domain because the lowest nonzero degrees of two series add under multiplication. Thus $P_-$ is prime and avoids $X$. With $F=p(1-X)$ lifting $p$ and $g=p/(1-X)$, the recurrence chooses $t_n=n+1$ and gives
+$$
+G_n=p\left(n+1+\frac{X}{1-X}\right),\qquad
+G_n-(n+1)F=XG_{n+1}.
+$$
+In fact $G_0=g$, and subtracting $(n+1)p(1-X)$ leaves $pX\bigl(n+1+(1-X)^{-1}\bigr)$. At the first three positive depths the corrections are $F$, $(1+2X)F$ and $(1+2X+3X^2)F$, leaving $XG_1$, $X^2G_2$ and $X^3G_3$, respectively. At every depth (2) gives
+$$
+g-\left(\sum_{k=0}^{n-1}(k+1)X^k\right)F
+=pX^n\left(n+1+\frac{X}{1-X}\right).
+$$
+Consequently $H=\sum_{k\ge0}(k+1)X^k=(1-X)^{-2}$ and $g=HF$. Since $1-X$ has a formal inverse, $(F)=(p)$ for the entire ideal. This example over $\mathbb Z$ uses the algebraic coefficient recurrence directly.
+
+**Worked calculation 2 (dual numbers, two variables).** [Expository] Let $k$ be any field and $E=k[\epsilon]/(\epsilon^2)$. Its ideals are $0$, $(\epsilon)$ and $E$: an element with nonzero scalar part is invertible, and elements with zero scalar part form a one-dimensional $k$-line. Work in $E[[Y,X]]=B[[X]]$ with $B=E[[Y]]$. The map that sets $\epsilon=Y=0$ is onto $k[[X]]$. Its kernel is $Q=(\epsilon,Y)$, since in each $X$-coefficient one can write a term in the kernel as a multiple of $\epsilon$ plus $Y$ times the shifted $Y$-series, then assemble both multiplier sequences. The quotient is a domain by the least-degree argument. Thus $Q$ is prime and avoids $X$. Its $X$-constant image in $B$ is $(\epsilon,Y)$. Lift these two generators to $F_1=\epsilon(1-X)$ and $F_2=Y(1+X)$.
+
+For $g=\epsilon/(1-X)+Y/(1+X)$ the successive choices in $B$ are $t_{1,n}=n+1$ and $t_{2,n}=(-1)^n(n+1)$, with integers mapped into $k$. The full residual is
+$$
+G_n=\epsilon\left(n+1+\frac{X}{1-X}\right)
+      +(-1)^nY\left(n+1-\frac{X}{1+X}\right).
+$$
+This gives $G_0=g$. Subtracting $t_{1,n}F_1+t_{2,n}F_2$ leaves
+$$
+X\left[\epsilon\left(n+1+\frac{1}{1-X}\right)
+-(-1)^nY\left(n+1+\frac{1}{1+X}\right)\right]=XG_{n+1}.
+$$
+At depth $1$ the correction is $F_1+F_2$, at depth $2$ it is $(1+2X)F_1+(1-2X)F_2$, and at depth $3$ it is $(1+2X+3X^2)F_1+(1-2X+3X^2)F_2$. The corresponding residuals are $XG_1,X^2G_2,X^3G_3$. At all depths the multipliers in (2) are $\sum_{j<n}(j+1)X^j$ and $\sum_{j<n}(-1)^j(j+1)X^j$. Thus $H_1=(1-X)^{-2}$, $H_2=(1+X)^{-2}$, and $g=H_1F_1+H_2F_2$, including in characteristic $2$. The units $1-X$ and $1+X$ show that these two lifts generate $Q$. The induction in the theorem applies first to $E[[Y]]$ and then to this same two-variable ring. It gives finite generation for every ideal, including in the presence of the nilpotent constant $\epsilon$.
+
+**Remarks on the two hypotheses.** [Expository] For any nonzero coefficient ring and an infinite variable set, choose distinct variables $X_{s_1},X_{s_2},\ldots$. Then $(X_{s_1},\ldots,X_{s_m})$ is strictly contained in $(X_{s_1},\ldots,X_{s_{m+1}})$ for every $m$. To see strictness, keep just the coefficients supported on $s_{m+1}$ and view them as a one-variable series. This defines a ring map because a decomposition of an exponent supported on one label has both summands supported there. It kills the first $m$ generators and sends the next to the nonzero variable. The union of a strictly ascending chain cannot have finitely many generators because those would all occur at one stage. Thus even over a field the infinite-variable version fails for the Mathlib coefficient-array definition. For any variable set the constant-coefficient map is onto $R$. If the series ring were Noetherian, every ideal of $R$ would be finitely generated by taking the images of finite generators of its preimage. In particular $R=k[t_1,t_2,\ldots]$ fails the conclusion even with one formal variable: the ideals $(t_1,\ldots,t_m)$ increase strictly by the polynomial map keeping only $t_{m+1}$.
+
+**Return to the original presentation.** [Lean, read] In `UpperTheory.V.Alg.co_mvps` the input is the same local base $O$ and the same $O$-algebra $A$ with `IsCO O A`. In `CoMvps.lean` the coefficient type is called `R`. Line 26 extracts its Noetherian instance and line 30 writes `toIsNoetherian := MvPowerSeries.isNoetherianRing R`. This is the field proved here, applied to $A[[X_s:s\in\sigma]]$ on the original $\sigma$. The structure map remains $O\to A\to A[[X_s:s\in\sigma]]$ through constants. The local structure, maximal-ideal-adic completeness, residue condition and nonzero quotient closure are proved in [§11.4.9.10](#114910-from-coefficient-limits-to-complete-local-power-series-and-quotients).
+
+In `mop_cover`, keep $W.\sigma$, $W.\mathrm{wt}$ and the original coefficient algebra $A=O$ with `IsCO.self`. The field `WPres.fin` makes the same $W.\sigma$ finite. At `ModelOfPres.lean:64`, `co_mvps O O W.σ` equips the original presentation ring $L=O[[X_s:s\in W.\sigma]]$. Lines 53–70 pass to the same $L/J$ with the original map to $S$ and the same labels and weights. The construction of $J$ and the homogeneous generation and contraction are in [§11.4.9.3](#11493-how-finite-cohomology-supplies-a-graded-deformation-model). At `LemmaP.lean:294–295` the two `co_mvps` calls use the original $W.\sigma$ and $W_B.\sigma$, again over $O$. Lines 298–325 pass to the original quotient by $N=(\ker W_B.\pi)^{\mathrm{ren}}+\mathfrak m_L\ker W.\pi$, where the superscript denotes the ideal image under the specified rename map. The resulting presentation retains $W.\sigma$ and $W.\mathrm{wt}$. This quotient with its original map to $R$ is the one in [§11.4.9.8](#11498-why-obstruction-dimensions-bound-weighted-deformation-relations). The weight-component closure in the continuous lifts is proved in [§11.4.9.9](#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form), local Krull separation is supplied by the [Artin–Rees discussion](10-congruence-modules-to-sha.md#artin-rees-uniform-truncation), and stabilization in the same Artinian small kernel is proved in [§11.4.9.11](#small-extension-artinian-kernel). The enumeration in the Noetherian proof leaves these presentation data in their original rings. [Declaration map](../sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
+
+**Scope and literature.** The zero ring is included in the two Noetherian theorems. Its series rings are zero and their only ideal is finitely generated. The `IsCO` applications use the local and nonzero quotient hypotheses of §11.4.9.10. The Mathlib declarations allow coefficient and label types in independent universes and require `[Finite σ]` in the multivariable instance. The pinned A2 wrapper uses `Type` for all three inputs and `WPres` has a specified `[Fintype σ]`. The one-variable instance in the source is anonymous. The prime-ideal equivalence compares finite generation of the ideal and its image, with the actual primality assumption on the ideal in the *series ring*.
+
+I. S. Cohen's ideal criterion is Theorem 2 on printed p. 29 of *Commutative rings with restricted minimum condition* (1950). The prime-ideal comparison also appears in John J. Watkins, *Topics in Commutative Ring Theory* (2007), Theorem 13.3 (Kaplansky), pp. 131–132, followed by the one-variable Noetherian theorem on p. 132. The Stacks Project, *Commutative Algebra*, version `ed88ff78`, compiled 14 July 2026, gives the Oka-family derivation on printed pp. 55–56 (Example 28.4, Proposition 28.8 and Lemma 28.10), and the finite-variable result on printed p. 63 (Lemma 31.2) by stabilizing a chain of coefficient ideals for an arbitrary ideal. The exposition above follows the pinned Mathlib prime-by-prime proof. [Paper] [Source details](../sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
+
+The production bodies and direct branches above are at author-level local R3. The underlying finite-span, exponent reindexing and choice machinery is identified at its interfaces in the declaration map. The new section's independent review and pinned Lean kernel replay remain [Open].
+
 ### 11.4.10 A torsion bound for exceptional twists
 
 **Motivation.** The window counts a length with weight $\log\ell$. Poitou–Tate duality relates the relevant $Ш^1$ to a kernel in degree two with twist $e+1$, so the logarithm of the order of the ambient $H^2$ bounds the weighted contribution. The pointwise window argument uses an Iwasawa estimate off the exceptional set. On that set it compares the length to the degree-two length over a bounded-degree layer $L_2$ and invokes `LemmaK`. In the archive, `Good` supplies $e\le x^{\varepsilon/(2C_K)}$, and the layer has degree at most $n_0$ and $\log(2|d_{L_2}|)\le c_0x^{\varepsilon/4}$. Consequently the exponent inside `kBound` is at most $(2n_0)^{C_K}c_0x^{3\varepsilon/4}$. The fixed coefficient and the factor two from converting to length fit within the larger $\exp(x^{4\varepsilon/5})$ budget eventually, since $x^{\varepsilon/20}$ grows without bound. The final sum fits within $\exp(x^\varepsilon/2)$ by the squeeze in §11.4.2. See `LayeredIsomorphisms/ImportsAlt.lean:9–29,49–61`, `Kexp.lean:6–38`, and `CMFieldExponentialBounds/ErrorTermsLeSqrtExpRpow.lean:6–88`.
@@ -5211,6 +5337,7 @@ $\mathbb F_q(X)$ [Paper; Masullo pp. 534–536]).
 | `der_uniq`, `main_der`, `isDeform_normalised_iff`, `isDeform_cob` | `UnitaryThreeGroups/ModelLower.lean:183–191,296–365`, `UnitaryThreeGroups/DefNorm.lean:5–24`, `UnitaryThreeGroups/DefCob.lean:27–57` | [§11.4.9.2](#11492-from-square-zero-deformations-to-unique-derivations) constructs the unique global point derivation and its integral model comparison. | [Lean, read] |
 | `rtTangent`, `dualCr`, `on_iff_inDcr`, `chartCount` | `PadicHodgeTheory/RtTangent.lean:18–20`, `ModularityArgument/CrystallineOrdinaryIdeals/QcontDual.lean:47–72`, `PadicHodgeTheory/DualCr.lean:35–62`, `ModularityArgument/CrystallineOrdinaryIdeals/OnOrdinaryComponentIffContinuousCrystallineLift.lean:71–104`, `PadicHodgeTheory/ChartCount.lean:99–139` | [§11.4.9.6](#11496-when-the-same-dual-number-deformation-lies-on-the-local-crystalline-branch) identifies finite membership for the same lift and cocycle and traces the forward chart call. | [Lean, read] |
 | `chain_stab` and the Mathlib Artinian module supplies | `CommutativeAlgebra/ContSection.lean:6–39` and the [fixed Mathlib declarations](../sources/SOURCES.md#chapter-11-small-extension-artinian-kernel) | [§11.4.9.11](#small-extension-artinian-kernel) follows the same ideal through residue scalars and recovers the original stable index. | [Lean, read] |
+| `PowerSeries.fg_iff_of_isPrime`, the univariate instance, and `MvPowerSeries.isNoetherianRing` | Pinned Mathlib `PowerSeries/Ideal.lean:60–74,95–150,179–198` and `MvPowerSeries/Equiv.lean:215–229` | [§11.4.9.12](#formal-power-series-noetherian) constructs the original generators and supplies the Noetherian field of `CoMvps.lean:26,30` on the same finite labels. | [Lean, read] |
 | `cont_section`, `hh_section`, `obs_class` | `CommutativeAlgebra/ContSection.lean:55–177`, `CommutativeAlgebra/HhSection.lean:212–262`, `CommutativeAlgebra/ObsClass.lean:122–186` | [§11.4.9.9](#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form) repairs continuously selected entries in the prescribed weights and reuses the repaired matrices in the global and framing errors. | [Lean, read] |
 | `TWPl`, `LocCFT`, `ArPl`, `FirstOrderDualArithmeticBound`, `TaylorWilesObstructionBound`, `HasAut`, `PfromAut` | `src/Development/AutomorphicArithmetic/AutomorphicVarieties/PatchingModules/TaylorWilesObstructionBound.lean:88,115,119,126,136,147,150` | Definition 11.3(4): Taylor–Wiles prime systems and patching theorem `PfromAut` on universal ordinary determinant rings (statement `R3`, cone 1,711; 50k-line `PatchingModules/` proof cone `[Open]`). | [Lean, read] |
 | `vwin_of_hypotheses_H_E_alt`, `v_window_of_literal_automorphy_n`; `local_inputs_from_literature`, `automorphic_inputs_from_literature`, `cm_abelian_inputs_from_literature`, `automorphic_window_of_inputs`; `UpperTheory.One.vwin_of_row` | `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/WindowBoundOfLiteratureLevel.lean:25,33`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean:18,38,59,71`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean:4` | Theorem 11.4: top-level deduction of `VWin` from `Row0b` and `OpenImageCondition` (top files `R3`; 157,603-module internal proof cone `[Lean]` / `[Open]`). | [Lean, read] |
