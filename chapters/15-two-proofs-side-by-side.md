@@ -530,6 +530,8 @@ For a finite extension of a local factor, see [§15.4.3.15](#154315-finite-local
 
 For the two cosets of the quadratic field norm and their Weil sign character, see [§15.4.3.16](#quadratic-local-norm-image).
 
+The finite reciprocity isomorphism used in the norm-index step is proved from its Sylow stages in [§15.4.3.17](#abstract-reciprocity-sylow).
+
 #### 15.4.3.1 Half-densities: the modulus, the multiplicative Haar measure and the diagonal weight
 
 > **Reading boundary.** This subsection explains only existing measure theory. The Lean
@@ -3477,6 +3479,8 @@ The finite abelian reciprocity input `localReciprocityAbelian L` is a multiplica
 
 **Lemma 2 (closedness and openness).** [Lean, read] The subgroup $H$ is closed and open in $K^\times$.
 
+[§15.4.3.17](#abstract-reciprocity-sylow) proves the finite-stage isomorphism from the fixed abstract reciprocity map and its Sylow restrictions.
+
 **Proof.** The norm is continuous, since multiplication in a fixed basis gives a continuous matrix and the determinant is a polynomial. For the field-unit topology the formal proof checks continuity of both the value and its inverse, using $N(x)^{-1}=N(x^{-1})$. The integer-order shell $v_K^{-1}(m)$ is an open translate of the compact open integer-unit group. Similarly each order shell in $E^\times$ is compact and open. A compact subset $C$ of $K^\times$ therefore meets only finitely many shells, by taking a finite subcover. The norm-order identity $v_K(N(x))=f\,v_E(x)$ from [§15.4.3.15](#154315-finite-local-extensions-field-norms-and-the-haar-modulus), with $f=[k_E:k_K]>0$, puts $N^{-1}(C)$ in finitely many compact shells in $E^\times$. A shell of order $m$ with $f\nmid m$ has empty preimage. Since $K^\times$ is Hausdorff, $C$ is closed and continuity gives that $N^{-1}(C)$ is a closed subset of this compact union. Thus $N$ is proper by the compact-preimage criterion in this locally compact Hausdorff setting. Proper maps here are closed, giving closedness of $H$.
 
 The index is finite by Lemma 1. Each coset is a translate of $H$ by a homeomorphism and is closed. The complement of $H$ is the finite union of the other cosets, hence closed. This is the argument at `WeilRepQuadratic.lean:240–244`, using the properness proof at `ExistsUnitFiltrationUnitsLeRangeNormUnits.lean:215–254`. $\square$
@@ -3536,6 +3540,130 @@ A second direct call, `ExistsQuadCharUnramified.lean:14–70`, uses index two to
 
 [ch15-qni-cft]: https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=29
 [ch15-qni-ant]: https://www.jmilne.org/math/CourseNotes/ANT.pdf
+
+<a id="abstract-reciprocity-sylow"></a>
+
+#### 15.4.3.17 From Sylow reciprocity to the abelianized isomorphism
+
+**Motivation.** The finite reciprocity equivalence used in [§15.4.3.16](#quadratic-local-norm-image) comes from a map whose source can be nonabelian. Why does it hit the entire norm quotient, and why does it identify exactly the elements that agree in the abelianization? The pinned proof answers these questions with two different squares. Norm after inclusion of fixed elements raises a norm class to a subgroup index. Inclusion after transfer raises an abelianized group element to that same index. A Sylow subgroup makes the exponent coprime to the prime under examination. [A2 declaration ledger](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+
+**Example to keep in mind.** If $G_0=\langle g\rangle$ has order four and $H=\langle g^2\rangle$, then $g$ exchanges the two cosets of $H$. The transfer records the return after two steps, so $g$ transfers to $g^2$ in $H$. Its image back in $G_0$ is the square of $g$. This illustrates the transfer formula for a proper subgroup. The Sylow $2$-subgroup of $G_0$ is $G_0$ itself.
+
+**The finite stage.** [Lean, read] Let $G$ be a compact, totally disconnected topological group. Let $A$ be an abelian group, written multiplicatively, with an action of $G$ by group automorphisms. It is a discrete $G$-module in the sense of `IsDiscreteModule` if the stabilizer of every $a\in A$ is open. Equivalently, every element lies in $A^U$ for some open subgroup $U$, where $A^U=\{a:u\cdot a=a\text{ for every }u\in U\}$. Let $L\le K$ be open subgroups of $G$ with $L$ normal in $K$. We use $Q=K/L$ for the Lean quotient by `L.subgroupOf K`. Open subgroups have finite index: the quotient by an open subgroup is a discrete continuous image of a compact group. An open subgroup is also closed, since its complement is a union of open cosets. Thus $Q$ is finite. Normality makes $Q$ a group acting on $A^L$. Its invariants there are $A^K$.
+
+For open $V\le U$, let
+$$
+N_{U,V}(a)=\prod_{uV\in U/V}u\cdot a,\qquad a\in A^V.
+$$
+Here $U/V$ indexes left cosets and $V$ need not be normal for this product. Changing a representative does not change its factor. Multiplication by an element of $U$ permutes the cosets, so the product belongs to $A^U$. If $W\le V\le U$, products of successive coset representatives give representatives for $U/W$. Expanding the two products gives $N_{U,V}N_{V,W}=N_{U,W}$. Write $T_{U,V}=A^U/N_{U,V}(A^V)$, the group called `tateZero`. For $V$ normal in $U$, let $I_{U,V}\subset A^V$ be generated by $(u\cdot a)/a$ for $u\in U$ and $a\in A^V$. Norm invariance gives $I_{U,V}\subset\ker N_{U,V}$. The group called `tateNegOne` is $\ker N_{U,V}/I_{U,V}$. Every element of $T_{K,L}$ is killed by $|Q|$, because $N_{K,L}(a)=a^{|Q|}$ for $a\in A^K$. This gives finite order for individual classes even before the proof establishes the size of $T_{K,L}$.
+
+**Class-field inputs.** [Lean] Fix `D : ClassFieldData G A`. It supplies a continuous surjective degree homomorphism $d:G\to\widehat{\mathbb Z}$ and a homomorphism $v:A^G\to\widehat{\mathbb Z}$, with the targets written additively here. Its valuation image contains the integers. For each $n>0$ and $a\in A^G$, there are $m\in\mathbb Z$ and $b\in A^G$ with $v(a)=m+n v(b)$. For every open $U$, the image of $v\circ N_{G,U}$ equals $[\widehat{\mathbb Z}:d(U)]v(A^G)$. Supply `hax : ClassFieldAxiom G A` separately. It requires, for **every** open $V\le U$ with $V$ normal in $U$ and $U/V$ cyclic,
+$$
+|T_{U,V}|=[U:V],\qquad |\ker N_{U,V}/I_{U,V}|=1.
+$$
+Lean uses `Nat.card`. The two positive right-hand sides entail finiteness of these groups at the cyclic stages. These are hypotheses on the whole system of open subgroups, including the pairs used in the proof below.
+
+With these inputs and the discrete action, `ReciprocityMap.lean:123–152` supplies a homomorphism $r_{K,L}:Q\to T_{K,L}$, denoted `D.reciprocity hLK hax`. It chooses a positive-degree Frobenius lift of a representative and takes a prime-element norm class from its associated open subgroup. The construction uses independence of the lift in the coset, multiplicativity of `recFrob`, and triviality on $L$. We use this specific map and its two naturality theorems.
+
+**Lemma (norm and restriction).** For a second normal pair $L'\le K'$ of open subgroups, suppose $K'\le K$ and $L'\le L$. The map $j:K'/L'\to K/L$ takes a representative to the same representative in the larger group. It is `galRestrict`. The map $N:T_{K',L'}\to T_{K,L}$ takes $[a]$ to $[N_{K,K'}(a)]$. To see that this descends, a source norm from $A^{L'}$ maps to $N_{K,L'}(b)=N_{K,L}(N_{L,L'}(b))$. The square is
+$$
+\begin{array}{ccc}
+K'/L' & \xrightarrow{j} & K/L\\
+\downarrow r_{K',L'} && \downarrow r_{K,L}\\
+T_{K',L'} & \xrightarrow{N} & T_{K,L}.
+\end{array}
+$$
+The equality $r_{K,L}j=Nr_{K',L'}$ is `Functoriality.lean:226–259`. The supplied proof uses the same positive-degree lift over the larger base, scales its relative degree by the relative inertia degree, and norms a chosen prime element between the associated open subgroups of relative inertia degree one. This preserves its prime valuation. The equality then follows from norm transitivity.
+
+**Lemma (transfer and fixed-element inclusion).** Now take $L'=L$ and put $K'=M$, so $L\le M\le K$. Then $j$ is injective, and identifies $M/L$ with $H\le Q$. The subgroup $M$ may be nonnormal in $K$. The map $J:T_{K,L}\to T_{M,L}$ takes the same fixed element as a representative. Indeed, if $t$ ranges over representatives of the right cosets $Mt$ in $K$, then $N_{K,L}(b)$, viewed in $A^M$, is $N_{M,L}(\prod_t t\cdot b)$. Normality of $L$ in $K$ ensures $t\cdot b\in A^L$. Thus $J$ descends, and because all terms of the norm of a $K$-fixed element agree,
+$$
+N J(x)=x^{[K:M]} .
+$$
+Write $\pi_Q:Q\to Q^{\mathrm{ab}}=Q/[Q,Q]$ for the quotient by the commutator subgroup, and $\bar r_{M,L}$ for the factorization of $r_{M,L}$ through $(M/L)^{\mathrm{ab}}$. Write $V_H:Q\to H^{\mathrm{ab}}$ for the transfer `verlagerung`, using $H\simeq M/L$. The companion square is
+$$
+\begin{array}{ccc}
+Q & \xrightarrow{V_H} & (M/L)^{\mathrm{ab}}\\
+\downarrow r_{K,L} && \downarrow \bar r_{M,L}\\
+T_{K,L} & \xrightarrow{J} & T_{M,L}.
+\end{array}
+$$
+The equality $\bar r_{M,L}V_H=Jr_{K,L}$ is `FunctorialityTransfer.lean:294`. It is a named input from the Frobenius-lift construction. Its proof matches the transfer factors with norms of conjugates of the chosen prime element, indexed by the orbits on $Q/H$, then reassembles them by the double coset norm formula. The top map is group transfer, and the bottom map is induced by inclusion of fixed elements. [A2 direct supplies](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+
+**Lemma (the index power).** [Lean, read] If $j^{\mathrm{ab}}$ is induced by $M/L\hookrightarrow Q$, then
+$$
+j^{\mathrm{ab}} V_H(q)=\pi_Q(q)^{[Q:H]} .
+$$
+For each orbit of the action of $\langle q\rangle$ on the left cosets $Q/H$, choose a coset $tH$ and let $e$ be its orbit length. The corresponding transfer factor is the class of $t^{-1}q^e t\in H$. It comes from multiplying the representatives' correction factors around the orbit, where the intermediate representatives cancel. Under $j^{\mathrm{ab}}$ this factor becomes $\pi_Q(q)^e$, since conjugation disappears in $Q^{\mathrm{ab}}$. The sum of the orbit lengths is $[Q:H]$. In `Isomorphism.lean:18–38`, `map_transfer` pushes the homomorphism inside the transfer and the inverse of the range equivalence for $j$ cancels $j$. This leaves transfer composed with the ordinary range-subgroup inclusion, to which `transfer_of_comp_subtype` applies. [Pinned A2 and Mathlib declarations](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+
+**Sylow input and its scope.** [Lean, read] For a prime $p$ and $P\in\operatorname{Syl}_p(Q)$, take $M$ to be the inverse image of $P$ under $K\to Q$. This is `fixedOpen`. Since $M$ contains the open subgroup $L$, it is open, and $L$ is normal in $M$. The image of $M/L\to Q$ is $P$, giving `galFixedEquiv` and $[K:M]=[Q:P]$, by the bijection on coset sets. Transport `P.isPGroup'` along this equivalence. `reciprocity_fixedOpen_sylow` now calls `reciprocity_of_isPGroup hax _ (le_fixedOpen hLK _) rfl …`. Its numerical parameter is $n=[M:L]$, with `rfl` supplying the required relative-index equality. The result is surjectivity of $r_{M,L}$ and $\ker r_{M,L}\subseteq[M/L,M/L]$. The commutative target gives the other containment, so $\bar r_{M,L}$ is a bijection.
+
+The actual entry `IsoPGroup.lean:297–346` uses strong induction on relative index. The cyclic case, including the trivial quotient, calls `reciprocity_bijective_of_isCyclic`. In the noncyclic case of order $p^k$, it chooses a subgroup of order $p^{k-1}$. This subgroup is normal by the smallest-prime index criterion. Its inverse image gives a smaller $p$-group stage and a cyclic upper quotient of order $p$. `reciprocity_surjective_of_tower` lifts through the cyclic quotient, then corrects the remaining norm class using lower-stage surjectivity and norm compatibility. `ker_reciprocity_le_of_tower` first uses cyclic injectivity to put a kernel element in the lower quotient. It adjusts a norm-class representative by a norm from $A^L$ to obtain an element of the upper norm kernel. The hypothesis on `tateNegOne` for that cyclic upper quotient places this representative in the augmentation subgroup. Conjugation compatibility and lower-stage surjectivity lift each augmentation generator to a commutator, and the lower-stage kernel bound absorbs the remaining difference.
+
+The retained inputs are the Frobenius-lift map, the two naturality theorems above, `reciprocity_galConj` for the tower kernel argument, and the cyclic isomorphism itself. The latter uses the unramified valuation quotient `tateZeroVal_bijective`, the totally ramified cyclic injection `reciprocity_injective_of_totallyRamified` and the cyclic `tateZero` cardinality. The tower step uses cyclic `tateNegOne` vanishing. The local arithmetic that furnishes `ClassFieldData` and both cyclic Tate assertions enters through `localClassFieldData`, `isDiscreteModule_units` and `classFieldAxiom_units`. [A2 declaration ledger](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+
+**Theorem (the finite reciprocity equivalence).** [Lean, read] Under the stated hypotheses, $r_{K,L}$ is surjective and its kernel is $[Q,Q]$. It induces an isomorphism $Q^{\mathrm{ab}}\simeq T_{K,L}$ taking $\pi_Q(q)$ to $r_{K,L}(q)$.
+
+**Proof of surjectivity.** Put $R=r_{K,L}(Q)$. As $T_{K,L}$ is abelian, $R$ is normal. If $x\in T_{K,L}$ lies outside $R$, its class $y=xR$ has order $d>1$, finite because $x^{|Q|}=1$. Choose a prime divisor $p\mid d$. With $P$, $M$ as above, put $m=[Q:P]=[K:M]$, so $p\nmid m$. Represent $x$ by $a\in A^K$. In $A^M$, the same $a$ represents $J(x)$. Sylow surjectivity gives $t\in M/L$ with $r_{M,L}(t)=J(x)$. By the norm square,
+$$
+r_{K,L}(j(t))=N(J(x))=x^m.
+$$
+Thus $y^m=1$, so $d\mid m$. Since $p\mid d$ and $p\nmid m$, this is impossible. This is `reciprocity_surjective`, where the norm of the fixed representative is rewritten as a power using `coe_norm_of_mem` and `relIndex_fixedOpen_eq_index`.
+
+**Proof of the kernel identity.** Let $q\in\ker r_{K,L}$. If $\pi_Q(q)\ne 1$, let $p$ divide the order of this nonidentity class in the finite group $Q^{\mathrm{ab}}$. Choose $P$, $M$ and $m$ again. By the transfer square, $\bar r_{M,L}(V_P(q))=J(1)=1$. The local bound $\ker r_{M,L}\subseteq[M/L,M/L]$ makes $\bar r_{M,L}$ injective: represent an element of its kernel by $t\in M/L$, then $r_{M,L}(t)=1$ forces the abelianized class of $t$ to be $1$. Thus $V_P(q)=1$. The index-power lemma gives $\pi_Q(q)^m=1$. The order of $\pi_Q(q)$ divides $m$, again contradicting $p\nmid m$. This proves `ker_reciprocity_le_commutator`. In the other direction every commutator maps to $1$, since the target is abelian. Lean uses `Abelianization.ker_of` and `Abelianization.lift_apply_of` to get this direction and conclude `ker_reciprocity_eq_commutator`.
+
+The induced map `reciprocityAb` is injective by the kernel identity. It is surjective because a preimage $q$ of $x$ under $r_{K,L}$ gives the preimage $\pi_Q(q)$ under $\bar r_{K,L}$. These are the two fields of `reciprocityAb_bijective`. `reciprocityAbEquiv` packages them as a multiplicative equivalence. This also supplies `card_tateZero`, and `reciprocity_bijective_of_isMulCommutative` in the case $[Q,Q]=1$. The norm square descends by evaluating on representatives $\pi_{K'/L'}(q)$. Rearranging the resulting identity using the inverse reciprocity equivalences gives
+$$
+\bar r_{K,L}^{-1}(Nx)=j^{\mathrm{ab}}\bigl(\bar r_{K',L'}^{-1}(x)\bigr).
+$$
+These are `reciprocityAb_map_galRestrict` and `reciprocityAbEquiv_symm_normTateZero`. The corresponding inverse formula for $J$ uses transfer descended through $Q^{\mathrm{ab}}$, as in `reciprocityAbEquiv_symm_tateZeroIncl`. [A2 declaration ledger](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+
+**Hand calculation 1 (the proper subgroup of $C_4$).** [Expository] Take $G_0=\langle g\rangle$ of order four, $H=\langle g^2\rangle$, and coefficients $B=\mathbb Z$ with trivial action, written additively. These finite-layer calculations use the genuine norm and transfer maps, with $L=1$. Here $T_{G_0,1}=\mathbb Z/4\mathbb Z$ and $T_{H,1}=\mathbb Z/2\mathbb Z$. On all cyclic subquotients of $G_0$, the norm for the trivial action is multiplication by the quotient order. Its kernel on $\mathbb Z$ vanishes and the degree-zero quotient has that order. Choose the maps $g^j\mapsto j\bmod 4$ and $(g^2)^j\mapsto j\bmod 2$. Both are isomorphisms.
+
+| $q$ | $1$ | $g$ | $g^2$ | $g^3$ |
+|---|---|---|---|---|
+| $V_H(q)$ | $1$ | $g^2$ | $1$ | $g^2$ |
+| $J(r_{G_0,1}(q))$ in $\mathbb Z/2\mathbb Z$ | $0$ | $1$ | $0$ | $1$ |
+| $j^{\mathrm{ab}}V_H(q)$ | $1$ | $g^2$ | $1$ | $g^2$ |
+
+For $g^2$, the two fixed cosets contribute $g^2$ twice, yielding $1$. For $g^3$, the two-step return gives $g^6=g^2$. The norm from the subgroup stage is $b\bmod 2\mapsto 2b\bmod 4$, so it agrees with inclusion of $(g^2)^b$ on the group side. The fixed-element inclusion is reduction modulo two, which agrees with the transfer row. The index power on $Q^{\mathrm{ab}}=C_4$ is the square. Squaring kills the order-two class $g^2$ because the proper subgroup has even index. The actual Sylow stage is the full group, with index one and the identity for both comparison maps.
+
+**Hand calculation 2 (the two Sylow subgroups of $S_3$).** [Expository] Write $G_0=S_3$, $s=(12)$, $c=(123)$, $P_2=\langle s\rangle$ and $P_3=\langle c\rangle$. We have $s c s^{-1}=c^{-1}$. Sign kills all commutators, and $[s,c]=s c s^{-1}c^{-1}=c$. Thus $[G_0,G_0]=P_3$ and $G_0^{\mathrm{ab}}\simeq C_2$ by sign. On $G_0/P_2$, the representatives $1,c,c^2$ show that $s$ fixes $P_2$ and swaps the other cosets. Its fixed-coset factor is $s$, and its two-step factor is $1$. The action of $c$ is one orbit of length three. On $G_0/P_3$, $s$ swaps the two cosets and has return $s^2=1$; $c$ fixes both cosets and contributes $c$ and $s^{-1}cs=c^{-1}$. Thus
+$$
+V_{P_2}(s)=s,\quad V_{P_2}(c)=1,\qquad V_{P_3}(s)=V_{P_3}(c)=1.
+$$
+Every other $2$-Sylow is conjugate to $P_2$, with the same computation after conjugating the representatives. The index powers on $G_0^{\mathrm{ab}}$ are the cube for $P_2$ and the square for $P_3$. The cube preserves sign, and the square kills it.
+
+Take $B=U\oplus W$, where $U=\mathbb Z[1/3]$ has trivial action and $W=\mathbb Z[1/2]$ has sign action. The additive norm sums the translates. For $G_0$ the fixed group is $U$ and the norm is multiplication by six on that coordinate. For $P_2$ the fixed group is again $U$ and the norm is twice the first coordinate. For $P_3$ the entire module is fixed and the norm is multiplication by three. Therefore
+$$
+T_{G_0,1}=U/2U\simeq\mathbb Z/2\mathbb Z,\quad
+T_{P_2,1}=U/2U,\quad
+T_{P_3,1}=W/3W\simeq\mathbb Z/3\mathbb Z.
+$$
+For the cyclic order-two stages, including $G_0/P_3$ acting on $B^{P_3}=B$, the norm kernel is $W$, which equals the augmentation $2W=W$. For $P_3$ the norm kernel is zero, because the coefficients are torsion-free. These and the trivial quotients exhaust the cyclic pairs for $G_0$, so both cyclic Tate cardinalities hold.
+
+Choose the stage maps by sign with values $0,1$, by $s\mapsto 1$ at $P_2$ and by $c\mapsto 1$ at $P_3$. For $P_2$, the induced norm is multiplication by three on the first coordinate, hence the identity modulo two. The fixed-element inclusion also acts by the identity. The two squares follow from $s$ retaining its sign and $V_{P_2}$ retaining the sign of a general element. For $P_3$, the norm from $B^{P_3}$ to $B^{G_0}$ sends $(u,w)$ to $(2u,0)$, zero modulo $2U$. Its group-side counterpart is inclusion of $P_3$ followed by the sign map, also zero. The fixed-element inclusion sends $(u,0)$ to zero modulo $3B$ since $3U=U$; transfer to $P_3$ is trivial. Both Sylow maps are bijections, and the full map is surjective with kernel precisely $P_3$.
+
+The two calculations model the finite-group step with discrete actions and explicit homomorphisms. A finite ambient group cannot supply the surjective degree map of `ClassFieldData` to $\widehat{\mathbb Z}$. The chosen finite-stage maps verify the needed local isomorphisms and squares directly.
+
+**Hypotheses of the finite-group step.** The two arguments use a finite group with its Tate quotients, stage homomorphisms, local surjectivity or local abelianized injectivity as appropriate, and the corresponding square. The following examples test those hypotheses on the stage homomorphisms. At primes not dividing the group order the Sylow subgroup and its degree-zero Tate quotient are trivial. The abstract class-field inputs above are the archive’s means of producing the stage homomorphisms and their properties.
+
+**Deleting Sylow surjectivity.** [Expository] In the finite-group argument, let $G_0=\langle g\rangle=C_6$ act trivially on $B=\mathbb Z^2$. Use $r(g)=(1,0)$ modulo six in $T_{G_0,1}=(\mathbb Z/6\mathbb Z)^2$. For $p=2,3$, put $m=6/p$ and map $g^m$ to $(1,0)$ modulo $p$ in $T_{P_p,1}=(\mathbb Z/p\mathbb Z)^2$. Each local map is injective, so its kernel is the commutator subgroup of its cyclic source. The norm multiplies by $m$, matching group inclusion on $g^m$. Fixed-element inclusion reduces modulo $p$, and transfer sends $g$ to $g^m$, verifying the other square on a generator. Each local image misses the second coordinate, as does the full image. In particular $(0,1)$ modulo six has no preimage.
+
+**Deleting transfer compatibility.** [Expository] Let $G_0=V\times C_3$, with $V=(\mathbb Z/2\mathbb Z)^2$. On $B=V\oplus \mathbb Z[1/2]$, let $V$ act trivially and let a generator $c$ of $C_3$ cyclically permute the three nonzero vectors of the first coordinate by a linear automorphism, acting trivially on the second. For example $c$ sends the basis $e_1,e_2$ to $e_2,e_1+e_2$. Write $W=\mathbb Z[1/2]$. Then $B^{G_0}=W$, with norm image $12W=3W$. At the $2$-Sylow, $T_{V,1}=V$, since the norm is multiplication by four and $4W=W$. At the $3$-Sylow, $T_{C_3,1}=W/3W$, since $V^{C_3}=0$. Use the identity at $V$, send $c$ to $1$ modulo three at $C_3$, and take the full map $G_0\to W/3W$ to be projection onto that order-three coordinate. Both Sylow maps are bijective. The norm from the $2$-Sylow stage annihilates $V$, by summing the three cyclic translates, and the norm from the $3$-Sylow stage multiplies by four, the identity modulo three. Thus both norm squares hold. The full map is surjective with kernel $V$, while $[G_0,G_0]=1$. For $v\in V$ nonzero, transfer to $V$ gives $v^3=v$ since the group is abelian and the index is three. Its local image is nonzero, whereas the full image and its fixed-element restriction are zero. This is the failed transfer square. These deletion examples concern the finite-group reduction with actual Tate quotients and the indicated compatible maps.
+
+**Back to the same finite local norm quotient.** [Lean, read] Let $k$ be a nonarchimedean local field, $\Omega$ a separable closure and $E/k$ a finite Galois intermediate field. In `LocalReciprocityFinite.lean:14–24,86–117`, use $G=\operatorname{Gal}(\Omega/k)$, $K=G$, $L=\operatorname{Gal}(\Omega/E)$ and $A=\Omega^\times$. Restriction onto $\operatorname{Gal}(E/k)$ is surjective by extension of automorphisms and has kernel $L$; this is the quotient equivalence `baseQuotientEquiv`. The fixed-unit equivalence `baseUnitsEquiv` identifies $A^G$ with $k^\times$, and `fixedModuleUnitsEquiv` identifies $A^L$ with $E^\times$. Under these equivalences the abstract norm is the same `normUnits k E`, by `baseUnitsEquiv_norm`. A norm of a fixed unit therefore gives a field norm, and every field-norm representative comes back by the inverse fixed-unit equivalence. This is `map_baseUnitsEquiv_range_norm`.
+
+Consequently `transportReciprocity` first takes an element of $\operatorname{Gal}(E/k)^{\mathrm{ab}}$ back through the abelianized `baseQuotientEquiv`, applies the newly explained `reciprocityAbEquiv` with `localClassFieldData`, `classFieldAxiom_units` and `isDiscreteModule_units`, then transports the resulting norm class through `baseUnitsEquiv`. Its output is exactly `localReciprocity` in the direction
+$$
+\operatorname{Gal}(E/k)^{\mathrm{ab}}\ \simeq\ k^\times/N_{E/k}(E^\times).
+$$
+On a representative $a\in A^G$, the inverse sends $[\mathrm{baseUnitsEquiv}(a)]$ first to $[a]$, then to $\bar r_{G,L}^{-1}([a])$, then along the abelianization of `baseQuotientEquiv`. This is `localReciprocity_symm_mk_baseUnitsEquiv` in `LocalReciprocityFinite.lean:119–126`.
+
+The target quotient therefore has cardinality $|\operatorname{Gal}(E/k)^{\mathrm{ab}}|$. For abelian $E/k$, `localReciprocityAbelian` identifies the source with the Galois group itself, and `index_range_normUnits_of_isAbelianGalois` reads the quotient cardinality as the norm index $[E:k]$. This is the same consumer used in [§15.4.3.16](#quadratic-local-norm-image). The local arithmetic suppliers retain their stated hypotheses. [A2 declaration ledger](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+
+**Notes on sources.** [Paper] Milne records the finite local Artin isomorphism in the inverse direction in *Class Field Theory*, v4.03, I Theorem 1.1(b), p. 20. III Lemma 3.2, p. 107, states the two squares at a fixed top field. II Corollary 1.33, p. 71, uses the same coprime Sylow-index principle on cohomology. II Proposition 3.2, p. 79, gives the transfer in Tate degree minus two, and V Proposition 3.18, p. 162, gives its coset formula. [Milne, p. 20](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=29) · [p. 107](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=116) · [p. 71](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=80) · [p. 79](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=88) · [p. 162](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=171)
+
+[Lean, read] The production proof and indicated direct supplies are read at the fixed A2 version. [Open] Separate review of this reconstruction and pinned kernel replay remain open.
 
 ### 15.4.4 Axis IV: Arithmetic geometry versus nuclear functional analysis — and the opposite fate of $\mathbb F_q(X)$
 

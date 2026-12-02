@@ -870,6 +870,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 **Chapter 15, §15.4.3.16.** Transport the quadratic field norm to the separable-closure image, extract index two from finite abelian reciprocity, and use the open norm cosets to produce the sign character in the Weil Gauss calculation. Work out both norm groups over $\mathbb Q_3$ and the failure in degree three. [Subsection](../chapters/15-two-proofs-side-by-side.md#quadratic-local-norm-image)
 
+**Chapter 15, §15.4.3.17.** Use norm and transfer compatibility at the Sylow stages to prove surjectivity, the exact commutator kernel and the abelianized isomorphism. Follow the same finite equivalence to the norm-index consumer. [Subsection](../chapters/15-two-proofs-side-by-side.md#abstract-reciprocity-sylow)
+
 **Chapter 15, §15.4.3.15.** Compare norm order, the extending absolute value and the Haar modulus over a finite local extension. Read the quadratic wrappers and their direct consumers and use the same two quadratic fields for ball images and half-density weights. [Subsection](../chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus)
 
 **Chapter 8 [§8.4.35](../chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments).** Finite coset projection, companion-lattice translation, all-order jets and the exact p-power table loss. Local R3 covers the named production body and direct consumers.

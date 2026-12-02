@@ -3280,6 +3280,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - Levent Alpöge with Claude supplied A2's splitting-target comparison, the fixed-unit norm comparison and the integral discriminant consumer. [A2](sources/SOURCES.md#a2) · [Source and declaration record](sources/SOURCES.md#ch05-embedding-norm)
 - Hongmin Li with OpenAI Codex supplied the English proof, the separation of root and embedding multiplicities, the cubic and finite-field calculations, and the deletion examples. [Subsection](chapters/05-the-square-root-barrier-core-gm.md#53132-why-the-multiplication-determinant-is-a-product-of-embedding-values)
 
+### Chapter 15 finite abstract reciprocity (§15.4.3.17)
+
+- **Levent Alpöge with Claude.** [Lean, read] Fixed A2 supplies the Sylow pullback, transfer composition, surjectivity, commutator kernel and abelianized isomorphism. [Declaration ledger](sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+- **Mathlib contributors.** Thomas Browning, Chris Hughes and the other credited file authors supply the transfer, Sylow, order, finite quotient and abelianization facts. [Pinned declarations](sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+- **J. S. Milne.** [Paper] The cited edition records finite Artin reciprocity, its local squares and the classical transfer and Sylow calculations. [Printed page references](sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+- **Hongmin Li with Codex assistance.** [Expository] The book reconstructs both Sylow arguments and their finite norm consumer, with explicit discrete modules and two finite-group counterexamples. [Section](chapters/15-two-proofs-side-by-side.md#abstract-reciprocity-sylow)
+
 ### Chapter 15 quadratic local norm image and Weil sign
 
 - **Levent Alpöge with Claude.** [Lean, read] A2 supplies the finite abelian index production entry, the transport to a separable-closure image, continuity and properness of the field norm, and the sign constructor with its Weil applications. [Declaration ledger](sources/SOURCES.md#chapter-15-quadratic-local-norm-image)
