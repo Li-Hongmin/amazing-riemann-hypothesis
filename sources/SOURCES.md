@@ -11101,10 +11101,9 @@ Archive A2 tar SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa9
 
 The local assembly is author-level R3. The inherited coordinate equalities
 are used as equations. §19.6.1 has a scoped distinct-source review.
-The latest §19.6.2 review is same-source preliminary. §19.6.3's
-acceptance-script repair has a separate queued review. Independent
-review of §19.6.4 and Lean kernel replay remain [Open]. The examples
-are [Expository].
+The latest reviews of §19.6.2 and of the §19.6.3 acceptance repair
+are same-source preliminary. Independent review of §19.6.4 and Lean
+kernel replay remain [Open]. The examples are [Expository].
 
 **Published references.** André Weil, *Sur la formule de Siegel dans la théorie
 des groupes classiques*, Acta Math. 113 (1965), 1–87, Proposition 8,
