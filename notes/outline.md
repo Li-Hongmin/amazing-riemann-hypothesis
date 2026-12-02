@@ -957,6 +957,8 @@ Chapter 4 [§4.10.30](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p1
 
 [§4.10.34](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-analytic-identity) proves the complex scalar identity theorem for a preconnected set with ambient analyticity. It traces the germ at 2 in each of the alternating Abel equality and the even completed functional equation. [Pinned declarations](../sources/SOURCES.md#ch04-analytic-identity-sources)
 
+[§4.10.34.1](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#normed-completion-analytic-transport) completes the normed target over the original scalar field, proves preservation of coefficients and zero germs, and explains the completeness used by the auxiliary identity theorem. [Pinned sources](../sources/SOURCES.md#ch04-normed-completion-sources)
+
 ### Chapter 16 scalar-domain correction
 
 §16.6.6 now separates all-natural-number scalar branches from active lattice rows; two scalar hand calculations and the active-index LamAre proof supplement the unchanged matrix models and conditional assembly. Existing §16.6 navigation applies; no chapter or numbered section is added.
