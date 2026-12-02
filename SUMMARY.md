@@ -40,6 +40,7 @@
   - [Normalized induction and Jacquet modules (§§7.4.3.8–13)](chapters/07-normalized-induction-reading-guide.md)
 - [8. Divisibility at inert primes](chapters/08-divisibility-at-inert-primes.md)
 <!-- Chapter 8 includes §8.4.5.1 (#8451-from-the-gauss-point-to-the-unscaled-kernel-jet) and §8.4.5.2 (#8452-from-a-finite-jet-expansion-to-entrystar) on the first Gauss bound and its finite EntryStar_of supply. -->
+<!-- Chapter 8 §8.4.10.2 (#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation) reads the Hasse integrality and translation-degree production. -->
   - [8.4.12.1 Why restriction to one place preserves the same InClass witness](chapters/08-single-place-class-restriction.md)
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
 <!-- Chapter 9 includes §9.4.32 (#9432-lowering-word-weights-and-stability-of-the-lowest-k-type-span), §9.4.33 (#9433-highest-weight-lines-compact-irreducibility-and-casimir-transfer), §9.4.36 (#9436-unitary-representations-formal-degrees-and-discrete-series-behind-the-gram-off-diagonal-bounds), §9.4.37 (#9437-flag-normal-forms-isotropic-quotient-alignment-and-the-amplitude-covariance-interface), §9.4.38 (#9438-why-the-degenerate-flag-branch-is-impossible), §9.4.39 (#9439-normal-forms-when-the-isotropic-flags-meet), and §9.4.40 (#9440-normal-forms-for-disjoint-flags-with-a-nonzero-leading-minor). -->

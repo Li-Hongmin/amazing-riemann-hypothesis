@@ -1853,6 +1853,14 @@ the exact uses of the representative in the Sylow and closed-subgroup arguments.
 - **Community and earlier reviews.** Aapo Lipponen and the LUMI contributors provide the existing first-Gauss navigation. The book records the preliminary and distinct-source reviews of the earlier consumer arguments with their own scopes. [Community] [Consumer source and review record](sources/SOURCES.md#ch08-first-gauss-entrystar-sources)
 - **This book.** Hongmin Li with AI assistance supplies the English production walkthrough, the two coefficient tables, the characteristic-two calculation and the producer-to-consumer map. [Expository] [§8.4.10.1](chapters/08-divisibility-at-inert-primes.md#84101-from-directional-hasse-coefficients-to-minor-capacity)
 
+### Chapter 8 §8.4.10.2 · Integral Hasse coefficients and translation degree
+
+- **Levent Alpöge with Claude.** A2 supplies the nested coefficient subrings, the total degree calculation for the same translated polynomial, the three Hasse conclusions and their wiring to `TermBound_of`. [Lean, read] [Source register](sources/SOURCES.md#ch08-hasse-integral-translation-sources)
+- **Mathlib contributors.** The polynomial evaluation, coefficient rules, ultrametric norm estimates, weighted homogeneity and finitely supported degrees are library inputs. [Lean] [Pinned source register](sources/SOURCES.md#ch08-hasse-integral-translation-sources)
+- **Dvir, Kopparty, Saraf and Sudan.** The versioned paper records the coordinate coefficient convention. [Paper] [Definition 2 and equation (1), PDF p. 6](https://arxiv.org/pdf/0901.2529v2#page=6)
+- **Aapo Lipponen and LUMI contributors.** The community guide locates the first-Gauss jet estimate. [Community] [Pinned guide](https://github.com/aapolipponen/rh-lean-check-lumi/blob/c6d0e2bc06/docs/04-chain-and-one-half.md#L149-L158)
+- **This book.** Hongmin Li with AI assistance supplies the source walkthrough, two complete translations, two hypothesis-deletion examples and the map to the coefficient norm at the finite-term consumer. [Expository] [§8.4.10.2](chapters/08-divisibility-at-inert-primes.md#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation)
+
 ### Chapter 8 §§8.4.10–13 · From the positive Hecke bound to normalized place tests
 
 - **Alpöge with Claude.** The weighted Gauss estimate, numerical bridge, finite jet transport and normalized local norm supply are the production proofs in A2. [Archive declarations and review record](sources/SOURCES.md#ch08-positive-hecke-jet-norm-sources)
