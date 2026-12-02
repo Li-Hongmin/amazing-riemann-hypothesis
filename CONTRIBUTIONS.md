@@ -2948,6 +2948,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib community.** Aaron Anderson's Gauss lemma file constructs the normalized lift. The pinned splitting, root, integral-closure and coefficient-map inputs are credited in the source register. [Mathlib declarations](sources/SOURCES.md#chapter-12-monic-fraction-field-factor-descent)
 - **This book.** Hongmin Li with Codex explains the production proof and the handoff to the local denominator calculation. The examples work over the integers and over the integrally closed non-UFD $\mathbb Z[\sqrt{-5}]$. [Subsection](chapters/12-galois-representations-and-local-langlands.md#why-monic-fraction-field-factors-descend-to-the-coefficient-ring)
 
+### Chapter 12 §12.4.4, Integrality in scalar towers
+
+- **Mathlib community.** Kenny Lau's integral-closure files supply the transitivity proof, Andrew Yang's finite-module Cayley–Hamilton supplies the monic annihilator, and Kim Morrison's matrix work supplies the adjugate-based identity. The Jacobson induction and its contributors are credited in the earlier entry. [Declaration register](sources/SOURCES.md#chapter-12-integrality-in-scalar-towers)
+- **Levent Alpöge with Claude.** A2 uses the finite-type field result to identify the same affine residue field and construct the complex point in the open-cover proof. [A2 consumer](sources/SOURCES.md#chapter-12-integrality-in-scalar-towers)
+- **This book.** Hongmin Li with Codex explains the finite coefficient algebra, the matrix on a generating family and the two consumer arguments. The calculations include an infinite integral middle algebra, a nonfree finite module and two tests of the hypotheses. [Subsection](chapters/12-galois-representations-and-local-langlands.md#how-a-finite-set-of-coefficients-makes-integrality-transitive)
+
 ### Chapter 12 §12.4.4, full integral orders by left multipliers
 
 - **Levent Alpöge with Claude.** A2 supplies the span denominator lemma, the left multiplier construction and the full order existence proof, with the forwarding call for cofinite integral matrix units. [Declaration register](sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
