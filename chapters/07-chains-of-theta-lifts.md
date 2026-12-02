@@ -3927,11 +3927,125 @@ This supplies the square-root and inverse-square-root factors at integral elemen
 
 **Remark.** Bernstein and Zelevinsky use this integral matrix subgroup in the structure of $\mathrm{GL}_n(F)$ in the 1976 English translation, §3.1, printed p. 28. The general compact-open subgroup selection and coefficient projection are developed in [§§7.4.3.29–30](#74329-why-fixed-vectors-complement-the-coinvariant-relations). The source record identifies the local field, chart and diagonal supplies used here. [Bernstein–Zelevinsky](https://www.uni-muenster.de/imperia/md/content/theoretische_mathematik/topologie/bernstein-zelevinsky.pdf) · [Reading scope](../sources/SOURCES.md#ch07-compact-units)
 
+<a id="fixed-vectors-opposite-vacuum-orbit"></a>
+
+#### 7.4.3.33 Fixed vectors and the opposite vacuum orbit
+
+At an unramified inert place, a local test vector fixed by the integral subgroup on one side can be written using translates of a single vacuum by the other group. This gives the finite sums used in the local spherical-lattice argument. The route here is through lattice classes and descent in a natural-number height. The split-place identification in §7.4.3.1 uses its own local model.
+
+**Example before the definitions.** In dimension one on each side over an unramified quadratic extension of $\mathbb Q_3$, both unitary groups are integral. Their orbit of the vacuum is a singleton. Yet the translation model has infinitely many lattice classes. On the class of $1/3$, the norm-one element $(1+3i)/(1-3i)$ acts by a nontrivial cube root of unity even though it fixes the class. The scalar is essential. The two computations below give the exact phase and the resulting fixed line.
+
+**Local data.** Let $L$ be a complete discretely valued field of characteristic zero, with multiplicative valuation $v$ with values in $\{0\}\cup\langle\gamma\rangle$ as in A2, with $\gamma=v(\varpi)<1$ the specified generator. Write $\mathcal O=\{a:v(a)\le 1\}$ and $\bar a=\sigma(a)$. The unramified input requires $\sigma^2=1$, $v(\bar a)=v(a)$, $\bar\varpi=\varpi$, some integral $a$ with $v(\bar a-a)=1$, and residue cardinality $q^2$ for an odd integer $q\ge2$. The residue field has odd characteristic, so $2$ is a unit in $\mathcal O$. Take integral invertible hermitian matrices $J_S,J_T$ of sizes $n,n'$ (their inverses are integral too), a unit $\delta$ with $\bar\delta=-\delta$, and an additive character $\psi:L\to\mathbb C^\times$ trivial on the fixed integral scalars with $\psi(\varpi^{-1}a)\ne1$ for some fixed integral $a$. Write $x^\dagger=\bar x^{\,t}$ and put
+$$
+D=\operatorname{Mat}_{n'\times n}(L),\qquad
+\Lambda=\operatorname{Mat}_{n'\times n}(\mathcal O),\qquad
+H(x,y)=\delta\operatorname{tr}(J_S^{-1}y^\dagger J_Tx),\quad B(x,y)=H(x,y)+\overline{H(x,y)}.
+$$
+Let $G_S=U(J_S)$ and $G_T=U(J_T)$, where $U(J)=\{g:g^\dagger Jg=J\}$. Put $K_S=G_S\cap\mathrm{GL}_n(\mathcal O)$ and $K_T=G_T\cap\mathrm{GL}_{n'}(\mathcal O)$. These subgroups preserve the standard lattices in both directions. The ring $\mathcal O$ is compact by completeness and the finite quotients by powers of $\varpi$. The pairs of integral matrices $(g,g^{-1})$ form a closed subset of a product of compact matrix spaces, cut out by the two inverse equations. The unitary equation is closed there, so $K_S$ and $K_T$ are compact. The proof below uses their integral group action.
+
+A `LocPair` consists of the above numerical and ring data and the following laws on a complex vector space $M$. There is a group action $\omega:G_S\times G_T\to\mathrm{GL}_{\mathbb C}(M)$, given in A2 as a monoid homomorphism into linear endomorphisms. The translation operators obey
+$$
+\rho(0)=1,\qquad \rho(x)\rho(y)=\psi(B(x,y)/2)\rho(x+y),\qquad
+\omega(g,h)\rho(x)=\rho(hxg^{-1})\omega(g,h).
+$$
+A vacuum $t$ satisfies $\rho(u)t=t$ for every $u\in\Lambda$. The translates of **all** vacua span $M$, and every $(k_S,k_T)\in K_S\times K_T$ fixes every vacuum. For the theorem, pick one vacuum $s\ne0$ and require that $\rho(D)s$ alone span $M$. This is the cyclicity required of the chosen vacuum.
+
+The fixed spaces $M^{K_S}$ and $M^{K_T}$ consist of $w$ fixed by $\omega(k,1)$ and $\omega(1,k)$ respectively for every $k$ in the relevant subgroup. Define $S_S$ to be the complex span of $\omega(g,1)s$ for $g\in G_S$, and $S_T$ to be the complex span of $\omega(1,h)s$ for $h\in G_T$. Each span consists of finite linear combinations, allowing the empty sum. All operations below take place in the algebraic vector space $M$.
+
+**Lemma (finite-support descent).** Suppose $M=\bigoplus_{c\in I}V_c$ with $\dim V_c\le1$, a group $K$ permutes the summands, and $\mu:I\to\mathbb N$ is constant along orbits. Let $S\subseteq M^K$ be a subspace. Assume that for every orbit $O$ admitting a nonzero fixed vector in $W_O=\bigoplus_{c\in O}V_c$, there are $v\in S$ and $u$ supported strictly below the height of $O$ with $0\ne v-u\in W_O$. Then $M^K=S$.
+
+*Proof.* Projection to any union of orbits commutes with $K$ because the decomposition is direct and stable. Within an orbit a fixed vector is determined by its projection to any one summand, since a group element transports that projection to every other summand. Thus $\dim W_O^K\le1$, including infinite orbits. For the witness $v$, projection to $W_O$ gives $v-u$ and projection to the complement gives $u$, so both are fixed. By strong induction on the orbit height, every fixed orbit component of $u$ belongs to $S$. Only finitely many components occur, so $u\in S$. Hence the nonzero $v-u$ spans $W_O^K$ inside $S$. The zero fixed space requires no witness. Summing the finitely many orbit components of any fixed vector proves the lemma. This expands the coordinate and height argument in `FixedMemOfOrbitHeight.lean:44–79,94–157,167–258`.
+
+**Theorem (two vacuum-orbit spans, with local lattice inputs).** For the same `LocPair` and nonzero cyclic vacuum above, use the local integral-Gram and extremal Gram-class suppliers described below on the given and adjoint-transposed data. Then
+$$
+M^{K_S}=S_T,\qquad M^{K_T}=S_S.
+$$
+The inclusions from left to right are the first and second clauses, respectively, of `HoweUnram`.
+
+*Proof of the second clause.* Put $e_x=\rho(x)s$. Additivity of $\psi$ makes its values invertible. The multiplication law gives $\rho(-x)\rho(x)$ a nonzero scalar times the identity, so $e_x\ne0$. For $u\in\Lambda$ the same law gives $e_{x+u}=\psi(-B(x,u)/2)e_x$. Each $c=x+\Lambda$ therefore defines one line $V_c=\mathbb C e_x$. These lines span by cyclicity.
+
+The trace identities give $\overline{H(x,y)}=-H(y,x)$, so $B$ is alternating and additive in both arguments. For $u\in\Lambda$,
+$$
+\rho(u)e_x=\psi(B(u,x))e_x.
+$$
+These eigencharacters distinguish lattice classes. For $z=x-y\notin\Lambda$, the matrix $\delta J_S^{-1}z^\dagger J_T$ has a nonintegral entry $b$, since multiplication by the forms and the skew unit is invertible over the integral lattices. Choose the transposed entry of $u$ to be $\varpi^{-1}a/(2b)$, and the other entries zero, where $a$ is the fixed integral scalar from the character hypothesis. Discreteness gives $v(b)\ge v(\varpi)^{-1}$, so the entry is integral. The trace then gives $H(u,z)=\varpi^{-1}a/2$. This scalar is fixed by conjugation, so $B(u,z)=\varpi^{-1}a$ and the two eigenvalues differ. To see independence, take a nontrivial finite dependence of minimum length. Apply $\rho(u)$ minus the eigenvalue on one summand, choosing $u$ to distinguish it from another summand. The resulting shorter dependence still has a nonzero coefficient. A single nonzero $e_x$ cannot give a dependence. Thus $M$ is the algebraic direct sum of the $V_c$.
+
+By covariance and vacuum fixity, $\omega(1,k)e_x=e_{kx}$ for $k\in K_T$. Left multiplication by $k$ acts on $D/\Lambda$ since both $k$ and $k^{-1}$ preserve integral columns. The height from the archive is
+$$
+\mu(x+\Lambda)=\operatorname{latIdx}(x)
+=\#\operatorname{im}\bigl(\mathcal O^n\longrightarrow L^{n'}/\mathcal O^{n'},\ a\longmapsto xa+\mathcal O^{n'}\bigr).
+$$
+The image is finite because multiplying $x$ by a sufficiently large power of $\varpi$ clears its denominators and the residue field is finite. Adding an integral matrix leaves the displayed map unchanged. Left multiplication by $k$ induces an automorphism of the target quotient and preserves the image cardinality. The product action makes $\omega(g,1)$ commute with $\omega(1,k)$, so $S_S\subseteq M^{K_T}$.
+
+Here is the supplier and its use in the descent. For an orbit $O=K_T(x+\Lambda)$ with a nonzero fixed vector, the projection onto $V_{x+\Lambda}$ is nonzero by transitivity. Hence any $h\in K_T$ with $hx-x\in\Lambda$ acts trivially on $e_x$, giving $\psi(B(x,hx-x)/2)=1$. The theorem uses the following four local lattice implications for the original and the swapped pair.
+
+1. For every $x$, if every integral unitary $h$ with $hx-x\in\Lambda$ has the displayed trivial phase, there is $\ell\in\Lambda$ such that $z=x-\ell$ has $zJ_S^{-1}z^\dagger\in\operatorname{Mat}_{n'}(\mathcal O)$.
+2. For each $z$ with integral Gram as above, there is a finite set $C$ containing $z$ with distinct classes and coefficients $c_y\ne0$. For every $y\in C$, require the integral-kernel inclusion $K_z\subseteq K_y$, where $K_x=\{b\in\mathcal O^n:xb\in\mathcal O^{n'}\}$, and $yJ_S^{-1}z^\dagger J_T\mathcal O^{n'}\subseteq\mathcal O^{n'}$. For all $b,b'\in\mathcal O^n$ and $c\in\mathcal O$ with $z(cb),z(cb')$ integral, also require that $c((yb)^\dagger J_T(yb')-(zb)^\dagger J_T(zb'))$ is integral. The resulting $v=\sum_{y\in C}c_y e_y$ lies in the span of vacua for lattices $\Lambda a^{-1}$ with $a\mathcal O^n$ self-dual for $J_S$.
+3. For every such self-dual lattice, $a=gk$ for $g\in G_S$ and $k\in\mathrm{GL}_n(\mathcal O)$. Self-duality here means that $a^\dagger J_Sa$ and its inverse are integral.
+4. For every $z,y$ with the integral Gram and the pair conditions of item 2, if $\operatorname{latIdx}(y)=\operatorname{latIdx}(z)$ then $y+\Lambda=hz+\Lambda$ for some $h\in K_T$.
+
+The first item is the integral-Gram supplier, which combines the Cayley phase implication with the integral Gram criterion. Apply item 1 to $x$, then form the extremal sum of item 2 at $z=x-\ell$. Item 4 will identify its terms of full height. The self-dual lattice factorization gives $a=gk$ with $g\in G_S$, $k\in\mathrm{GL}_n(\mathcal O)$, so $\Lambda a^{-1}=\Lambda g^{-1}$. Covariance sends any vacuum for this lattice back by $\omega(g^{-1},1)$ to an original vacuum, and the original vacuum space is $\mathbb C s$. Indeed the fixed integral translation characters just proved are trivial only on the zero class, whose line is $\mathbb C s$. Thus $v\in S_S$. The kernel inclusion $K_z\subseteq K_y$ gives $\operatorname{latIdx}(y)\le\operatorname{latIdx}(z)$ by the quotient surjection. In the equality case the integral-unitary Gram-class supplier gives $y+\Lambda=hz+\Lambda$ for some $h\in K_T$. Take $u$ to be the subsum of strictly lower height. Then $v-u\in W_O$, since $z+\Lambda=x+\Lambda$, and its $z$-component is $c_z e_z\ne0$. This supplies the witness for the lemma, which gives $M^{K_T}\subseteq S_S$.
+
+*Proof of the first clause.* Put $D'=\operatorname{Mat}_{n\times n'}(L)$ and
+$$
+A(X)=J_T^{-1}X^\dagger J_S,\quad
+A^{-1}(x)=(J_TxJ_S^{-1})^\dagger,\quad
+\rho'(X)=\rho(A(X)),\quad\omega'(h,g)=\omega(g,h).
+$$
+Both $A$ and its inverse preserve integral matrices between the two sizes. The field data and $\psi$ stay the same, $J_S,J_T$ exchange roles and $\delta$ becomes $-\delta$, which is again a skew unit. The unramified, parity and character fields carry over. The sign in the translation law follows from
+$$
+H(A(X),A(Y))=\delta\operatorname{tr}(YJ_T^{-1}X^\dagger J_S),
+\qquad
+\overline{H(A(X),A(Y))}
+=-\delta\operatorname{tr}(J_T^{-1}Y^\dagger J_SX)=H'(X,Y).
+$$
+Here $H'$ uses the swapped data and the trace can be cycled across the two rectangular sizes. Thus $B(A(X),A(Y))=B'(X,Y)$, and $A$ is additive and takes zero to zero. The unitary identities give $A(gXh^{-1})=hA(X)g^{-1}$, which transports the covariance law. The bijections on $D$ and its lattice preserve the set of vacua, the all-vacua spanning field and the cyclicity of the same $s$. Integral fixation follows from $\omega'(k_T,k_S)=\omega(k_S,k_T)$, and $s\ne0$ is unchanged. This verifies the adjoint exchange on the same $M$.
+
+Apply the second clause to the swapped pair. Its right integral subgroup is the original $K_S$, and $\omega'(1,g)=\omega(g,1)$ gives exactly the original fixedness predicate. Its left orbit is $\omega'(h,1)s=\omega(1,h)s$. This proves $M^{K_S}\subseteq S_T$. The reverse inclusion follows from the commuting actions and vacuum fixity as before.
+
+**Hand calculations in the smallest positive dimensions.** With either dimension zero, $D=0$ and cyclicity already forces $M=\mathbb C s$. The first possible nonzero parameter space is $(n,n')=(1,1)$. Both examples use this pair. Its full unitary groups are already integral, so their vacuum translates are all equal. The calculations still have nontrivial translation and stabilizer phases.
+
+For the common model let $p$ be odd, $i^2=d$ with $d$ a nonsquare unit modulo $p$, $L=\mathbb Q_p(i)$, and $\mathcal O=\mathbb Z_p[i]$. The polynomial for $i$ stays irreducible modulo $p$, and the valuation on $L$ has uniformizer $p$ and residue field $\mathbb F_{p^2}$. Conjugation preserves the valuation and sends $i$ to $-i$, with $-2i$ a unit. Take $J_S=a$, $J_T=b$ in $\mathbb Z_p^\times$, $\delta=i$, $r=b/a$ and $\psi(z)=\chi((z+\bar z)/2)$, where $\chi$ is the additive character of $\mathbb Q_p$ obtained by exponentiating $2\pi i_{\mathbb C}$ times the finite negative-power part of its $p$-adic expansion. Thus $\chi$ kills $\mathbb Z_p$, and $\chi(c/p)=\zeta_p^{c\bmod p}$ for $c\in\mathbb Z_p$ and $\zeta_p=\exp(2\pi i_{\mathbb C}/p)$. Here $B(x,y)=ir(x\bar y-\bar x y)$.
+
+Use one basis line for each $x+\mathcal O$, with symbols $e_x$ subject to $e_{x+u}=\psi(-B(x,u)/2)e_x$ for $u\in\mathcal O$. These relations are consistent because $B(\mathcal O,\mathcal O)/2$ is integral and fixed by conjugation. Define, on the symbols,
+$$
+s=e_0,\qquad
+\rho(z)e_x=\psi(B(z,x)/2)e_{z+x},\qquad
+\omega(g,h)e_x=e_{hxg^{-1}}.
+$$
+For a shift of $x$ by $u$, the change in the exponent in $\rho(z)e_{x+u}$ is $B(z,u)/2-B(z+x,u)/2=-B(x,u)/2$. Thus translations respect the relations. For $g,h$ of norm one, $v(g)=v(h)=1$ and multiplication by $hg^{-1}$ preserves $\mathcal O$ and $B$, so the action respects the relations too. Bilinearity gives the translation product and invariance of $B$ gives covariance. We have $e_x=\rho(x)s$, so the chosen vacuum is cyclic. The integral translation character calculation shows that $\mathbb C e_0$ is the entire vacuum space, which both groups fix. This verifies the all-vacua spanning and fixation fields of the same local model.
+
+For any nonzero class write a representative $x=p^{-m}u$ with $m\ge1$ and $u\in\mathcal O^\times$. Set $t=p^{2m-1}i$ and $k=(1+t)/(1-t)$. Then $\bar k=k^{-1}$ and $(k-1)x\in\mathcal O$. The phase is given by
+$$
+\frac{B(x,(k-1)x)}2
+=\frac{ir\, x\bar x(\bar k-k)}2
+=\frac{-2dr\,u\bar u}{p(1-dp^{4m-2})}.
+$$
+Its numerator after multiplication by $p$ is a unit. On the line of $x$ the action of $\omega(1,k)$ is consequently a nontrivial $p$th root of unity. The action of $\omega(k^{-1},1)$ is the same. The projection of a fixed vector onto that line is fixed under its stabilizer, so its coefficient is zero. The scalar calculation treats every depth, and proves that both fixed spaces are exactly $\mathbb C e_0$ in these examples.
+
+The named lattice implications can also be checked directly in these two models. A parameter satisfying the stabilizer phase condition must be integral by the formula above, so one can shift it to zero. Integral $z\bar z/a$ forces $z\in\mathcal O$. For such $z$ take $C=\{z\}$ and $c_z=1$, with $e_z=s$ already the vacuum for the standard lattice. A self-dual scalar matrix is an integral unit, so its factorization uses $g=1$. The kernel condition forces every comparison $y$ to be integral, and then $h=1$ gives the asserted equality of classes. The same reasoning applies to the exchanged numerical data.
+
+**First calculation, right fixedness over $\mathbb Q_3$.** Let $(p,d,a,b)=(3,-1,1,1)$ and take $x=1/3$. Its height is $9$, since multiplication by $1/3$ gives image $3^{-1}\mathcal O/\mathcal O$. For $k=(1+3i)/(1-3i)$, the above quotient is $B(x,(k-1)x)/2=1/15$, and $\psi(-1/15)=\zeta_3$ because $-1/5\equiv1\pmod3$. The vector $w=3e_0$ is fixed on the right and has the opposite orbit expression
+$$
+w=2\omega(1,1)s+\omega(k,1)s.
+$$
+Under exchange, $A(X)=\bar X$, $\delta'=-i$ and $\omega'(k,1)=\omega(1,k)$. Therefore the same right fixedness becomes left fixedness in the swapped pair, and the expression reads $2\omega'(1,1)s+\omega'(1,k)s$.
+
+**Second calculation, left fixedness over $\mathbb Q_5$.** Let $(p,d,a,b)=(5,2,2,3)$, take $x=1/5$ of height $25$, and put $g=(1+5i)/(1-5i)$. The quotient $B(x,(g-1)x)/2$ is $6/245$ with $6/49\equiv4\pmod5$. The old left action of $g$ sends $x$ to $g^{-1}x$ and multiplies its line by $\psi(6/245)=\zeta_5^4$. The exchange uses $A(X)=(2/3)\bar X$, so $X=3/10$ maps to $x$ and $A(gX)=g^{-1}x$. In the exchanged data $B'(X,(g-1)X)/2=-6/245$, and the new right action $\omega'(1,g)$ produces the same $\zeta_5^4$. The vector $w=-2e_0$ has the original opposite orbit expression $\omega(1,g)s-3\omega(1,1)s$. In the swapped pair it is $\omega'(g,1)s-3\omega'(1,1)s$. The two rank-one cases show explicitly why the exchange changes the parameter by an adjoint and the skew unit by a sign.
+
+**Counterchecks.** For either calculated model $V$, let $M=V\oplus V$ with diagonal actions and $s=(e_0,0)$. The all-vacua spanning field survives because $(e_0,0)$ and $(0,e_0)$ are both vacua and their translates span their copies. The remaining `LocPair` laws hold componentwise, and $s$ is a nonzero vacuum. The four lattice implications still hold by the preceding rank-one verification, using $e_z=\rho(z)s$ in the first copy in item 2. The vector $(0,e_0)$ is fixed on both sides and lies outside both orbit spans of $s$.
+
+The same example gives a failure if one replaces algebraic cyclicity by dense cyclicity. Enumerate lattice classes by $\mathbb N$, with zero first, and embed the first copy by sending its chosen basis to the standard basis of $\ell^2(\mathbb N)$. Partition $\mathbb N$ into disjoint infinite sets $I_j$ indexed by the classes and send basis vector $j$ of the second copy to the vector with coordinates $2^{-k-1}$ on the $k$th element of $I_j$ and zero elsewhere. Any nonzero finite combination of these second-copy images has infinite support, so the combined map is injective. Give $M$ its induced norm, keeping its original algebraic actions and spaces. The chosen vacuum translates densely because their image contains every finitely supported sequence, and the other original fields still hold. Each opposite orbit span is one-dimensional and closed, and $(0,e_0)$ is outside it. The auxiliary norm is used only for the replacement hypothesis of dense span. Under algebraic cyclicity the theorem gives a finite expression directly. Writing a norm closure in its conclusion would only assert membership in the closure and would omit the finite expression needed by the consumer.
+
+**Use and provenance.** The assembly in `RhoMemOfMkEq.lean:250–256` puts the direct right-fixed proof in slot 2 and the exchanged proof in slot 1 of `HoweUnram.lean:8–19`. In `GenOf.lean:20–51`, one `LocData` supplies a single local pair, a nonzero cyclic vacuum, and maps $\iota_S,\iota_T$ into the two groups at the place. The action identity maps integrally fixed vectors to the hypotheses of the corresponding local slot. Inclusion of the Schwartz–Bruhat submodule into ambient functions sends each finite orbit sum to the corresponding sum on the same model vacuum. For slot 1 the generator maps by $\iota_T$, and for slot 2 it maps by $\iota_S$. The actual local chart, its vacuum and cyclicity, the action comparison and the local matching needed elsewhere remain explicit inputs. The details of the lattice suppliers and provenance are in [the §7.6.1 source entry](#vacuum-orbit-fixed-space-supply).
+
+The archive proof is by Alpöge with Claude. Takeda’s author preprint arXiv:1206.3589v2 (7 July 2012), pp. 2–3 and §6 (pp. 19–22), explains the relation of self-dual tensor lattices and fixed vectors to the two classical lattice-model lemmas, with an additional focus on even residue characteristic. Shin’s author preprint, p. 12, §5.2 and Theorem 5.4, records the unramified spherical consequences of Howe’s theorem at the level of irreducibles and Hecke actions. These comparisons motivate the setting. The conditional finite-sum proof, two calculations and counterchecks here follow the specific A2 interface. [Takeda preprint](https://arxiv.org/abs/1206.3589) · [Shin preprint, p. 12](https://math.berkeley.edu/~swshin/modpTheta.pdf#page=12)
+
 ## 7.5 Remarks and formalization notes
 
 ### 7.5.1 Honest audit of formalization scope in P17: `structure` bundles, `UnusedSlot72`, and unread cones
 
-The [split-place supply for Proposition 7.3f](#split-place-supply-for-proposition-73f) identifies the local representation input separately from the vacuum-span and tensor-matching interfaces.
+The [split-place supply for Proposition 7.3f](#split-place-supply-for-proposition-73f) identifies the local representation input separately from the vacuum-span and tensor-matching interfaces. [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit) proves both inert-place fixed-space inclusions with the local lattice inputs listed in [§7.6.1](#vacuum-orbit-fixed-space-supply).
 
 Reading the actual Lean source of node `P17` brings two essential realities into sharp focus [Expository]:
 
@@ -4058,7 +4172,7 @@ The archive is A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a
 - **Actual local path [Lean, read] (R3).** The call at `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/PairLiftOfHoweDualityBernstein.lean:35–39` uses `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaLiftGeneralLinear.lean:9–10`, then `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/GlThetaLiftIsClosed.lean:8` and `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaLiftGlOfZelevinskyClassification.lean:9–13`. The latter applies `Mix.top` for irreducibility and `lift_of_irr` for identification. Their bodies are at `src/Development/AutomorphicArithmetic/ThetaCorrespondence/GeneralLinearGroups/ImportsAlt.lean:19–56` and `src/Development/AutomorphicArithmetic/ThetaCorrespondence/FockModels/MingZel.lean:17–44`. The interface takes a general unitary-product hypothesis. The proof term ignores that argument and proves the needed special case from the geometric lemma, Bernstein–Zelevinsky finiteness and Zelevinsky polynomiality.
 - **Rank descent and germs [Lean, read] (R3 for the listed bodies).** The ball identity and contraction are assembled in `src/Development/WeilBound/RepresentationTheoryGL/PointAveraging/MinkowskiBalls/ValLeOneOfLc.lean:382–460`, with rank localization in `src/Development/WeilBound/RepresentationTheoryGL/PointAveraging/MinkowskiBalls/MemBallMSelf.lean:134–194`. Germ extraction, uniqueness and propagation occur at `src/Development/WeilBound/RepresentationTheoryGL/PointAveraging/MinkowskiBalls/MeasurableSetBallM.lean:347–405`, `src/Development/WeilBound/RepresentationTheoryGL/PointAveraging/MinkowskiBalls/GermUnique.lean:137–157` and `src/Development/WeilBound/RepresentationTheoryGL/PointAveraging/MinkowskiBalls/RepInvApply.lean:33–75`. The covariance and induced map are at `src/Development/WeilBound/CoreStatements/TemperedRepresentationTheory/GermIntegrals/RealPowerProductEqOne.lean:56–133` and `src/Development/WeilBound/CoreStatements/TemperedRepresentationTheory/GermIntegrals/LFrob.lean:26–78`.
 - **Input boundary [Lean].** The textbook statement assumes the irreducibility conclusion of `Mix.top`. That body packages the determinant representation using smoothness and unitarity of the character, uses smooth irreducible unitarisable input on the first block, and applies `nolow` with $r<t$ to rule out the lowest determinant-block exponent in the relevant off-diagonal cell. Its further inputs `geometricLemmaFiltration_unconditional`, `BernsteinZelevinskyFiniteness`, `zelevinskyPolynomialRing_of_parts`, `ss`, `cellone`, `detjac`, `nolow`, Jacquet exactness and support transfer are outside this subsection's read upgrade. The ball basis, normal form, measure covariance and support-localization dependencies retain their prior levels. The spherical classification and exactness of parabolic induction are classical inputs to the textbook parameter calculation.
-- **The two matching interfaces.** `HoweUnram` at `src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisGeometry₂/HoweUnram.lean:8–19` asks for fixed vectors on each side to lie in the opposite orbit span of a nonzero cyclic vacuum in a `LocPair`. Its producer is `howeUnram_holds` at `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/RhoMemOfMkEq.lean:250–256`, using `fixed_mem_span` and the hermitian-adjoint swap. Its deeper proof retains its prior reading level. `LocalMatching` in `src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean:581–583` concerns matched data for an `IsTriple`. The split representation identification above uses `ThetaPair`. The distinct split label consumer at `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LocalComponentMatchesOfHoweDuality.lean:65–94` also calls the split-GL theorem, then applies the product, determinant and inverse-twist rules.
+- **The two matching interfaces.** `HoweUnram` at `src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisGeometry₂/HoweUnram.lean:8–19` asks for fixed vectors on each side to lie in the opposite orbit span of a nonzero cyclic vacuum in a `LocPair`. Its producer is `howeUnram_holds` at `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/RhoMemOfMkEq.lean:250–256`, using `fixed_mem_span` and the hermitian-adjoint swap. The direct proof and its exchanged use are traced in [the vacuum-orbit entry below](#vacuum-orbit-fixed-space-supply). `LocalMatching` in `src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean:581–583` concerns matched data for an `IsTriple`. The split representation identification above uses `ThetaPair`. The distinct split label consumer at `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/LocalComponentMatchesOfHoweDuality.lean:65–94` also calls the split-GL theorem, then applies the product, determinant and inverse-twist rules.
 - **Spherical calculation [Expository].** The lattice double-coset proof evaluates the spherical Hecke character in textbook normalization. The archive consumer reads its local parameters through `RecLawsH`.
 
 #### Single-cell supply for Proposition 7.3g
@@ -4572,6 +4686,16 @@ All archive paths start at `lean/` within A2 (SHA-256 `9631b4f020199e580ba86178c
 | `fac_bound` · `src/Development/WeilBound/RepresentationTheoryGL/UnitaryDualProof/CentralProducts/PositiveProducts/PosProdOf.lean:23–85` | R2 inherited consumer | At 54–73, positive non-highest order supplies a nonzero central-character subrepresentation as a subquotient to hP, then rescales the strict bound. | `43ca3cfe9fb353bbb8094a912e2f79eee2a1f512f280cb07ba696defec3c189d` |
 
 The full decomposition into ordinary and twisted parts uses the named `UAtom`, `UDens`, `USplit` and `ULift` constructions. The relative admissibility and the pairing proportionality retain their named inputs. The wrapper `uAsm` feeds `UAdm` to `DerivTop` and `UEig` to `DerivPos`. The explicit call through `uEig` uses `uAdm`. Source reading is at author level. Kernel replay, declaration-level Main reachability and external peer review are pending.
+
+<a id="vacuum-orbit-fixed-space-supply"></a>
+
+#### Inert-place supply for the two vacuum-orbit spans
+
+- **Local data and statement [Lean, read].** `LocPair`, `locH` and `LocVac` are at `src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/NormalFam.lean:163–187`. `HoweUnram` in `src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisGeometry₂/HoweUnram.lean:8–19` requires the same nonzero cyclic vacuum in both slots.
+- **Production [Lean, read], local R3.** In `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/RhoMemOfMkEq.lean:107–132,145–240,250–256`, `step` builds the highest-orbit witness, `fixed_mem_span` applies finite height descent, and `howeUnram_holds` fills slot 2 directly and slot 1 after the hermitian-adjoint exchange. The exchange body is in `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/UnramifiedLocalDualPairSwapHermitianAdjoint.lean:137–194`.
+- **Actual use [Lean, read], local R3.** `gen_of` in `src/Development/WeilBound/ThetaLifts/SphericalLattices/GenOf.lean:13–51` takes one `LocData`. Lines 30–40 carry the right orbit through the right group map. Lines 41–51 carry the left orbit through the left group map. Both paths use that model's vacuum.
+- **Named supplies [Lean], R2 in this reading.** The Cayley phase test and integral Gram criterion, the finite Gram-class sum, the self-dual lattice factorization and the equal-height integral-unitary comparison supply the four inputs in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
+- **Textbook contribution [Expository].** The finite-support proof, two rank-one calculations and cyclicity counterexamples follow the fixed A2 definitions. Author-level reading applies to the listed interface and production bodies. Same-source preliminary review, different-source final review, Lean replay and reachability from Main remain pending.
 
 ### 7.6.2 Cross-chapter interfaces referenced in the Part II roadmap (nodes P8–P12, P15–P16, P18)
 

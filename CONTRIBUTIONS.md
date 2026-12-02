@@ -3518,3 +3518,7 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 
 - **Levent Alpöge with Claude** supply the A2 integral matrix subgroup, its compact-open proof and its use in the coefficient normalization. **The Mathlib community** supplies the units topology, compact-submonoid result and product compactness. **Bernstein and Zelevinsky** give the classical integral subgroup and the normalized cell functor. [Pinned declarations and printed sources](sources/SOURCES.md#ch07-compact-units)
 - **Hongmin Li with Codex** explain the pair topology and closed relation, work out the two $3$-adic examples and deletion tests, and trace the subgroup through the existing modulus-one calls. [§7.4.3.32](chapters/07-chains-of-theta-lifts.md#74332-why-the-integral-matrix-units-are-compact)
+
+## Chapter 7 Fixed vectors and the opposite vacuum orbit (2026-12-03)
+
+Levent Alpöge with Claude supplied the A2 lattice-model proof, the adjoint exchange and the two local consumers. Shuichiro Takeda gives a classical lattice-model comparison, and Sug Woo Shin records Howe's unramified spherical consequences. Hongmin Li with OpenAI Codex supplied the conditional textbook proof, the two phase calculations, the cyclicity counterexamples and the declaration-level handoff. [Chapter section](chapters/07-chains-of-theta-lifts.md#fixed-vectors-opposite-vacuum-orbit) · [Source record](sources/SOURCES.md#ch07-vacuum-orbit-sources)
