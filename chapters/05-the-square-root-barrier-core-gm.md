@@ -3299,7 +3299,7 @@ $$
 $$
 In the formal proof, positive powers $P^j$ dividing the different are compared with the exact exponent of $P$ in $p^dB$. The zero power is the unit ideal. Coprime products combine the prime-power comparisons.
 
-*Step 3 (absolute norm to $\mathbb Z$).* Taking $N_E$ preserves divisibility by multiplicativity. The norm of the different is $|\Delta_E|$ by the trace-dual identity. Multiplication by the rational integer $b^d$ on $B$ is scalar on a free $\mathbb Z$-module of rank $d$, so the index is
+*Step 3 (absolute norm to $\mathbb Z$).* Taking $N_E$ preserves divisibility by multiplicativity. The norm of the different is $|\Delta_E|$ by the trace-dual identity, using the [linear comparison of the two quotients](17-behrends-sphere-lemma-and-host-geometry.md#174183-why-the-different-and-codifferent-quotients-have-the-same-index). Multiplication by the rational integer $b^d$ on $B$ is scalar on a free $\mathbb Z$-module of rank $d$, so the index is
 $$
  N_E(b^dB)=|B/b^dB|=(b^d)^d=b^{d^2}.
 $$

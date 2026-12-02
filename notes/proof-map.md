@@ -1554,6 +1554,8 @@ Textbook background [Expository] from the conductor through finite Parseval, com
 
 **Chapter 17, [§17.4.18.2](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different).** Supplementary ideal geometry. Author-level local R3 for the specified Mathlib and A2 bodies, with Tate thesis consumers and R2 dependency interfaces in the register. [Source register](../sources/SOURCES.md#chapter-17-integral-trace-duals-and-the-different)
 
+**Chapter 17, [§17.4.18.3](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174183-why-the-different-and-codifferent-quotients-have-the-same-index).** Author-level local R3 [Lean, read] opens the production body of <code>FractionalIdeal.quotientEquiv</code> and the <code>count_inv</code> and <code>count_mul</code> inputs. The different norm and Tate thesis consumers retain their earlier scopes. [Open] Independent review and kernel replay. [Source register](../sources/SOURCES.md#ch17-fractional-ideal-quotient)
+
 
 Chapter 16, §16.6.6: author-level local R3 for MapSeqIndAll, ClosureImageSpan, TupPinsOfMuIsW, concrete index comparisons, RowsU chain production and DivInputs0R assembly at the exact windows in the [source register](../sources/SOURCES.md#chapter-16-row-conditions-and-copied-lattices). Imported reduction, spectral exponent, integral descent, analytic and automorphic suppliers remain named R2 interfaces. No new kernel replay; §16.6.4(a)–(c), §16.6.5 review and nonvanishing boundaries unchanged.
 

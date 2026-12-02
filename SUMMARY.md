@@ -106,6 +106,7 @@
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->
+<!-- Chapter 17 includes §17.4.18.3 (#174183-why-the-different-and-codifferent-quotients-have-the-same-index) on the different and codifferent quotient isomorphism. -->
 
 # Part IV. Comparison and assessment
 
