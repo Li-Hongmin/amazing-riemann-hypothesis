@@ -9456,6 +9456,28 @@ The versions below were checked against the full texts on 29 November 2026. The 
 
 [A2](#a2) supplies the production declarations. The [§7.6 declaration table](../chapters/07-chains-of-theta-lifts.md#normalized-jacquet-finite-length-supply) pins the three files and the abstract averaging proof. The general lift calls `exists_fixedVectors_mk_eq` in `InductionJacquet.lean:201–285`, and each subgroup specialization passes its own factorization. The three consumers use the results in `AdmissibleCentralLeviCongruence.lean:17`, `AdmissibleCentralLeviFixedSubmodule.lean:19` and `EmbScalarMemLevi.lean:144`. A2 gives archive-level authorship. The declaration files supply no finer attribution. The Mathlib revision is `0df444a360eaa60ab8c11dca51a86af692955474`. [A1 provenance](#a1) · [Contribution ledger](../CONTRIBUTIONS.md#attribution-chapter-7-jacquet-fixed-vectors)
 
+<a id="chapter-7-restricted-pivot-elimination"></a>
+
+### Chapter 7 — Restricted pivot elimination
+
+[§7.4.3.25](../chapters/07-chains-of-theta-lifts.md#74325-from-restricted-pivot-elimination-to-iwahori-factorization) opens the scalar proof used by the two factorization inputs of §7.4.3.24. A2 is the external archive with joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` and Mathlib pin `0df444a360eaa60ab8c11dca51a86af692955474`. The listed A2 proof bodies have author-level local R3 [Lean, read]. Same-source preliminary review, different-source adjudication, kernel replay and Main proof-term reachability are pending. [Archive](#a2) · [Attribution](../CONTRIBUTIONS.md#attribution-chapter-7-restricted-pivot-elimination)
+
+Paths in the table start at `lean/src/GroundTheory/AutomorphicForms`.
+
+| Declaration or group of declarations | Source and role |
+|---|---|
+| `elimKey`, `elimCol`, `elimGL` | `IwahoriFactorization.lean:17–108`. Lexicographic tie-breaker, square-zero column, explicit inverse, and support in the opposite block parabolic. |
+| `exists_mul_mem_blockUpper` | `IwahoriFactorization.lean:110–158`. Insert the maximal key after processing the smaller keys in the finite set. Each earlier column supplies two zero entries in the update. |
+| `mem_levi_dual`, `iwahoriFactorization_of_elim` | `IwahoriFactorization.lean:160–199`. Same Levi after order reversal. Project both triangular pieces in the subgroup, conjugate on the opposite side, and cancel. |
+| `blockUpper`, `mem_blockUpper`, `leviProj` and radical kernels | `Iwasawa.lean:19–34` and `InductionParabolicGroups.lean:14–186`. Projection is multiplicative within each triangular group. The kernel is preserved by conjugation there. |
+| Positive-depth inputs | `IwahoriFactorization.lean:218–244,246–289`. Unit pivot, both signs of the shear difference, and projection applied to the matrix and its inverse. `GLnLocal.lean:44–62,90–102,174–226` gives the integral and congruence criteria. |
+| Iwahori inputs | `IwahoriFactorization.lean:235–239,291–332`. Monotone labels imply strictly lower coordinate support of the active shear. Both projections preserve the three tests of `AffineBruhat.lean:44–104`. |
+| Forward and reverse products | `IwahoriFactorization.lean:336–383`. The forward products are passed to the congruence and Iwahori fixed-map wrappers at lines 524 and 531, respectively. |
+
+Pinned Mathlib interfaces include `Matrix.BlockTriangular`, `blockTriangular_one`, `BlockTriangular.mul` and `blockTriangular_inv_of_blockTriangular` at Matrix Block lines 61–62, 160–161, 192–202 and 423–446, and `Finset.induction_on_max_value` at Finset Max lines 495–508. [Matrix Block](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Block.lean#L61) · [Finset Max](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Finset/Max.lean#L495-L508)
+
+Casselman's 1 May 1995 draft [Paper], p. 14, definition above Proposition 1.4.4 and its split-case proof, gives the product and the contraction-invariance convention. Bernstein–Zelevinsky [Paper], 1976, §3.11(a), p. 32, gives both product orders for congruence groups by elementary operations and inversion. Both texts were retrieved again on 2 December 2026. Their PDF hashes appear in the preceding source entry. [Casselman](https://personal.math.ubc.ca/~cass/research/pdf/p-adic-book.pdf#page=14) · [Bernstein–Zelevinsky](https://www.uni-muenster.de/imperia/md/content/theoretische_mathematik/topologie/bernstein-zelevinsky.pdf#page=32)
+
 <a id="ch08-unit-period-moment-sources"></a>
 
 ### Chapter 8 §8.4.34 · Unit-period moments and the two kernel lattice bounds

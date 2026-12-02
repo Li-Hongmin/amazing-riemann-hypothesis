@@ -535,7 +535,7 @@ $(\int_h \lVert N(\mathrm{ww}\,x_0\,h) \rVert_e\,dI.m) \cdot (\int_y \lVert \eta
 
 ### 7.4.3 Spectral parameter transfer and inductive inner-product preservation along an $m$-step chain
 
-[§7.4.3.24](#74324-jacquets-lemma-and-admissibility-at-congruence-level) uses congruence subgroups to lift fixed Jacquet classes and prove admissibility.
+[§7.4.3.24](#74324-jacquets-lemma-and-admissibility-at-congruence-level) uses congruence subgroups to lift fixed Jacquet classes and prove admissibility. [§7.4.3.25](#74325-from-restricted-pivot-elimination-to-iwahori-factorization) gives the scalar elimination supplying the two factorizations.
 
 How does the archive ensure that after $m \approx \sqrt{x}$ theta lifts
 $$U(X_0) \longrightarrow U(X_1) \longrightarrow \dots \longrightarrow U(X_m),$$
@@ -3033,7 +3033,7 @@ $$
    \begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix}
    \begin{pmatrix}1&A^{-1}B\\0&1\end{pmatrix}.
 $$
-The two off-diagonal factors have entries in $\varpi^m\mathcal O$ off the diagonal blocks, and the Schur complement is the identity modulo $\varpi^m$. Repeat on the trailing blocks. Embedded lower factors combine on the left, diagonal pivots give the Levi factor, and upper factors combine on the right. The reverse inclusion holds because each factor belongs to $K_m$. Reindexing the coordinates accommodates arbitrary ordered block labels. The standard Iwahori subgroup is the preimage of the upper triangular subgroup under reduction at level one. For consecutive blocks in increasing order, each pivot is upper triangular with unit diagonal modulo $\varpi$, the lower off-block entries are divisible by $\varpi$, and the Schur complement reduces to the original trailing block. The same elimination gives its Iwahori factorization. The archive uses scalar pivots in the order of block labels and then coordinate indices.
+The two off-diagonal factors have entries in $\varpi^m\mathcal O$ off the diagonal blocks, and the Schur complement is the identity modulo $\varpi^m$. Repeat on the trailing blocks. Embedded lower factors combine on the left, diagonal pivots give the Levi factor, and upper factors combine on the right. The reverse inclusion holds because each factor belongs to $K_m$. Reindexing the coordinates accommodates arbitrary ordered block labels. The standard Iwahori subgroup is the preimage of the upper triangular subgroup under reduction at level one. For consecutive blocks in increasing order, each pivot is upper triangular with unit diagonal modulo $\varpi$, the lower off-block entries are divisible by $\varpi$, and the Schur complement reduces to the original trailing block. The same elimination gives its Iwahori factorization. The archive uses scalar pivots in the order of block labels and then coordinate indices. [§7.4.3.25](#74325-from-restricted-pivot-elimination-to-iwahori-factorization) proves that scalar elimination and identifies the two projections needed to produce factors inside the original subgroup.
 
 The diagonal entries of $t_e$ are $\varpi^{-er(i)}$, where $r(i)$ counts coordinates in earlier blocks. Thus conjugation by $t_e$ multiplies the entry $u_{ij}$ by $\varpi^{e(r(j)-r(i))}$. Above the blocks the exponent is at least $e$. Below the blocks conjugation by $t_e^{-1}$ multiplies $z_{ij}$ by $\varpi^{e(r(i)-r(j))}$, again with exponent at least $e$. The diagonal blocks stay equal to the identity, and the same estimates apply to $u^{-1}$ and $z^{-1}$. In the reverse directions the exponents change sign. Positive powers of $t_1$ contract $N$ and expand $\bar N$, and negative powers contract $\bar N$ and expand $N$. For example $a=\operatorname{diag}(3,1)$ differs from $t_1$ by a scalar in $\mathrm{GL}_2(\mathbb Q_3)$ and gives $a n(x)a^{-1}=n(3x)$ and $a^{-1}(1+yE_{21})a=1+3yE_{21}$. Since $K_{m+e}$ tends to the identity, both contractions are uniform on the level subgroups. $\square$
 
@@ -3072,6 +3072,101 @@ The finite-length producer traced in §7.4.3.19 follows its own refinement tests
 - **Local finiteness under block scalars.** In `EmbScalarMemLevi.lean:144–185`, `lfin_of_quot` uses the same admissibility and equality for the two-block Levi. The quotient map factors through untwisted Jacquet coinvariants because the derivative character is trivial on the block radical. A congruence fixed space containing the lifted class is finite-dimensional and stable under the Levi central scalars. Its image gives the required finite-dimensional scalar-stable subspace of the derivative quotient.
 
 The production reading is local R3 [Lean, read]. The specific proof bodies, consumer calls and named inputs are recorded in [§7.6.1](#normalized-jacquet-finite-length-supply). Lean kernel replay, Main proof-term reachability and independent review remain pending.
+
+#### 7.4.3.25 From restricted pivot elimination to Iwahori factorization
+
+The factorization used in [§7.4.3.24](#74324-jacquets-lemma-and-admissibility-at-congruence-level) requires each factor to stay at the original level. A scalar row operation can clear an entry over a field and still leave the subgroup under consideration. The archive gives a criterion that keeps track of each operation and of the two block-diagonal projections needed at the end. The coordinate order within a block matters during elimination: a shear inside a diagonal block contributes to the Levi factor.
+
+**First calculation over $\mathbb Q_3$.** Take two singleton blocks in increasing order and write $E_{ij}$ for the matrix unit in row $i$, column $j$. The matrix
+$$
+ k=\begin{pmatrix}4&3\\6&7\end{pmatrix}
+$$
+has determinant $10$ and is the identity modulo $3$. The first pivot is $4$. Subtracting $(6/4)$ times row $1$ from row $2$ gives $h=\begin{pmatrix}4&3\\0&5/2\end{pmatrix}$. The second pivot is $5/2$, and its shear is the identity because there are no later rows. The accumulated shear is $q=1-(3/2)E_{21}$ and its inverse is $p=1+(3/2)E_{21}$. Its diagonal projection is $m_1=1$, and that of $h$ is $m_2=\operatorname{diag}(4,5/2)$. Hence
+$$
+ z=\begin{pmatrix}1&0\\3/2&1\end{pmatrix},\qquad
+ y=\begin{pmatrix}4&0\\0&5/2\end{pmatrix},\qquad
+ x=\begin{pmatrix}1&3/4\\0&1\end{pmatrix}.
+$$
+Indeed $yx$ has first row $(4,3)$, and multiplying by $z$ gives the second row $(6,9/2+5/2)=(6,7)$. With $v_3(3)=1$ and $v_3(0)=+\infty$, the pivots have valuation $0$ and every nonzero entry of $k-1$, $z-1$, $y-1$, and $x-1$ has valuation $1$. Their determinants are $10,1,10,1$, respectively. All three factors are therefore in the first principal congruence subgroup.
+
+**Ordered blocks and shears.** Let $F$ be any field, let $G=\mathrm{GL}_n(F)$, and let $\beta$ label the coordinates in a linearly ordered set. The blocks are the nonempty fibers of $\beta$. Use $P$ for the subgroup of matrices with $g_{ij}=0$ when $\beta(j)<\beta(i)$, and $P^-$ for the subgroup given by the reverse order on the labels. These are stabilizers of the flags spanned by successive initial blocks in the respective orders: containment of a flag subspace in itself is equality by invertibility and dimension. In particular each is closed under inverses. The common Levi $M=P\cap P^-$ consists of the invertible block-diagonal matrices.
+
+For either triangular subgroup define its Levi projection $\ell$ by retaining $g_{ij}$ exactly when $\beta(i)=\beta(j)$. To see that this is a homomorphism, take two block-upper matrices $A,B$. In the product entry $(AB)_{ij}$ with $\beta(i)=\beta(j)$, a summand $A_{ir}B_{rj}$ can be nonzero only when $\beta(i)\le\beta(r)\le\beta(j)$, so only the same block contributes. The calculation in the reverse order has the reversed inequalities and the same conclusion. Off the retained blocks both sides of the projection identity vanish, and the identity projects to itself. Applying multiplicativity to $g$ and $g^{-1}$ in both orders proves that $\ell(g^{-1})$ is the inverse of $\ell(g)$. The two maps $\ell_+:P\to M$ and $\ell_-:P^-\to M$ restrict to the identity on $M$. Their kernels $N$ and $\bar N$ consist of the respective triangular matrices with identity diagonal blocks. Each kernel is normal in its own triangular subgroup, since projecting a conjugate gives a conjugate of the identity.
+
+Order individual indices by the injective lexicographic key $\kappa(i)=(\beta(i),i)$. For a matrix $h$ and a pivot index $a$, let $D_a(h)$ be supported on column $a$, with entry $h_{ia}/h_{aa}$ at $(i,a)$ if $\kappa(a)<\kappa(i)$, and zero elsewhere. In the archive the field inverse of zero is defined to be zero, so this matrix can be formed for every $h$. The clearing assertion below uses $h_{aa}\ne0$. Row $a$ of $D_a(h)$ vanishes. Thus every term in $D_a(h)^2$ vanishes: the only possible intermediate index is $a$, where the second matrix has zero row. The shear $S_a(h)=1-D_a(h)$ has inverse $1+D_a(h)$. Its off-diagonal support has $\beta(a)\le\beta(i)$, so $S_a(h)$ belongs to $P^-$. Left multiplication by $S_a(h)$ leaves earlier rows and the pivot row fixed and, in each later row $i$, replaces entry $h_{ij}$ by
+$$
+ h_{ij}-\frac{h_{ia}}{h_{aa}}h_{aj}.
+$$
+With $j=a$ this clears the pivot column below $a$ in key order. This describes `elimKey`, `elimCol` and `elimGL` in `IwahoriFactorization.lean:17–108`. The GL element is constructed there directly from its value and inverse. [Declaration ledger](../sources/SOURCES.md#chapter-7-restricted-pivot-elimination)
+
+**Lemma (restricted triangularization).** Let $K\le G$. Suppose that every $h\in K$ has $h_{aa}\ne0$ for every $a$ (`hdiag`), and that $S_a(h)\in K$ for every such $h,a$ (`helim`). For every $k\in K$ there is $q\in K\cap P^-$ with $qk\in K\cap P$.
+
+*Proof.* As in `exists_mul_mem_blockUpper`, induct on a finite set of pivot columns by adjoining an index $a$ whose key is largest in the new set. The induction assertion for a set $T$ is that some $q\in K\cap P^-$ makes $(qk)_{ij}=0$ whenever $j\in T$ and $\kappa(j)<\kappa(i)$. For the empty set use $q=1$. At the insertion step put $h=qk$. Since $q,k\in K$, the current $h$ is in $K$, so its $a$th pivot is nonzero and $S_a(h)\in K$. The updated multiplier $S_a(h)q$ belongs to $K\cap P^-$, and it clears the desired entries in column $a$.
+
+For an old column $j\in T$ and a row $i$ later than $j$, the old entry $h_{ij}$ is zero. If row $i$ is changed, the correction uses $h_{aj}$, which is also zero because $\kappa(j)<\kappa(a)$. This strict inequality follows from maximality, the distinctness of the inserted index, and injectivity of the key. If row $i$ is unchanged, its old zero persists directly. This proves the invariant. Use all columns at the end. Whenever $\beta(j)<\beta(i)$, the key puts $j$ before $i$, so $qk\in P$. Every intermediate matrix lies in $K$, so `hdiag` applies at each new pivot. The empty index set gives the identity case. $\square$
+
+**Theorem (factorization from restricted pivots).** In addition to `hdiag` and `helim`, assume `hlevi`, $\ell_+(P\cap K)\subseteq K$, and `hlevi'`, $\ell_-(P^-\cap K)\subseteq K$. Then for every $k\in K$ there are
+$$
+ z\in K\cap\bar N,\qquad y\in K\cap M,\qquad x\in K\cap N,\qquad k=zyx .
+$$
+
+*Proof.* Use the lemma and set $p=q^{-1}$ and $h=qk$. Thus $p\in K\cap P^-$, $h\in K\cap P$, and $k=ph$. Set $m_1=\ell_-(p)$ and $m_2=\ell_+(h)$. Reversing the labels changes which inequalities define triangularity and preserves all equal-label tests. In particular the Levi in the reverse order is the same $M$. The hypotheses `hlevi'` and `hlevi` put $m_1$ and $m_2$ in $K$. Applying the reverse projection shows $m_1^{-1}p\in\bar N$. We need the opposite factor on the *left* of the Levi, so conjugate this element by $m_1\in P^-$. Normality of the kernel inside $P^-$ gives
+$$
+ z=m_1(m_1^{-1}p)m_1^{-1}=p m_1^{-1}\in\bar N .
+$$
+Equivalently, block-diagonal conjugation acts on each block by left and right multiplication by invertible diagonal blocks, preserving both the zero blocks and the identity blocks of the opposite radical. The forward projection gives $x=m_2^{-1}h\in N$. Take $y=m_1m_2\in M$. All three are in $K$ by its multiplication and inverse laws, and
+$$
+ (p m_1^{-1})(m_1 m_2)(m_2^{-1}h)=ph=k .
+$$
+Conversely the product of any such three factors is in $K$. Inverting a factorization of $k^{-1}\in K$ gives the upper–Levi–opposite order for $k$. This is the direction change used by the Jacquet average. $\square$
+
+**Positive congruence depth.** Now let $F$ be a nonarchimedean local field, $\mathcal O$ its integer ring, $\varpi$ a uniformizer, and $v$ its additive valuation with $v(\varpi)=1$. For $m\ge1$, let $K_m$ be the kernel of reduction modulo $\varpi^m$ in $\mathrm{GL}_n(\mathcal O)$. The archive's multiplicative bound by the $m$th power of the uniformizer's value is $v(\cdot)\ge m$ in additive notation. To enter $K_m$, the archive uses a two-sided bound on $g-1$ and $g^{-1}-1$: it implies integrality of both $g$ and $g^{-1}$ on adding the identity, and the bound on $g-1$ gives the reduction. A member of $K_m$ has the bounds on both sides because its inverse is again in the kernel.
+
+For `hdiag`, the diagonal of $h\in K_m$ is $1$ modulo $\varpi^m$, hence consists of units. In the code this is obtained via $K_m\subseteq K_1\subseteq I$, where $I$ is the standard Iwahori. For `helim`, each possibly nonzero entry of $D_a(h)$ has $i\ne a$ and hence numerator in $\varpi^m\mathcal O$. Its denominator is a unit. Both $S_a(h)-1=-D_a(h)$ and $S_a(h)^{-1}-1=D_a(h)$ obey the depth bound. For `hlevi` and `hlevi'`, the difference of the projection and the identity is obtained by keeping precisely the same-label entries of the original difference. Apply this to $g$ and $g^{-1}$, using $\ell(g)^{-1}=\ell(g^{-1})$ in the corresponding triangular group. Both bounds hold, and so both projections land in $K_m$. This proves the factorization for arbitrary ordered labels at positive depth.
+
+**Standard Iwahori.** Let $I$ be the inverse image in $\mathrm{GL}_n(\mathcal O)$ of the invertible upper triangular subgroup over the residue field. The entry tests are integrality everywhere, $v(g_{ij})\ge1$ for $i>j$, and $v(g_{ii})=0$. They suffice because the determinant of the reduction is the product of the nonzero diagonal entries. In particular `hdiag` holds. For `helim`, assume that $\beta$ is monotone in coordinate order. If $\kappa(a)<\kappa(i)$ and the labels agree, then $a<i$ by the tie-breaker. If $\beta(a)<\beta(i)$, monotonicity would contradict $i\le a$, so again $a<i$. The numerator of every active $h_{ia}/h_{aa}$ therefore has valuation at least $1$ and the denominator has valuation $0$. The shear has integral entries, is the identity modulo $\varpi$, and lies in $I$. In the archive the Iwahori entry test is checked directly: the identity entries minus $D_a(h)$ are integral, the entries below the coordinate diagonal have positive valuation, and the diagonal entries remain units. Both projection tests follow by retaining the diagonal entries, keeping or zeroing integral entries, and keeping or zeroing entries of positive valuation below the coordinate diagonal. This uses the same test for each order, including for $P^-$ when the reversed labels are no longer monotone. The shear test only used monotonicity for the original pivot order.
+
+**A two-block calculation over $\mathbb Q_5$.** Take $\beta=(0,0,1)$ and use the standard Iwahori. Put
+$$
+ k=\begin{pmatrix}2&1&1\\5&11/2&9/2\\5&15/2&59/6\end{pmatrix}.
+$$
+Pivot $2$ gives $S_1=1-(5/2)(E_{21}+E_{31})$ and
+$$
+ S_1 k=\begin{pmatrix}2&1&1\\0&3&2\\0&5&22/3\end{pmatrix}.
+$$
+Pivot $3$ gives $S_2=1-(5/3)E_{32}$, so
+$$
+ h=S_2S_1 k=\begin{pmatrix}2&1&1\\0&3&2\\0&0&4\end{pmatrix}.
+$$
+The second shear leaves the earlier zero in row $3$, column $1$ because row $2$ already has zero there. The final pivot is $4$ and its shear is the identity. Thus $\det k=24$. The accumulated shear and its inverse are
+$$
+ q=\begin{pmatrix}1&0&0\\-5/2&1&0\\5/3&-5/3&1\end{pmatrix},
+ \qquad
+ p=\begin{pmatrix}1&0&0\\5/2&1&0\\5/2&5/3&1\end{pmatrix}.
+$$
+Here the $(3,1)$ entry of $q$ is $-5/2+25/6=5/3$. The projections are
+$$
+ m_1=\begin{pmatrix}1&0&0\\5/2&1&0\\0&0&1\end{pmatrix},
+ \qquad
+ m_2=\begin{pmatrix}2&1&0\\0&3&0\\0&0&4\end{pmatrix}.
+$$
+The bottom row of $p m_1^{-1}$ starts with $5/2-(5/3)(5/2)=-5/3$. Solving the upper triangular system for the last column of $x$ gives $2/3$ in row $2$ and $(1-2/3)/2=1/6$ in row $1$. Explicitly,
+$$
+ z=\begin{pmatrix}1&0&0\\0&1&0\\-5/3&5/3&1\end{pmatrix},
+ \quad
+ y=\begin{pmatrix}2&1&0\\5&11/2&0\\0&0&4\end{pmatrix},
+ \quad
+ x=\begin{pmatrix}1&0&1/6\\0&1&2/3\\0&0&1\end{pmatrix}.
+$$
+The last column of $yx$ has entries $1,9/2,4$. The bottom row of $zyx$ is $(5,15/2,4-5/3+(5/3)(9/2))=(5,15/2,59/6)$, and its first two rows are those of $k$. All three pivots have $v_5=0$. Each nonzero off-diagonal entry of $S_1,S_2,q,p,m_1,z$ has valuation $1$, whereas the upper off-diagonal entries of $h,m_2$ that are nonzero have valuation $0$. The nonzero lower off-diagonal entries of $k,z,y$ have valuation $1$, and the nonzero upper off-diagonal entries of $k,y,x$ have valuation $0$. They all have unit diagonals. Thus $z,y,x$ pass all three Iwahori tests. In particular the $(2,1)$ entry $5$ of $y$ is within the first block, exactly where the first shear contributes to the Levi.
+
+**What can fail.** In $\mathrm{GL}_2(\mathbb Z_3)$, the matrix $\begin{pmatrix}3&1\\1&1\end{pmatrix}$ has determinant $2$ and a nonunit leading pivot. Any lower-unitriangular, diagonal, upper-unitriangular factorization over $\mathbb Q_3$ has lower coefficient $1/3$ because the first column equals $(3,3z_{21})^t$. That shear leaves the integral subgroup. For the coordinate swap, the leading entry is zero. Every product in the prescribed order has nonzero upper-left entry, namely the first diagonal entry of its Levi factor. The swap therefore gives failure even in the ambient field group.
+
+There is also a subgroup over a field for which the two projections and the nonzero-pivot condition hold, but the shears do not stay in the subgroup. For the singleton blocks over $\mathbb Q$, let $K$ be the cyclic subgroup generated by $b=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Its powers have diagonal entries $(3^r+1)/2$ and two off-diagonal entries $(3^r-1)/2$ for every integer $r$, by the eigenvectors $(1,1)^t$ and $(1,-1)^t$. The diagonal entries are nonzero, and each triangular intersection is trivial because $3^r=1$ only for $r=0$. Both projection hypotheses then hold on the identity alone. The shear $1-E_{21}/2$ at $b$ is outside $K$, and all three permitted factor groups are trivial, so $b$ cannot be their product.
+
+**Sources and use.** The proof follows `IwahoriFactorization.lean:17–199,210–383` in A2, with the group constructions supplied by `Iwasawa.lean:19–34` and `InductionParabolicGroups.lean:14–186`. The nonzero-pivot induction and the proof of the four hypotheses are local [Lean, read], author-level R3. The rational matrices and the subgroup counterexample are textbook calculations. Casselman's discussion and Proposition 1.4.4 record the local factorization in the classical setting and include conjugation conditions in the terminology. Here the product identity is the input that the archive passes to the Jacquet lift. [Casselman, p. 14](https://personal.math.ubc.ca/~cass/research/pdf/p-adic-book.pdf#page=14) · [Archive, pin and declaration ledger](../sources/SOURCES.md#chapter-7-restricted-pivot-elimination)
+
+The two local factorizations at lines 336–353 feed `jacquetFixedMap_surjective_congruenceSubgroup` at lines 521–524 and `jacquetFixedMap_surjective_iwahori` at lines 528–531, respectively. Each consumer supplies compactness and openness separately. The [averaging and rank-torus contraction arguments](#74324-jacquets-lemma-and-admissibility-at-congruence-level) and the [finite-length chain](#74319-why-normalized-jacquet-modules-have-finite-length) are developed in their respective sections.
 
 ### 7.4.4 Top-level P17 $\to$ P7 $\to$ P4 assembly (`HypsAlt` $\to$ `TopG` $\to$ `EveryCharacter`)
 

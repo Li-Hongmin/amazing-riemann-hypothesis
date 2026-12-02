@@ -2531,6 +2531,15 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Hongmin Li with AI assistance.** The book gives the block elimination and the two averaging descriptions, explains the finite-dimensional image argument, computes the principal series and Steinberg projection matrices and maximal compact counterexample, and traces the three uses beyond the length proof. [§7.4.3.24](chapters/07-chains-of-theta-lifts.md#74324-jacquets-lemma-and-admissibility-at-congruence-level)
 
 
+<a id="attribution-chapter-7-restricted-pivot-elimination"></a>
+
+### Chapter 7, §7.4.3.25 — Restricted pivot elimination
+
+- **Levent Alpöge with Claude.** A2 supplies the scalar shear, maximal-key induction, the two triangular projections, and the two local verification branches. Archive provenance follows the announcement. [A1](sources/SOURCES.md#a1) · [Declaration ledger](sources/SOURCES.md#chapter-7-restricted-pivot-elimination)
+- **Mathlib contributors.** Mario Carneiro's finite-set file supplies maximal-value induction. The matrix file credited to Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen and Wen Yang supplies triangular matrix closure and its entry condition. [Pinned dependencies](sources/SOURCES.md#chapter-7-restricted-pivot-elimination)
+- **William Casselman and I. N. Bernstein with A. V. Zelevinsky.** The classical sources give the local factorization and its positive-depth form. [Classical sources](sources/SOURCES.md#chapter-7-restricted-pivot-elimination)
+- **Hongmin Li with Codex.** The book writes out the scalar induction, computes both examples and the failure controls, and traces the two Jacquet handoffs. [§7.4.3.25](chapters/07-chains-of-theta-lifts.md#74325-from-restricted-pivot-elimination-to-iwahori-factorization)
+
 ### Chapter 17 fractional-ideal bases and covolume
 
 - **Classical sources.** J. S. Milne gives the index determinant, quotient norm, quadratic integral bases and integral-ideal volume formula in *Algebraic Number Theory*, v3.08. [Source ledger](sources/SOURCES.md#p13-fractional-ideal-basis-and-determinant)

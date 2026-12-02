@@ -17,3 +17,5 @@ The chapter continues with [§7.4.3.17](07-chains-of-theta-lifts.md#74317-separa
 [§7.4.3.23](07-chains-of-theta-lifts.md#74323-from-an-integral-lattice-basis-to-ordered-iwasawa-decomposition) constructs the integral lattice basis for the separate GroundTheory Iwasawa proof. The resulting factorization supplies the compact cell-support argument of §7.4.3.5 and the finite generation step of §7.4.3.19.
 
 [§7.4.3.24](07-chains-of-theta-lifts.md#74324-jacquets-lemma-and-admissibility-at-congruence-level) proves Jacquet fixed-vector lifting at Iwahori-factorized levels and deduces normalized Jacquet admissibility, with two explicit rank-two projections.
+
+[§7.4.3.25](07-chains-of-theta-lifts.md#74325-from-restricted-pivot-elimination-to-iwahori-factorization) proves the scalar elimination and both local factorization inputs to §7.4.3.24, with exact rank-two and rank-three matrices.
