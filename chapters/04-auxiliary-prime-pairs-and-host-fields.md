@@ -28,6 +28,8 @@ statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bo
 
 [§4.10.30](#p13-eta-tail) produces the alternating continuation and uniform tail used by the two-cutoff detector. [§4.10.31](#p13-zero-pair-kernel) proves the two finite pair-kernel estimates used in the Gram row.
 
+[§4.10.32](#p13-second-zero-count) derives the second detector and the nonprincipal count at the original modulus.
+
 [Section 4.11](#411-from-separated-inertia-lines-to-residual-irreducibility) follows the bad-prime handoff to residual irreducibility. [Section 4.11.1](#4111-why-a-prime-cycle-forces-primitivity-in-small-degree) proves the small-degree primitivity input to its Jordan call. [Section 4.11.2](#4112-why-three-fixed-points-suffice-in-jordans-theorem) proves the alternating containment step.
 
 ---
@@ -5430,7 +5432,7 @@ The three contributions to $C$ cover both counts, the low-$\sigma$ count and the
 
 **Classical context [Community].** Gallagher's large-sieve density estimate near $1$ and Tao's exposition of Linnik's theorem give context for using density estimates in progression theorems. The witnesses, the finite set of labeled pairs and the threshold proof here follow the pinned archive. [Gallagher 1970](https://doi.org/10.1007/BF01403187) · [Tao 2015](https://terrytao.wordpress.com/2015/02/22/254a-notes-7-linniks-theorem-on-primes-in-arithmetic-progressions/)
 
-**Source and status.** With $J$ the archive directory `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`, the spacing and packing proofs are J/`PNTDensSpace.lean:11–177`, the harmonic row application is J/`PNTDensBlock.lean:14–156` with named pair estimates, and the nonvanishing wrapper and constant assembly are J/`PNTDens.lean:13–109`. These are author-level local R3. The first block count in J/`ZeroCountFirst.lean:90` is developed in [§4.10.29](#p13-first-zero-count). The second block count in J/`SecondBlockCount.lean:87` remains a named [Lean] input with its deeper proof [Open] in this reading. The Mathlib nonvanishing and character-cardinality theorems are inherited inputs. The worked examples have an exact arithmetic certificate. Independent review, Lean kernel replay and declaration-level reachability from Main remain [Open] for this section. [Pinned source ledger](../sources/SOURCES.md#ch04-spaced-zero-density-sources)
+**Source and status.** With $J$ the archive directory `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`, the spacing and packing proofs are J/`PNTDensSpace.lean:11–177`, the harmonic row application is J/`PNTDensBlock.lean:14–156` with named pair estimates, and the nonvanishing wrapper and constant assembly are J/`PNTDens.lean:13–109`. These are author-level local R3. The first block count in J/`ZeroCountFirst.lean:90` is developed in [§4.10.29](#p13-first-zero-count). The second count in J/`SecondBlockCount.lean:87` is developed in [§4.10.32](#p13-second-zero-count). The Mathlib nonvanishing and character-cardinality theorems are inherited inputs. The worked examples have an exact arithmetic certificate. Independent review, Lean kernel replay and declaration-level reachability from Main remain [Open] for this section. [Pinned source ledger](../sources/SOURCES.md#ch04-spaced-zero-density-sources)
 
 ### 4.10.29 Counting the detected principal-character zeros {#p13-first-zero-count}
 
@@ -5815,7 +5817,179 @@ In the fiber of $\chi$, taking ordinates is injective by spacing. Write $P$ for 
 
 Writing $c>0$ for the detector constant, the published absorption uses $q\ge512$ and $(87880000/c^2)(\log q)^7\le\sqrt q$. The uniform threshold is $\max(\max(q_1,q_2),512)$, where $q_1$ supplies the last inequality and $q_2$ is the detector threshold. The constant and threshold are chosen before $M,T,\sigma,S$. With the zero-free-region constant $c_*>0$ used in the published detector one has $c=c_*/24$ and $q_2=\lceil96/c_*\rceil_{\mathbb N}$. Assuming `Detect0`, the conditional Count0 theorem of §4.10.29 therefore takes the row supplied here with the same conclusion $|S|\le C(MT)^{24(1-\sigma)}(\log(MT))^{10}$. The second count calls the same row theorem at the original modulus, retaining the distinction between equal and unequal nonprincipal character labels. [A2, ZeroCountFirst.lean:13–20,50–73,90–147, SecondBlockCount.lean:61–72 and PNTDensSt.lean:90–102](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
 
-**Reading boundary.** This is a local reading of Levent Alpöge with Claude's two production bodies in A2 and their direct finite and calculus inputs. In the first count, `zero_detection_first` uses the zero-free-region theorem `zFRDirichlet`, the principal-zero bridge `principal_zeta_bound`, and `eta_partial_sums`. The last is developed in [§4.10.30](#p13-eta-tail) with its named periodic and Hurwitz continuation inputs. In the density assembly, `re_lt_one_of_isLZero` uses Mathlib's `DirichletCharacter.LFunction_ne_zero_of_one_le_re`. The second count `zero_count_second` and its `zero_detection_second` input remain named at this handoff. Independent review of this exposition, Lean kernel replay and reachability from Main remain [Open]. [Pinned source ledger](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+**Reading boundary.** This is a local reading of Levent Alpöge with Claude's two production bodies in A2 and their direct finite and calculus inputs. In the first count, `zero_detection_first` uses the zero-free-region theorem `zFRDirichlet`, the principal-zero bridge `principal_zeta_bound`, and `eta_partial_sums`. The last is developed in [§4.10.30](#p13-eta-tail) with its named periodic and Hurwitz continuation inputs. In the density assembly, `re_lt_one_of_isLZero` uses Mathlib's `DirichletCharacter.LFunction_ne_zero_of_one_le_re`. [§4.10.32](#p13-second-zero-count) develops `zero_count_second` and its `zero_detection_second` input. Independent review of this exposition, Lean kernel replay and reachability from Main remain [Open]. [Pinned source ledger](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
+
+### 4.10.32 From one detected zero to the nonprincipal count {#p13-second-zero-count}
+
+A zero of a nonprincipal Dirichlet $L$-function makes a long partial sum small. Multiply that sum by a short Möbius polynomial. The product has constant term $1$, and the coefficients after it vanish up to the short cutoff. The terms above the cutoff must therefore nearly cancel $1$. At least one dyadic block carries a fixed share of this cancellation. A mean-square estimate then limits how many spaced zeros can be detected by any one block. [Pinned A2 sources](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+#### Two hand calculations [Expository]
+
+**A finite product modulo $3$.** Let $\chi$ have values $1,-1,0$ on residues $1,2,0$ modulo $3$. This is the nontrivial homomorphism on the units extended by zero. Take $Y=2$, $N=4=2^2$ and $s=1$. In the product of the two finite polynomials, the terms with $d=1$ add $+1$ to the coefficients at $1,2,3,4$. The terms with $d=2$ add $-1$ at $2,4,6,8$. Thus the eight coefficients are $(1,0,1,0,0,-1,0,-1)$. The long sum is $1-1/2+0+1/4=3/4$ and the short sum is $1+1/2=3/2$, giving product $9/8$. Above $Y$ the blocks are $(2,4]$ and $(4,8]$. In the first block the term at $3$ has $\chi(3)=0$ and the coefficient at $4$ vanishes. In the second, the term at $6$ has $\chi(6)=0$ and the term at $8$ equals $(-1)(-1)/8=1/8$. The two block values are $0,1/8$, giving $1+1/8=9/8$ after restoring the constant. The detection threshold for two blocks would be $1/4$, which neither block reaches. This shows what the finite identity alone can give without the small-product premise.
+
+**Parameters in the full range.** Take $M=4$, $T=2^{158}$ and $\sigma=3/4$. The nonprincipal character modulo $4$ takes values $1,-1$ on $1,3$ and vanishes on even integers. Here $x=MT=q=2^{160}$, $Y=2^{480}$, $J=8(160+1)=1288$, and $N=2^{1288}$. The threshold and its absorption budget are
+$$
+\theta=\frac{1}{2576},\qquad \frac{\theta^2}{2}=\frac{1}{13271552}.
+$$
+The first and last block starts are $2^{480}$ and $2^{1767}$. The last endpoint is $2^{1768}\le q^{12}=2^{1920}$, so every block meets both range inequalities. Since $\log 2<1$ and $971882496<2^{30}$,
+$$
+971882496(\log q)^5<2^{30}(2^8)^5=2^{70}<2^{80}=\sqrt q.
+$$
+At the first block $U^{1-2\sigma}=2^{-240}$, and doubling $U$ multiplies this factor by $2^{-1/2}$. At any of the blocks the budget $2U^{1-2\sigma}(1+\log(2U))^3K_0(4,T)$ is at most $2\cdot2^{-240}(13\cdot160)^3\cdot48\cdot2^{160}<2^{-36}$, using $13\cdot160<2^{12}$ and $48<2^6$. Since $13271552<2^{24}$, the budget is smaller than $\theta^2/2$. The exponent $24(1-\sigma)=6$ gives the power $x^6=2^{960}$ in the count. To illustrate equality in the finite pigeonhole step, $1288$ scalar summands all equal to $-1/2576$ would sum to $-1/2$. Then $|D|=|1+D|=1/2$ and every summand would qualify. Those scalars model thresholds only. Both examples use prescribed inputs and supply no actual $L$-zero.
+
+#### Definitions
+
+Write $\chi(n)$ for evaluation on the residue of $n$ modulo $M$ and $n^{-s}=\exp(-s\log n)$ for $n\ge1$. With $\mu$ the Möbius function, set
+$$
+\begin{aligned}
+m_{Y,N}(n)&=\sum_{\substack{1\le d\le Y,\ 1\le k\le N\\dk=n}}\mu(d),\\
+B_U(\chi,s;Y,N)&=\sum_{U<n\le2U}m_{Y,N}(n)\chi(n)n^{-s},\\
+x&=MT,\qquad q=\lceil x\rceil,\qquad Y=q^3,\\
+k_q&=\lfloor\log_2 q\rfloor,\qquad J=8(k_q+1),\qquad N=2^J,\\
+U_j&=Y2^j\quad(0\le j<J),\qquad \theta=(2J)^{-1}.
+\end{aligned}
+$$
+The natural ceiling and the integer base-two logarithm are `qd` and `Nat.log 2` in Lean. The block polynomial is `blkD` evaluated at $n\mapsto\chi(n)$. A finite set of labeled pairs is **spaced within each character** if distinct $(\chi,\rho),(\chi',\rho')$ with $\chi=\chi'$ satisfy $|\Im\rho-\Im\rho'|\ge1$. Distinct characters may have the same ordinate. Cardinality counts distinct pairs in the chosen finite set. [A2, CountZDefs.lean:18–19 and PNTDensSt.lean:12–21,76–95](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+#### Lemma 4.32a. The product and the nonprincipal remainder [Lean, read]
+
+For integers $1\le Y\le N$ define
+$$
+P_N(s)=\sum_{1\le n\le N}\chi(n)n^{-s},\qquad
+A_Y(s)=\sum_{1\le d\le Y}\mu(d)\chi(d)d^{-s},\qquad
+D=\sum_{Y<n\le YN}m_{Y,N}(n)\chi(n)n^{-s}.
+$$
+Then $P_N(s)A_Y(s)=1+D$, and $|A_Y(s)|\le Y$ for $\Re s\ge0$. For $\chi\ne\mathbf1_M$ and $\beta=\Re s>0$ the archive supplies
+$$
+|L(s,\chi)-P_N(s)|\le2(M+1)(1+|s|/\beta)N^{-\beta}.
+$$
+
+**Proof.** Group the product by $dk=n$, using complete multiplicativity of $\chi$ on integers, including the zero values off the units. The positive-base powers multiply to $(dk)^{-s}$. Every product lies at or below $YN$. For $1\le n\le Y$, every divisor $d$ has complementary divisor $k=n/d\le Y\le N$, so the coefficient is $\sum_{d\mid n}\mu(d)$. At $n=1$ it equals $1$, and for $n>1$ it equals $\prod_{p\mid n}(1-1)=0$. The same proof gives `mollifier_identity` with any upper endpoint at least $YN$, since the extra coefficients vanish. Each term of $A_Y$ has norm at most one by $|\mu(d)|\le1$, $|\chi(d)|\le1$, and $d^{-\Re s}\le1$.
+
+For the remainder put $A(n)=\sum_{1\le m\le n}\chi(m)$. A nonprincipal character has period sum zero, since multiplication by a unit where $\chi$ differs from $1$ permutes the residues and multiplies the sum by a value different from $1$. After dropping full periods the prefix from $0$ has norm at most $M$. The archive bounds the removed term at $0$ separately and uses $B=M+1$ for $|A(n)|$. Put $d_s(n)=A(n)(n^{-s}-(n+1)^{-s})$ for $n\ge1$. Finite telescoping gives
+$$
+P_N(s)=\sum_{n=1}^{N}d_s(n)+A(N)(N+1)^{-s}.
+$$
+For the nonprincipal character the named continuation input `LFunction_eq_G` identifies $L(s,\chi)$ with $\sum_{n\ge1}d_s(n)$ on $\Re s>0$. The power derivative gives
+$$
+|d_s(n)|\le B|s|\int_n^{n+1}t^{-\beta-1}\,dt
+=\frac{B|s|}{\beta}\bigl(n^{-\beta}-(n+1)^{-\beta}\bigr).
+$$
+The tail from $N+1$ costs at most $B(|s|/\beta)(N+1)^{-\beta}$. The subtracted boundary term costs at most $B(N+1)^{-\beta}$. Replacing $(N+1)^{-\beta}$ by $N^{-\beta}$ and using the factor $2$ in the archived interface gives the claimed estimate. [A2, CountZMoll.lean:10–58,79–131, CountZDetect.lean:20–40, LGrowth.lean:10–51 and LPartialSum.lean:12–169](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+#### Theorem 4.32b. One zero forces a large block (Detect1) [Lean, read]
+
+For every natural $M\ge3$, every complex Dirichlet character $\chi\ne\mathbf1_M$ modulo $M$, every real $T\ge2$, and every complex $\rho$ satisfying
+$$
+\Re\rho\ge3/4,\qquad |\Im\rho|\le T,\qquad L(\rho,\chi)=0,
+$$
+there exists $0\le j<J$ with $|B_{U_j}(\chi,\rho;Y,N)|\ge\theta$ for the parameters above.
+
+**Proof.** The ceiling gives $q\ge x\ge6$. Since $q<2^{k_q+1}$, $N\ge q^8$ and $1\le Y\le N$. Write $\beta=\Re\rho$ and use $|\rho|\le\beta+T$. Then
+$$
+1+|\rho|/\beta\le2+T/\beta\le2+\tfrac43 T\le3T,\qquad
+2(M+1)(1+|\rho|/\beta)\le6(M+1)T\le8q.
+$$
+At a zero the left side of the remainder estimate is $|P_N(\rho)|$. Since $N^{-\beta}\le N^{-3/4}\le q^{-6}$, we have
+$$
+|1+D|=|P_N(\rho)A_Y(\rho)|\le(8q\,q^{-6})q^3=8/q^2\le1/2.
+$$
+Now $1=|(1+D)-D|\le|1+D|+|D|$, which gives $|D|\ge1/2$.
+
+The integer intervals $(Y2^j,Y2^{j+1}]$ are consecutive and disjoint, and their union is $(Y,YN]$. The right endpoint of each block belongs to that block alone. Splitting successively at the common endpoints is the induction in `sum_blocks`. The cutoffs $Y,N$ stay fixed throughout, so $D=\sum_{0\le j<J}B_{U_j}(\chi,\rho;Y,N)$. If every block norm were strictly below $\theta$, the triangle inequality and $J>0$ would give $|D|<J\theta=1/2$. This proves the weak threshold, including equality. Its signature applies already at $q\ge6$ and uses only the lower real-part bound. [A2, ZeroDetectionSecond.lean:16–112 and CountZDetect.lean:10–18](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+#### Lemma 4.32c. Count at one block [Lean, read]
+
+Suppose $M\ge3$, $T\ge2$, $3/4\le\sigma\le1$ and
+$$
+q\ge256,\qquad q^3\le U,\qquad 2U\le q^{12},\qquad
+971882496(\log q)^5\le\sqrt q.
+$$
+Let $S$ be a finite set of pairs modulo $M$, spaced within each character, with $\sigma\le\Re\rho\le1$, $|\Im\rho|\le T$, and $|B_U(\chi,\rho;Y,N)|\ge\theta$ at **this same $U$** for all $(\chi,\rho)\in S$. Then
+$$
+|S|\le4(64x^{24(1-\sigma)})(26\log x)^3(17\log x)\bigl(4(48\log x)^2\bigr)=:H(x,\sigma).
+$$
+This intermediate statement needs only the block lower bounds and the geometry of the labels. [A2, SecondBlockCount.lean:13–85](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+**Proof.** Use the row estimate of [§4.10.31](#p13-zero-pair-kernel) with the original modulus $M$ and the block mean square of [§4.10.29](#p13-first-zero-count). Put
+$$
+G=9+8\log(2T+1),\qquad K=K_0(M,T)=8(M+1)(2+2T),\qquad
+\ell=1+\log(2U),\qquad a=2U^{1-2\sigma}\ell^3.
+$$
+The coefficients are $b_n=m_{Y,N}(n)n^{-\sigma}$ and the vectors are $v_{p,n}=\chi(n)n^{-(\rho-\sigma)}$. The Gram matrix has absolute row sums at most $UG+|S|K$, and the coefficient-energy bound is $\sum_{U<n\le2U}|b_n|^2\le a$. The inherited duality and the common detection threshold give
+$$
+|S|\theta^2\le \sum_{p\in S}|B_U(p)|^2\le a(UG+|S|K),
+$$
+where $B_U(p)$ abbreviates $B_U(\chi,\rho;Y,N)$. The term $a|S|K$ must be absorbed before this inequality controls $|S|$. The proof invokes `off_diagonal_bound M` at the actual characters and their same-character spacing. [A2, SecondBlockCount.lean:63–71 and PNTDensBlock.lean:164–226](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+Let $L_q=\log q$ and $L_x=\log x$. Since $6\le x\le q<x+1\le2x$, both logs are at least $1$ and $L_q\le2L_x$. The size of $U$ gives $\ell\le1+12L_q\le13L_q$. Also $k_q\log2\le L_q$ and $\log2>1/2$ give $J=8(k_q+1)\le24L_q$. The row constants satisfy
+$$
+G\le17L_x,\qquad K\le48x\le48q.
+$$
+Indeed $2T+1\le x$ and $9\le9L_x$, while $M+1\le(4/3)M$ and $2+2T\le3T$ give $K\le32x\le48x$. For the negative exponent use the lower limit of the block range,
+$$
+U^{1-2\sigma}\le U^{-1/2}\le(q^3)^{-1/2}=(q\sqrt q)^{-1}.
+$$
+The resulting budget is
+$$
+aK\le\frac{2\cdot13^3\cdot48\,L_q^3}{\sqrt q}
+=\frac{210912L_q^3}{\sqrt q}
+\le\frac{1}{4608L_q^2}
+\le\frac{1}{8J^2}=\frac{\theta^2}{2}.
+$$
+The middle step uses $971882496=210912\cdot4608$, and $4608=8\cdot24^2$. The fifth power combines three logarithms from coefficient energy with two from the squared threshold.
+
+Move $a|S|K$ to the left and divide by $\theta^2/2>0$. This gives $|S|\le4U^{2-2\sigma}\ell^3G/\theta^2$. Use the upper limit of the block range for the nonnegative exponent,
+$$
+U^{2-2\sigma}\le(q^{12})^{2-2\sigma}
+\le(2x)^{24(1-\sigma)}\le64x^{24(1-\sigma)},
+$$
+since $0\le24(1-\sigma)\le6$. Finally $\ell\le26L_x$, $G\le17L_x$, and $\theta^{-2}=4J^2\le4(48L_x)^2$. This proves the bound with six powers of $L_x$ per block. The calculation includes $\sigma=1$, where $U^{2-2\sigma}=1$. [A2, SecondBlockCount.lean:23–85 and DyadicSizeLePowTwelveSecond.lean:28–109](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+#### Theorem 4.32d. Uniform count from the block cover (Count1) [Lean, read]
+
+Given the nonprincipal partial-sum estimate of Lemma 4.32a and the inherited row and block mean-square bounds, there exist $C>0$ and a natural $q_0$, chosen before $M,T,\sigma,S$, with the following property. For every natural $M\ge3$, real $T\ge2$, real $\sigma\ge3/4$, and finite set $S$ of pairs $(\chi,\rho)$ modulo $M$ with $q_0\le\lceil MT\rceil$, assume spacing within each character and
+$$
+\chi\ne\mathbf1_M,\qquad \sigma\le\Re\rho<1,\qquad
+|\Im\rho|\le T,\qquad L(\rho,\chi)=0
+\quad\text{for every }(\chi,\rho)\in S.
+$$
+Then
+$$
+|S|\le C(MT)^{24(1-\sigma)}(\log(MT))^{10}.
+$$
+
+**Proof.** Put $c=971882496$. Since $(\log q)^{10}/q\to0$, a natural $q_1$ can be chosen such that $(c^2+1)(\log q)^{10}\le q$ for all natural $q\ge q_1$ with $q\ge256$. For instance, writing $q=e^t$, the term of degree $11$ in the exponential series bounds $t^{10}e^{-t}$ above by $11!/t$ for $t>0$. Taking the nonnegative square root gives $c(\log q)^5\le\sqrt q$. The source uses Mathlib's little-$o$ statement for the tenth power, then a natural ceiling, and sets $q_0=\max(q_1,256)$. The threshold is independent of every block and pair.
+
+For $S=\varnothing$ the bound follows from positivity of the right side, even for $\sigma>1$. A member of a nonempty $S$ forces $\sigma<1$, so $\sigma=1$ admits only the empty set under `Count1`. For $0\le j<J$ define the filter
+$$
+S_j=\{(\chi,\rho)\in S:\ |B_{U_j}(\chi,\rho;Y,N)|\ge\theta\}.
+$$
+Theorem 4.32b covers $S$ by these filters. Each inherits the window and spacing, and each of its labels meets the threshold at $U_j$. All the starts satisfy $q^3=Y\le U_j$ and
+$$
+2U_j=Y2^{j+1}\le Y2^J=q^3\cdot256(2^{k_q})^8\le256q^{11}\le q^{12}.
+$$
+Here $2^{k_q}\le q$ and $q\ge256$ are used at the last two steps. Lemma 4.32c gives $|S_j|\le H(x,\sigma)$ for each $j$. A pair may qualify in several filters. The cardinality of the union is bounded above by the sum of the cardinalities, so
+$$
+\begin{aligned}
+|S|&\le\sum_{0\le j<J}|S_j|\le JH(x,\sigma)
+ \le Cx^{24(1-\sigma)}(\log x)^7,\\
+C&=48\bigl(4\cdot64\cdot26^3\cdot17\cdot(4\cdot48^2)\bigr).
+\end{aligned}
+$$
+The six block logarithms and the one from $J\le48\log x$ account for seven. Finally $\log x\ge1$ makes its seventh power at most its tenth power. This yields the interface used by the density theorem. [A2, SecondBlockCount.lean:87–157 and DyadicSizeLePowTwelveSecond.lean:9–26,46–52](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+#### Remarks and consumer
+
+**Removing nonprincipality [Expository].** In `norm_character_sum_Icc_le`, take the principal character modulo $3$ and the prefix $1,\ldots,9$. The values are $1,1,0$ repeated three times, so the norm is $6>M+1=4$. Deleting nonprincipality breaks this prefix bound used in the detector. The finite product identity holds for this character as well.
+
+**Removing separation [Expository].** In the `Offdiag` row inequality take $M=3$, $T=2$, $\sigma=3/4$, $U=2^{20}$, and the nonprincipal character of the first example. Use the $256$ distinct labels with that character and real coordinates $\rho_j=3/4+j/2^{18}$ for $0\le j<256$. They obey the window and all ordinates coincide. In the row at $\rho_0$, the entry at $\rho_j$ is $\sum_{U<n\le2U,\ 3\nmid n}n^{-j/2^{18}}$, a sum of positive reals. Since $n\le2^{21}$ and $21\cdot255<2^{18}$, each summand is greater than $1/2$. There are at least $U/2$ such integers because at most $(U+2)/3$ are multiples of $3$. The row sum is greater than $256U/4=64U$. The proposed allowance is less than $25U+256\cdot192<64U$, since $G=9+8\log5<25$ and $K=192$. This is a strict failure of the row bound with spacing deleted. The labels are prescribed locations.
+
+**The two production chains.** First, `norm_character_sum_Icc_le` and `l_function_partial_sum` give the bound on $P_N(\rho)$, and `mollifier_identity`, `mollM_norm_le` and `sum_blocks` supply `zero_detection_second : Detect1`. Second, `off_diagonal_bound M`, `second_small_condition` and `dyadic_block_count` feed `second_block_count`. The detector, the block range and the cardinality bound for the union then supply `zero_count_second : Count1`. The original modulus is used throughout the second chain.
+
+**The density call.** In `log_density_bound`, Lean unpacks the Count0 and Count1 witnesses before introducing $M,T,\sigma,S$. In the large-$q$, $\sigma\ge3/4$ branch it sends the filter $\chi\ne\mathbf1_M$ to `Count1`, projects $L(\rho,\chi)=0$ from `IsLZero`, uses `re_lt_one_of_isLZero` for the strict endpoint, and passes spacing within each character. This is the call at `PNTDens.lean:86–95`. The complementary principal filter goes to `Count0`. These two character filters are disjoint and exhaustive. See the [density assembly](#p13-spaced-zero-density) for the resulting `LogDensityM` witness $(24,10,|C_0|+|C_1|+3+3Q)$ with $Q$ the maximum of the two count thresholds. The resulting witness passes through `logDensityM_proof'` to `zero_sum_bound_lossy`. After `density_norm`, the call in `zeroSum_core` uses height $M^{A_1}+3$ and layer parameter $j+1$. [A2, PNTDens.lean:13–109, PNTFinal.lean:18,24 and PNTZSum.lean:482](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
+**Reading boundary.** The local reading covers the two producers, the block specialization and their direct finite and dyadic inputs. The named nonprincipal continuation input is `LFunctionPartialSum.LFunction_eq_G`, with `G_differentiableOn`, `LFunction_eq_G_of_one_lt` and Mathlib's `DirichletCharacter.differentiable_LFunction` behind the half-plane identification. The latter uses `DirichletCharacter.differentiableAt_LFunction` and `ZMod.differentiableAt_LFunction`, with the Hurwitz inputs `differentiableAt_hurwitzZeta` and `differentiableAt_hurwitzZeta_sub_one_div`. The mean-square supply is `duality_inequality` with `coefficient_block_bound` and `divisor_square_bound`, consumed via the [first count](#p13-first-zero-count). The row supply `off_diagonal_bound` uses `pair_same_bound`, `pair_cross_bound` and `zero_spacing` from the preceding sections. The principal branch separately inherits `zFRDirichlet`, `principal_zeta_bound` and `eta_partial_sums`. The density wrapper inherits Mathlib's `DirichletCharacter.LFunction_ne_zero_of_one_le_re`. Independent review of this new section, Lean kernel replay and declaration-level reachability from Main remain [Open]. [Pinned declarations and credits](../sources/SOURCES.md#ch04-second-zero-count-sources)
 
 ## 4.11 From separated inertia lines to residual irreducibility
 

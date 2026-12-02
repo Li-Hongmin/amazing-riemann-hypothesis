@@ -896,6 +896,8 @@ Chapter 4 [§4.10.30](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p1
 [§4.10.31](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-zero-pair-kernel) proves PairCross by periodic cancellation and PairSame by subtracting the principal mean and bounding its integral. It returns the same row constants to the two block counts. [Pinned declarations](../sources/SOURCES.md#ch04-zero-pair-kernel-sources)
 
 
+[§4.10.32](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-second-zero-count) follows the nonprincipal partial sum through the mollifier and dyadic detection, then absorbs the original-modulus Gram row allowance and counts the union of the detector filters. [Pinned declarations](../sources/SOURCES.md#ch04-second-zero-count-sources)
+
 ### Chapter 16 scalar-domain correction
 
 §16.6.6 now separates all-natural-number scalar branches from active lattice rows; two scalar hand calculations and the active-index LamAre proof supplement the unchanged matrix models and conditional assembly. Existing §16.6 navigation applies; no chapter or numbered section is added.

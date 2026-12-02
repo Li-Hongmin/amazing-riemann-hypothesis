@@ -9499,7 +9499,7 @@ Thomas Browning supplied the index and relative-index machinery, the subgroup ch
 | `log_pow_seven_le_sqrt`, `one_le_log_of_three_le'`, `dyadic_index_le_log`, `dyadic_size_le_pow_twelve`, `first_small_condition`, `rpow_neg_exponent_bound`, `rpow_pos_exponent_bound` | J/`OneLeLogOfThreeLe.lean:9–130` | Local R3 [Lean, read]. The prose uses the positive exponential series for the same uniform eventual bound supplied by Mathlib little-o in Lean. |
 | `count_block0`, `zero_count_first` | J/`ZeroCountFirst.lean:13–88,90–178` | Local R3 [Lean, read]. Modulus-1 row bound at line 72. Witnesses at 91–97, image and filters at 112–151, cardinality and log powers at 152–178. |
 | `log_density_bound` | J/`PNTDens.lean:19–24,61–63,74–85` | Inherited local R3 [Lean, read] from §4.10.28. Unpacks `Count0` and applies it to the principal fiber at the common threshold. |
-| `zero_count_second` | J/`SecondBlockCount.lean:87` | Sibling [Lean], inherited R2 interface. |
+| `zero_count_second` | J/`SecondBlockCount.lean:87` | Sibling [Lean, read] in [§4.10.32](#ch04-second-zero-count-sources). |
 | `logDensityM_proof'`, `deuringHeilbronnMB_proof'` and `zero_sum_bound_lossy` | J/`PNTFinal.lean:18–24`; J/`PNTZSumL.lean:30–33,78–82,129` | Consumer path inherited from §§4.10.11–12 and 4.10.28. Density and Turán repulsion both enter the far-range argument. |
 
 The production and direct detector members have SHA-256 `3860fecca57c4af7b326485306bc6ae0233555aeb23cdc6858455c40c4b132de` and `bd41c64ccf52a81ddab0b2c7355111681d948cbd50d6dd42fe559c0b3c2841e7` respectively. The author-level local R3 scope follows the table. The named analytic supplies, independent review, kernel replay and declaration-level Main reachability retain their recorded boundaries.
@@ -9541,8 +9541,8 @@ Below, `J/` is `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacte
 | `count_block0` | J/`ZeroCountFirst.lean:13–88` | Uses $K_0(1,T)\le16q$ at 57–61 and directly calls `off_diagonal_bound 1` at 72. |
 | `zero_count_first` | J/`ZeroCountFirst.lean:90–178` | Witnesses 91–97, image at 112–118, original-label detection 119–128, `count_block0` at 133–134. |
 | `log_pow_seven_le_sqrt`, `first_small_condition` | J/`OneLeLogOfThreeLe.lean:9,67` | Inherited Count0 threshold and absorption. |
-| `second_block_count`, `zero_count_second` | J/`SecondBlockCount.lean:13,71,87` | Actual call at 71 uses the original modulus. The full second count is a named supplier. |
-| `zero_detection_first`, `zero_detection_second` | J/`OneSubTwoCpowLower.lean:59–219`, J/`ZeroDetectionSecond.lean:16` | Existing detector input to Count0, and named detector for Count1. |
+| `second_block_count`, `zero_count_second` | J/`SecondBlockCount.lean:13,71,87` | Actual call at 71 uses the original modulus. The production is developed in [§4.10.32](#ch04-second-zero-count-sources). |
+| `zero_detection_first`, `zero_detection_second` | J/`OneSubTwoCpowLower.lean:59–219`, J/`ZeroDetectionSecond.lean:16` | Existing detector input to Count0, and detector for Count1, read in [§4.10.32](#ch04-second-zero-count-sources). |
 | `principal_zeta_bound`, `eta_partial_sums` | J/`PNTDensLs.lean:155–176,133–153` | Detector calls at J/`OneSubTwoCpowLower.lean:106–109`. The analytic tail is consumed from §4.10.30. |
 | `zFRDirichlet` | Z/`NoZeroComplex.lean:32–33` | At J/`OneSubTwoCpowLower.lean:60,85–105`. Its named deeper components are `Formalism.ZF.zeroFreeRegion`, `trivialCharZerosOfZeta`, `noZeroComplex`, `realLargeT`, `realSmallT`, `twoReal`. The wrapper call is identified here. |
 | `re_lt_one_of_isLZero`, `log_density_bound` | J/`PNTDens.lean:13–17,19–109` | Inherited nonvanishing wrapper, Count0 unpack at 21 and principal filter call at 74–85. |
@@ -9581,7 +9581,7 @@ The first count now has its own [source entry](#ch04-first-zero-count-sources). 
 | `space_card_char_le`, `trivial_bound` | J/`PNTDensSpace.lean:132–138,140–177` | Author-level local R3, actual character fibers |
 | `char_mul_conj_self`, `char_mul_conj`, `offdiag_term`, `off_diagonal_bound` | J/`PNTDensBlock.lean:14–17,19–22,24–106,108–156` | Author-level local R3 of pair case split and row summation |
 | `pair_cross_bound`, `pair_same_bound`, `dyadic_block_count` | J/`PNTDensPair.lean:106,231`, J/`PNTDensBlock.lean:164` | Pair bounds read in [§4.10.31](#ch04-zero-pair-kernel-sources). The block mean square is read in [§4.10.29](#ch04-first-zero-count-sources). |
-| `zero_count_first : Count0`, `zero_count_second : Count1` | J/`ZeroCountFirst.lean:90`, J/`SecondBlockCount.lean:87` | Named [Lean] inputs, detectors and mean-square count proofs [Open] |
+| `zero_count_first : Count0`, `zero_count_second : Count1` | J/`ZeroCountFirst.lean:90`, J/`SecondBlockCount.lean:87` | Count producers read in [§4.10.29](#ch04-first-zero-count-sources) and [§4.10.32](#ch04-second-zero-count-sources). |
 | Calls to `off_diagonal_bound` | J/`ZeroCountFirst.lean:72`, J/`SecondBlockCount.lean:71` | Call sites. The principal count uses modulus one in this block. |
 | `re_lt_one_of_isLZero`, `log_density_bound` | J/`PNTDens.lean:13–17,19–109` | Author-level local R3 through all four branches |
 | `logDensityM_proof'`, `pnt_progressions_relative_weak_holds` | J/`PNTFinal.lean:18,22–24` | Direct wrapper and application |
@@ -12775,3 +12775,64 @@ The pinned [A2](#a2) archive of Levent Alpöge with Claude has SHA-256 `9631b4f0
 [Paper] J. S. Milne, *Class Field Theory*, v4.03 (6 August 2020), I §1, printed p. 20, PDF p. 29. The paragraph on unramified extensions gives the cyclic Frobenius group. Theorem 1.1(b) gives the finite Artin quotient isomorphism (in the direction inverse to the Lean equivalence) and its index. J. S. Milne, *Algebraic Number Theory*, v3.08 (19 July 2020), §7 Proposition 7.31, printed p. 120, gives simple-root Hensel lifting used to construct the two unit preimages. Both PDFs were checked online on 2026-12-02. SHA-256 values are `50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5` and `24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847`, respectively. [CFT](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=29) · [ANT](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 
 [Expository] Hongmin Li with Codex assistance gives the English reconstruction, two full field-norm images with witnesses, the cubic deletion counterexample and the distinction between sign and Haar modulus. Levent Alpöge with Claude supplies the A2 production proofs. Mathlib contributors supply the listed algebraic and topological facts. [Community] Prior verification retains the cited A2 scope. [Open] Same-source and independent review of this new subsection, pinned kernel replay, and compiled Main reachability.
+
+
+### Chapter 4 second zero detector and count (§4.10.32) {#ch04-second-zero-count-sources}
+
+**Primary source.** Levent Alpöge with Claude, A2, joined archive SHA-256
+`9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`.
+The announcement PDF (retrieved 2026-12-02, SHA-256
+`3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d`)
+identifies the collaboration and lists the fourteen parts on printed p. 1 n. 1.
+The manifest and toolchain pin Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and Lean
+`v4.33.1`. [Author announcement](https://alpo.ge/remark.pdf#page=1)
+
+Here J/ is `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`,
+Z/ is `src/Formalism/LandauZeroFreeBounds/` and F/ is `src/Formalism/LFunctionBounds/`,
+relative to the archive's `lean/`. The new local proof reading is [Lean, read]. The geometric
+row and block mean square retain their [Lean, read] status from the preceding sections.
+
+| Declaration | Fixed A2 file:line | Role and boundary |
+|---|---|---|
+| `qd`, `pYd`, `pJd`, `pNd`, `blkD` | J/`PNTDensSt.lean:12–21` | Natural ceiling, short and long cutoff and block polynomial. |
+| `CoefficientBlockBound`, `Offdiag`, `BlockCnt` | J/`PNTDensSt.lean:26–29,49–65` | Inherited energy, row, and common-threshold count interfaces. |
+| `Detect1`, `Count1` | J/`PNTDensSt.lean:76–80,90–95` | Detector with no large-scale cutoff, and uniform count with witnesses before all input parameters. |
+| `mco`, `MollId`, `DualIneq` | J/`CountZDefs.lean:18–19,38–42,24–27` | Coefficients, finite product proposition, inherited duality interface. |
+| `mco_one`, `mco_filter_eq_antidiag`, `mco_sum_moebius_divisors`, `mco_eq_zero` | J/`CountZMoll.lean:10–21,23–39,48–51,53–58` | Full divisor fiber for small indices, constant coefficient one, intervening coefficients zero. |
+| `mollifier_identity` | J/`CountZMoll.lean:79–131` | Regroup the finite product and split at the short cutoff. Called at J/`ZeroDetectionSecond.lean:37` with upper endpoint exactly the product of cutoffs. |
+| `sum_blocks`, `mollM_norm_le` | J/`CountZDetect.lean:10–18,20–40` | Consecutive intervals and termwise bound for the short factor. Called at J/`ZeroDetectionSecond.lean:99,38`. |
+| `character_sum_range_modulus_eq_zero`, `character_sum_range_add_modulus`, `norm_character_sum_range_le`, `norm_character_sum_Icc_le` | Z/`ExceptionalZeroBounds/LGrowth.lean:10–18,20–24,26–37,39–51` | Complete periods, reduction by a period, prefix bound from zero, and prefix from one bounded by the modulus plus one. Last called at J/`ZeroDetectionSecond.lean:34`. |
+| `LPartialSum` | F/`PositivityBound.lean:62–67` | Quantified nonprincipal estimate from a uniform prefix bound, with factor two. |
+| `LFunctionPartialSum.norm_tail_le`, `l_function_partial_sum` | F/`LFunctionBoundsProofs/LPartialSum.lean:12–133,136–169` | Integrated power difference, telescoping majorants, and boundary term. Continuation call at 140. Estimate used at J/`ZeroDetectionSecond.lean:35–36`. |
+| `Ap`, `dterm`, `G`, `partial_identity` | F/`LFunctionBoundsProofs/LFunctionEqGOfOneLt.lean:77–81,129–139` | Prefix, Abel term, half-plane Abel sum and finite endpoint identity. |
+| `LFunction_eq_G`, `G_differentiableOn`, `LFunction_eq_G_of_one_lt` | F/`LFunctionBoundsProofs/LFunctionEqGOfOneLt.lean:228–244,141–181,213–226` | Named continuation input and its suppliers. Equality uses `DirichletCharacter.differentiable_LFunction`, which uses the periodic zero-mean continuation. |
+| `zero_detection_second` | J/`ZeroDetectionSecond.lean:16–112` | Parameters and calls at 17–43, numerical estimate at 44–88, reverse triangle at 89–96, split and threshold at 97–112. |
+| `log_pow_five_le_sqrt`, `one_le_log_of_three_le_second`, `dyadic_index_le_log_second` | J/`DyadicSizeLePowTwelveSecond.lean:9–26,28–31,33–44` | Uniform eventual smallness, lower log bound, and the number-of-blocks allowance. |
+| `dyadic_size_le_pow_twelve_second` | J/`DyadicSizeLePowTwelveSecond.lean:46–52` | Last dyadic endpoint for ceilings at least 256. Used at J/`SecondBlockCount.lean:117–125`. |
+| `second_small_condition` | J/`DyadicSizeLePowTwelveSecond.lean:54–72` | Absorption arithmetic with constants 210912, 4608 and 971882496. |
+| `rpow_neg_exponent_bound_second`, `rpow_pos_exponent_bound_second` | J/`DyadicSizeLePowTwelveSecond.lean:74–88,90–109` | Lower block endpoint for the negative power, upper endpoint and ceiling comparison for the positive power. |
+| `pair_cross_bound`, `pair_same_bound`, `zero_spacing`, `off_diagonal_bound` | J/`PNTDensPair.lean:106–112,231–289`; J/`PNTDensSpace.lean:60–130`; J/`PNTDensBlock.lean:108–156` | Inherited kernel and row proofs. Original-modulus row call J/`SecondBlockCount.lean:71`. |
+| `duality_inequality`, `divisor_square_bound`, `coefficient_block_bound`, `dyadic_block_count` | J/`CountZDual.lean:9`; J/`PNTDensDiv.lean:102,117`; J/`PNTDensBlock.lean:164–226` | Inherited finite Gram, energy and absorption proofs from §4.10.29. Duality and energy calls at 198 and 202. |
+| `second_block_count` | J/`SecondBlockCount.lean:13–85` | Common block threshold, constants at 23–62, smallness at 63–66, mean square at 67–71, conclusion at 72–85. |
+| `zero_count_second` | J/`SecondBlockCount.lean:87–157` | Witnesses at 88–92, empty set at 97–101, detector at 112, block count at 118, union cardinality at 133–138, seventh to tenth power at 139–157. |
+| `IsLZero`, `re_lt_one_of_isLZero`, `log_density_bound` | Z/`Statement.lean:12–13`; J/`PNTDens.lean:13–17,19–109` | Actual zero predicate including the pole guard, endpoint wrapper, Count1 witness unpack at 22 and nonprincipal filter call at 86–95. The principal count is consumed at 76–85. |
+| `zero_count_first`, `zero_detection_first`, `zFRDirichlet`, `principal_zeta_bound`, `eta_partial_sums` | J/`ZeroCountFirst.lean:90–178`; J/`OneSubTwoCpowLower.lean:59–219`; Z/`NoZeroComplex.lean:32–33`; J/`PNTDensLs.lean:155–176,133–153` | Separate principal branch, consumed through §§4.10.29–30. Deeper zero-free inputs retained by name: `Formalism.ZF.zeroFreeRegion`, `trivialCharZerosOfZeta`, `noZeroComplex`, `realLargeT`, `realSmallT`, `twoReal`. |
+| `logDensityM_proof'`, `zero_sum_bound_lossy`, `density_norm`, `zeroSum_core` | J/`PNTFinal.lean:18,24`; J/`PNTZSumL.lean:30–33,78–82`; J/`PNTZSumB.lean:11–20`; J/`PNTZSum.lean:482` | Downstream handoff inherited from §4.10.28. |
+
+#### Mathlib at the fixed revision
+
+| Declarations | Location and role |
+|---|---|
+| `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self` | Dyadic cutoffs and block count. [Mathlib/Data/Nat/Log.lean:171,196](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Log.lean#L171) |
+| `Real.isLittleO_pow_log_id_atTop` | Tenth log power against the ceiling scale. [Mathlib/Analysis/SpecialFunctions/Log/Basic.lean:445](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean#L445) |
+| `ArithmeticFunction.abs_moebius_le_one`, `ArithmeticFunction.moebius_mul_coe_zeta` | Short sum bound and divisor cancellation. [Mathlib/NumberTheory/ArithmeticFunction/Moebius.lean:105,158](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/ArithmeticFunction/Moebius.lean#L105) |
+| `Complex.norm_natCast_cpow_of_pos` | Norm of a power with positive natural base. [Mathlib/Analysis/SpecialFunctions/Pow/Real.lean:355](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean#L355) |
+| `DirichletCharacter.differentiable_LFunction`, `DirichletCharacter.differentiableAt_LFunction` | Named analytic inputs in the half-plane identification. [Mathlib/NumberTheory/LSeries/DirichletContinuation.lean:98,92](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L92) |
+| `ZMod.differentiableAt_LFunction` | Actual periodic continuation call with a pole guard supplied by the zero period sum. Uses `differentiableAt_hurwitzZeta` and `differentiableAt_hurwitzZeta_sub_one_div`. [Mathlib/NumberTheory/LSeries/ZMod.lean:122–129](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/ZMod.lean#L122) |
+| `DirichletCharacter.LFunction_ne_zero_of_one_le_re` | Named inherited density-wrapper input with pole guard. [Mathlib/NumberTheory/LSeries/Nonvanishing.lean:398](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/Nonvanishing.lean#L398) |
+
+For classical context, the published version of P. X. Gallagher's *A large sieve density estimate
+near σ = 1*, *Inventiones Mathematicae* 11 (1970), printed pp. 329–339, has its title, volume and
+pages checked against Crossref. The section's constants and exact Lean interfaces come from A2.
+The English exposition and hand calculations are by Hongmin Li with Codex assistance.
+[Gallagher](https://doi.org/10.1007/BF01403187) · [Text](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-second-zero-count)

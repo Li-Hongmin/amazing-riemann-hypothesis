@@ -3219,3 +3219,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib contributors.** Supply the algebra-equivalence norm comparison, finite Galois cardinality and index-two subgroup and topology interfaces. **Community verifiers** retain their credited A2 scope. [Pinned library](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) · [A2 record](sources/SOURCES.md#a2)
 - **J. S. Milne.** [Paper] The cited editions give the finite local reciprocity statement and simple-root Hensel lifting at the pages listed in the declaration ledger. [Class Field Theory](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=29) · [Algebraic Number Theory](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 - **Hongmin Li with Codex assistance.** [Expository] Reconstructed the argument at the cited scope, worked out both field-norm images and the cubic counterexample, and traced the separate uses of the norm sign and the Haar factor. [Subsection](chapters/15-two-proofs-side-by-side.md#quadratic-local-norm-image)
+
+
+### Chapter 4 second zero detector and count (§4.10.32) {#ch04-second-zero-count-credit}
+
+- **Levent Alpöge with Claude** supplied the nonprincipal detector, the dyadic parameter estimates, the one-block count and the Count1 production at the original modulus. [Fixed A2 declarations](sources/SOURCES.md#ch04-second-zero-count-sources)
+- **Mathlib contributors** supplied the Möbius identities, integer logarithms, real-power bounds, character facts and analytic inputs. The preceding spacing, row and first-count records credit their inherited suppliers. [Pinned inputs](sources/SOURCES.md#ch04-second-zero-count-sources)
+- **Hongmin Li with Codex assistance** wrote the English proofs and hand calculations, constructed the two hypothesis-deletion examples and traced the Count1 call. [§4.10.32](chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-second-zero-count)
