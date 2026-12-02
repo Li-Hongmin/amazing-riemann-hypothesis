@@ -48,7 +48,7 @@ The host geometry supplies the pure signatures used by `gram0Def` and the finite
 
 The crystalline period module follows the fixed-ratio and stable-line inputs to the local comparison. [Tensor injectivity and stable lines (§6.4.18)](#crystalline-tensor-and-lines) · [Gauss endpoint and slope (§6.4.19)](#acris-gauss-slope) · [Localization and completion (§6.4.20)](#acris-gauss-extension)
 
-The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production)
+The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core)
 
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)
 
@@ -3854,6 +3854,143 @@ The proof at line 124 chooses one $e$ to establish the first three claims, then 
 **Classical context and reading boundary.** Fontaine constructs the completion at the localized theta kernel, states that the completed ring is a DVR, and defines its fraction field. Brinon and Conrad prove regularity in the completion by dividing compatible residues at successive quotient levels and use separation to pass to the discrete valuation ring. The geometric inputs are the algebraic closure and its embedding into the completed valued field, the tilt lift, and the Fontaine kernel calculation. The lower localization bridge also uses its own compatible lift of the prime. The adic inputs include $\ell$-adic completeness of the valuation ring used for the tilt lift and $J$-adic completeness and residue-unit lifting on the plus side. Their precise archive interfaces are recorded in the source register. The model fractions illustrate the abstract argument. [Paper] [Fontaine, Exposé II, §§1.5.1–2 and 1.5.5, pp. 71, 73](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad, Proposition 4.4.6 and Definition 4.4.7, p. 60](https://math.stanford.edu/~conrad/papers/notes.pdf)
 
 Local author-level R3 [Lean, read] covers the displayed production chain and the specified direct bridges at archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The underlying geometry, adic machinery and independent review have the scope recorded in the source register. [Source and declaration map](../sources/SOURCES.md#bdr-field-production-source)
+
+<a id="fitted-local-period-core"></a>
+
+### 6.4.32 Constructing a compatible core for one local period model
+
+**Motivation.** The crystalline ratio in §6.4.30 begins in a local model, while the norm test takes place in the explicit Fontaine rings. The two sides must use the same algebraic scalar and the same crystalline period. The Kummer argument also labels its additive term by a particular tower of roots of unity. We will construct a core for the given model and prove the equalities that allow both arguments to pass between the rings. [Ratio descent](#crystalline-ratio-descent) · [The de Rham field](#bdr-field-production)
+
+#### Two calculations
+
+**Example 1 (descend through an injection).** Take the inclusion $i:\mathbb Q[[s]]\hookrightarrow\mathbb Q((s))$ and send $X$ in $\mathbb Q[X]$ to $1+s$. Every polynomial value lies in the image of $i$, so its preimage defines $g:\mathbb Q[X]\to\mathbb Q[[s]]$. For $a=X+2$ and $b=X^2-X$, the preimages are $3+s$ and $s+s^2$. Their sum is $3+2s+s^2=g(X^2+2)$, and their product is $3s+4s^2+s^3=g(X^3+X^2-2X)$. Constant-term reduction gives $g(h)\bmod s=h(1)$ for every polynomial $h$, and $g(q)=q$ for every rational constant $q$. For a restriction example, send $X$ to $s$ in the map $\mathbb Q[X,X^{-1}]\to\mathbb Q((s))$. Its value on $X^{-1}$ lies outside the plus ring, while its restriction to $\mathbb Q[X]$ factors through $\mathbb Q[[s]]$.
+
+If we delete injectivity, image containment can fail to give even one ring lift. Take $i:\mathbb Z\to\mathbb F_2$ to be reduction and $f:\mathbb F_2\to\mathbb F_2$ the identity. Every value lifts, but a unital lift would take $1+1=0$ to $1+1=2$ in $\mathbb Z$. Even when lifts exist they can differ. For the constant-term map $\mathbb Q[[s]]\to\mathbb Q$, evaluations at $1$ and $1+s$ both lift the evaluation map $\mathbb Q[X]\to\mathbb Q$ at $1$. [Expository]
+
+**Example 2 (read exponents at successive precisions).** In the complex numbers take $\xi_n=\exp(2\pi i/3^n)$ for $n\ge0$. Thus $\xi_0=1$, $\xi_{n+1}^3=\xi_n$, and $\xi_n$ has order $3^n$. For $n\ge1$ the least nonnegative representative of $1/2$ modulo $3^n$ is $a_n=(3^n+1)/2$, since $2a_n=3^n+1$ and $0<a_n<3^n$. The exponents at levels $1,2,3,4$ are $2,5,14,41$. Since $a_{n+1}-a_n=3^n$, we have $(\xi_{n+1}^{a_{n+1}})^3=\xi_n^{a_n}$. Each exponent is prime to $3$, so each power map is an automorphism of the cyclic group.
+
+The unit $1/2+27=55/2$ gives exponents $2,5,14,68$ at the same levels, with $2\cdot68=136\equiv55\bmod81$. At level $4$ the quotient of the two images of $\xi_4$ is $\xi_4^{27}=\xi_1\ne1$. For any $N\ge1$, the units $1/2$ and $1/2+3^N$ give the same power maps through level $N$, while their images of $\xi_{N+1}$ differ by the factor $\xi_1$. Their distance in $\mathbb Q_3$ is $3^{-N}$. Thus agreement through any prescribed finite level leaves distinct $3$-adic exponents possible. These are algebraic examples of transport and residue comparison. [Expository]
+
+#### Definitions and exchange diagram
+
+Fix a prime $\ell$. Write $F=\mathbb Q_\ell$, $\Omega=\overline{\mathbb Q}_\ell$, $G=\operatorname{Gal}(\Omega/F)$, and $U=F^{\mathrm{ur}}\subset\Omega$. The archive defines $U$ by adjoining the roots of unity of positive order prime to $\ell$. For a finite subextension $K$, put $K_0=K\cap U$. Fix one `LocPrime` $P$, one `LocAinf` $AI$ over $P$, and one `LocTied` $T$ over this pair. Write $B=P.R.B$, $D=P.R.BdR$, and let $e_B:B\xrightarrow{\sim}B_{\mathrm{cris}}$ and $e_D:D\xrightarrow{\sim}B_{\mathrm{dR}}$ be the ring equivalences of $T$. Denote the scalar maps by $b_U:U\to B$ and $d_\Omega:\Omega\to D$, the local inclusion by $\iota_B$, the plus-ring injection by $i:B_{\mathrm{dR}}^+\to B_{\mathrm{dR}}$, and the crystalline structure map by $\alpha:A_{\mathrm{cris}}\to B_{\mathrm{cris}}$. [Lean, read] [Definitions and scalar towers](../sources/SOURCES.md#fitted-local-period-core-source)
+
+A `Core` carries a compatible root tower $\zeta$, a tilt element $\varepsilon$, maps $o,j,\iota,u$, a crystalline logarithm $t$, an $F$-algebra endomorphism $\sigma:U\to U$, and a cyclotomic character $\chi:G\to\mathbb Z_\ell^\times$. The map $o$ satisfies `IsSec`. Its residue is $\theta_D(o(x))=x$ via the inclusion of $\Omega$ into $\mathbb C_\ell$, and its value on $z\in\mathbb Z_\ell$ is $a_D^+(z_A(z))$, the image of the Witt integer through $A_{\inf}\to A_{\inf}[1/\ell]\to B_{\mathrm{dR}}^+$. Thus $o$ is a section over the algebraic scalars. The map $j$ satisfies `IsCrisP`. On $A_{\mathrm{cris},0}$ it is the structural map through $A_{\inf}[1/\ell]$. For each $n$ there is an $N$ independent of $x\in A_{\mathrm{cris}}$ such that $\mathrm{ev}_n(\ell^N j(x))$ comes from some element of $A_{\inf}$ in $A_{\inf}[1/\ell]/J^n$, where $J$ is the localized theta kernel `kerP`. [Lean, read] [Core and map predicates](../sources/SOURCES.md#fitted-local-period-core-source)
+
+A fit is a proposition about the core and the fixed $T$. It equates the root tower and tilt element with $P.\zeta_Q$ and $AI.\varepsilon$. The outside squares below express the inclusion and algebraic-scalar parts of the fit. The middle square expresses the crystalline restriction within the core.
+
+$$
+\begin{array}{ccc}
+ B & \xrightarrow{\iota_B} & D \\
+ {\scriptstyle e_B}\downarrow & & \downarrow{\scriptstyle e_D} \\
+ B_{\mathrm{cris}} & \xrightarrow{\iota} & B_{\mathrm{dR}}
+\end{array}
+\qquad
+\begin{array}{ccc}
+ A_{\mathrm{cris}} & \xrightarrow{\alpha} & B_{\mathrm{cris}} \\
+ {\scriptstyle j}\downarrow & & \downarrow{\scriptstyle\iota} \\
+ B_{\mathrm{dR}}^+ & \xrightarrow{i} & B_{\mathrm{dR}}
+\end{array}
+\qquad
+\begin{array}{ccc}
+ \Omega & \xrightarrow{d_\Omega} & D \\
+ {\scriptstyle o}\downarrow & & \downarrow{\scriptstyle e_D} \\
+ B_{\mathrm{dR}}^+ & \xrightarrow{i} & B_{\mathrm{dR}}
+\end{array}
+$$
+
+The fit also identifies $u=e_B\circ b_U$. The triangle $U\xrightarrow{u}B_{\mathrm{cris}}\xrightarrow{\iota}B_{\mathrm{dR}}$ agrees with $U\hookrightarrow\Omega\xrightarrow{o}B_{\mathrm{dR}}^+\xrightarrow{i}B_{\mathrm{dR}}$. The remaining fit equations identify $e_B(P.t_B)=\alpha(t)$, the character values inside $F$, and the two Frobenius values inside $\Omega$ on a scalar from $K_0\subset U$. The archive writes `Core.oD` for $i\circ o$ and `Core.tB` for $\alpha(t)$. [Lean, read] [Core and Fits](../sources/SOURCES.md#fitted-local-period-core-source)
+
+#### Two transport lemmas
+
+**Lemma 1 (lift through an injective ring map).** Let $i:S\to R$ be an injective unital ring homomorphism and $f:A\to R$ a unital ring homomorphism with values in $i(S)$. There is a unique unital ring homomorphism $g:A\to S$ with $i\circ g=f$.
+
+**Proof.** For each $a$ choose $g(a)$ above $f(a)$. Their images show that $g(0)=0$ and $g(1)=1$. Likewise
+$$
+i(g(a+b))=f(a)+f(b)=i(g(a)+g(b)),
+\qquad i(g(ab))=f(a)f(b)=i(g(a)g(b)).
+$$
+Injectivity reflects the two laws and makes any other lift agree pointwise with $g$. The archive's `exists_lift` constructs the homomorphism. The uniqueness is the same cancellation applied to two choices. [Lean, read] [ExistsFinExt.lean:17–25](../sources/SOURCES.md#fitted-local-period-core-source)
+
+**Lemma 2 (read a scalar in the common period ring).** The map $\iota_B$ is injective and $\iota_B(b_U(c))=d_\Omega(c)$ for $c\in U$. If $\sigma:U\to U$ is an $F$-algebra endomorphism acting on every prime-to-$\ell$ root of unity by the $\ell$-th power, then $P.\varphi_B(b_U(c))=b_U(\sigma(c))$. For every $K$, the map $\sigma_K=(P.PD(K)).\sigma$ and $\sigma$ give the same value in $\Omega$ on each element of $K_0$.
+
+**Proof.** Every $x\in\Omega$ lies in the finite field $F(x)$ by algebraicity. This is `exists_finExt`. For $c\in U$ take such a $K$ containing $c$, so $c\in K_0$. The scalar-commutation law of $(P.PD(K)).\iota$, the scalar towers and `P.PD_ι` give the first equality. For injectivity take one finite extension (the code takes one containing $0$) and use `P.PD_ι` and the datum's injectivity. These arguments are `iota_alg` and `iota_inj`.
+
+For `phi_alg` compare the two $F$-algebra maps on the generators of $U$. If $c^m=1$ with $m>0$ prime to $\ell$, choose $a$ inverse to $\ell$ modulo $m$. The roots $c^{a^k}$ stay $m$-torsion, have absolute value $1$, and taking $\ell$-th powers steps down the tower. Their reductions give the tilt lift $c^\flat$ of `exists_isTiltOf`. Its Teichmüller element maps to $b_U(c)$ by `AI.ιA_teich`. By `AI.ιA_φ` and the Witt Frobenius formula,
+$$
+ P.\varphi_B(b_U(c))=AI.\iota_A([(c^\flat)^\ell])=b_U(c)^\ell=b_U(\sigma(c)).
+$$
+Agreement on the generators gives equality on $U$.
+
+For `sigma_eq`, let $x\in K_0$ and $c\in U$ have the same value in $\Omega$. Thus $c=x_U$, where $x_U$ is the image of $x$ in $U$. The scalar map from $K_0$ to $B$ factors through $b_U$. The laws `φ_K₀` of $P.PD(K)$ and `P.PD_φ` give
+$$
+ b_U((\sigma_K(x))_U)=P.\varphi_B(b_U(c))=b_U(\sigma(c)).
+$$
+The target $B$ is nonzero because the injection $AI.\iota_A$ sends the distinct Witt elements $0,1$ to $0,1$. A unital map from a field to a nonzero ring is injective, since its kernel is a proper ideal of the field. Cancel $b_U$ and take underlying values in $\Omega$. Both Frobenius values were read from the same element of the local crystalline ring. [Lean, read] [ExistsFinExt.lean:45–89 and direct inputs](../sources/SOURCES.md#fitted-local-period-core-source)
+
+#### Theorem (existence of a fitted core)
+
+For every prime $\ell$ and every fixed $P,AI,T$ above there is a core $C$ satisfying `Fits T C`. The construction uses the plus-ring injection, the crystalline restriction with its evaluation bounds, the existence and comparison of the crystalline logarithm, de Rham logarithm uniqueness, and the existence of the two scalar operators specified below.
+
+**Proof.** Apply Lemma 1 with $f=e_D\circ d_\Omega$ and the injection $i$ from §6.4.31. For each $x$, `T.om` supplies $y\in B_{\mathrm{dR}}^+$ with $i(y)=f(x)$ and $\theta_D(y)=x$ in $\mathbb C_\ell$. The lift $o$ has $i(o(x))=f(x)$, so $o(x)=y$. For $z\in\mathbb Z_\ell$, use the scalar tower through $F$ and `T.zD` to get $i(o(z))=z_D(z)$, where $o(z)$ uses the image of $z$ in $\Omega$. The identity `RingIface.zD_eq_alg` gives $z_D(z)=i(a_D^+(z_A(z)))$. Injectivity gives the desired normalization. This proves `IsSec` and the rightmost square. [Lean, read] [ExistsFinExt.lean:140–150](../sources/SOURCES.md#fitted-local-period-core-source)
+
+Define $\iota=e_D\circ\iota_B\circ e_B^{-1}$. The left square follows by applying this definition to $e_B(b)$. The hypothesis `T.incl` is `IsCrisDR` for exactly this $\iota$. It specifies the map on $A_{\mathrm{cris},0}$ and at every evaluation level gives plus-ring preimages of $\iota(\alpha(x))$ with the uniform $\ell^N$ bound. In particular the level-zero condition gives plus-ring preimages for all $x$. The theorem `CrisIncl.exists_restrict` factors $\iota\circ\alpha$ along $i$ by an injective-image argument. Uniqueness of the preimages gives the prescribed map on $A_{\mathrm{cris},0}$ and preserves the bound at each level, even when the witnesses in `IsCrisDR` were chosen separately. This gives $j$ with `IsCrisP` and proves the middle square. Set $u=e_B\circ b_U$. By Lemma 2,
+$$
+ \iota(u(c))=e_D(\iota_B(b_U(c)))=e_D(d_\Omega(c))=i(o(c)).
+$$
+This gives the triangle. [Lean, read] [ExistsFinExt.lean:151–158, 169–174 and the restriction bridge](../sources/SOURCES.md#fitted-local-period-core-source)
+
+**The root tower.** Use $\zeta=P.\zeta_Q$ and $\varepsilon=AI.\varepsilon$. For every $m$, `rootT` takes the untilt after $m$ inverse Frobenius shifts. The $n$-th coordinate of the shifted tilt is the reduction of $AI.\zeta(m+n)$ by `zeta_coeff_root_iterate` and `AI.ε_coeff`. This compatible tail satisfies
+$$
+ AI.\zeta(m+n)^{\ell^n}=AI.\zeta(m)
+$$
+by induction in $n$. The complete-ring lifting property `Perfection.teichmuller_spec` identifies the untilt with $AI.\zeta(m)$. Now `AI.ζ_eq` identifies its value in $\mathbb C_\ell$ with $\zeta(m)$. This proves `eps_root`. At $m=0$ it gives $\varepsilon^\sharp=1$ since $\zeta(0)=1$ and the integral ring embeds in $\mathbb C_\ell$. The step relation and $\zeta(1)\ne1$ are properties of the given $P$. [Lean, read] [ExistsFinExt.lean:29–38, 159–162](../sources/SOURCES.md#fitted-local-period-core-source)
+
+**Frobenius and the character.** Take $\sigma$ from `exists_frobenius_Kur` with the prime-to-$\ell$ power law of Lemma 2. The existence theorem restricts an ambient lift of arithmetic Frobenius. It preserves the field generated by prime-to-$\ell$ roots because it sends each of those roots to its $\ell$-th power. This supplies `Core.σ_root`, and Lemma 2 gives `Fits.σ` for every $K$. Take $\chi$ from `exists_cyclotomicChar`. For roots whose order divides $\ell^n$, its power law uses the least nonnegative representative of $\chi(g)\bmod\ell^n$.
+
+Fix $g$. For each $n\ge1$, iteration gives $\zeta(n)^{\ell^n}=1$ and $\zeta(n)^{\ell^{n-1}}=\zeta(1)\ne1$. The order divides $\ell^n$ and cannot divide $\ell^{n-1}$, hence is exactly $\ell^n$. This is `zeta_prim`. Write $r_n$ for the least nonnegative representative of $\chi(g)\bmod\ell^n$. The local law `P.χQ_cyc` gives a natural number $a_n$ with
+$$
+ g(\zeta(n))=\zeta(n)^{a_n},
+ \qquad |P.\chi_Q(g)-a_n|_\ell\le\ell^{-n}.
+$$
+The canonical law gives $g(\zeta(n))=\zeta(n)^{r_n}$. The exact order implies $a_n\equiv r_n\bmod\ell^n$. The kernel of reduction on $\mathbb Z_\ell$ is $\ell^n\mathbb Z_\ell$, so $|a_n-\chi(g)|_\ell\le\ell^{-n}$. By the ultrametric inequality,
+$$
+ |P.\chi_Q(g)-\chi(g)|_\ell\le\ell^{-n}
+ \qquad\text{for every }n\ge1.
+$$
+Since $\ell>1$, a positive distance exceeds $\ell^{-n}$ for sufficiently large $n$. Thus the two values in $F$ are equal. The approximants $a_n$ may be chosen separately at each level. It is the bound against the same two values at all levels that gives `chi_eq`. This also identifies the local value with the image of a unit of $\mathbb Z_\ell$. [Lean, read] [ExistsFinExt.lean:76–132, 164–165, 172](../sources/SOURCES.md#fitted-local-period-core-source)
+
+**The period.** Put $\mu=[\varepsilon]-1$. The predicate `IsLogA` means that at each precision $\ell^r$, all sufficiently long logarithm truncations $s_n$ from $A_{\mathrm{cris},0}$ represent $t$ modulo $\ell^r A_{\mathrm{cris}}$. In the definition their formula in $A_{\inf}[1/\ell]$ is
+$$
+ n!s_n=\sum_{k=0}^{n-1}(-1)^k\frac{n!}{k+1}\mu^{k+1}.
+$$
+By $\varepsilon^\sharp=1$, `exists_isLogA` supplies $t\in A_{\mathrm{cris}}$ with this predicate. The theorem also supplies a unit factor multiplying the image of $\mu$. The fit uses the existence and log predicate.
+
+The last clause of `LogFun.log_fun` gives `Per.IsLog` for $j(t)$ in $B_{\mathrm{dR}}^+$ using `IsCrisP j`. The comparison proof uses the factorial-truncated sum, the uniform approximation theorem for $j$, and the membership of $\mu$ in the localized theta kernel $J$. The coefficients $1/(k+1)$ are available in $A_{\inf}[1/\ell]$. Modulo $J^n$, longer partial sums agree with the length-$n$ sum because the extra terms contain at least $n$ factors of $\mu$. The approximation theorem identifies this residue with $\mathrm{ev}_n(j(t))$ using the $\ell$-adic approximation in `IsLogA`. The theorem `CrisIncl.isLog_of_partial` then identifies the de Rham logarithm. These are the named supplies for passing between the two completions.
+
+The input `T.t` gives another plus-ring logarithm $y$ for the same $\varepsilon$, with $e_D(\iota_B(P.t_B))=i(y)$. Apply `isLog_unique`, which invokes `CrisIncl.log_unique`, to get $y=j(t)$. Both log predicates identify their value with the same completed-ring log of the image of $[\varepsilon]$, which has residue $1$. Therefore
+$$
+ e_D(\iota_B(P.t_B))=i(y)=i(j(t))=\iota(\alpha(t))
+ =e_D(\iota_B(e_B^{-1}(\alpha(t)))).
+$$
+Cancel $e_D$, then $\iota_B$ by Lemma 2, and apply $e_B$. This proves $e_B(P.t_B)=\alpha(t)$. The first clause of `LogFun.log_fun` gives a separate uniqueness statement in $A_{\mathrm{cris}}$. At precision $\ell^r$, take a truncation long enough for both candidates. Its factorial formula determines it uniquely in $A_{\inf}[1/\ell]$, where the factorial is invertible. The candidates therefore differ by an element of $\ell^r A_{\mathrm{cris}}$ for every $r$. The separation used by `Model.isLogA_unique` makes them equal. The period comparison uses the uniqueness in the plus ring followed by reflection back to $B$. With these maps and elements we obtain the core and all eight fit equations. [Lean, read] [ExistsFinExt.lean:40–43, 159–181 and log supplies](../sources/SOURCES.md#fitted-local-period-core-source)
+
+#### Remarks on the consumers and the proof boundary
+
+**The Kummer term.** In `StLat.kummer_not_frac`, the additive log identity uses `hC.ζ` to identify the root system defining the local Kummer coefficient $\kappa_P(g)\in\mathbb Z_\ell$. Its crystalline term is transported by the fitted square:
+$$
+ e_D(\iota_B(\kappa_P(g)\,P.t_B))
+   =i\bigl(j(a_A(z_A(\kappa_P(g)))\,t)\bigr).
+$$
+Here $a_A:A_{\inf}\to A_{\mathrm{cris}}$ is the structure map, and the left side uses scalar multiplication via $F$. The equality uses `Fits.ι`, `T.zB`, `Fits.t`, `Core.ι_j`, and `RingIface.zB_alg`. It lets the proof pull the additive log identity back through $e_D$ using `T.actD`, then translate the local fraction equation for the obstruction `StLat.not_frac`. The additive log identity and the fraction obstruction have their own hypotheses and proofs. [Lean, read] [KummerNotFrac.lean:75–103, 129–136](../sources/SOURCES.md#fitted-local-period-core-source)
+
+**The crystalline ratio.** In `mem_Kur_of_ratio`, the local equation $\iota_B(a')=d_\Omega(y)\iota_B(b')$ for an element $y$ of the simple extension becomes
+$$
+ \iota(e_B(a'))=o_D(y)\,\iota(e_B(b')),\qquad o_D=i\circ o.
+$$
+Apply $e_D$ and rewrite using `Fits.ι` and `Fits.o`. The equivalence $e_B$ preserves the nonzero denominator, so this is the input to `norm_of_ratio` for the same $y$. The rest of the descent uses the norm and unramified criterion of §6.4.30. [Lean, read] [MemMaxUnramifiedOfCrystallineRatio.lean:79–94](../sources/SOURCES.md#fitted-local-period-core-source) · [Ratio descent](#crystalline-ratio-descent)
+
+**Classical context and reading scope.** Fontaine describes the compatible roots and their logarithm in Exposé II, §1.5.4, p. 72, and the crystalline embeddings in §§4.1.2–4.1.3, pp. 83–84. Brinon–Conrad describe the all-level cyclotomic character in §1.1, p. 5, the lifting of algebraic scalars in Lemma 4.4.10, pp. 62–63, and the crystalline logarithm in Proposition 9.1.3, p. 130. The direct reading of `ExistsFinExt.lean` and the specified bridges has author-level local R3 status at the archive and Mathlib pins in the source register. The underlying supplies have the individual boundaries recorded there. Independent review, compiled `Main` reachability and Lean kernel replay for this module remain open. [Paper] [Fontaine](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad](https://math.stanford.edu/~conrad/papers/notes.pdf) · [Pinned source map](../sources/SOURCES.md#fitted-local-period-core-source)
 
 ## 6.5 Remarks and formalization notes
 

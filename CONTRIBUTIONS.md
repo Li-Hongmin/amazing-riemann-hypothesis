@@ -2858,6 +2858,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib community.** The pinned library supplies localization, Hausdorff adic congruences, the tilt shift and the DVR factorization used by the lower bridge. [Library declarations](sources/SOURCES.md#bdr-field-production-source)
 - **Hongmin Li with AI assistance.** The book contributes the English proof, the common-exponent deduction, the exact model fractions, the two deletion examples and the declaration-by-declaration boundary at author-level local R3. Community archive verification retains its published scope. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#bdr-field-production)
 
+### Chapter 6 §6.4.32 Constructing a compatible core
+
+- **Levent Alpöge with Claude.** The A2 archive supplies the same-model `Core` and `Fits` construction, the direct compatibility lemmas, and the Kummer and ratio consumers. [Declaration map](sources/SOURCES.md#fitted-local-period-core-source)
+- **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad.** The cited texts give the classical compatible roots, scalar lifting, crystalline embeddings and logarithm context. [Classical sources](sources/SOURCES.md#fitted-local-period-core-source)
+- **Mathlib contributors.** The pinned library supplies the tilt lifting criterion, extension by generators, Witt Frobenius, finite-order congruences, adic reduction and the cyclotomic character. The source record gives file-header credits and exact declaration locations. [Pinned library sources](sources/SOURCES.md#fitted-local-period-core-source)
+- **Hongmin Li with AI assistance.** The book contributes the conditional English proof, exchange diagram, two hand calculations with hypothesis deletions, and the tracing of two actual consumers. The reading has author-level local R3 status. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#fitted-local-period-core)
+
 ### Chapter 18 §18.3.33 Local Tate duality on the original cochains
 
 - **Levent Alpöge with Claude** supplied the archive proof of the two contragredient identifications, the adjoint transports and the local-field wrapper. [Archive announcement](https://alpo.ge/remark.pdf)

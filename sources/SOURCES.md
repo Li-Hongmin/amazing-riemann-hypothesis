@@ -8530,7 +8530,7 @@ Status: author-level local R3 proof-body reading (`rhbook-ch06-crys-to-sst-1127a
 | `RatioInvariantInK0.lean:1–32` | `tied_frac_invariant` uses `frac_dR` for membership in $K$ and `mem_Kur_of_ratio` for membership in the maximal unramified extension of $\mathbb Q_\ell$. It reflects the final equation back along the injection. | Local R3 [Lean, read]. |
 | `RatioInvariantInK0Statement.lean:1–9` | `GlobalTheory.T.ratio_invariant_in_K0` forwards to `tied_frac_invariant`. The `FontaineFormalismOfRegular.lean:677–710` ratio clause uses its own tensor-injectivity proof. | Local R3 [Lean, read] for the forwarding file. |
 
-The inherited Gauss and unramified supplies are indexed in [§6.4.18](#crystalline-tensor-and-lines-source), [§6.4.19](#acris-gauss-slope-source) and [§6.4.20](#acris-gauss-extension-source). The direct call to `TiedField.tied_field` projects fieldhood and injection (`ExistsInvFilD.lean:28–44`). `BdRField.bdR_isField`, `FitsEx.exists_fits` and the production of `PD.invdR` retain their named input status. Independent review, compiled `Main` reachability and Lean kernel replay remain [Open].
+The inherited Gauss and unramified supplies are indexed in [§6.4.18](#crystalline-tensor-and-lines-source), [§6.4.19](#acris-gauss-slope-source) and [§6.4.20](#acris-gauss-extension-source). The direct call to `TiedField.tied_field` projects fieldhood and injection (`ExistsInvFilD.lean:28–44`). `BdRField.bdR_isField`, `FitsEx.exists_fits` and the production of `PD.invdR` enter as named inputs. The first two are read in [§6.4.31](#bdr-field-production-source) and [§6.4.32](#fitted-local-period-core-source), respectively. Independent review, compiled `Main` reachability and Lean kernel replay remain [Open].
 
 **Mathlib at the pinned commit.** The declaration-line blame for `linearIndepOn_finset_iff` points to Yaël Dillies (`ced17eed540d`), used in the support induction. For the dimension tower, Junyan Xu generalized the theorem to its present level of generality (`1f780d69ee1`), and Yaël Dillies renamed it to `Module.finrank_mul_finrank` (`0c13e18343c0`). For ratio propagation, Junyan Xu introduced the dependent form of `IntermediateField.adjoin_induction` used here (`47beff8a8f`). Thomas Browning’s file split (`2d57ce73442`) accounts for the declaration-line blame at the pin. [Mathlib source at the pin](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib)
 
@@ -10779,3 +10779,82 @@ The Mathlib community supplies measure-theoretic identities used here, including
 **Literature. [Paper]** Chao Li, *Geometric and arithmetic theta correspondences*, arXiv:2402.12159v2 (8 March 2025), §2.4, pp. 5–6. Wee Teck Gan, Yannan Qiu and Shuichiro Takeda, *The regularized Siegel–Weil formula (the second term identity) and the Rallis inner product formula*, *Invent. Math.* 198 (2014), 739–831, author preprint arXiv:1207.4709v3, §2.5, pp. 10–11, and §§11.5–11.6, pp. 53–54. The online versions were fetched and the printed pages checked on 2026-12-02. Their SHA-256 hashes are respectively `7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2` and `cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5`. Li §2.4 and Gan–Qiu–Takeda §1.5 and §11.5 credit Piatetski-Shapiro and Rallis for the classical doubling method. The cited period and local coefficient formulas compare conventions. The archive supplies the explicit half-plane and exact normalization of the theorem above. [Li v2](https://arxiv.org/pdf/2402.12159v2) · [Gan–Qiu–Takeda v3](https://arxiv.org/pdf/1207.4709v3)
 
 **Scope.** The new production reading and English proof are author-level local R3. The two models and their deletion controls are the book's [Expository] contribution. The exact arithmetic certificate covers the models. The distinct-source terminal review of §19.6.1 supports the consumer and volume/character handoff. The earlier distinct-source review of §19.4 supports the previous short unfolding summary and has its own scope. The §19.6.2 publication and checker repair retain their recorded scopes. New same-source preliminary review, distinct-source adjudication of this expanded proof and fresh Lean kernel replay are [Open].
+
+
+<a id="fitted-local-period-core-source"></a>
+
+### Chapter 6 §6.4.32 Constructing a compatible core
+
+[Chapter text](../chapters/06-stepanovs-method-and-multiplicity.md#fitted-local-period-core). A2 is Levent Alpöge with Claude, external `lean.tar.gz` SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths below are relative to `lean/src`.
+
+- **V** = `Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues`
+- **I** = `Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition`
+- **S** = `Development/AbelianVarietyTheory/Proofs/SatakeParameters`
+- **C** = `Development/AbelianVarietyTheory/CrystallinePeriods`
+- **D** = `Development/AbelianVarietyTheory/Definitions`
+- **L** = `Formalism/LocalRingCardinality/AdicCompletionLocal`
+
+#### Direct file and structure definitions
+
+Every declaration in V/`ExistsFinExt.lean:1–183` is read. The local namespace is `GlobalTheory.MemLoc.FitsEx`. The following proof-body reading is author-level local R3 [Lean, read].
+
+| Declaration and lines in `ExistsFinExt.lean` | Mathematical step and source boundary |
+|---|---|
+| `exists_lift:17–25` | Choose preimages and reflect one, multiplication, zero and addition. Uniqueness of the lift is an expository deduction by the same injection. |
+| `eps_root:29–38` | Apply `Perfection.teichmuller_spec` to the tail `AI.ζ (m+n)` using the shifted residue and exact iterated power. `AI.ζ_eq` is the given comparison with the local tower. |
+| `isLog_unique:40–43` | Forwarder to `CrisIncl.log_unique` on the de Rham plus ring. |
+| `exists_finExt:45–48` | Adjoin a single algebraic element in the fixed closure. |
+| `iota_alg:50–54` | Use a finite field containing the given unramified scalar so it also belongs to `K0 K`. The `PeriodData.ι` commutation and `P.PD_ι` identify the two scalar maps. |
+| `iota_inj:56–59` | Use `PeriodData.ι_inj` for one finite field and rewrite by `P.PD_ι`. |
+| `phi_alg:61–74` | Compare the two algebra maps on the prime-to-ℓ roots generating `U`. Tilt lift, `AI.ιA_teich` and `AI.ιA_φ` identify their Frobenius images via the Witt formulas. |
+| `sigma_eq:76–89` | `AI.ιA_inj` gives nontriviality. `PeriodData.φ_K₀` and `phi_alg` yield the same value in `B` via the two scalar towers. Cancel the injection from `U`, then coerce to `Om l`. |
+| `zeta_prim:91–98` | The iterated powers give order dividing ℓ to the power `m+1`, and the power at exponent ℓ to the power `m` equals the nontrivial first root. |
+| `chi_eq:100–132` | The local natural approximant and the integer residue of the canonical character give the same power on the primitive root. Read the congruence in `ZMod`, pass through the kernel and norm bounds on `PadicInt`, and apply the ultrametric inequality. All positive levels force the distance to vanish in `ℚ_[l]`. |
+| `exists_fits:137–150` | Lift the algebraic scalar map through the plus-ring injection. The two uses of reflection are the pointwise residue witness and the Witt-integer normalization. |
+| `exists_fits:151–158` | Conjugate the given `P.ιB` by `T.eB` and `T.eD`, then apply restriction to that same map. Read the on-zero and evaluation bounds as `IsCrisP`. |
+| `exists_fits:159–174` | Reuse the two root data, prove untilt one, choose the log and the two scalar operators, and define `u`. The `ι_u` equality uses `iota_alg` and the scalar square. The assembled fit equations use `chi_eq` and `sigma_eq`. |
+| `exists_fits:175–181` | Compare `T.t` with `j(t)` by the last clause of `LogFun.log_fun` and de Rham logarithm uniqueness. Reflect via `T.eD` and `iota_inj`. |
+
+| Definition and location | Use |
+|---|---|
+| `rootT`, `mu`, `aDp`, `IsLogA`, `IsCrisP`, `IsSec`, `Core` — D/`AutomorphicMembership/IsCrisP.lean:16,21,23–24,30–35,37–42,44–46,52–79` | Actual core definition. `GlobalTheory.Per` re-exports it in D/`NonGaloisDescent/AcrisTorsionFreeComplete.lean:21–24`. |
+| `Core.oD`, `Core.qB`, `Core.tB`, `Fits` — D/`NonGaloisDescent/AcrisTorsionFreeComplete.lean:165–169,232–249` | Three composites and the eight fit equations (roots, tilt, scalar map, inclusion, unramified map, period, character and scalar Frobenius). |
+| `LocTied` — L/`LocTied.lean:11–36` | Ring equivalences, Witt normalization, algebraic scalars with residue, transported crystalline inclusion and tied logarithm for the same tilt. `actD` and `zB` are used by the Kummer consumer. |
+| `Per.IsCrisDR` and `Per.IsLog` — L/`InstIsAdicCompleteOCSpanSingletonSetCast.lean:75–79,91–92` | Compatibility and bounded plus-ring witnesses. `IsLog` equates a value with the completed-ring logarithm. |
+| `Om`, `GQ`, `MaximalUnramifiedExtension`, `FinExt`, `K0`, `LocRings` and scalar towers — `Formalism/SharpRestriction/LevelLetterCocycles/DataNLoc.lean:454–465,483–489,500–525` | Actual algebraic closure, prime-to-ℓ-root presentation of `U` and the scalar maps through the intersection subfield. |
+| `LocPrime` and `LocAinf` — same file `:527–558,786–822` | Inputs from the local root system, `PD_φ` and `PD_ι`, `χQ_cyc`, tilt residues and Witt Frobenius/Teichmüller comparison. `PD_σ` at 549–550 is a separate residue law. |
+| `PeriodData` — `Formalism/WeaklyAdmissibleFiltrations/Statement.lean:75–96` | `φ_K₀` at 90 gives the finite-field Frobenius readout in the crystalline ring. `ι` and `ι_inj` at 94–95 give the scalar compatibility and reflection. |
+
+#### Direct supplies and actual consumers
+
+| Declaration and location | Scope of the reading |
+|---|---|
+| `BdRField.bdR_isField` — I/`BdRPlusIsDomainBdRIsField.lean:124–128` | Inherited §6.4.31. `exists_fits` uses the plus-to-field injection projection. |
+| `zeta_pow_iter` and `zeta_coeff_root_iterate` — I/`ExistsCompatibleRootsOfUnityAndTiltPadic.lean:10–15,36–43` | Direct bodies read, iterating powers and shifting tilt coordinates. |
+| `exists_isTiltOf` — I/`RootOfUnityPrimeToTeichmullerLift.lean:14–49` | Direct body read. Prime-to-ℓ inverse exponent builds the exact compatible tail before reduction. |
+| `RingIface.zD_eq_alg` — C/`RingIface.lean:127–128` and `DeRhamGeneratorAlgebra.Bridge.zD_eq_alg` in C/`CrystallineLogarithm/MemAcris0OfFactorialMul.lean:454–456` | Witt-integer scalar composite. Forwarder and defining composite read. |
+| `CrisIncl.exists_restrict` — C/`CrisIncl.lean:20–32` with `CrisRestriction.Bridge.CrisIncl.exists_restrict` and its `exists_factor` in C/`CrystallineLogarithm/EvalLogAlgebraMap.lean:44–58,62–77` | Direct bodies read. The bridge uses `IsFractionRing.injective`, level zero for existence, and reflection at every level to keep the uniform bound. |
+| `exists_isLogA` — I/`ExistsLogTeichmullerAcrisEqMuMulUnit.lean:154–174` | Immediate construction and projection read. Named upstream supply: divided powers and convergence of the integral logarithm with its unit factor. This is the existence theorem used by the fit. |
+| `LogFun.isLog_map`, `LogFun.log_fun` — I/`AcrisLogTeichmullerUniqueGaloisFrobeniusBdR.lean:14–73` | Direct bodies read. The last clause transports the coefficient truncations and uses the named approximation theorem. The fit also has access to the first clause for uniqueness in `Acris`. Its Galois and Frobenius log clauses are unused in `exists_fits`. |
+| `canonicalAcrisToBdRPlus_unique_equivariant_approx` — I/`CanonicalAcrisToBdRPlusUniqueEquivariantApproxStatement.lean:8–9`, forwarding to `crisP_unique_equivariant` in I/`CanonicalAcrisToBdRPlusUniqueEquivariantApprox.lean:212` | Named approximation supply, signature and projection read. The uniform approximation machinery retains its own proof boundary. |
+| `Model.isLogA_unique` — D/`AutomorphicMembership/IsLogAExtends.lean:168–179` | Direct uniqueness body uses the common truncation at the larger bound, cancels the invertible factorial in `AinfP`, then uses ℓ-adic separation. Its separation supply is named. |
+| `CrisIncl.isLog_of_partial` and `CrisIncl.log_unique` — C/`CrisIncl.lean:36–48`, forwarding into C/`CrystallineLogarithm/FactorialMulTruncLog.lean:20–24,133–157` | Direct bridges read. Equality of the de Rham values uses their equality to the same completed-ring log. The partial-sum bridge consumes the evaluation law of this log and separation. Construction of the completed logarithm is a named input. |
+| `exists_frobenius_Kur` — I/`ExistsAlgEquivRootOfUnityEqPow.lean:82–105` | Restriction body read. Chooses an ambient arithmetic Frobenius, compares the residue cardinal with ℓ, and restricts because the root generators stay in `U`. The ambient lift `exists_algEquiv_rootOfUnity_eq_pow` (same file, lines 12–80) remains a named supply. |
+| `exists_cyclotomicChar` — I/`ExistsCyclotomicChar.lean:8–18` | Direct body read. Composes Mathlib's character on ring automorphisms with the forgetful homomorphism from `GQ l` and uses its power law. |
+| `StLat.kummer_not_frac` — S/`KummerNotFrac.lean:75–103,129–136` | Consumer interface. Uses `Fits.ζ`, `Fits.ι` and `Fits.t`. `T.zB` and C/`RingIface.lean:157–158` match the integer coefficient. The additive identity is S/`GaloisLogTeichmullerRatioEqAddKummerStatement.lean:8–12`. The obstruction `StLat.not_frac` is S/`KummerNotFrac.lean:25–73`. Both retain their own proofs. |
+| `mem_Kur_of_ratio` and `norm_of_ratio` — V/`MemMaxUnramifiedOfCrystallineRatio.lean:58–75,79–94` | Consumer interface. The application uses `Fits.ι` and `Fits.o` with the same scalar and a nonzero denominator. §6.4.30 supplies the norm argument and its named inputs. |
+
+The local R3 status applies to the bodies identified as read. It records an author-level examination of the fixed source. Independent review, compiled `Main` reachability and Lean replay are open. The two hand calculations and their hypothesis-deletion arguments are expository. Finite arithmetic checks corroborate the recorded values.
+
+**Classical parallels [Paper].** Jean-Marc Fontaine, *Le corps des périodes p-adiques*, *Astérisque* 223 (1994), Exposé II, §1.5.4 p. 72 (compatible roots, Teichmüller element and log), §§4.1.2–4.1.3 pp. 83–84 (crystalline embeddings). Olivier Brinon and Brian Conrad, *CMI Summer School Notes on p-adic Hodge Theory*, Stanford-hosted preliminary version, §1.1 p. 5 (cyclotomic exponents), Lemma 4.4.10 pp. 62–63 (algebraic scalar lifting) and Proposition 9.1.3 p. 130 (crystalline logarithm). PDFs retrieved 2026-12-02. Their SHA-256 values are `74b6bfbaa3a5b5a1eb1f1cd33b0e49aaffa5bde1b8761a91f7cb51a550e9a46e` and `f27d508bc64b3c9e2e9de5041429b2cb6a909b2cd72ff8096c20493f27b5a187`, respectively. [Fontaine](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad](https://math.stanford.edu/~conrad/papers/notes.pdf)
+
+**Mathlib supplies.** Links point to declarations at the Mathlib pin above. Credits below are file-header credits.
+
+| Use | Pinned source and credit |
+|---|---|
+| Complete lift from compatible roots | `Perfection.teichmuller_spec`, [RingTheory/Teichmuller.lean:121](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Teichmuller.lean#L121), Kenny Lau. |
+| Adjoined generators, simple element and finite dimensionality | `IntermediateField.algHom_ext_of_eq_adjoin` and `mem_adjoin_simple_self`, [Adjoin/Defs.lean:507,557](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/IntermediateField/Adjoin/Defs.lean#L507), and the finite-adjoin interface at [Adjoin/Basic.lean:590](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/IntermediateField/Adjoin/Basic.lean#L590). The adjoin definitions file credits Thomas Browning and Patrick Lutz. |
+| Frobenius on Witt representatives | `WittVector.frobenius_eq_map_frobenius` and `WittVector.map_teichmuller`, [Frobenius.lean:273](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/WittVector/Frobenius.lean#L273) · [Teichmuller.lean:119](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/WittVector/Teichmuller.lean#L119), Johan Commelin. |
+| Exact order and exponent congruence | `orderOf_eq_prime_pow` and `IsOfFinOrder.pow_eq_pow_iff_modEq`, [GroupTheory/OrderOfElement.lean:541,592](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/OrderOfElement.lean#L541), Johannes Hölzl and Julian Kuelshammer. |
+| Reduction, norm and inclusion of the integers into the field | `PadicInt.ker_toZModPow`, [RingHoms.lean:459](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Padics/RingHoms.lean#L459), Johan Commelin and Robert Y. Lewis. `PadicInt.norm_le_pow_iff_mem_span_pow` and `PadicInt.norm_def`, [PadicIntegers.lean:470,194](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Padics/PadicIntegers.lean#L470), Robert Y. Lewis, Mario Carneiro and Johan Commelin. |
+| Cyclotomic character and its power law | `cyclotomicCharacter` and `cyclotomicCharacter.spec`, [NumberTheory/Cyclotomic/CyclotomicCharacter.lean:307–326](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Cyclotomic/CyclotomicCharacter.lean#L307-L326), Kevin Buzzard, Hanneke Wiersema and Andrew Yang. |

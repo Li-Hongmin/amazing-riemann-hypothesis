@@ -1,4 +1,4 @@
-# Local period comparison (§§6.4.24–30)
+# Local period comparison (§§6.4.24–32)
 
 - [§6.4.24 The rank of potentially semistable periods](06-stepanovs-method-and-multiplicity.md#dpst-unramified-rank-bound) proves the unramified rank bound and traces its crystalline consumer.
 - [§6.4.25 From full-rank periods to a comparison isomorphism](06-stepanovs-method-and-multiplicity.md#period-ring-full-rank-surjectivity) uses the determinant's stable line to invert the period matrix over its coefficient ring.
@@ -10,5 +10,8 @@
 - [§6.4.28 Crystallinity up a finite extension and the unramified Galois action](06-stepanovs-method-and-multiplicity.md#crystalline-up-and-unramified-action) reads `isCrys_up`, its hypothesis and the archive's supply of it from the regularity of the tied period ring, and the concrete producer of `actQ_Kur`; the module grows by the residue degree, as in $\mathbb Q_3(\sqrt 3)\subset\mathbb Q_3(\sqrt 3,i)$.
 - [§6.4.29 From crystalline to semistable on the same local model](06-stepanovs-method-and-multiplicity.md#crystalline-to-semistable) proves the monodromy-kernel constant inclusion and the finite-dimensional bound $\dim_L D_{\mathrm{st}}\le [K_0:\mathbb Q_\ell]\dim_L V$, deduces semistability and vanishing monodromy from crystallinity over the same field and model, traces `FontaineBcris.tensorInj` and `FontaineBcris.regular` into `stRegular`, and reuses the witness in `isSstAt_of_isCrysAt`.
 - [§6.4.30 Galois-equivariant ratios in B_cris and descent to K_0](06-stepanovs-method-and-multiplicity.md#crystalline-ratio-descent) derives the de Rham dimension bound from fixed-vector independence and uses the crystalline integer-valuation test to descend fixed ratios to the unramified field.
+
+- [§6.4.31 The de Rham field](06-stepanovs-method-and-multiplicity.md#bdr-field-production) constructs the field and the plus-ring injection from the adic parameter.
+- [§6.4.32 Constructing a compatible core for one local period model](06-stepanovs-method-and-multiplicity.md#fitted-local-period-core) constructs the scalar lift and the crystalline restriction, identifies the roots, period, Frobenius and character, and traces their use in two period arguments.
 
 [Chapter 6, P7](./06-stepanovs-method-and-multiplicity.md) · [Proof map](../notes/proof-map.md#chapter-6-period-comparison)
