@@ -57,6 +57,7 @@
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
 <!-- Chapter 9 includes §9.4.43 (#9443-how-two-residue-characteristics-force-a-root-of-unity-to-be-one) on the two-prime scalar identity. -->
 <!-- Chapter 9 includes §9.4.44 (#9444-lifting-a-unitriangular-flag-change-in-the-same-hermitian-lattice) on the integral flag lift. -->
+<!-- Chapter 9 includes §9.4.45 (#9445-saturation-and-integral-projection-over-a-dedekind-domain) on the saturated lattice quotient and integral projection. -->
 <!-- Chapter 9 includes §9.4.32 (#9432-lowering-word-weights-and-stability-of-the-lowest-k-type-span), §9.4.33 (#9433-highest-weight-lines-compact-irreducibility-and-casimir-transfer), §9.4.36 (#9436-unitary-representations-formal-degrees-and-discrete-series-behind-the-gram-off-diagonal-bounds), §9.4.37 (#9437-flag-normal-forms-isotropic-quotient-alignment-and-the-amplitude-covariance-interface), §9.4.38 (#9438-why-the-degenerate-flag-branch-is-impossible), §9.4.39 (#9439-normal-forms-when-the-isotropic-flags-meet), and §9.4.40 (#9440-normal-forms-for-disjoint-flags-with-a-nonzero-leading-minor). -->
 <!-- Chapter 10 includes the finite inertia exclusions in §10.4.13.1 (#104131-only-finitely-many-places-have-inertia-moving-a-fixed-finite-extension). -->
 <!-- Chapter 10 includes the DVR quotient-length formula in §10.4.7.2.1 (#104721-quotient-length-and-determinant-valuation-over-a-dvr). -->
