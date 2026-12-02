@@ -9650,6 +9650,19 @@ Author-level local production reading and four exact Gaussian-rational examples 
 
 The common-line quotient is [Expository]. Coordinate certificates verify the two Gaussian-rational calculations and the rank-seven deletion. Author-level local reading covers the A branch. Same-source preliminary review, different-source review and fresh Lean replay are [Open] for this subsection.
 
+### Chapter 9 the nonzero-minor normal-form branch
+
+[§9.4.40](../chapters/09-heights-slopes-and-near-orthogonality.md#9440-normal-forms-for-disjoint-flags-with-a-nonzero-leading-minor) reads the local production branch of A2 by Levent Alpöge with Claude. Joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths are relative to `lean/src/Formalism/`. [Archive announcement](https://alpo.ge/remark.pdf)
+
+- **Exact signatures [Lean, read].** `FlagUnipotentLattices/MemOfOrthogonalAnisotropic.lean:11–27,33–86,94–120,178–186,193–221,254–270,277–304` gives the frames and mixed minors, the signature and anisotropy predicates, the three B inputs and the shape and full-package fields.
+- **Production [Lean, read].** In `FlagUnipotentLattices/MinkowskiFactorialBounds/ExistsHasLeadingCoeffOfMemSpanBelow.lean`, `normalFormMinorNeZero` (775–866) uses the mixed solve and injectivity window (646–723) and the last row cofactor lemma (759–764). `signatureOneComplementOfMinorNeZero` (1343–1360) supplies the signature using the left flag's positivity. `existsScalarOfGramDefectZero` (1362–1390) uses `reverseCS_gen` (1253–1317), with `negperp_gen` (1204–1251), on the perpendicular of both prefixes with zero error submodule.
+- **Assembly [Lean, read].** The same file's `nf_full` (1392–1419) calls `leadingMinorNeZero` (924–953), `normSqScalarMulEq` (955–978), `jointSpanRadical` (1014–1093) and `jointSpanComplement` (1095–1116). `existsNormalForm` (1421–1457) supplies both anisotropies using 1336–1341 and builds the zero-intersection shape with `lastVectorNotMemSup` (270–289). Cases A/C retain the status of their separate readings.
+- **Consumer.** `FlagUnipotentLattices/AutBoundOfMinkowskiBound.lean:20–23` forwards the result. `SharpRestriction/CuspSpanNormBounds/KappaEndpoints.lean:269–283,622–633` passes it from `nf_core` to `tj_tie`. The diagonal and amplitude supplies retain their previous interfaces.
+- **Mathlib [Lean].** The pinned matrix inversion, determinant, prefix basis and finite-dimensional span facts enter at their interfaces. [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+- **Literature.** Jean Gallier's *The Schur Complement and Symmetric Positive Semidefinite (and Definite) Matrices* (2019-08-24), §1, pp. 1–2, gives the leading-block elimination formula. Gan, Gross and Prasad, *Astérisque* 346 (2012), §12, printed pp. 43–44, gives the Bessel flag and generic character setting. Both originals checked 2026-12-02. [Gallier](https://www.cis.upenn.edu/~jean/schur-comp.pdf) · [Gan–Gross–Prasad](https://www.numdam.org/item/AST_2012__346__1_0.pdf)
+
+The source reading is author-level local R3 on the stated bodies. The Gaussian-rational models and scoped premise deletions are [Expository]. Same-source preliminary review, different-source review and fixed-version Lean replay of §9.4.40 are [Open]. Community verification retains the scope of the [A2 record](#a2).
+
 ### Chapter 15 finite local extension norms and Haar
 
 [§15.4.3.15](../chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus) uses [A2](#a2), SHA-256

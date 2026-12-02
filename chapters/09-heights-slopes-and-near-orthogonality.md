@@ -6,7 +6,7 @@
 > `ThirdPlaceSeries/LinkAltAltBis.lean`, `GlobalInterpolation/LinkGl.lean`, and `ThirdPlaceSeries/Link.lean`
 > (`R3`), for the specified local polar and ratio bodies in §§9.4.6–7, and for the local translation and two-limit bodies cited in §9.4.26,
 > the compact-dual coordinate-density chain cited in §9.4.27, the tensor comparison bodies cited in §9.4.28, the polar weighted-integrability bodies cited in §9.4.29,
-> the Gram predicates and Schur/Haar bodies cited in §9.4.36, and the flag normal-form bridge, isotropic quotient alignment `tj_tie`, and `AmpOK` clause interface cited in §9.4.37, with the degenerate branch proved in §9.4.38 and the common-direction branch in §9.4.39;
+> the Gram predicates and Schur/Haar bodies cited in §9.4.36, and the flag normal-form bridge, isotropic quotient alignment `tj_tie`, and `AmpOK` clause interface cited in §9.4.37, with the degenerate branch proved in §9.4.38 and the common-direction branch in §9.4.39, and the disjoint nonzero-minor branch in §9.4.40;
 > `[Lean]` for statement-level inspections of deep period, flag normal-form (`Final.S6.normalForm`, `nFJZero`), and archimedean sub-packages (`R2`);
 > `[Paper]` for citations to Alpöge's `remark.pdf`, classical representation/Hermitian-form sources, and Masullo's draft; `[Community]` for public
 > community guides; `[Expository]` for classical Arakelov/theta-period background and worked examples;
@@ -3470,6 +3470,118 @@ This retains all other premises of the displayed `NFCaseA` and of `NormalForm` r
 | Arithmetic consumer | `Final.S6.normalForm` forwards to `existsNormalForm` in its first exact arm. The slot-flipped `nf_core` consumes `NFFull`, supplying `tj_tie` with the alignment input of §9.4.37. |
 
 The new [Lean, read] coverage is the A-branch production and its direct supporting linear algebra. The conditional route inherits §9.4.38 for Case C and §9.4.37 for the outer alignment. The Case B and full-assembly producers, the separate `NFJZero` diagonal result and `IdScal`/`IdUnit`, and the upstream supply of `AmpOK` retain their existing status. Independent review of this subsection and fixed-version Lean replay for the newly covered bodies are [Open]. [Source and review record](../sources/SOURCES.md#chapter-9-the-common-direction-normal-form-branch)
+
+### 9.4.40 Normal forms for disjoint flags with a nonzero leading minor
+
+**Motivation.** Two isotropic spans may meet trivially while pairing degenerately with one another. The zero-intersection branch of `existsNormalForm` first obtains a nonzero leading mixed minor. This minor lets us subtract one vector from each isotropic span to move both terminal vectors into the same orthogonal space. The zero Gram defect then says that these two corrected vectors have a singular two-by-two Gram matrix. The positivity hypothesis tells us when that singularity makes them proportional. This is a form of the reverse Cauchy–Schwarz equality argument, with the scalar computed over the original field. The mixed matrix calculation is scalar Schur elimination. The Bessel flag setting is described by Gan, Gross and Prasad. [Gallier, §1, pp. 1–2](https://www.cis.upenn.edu/~jean/schur-comp.pdf) · [Gan–Gross–Prasad, §12, pp. 43–44](https://www.numdam.org/item/AST_2012__346__1_0.pdf)
+
+**Two Gaussian-rational examples [Expository].** Work over $K=\mathbb Q(i)$ with its standard embedding in $\mathbb C$, and take $B$ linear in the first slot. In the ordered basis $(p_1,p_2,q_1,q_2,n,s_1,\ldots,s_m)$ use the ambient Hermitian matrix
+$$
+J=\begin{pmatrix}
+0&A&0&0\\
+\overline A^{\,t}&0&0&0\\
+0&0&-t&0\\
+0&0&0&P
+\end{pmatrix}.
+$$
+With column coordinates, $B(v,w)=v^tJ\overline w$. In both examples set $F=(p_1,p_2,n+x)$ and $F'=(q_1,q_2,cn+x')$, where $x$ and $x'$ lie in the two prefix spans $X=\langle p_1,p_2\rangle$ and $X'=\langle q_1,q_2\rangle$. Thus $I=X\cap X'=0$. Write $z=n+x$, $z'=cn+x'$ and $S=X+X'$. The self-pairings on each prefix vanish and its terminal vector is orthogonal to it, so $T=t$ and $T'=t|c|^2$.
+
+1. Take $A=\left(\begin{smallmatrix}1&1+i\\0&2\end{smallmatrix}\right)$, $t=1$, $P=(1)$, $x=p_1$, $x'=q_2$ and $c=1+i$. The mixed frame matrix is
+   $$
+   \widehat Z=\begin{pmatrix}1&1+i&1+i\\0&2&2\\1&1+i&2i\end{pmatrix}.
+   $$
+   Its leading minors are $1,1,2,-2+2i$. Subtract the first row from the last to get last entry $-1+i$. This is $B(n,cn)=-\overline c$. The corrected vectors are $n$ and $(1+i)n$, of norms $-1$ and $-2$. The Gram defect is $8-1\cdot2\cdot4=0$. The quotient coefficient is $B(cn,n)/B(n,n)=1+i$, and $z'-cz=q_2-(1+i)p_1$. The signature of $S^\perp$, written (positive, negative), is $(1,1)$. Its $n$-perpendicular has norm $|b|^2$ on $bs_1$.
+
+2. Take $A=\left(\begin{smallmatrix}2-i&1\\0&1+i\end{smallmatrix}\right)$, $t=2$, $P=\operatorname{diag}(2,3)$, $x=(1+i)p_2$, $x'=(1-i)q_1+q_2$ and $c=(2-i)/2$. The mixed matrix is
+   $$
+   \widehat Z=\begin{pmatrix}2-i&1&4+i\\0&1+i&1+i\\0&2i&-2+i\end{pmatrix}.
+   $$
+   Its leading minors are $1,2-i,3+i,-5-5i$. Subtract $(1+i)$ times the second row from the last to get last entry $-2-i=B(n,cn)$. The corrected vectors are $n$ and $\frac{2-i}{2}n$, of norms $-2$ and $-5/2$. The defect is $50-2\cdot(5/2)\cdot10=0$. The quotient coefficient is $(-2+i)/(-2)=(2-i)/2$, and $z'-cz=(1-i)q_1+q_2-\frac{3+i}{2}p_2$. Here $S^\perp$ has signature $(2,1)$ and the $n$-perpendicular has norm $2|b_1|^2+3|b_2|^2$.
+
+For both examples, $J$ is nondegenerate. Invertibility of $A$ gives a dual basis in $X'$. Sums and differences of paired vectors then give two positive and two negative directions in $S$. Thus $V$ has signature $(2+m,3)$ and $V_0=S+Kz+Kz'=S\oplus Kn$ has signature $(2,3)$, dimension $5$ and zero radical. Both flags' quotients perpendicular to their full frames have the positive matrix $P$. Indeed, orthogonality to the left prefix forces the $X'$-component to vanish, and the terminal condition then forces the $n$-component to vanish. This gives $X\oplus\langle s_1,\ldots,s_m\rangle$. The right frame gives $X'\oplus\langle s_1,\ldots,s_m\rangle$ by the reverse calculation. Hence both flags satisfy positivity and anisotropy. In each perpendicular space, subtracting the indicated $X$- or $X'$-component gives precisely the required lift into $V_0^\perp$. The kernels of the two prefix pairings against $V_0$ are zero by invertibility of $A$.
+
+Both examples also satisfy the outer relevance premise. For a common infinitesimal operator $Y$ of the two flags, its restrictions in the two prefix bases have strictly upper triangular matrices $L,L'$ in column coordinates. The skew condition on $X\times X'$ gives $L^t A+A\overline{L'}=0$. Since $A$ is upper triangular and invertible, $L^t=-A\overline{L'}A^{-1}$ is strictly upper triangular as well as strictly lower triangular. Thus $L=L'=0$. The two image conditions on the isotropic perpendiculars give $Y(n)\in X\cap X'=0$, so $Y$ also kills both terminal vectors. Independence of each prefix now makes every coefficient entering `DPsi` zero. The two coefficient traces agree.
+
+In each case $j=2$ and the computed $c$ is nonzero, $\dim I=0=2-j$, there are no nonzero common vectors or levels at least $j$, and both intersections with the length-$j$ prefixes vanish. Both decompositions are the whole prefix plus $I=0$. Together with the displayed terminal difference these are all fields of `NFShape`. The norm identities are $1\cdot|1+i|^2=2$ and $2\cdot|(2-i)/2|^2=5/2$. The computed nonzero minors, joint radical, dimension and two prefix tests and lifts supply the remaining fields of `NFFull`.
+
+**Definitions and signatures [Lean, read].** Let $B$ be a nondegenerate Hermitian form over an involutive field $K$. A flag `FlagD` is a frame $(e_0,\ldots,e_{r-1},z)$ with independent isotropic prefix spanning a totally isotropic subspace $X$, orthogonal to its terminal vector $z$ of norm $-T$ with $T\ne0$. The primed flag defines $X',z',T'$. Put
+$$
+I=X\cap X',\qquad S=X+X',\qquad U=S^\perp,\qquad V_0=S+Kz+Kz'.
+$$
+We use $W^\perp=\{v:B(w,v)=0\ \text{for all }w\in W\}$. Let $X_j$ be the span of the first $j$ left prefix vectors, and $X'_j$ the analogous span. A vector has level $a<r$ and leading coefficient $\lambda\ne0$ if its difference from $\lambda e_a$ lies in $X_a$. Write $D_\ell$ for the leading principal minor of size $\ell$ of the mixed matrix $\widehat Z=(B(F.e_a,F'.e_b))$, with $D_0=1$. Set $G=D_{r+1}\overline{D_{r+1}}-TT'D_r\overline{D_r}$. The term *leading principal minor* refers to index sets in this mixed matrix.
+
+For a field embedding $\sigma:K\to\mathbb C$ write $q_\sigma(v)=\operatorname{Re}\sigma(B(v,v))$. The predicate `F.PosDefAt σ` requires $q_\sigma(w)>0$ on $(X+Kz)^\perp\setminus X$. The predicate `F.Aniso` requires that a zero-norm vector in $(X+Kz)^\perp$ belong to $X$. Positivity implies this directly. The predicate `SigPerp F F' σ` asks for $z_0\in U$ with $q_\sigma(z_0)<0$ and strict positivity for every nonzero $w\in U$ perpendicular to $z_0$. This is a statement over $K$ using the chosen embedding to measure signs. [Pinned signatures and proof bodies](../sources/SOURCES.md#chapter-9-the-nonzero-minor-normal-form-branch)
+
+**Lemma 1 (the two terminal corrections) [Lean, read].** The hypothesis of `NFCaseB` is $D_r\ne0$. It yields $x\in X$, $x'\in X'$ with $u=z-x$ and $u'=z'-x'$ in $U$, of norms $-T,-T'$, and with
+$$
+D_{r+1}=D_r B(u,u'),\qquad
+G=D_r\overline{D_r}\big(B(u,u')\overline{B(u,u')}-TT'\big).
+$$
+
+*Proof.* Let $A=(B(e_a,e'_b))_{a,b<r}$. To match a row of prescribed pairings against the primed prefix, multiply it on the right by $A^{-1}$. The resulting coefficients yield $x$ with $B(x,e'_b)=B(z,e'_b)$. For $x'$ use $\overline A^{\,t}$ and the row with entries $B(z',e_a)$. The pairings of $u$ against $X'$ thus vanish, while those against $X$ vanish by the flag axioms. Apply the same argument to $u'$. The corrections are unique in their respective prefixes since their pairings with the opposite prefix are injective. Each correction preserves the terminal norm because the subtracted vector is isotropic and perpendicular to its original terminal vector.
+
+In `normalFormMinorNeZero`, change the last row of $\widehat Z$ from $(B(z,F'.e_b))_b$ to $(B(u,F'.e_b))_b$. Its determinant is unchanged. The row attached to $x$ is a linear combination of the prefix rows, so the determinant with just that replacement row vanishes by multilinearity and repeated rows. The new row vanishes in the first $r$ slots and the last entry is $B(u,z')=B(u,u')$, since $u\perp X'$. Expansion along the last row gives the asserted determinant identity, including the empty-prefix case. Substitute it into $G$. $\square$
+
+The same invertible pairing shows $I=0$: an element of $I$ lies in $X$ and pairs to zero with $X'$ by isotropy in $X'$. It also shows $S\cap S^\perp=0$, by pairing the two components of an element of $S$ with the two prefixes. In `existsNormalForm` the split goes in the other direction. The branch starts with $I=0$ and obtains $D_r\ne0$ by applying the named `NFCaseC` if $D_r=0$. [§9.4.38](#9438-why-the-degenerate-flag-branch-is-impossible)
+
+**Lemma 2 (signature of the common perpendicular) [Lean, read].** The hypotheses of `NFCaseBSig` are $\operatorname{Re}\sigma(T)>0$, `F.PosDefAt σ` and $D_r\ne0$. Its conclusion is `SigPerp F F' σ`.
+
+*Proof.* In `signatureOneComplementOfMinorNeZero` take $z_0=u$ from Lemma 1. Its sign is negative by the first premise. Let $0\ne w\in U$ satisfy $B(w,u)=0$. Then $w$ is perpendicular to $X$ and to $z=u+x$. If $w\in X$, the pairings with $X'$ would give a zero row and hence $w=0$ by invertibility. Thus $w\in(X+Kz)^\perp\setminus X$, where the left flag's positivity applies. $\square$
+
+**Lemma 3 (the equality case and the terminal scalar) [Lean, read].** The `ReverseCSK` signature takes a Hermitian form on a $K$-module, an embedding commuting with involution, a negative witness whose perpendicular is strictly positive away from zero, and two negative vectors. It gives
+$$
+q_\sigma(u)q_\sigma(u')\le |\sigma(B(u,u'))|^2
+$$
+and, if $B(u,u)B(u',u')=B(u,u')\overline{B(u,u')}$ in $K$, it gives $u'=cu$ with $c\in K$. The production proof uses `reverseCS_gen` directly. It allows an ambient submodule and an error submodule pairing to zero against it. It needs negativity only for the first of the two tested vectors. Here the ambient submodule is $U$ and the error submodule is zero.
+
+*Proof of the specialization.* The positive-perpendicular property passes from the signature witness $z_0$ to any negative $u\in U$. Suppose $w\in U\setminus\{0\}$ is perpendicular to $u$ and has $q_\sigma(w)\le0$. The vector $u$ cannot be perpendicular to $z_0$ by the signature condition. Set
+$$
+v=B(w,z_0)u-B(u,z_0)w.
+$$
+This vector is perpendicular to $z_0$. If it vanished, pairing it with $u$ would first give $B(w,z_0)=0$ and then $w=0$, since $B(u,z_0)\ne0$. By orthogonality, $q_\sigma(v)$ is a sum of $q_\sigma(u)$ and $q_\sigma(w)$ weighted by squared absolute values of the embedded coefficients. The sum is nonpositive, in contradiction with strict positivity on the perpendicular of $z_0$. This is the argument of `negperp_gen` with zero error submodule.
+
+Now put $\alpha=B(u,u)$, $\beta=B(u',u)$, $c=\beta/\alpha$, and $w=u'-cu$. Then $B(w,u)=0$ and
+$$
+\alpha B(w,w)=\alpha B(u',u')-\beta\overline\beta.
+$$
+Self-pairings embed as real numbers, and $q_\sigma(w)\ge0$ by the preceding argument. Taking real parts proves the inequality since $q_\sigma(u)<0$. Under the equality in $K$, $B(w,w)=0$ because $\alpha\ne0$. Strict positivity on $u^\perp\cap U$ away from zero then gives $w=0$. The formula for $c$ already lies in $K$. $\square$
+
+For `NFCaseBConcl` the exact premises are compatibility of $\sigma$ with conjugation, positivity of the real parts of both $\sigma(T)$ and $\sigma(T')$, `SigPerp`, $D_r\ne0$ and $G=0$. In `existsScalarOfGramDefectZero`, Lemma 1 factors $G$, and cancellation of the nonzero $D_r\overline{D_r}$ gives $B(u,u')\overline{B(u,u')}=TT'=B(u,u)B(u',u')$. The proof uses the equality implication of `reverseCS_gen` and discards its inequality. The first sign premise makes $u$ negative. The second sign premise is retained in the signature and the outer call, although this generalized helper places $u'$ in $U$ without a sign test. The result is
+$$
+z'-cz=x'-cx\in S.
+$$
+This is the exact conclusion of `NFCaseBConcl`. The outer branch proves $c\ne0$ using `lastVectorNotMemSup` with the flags swapped. Indeed, if a terminal $z$ were $y+y'$ in $S$, orthogonality to $y\in X$ and isotropy of $y'\in X'$ would give $B(z,z)=B(y,y')$. Isotropy of both summands also gives $B(z,z)=B(y,y')+B(y',y)$, so Hermitian symmetry would force $B(z,z)=0$.
+
+**From the shape to the full result [Lean, read].** The branch sets $j=r$. The following entries give all nine fields of `NFShape` in the order of the source.
+
+| Field | Supply at $j=r$ |
+|---|---|
+| $c\ne0$ | Terminal exclusion just proved. |
+| $\dim I=r-j$ | Both sides vanish by $I=0$ and $j=r$. |
+| Every nonzero common vector has a common level at least $j$ with left coefficient equal to $c$ times the right | There is no nonzero vector of $I$. |
+| Every level at least $j$ occurs in $I$ on both sides | All level indices satisfy $a<r$. |
+| $I\cap X_j=0$ | $I=0$. |
+| $I\cap X'_j=0$ | $I=0$. |
+| $X=X_j+I$ | $X_r=X$ and $I=0$. |
+| $X'=X'_j+I$ | $X'_r=X'$ and $I=0$. |
+| $z'-cz\in S$ | Lemma 3 and the corrections. |
+
+The shared `nf_full` then calls its own `leadingMinorNeZero` at index $j$, even though $D_r\ne0$ was already available in the caller. Here is the argument of that supplier. A singular $j$-minor would give a nonzero $y\in X_j$ perpendicular to $X'_j$ by a left kernel row and independence. It also pairs to zero with $I\subset X$ and hence with $X'=X'_j+I$. The terminal relation and $y\perp X+X'$ give $B(y,z')=0$. Right anisotropy then puts $y$ in $X'$, contrary to $I\cap X_j=0$. The next supplier, `normSqScalarMulEq`, writes $z'-cz=y+y'$ in the two spans. The vector $cz+y=z'-y'$ has norm both $-|c|^2T$ and $-T'$, where $|c|^2$ denotes $c\overline c$ over $K$. This supplies the norm field of `NFFull`.
+
+The joint-span suppliers occur after these steps. Their roles in the present branch are as follows.
+
+- **`jointSpanRadical`.** The terminal relation gives $V_0=S+Kz$. If $v=y+y'+b z$ is in its radical, pairing with $X$ kills $y'$ by the swapped minor, and pairing with $z$ kills $b$ by the nonzero terminal norm. The proof's prefix test says that $y\in X$ perpendicular to $V_0$ is in $I$, by applying right anisotropy to $y$ and using $B(y,y)=0$. Conversely, elements of $I$ are perpendicular to all joint generators. At general $j$, the proof splits $y'$ into an $X'_j$ part and an $I$ part and kills only the former before using the prefix test. Dimension follows from $\dim S=r+j$ by the two prefix ranks and $X\cap X'_j=0$, and one more direction because $z\notin S$. In this branch the radical is zero and $\dim V_0=2r+1$.
+- **`jointSpanComplement`.** Given $w\in(X+Kz)^\perp$, solve for $a\in X_j$ matching $B(w,e'_b)$ for the first $j$ primed vectors using $D_j\ne0$. The difference $w-a$ is still perpendicular to $X+Kz$ by the flag axioms. It is perpendicular to $X'_j$ by the solve, and to $I$ because $I\subset X$. The terminal relation then makes it perpendicular to $z'$. Thus $w-a\in V_0^\perp$. At $j=r$ the available corrections range over the full prefix $X$.
+
+The assembly swaps the flags, conjugates the nonzero minor and uses $c^{-1}$ for the reversed relation to get the other prefix test and lift. In particular, the flag anisotropy used in the minor and radical suppliers comes from the positivity-to-anisotropy bridge at the entrance of `existsNormalForm`. Strict positivity for the reverse Cauchy–Schwarz residual is the separate signature argument on $U$. The common perpendicular $U$ and the lift target $V_0^\perp$ occur at different stages.
+
+**Deleting a premise [Expository].**
+
+- **Delete $D_r\ne0$ in `NFCaseB`.** Take two orthogonal hyperbolic pairs $(p,f),(q,g)$ with cross-pairings $1$, and an orthogonal $n$ of norm $-1$. Set $F=(p,n+g)$ and $F'=(q,n)$. Both are flags of rank one and the ambient form is nondegenerate. $D_1=B(p,q)=0$ and $B(q,n+g-ap)=1$ for every $a\in K$. The required left correction does not exist.
+- **Delete $G=0$ in `NFCaseBConcl`.** Keep Example 1 except take $z'=(1+i)n+s_1+q_2$. Its norm is $-1$, so $T'=1>0$. Conjugation compatibility, the signature on $U$ and $D_2=2$ persist. The corrected $u'=(1+i)n+s_1$ has pairing $B(n,u')=-1+i$, so $D_3=-2+2i$ and $G=8-4=4$. The $s_1$-component of $z'-cz$ is $1$ for every $c$, which rules out the conclusion.
+- **Delete `SigPerp` in `NFCaseBConcl`.** In Example 1 adjoin an orthogonal $m_-$ of norm $-1$ and take $z'=(1+i)n+s_1+m_-+q_2$. The terminal norms, mixed matrix and zero defect of Example 1 persist. Conjugation compatibility and the positive parameters persist. The corrected second vector differs from $(1+i)n$ by the nonzero null vector $s_1+m_-$. The negative plane $\langle n,m_-\rangle$ meets the perpendicular of every proposed witness in a nonzero vector, so the signature premise fails. The difference $z'-cz$ always has nonzero component $s_1+m_-$ outside $S$. This also supplies a deletion of left `PosDefAt` from `NFCaseBSig`, since $m_-$ is a negative vector in the left full-frame perpendicular outside $X$, and that lemma's remaining premises $T>0$ and $D_2\ne0$ hold.
+
+**Consumer and scope.** `existsNormalForm` has both flag positivities, conjugation compatibility, both positive terminal parameters, relevance and zero defect as inputs. Relevance is used in the nonzero-intersection branch, covered in §9.4.39. The zero-intersection branch uses the §9.4.38 input to dispatch the hypothetical zero minor and then runs the production proofs above. `Final.S6.normalForm` forwards the result to the slot-flipped `nf_core`, whose `NFFull` is the initial input to `tj_tie`. The examples and deletions instantiate the corresponding local linear-algebra signatures. The arithmetic data for the full `D7` and `TermTie` applications have their own hypotheses. The diagonal `nFJZero`, the identity-cell arithmetic and the upstream amplitude supplies retain their named boundaries. This section is a local reading of A2, with model calculations [Expository]. The preceding alignment review applies within its own scope. Independent review and fixed-version Lean replay of this section are [Open]. [§9.4.37](#9437-flag-normal-forms-isotropic-quotient-alignment-and-the-amplitude-covariance-interface) · [§9.4.39](#9439-normal-forms-when-the-isotropic-flags-meet) · [Source ledger](../sources/SOURCES.md#chapter-9-the-nonzero-minor-normal-form-branch)
 
 ## 9.5 Remarks, formalization notes, and Masullo's counterpart
 
