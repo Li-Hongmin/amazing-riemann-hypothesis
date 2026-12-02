@@ -4082,7 +4082,7 @@ G_\Sigma\twoheadrightarrow G/M_E.
 $$
 The map is continuous by the quotient topology and onto since it sends the class of $g$ to the class of the same $g$. Since $\Sigma$ contains every prime over $\ell$, apply `GlobalFiniteness` to every finite discrete continuous $\mathbb Z/\ell^1\mathbb Z$-module on the compact $G_\Sigma$. Its finite $H^1$ clause gives the first half of the lemma on $G_\Sigma$, and `phi_surj` gives the result for the target quotient. This proves `phi_kill`. $\square$
 
-The production of the relative box presentation used below is given in [§11.4.9.7](#11497-how-local-conditions-give-weighted-relations-for-the-same-global-deformation-ring). The commutative-algebra input `LemmaP` is proved in [§11.4.9.8](#11498-why-obstruction-dimensions-bound-weighted-deformation-relations).
+The production of the relative box presentation used below is given in [§11.4.9.7](#11497-how-local-conditions-give-weighted-relations-for-the-same-global-deformation-ring). The commutative-algebra input `LemmaP` is proved in [§11.4.9.8](#11498-why-obstruction-dimensions-bound-weighted-deformation-relations). [§11.4.9.10](#114910-from-coefficient-limits-to-complete-local-power-series-and-quotients) gives the completeness proof for the same power series ring and its quotient by the inherited relations.
 
 **Lemma 11.4.9.3b (the cover and its equation counts).** Fix the marked datum, $U,I,S$, a box object $B$, and compatible `IsLocPres` and `BoxPres` as above. There is a complete local cover $q_h:R\twoheadrightarrow S.R$ with weighted presentation $W_A$ whose defining ideal consists of the inherited local relations. On its finite-weight subalgebra $A$, the kernel of $q=q_h|_A$ is the ideal of the counted equations. [Lean, read]
 
@@ -4643,7 +4643,7 @@ $$
 $$
 For $x\in V$ choose a preimage in $P$ and expand through linear terms. Its constant coefficient lies in $\mathfrak m_O$ by reduction, and its old linear terms are in the base ideal. The remaining linear combination of new variables has zero class in $C$ because $p(x)=0$. Its coefficients are therefore in $\mathfrak m_O$, so its image is already in $\mathfrak m_A^2$. This is the role of `lp_taylor` and `lp_ker`.
 
-**Proof, the actual obstruction of a minimal relation.** Write $[u]:V\to k$ for the coefficient of $\epsilon_u$ in the kernel. In $A$ choose weighted, adically continuous, pointwise form-compatible matrices $\widetilde r(s)$ lifting $r(s)$ and weighted form-compatible $\widetilde\alpha_v$ lifting $\alpha_v$ with $\widetilde\alpha_{v_0}=1$. Also choose weighted admissible local lifts $r_q^*$ of $r\circ\psi_q$ over $A$. The weighted section and local lifting suppliers here are `hh_section` and `loc_graded_top`. The use of $2^{-1}$ in form lifting can be seen directly: if an invertible lift $U$ has form defect $D=U^tJU-J$ in the square-zero ideal, the right correction $1-\frac12J^{-1}D$ removes $D$, since $D^t=\pm D$ with the same sign as $J$. [§11.4.9.9](#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form) constructs the continuous weighted matrix sections on the same small extension and follows their two uses in the obstruction proof. The admissible local lifts use the separate `loc_graded_top` supplier.
+**Proof, the actual obstruction of a minimal relation.** Write $[u]:V\to k$ for the coefficient of $\epsilon_u$ in the kernel. In $A$ choose weighted, adically continuous, pointwise form-compatible matrices $\widetilde r(s)$ lifting $r(s)$ and weighted form-compatible $\widetilde\alpha_v$ lifting $\alpha_v$ with $\widetilde\alpha_{v_0}=1$. Also choose weighted admissible local lifts $r_q^*$ of $r\circ\psi_q$ over $A$. The weighted section and local lifting suppliers here are `hh_section` and `loc_graded_top`. The use of $2^{-1}$ in form lifting can be seen directly: if an invertible lift $U$ has form defect $D=U^tJU-J$ in the square-zero ideal, the right correction $1-\frac12J^{-1}D$ removes $D$, since $D^t=\pm D$ with the same sign as $J$. [§11.4.9.9](#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form) constructs the continuous weighted matrix sections on the same small extension and follows their two uses in the obstruction proof. The admissible local lifts use the separate `loc_graded_top` supplier. [§11.4.9.10](#114910-from-coefficient-limits-to-complete-local-power-series-and-quotients) proves that the small extension and the presentation rings used here belong to the same complete local category over $O$.
 
 For $u$ of weight $j$, apply $[u]$ entrywise to the following **kernel-valued** differences, and multiply on the right as shown over $k$:
 $$
@@ -4847,6 +4847,154 @@ $$
 They have entries in $K$ by the exact reductions and the given multiplication and framing identities over $R$. Here $(\rho_v\otimes_i A)(s)$ denotes the specified local reference matrix mapped along $i:B\to A$. For each kernel generator $u$, apply its coefficient map `co u` entrywise and multiply on the right by $\bar r(st)^{-1}$, $\bar r(\phi_v(s))^{-1}$ or $\bar r(\psi_q(s))^{-1}$, respectively. The result is the triple that `obs_cocycle` supplies in `framedTwoCocycles` for the weight of the kernel generator $u$. Its image in `Frame.Ob` is the obstruction class for that generator. `ObsClass` maps these same lifts and errors through a test quotient and uses `obs_correct` when the class combination vanishes. This is the section supply consumed by `LemmaP` at `LemmaP.lean:371`. The arithmetic weighted-presentation theorem then uses `LemmaP` as specified in §11.4.9.7. [Lean, read] `ObsClass.lean:167–186,209–261` · `FramedTwoCoboundaries.lean:185–216` · `LemmaP.lean:371–373`.
 
 **Reading boundary.** The local [Lean, read] reconstruction includes the complete `hh_section` and `cont_section` bodies, and the weight-closure argument in `part_closed`. The finite-variable factorization is read in `IntegralCasts/CapelliIdentities/MemSpanVariable.lean:3–52` relative to `src/Development/AutomorphicArithmetic/`. The deeper continuous-choice inputs are Mathlib's Krull-intersection theorem `Ideal.iInf_pow_eq_bot_of_isLocalRing`, and the library construction making $K$ a finite Artinian module via `Module.IsTorsionBySet.module`, `Module.Finite.of_restrictScalars_finite`, `isArtinian_of_fg_of_artinian'`, `isArtinian_of_surjective_algebraMap` and `wellFounded_lt`. The library quotient and locally constant function interfaces and the determinant-based matrix inverse are used at their stated properties. The local lift, kernel coefficient and cochain correction inputs stay at the consumer boundary here. The two worked examples and the deletion checks are the book's calculations. The announcement locates A2 at p. 1 n. 1. For Krull intersection see the Stacks Project, *Commutative Algebra*, printed p. 121, Lemma 51.4, Tag 00IP (web Lemma 10.51.4). Independent review, kernel replay, and reachability from `Main` remain [Open] for this reading. [Author announcement](https://alpo.ge/remark.pdf#page=1) · [Krull intersection](https://stacks.math.columbia.edu/tag/00IP) · [Source ledger](../sources/SOURCES.md#chapter-11-continuous-weighted-matrix-lifts)
+
+#### 11.4.9.10 From coefficient limits to complete local power series and quotients
+
+**Motivation.** The graded model uses the ring of formal series in the variables of a presentation, modulo an ideal of inherited local relations. The proof of `LemmaP` also uses a quotient of that presentation ring. Both arguments need a complete local algebra over the original coefficient ring $O$, with the original residue field. In a power series ring, convergence of coefficients uses the maximal ideal of the coefficient ring. To recover a limit of series, we must know which coefficients to check, and to what precision, at each power of the *series ring's* maximal ideal. In a quotient, the problem is different: the chosen representatives must themselves be Cauchy before one can take their limit.
+
+**Two examples to keep in mind.** In $\mathbb Z_p[[x]]$, the sequence $x^n$ tends to zero for the maximal ideal $(p,x)$, while its terms all have nonzero image modulo $(p)$. In $O[[x,y]]/(xy-p)$, with $O$ a complete discrete valuation ring of uniformizer $p$, the images of $x,y$ generate the maximal ideal and $p=xy$ belongs to its square. Thus testing a coefficient of a pure power in the second ring requires different precision from testing it in the formal series ring before quotienting. We calculate both filtrations below. [Expository]
+
+**Definitions.** All rings are commutative with identity and all maps preserve identity. A local ring has a unique maximal ideal and is nonzero. For a local ring $A$ let $\mathfrak m_A$ denote that ideal. For an ideal $I$ of $A$, use $I^0=A$, and write $a\equiv b\bmod I^n$ for $a-b\in I^n$. A sequence $(f_n)_{n\ge 0}$ is compatible at the indicated depths if $f_b-f_a\in I^a$ for every $b\ge a$. It suffices to check $f_{a+1}-f_a\in I^a$, by adding the intervening differences. $I$-adic precompleteness says that each such sequence has an $L$ with $f_n-L\in I^n$ for all $n$. Indeed, choosing representatives of a compatible family in $A/I^n$ gives exactly such a sequence. Separation is $\bigcap_{n\ge0}I^n=0$, so precompleteness and separation together identify $A$ with $\varprojlim_n A/I^n$. This also gives convergence of arbitrary Cauchy sequences: for each $n$ the tail gives one stable class in $A/I^n$, and these classes are compatible. In the Lean definitions the congruence is modulo $I^n\cdot\top$ in the module, which for $A$ over itself is $I^n$. [Lean] Mathlib `RingTheory/AdicCompletion/Basic.lean:45–56`.
+
+Fix a local ring $O$. An $O$-algebra $A$ satisfies `IsCO O A` if $A$ is local and Noetherian, is complete for $\mathfrak m_A$, and the structure map $\iota_A:O\to A$ is local and surjective on residues. In the archive the last requirement is $\forall u\in A\ \exists a\in O$ with $u-\iota_A(a)\in\mathfrak m_A$. Locality of $\iota_A$ means it reflects units. Because it also preserves units, $\iota_A^{-1}(\mathfrak m_A)=\mathfrak m_O$, so the induced map $k_O=O/\mathfrak m_O\to A/\mathfrak m_A$ is an isomorphism. The base $O$ need only be local in this definition. When $O$ is also Noetherian and complete, `IsCO.self` puts $O$ itself in this class. [Lean] `CommutativeAlgebra/ResMapBijective.lean:9–40`.
+
+**Lemma 11.4.9.10a (the two directions of the coefficient test).** [Lean, read] Let $A$ be local, $\mathfrak m=\mathfrak m_A$, $D=A[[x]]$, and $M=\mathfrak m_D$. Then $M$ consists of the series with constant term in $\mathfrak m$. For each integer $n\ge0$ and $F=\sum_{i\ge0}a_ix^i$ one has
+$$
+F\in M^n\quad\Longleftrightarrow\quad a_i\in\mathfrak m^{(n-i)_+}\quad\text{for every }i\ge0,
+\qquad (n-i)_+=\max(n-i,0).
+$$
+In particular $F\equiv G\bmod M^n$ precisely when their coefficients of $x^i$ agree modulo $\mathfrak m^{n-i}$ for $0\le i<n$.
+
+*Proof.* A series is a unit exactly when its constant term is a unit, by the constant term of a product and the recursion for the coefficients of an inverse. Thus $M$ is the inverse image of $\mathfrak m$ under the constant coefficient homomorphism, and $M=\mathfrak mD+(x)$ by splitting off the constant. Constants from $\mathfrak m^r$ belong to $M^r$: the constants map sends $\mathfrak m$ into $M$, so it sends every finite sum of products of $r$ ideal elements into $M^r$. This is `mem_max_iff` and `C_mem_pow`. [Lean, read] `GaloisLibrary/LocalRingsCompletion/MemMaxPow.lean:7–21`.
+
+For the forward implication induct on $n$, with $n=0$ automatic. An element of $M^{n+1}=M^nM$ is a finite sum of products $GH$ with $G\in M^n$ and $H\in M$. In the coefficient of degree $i$ of each product, a term with indices $j+k=i$ lies in
+$$
+\mathfrak m^{(n-j)_+}\mathfrak m^{(1-k)_+}
+=\mathfrak m^{(n-j)_++(1-k)_+}
+\subseteq \mathfrak m^{(n+1-i)_+}.
+$$
+The first exponent comes from induction, and the second from the constant coefficient of $H$ when $k=0$ and from $\mathfrak m^0=A$ otherwise. The inclusion follows since the sum of the positive parts is at least the positive part of the sum. Both sums are finite. [Lean, read] `MemMaxPow.lean:23–51`.
+
+For the reverse implication the $n=0$ case is automatic. At level $n+1$, write $F=xG+a_0$ with $G=\sum_{i\ge0}a_{i+1}x^i$. Its $i$th coefficient lies in $\mathfrak m^{(n-i)_+}$, so induction puts $G$ in $M^n$. Since $x\in M$, the first term is in $M^{n+1}$. The given condition at $i=0$ puts the constant term there too, by the constants map observation. This step uses a finite algebraic decomposition for the entire series and presupposes no closedness of $M^{n+1}$. Applying the result to $F-G$ gives the congruence test. [Lean, read] `MemMaxPow.lean:52–68`.
+
+**Lemma 11.4.9.10b (assembling the same compatible sequence).** [Lean, read] If the local ring $A$ is $\mathfrak m$-adically complete, then $D=A[[x]]$ is $M$-adically complete. For a sequence $(F_n)$ compatible at depths $M^n$, its limit has $i$th coefficient equal to the $\mathfrak m$-adic limit of $[x^i]F_{r+i}$ as $r$ increases.
+
+*Proof.* If $F\in M^n$ for all $n$, the test at depth $r+i$ puts $[x^i]F$ in $\mathfrak m^r$ for every $r$. Separation in $A$ kills each coefficient, giving separation in $D$. This is the use of `eq_of_sub_mem_pow` on the coefficient ring. [Lean, read] `GaloisLibrary/LocalRingsCompletion/adicComplete.lean:8–24` and `IsCharOneOfSubsingleton.lean:20–25` in that directory.
+
+For precompleteness fix the original compatible sequence $(F_n)$ and an index $i$. If $b\ge a$, use compatibility at $a+i$ on $F_{b+i}-F_{a+i}$. The coefficient test puts the $i$th coefficient of this difference in $\mathfrak m^a$. Hence the sequence $u_r=[x^i]F_{r+i}$ satisfies the precompleteness hypothesis at *the same* depth $r$ in $A$. Let $L_i$ be its limit with
+$$
+[x^i]F_{r+i}-L_i\in\mathfrak m^r\quad(r\ge0).
+$$
+Form the single formal series $L=\sum_{i\ge0}L_ix^i$. At a fixed depth $n$, for each $i\le n$ substitute $r=n-i$ in the last display. The index $r+i$ is then exactly $n$. For $i>n$ the required ideal is $A$. The reverse direction of the coefficient test now yields $F_n-L\in M^n$ for every $n$, using the original representatives $F_n$ at their original depths. If $b\ge n$, both $F_b-F_n$ and $F_n-L$ belong to $M^n$, so this is also convergence for the maximal ideal topology. The separation already proved makes $L$ unique. [Lean, read] `adicComplete.lean:25–47`.
+
+For ordinary convergence to a specified series, the test also gives a useful equivalence. Maximal-ideal convergence implies coefficient convergence by testing degree $i$ at depth $r+i$. Conversely, at a fixed depth $n$, only $i<n$ matter. Taking the maximum of their finitely many coefficient convergence thresholds makes all the required congruences hold for the same series at once. The topology on coefficients here is the $\mathfrak m$-adic topology of $A$.
+
+**Proposition 11.4.9.10c (finite variables, including no variables).** [Lean, read] If $A$ is local and $\mathfrak m_A$-adically complete and $S$ is a finite set of variables, then $P=A[[X_s:s\in S]]$ is complete for its maximal ideal. This ideal is $\mathfrak m_AP+(X_s:s\in S)$. For a multi-index $\alpha$ with total degree $|\alpha|$, the coefficient test is
+$$
+F\in\mathfrak m_P^n\quad\Longleftrightarrow\quad
+[X^\alpha]F\in\mathfrak m_A^{(n-|\alpha|)_+}\quad\text{for every }\alpha.
+$$
+
+*Proof.* A ring isomorphism between local rings maps nonunits to nonunits, hence takes their maximal ideals and every power onto one another. Both the congruence witnesses for precompleteness and the zero intersection for separation transport in either direction. This is the argument of `co_mvps_equiv`.
+
+For $S=\operatorname{Fin}(0)$ the constant coefficient is an isomorphism with $A$. At the induction step let the variable numbered zero be $x$, and group its terms as a series in $x$ whose coefficients are series in the remaining variables. Regrouping preserves multiplication because either rule for computing a fixed coefficient sums over the same finite decompositions of its exponent. This is the ring isomorphism underlying `finSuccEquiv`. Apply Lemma 11.4.9.10b over the complete local ring in the remaining variables and transport through the inverse isomorphism. At this step the maximal ideal is generated by $x$ and the preceding maximal ideal, giving the claimed generators by induction. For $x$-exponent $i$ and remaining degree $d$, two applications of the coefficient test give exponent $((n-i)_+-d)_+=(n-i-d)_+$. Finally choose a bijection $S\simeq\operatorname{Fin}(h)$ and rename back. Exponent arrays are permuted and constants and total degrees are preserved. Thus the ideal and its powers in the conclusion belong to the original ring on $S$. [Lean, read] `CommutativeAlgebra/CoMvps.lean:6–19,24–31`. The displayed total-degree version is a consequence of the one-variable test and the grouping isomorphism.
+
+**Lemma 11.4.9.10d (precompleteness descends along a surjection).** [Lean, read] Let $q:A\twoheadrightarrow B$ be a ring map, let $I$ be an ideal of $A$, and assume $A$ is $I$-adically precomplete. Then $B$ is $q(I)$-adically precomplete.
+
+*Proof.* Put $K=q(I)$. Surjectivity makes the set image of every ideal an ideal and gives $q(I^n)=K^n$. Let $(f_n)$ in $B$ be compatible at depths $K^n$. Choose $d_n\in I^n$ satisfying $q(d_n)=f_{n+1}-f_n$, possible because the difference lies in $K^n$. Choose $a\in A$ with $q(a)=f_0$ and put $g_n=a+\sum_{i=0}^{n-1}d_i$. Then $q(g_n)=f_n$ by telescoping, and for $b\ge a_0$,
+$$
+g_b-g_{a_0}=\sum_{i=a_0}^{b-1}d_i\in I^{a_0}.
+$$
+Every summand belongs to $I^{a_0}$ because $i\ge a_0$. Precompleteness provides $g$ with $g_n-g\in I^n$ for all $n$. Applying $q$ gives $f_n-q(g)\in K^n$ for all $n$. This construction uses controlled lifts of the differences, even when independently chosen representatives of the $f_n$ fail the compatibility test. [Lean, read] `CommutativeAlgebra/CoQuot.lean:5–25`.
+
+**Theorem 11.4.9.10 (closure of complete local coefficient algebras).** [Lean, read] Let $O$ be a local ring and $A$ an $O$-algebra satisfying `IsCO O A`.
+
+1. For every finite set $S$, the ring $P=A[[X_s:s\in S]]$, with structure map $O\to A\to P$ given by constants, satisfies `IsCO O P`. Its residue map to $k_O$ is the residue of its constant coefficient in $A$.
+2. For every surjective $O$-algebra map $q:A\to B$ with $B\ne0$, the ring $B$ with its given $O$-algebra structure satisfies `IsCO O B`. The map $q$ is local, $\mathfrak m_B=q(\mathfrak m_A)$, and $q(\mathfrak m_A^n)=\mathfrak m_B^n$ for every $n$. The map on residue fields commutes with the two isomorphisms from $k_O$.
+
+In particular if $O$ is Noetherian and $\mathfrak m_O$-adically complete, then every quotient by a proper ideal of $O[[X_s:s\in S]]$ on a finite set $S$ is complete for its own maximal ideal and has residue field canonically $k_O$ via the original structure map.
+
+*Proof.* For part 1 the series ring is local by the constant-coefficient unit criterion, and Noetherian by the finite-variable formal power series theorem (`MvPowerSeries.isNoetherianRing`). Proposition 11.4.9.10c gives completeness. If the image of $a\in O$ in $P$ is a unit, its constant coefficient $\iota_A(a)$ is a unit in $A$, so $a$ is a unit. For any $F\in P$ choose $a\in O$ whose image agrees with the constant coefficient modulo $\mathfrak m_A$. Then $F-\iota_P(a)$ belongs to $\mathfrak m_P$, proving the residue-surjectivity requirement, hence also the specified residue identity. [Lean, read] `CommutativeAlgebra/CoMvps.lean:21–40`.
+
+For part 2 the kernel is proper and contained in $\mathfrak m_A$. The maximal ideals of $B$ correspond to maximal ideals of $A$ containing the kernel, so $B$ is local with maximal ideal $q(\mathfrak m_A)$, with preimage $\mathfrak m_A$. In particular $q$ reflects units. Noetherianity passes to $B$ by the correspondence of ideals. The equality of powers follows from $q(I^n)=q(I)^n$. Thus the inverse image of $\mathfrak m_B^n$ is $\mathfrak m_A^n+\ker q$, and the quotient topology has exactly the indicated maximal ideal powers as a basis. Lemma 11.4.9.10d produces precompleteness. For separation apply the Noetherian local Krull intersection theorem to the finite $B$-module $B$ at $\mathfrak m_B$. This is the `IsHausdorff` instance used in `co_quot`. Since $\iota_B=q\circ\iota_A$, reflection of units descends along the two local maps. If $b=q(u)$, choose $a\in O$ with $u-\iota_A(a)\in\mathfrak m_A$ and apply $q$ to this difference. Thus $b$ and $\iota_B(a)$ have the same residue. The map $B/\mathfrak m_B\to k_O$ sends the class of $q(u)$ to the same element as the class of $u$ in $A/\mathfrak m_A$. For the stated consequence use `IsCO.self`, then take the quotient map of part 2. [Lean, read] `CommutativeAlgebra/CoQuot.lean:27–46`.
+
+**Worked model 1 ($\mathbb Z_p[[x]]$).** [Expository] Let $p$ be prime. With $M=(p,x)$ the test gives the following description as additive groups and specifies the ring law by multiplication of representatives:
+$$
+\mathbb Z_p[[x]]/M^n=\left\{\sum_{i=0}^{n-1}a_i x^i : a_i\in \mathbb Z/p^{n-i}\mathbb Z\right\}.
+$$
+Terms of degree at least $n$ are discarded and the remaining coefficients are reduced separately. Put $u=p+x$ and $F_n=\sum_{j=0}^{n-1}u^j$, with $F_0=0$. Then $F_{n+1}-F_n=u^n\in M^n$. Its coefficient of $x^n$ is $1$, so it is outside $M^{n+1}$. This gives a sequence with a changing class at each successive precision. It fails the $p$-adic Cauchy test already modulo $p$, since its consecutive differences reduce to the nonzero $x^n$ for every $n$.
+
+The limit in the $M$-adic topology is
+$$
+L=(1-p-x)^{-1}=\sum_{i\ge0}(1-p)^{-i-1}x^i.
+$$
+The inverse exists because $1-p$ is a unit. Coefficients follow from $(1-p-x)L=1$, and the finite geometric identity gives $L-F_n=u^nL$. For each fixed $i$, the coefficient of $u^nL$ belongs to $p^{(n-i)_+}\mathbb Z_p$ by the coefficient test. Thus the computed $L_i$ are the coefficient limits at all the prescribed shifted depths. At depths $1,2,3,4$ the tuples of coefficients of $L$ have the following representatives, with successive moduli $p^n,p^{n-1},\ldots,p$ in row $n$:
+
+| $n$ | Representative coefficient tuple |
+|---|---|
+| 1 | $(1)$ |
+| 2 | $(1+p,\ 1)$ |
+| 3 | $(1+p+p^2,\ 1+2p,\ 1)$ |
+| 4 | $(1+p+p^2+p^3,\ 1+2p+3p^2,\ 1+3p,\ 1)$ |
+
+In each row these are also the coefficients of $F_n$ by expanding the first $n$ powers of $p+x$. For instance the constant of $L$ is the geometric sum in $p$, while the $x$-coefficient at depth three reduces from $(1-p)^{-2}$ to $1+2p\bmod p^2$. Reduction to the previous row drops the final coefficient and reduces the earlier moduli by a factor of $p$. The first row is the residue of $L$ in the original $\mathbb F_p$.
+
+**Worked model 2 (a quotient with $xy=p$).** [Expository] Let $O$ now be a complete discrete valuation ring with uniformizer $p$ and residue field $k=O/(p)$. Put $P=O[[x,y]]$, $M_P=(p,x,y)$, $B=P/(xy-p)$, and denote images of variables by the same letters. The ideal $(xy-p)$ lies in $M_P$ by its constant coefficient, so $B\ne0$ and $M=\mathfrak m_B=(p,x,y)B=(x,y)B$.
+
+Every class has a unique representative of the form
+$$
+b_0+\sum_{d\ge1}b_dx^d+\sum_{d\ge1}c_dy^d.
+$$
+Here is the coefficient calculation, including the kernel of the reduction. For $F=\sum_{i,j\ge0}a_{ij}x^iy^j$, set
+$$
+b_d=\sum_{r\ge0}p^r a_{d+r,r}\quad(d\ge0),\qquad
+c_d=\sum_{r\ge0}p^r a_{r,d+r}\quad(d\ge1).
+$$
+Each sum converges in $O$. For a monomial with $r=\min(i,j)$, subtract $p^r x^{i-r}y^{j-r}$ and factor the difference by $xy-p$ using the finite geometric identity. The resulting identity for the whole series is $F-N(F)=(xy-p)H$, where $N(F)$ denotes the displayed pure representative and
+$$
+[x^uy^v]H=\sum_{t\ge0}p^t a_{u+1+t,v+1+t}.
+$$
+Indeed the coefficient recurrence is obtained by multiplying this $H$ by $xy-p$. For $u,v\ge1$, its coefficient is $a_{uv}$ by cancellation of the two series of coefficients. At a pure degree on either axis it is minus the sum of the terms of the corresponding diagonal with $r\ge1$, including degree zero on the $x$-axis. These are exactly the coefficients of $F-N(F)$. Conversely $N(xyH)=pN(H)$ for every $H$ by shifting both diagonal indices by one. Thus $N$ kills $(xy-p)$ and fixes every pure representative. This proves uniqueness and gives multiplication by multiplying series and then applying $N$.
+
+For a pure degree $d$ (including $d=0$) the precise condition for membership in $M^n$ is divisibility by $p^{e_n(d)}$, where
+$$
+e_n(d)=\max\!\left(0,\left\lceil\frac{n-d}{2}\right\rceil\right).
+$$
+For necessity take a lift in $M_P^n$, possible because $q(M_P^n)=M^n$. Each source coefficient at $(i,j)$ satisfies $v_p(a_{ij})+i+j\ge n$, with $v_p(0)=+\infty$. Its contribution after reducing the monomial has pure degree $d=|i-j|$ and valuation $v_p(a_{ij})+\min(i,j)$. Twice this valuation plus $d$ is $2v_p(a_{ij})+i+j\ge n$. The diagonal sum retains the divisibility since its terms lie in the same $p^{e_n(d)}O$ and convergence here is in the separated $p$-adic coefficient ring (the reduction modulo that power is eventually constant). For sufficiency, a pure term of degree $d<n$ with this divisibility is a multiple of $x^d(xy)^{e_n(d)}$ on the $x$-axis or $y^d(xy)^{e_n(d)}$ on the $y$-axis, so it belongs to $M^n$. The two tails of degrees $\ge n$ factor as $x^n$ and $y^n$ times pure series. This proves the test for every $n$, with the $n=0$ case immediate.
+
+For example the coefficient moduli of the finite truncations are as follows. A column labelled $d>0$ applies independently on each axis. A dash denotes a term discarded at that depth.
+
+| Depth | Constant | $d=1$ | $d=2$ | $d=3$ | $d=4$ |
+|---|---|---|---|---|---|
+| 1 | $p$ | — | — | — | — |
+| 2 | $p$ | $p$ | — | — | — |
+| 3 | $p^2$ | $p$ | $p$ | — | — |
+| 4 | $p^2$ | $p^2$ | $p$ | $p$ | — |
+| 5 | $p^3$ | $p^2$ | $p^2$ | $p$ | $p$ |
+
+In particular $p\in M^2\setminus M^3$, agreeing with $xy$ of degree two in the quotient. The class of $p$ survives at depth three even though its reduction modulo $pB$ is zero. Also $x^n$ tends to zero $M$-adically, while it has nonzero image in $B/pB=k[[x,y]]/(xy)$, as evaluation at $y=0$ shows.
+
+To run the quotient-limit construction in this model let $f_n=q(\sum_{j=0}^{n-1}(x+y)^j)$. For instance, take representatives $\sum_{j=0}^{n-1}(x+y)^j+\varepsilon_n(xy-p)$ with $\varepsilon_n$ alternating between $0$ and $1$. The extra term in their adjacent differences is $\pm(xy-p)$. For every $n\ge2$ the constant term of the difference is $\mp p$, of valuation one, so the difference fails the source test at depth $n$. The construction of Lemma 11.4.9.10d instead takes initial lift zero and lifts the actual adjacent differences by $d_n=(x+y)^n\in M_P^n$. Its compatible lifts converge to $(1-x-y)^{-1}$ in $P$, and its quotient is the limit of the original $f_n$. In its pure representative, the coefficient of degree $d$ on either axis is $\sum_{r\ge0}\binom{d+2r}{r}p^r$, with the constant counted only once. This follows by applying the diagonal formula to the binomial coefficients of the inverse series. Each adjacent difference has exact $M$-order $n$: for $n>0$ the pure coefficient of $x^n$ is $1$, and for $n=0$ the difference is $1$. Reducing the successive partial sums gives the following representatives for the limit:
+
+| Depth | Pure representative, read with the preceding moduli |
+|---|---|
+| 1 | $1$ |
+| 2 | $1+x+y$ |
+| 3 | $1+2p+x+y+x^2+y^2$ |
+| 4 | $1+2p+(1+3p)(x+y)+x^2+y^2+x^3+y^3$ |
+| 5 | $1+2p+6p^2+(1+3p)(x+y)+(1+4p)(x^2+y^2)+x^3+y^3+x^4+y^4$ |
+
+The mixed terms of the second, third and fourth powers are respectively $2xy$, $3x^2y+3xy^2$, and $4x^3y+6x^2y^2+4xy^3$. They give exactly the displayed coefficients on substituting $xy=p$. The truncations are compatible by the table of moduli. The residue of the limit is $1\in k$ under the original map from $O$.
+
+**What the hypotheses buy.** [Expository] To see the need for coefficient completeness, take $O=A=\mathbb Z_{(3)}$ with its identity structure map. This is Noetherian and local with the stipulated residue field, and the series ring still has the other local and Noetherian properties. Set $r_0=0$, $r_1=1$. Given $r_n^2\equiv7\bmod 3^n$ and $r_n\equiv1\bmod3$ for $n\ge1$, choose $t\in\{0,1,2\}$ so that $r_{n+1}=r_n+3^nt$ has square congruent to $7\bmod 3^{n+1}$. Such a digit exists uniquely because the linear term in the congruence, after division by $3^n$, is $2r_nt$ modulo $3$. The constant series $r_n$ are compatible for $(3,x)^n$. If they had a limit in $A[[x]]$, its constant coefficient $a\in A$ would satisfy $a\equiv r_n\bmod3^n$ at every $n$. Then $a^2-7$ would lie in every $3^n A$ and be zero, impossible in $\mathbb Q$ by the parity of the $7$-valuation of a rational square. In general it is the completeness of the ring of coefficients $A$ that matters for part 1, including $A=O$ in the corollary.
+
+To see the need for nontriviality of the quotient, take $A=O=\mathbb Z_p$ and its quotient by $(1)$. The zero ring is precomplete and separated for its only ideal, so the difference-lifting lemma still applies. But it has no proper maximal ideal and thus no local structure or residue field as required by `IsCO`. For a ring with identity a proper ideal gives exactly the nonzero quotient premise.
+
+**The original presentation rings.** In [§11.4.9.3](#11493-how-finite-cohomology-supplies-a-graded-deformation-model), `mop_cover` uses $P=O[[X_s:s\in W.\sigma]]$ and $J$ the extension of the renamed old kernel along $s\mapsto e(\operatorname{inl}s)$. The quotient $P/J$ maps to the same nonzero normalized ring $S$ by the factorization of $p\circ W.\pi$, so $P/J$ is nonzero. The two calls at `UnitaryThreeGroups/ModelOfPres.lean:63–66` supply completeness on that $P$ and that $P/J$ with the original constants from $O$. The homogeneous generators from `ker_gen` and their span and contraction properties from `homog_span` are the inputs already used in §11.4.9.3 (see `ModelOfPres.lean:30–37,53–57,278–281`).
+
+In [§11.4.9.8](#11498-why-obstruction-dimensions-bound-weighted-deformation-relations), write $K=\ker(W.\pi)$ in its full presentation ring $P$ and $K_0$ for the extended old kernel. The specific ideal for the small extension there is $N=K_0+\mathfrak m_PK$. The inclusion $N\subseteq K$ gives the factorization through $P/N$ to the same universal $R$, proving $P/N\ne0$. At `CommutativeAlgebra/LemmaP.lean:293–325` the two series rings and that exact quotient receive the instances over the same $O$, with the inherited generators used in the homogeneity step. The auxiliary quotient by $I$ in `LemmaP.lean:138–147` uses the same descent along its factorization to $R$. In each case the structure map and the agreement on residues are the ones furnished by the theorem for the original quotient map. The model cover ideal $J$ and the small-extension ideal $N$ have different roles.
+
+**Sources and scope.** The production proofs are in Levent Alpöge with Claude's A2 archive, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The power series unit criterion, finite-variable Noetherianity, local quotient and adic transport lemmas, and Noetherian local separation are Mathlib supplies. Krull separation is used by its existing interface, whose dependency on Artin–Rees is recorded in the source ledger. The Stacks Project, *Commutative Algebra*, PDF version dated 2026-07-14 UTC, Lemma 31.2, p. 63 (formal power series and Noetherianity), Lemma 51.4, p. 121 (Krull intersection), and Lemma 160.2, p. 437 (Noetherian complete local quotients), gives the classical comparison. The quotient argument above follows the adjacent-difference construction in A2. Independent review and Lean kernel replay for this subsection remain [Open]. [Source ledger](../sources/SOURCES.md#chapter-11-adic-limits-in-power-series-and-quotients)
 
 ### 11.4.10 A torsion bound for exceptional twists
 
