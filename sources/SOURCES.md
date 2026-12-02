@@ -12327,9 +12327,36 @@ The two explicit lifting models and the premise deletions are [Expository]. The 
 | GeometricLemmaJacquetCell.lean:21–41,106–133,167–204,212–249 | IsCellCompact.relIndex_ne_zero, cellFun, cellFun_mul_left, exists_rightStab_parabolicInd, avgFinite_cellFun, cellEv, cellEv_eq_of_le, cellJacquet_eq_cellEv, exists_cellSupp_pair | Relative index, same coefficient quotient and common support levels |
 | GeometricLemmaCellKernel.lean:49–138,146–190,192–349 | exists_avgOver_cellFun_eq_zero, avgOver_mul_right_of_normalizes, avgFinite_comp_mul_left, avgOver_permGL_mul_mul, exists_sub_mem_ker_of_cellJacquet_eq_zero | Coefficient vanishing followed by a smaller-support representative of the same class |
 | GeometricLemmaGraded.lean:19–194,228–263; InductionJacquet.lean:27–41; Induction.lean:111–117 | avgOver_mem_supportedIn, cellJacquet_avgOver, cellJacquet_eq_zero_of_mk_eq_zero, ker_jacquetSupported_le, gradedJacquetMap, gradedJacquetMap_eq_zero_iff, exists_mem_coinvariantsKer, coe_indRep_apply | Actual descent and coinvariant action |
-| SmoothRep.lean:331–362 | fixedProj, fixedProj_apply_of_mem_coinvariantsKer, fixedProj_eq_iff | Direct projections read. The complement proofs at lines 249–327, including exists_normal_subgroup, exists_nhds_cosetSum_eq_zero, disjoint_fixedVectors_coinvariantsKer and codisjoint_fixedVectors_coinvariantsKer, are named inputs here. |
+| SmoothRep.lean:331–362 | fixedProj, fixedProj_apply_of_mem_coinvariantsKer, fixedProj_eq_iff | Direct projections read. The complement proofs at lines 249–327, including exists_normal_subgroup, exists_nhds_cosetSum_eq_zero, disjoint_fixedVectors_coinvariantsKer and codisjoint_fixedVectors_coinvariantsKer, are expanded in [§7.4.3.29](#ch07-fixed-proj). |
 
 `exists_finset_levi_eq_mul` (`GeometricLemmaCellGroups.lean:300–303`), `exists_unipotentCompactG_of_isCompact` (217–221), `exists_compactOpen_unipotentRadical` (`InductionParabolicLocal.lean:152–154`), `exists_unipotentCompactG_support` (`GeometricLemmaCompact.lean:224–309`) and `cellNorm_eq_of_le` (`GeometricLemmaJacquetCell.lean:85–100`) enter as named inputs. The finite averages and their call sites receive an author-level reading. Independent review, kernel replay and Main reachability for this reading are open.
+
+<a id="ch07-fixed-proj"></a>
+
+### Chapter 7 §7.4.3.29 — Fixed vectors and the coinvariant relations
+
+[A2](#a2) is Levent Alpöge with Claude's archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its manifest pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. A2 paths in the table are under `lean/src/GroundTheory/AutomorphicForms/`. [Chapter 7 §7.4.3.29](../chapters/07-chains-of-theta-lifts.md#74329-why-fixed-vectors-complement-the-coinvariant-relations)
+
+| Declaration | A2 location | Reading |
+|---|---|---|
+| `fixedVectors`, `coinvariantsKer`, `IsSmooth` | SmoothRep.lean:16–34,45–51,151–155 | [Lean, read] Fixing equation, algebraic relation span and open stabilizers |
+| `cosetSum`, `cosetSum_apply`, `act_eq_of_mk_eq` | SmoothRep.lean:94–110 | [Lean, read] Finite evaluation and right-side representative error |
+| `cosetSum_mem_fixedVectors`, `cosetSum_apply_act`, `cosetSum_of_mem` | SmoothRep.lean:112–124,126–137,139–142 | [Lean, read] Left and right reindexing, then one copy of a fixed vector per coset |
+| `exists_normal_subgroup` | SmoothRep.lean:249–259 | [Lean, read] Choose a normal level inside the neighborhood intersected with the compact open subgroup |
+| `exists_nhds_cosetSum_eq_zero` | SmoothRep.lean:267–289 | [Lean, read] Generator stabilizers and finite intersections give a common annihilating level |
+| `disjoint_fixedVectors_coinvariantsKer` | SmoothRep.lean:291–300 | [Lean, read] Use one level to get both zero and the nonzero index times the fixed input |
+| `codisjoint_fixedVectors_coinvariantsKer` | SmoothRep.lean:302–322 | [Lean, read] The normalized numerator is fixed and its difference from the input lies in the relation span |
+| `isCompl_fixedVectors_coinvariantsKer` | SmoothRep.lean:324–327 | [Lean, read] Assemble the direct sum |
+| `fixedProj`, `fixedProj_apply_of_mem`, `fixedProj_apply_of_mem_coinvariantsKer`, `ker_fixedProj`, `sub_fixedProj_mem`, `fixedProj_eq_iff`, `fixedProj_apply_act` | SmoothRep.lean:331–367 | [Lean, read] Project onto the fixed submodule along the relations |
+| `exists_compactOpenSubgroup_normalized` | LocallyProfinite.lean:79–110 | [Lean, read] Compact tube produces a neighborhood in the simultaneous conjugation subgroup |
+| `exists_avgOver_cellFun_eq_zero` | GeometricLemmaCellKernel.lean:49–138 | [Lean, read] The original Lemma 7.3m identifies the fixed average at 130–132 and applies the projection's kernel at 135–136 |
+| `exists_sub_mem_ker_of_cellJacquet_eq_zero` | GeometricLemmaCellKernel.lean:192–211 | [Lean, read] Actual downstream call at 211, as in the published averaging section |
+
+**Mathlib and topology.** `Representation.Coinvariants.ker` and `mk_eq_zero` are in `Mathlib/RepresentationTheory/Coinvariants.lean:53–58,79–88`. `Submodule.projectionOnto` and the accompanying range and kernel interfaces are in `Mathlib/LinearAlgebra/Projection.lean:75–138,168–192,213–219,279–281`. The compact tube and compact open-subgroup quotient are in `Mathlib/Topology/Compactness/Compact.lean:752–758` and `Mathlib/Topology/Algebra/OpenSubgroup.lean:283–291`. The wrapper at `LocallyProfinite.lean:28–52` supplies the initial compact open subgroup, with `local_compact_nhds`, `loc_compact_Haus_tot_disc_of_zero_dim` and `compact_open_separated_mul_right` as deeper interfaces. The compact tube uses `IsCompact.nhdsSet_prod_eq` and `hasBasis_nhdsSet`. The comparison for functions, finite Levi representatives, support levels and volume inputs retain the scope of the [averaging ledger](#ch07-compact-average). [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+
+**Literature [Paper].** Bernstein and Zelevinsky, *Induced representations of reductive p-adic groups. I*, Ann. Sci. Éc. Norm. Sup. (4) **10** (1977), 441–472. The online original was checked on 2026-12-02. See p. 443 (§1.2, open stabilizers), p. 445 (Proposition 1.9(a), localization exactness), and pp. 466–467 (§5.17, integration after projection to coefficient coinvariants). [Original publication](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0/)
+
+**Verification.** Author-level local proof-body reading. [Expository] The finite calculations and the modular comparison illustrate the direct sum and the role of the index. Independent review, proof-cone kernel replay and `Main` reachability are open.
 
 <a id="ch05-embedding-norm"></a>
 

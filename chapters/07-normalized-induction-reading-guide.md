@@ -25,3 +25,5 @@ The chapter continues with [§7.4.3.17](07-chains-of-theta-lifts.md#74317-separa
 [§7.4.3.27](07-chains-of-theta-lifts.md#74327-why-the-same-matrix-gives-only-one-permutation) proves Borel uniqueness and the quotient bijection, with the direct call that characterizes the Whittaker Borel cell label.
 
 [§7.4.3.28](07-chains-of-theta-lifts.md#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space) proves the finite average on an algebraic representation space and follows it into the single-cell kernel and graded descent.
+
+[§7.4.3.29](07-chains-of-theta-lifts.md#74329-why-fixed-vectors-complement-the-coinvariant-relations) constructs the fixed coefficient projection along the coinvariant relations and applies it to the coefficient vanishing step of Lemma 7.3m.

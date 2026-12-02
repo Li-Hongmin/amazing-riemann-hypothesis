@@ -44,8 +44,9 @@
 <!-- Chapter 7 includes §7.4.3.26 (#74326-how-gaussian-elimination-produces-double-coset-representatives), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.27 (#74327-why-the-same-matrix-gives-only-one-permutation), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.28 (#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space), linked from the normalized-induction reading guide. -->
+<!-- Chapter 7 includes §7.4.3.29 (#74329-why-fixed-vectors-complement-the-coinvariant-relations), linked from the normalized-induction reading guide. -->
 - [7. Chains of theta lifts](chapters/07-chains-of-theta-lifts.md)
-  - [Normalized induction and Jacquet modules (§§7.4.3.8–13)](chapters/07-normalized-induction-reading-guide.md)
+  - [Normalized induction and Jacquet modules](chapters/07-normalized-induction-reading-guide.md)
 - [8. Divisibility at inert primes](chapters/08-divisibility-at-inert-primes.md)
 <!-- Chapter 8 includes §8.4.5.1 (#8451-from-the-gauss-point-to-the-unscaled-kernel-jet) and §8.4.5.2 (#8452-from-a-finite-jet-expansion-to-entrystar) on the first Gauss bound and its finite EntryStar_of supply. -->
 <!-- Chapter 8 §8.4.10.2 (#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation) reads the Hasse integrality and translation-degree production. -->

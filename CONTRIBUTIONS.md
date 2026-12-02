@@ -3149,6 +3149,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **I. N. Bernstein and A. V. Zelevinsky** supply the algebraic representation convention and the classical localization and single-orbit integral in the cited 1977 paper. [Original publication](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0/)
 - **Hongmin Li with Codex** explain the finite averaging theorem and its two kernel uses, and give the worked matrix examples and failures upon dropping hypotheses. [Subsection](chapters/07-chains-of-theta-lifts.md#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space)
 
+### Chapter 7 §7.4.3.29 — Fixed vectors and the coinvariant relations
+
+- **Levent Alpöge with Claude** supply the pinned Lean complement construction and its use on the coefficient space in Lemma 7.3m. [A2 declarations](sources/SOURCES.md#ch07-fixed-proj)
+- **Mathlib contributors** supply the quotient and projection interfaces. The file headers credit Amelia Livingston for Coinvariants and Yury Kudryashov for Projection. The topology uses the compact tube and open-subgroup quotient from the Mathlib community. [Pinned sources](sources/SOURCES.md#ch07-fixed-proj)
+- **I. N. Bernstein and A. V. Zelevinsky** give the algebraic smooth representation convention and the classical single-orbit quotient map. [1977 original, pp. 443, 445, 466–467](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0/)
+- **Hongmin Li with Codex** explain the coefficient projection, compute the regular and permutation decompositions, and locate the precise failure in the modular case. [§7.4.3.29](chapters/07-chains-of-theta-lifts.md#74329-why-fixed-vectors-complement-the-coinvariant-relations)
+
 ### Chapter 5 §5.3.1.32 · Multiplication determinants and embedding products
 
 - Anne Baanen is credited in Mathlib's Norm/Defs and Norm/Basic. Junyan Xu is credited in Norm/Transitivity, which uses Silvester's block determinant identity. The embedding count consumes Mathlib's primitive-element supply, whose file credits Thomas Browning and Patrick Lutz. Riccardo Brasca is credited in Discriminant. [Source and declaration record](sources/SOURCES.md#ch05-embedding-norm)

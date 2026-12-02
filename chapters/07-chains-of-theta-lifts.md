@@ -807,7 +807,7 @@ The induction is needed because different pairs $(t,r)$ may produce the same set
 
 *Proof.* Let $e_0$ be a support level and $v_0=\operatorname{avg}_{N_{e_0}}h_{f,m}(1)$. The hypothesis says $p_A(v_0)=0$, so $v_0$ is a finite sum of relations $\theta(a_i)x_i-x_i$. The group $A$ is a closed subgroup of $N$ exhausted by the compact open subgroups $A\cap N_e$, so there is $e\ge e_0$ with all $a_i\in B:=A\cap N_e$. Because the support of $h_{f,m}$ lies in $AN_{e_0}$, the average over $N_e$ at $1$ is a positive multiple of $u:=\operatorname{avg}_B(\operatorname{avg}_{N_{e_0}}h_{f,m})(1)$: the product of normalized Haar measures on $B\times N_{e_0}$ pushes forward to normalized Haar measure on the set $BN_{e_0}$, which carries the support inside $N_e$, and the multiple is a ratio of indices. The vector $u$ is fixed by $\theta(B)$, since left multiplication by $b\in B$ acts by $\theta(b)$ on the $A$-covariant function and right multiplication by $b$ is absorbed by the average. Moreover $v_0-u$ lies in the span of $\theta(b)x-x$ for $b\in B$, because $\operatorname{avg}_{N_{e_0}}h_{f,m}(b)=\theta(b)v_0$. For a smooth representation of the compact open group $B$ there is exactly one $B$-fixed vector congruent to $v_0$ modulo that span, namely the $B$-average of $v_0$, and it is linear in $v_0$ and kills every $\theta(b)x-x$ with $b\in B$. Since all $a_i\in B$, the vector $v_0$ is itself in the span, so its $B$-average is $0$. Hence $u=0$ and $\operatorname{avg}_{N_e}h_{f,m}(1)=0$. $\square$
 
-The point of the lemma is the passage from the quotient $E$ back to $W$. A vanishing class only says that $v_0$ is a finite combination of relations; the uniqueness of the fixed projection turns that into the vanishing of an actual average once the level absorbs the finitely many group elements in the relations.
+The coefficient projection used here is constructed in [§7.4.3.29](#74329-why-fixed-vectors-complement-the-coinvariant-relations). The point of the lemma is the passage from the quotient $E$ back to $W$. A vanishing class only says that $v_0$ is a finite combination of relations; the uniqueness of the fixed projection turns that into the vanishing of an actual average once the level absorbs the finitely many group elements in the relations.
 
 **Theorem 7.3n (kernel of the cell map).** Let $\sigma$ be smooth and let $Y$ be an open set with $YQ=Y$ in which $C_w$ is closed. If $f\in\mathcal I_Y$ and $J_wf(m)=0$ for all $m\in L$, then there is a section $g$ vanishing off $Y\setminus C_w$ such that $f-g$ is a finite linear combination of differences $\pi(n)\varphi-\varphi$ with $n\in N$ and $\varphi$ a section. Conversely every section vanishing off $Y\setminus C_w$ has $J_w$ identically zero.
 
@@ -3490,7 +3490,118 @@ Each generator is killed by $A_K$ by input translation invariance. Conversely, i
 
 * **From an ambient coinvariant relation to vanishing cell value.** In `cellJacquet_eq_zero_of_mk_eq_zero`, a finite span witness for $[f]=0$ fits inside a compact open subgroup of $N$ by `exists_mem_coinvariantsKer`; let $K$ be its image in $G$. Compactness and the open stabilizers of the induced vectors give finiteness for the linear map $v\mapsto A_K v$. The calls are `avgFinite_of_isOpen` at line 108, `avgOver_add` and `avgOver_smul` at lines 112 and 114, and `avgOver_comp_mul_right` at line 130 to kill each generator $R_k v-v$. Thus $A_K f=0$. The support-preserving average at lines 19–32 uses `avgOver_mem` and the zero-summand lemma. For `cellJacquet_avgOver`, pass to a common support level $N_E$ containing $tKt^{-1}$, also compact inside $N$. Conjugation transports the inner average to $A_{tKt^{-1}}h_t$ at line 68. The outer mean satisfies $A_{N_E}A_{tKt^{-1}}h_t=A_{N_E}h_t$ by the direct `avgOver_avgOver` call at lines 75–76. At the same $N_E$ the relative volume and projection are the same for both evaluations. The compact/open index result also enters the relative-volume construction directly through `IsCellCompact.relIndex_ne_zero`, which intersects an ambient open group with $N$ before pulling back to the compact level. The zero average therefore implies a zero cell value, giving the kernel inclusion for `jacquetSupported` and hence descent of the cell map. [A2 `GeometricLemmaGraded.lean:19–194`](../sources/SOURCES.md#ch07-compact-average)
 
-**Source and reading boundary.** [Lean, read] The average, its finite-quotient and topology proofs, and the direct calls above are read at the A2 pin `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The average bodies are in `lean/src/GroundTheory/AutomorphicForms/GeometricLemmaAverage.lean:16–355`; Mathlib is pinned at `0df444a360eaa60ab8c11dca51a86af692955474`. The worked examples and the functional formulation of the theorem are expository. The coefficient projection's complement construction (`exists_nhds_cosetSum_eq_zero`, `exists_normal_subgroup`, `disjoint_fixedVectors_coinvariantsKer`, `codisjoint_fixedVectors_coinvariantsKer`) is a named supply in this reading. So are `exists_finset_levi_eq_mul`, the ambient support-level supply `exists_unipotentCompactG_support`, the exhaustions `exists_unipotentCompactG_of_isCompact` and `exists_compactOpen_unipotentRadical`, and the relative-volume conversion `cellNorm_eq_of_le`. Their use retains the hypotheses of [§§7.4.3.3–6](#7433-compact-bumps-and-averaged-kernels-on-a-single-cell). The cited levels and support suppliers have their prior reading in §7.4.3.5. The declaration ledger records the scope of the local reading. Independent review, proof-cone kernel replay and reachability from `Main` remain open for this subsection. [Declaration ledger](../sources/SOURCES.md#ch07-compact-average)
+**Source and reading boundary.** [Lean, read] The average, its finite-quotient and topology proofs, and the direct calls above are read at the A2 pin `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The average bodies are in `lean/src/GroundTheory/AutomorphicForms/GeometricLemmaAverage.lean:16–355`; Mathlib is pinned at `0df444a360eaa60ab8c11dca51a86af692955474`. The worked examples and the functional formulation of the theorem are expository. The coefficient projection's complement construction (`exists_nhds_cosetSum_eq_zero`, `exists_normal_subgroup`, `disjoint_fixedVectors_coinvariantsKer`, `codisjoint_fixedVectors_coinvariantsKer`) is proved in [§7.4.3.29](#74329-why-fixed-vectors-complement-the-coinvariant-relations). The other named supplies here are `exists_finset_levi_eq_mul`, the ambient support-level supply `exists_unipotentCompactG_support`, the exhaustions `exists_unipotentCompactG_of_isCompact` and `exists_compactOpen_unipotentRadical`, and the relative-volume conversion `cellNorm_eq_of_le`. Their use retains the hypotheses of [§§7.4.3.3–6](#7433-compact-bumps-and-averaged-kernels-on-a-single-cell). The cited levels and support suppliers have their prior reading in §7.4.3.5. The declaration ledger records the scope of the local reading. Independent review, proof-cone kernel replay and reachability from `Main` remain open for this subsection. [Declaration ledger](../sources/SOURCES.md#ch07-compact-average)
+
+#### 7.4.3.29 Why fixed vectors complement the coinvariant relations
+
+The single-cell kernel proof in [§7.4.3.28](#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space) produces a coefficient vector $u$ that is fixed by a compact open subgroup and represents the same coinvariant class as a vector $v$. The class of $v$ is zero. To conclude that $u=0$, one needs the map from fixed vectors to coinvariants to be injective. To explain the Lean map used at that step, we will also show that every class has a fixed representative. The resulting unique representative is the coefficient projection.
+
+**Example 1 (the left regular representation of $C_3$).** Give $G=K=\langle a\mid a^3=1\rangle$ the discrete topology. On $V=\mathbb C[C_3]$ let $e_i$ denote the basis element for $a^i$, with indices modulo $3$. The action is $\rho(a)e_i=e_{i+1}$. For $v=(x_0,x_1,x_2)^{\mathsf T}$, the three terms at the normal level $N=\{1\}$ are
+$$
+(x_0,x_1,x_2)^{\mathsf T},\quad (x_2,x_0,x_1)^{\mathsf T},\quad
+(x_1,x_2,x_0)^{\mathsf T}.
+$$
+Their mean is $m s$ with $m=(x_0+x_1+x_2)/3$ and $s=e_0+e_1+e_2$. The invariants are the line $\mathbb C s$ because the action cycles the coordinates. The relation space is the plane of coordinate sum zero. Each generator $\rho(k)v-v$ has sum zero, and $d_1=e_1-e_0$ and $d_2=e_2-e_0$ are generators that are independent and span that plane. In the ordered basis $(s,d_1,d_2)$ the coordinates of $v$ are $(m,x_1-m,x_2-m)^{\mathsf T}$. The synthesis matrix $D$ takes these coordinates to the original coordinates, while the projection matrix $P$ is written in the original basis:
+$$
+D=\begin{pmatrix}1&-1&-1\\1&1&0\\1&0&1\end{pmatrix},
+\qquad
+D^{-1}=\frac13\begin{pmatrix}1&1&1\\-1&2&-1\\-1&-1&2\end{pmatrix},
+\qquad
+P=\frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}.
+$$
+Thus $D^{-1}PD=\operatorname{diag}(1,0,0)$. For $v=(4,-1,3)^{\mathsf T}$ the three translates sum to $(6,6,6)^{\mathsf T}$, and $v=2s-3d_1+d_2$. The fixed component is $2s$ and the relation component is $(2,-3,1)^{\mathsf T}$.
+
+**Example 2 (a permutation representation of $S_3$).** Take $G=K=S_3$ with the discrete topology, acting on four letters by permuting $1,2,3$ and fixing $4$. On the basis $(e_1,e_2,e_3,e_4)$, the six vectors in the mean of $v=(a,b,c,d)^{\mathsf T}$ have first three coordinates
+$$
+(a,b,c),\quad(b,a,c),\quad(c,b,a),\quad(a,c,b),\quad(c,a,b),\quad(b,c,a).
+$$
+The fourth coordinate is always $d$. The numerator has first three coordinates $2(a+b+c)$ and fourth coordinate $6d$. Write $s=e_1+e_2+e_3$ and $m=(a+b+c)/3$. The fixed component is $ms+de_4$. In particular $e_1$ has stabilizer $\{1,(23)\}$, which is nonnormal since a conjugate is the stabilizer of $e_2$. At the normal level $\{1\}$, each of $e_1,e_2,e_3$ occurs twice in the sum for $e_1$. The difference $e_2-e_1=\rho((12))e_1-e_1$ has zero sum at that level, as both terms have numerator $2s$.
+
+Every relation has coordinate sum zero on the first orbit and fourth coordinate zero. The two transposition differences $d_2=e_2-e_1$ and $d_3=e_3-e_1$ are independent and span the space with those conditions. In the basis $(s,e_4,d_2,d_3)$ the coordinates of $v$ are $(m,d,b-m,c-m)^{\mathsf T}$. With the same matrix conventions as in Example 1,
+$$
+D=\begin{pmatrix}1&0&-1&-1\\1&0&1&0\\1&0&0&1\\0&1&0&0\end{pmatrix},
+\qquad
+D^{-1}=\frac13\begin{pmatrix}1&1&1&0\\0&0&0&3\\-1&2&-1&0\\-1&-1&2&0\end{pmatrix},
+\qquad
+P=\frac13\begin{pmatrix}1&1&1&0\\1&1&1&0\\1&1&1&0\\0&0&0&3\end{pmatrix}.
+$$
+Here $D^{-1}PD=\operatorname{diag}(1,1,0,0)$. For $(a,b,c,d)=(5,2,-1,7)$ the six terms sum to $(12,12,12,42)^{\mathsf T}$. The decomposition is $2s+7e_4-3d_3$, and the relation component is $(3,0,-3,0)^{\mathsf T}$.
+
+**Definitions.** Let $G$ be a Hausdorff, locally compact, totally disconnected topological group. Let $\rho$ be a complex-linear representation on an algebraic vector space $V$. The construction uses only the vector-space structure on $V$. Smoothness means that $G_v=\{g\in G:\rho(g)v=v\}$ is open for every $v\in V$. Fix a compact open subgroup $K\le G$. Define
+$$
+V^K=\{v\in V:\rho(k)v=v\text{ for all }k\in K\},
+\qquad
+R_K=\operatorname{span}_{\mathbb C}\{\rho(k)v-v:k\in K,\ v\in V\},
+\qquad V_K=V/R_K .
+$$
+Write $q_K:V\to V_K$ for the quotient. The archive's `coinvariantsKer ρ K` is this algebraic span, and `fixedVectors ρ K` is $V^K$. For $N\le G$ the quotient in `cosetSum ρ K N` is the set of left cosets of $N\cap K$ in $K$. Lean uses the subgroup `N.subgroupOf K` of the type $K$. In every application below the coset set is finite. For $N\le K$ we abbreviate the finite expression by
+$$
+S_N(v)=\sum_{q\in K/N}\rho(r_q)v,\qquad r_q\in q .
+$$
+The Lean definition is a sum with `Quotient.out` representatives and finite-support summation. Its finite evaluation lemma gives exactly this expression. If $v$ is fixed by $N$, replacing $r_q$ by $r_q n$ with $n\in N$ preserves the summand by $\rho(r_qn)v=\rho(r_q)\rho(n)v=\rho(r_q)v$. For an arbitrary input to $S_N$ we use the same chosen representatives throughout. [Lean, read] [A2 and Mathlib source ledger](../sources/SOURCES.md#ch07-fixed-proj)
+
+**Lemma 7.4.3.29A (a common normal level).** Each identity neighborhood $U$ in $G$ contains an open subgroup $N\le K$, normal in $K$, with $[K:N]<\infty$.
+
+**Proof.** The production body `exists_normal_subgroup` applies `exists_compactOpenSubgroup_normalized` to $U\cap K$, a neighborhood of $1$ because $K$ is open. To see how the latter supplies the level, take a compact open $L$ inside $U\cap K$ from the compact-open neighborhood supply discussed in [§7.4.3.9](#7439-open-normal-levels-in-compact-groups). The inverse image of $L$ under $(k,x)\mapsto kxk^{-1}$ is open and contains $K\times\{1\}$. The compact tube lemma gives an open neighborhood of $1$ whose elements have all their $K$-conjugates in $L$. Consequently the subgroup
+$$
+N=\{x\in G:kxk^{-1}\in L\text{ for every }k\in K\}
+$$
+contains an identity neighborhood and is open, since translates of that neighborhood cover it by open sets. Using $k=1$ gives $N\le L$, so $N\le K$ and $N\subseteq U$. For $j,k\in K$ and $x\in N$, the conjugate $j(kxk^{-1})j^{-1}=(jk)x(jk)^{-1}$ lies in $L$. This proves the required normality in $K$. The normalized supplier also gets compactness of $N$ because open subgroups are closed and $L$ is compact. For the wrapper's index conclusion, the open cosets of $N$ cover compact $K$, hence there are finitely many. Lean obtains this via the compact subtype $K$ and `Subgroup.quotient_finite_of_isOpen`. This explains the actual normalized-neighborhood call. The construction of the initial compact open $L$ is used as a supply. $\square$
+
+**Lemma 7.4.3.29B (the unnormalized sum).** Let $N\trianglelefteq K$ have finite index $n$. If $v\in V^N$, then $S_N(v)\in V^K$. For $k\in K$ and $v\in V^N$ we have $S_N(\rho(k)v)=S_N(v)$. For $w\in V^K$ we have $S_N(w)=nw$.
+
+**Proof.** Fix $k\in K$ and write $\bar k=kN$. In $\rho(k)S_N(v)$, the term indexed by $q$ is $\rho(kr_q)v$. The product $kr_q$ represents $\bar kq$ and left multiplication by $\bar k$ permutes $K/N$. In $S_N(\rho(k)v)$ the term is instead $\rho(r_qk)v$. The product $r_qk$ represents $q\bar k$ in the quotient group, so the permutation is right multiplication by $\bar k$. Normality ensures this reindexing is valid on the quotient. In both arguments the representative calculation above applies to $v$. Finally every $r_q$ belongs to $K$, so all $n$ summands on a $K$-fixed vector equal that vector. These are `cosetSum_mem_fixedVectors`, `cosetSum_apply_act` and `cosetSum_of_mem`, respectively. The last formula uses only a finite coset set. $\square$
+
+**Lemma 7.4.3.29C (one level kills any given finite relation sum).** For every $x\in R_K$ there is an identity neighborhood $U$ such that $S_N(x)=0$ for every open normal finite-index $N\le K$ contained in $U$. For a finite list of such $x$, a single $N$ can be used for the whole list.
+
+**Proof.** Write $x=\sum_{i=1}^{m} c_i(\rho(k_i)u_i-u_i)$ with $k_i\in K$. The existence of a finite expression is the meaning of the algebraic span. The empty expression is allowed. Take $U=\bigcap_{i=1}^{m}G_{u_i}$, with the empty intersection equal to $G$. Each $G_{u_i}$ is an open subgroup containing $1$. For any $N$ as in the statement, the same $N$ fixes every $u_i$. Each difference is killed by the right-multiplication identity of Lemma B. The finite sum of operators $S_N$ is linear, so
+$$
+S_N(x)=\sum_{i=1}^{m}c_i\bigl(S_N(\rho(k_i)u_i)-S_N(u_i)\bigr)=0.
+$$
+For a finite list, intersect the neighborhoods of all its chosen expressions and apply Lemma A once. One may also intersect with the stabilizer of any additional vector to be used at that level.
+
+Lean proves the single-sum neighborhood assertion by span induction in `exists_nhds_cosetSum_eq_zero`: the generator uses its input vector's stabilizer, the zero case uses the whole group, addition takes the intersection, and scalar multiplication keeps the same neighborhood. Its conclusion is slightly more general. For a subgroup $N\le G$ contained in $U$ and normalized by $K$, it suffices that $K/(K\cap N)$ be finite. Indeed the same permutation proof works on $K/(K\cap N)$ and $N$ fixes every selected $u_i$. The span-induction declaration uses a topology on $G$ for the neighborhoods and smoothness. The group-topology, local compactness, Hausdorff and total-disconnectedness instances are omitted there. They are present in the topological supply and in the decomposition below. $\square$
+
+**Theorem 7.4.3.29D (fixed vectors and coinvariant relations).** Under the stated hypotheses,
+$$
+V=V^K\oplus R_K .
+$$
+The restriction of $q_K$ to $V^K$ is an isomorphism. For each $v$, take any open normal finite-index $N\le K$ which fixes $v$. Put $n=[K:N]$. The fixed coordinate of $v$ is $n^{-1}S_N(v)$.
+
+**Proof.** First let $w\in V^K\cap R_K$. Apply Lemma C to its expression as a relation and Lemma A to its resulting neighborhood. Then $S_N(w)=0$. Since $w\in V^K$, Lemma B gives $S_N(w)=nw$. The quotient has the identity coset, so $n\ge1$ and its complex image is nonzero. Thus $w=0$. This is `disjoint_fixedVectors_coinvariantsKer`.
+
+For any $v$, apply Lemma A to $G_v$ to obtain a level $N$ fixing $v$, and set $p=n^{-1}S_N(v)$. By Lemma B we have $p\in V^K$. Because the sum has $n$ terms,
+$$
+v-p=\frac1n\sum_{q\in K/N}\bigl(v-\rho(r_q)v\bigr).
+$$
+Each term is the negative of a generator of $R_K$, so $v-p\in R_K$. This is `codisjoint_fixedVectors_coinvariantsKer`. The two results together are `isCompl_fixedVectors_coinvariantsKer`. If $v=p'+r'$ is a second decomposition into the same subspaces, then $p-p'=r'-(v-p)$ lies in their zero intersection. Hence $p=p'$ and the remaining coordinates agree. In particular any two levels fixing $v$ give the same normalized sum. This argument applies also when the chosen levels fix different finite lists. Surjectivity of $q_K|_{V^K}$ follows from $q_K(v)=q_K(p)$, and its injectivity is precisely the zero-intersection statement. $\square$
+
+**The coefficient projection.** In A2, `fixedProj` is `Submodule.projectionOnto` applied to the two complementary submodules of Theorem D. The latter is the first coordinate of the inverse to $(p,r)\mapsto p+r$. It gives a complex-linear map $F_K:V\to V^K$. Linearity also follows directly from uniqueness: the sum of two decompositions and a scalar multiple of a decomposition are decompositions in the same two subspaces. If $\iota:V^K\to V$ is inclusion, the endomorphism $P_K=\iota F_K$ is idempotent because $P_K$ fixes every vector in $V^K$. We have
+$$
+\operatorname{im}P_K=V^K,\qquad
+\ker P_K=\ker F_K=R_K,\qquad
+F_K|_{V^K}=\operatorname{id}_{V^K}.
+$$
+Indeed the fixed vectors are reached by applying $F_K$ to themselves, and $F_K(v)=0$ exactly when the decomposition is $v=0+v$ with $v\in R_K$. Any linear map into $V^K$ that is the identity there and kills $R_K$ must take $p+r$ to $p$, so it equals $F_K$. Equivalently, $P_K$ is the unique idempotent endomorphism with this image and kernel. The archive's `fixedProj_eq_iff` states, for $w\in V^K$, that $F_K(v)=w$ exactly when $v-w\in R_K$. Its `fixedProj_apply_act` follows because $\rho(k)v-v$ belongs to $R_K$. [Lean, read] [Projection declarations](../sources/SOURCES.md#ch07-fixed-proj)
+
+**Comparison with the published function average.** With $f_v(g)=\rho(g)v$, the normal level chosen for $v$ lies in the right stabilizer of $f_v$. Apply the finite refinement formula of §7.4.3.28A at $1$ to get $A_K f_v(1)=n^{-1}S_N(v)=P_Kv$. The function average and the coefficient projection are defined on different spaces, and this evaluation identifies their values on orbit functions. The parallel compact-group construction `LocGL.isCompl_fixed_twKer` and its `idem` belong to [§7.4.3.7](#7437-exterior-tensor-classification-on-a-block-levi). Here the declarations are `GroundTheory.Automorphic.isCompl_fixedVectors_coinvariantsKer` and `GroundTheory.Automorphic.fixedProj`, which the cell kernel actually invokes. [A2 declarations](../sources/SOURCES.md#ch07-fixed-proj)
+
+**Remark (when the index is zero in the scalar field).** In the field-valued generalization the same argument works whenever the relevant finite indices are invertible, in particular if all open normal finite indices in $K$ are invertible. To test removal of that hypothesis, give $G=K=C_2=\{1,a\}$ the discrete topology and let it act on $\mathbb F_2[C_2]$ by the left regular action. The vector space is two-dimensional with basis $(e_1,e_a)$. This action is smooth, and all the group-topological hypotheses and the compact open subgroup condition hold. The scalar field is the only change from the corresponding complex regular representation of $C_2$. The vector $e_1$ forces the fixing level $N=\{1\}$, of index $2$. The unnormalized operator has matrix
+$$
+S_N=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+$$
+Both $V^K$ and $R_K$ equal the nonzero line spanned by $e_1+e_a$, since $a$ swaps the basis and $\rho(a)e_1-e_1=e_a+e_1$. Thus $S_N$ still kills each relation, but $S_N(e_1+e_a)=0$ and $2=0$ in the field. The cancellation in the intersection proof is lost and division by $2$ is unavailable in the sum proof. In fact $V^K+R_K$ is only that line, and $S_N^2=0$ with $S_N\ne 0$. An idempotent with that image and kernel cannot exist since it would have to fix and kill the same nonzero vector. This is a counterexample to the field-valued generalization with the invertibility condition deleted. The fixed A2 theorem has complex scalars.
+
+**Return to the coefficient kernel of Lemma 7.3m.** In `exists_avgOver_cellFun_eq_zero`, let $A$ be the cell unipotent group, $\theta$ its smooth representation on the coefficients $W$, and $h$ the cell function at a fixed Levi argument. Write $K_e$ for the radical level `unipotentCompactG γ e`. Use §7.4.3.28 for the function averages. The inputs at the coefficient projection call are
+$$
+v=(A_{K_e}h)(1),\qquad
+h'=A_{K_e}h,\qquad
+B=(K_{e'}\cap A)\text{ viewed in }A,\qquad
+u=(A_{K_{e'}\cap A}h')(1).
+$$
+Here $B$ is compact open in $A$, whose topology comes from its closed embedding in the ambient group. The established level comparison at `GeometricLemmaCellKernel.lean:88–89` reduces the desired vanishing to $u=0$. At lines 105–115, covariance of $h'$ and the right invariance of the outer average give $u\in W^B$. At lines 116–129, the finite difference identity for $h'$ is evaluated at $1$. For $b\in B$ the evaluation of its translate difference is $\theta(b)v-v$, so $v-u\in R_B$. These are the two inputs of the `fixedProj_eq_iff` call at 130–132. The earlier vanishing of the coefficient quotient class yields $v\in R_{A'}$ for a compact open subgroup $A'\le A$ at lines 65–76. The larger level has $A'\le B$ at 133–134. Inclusion of generators gives $R_{A'}\subseteq R_B$. Now `fixedProj_apply_of_mem_coinvariantsKer` at 135–136 kills $v$, so $u=F_B(v)=0$. In this last equality we identify the fixed vector with its image in $W$. This is the projection of Theorem D for $(G,\rho,K)=(A,\theta,B)$. The later call at line 211 consumes the resulting vanishing to obtain the smaller-support representative of Theorem 7.3n. [Lean, read] [Single-cell source ledger](../sources/SOURCES.md#ch07-fixed-proj)
+
+**Sources and reading boundary.** [Lean, read] The coefficient construction and the three finite-sum suppliers were read in A2 `lean/src/GroundTheory/AutomorphicForms/SmoothRep.lean:90–142,249–367`. A2 is Levent Alpöge with Claude's archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Mathlib is pinned at `0df444a360eaa60ab8c11dca51a86af692955474`. The compact-open and compact-tube interfaces, cell geometry and relative cell normalization retain the reading boundaries recorded in the source ledger. [Paper] Bernstein and Zelevinsky use the open-stabilizer convention with algebraic complex vector spaces in §1.2, state localization exactness for a limit of compact subgroups in Proposition 1.9(a), and pass to coefficient coinvariants before integrating on the cell quotient in §5.17. [Expository] The worked examples, the field-valued comparison and the identification with the orbit-function average explain the A2 construction. [Source ledger](../sources/SOURCES.md#ch07-fixed-proj) · [Bernstein–Zelevinsky (1977), pp. 443, 445, 466–467](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0/)
 
 ### 7.4.4 Top-level P17 $\to$ P7 $\to$ P4 assembly (`HypsAlt` $\to$ `TopG` $\to$ `EveryCharacter`)
 
@@ -3749,7 +3860,7 @@ All paths start at the root of A2, SHA-256 9631b4f020199e580ba86178cb56c6e9b09f6
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaCellGroups.lean:60–64, 90–91, 164–165, 300–303 | cellUnipotent, cellLeviParabolic, cellRepA, exists_congruence_fixed, exists_finset_levi_eq_mul | $A$, $D$, $\theta$, smooth fixed levels, the finite set $T$ | [Lean] definitions read; the two existence statements named |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaOrbit.lean:75–80 | exists_nhds_inter_doubleCoset_subset | Orbit-map openness used in Lemma 7.3i | [Lean, read] R3 in §7.4.3.5; isOpenMap_doubleCoset reduces it to Mathlib's isOpenMap_smul_of_sigmaCompact, which is named |
 | lean/src/GroundTheory/AutomorphicForms/InductionJacquet.lean:27–31 | exists_mem_coinvariantsKer | Finitely many relations in Lemma 7.3m | [Lean, read] R3 |
-| lean/src/GroundTheory/AutomorphicForms/SmoothRep.lean:331, 342, 353 | fixedProj, fixedProj_apply_of_mem_coinvariantsKer, fixedProj_eq_iff | Unique fixed projection in Lemma 7.3m | [Lean, read] direct interfaces in [§7.4.3.28](#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space); complement construction named |
+| lean/src/GroundTheory/AutomorphicForms/SmoothRep.lean:331, 342, 353 | fixedProj, fixedProj_apply_of_mem_coinvariantsKer, fixedProj_eq_iff | Unique fixed projection in Lemma 7.3m | [Lean, read] projection interfaces and complement construction in [§7.4.3.29](#74329-why-fixed-vectors-complement-the-coinvariant-relations) |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaFiltration.lean:189–195 | supportedIn | $\mathcal I_Y$ | [Lean, read] definition |
 | lean/src/GroundTheory/AutomorphicForms/InductionParabolic.lean:81–82, 99–104 | inflateTwist, mem_parabolicIndSpace | Sections and $\tau$ | [Lean, read] definition |
 | lean/src/GroundTheory/AutomorphicForms/GeometricLemmaGraded.lean:175, 240–246, 265 | gradedJacquetMap, gradedJacquetMap_eq_zero_iff, gradedJacquetMap_surjective | Graded consumer interface | [Lean, read] R3 in §7.4.3.4 |
