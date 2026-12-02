@@ -12,6 +12,12 @@ Levent Alpöge with Claude supplied the A2 alternating Abel continuation call. T
 
 Kevin H. Wilson supplied Mathlib's derivative-limit proof. Sébastien Gouëzel and Yury Kudryashov are credited in its mean value supplier, and Vincent Beffara in the holomorphic-limit file. William F. Trench supplies the classical compact-interval comparison. Levent Alpöge with Claude supplied the A2 Abel-series consumer and continuation call. Hongmin Li with OpenAI Codex supplied the English proof, two hand calculations, hypothesis-deletion examples and the declaration-level handoff. [§4.10.33](chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-derivative-limit) · [Source record](sources/SOURCES.md#ch04-derivative-limit-sources)
 
+<a id="contribution-hilbert-basis-for-rees"></a>
+
+## Chapter 10 The Hilbert basis theorem for the Rees algebra (2026-12-03)
+
+The fixed Mathlib files credit Kenny Lau for the polynomial file, Johan Commelin for the finite-type file and Andrew Yang for the Rees algebra and filtration files. The Stacks Project gives the classical polynomial coefficient-ideal argument. Levent Alpöge with Claude supplied the A2 relation extension, coefficient-ring separation and transversal-zero consumers. Hongmin Li with OpenAI Codex supplied the English proof using bounded polynomial modules, the two exact calculations, the strict failure chain and the declaration map. [Subsection](chapters/10-congruence-modules-to-sha.md#hilbert-basis-for-rees) · [Sources](sources/SOURCES.md#chapter-10-hilbert-basis-for-rees)
+
 ## Chapter 10 Completing a finite module along the same ideal (2026-12-03)
 
 Levent Alpöge with Claude supplied the two A2 completion routes and their Selmer use. Judith Ludwig and Christian Merten supplied the pinned Mathlib completion tensor comparison and exactness proof. The comparison-map file also credits Kenny Lau and Jiedong Jiang. Andrew Yang supplied the Noetherian separation wrapper and the filtration argument. The Stacks Project supplies the printed classical comparison. Hongmin Li with OpenAI Codex supplied the English exposition, full-layer calculations, hypothesis deletion checks and comparison on the original relation module. [Subsection](chapters/10-congruence-modules-to-sha.md#finite-modules-along-the-same-ideal) · [Declaration ledger](sources/SOURCES.md#chapter-10-finite-adic-completion)

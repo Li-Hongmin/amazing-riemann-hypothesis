@@ -21,6 +21,7 @@
 > [finite Tate detection in the divisible target](#1047144-how-finite-tate-pairings-detect-nonboundaries-in-a-divisible-target) in §10.4.7.14.4,
 > and the [open coefficient-ring proof](#1047145-open-coefficient-rings-finite-quotients-and-adic-completeness) in §10.4.7.14.5,
 > the [Artin–Rees proof and common relation truncation](#artin-rees-uniform-truncation) in §10.4.12.1,
+> the [Hilbert basis theorem for the Rees algebra](#hilbert-basis-for-rees) in §10.4.12.4,
 > [finite-module adic completion](#finite-modules-along-the-same-ideal) in §10.4.12.3,
 > the [construction of one injective target](#injective-target-for-selmer-relations) in §10.4.12.2,
 > the [compatible Tate generator](#10414-a-compatible-tate-generator-for-torsion-coefficients) and its local top-degree consumer in §10.4.14,
@@ -5213,7 +5214,7 @@ For a cyclic ambient module over a non-Noetherian ring, take a field $K$, $S=K[x
 
 `Sources and reading scope.` Andrew Yang is credited in the pinned Mathlib filtration and Rees algebra files. The A2 consumer proofs are by Levent Alpöge with Claude. The calculations and exposition here are by Hongmin Li with OpenAI Codex. The Stacks Project, *Commutative Algebra*, 14 July 2026 UTC PDF build, printed pp. 120–121, Lemmas 51.1–2 (online 10.51.1–2), gives the corresponding argument by homogeneous generators. [Classical proof, p. 121](https://stacks.math.columbia.edu/download/algebra.pdf#page=121)
 
-The local reading covers the stabilization and Rees generation bodies and the listed call sites. The Hilbert basis theorem for finite polynomial rings, elementary ideal scalar-product infrastructure, and the downstream arithmetic interfaces retain the scope in the declaration map. The [module category's supply of enough injectives](#injective-target-for-selmer-relations) is proved in §10.4.12.2. [Pinned declaration map](../sources/SOURCES.md#chapter-10-artin-rees)
+The local reading covers the stabilization and Rees generation bodies and the listed call sites. The [Hilbert basis theorem for finite polynomial rings](#hilbert-basis-for-rees) is proved in §10.4.12.4. The ideal scalar-product infrastructure and the downstream arithmetic interfaces have the scope recorded in the declaration map. The [module category's supply of enough injectives](#injective-target-for-selmer-relations) is proved in §10.4.12.2. [Pinned declaration map](../sources/SOURCES.md#chapter-10-artin-rees)
 
 #### 10.4.12.2 One injective target for all relation functionals {#injective-target-for-selmer-relations}
 
@@ -5416,6 +5417,93 @@ Use that very $\Lambda$ and $I=\mathfrak m$. In `kernelRep` put $P=\Lambda^a$, w
 **Deleting finite generation.** Let $R=\mathbb Z_p$, $I=(p)$, and $M=\bigoplus_{j\ge0}Re_j$. Take $c_n$ to be the class of $\sum_{0\le j<n}p^j e_j$ modulo $p^nM$. The adjacent difference is $p^n e_n$, so the family is compatible. If a vector $z$ of finite support lifted it, choose $j$ outside its support. At level $j+1$ its $j$-th coordinate would have to be $p^j\bmod p^{j+1}$, which is nonzero. Here separation still holds coordinatewise. Without finite generation even separation can fail over the same base. For $M=\mathbb Q_p$, multiplication by $p$ is invertible, so $I^nM=M$ for all $n$ and the entire nonzero module is the kernel of $\eta_M$.
 
 **Sources and scope.** The Stacks Project, *Commutative Algebra*, 14 July 2026 UTC PDF build, Lemma 96.1 and Definition 96.2, printed p. 223, gives the surjective comparisons and the completion map. Lemma 51.5, p. 121, gives the Jacobson form of Krull intersection, Lemma 96.9, p. 225, compares cofinal powers, and Lemma 97.1, pp. 226–227, gives the Noetherian tensor isomorphism. The archive and Mathlib body ranges are in the ledger. The worked examples and deletion checks are textbook calculations. The source reading is author-level local R3 for the indicated production and consumption. Independent review and kernel replay are [Open]. [Stacks PDF](https://stacks.math.columbia.edu/download/algebra.pdf) · [Declaration ledger](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+
+<a id="hilbert-basis-for-rees"></a>
+
+#### 10.4.12.4 The Hilbert basis theorem for the Rees algebra
+
+**Motivation.** The [Artin–Rees argument](#artin-rees-uniform-truncation) constructs the Rees algebra $A=\bigoplus_{a\ge0}I^at^a$ of an ideal $I=(f_1,\ldots,f_s)$ in a commutative Noetherian ring $R$. Its module argument needs $A$ itself to be Noetherian. The generators $f_it$ give a surjection from $R[T_1,\ldots,T_s]$, so the question is how to obtain a finite generating set for an arbitrary ideal of the polynomial ring.
+
+**First examples.** Over $\mathbb Z/4\mathbb Z$, the product $2(2X)$ vanishes. Multiplication by $X$ still moves every coefficient up by one place, including the coefficient $2$. In the two-variable ideal $(2,Y-X,Y^2)\subseteq\mathbb Z[X,Y]$, the relation $Y-X$ lets us replace $Y$ by $X$. This leaves the conditions $2=0$ and $X^2=0$. The calculations below give the bounded-degree generators and work out the reduction in each ring. [Expository]
+
+**Definitions.** All rings here are commutative with identity. A Noetherian ring is one in which every ideal is finitely generated. Fix an arbitrary ideal $J\subseteq R[X]$. Set $\deg 0=-\infty$ and $\operatorname{lc}(0)=0$. For an integer $n\ge0$, put
+$$
+P_{\le n}=\left\{\sum_{i=0}^n a_iX^i:a_i\in R\right\},\qquad
+B_n=J\cap P_{\le n},\qquad
+L_n=\{[X^n]p:p\in B_n\}.
+$$
+Here $[X^n]p$ denotes the coefficient at $X^n$. The notation $\operatorname{lc}(p)$ means the leading coefficient. In the pinned source $B_n$ and $L_n$ are `Ideal.degreeLE` and `Ideal.leadingCoeffNth`. [Lean, read] [Fixed declarations](../sources/SOURCES.md#chapter-10-hilbert-basis-for-rees)
+
+**Lemma (the coefficient ideals and the bounded pieces).** For every $n$, $L_n$ is an ideal of $R$. It consists exactly of the leading coefficients of members of $B_n$. The sequence $L_0\subseteq L_1\subseteq\cdots$ is increasing. If $R$ is Noetherian, it stabilizes, and each $B_n$ is finitely generated as an $R$-module.
+
+*Proof.* The coefficient map $[X^n]:B_n\to R$ is $R$-linear, so its image is an $R$-submodule of the regular module $R$, hence an ideal. If $p\in B_n$ has degree $n$, its coefficient there is its leading coefficient. For a polynomial of smaller degree, that coefficient is zero, realized as the leading coefficient of the zero polynomial. Conversely, for $0\ne q\in B_n$ of degree $d\le n$, shifting to $X^{n-d}q$ gives a polynomial in $B_n$ with coefficient $\operatorname{lc}(q)$ at $n$. The coefficient zero is supplied by $q=0$. Multiplying by $X$ carries $B_n$ into $B_{n+1}$ and retains the coefficient under the shift, so $L_n\subseteq L_{n+1}$.
+
+Apply the [ascending chain condition of §17.4.18.6](17-behrends-sphere-lemma-and-host-geometry.md#noetherian-acc) to these ideals. The bounded module $P_{\le n}$ is isomorphic to $R^{n+1}$ by its coefficient tuple, with inverse given by the displayed polynomial sum. It is finite over the Noetherian ring $R$, so the finite-module result of the same section makes every submodule, in particular $B_n$, finitely generated. This applies to $B_n$ as an $R$-module inside $P_{\le n}$. [Lean, read] [Coefficient-image and finite-module declarations](../sources/SOURCES.md#chapter-10-hilbert-basis-for-rees)
+
+**Theorem (one variable).** [Lean, read] Let $R$ be a commutative Noetherian ring. For every ideal $J\subseteq R[X]$, choose $N\ge0$ with $L_d=L_N$ for every $d\ge N$. If $g_1,\ldots,g_m$ generate $B_N$ over $R$, then they generate $J$ over $R[X]$.
+
+*Proof.* Put $G=(g_1,\ldots,g_m)$ inside $R[X]$. Every $g_i$ lies in $J$, so $G\subseteq J$, and $B_N\subseteq G$ because an $R$-linear combination is a polynomial combination with constant coefficients. For $p\in J$, the zero polynomial is in $G$. The nonzero polynomials of degree at most $N$ already belong to $B_N$. Proceed by strong induction on the degree $d$ of the remaining nonzero polynomials.
+
+If $d>N$, then $a=[X^d]p=\operatorname{lc}(p)$ is nonzero and lies in $L_d=L_N$. Choose $q\in B_N$ with $[X^N]q=a$. Since $a\ne0$, this $q$ has degree exactly $N$. Put
+$$
+r=p-X^{d-N}q.
+$$
+The shifted polynomial belongs to $J$ and has zero coefficients above $d$, with coefficient $a$ at $d$. Thus $r\in J$, all its coefficients in degrees $\ge d$ vanish, and either $r=0$ or $\deg r<d$. In either case $r\in G$, by zero membership or the induction hypothesis. Also $X^{d-N}q\in G$ since $q\in B_N$. Hence $p\in G$. This proves $G=J$. The shift uses the monic power $X^{d-N}$ and no division by $a$. These statements also cover the zero ideal, the zero ring, the empty list of generators and $N=0$.
+
+The proof gives a finite expression for each input $p$. Each subtraction contributes a shifted $R$-linear combination of the $g_i$. The sequence of positive degree drops ends either at zero or at an element of $B_N$, whose $R$-linear expression supplies the final summand. The pinned `Polynomial.isNoetherianRing` chooses a maximal $L_N$ by well-foundedness of reverse strict inclusion, the equivalent form of ACC from Chapter 17. It retrieves a lift with matching leading coefficient of degree at most $N$, shifts it by $d-\deg q$, and uses a separate zero branch before recurring on natural degree. The coefficient proof above uses an exact-degree-$N$ lift directly from the defining image. [Fixed proof, Polynomial/Basic.lean:758–831](../sources/SOURCES.md#chapter-10-hilbert-basis-for-rees)
+
+**Hand calculation 1 (coefficients with zero divisors).** [Expository] Take $R=\mathbb Z/4\mathbb Z$, $g=X^2+2$, $h=2X$, and $J=(g,h)$. A finite ring is Noetherian because each ideal is generated by its finite set of elements. Modulo $g$, every polynomial has a unique representative $a+bX$ with $a,b\in R$. For existence replace $X^2$ by $-2=2$ repeatedly. For uniqueness, a nonzero multiple of the monic $g$ by a nonzero polynomial of degree $d$ has degree $d+2$, because its coefficient there is the leading coefficient of the multiplier. In this quotient $Xh=2X^2=2\cdot2=0$. Thus the image of $(h)$ consists exactly of $0$ and $2X$ in the indicated representatives. Equivalently, a polynomial belongs to $J$ exactly when its constant remainder is zero and its linear remainder is even.
+
+It follows that $B_0=0$ and $B_1=Rh$. For a polynomial of degree at most two, write $a+bX+cX^2=cg+(a-2c)+bX$. Membership in $J$ now gives $a=2c$ and $b$ even. Thus $B_2=Rg+Rh$. The coefficient ideals are
+$$
+L_0=(0),\qquad L_1=(2),\qquad L_n=R\quad(n\ge2).
+$$
+The final equality follows from the monic shift $X^{n-2}g$, and $N=2$ is the first stable index. With $p=X^4+X^3+2X^2$, the two high-degree subtractions are
+$$
+p-X^2g=X^3,\qquad X^3-Xg=-2X=2X=h.
+$$
+The remainder is generated by $B_2$, giving the exact certificate $p=(X^2+X)g+h$. Multiplying it out gives zero coefficient at $X$ since $2X+2X=0$. Moreover $2h=0$, so this calculation genuinely allows annihilation of a nonzero leading coefficient by a scalar.
+
+**Hand calculation 2 (an ideal using two variable directions).** [Expository] Write $R_0=\mathbb Z[X]$ and regard $\mathbb Z[X,Y]$ as $R_0[Y]$. Take $J=(2,Y-X,Y^2)$ and $g=Y-X$. Since $Y^2-X^2=(Y+X)g$, we have $J=(2,g,X^2)$. The substitution $Y\mapsto X$ has kernel $(g)$: for every $j\ge1$, $Y^j-X^j=(Y-X)\sum_{i=0}^{j-1}Y^{j-1-i}X^i$. In particular, $J$ is the inverse image of $K=(2,X^2)$ in $R_0$, and the quotient by $J$ is $(\mathbb Z/2\mathbb Z)[X]/(X^2)$, with $Y$ and $X$ having the same class.
+
+The coefficient cutoff in the outer variable $Y$ satisfies
+$$
+B_0=K,\qquad B_1=R_0g+K,\qquad L_0=K,\qquad L_n=R_0\quad(n\ge1).
+$$
+Indeed $a+bY=bg+(a+bX)$, so membership in $B_1$ requires $a+bX\in K$. The polynomials $Y^{n-1}g$ yield the unit leading coefficient for every $n\ge1$. The ideal $K$ is proper by evaluation at $X=0$ followed by reduction modulo $2$, so $N=1$ is the first stable index. This ideal uses both variables: its intersection with either one-variable subring is the ideal generated there by $2$ and the square of the variable. If extended from either one-variable subring, its image after imposing those two relations would be zero, yet $Y-X$ survives there. For the intersection with $\mathbb Z[Y]$ use the same quotient description with $X$ and $Y$ interchanged.
+
+For $p=Y^3+XY^2+(X+2)Y$, subtract $Y^2g$ to get $2XY^2+(X+2)Y$, then subtract $2XYg$ to get $(2X^2+X+2)Y$ in degree one. The constant remainder after removing its $g$ part is $2X^3+X^2+2X=(2X+1)X^2+X\cdot2$. This gives the bounded-module expression and the full certificate
+$$
+p=(Y^2+2XY+2X^2+X+2)g+(2X+1)X^2+X\cdot2 .
+$$
+Substituting $X^2=Y^2-(Y+X)g$ gives $p=(Y^2-Y+2)g+(2X+1)Y^2+X\cdot2$ in the original generators.
+
+**Theorem (finite variables and finite type).** [Lean, read] Let $R$ be a commutative Noetherian ring. For every finite set $S$ of indeterminates, $R[T_s:s\in S]$ is Noetherian. A surjective homomorphic image of a commutative Noetherian ring is Noetherian. In particular, every commutative $R$-algebra generated by finitely many elements as an algebra is Noetherian.
+
+*Proof.* Enumerate $S$ with $n$ labels. With $n=0$ the polynomial ring is $R$. For the passage from $n$ to $n+1$, group the finitely many monomials by the exponent of the last indeterminate. The coefficient of its $j$th power is the sum of the monomials in the first $n$ variables with last exponent $j$, with that last power removed. Expanding this finite list of coefficients yields the inverse correspondence. It respects addition and multiplication because the last exponents add separately from the other exponents. Thus
+$$
+R[T_1,\ldots,T_{n+1}]\simeq \bigl(R[T_1,\ldots,T_n]\bigr)[T_{n+1}].
+$$
+The induction hypothesis supplies a Noetherian coefficient ring and the one-variable theorem supplies the successor step. In Lean the regrouping is `MvPolynomial.finSuccEquiv`; the instance for an arbitrary finite set renames its variables to a finite ordinal.
+
+For a surjective homomorphism $\pi:B\to C$ and an ideal $H\subseteq C$, let $b_1,\ldots,b_r$ generate $\pi^{-1}(H)$ in $B$. Given $h\in H$, choose $b\in B$ with $\pi(b)=h$ and write $b=\sum_i u_ib_i$. Applying $\pi$ yields $h=\sum_i\pi(u_i)\pi(b_i)$. The images of all $b_i$ lie in $H$, so they generate $H$. This proves the assertion for any surjection, including $B\to B/K$.
+
+For an $R$-algebra $C$ generated by $c_1,\ldots,c_n$, evaluate $T_i$ at $c_i$ and coefficients through $R\to C$. The image of this map is the $R$-subalgebra generated by the $c_i$: it contains them and the coefficients, and polynomial evaluation yields only finite sums of products of these elements. Thus evaluation is onto and $C\simeq R[T_1,\ldots,T_n]/\ker(\mathrm{ev})$ is Noetherian. For $n=0$ the map is the structure map $R\to C$. This is the evaluation used in `Algebra.FiniteType.isNoetherianRing`. The pinned proof of Noetherianity under surjection uses the order embedding given by ideal inverse image. The generating-set proof gives the same conclusion directly. [Finite-variable, surjection and evaluation declarations](../sources/SOURCES.md#chapter-10-hilbert-basis-for-rees)
+
+**Return to Artin–Rees.** [Lean, read] Use the very same $I=(f_1,\ldots,f_s)$ in [§10.4.12.1](#artin-rees-uniform-truncation). The previously proved Rees generation gives the surjection
+$$
+R[T_1,\ldots,T_s]\longrightarrow A=\bigoplus_{a\ge0} I^at^a,
+\qquad T_i\longmapsto f_it .
+$$
+The theorem supplies $\operatorname{IsNoetherianRing}(A)$ for this $A$. In the pinned `ReesAlgebra.lean:119–123`, the first instance supplies finite type, and the next calls `Algebra.FiniteType.isNoetherianRing R _`. This is the coefficient-ring premise of `isNoetherian_of_fg_of_noetherian` at `Filtration.lean:372` in `Ideal.Filtration.Stable.of_le`: the ambient Rees module is already finite over $A$, and that call makes it a Noetherian $A$-module. The existing comparison with its submodule then uses the established stabilization argument. In the relation extension the original objects are $R=\Lambda$, $I=\mathfrak m$, $M=P$ and the given relation $N\subseteq P$. In the separation call they are $R=M=O$, $I=(\ell)O$ and the intersection submodule. The new input at both sites is the Noetherianity of the corresponding Rees algebra. [Rees and filtration call sites](../sources/SOURCES.md#chapter-10-artin-rees)
+
+Chapter 12 consumes the very same finite-type theorem directly. In `GlobalTheory.TransvZeros.finite_transv_zeros`, the ring is the original affine section ring $\Gamma(X,U)$ over $\mathbb C$. Lines 79–85 supply finite type through the given morphism and affine open, and line 86 applies `Algebra.FiniteType.isNoetherianRing ℂ _` before the minimal-prime step. [Finiteness of transversal zeros](12-galois-representations-and-local-langlands.md#why-the-transversal-zeros-are-finite-nakayama-and-minimal-primes)
+
+**Deleting the base hypothesis.** [Expository] For any non-Noetherian commutative ring $B$, evaluation at $X=0$ is a surjection $B[X]\to B$. The surjection theorem forces $B[X]$ to be non-Noetherian. Here is a strict chain with one indeterminate. Let $B$ be the ring of eventually constant sequences in a field $k$, under coordinatewise operations, and let $e_i$ be the sequence with $1$ only at index $i$. In $B[X]$ put $H_0=(0)$ and $H_n=(e_1,\ldots,e_n)$ for $n\ge1$. The ring homomorphism $B[X]\to k[X]$ given by taking the $(n+1)$st coordinate of every coefficient kills $H_n$ and sends $e_{n+1}$ to $1$. Therefore $H_n\subsetneq H_{n+1}$ for every $n\ge0$. Their union is an ideal. If it were finitely generated, its generators would belong to a common $H_n$, forcing the union to equal that $H_n$, against strictness. The same coordinate maps show the corresponding chain in $B$ is strict. Thus one variable and even the free algebra on that one generator can fail when the base hypothesis is deleted. The [countably many variables example in §17.4.18.6](17-behrends-sphere-lemma-and-host-geometry.md#noetherian-acc) gives the failure with a field as base and no finiteness assumption on the variables.
+
+**Reading note.** Chapter 17 supplies ACC and finite modules, and [§11.4.9.12](11-the-window-bound-vwin.md#formal-power-series-noetherian) supplies Cohen's criterion and the formal power series theorem. The polynomial proof uses finitely many coefficients in each polynomial and a finite descent in degree. The Stacks Project proves the polynomial result by stabilizing coefficient ideals for a chain of polynomial ideals and then descending on degree, in *Commutative Algebra*, version 14 July 2026, printed p. 63, Lemma 31.1. [Paper] [Stacks 00FN](https://stacks.math.columbia.edu/tag/00FN)
+
+The declaration map records the fixed source bodies, direct imported interfaces and reading status. The worked examples and the strict chain are book exposition. [Sources and scope](../sources/SOURCES.md#chapter-10-hilbert-basis-for-rees)
 
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 

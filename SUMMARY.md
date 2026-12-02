@@ -81,6 +81,7 @@
 <!-- Chapter 10 includes §10.4.12.1 (#artin-rees-uniform-truncation) on Artin–Rees and a common truncation for all relations. -->
 <!-- Chapter 10 includes §10.4.12.2 (#injective-target-for-selmer-relations) on one injective target for all relation functionals. -->
 <!-- Chapter 10 includes §10.4.12.3 (#finite-modules-along-the-same-ideal) on finite-module adic completion along the original ideal. -->
+<!-- Chapter 10 includes §10.4.12.4 (#hilbert-basis-for-rees) on the Hilbert basis theorem for the Rees algebra. -->
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
 <!-- Chapter 11 includes §11.4.3.19 (#114319-cyclic-cup-products-and-the-norm-criterion). -->
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->
