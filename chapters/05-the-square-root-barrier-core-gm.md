@@ -182,6 +182,8 @@ against a fixed archimedean degree cost $x$ plus a congruence/Selmer error from 
 
 [From a small primitive integer to Hermite finiteness](#53128-from-a-small-primitive-integer-to-hermite-finiteness)
 
+[How finite ramification bounds the discriminant](#53129-how-finite-ramification-bounds-the-discriminant)
+
 [Finite-place completion and tensor norm transport](#53117-finite-place-completion-embeddings-and-tensor-norm-transport)
 
 [Real-place tensor norms in the Hermitian descent prerequisite](#53118-the-same-tensor-norm-witness-at-a-real-place)
@@ -3234,6 +3236,79 @@ For an abstract $K$, the same $p_a$ is irreducible over $\mathbb Q$ and evaluati
 - *Deleting the all-embeddings condition.* In the fixed field $\mathbb Q(\sqrt2)$ put $\epsilon=1+\sqrt2>1$ and take $a_m=\epsilon^m$ for $m\ge1$. These are algebraic integers. At $\sqrt2\mapsto-\sqrt2$ one has $|a_m'|=(\sqrt2-1)^m=\epsilon^{-m}<1$, while at the positive embedding the value $\epsilon^m$ is unbounded. The values differ in modulus, so $a_m$ is nonrational and generates the quadratic field. Its polynomial is $X^2-(\epsilon^m+(1-\sqrt2)^m)X+(-1)^m$. The linear coefficient has absolute value at least $\epsilon^m-\epsilon^{-m}$, which tends to infinity. The absolute norm is always $1$ and the field discriminant stays $8$. Even with integrality, primitivity, fixed degree and this norm bound, a bound in a single embedding gives no uniform coefficient box.
 - *Two inputs from the preceding subsection.* The ordinary product-body integer supply feeds `exists_primitive_element_lt_of_isReal`, called at `Discriminant/Basic.lean:417`. The narrow-rectangle integer supply feeds `exists_primitive_element_lt_of_isComplex`, called at line 466. The ordinary Dirichlet and A2 approximation uses from §5.3.1.27 retain their stated scope. Both Hermite branches pass a bound for every place to `InfinitePlace.le_iff_le` and use `Embeddings.coeff_bdd_of_norm_le` at lines 422–423 and 471–472. Mathlib keeps the real branch's smaller box by taking $R=B$ there. The library uses an empty root set for the zero polynomial, and both branches use monic witnesses. `finite_of_finite_generating_set` chooses a generator for each eligible intermediate field and uses generation to show that the choice is injective. The final proof takes the union of the real-place and complex-place subfamilies, which can overlap, and uses the existence of an infinite place. [Pinned proof bodies and line map](../sources/SOURCES.md#ch05-hermite-finiteness)
 - *Classical proof and archive consumer.* Milne attributes the theorem to Hermite (1857), bounds the degree via Minkowski and uses a narrow rectangle in the totally imaginary case. The pinned Mathlib complex branch only needs a complex place. In A2, `finite_unramified_bounded_degree` calls `NumberField.finite_of_discr_bdd` in its fixed algebraic closure $\Omega$ and uses a single absolute discriminant bound from the ramification data and relative degree bound. The proof above and its source reading are at author level. The predecessor's extraction and Chapter 17's norm and covolume retain their recorded review scopes. The source ledger records the deeper library interfaces and the open status of independent review, kernel replay and compiled reachability. [Milne, v3.08, Theorem 8.43, pp. 151–152](https://www.jmilne.org/math/CourseNotes/ANT.pdf) · [Pinned Mathlib and A2 ledger](../sources/SOURCES.md#ch05-hermite-finiteness)
+
+### 5.3.1.29 How finite ramification bounds the discriminant
+
+**Motivation.** Fix a number field $F$ and a finite set $S$ of its finite primes. If $E/F$ is unramified outside $S$, then $F$ and $S$ constrain which rational primes can divide the absolute discriminant of $E$. To apply [Hermite finiteness](#53128-from-a-small-primitive-integer-to-hermite-finiteness), we also need to control the power of each such prime. The different is an ideal upstairs. It lets us make the two comparisons in the same ring before taking an absolute norm down to $\mathbb Z$. The exponent comparison uses an idempotent modulo a rational prime power and the trace dual from [§17.4.18.2](17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different).
+
+**Example 1 (tame quadratic ramification).** Take $F=\mathbb Q$, $E=\mathbb Q(\sqrt5)$ and $S=\{(5)\}$. Put $\omega=(1+\sqrt5)/2$, so $\mathcal O_E=\mathbb Z[\omega]$ and $f(X)=X^2-X-1$. On $(1,\omega)$ the trace matrix is $\begin{pmatrix}2&1\\1&3\end{pmatrix}$, of determinant $5$. The derivative $2\omega-1=\sqrt5$ generates the different. In the quotient by $\sqrt5$, the relations $5=0$ and $2\omega=1$ give $\omega=3$, and $3$ indeed solves $f$ modulo $5$. Thus $P=(\sqrt5)$ has quotient $\mathbb F_5$, norm $5$, and $5\mathcal O_E=P^2$. The ramification index $2$ is prime to $5$, so the ramification is tame. The exponent of $P$ in the different is $1$, and all primes over rational primes other than $5$ have exponent zero. At $5$ the ideal norm multiplies this exponent by the residue degree $1$, giving $v_5(|\operatorname{disc}E|)=1$. Here $b=5$ and $[E:\mathbb Q]=2$. The principal ideal $b^2\mathcal O_E=P^4$ gives the upstairs comparison $1<4$ at $P$. Its norm gives $5\mid5^4$. [Milne, *Algebraic Number Theory*, v3.08, Example 2.41, p. 39](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+**Example 2 (a wild quadratic step in a tower).** Put $F=\mathbb Q(i)$ and $E=\mathbb Q(z)$ with $z=\zeta_8$ and $z^2=i$. Write $A=\mathbb Z[i]$ and $B=\mathbb Z[z]$ for the integer rings. The absolute integral basis $(1,z,z^2,z^3)$ groups as $B=A\oplus Az$, so $(1,z)$ is the relative integral basis. The base discriminant is $-4$ from the trace matrix $\operatorname{diag}(2,-2)$. Put $\mathfrak p=(1-i)$ in $A$ and $P=(1-z)$ in $B$. Both quotients are $\mathbb F_2$, by substituting $i=1$ into $X^2+1$ and $z=1$ into $X^4+1$, respectively. Reduction of $X^4+1$ modulo $2$ gives $(X-1)^4$, so $P$ is the only prime over $2$. Its residue degree is $1$, and $2B=P^4$ since $|B/2B|=2^4$. Similarly $2A=\mathfrak p^2$, as $(1-i)^2=-2i$, so $\mathfrak pB=P^2$. Each quadratic step has ramification index $2$ in residue characteristic $2$.
+
+The derivative of $X^2-i$ at $z$ gives $\mathfrak D_{E/F}=(2z)=P^4$. The derivative of $X^2+1$ at $i$ gives $\mathfrak D_{F/\mathbb Q}=(2i)=\mathfrak p^2$. Extended to $B$, the latter becomes $P^4$. Their product is $P^8$, in agreement with the absolute derivative $4z^3$ of $X^4+1$. The absolute different has exponent $8$ at $P$ and zero at every prime over an odd rational prime. Since $N_E(P)=2$, we have $|\operatorname{disc}E|=2^8$, with positive sign from the two complex pairs. For $S=\{\mathfrak p\}$ one has $b=4\cdot2=8$ and $d=[E:\mathbb Q]=4$. The local comparison using $p=2$ is $8<4\cdot4=16$. The proposed principal ideal is $b^4B=(2^{12})B=P^{48}$. Taking the norm gives $2^8\mid2^{48}$. This calculation has contributions from both the base and the relative differents. [Milne, v3.08, Example 2.41, p. 39 and Proposition 6.2, pp. 96–98](https://www.jmilne.org/math/CourseNotes/ANT.pdf) · [Relative monogenic different and the tower formula, §19.3.13](19-published-layer-case-studies-ii.md#19313-the-discriminant-of-the-second-hosts-real-subfield)
+
+**Definitions and inputs.** For a number field $K$, let $N_K(I)=|\mathcal O_K/I|$ for a nonzero integral ideal $I$. Write $\Delta_K=\operatorname{disc}K$ for the signed absolute discriminant and $\mathfrak D_{L/K}$ for the different of $L/K$, an ideal of $\mathcal O_L$. For a nonzero prime $P$ of an integer ring, let $v_P(I)$ denote its exponent in a nonzero integral ideal $I$, and write $v_P(a)=v_P((a))$ for a nonzero integral element $a$. Thus $I\mid J$ means $I\supseteq J$, equivalently $v_P(I)\le v_P(J)$ at all $P$. If $P$ in $\mathcal O_L$ lies over the rational prime $p$, put $e_P=v_P(p)$ and $f_P=[\mathcal O_L/P:\mathbb F_p]$, so $N_L(P)=p^{f_P}$.
+
+In the tower $\mathbb Z\subseteq\mathcal O_F\subseteq\mathcal O_E=B$, we use
+$$
+ \mathfrak D_{E/\mathbb Q}
+ =\mathfrak D_{E/F}(\mathfrak D_{F/\mathbb Q}B),
+ \qquad
+ N_K(\mathfrak D_{K/\mathbb Q})=|\Delta_K|.
+$$
+For a nonzero $P$ of $B$ over $\mathfrak p$ of $\mathcal O_F$, the prime $P$ is unramified over $\mathfrak p$ exactly when $P\nmid\mathfrak D_{E/F}$. Unramified means index one and separable residue extension, with separability automatic for finite residue fields. The condition at $\mathfrak p$ asks for this at every $P$ over $\mathfrak p$. [Different and integral trace duals, §17.4.18.2](17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different) · [Relative different, §19.3.21](19-published-layer-case-studies-ii.md#19321-from-trivial-inertia-to-the-unit-relative-different)
+
+**Lemma (trace of an idempotent modulo a prime power).** Let $B$ be a commutative ring free of rank $d$ over $\mathbb Z$, and let $q=p^m>d$ for a rational prime $p$ and $m\ge1$. If $x^2-x\in qB$ and $x\notin qB$, then $q\nmid\operatorname{Tr}_{B/\mathbb Z}(x)$, where the trace is that of multiplication by $x$.
+
+*Proof.* Over the local ring $\mathbb Z/q\mathbb Z$, multiplication by the image of $x$ is a nonzero idempotent on $(\mathbb Z/q\mathbb Z)^d$. It is nonzero because it sends $1$ to the image of $x$. Its image and kernel are complementary finite projective modules. Each is free over the local ring. Indeed, lift a residue-field basis of the summand to generators by Nakayama's lemma. The resulting map from a free module splits by projectivity. Its kernel has zero reduction, since the reduction of the map is an isomorphism and the sequence splits. The kernel is a finite direct summand of a finite free module, so Nakayama again gives zero. In bases of the image and kernel, the operator is the identity on the image and zero on the kernel. Its trace modulo $q$ is the image rank $r$, with $1\le r\le d<q$. Reduction of the multiplication matrix commutes with taking its trace. This gives the claimed nondivisibility. $\square$ [A2 trace producer and named library inputs](../sources/SOURCES.md#ch05-ramification-discriminant)
+
+**Lemma (absolute different exponent).** For every number field $E$ and every nonzero prime $P$ of $B=\mathcal O_E$ over the rational prime $p$, with $d=[E:\mathbb Q]$,
+$$
+ v_P(\mathfrak D_{E/\mathbb Q})<d\,e_P .
+$$
+
+*Proof.* Let $q=p^d$ and factor $qB=P^kJ$ with $k=d\,e_P>0$ and $P\nmid J$. The coprime ideals $P^k,J$ give $x\in J$ and $y\in P^k$ with $x+y=1$. Then $x^2-x=-xy\in qB$, and $x\notin qB$ because $x\equiv1\bmod P$. This includes $J=B$, when one may take $x=1$, $y=0$. Since $p^d\ge2^d\ge d+1$, the trace lemma applies.
+
+Suppose $P^k\mid\mathfrak D_{E/\mathbb Q}$. For every $\delta\in\mathfrak D_{E/\mathbb Q}\subseteq P^k$, the product $\delta x$ belongs to $P^kJ=qB$. Hence $x/q$ belongs to the inverse different, the absolute integral trace dual of $B$. Testing against $1\in B$ gives $\operatorname{Tr}_{E/\mathbb Q}(x/q)\in\mathbb Z$. The field trace on $x$ agrees with the integral trace by using the same multiplication matrix on an integral basis and its scalar extension to $\mathbb Q$. Consequently $q$ divides the integral trace of $x$, a contradiction. Thus $P^k$ cannot divide the different. The bound concerns the exponent at $P$ of the absolute different of $E$. $\square$ [A2 direct local producer and forwarding declaration](../sources/SOURCES.md#ch05-ramification-discriminant)
+
+**Theorem (one base for all extensions of bounded degree).** Fix a number field $F$ and a finite set $S$ of nonzero prime ideals of $\mathcal O_F$. Put
+$$
+ b=|\Delta_F|\prod_{\mathfrak p\in S}N_F(\mathfrak p).
+$$
+For every number field extension $E/F$ unramified at each finite prime of $F$ outside $S$, put $d=[E:\mathbb Q]$. Then
+$$
+ |\Delta_E|\mid b^{d^2}.
+$$
+Equivalently, $\Delta_E$ divides $b^{d^2}$ in $\mathbb Z$. If $[E:F]\le n$ for a fixed positive integer $n$, the single bound
+$$
+ M=b^{([F:\mathbb Q]n)^2}
+$$
+satisfies $|\Delta_E|\mid M$ and $|\Delta_E|\le M$ for the whole family. The extension may be non-Galois. The ramification hypothesis concerns finite primes.
+
+*Proof, step 1 (prime support).* The discriminant is nonzero and each prime norm is positive, so $b\ge1$. Let $P$ divide $\mathfrak D_{E/\mathbb Q}$ and put $\mathfrak p=P\cap\mathcal O_F$. This is a nonzero prime over the rational residue characteristic of $P$. If $\mathfrak p\in S$, then $N_F(\mathfrak p)$ kills the class of $1$ in the additive group of the residue field, so $N_F(\mathfrak p)\in\mathfrak p$. After extending scalars this gives $b\in P$. If $\mathfrak p\notin S$, the ramification criterion gives $P\nmid\mathfrak D_{E/F}$. The tower product gives $P\mid\mathfrak D_{F/\mathbb Q}B$, and contraction gives $\mathfrak D_{F/\mathbb Q}\subseteq\mathfrak p$. The order of $\mathcal O_F/\mathfrak D_{F/\mathbb Q}$ likewise kills the class of $1$. This order is $|\Delta_F|$, hence $|\Delta_F|\in\mathfrak p$, and again $b\in P$. In particular, the rational prime below every prime divisor of the absolute different divides $b$.
+
+*Step 2 (prime exponents in the same integer ring).* If $P$ divides $\mathfrak D_{E/\mathbb Q}$, the rational prime $p$ below $P$ divides $b$ by step 1. In $B$ the local bound gives
+$$
+ v_P(\mathfrak D_{E/\mathbb Q})<d\,v_P(p)\le d\,v_P(b)=v_P(b^d).
+$$
+At the remaining primes the left exponent is zero. The unique factorization of nonzero ideals therefore gives
+$$
+ \mathfrak D_{E/\mathbb Q}\mid b^dB.
+$$
+In the formal proof, positive powers $P^j$ dividing the different are compared with the exact exponent of $P$ in $p^dB$. The zero power is the unit ideal. Coprime products combine the prime-power comparisons.
+
+*Step 3 (absolute norm to $\mathbb Z$).* Taking $N_E$ preserves divisibility by multiplicativity. The norm of the different is $|\Delta_E|$ by the trace-dual identity. Multiplication by the rational integer $b^d$ on $B$ is scalar on a free $\mathbb Z$-module of rank $d$, so the index is
+$$
+ N_E(b^dB)=|B/b^dB|=(b^d)^d=b^{d^2}.
+$$
+Prime by prime, the norm gives $v_p(|\Delta_E|)=\sum_{P\mid p} f_Pv_P(\mathfrak D_{E/\mathbb Q})\le d^2v_p(b)$, using $\sum_{P\mid p}e_P f_P=d$. The first factor of $d$ comes from the comparison with $p^dB$. The second is the rank in taking the norm. Now $d=[F:\mathbb Q][E:F]\le[F:\mathbb Q]n$, so the smaller power of the positive integer $b$ divides $M$. Positivity of the two integers gives the uniform inequality. $\square$ [A2 support, exponent and norm declarations](../sources/SOURCES.md#ch05-ramification-discriminant)
+
+**Remarks.**
+
+- **The unit and empty-set cases.** If $b=1$, step 1 forces the absolute different to be the unit ideal, so $|\Delta_E|=1$ and every displayed bound is $1$. This case requires $S=\varnothing$ and $|\Delta_F|=1$, since each prime norm exceeds one. For arbitrary $F$ and $S=\varnothing$, the empty product is one and $b=|\Delta_F|$. Here $\mathfrak D_{E/F}=B$, so the tower identity gives $|\Delta_E|=|\Delta_F|^{[E:F]}$. In fact each base ideal norm is raised to $[E:F]$ on extension to $B$, by prime factorization and the relative degree formula for ramification indices and residue degrees. A relative extension unramified at all finite primes can retain a nontrivial absolute discriminant.
+- **Deleting the degree bound.** Fix $F=\mathbb Q$ and $S=\{(2)\}$. In the tower $E_m=\mathbb Q(\zeta_{2^m})$ for $m\ge2$, put $d_m=2^{m-1}$. The cyclotomic polynomial is $X^{d_m}+1$ and the power basis is integral. The reduction modulo $2$ is $(X-1)^{d_m}$, so there is a unique prime $P_m=(1-\zeta_{2^m})$ over $2$, with residue degree one and $2\mathcal O_{E_m}=P_m^{d_m}$. The derivative $d_m\zeta_{2^m}^{\,d_m-1}$ generates the different and the root of unity is a unit. The different is therefore $P_m^{(m-1)d_m}$ and has zero exponent away from $2$. It follows that $v_2(|\Delta_{E_m}|)=(m-1)d_m$. The exact ramification support is $\{(2)\}$ for every $m$, and $b=2$ is fixed. The exponent tends to infinity, so these discriminants cannot all divide any fixed power of $b$. [Milne, v3.08, Proposition 6.2, pp. 96–98](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- **Return to finiteness.** In the fixed algebraic closure of $F$ used by A2, the preceding Hermite theorem gives finitely many actual $\mathbb Q$-subfields with absolute discriminant at most $M$. The underlying subfield determines the subextension over the specified embedded $F$, so restricting scalars to $\mathbb Q$ is injective on these intermediate fields. This is the handoff in A2's bounded-degree unramified-extension consumer. Milne's Theorem 8.42 gives the classical finiteness result through local-field finiteness and the relative discriminant. [§5.3.1.28](#53128-from-a-small-primitive-integer-to-hermite-finiteness) · [Milne, v3.08, Theorem 8.42, p. 151](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- **Reading scope.** Local author-level [Lean, read] covers the A2 support, prime-power and trace-idempotent bodies and their forwarding declarations, and the assembly in HermiteFinitelyManyUnramifiedExtensions.lean at lines 11–36. The direct Mathlib handoffs and named deeper interfaces are listed in the source register. The Chapter 17 trace dual and the §5.3.1.28 finiteness proof retain their recorded review levels. Independent review of this subsection, Lean kernel replay and compiled reachability from Main are [Open]. [Pinned declarations, rings and norms](../sources/SOURCES.md#ch05-ramification-discriminant)
 
 ## 5.4 Lemmas and proofs
 

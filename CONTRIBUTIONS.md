@@ -2943,3 +2943,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib contributors.** The pinned dual-number and split square-zero algebra, linear continuity for module topology, and finite-matrix continuity. File authors and line ranges appear in the ledger. [Library references](sources/SOURCES.md#chapter-11-the-local-crystalline-tangent-criterion)
 - **Spencer Bloch and Kazuya Kato, Mark Kisin, and J. S. Milne.** The classical crystalline kernel, finite-algebra testing for potentially crystalline deformation rings, and the procyclic unramified quotient, respectively. [Literature and scope](sources/SOURCES.md#chapter-11-the-local-crystalline-tangent-criterion)
 - **This book.** Hongmin Li with Codex gives the conditional proof, the two exact sign-sensitive matrix calculations, the two premise deletions, and the map from the production proof to the chart call. [Textbook section](chapters/11-the-window-bound-vwin.md#11496-when-the-same-dual-number-deformation-lies-on-the-local-crystalline-branch)
+
+### Chapter 5 §5.3.1.29 · Finite ramification and the discriminant
+
+- **Levent Alpöge with Claude.** A2's prime support, trace-idempotent, different exponent and absolute discriminant proofs. [A2 declaration ledger](sources/SOURCES.md#ch05-ramification-discriminant)
+- **Mathlib community.** Andrew Yang supplies the different and ramification interfaces. Anne Baanen and Alex J. Best supply absolute ideal norms, with the other rank, trace and scalar norm credits recorded declaration by declaration. [Pinned Mathlib ledger](sources/SOURCES.md#ch05-ramification-discriminant)
+- **J. S. Milne.** The cited notes record the classical bounded-degree finiteness theorem via local fields, and the quadratic and cyclotomic arithmetic used in the calculations. [Algebraic Number Theory, v3.08](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- **This book.** Hongmin Li with Codex gives the English proof of the explicit A2 bound, the prime-by-prime calculations, the degree deletion example and the ring and norm map. [§5.3.1.29](chapters/05-the-square-root-barrier-core-gm.md#53129-how-finite-ramification-bounds-the-discriminant)
