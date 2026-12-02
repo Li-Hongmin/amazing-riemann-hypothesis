@@ -860,6 +860,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 **Chapter 2, [§2.5.2.7](../chapters/02-functional-equations-and-primitive-characters.md#dedekind-zeta-continuation).** Match the Tate completion and its inverse Gamma normalization, fill the puncture at zero, and identify the simple pole at one. The calculations over the rationals and Gaussian rationals prepare the continuation used in the quadratic factorization.
 
+**Chapter 2, [§2.5.2.8](../chapters/02-functional-equations-and-primitive-characters.md#tate-norm-one-residues).** Unfold the fixed Tate integral along the norm-one classes, evaluate both character averages, and transport the weak Mellin pair's residues to the translated points. The rational Gaussian and its Schwartz perturbation compare genuine and removable poles.
+
 ### Chapter 3 reader's reference
 
 [§3.7](../chapters/03-landau-window-criterion.md#local-fourier-plancherel) develops finite-quotient Fourier inversion, compatibility of levels, and local additive Plancherel for the Chapter 12 reader.

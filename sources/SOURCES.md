@@ -9990,6 +9990,20 @@ Computational certificate for the hand computations: `scripts/cert.py` in run `r
 
 [Expository] The book spells out the conditional argument, its uniqueness and genuine simple pole, the two exact Gamma and residue calculations, and the failure of matching if only one normalizing factor is rescaled.
 
+<a id="ch02-tate-norm-one-residues-sources"></a>
+
+### Chapter 2 §2.5.2.8 — Tate residues from the norm-one classes
+
+[Lean, read] Levent Alpöge with Claude, A2 (§1), joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. In `src/GroundTheory/GlobalFields/TateThesis/`, `IdeleMeasureNormOne.lean:112–237,249–402` gives the place section, Haar splitting and iterated integral. `IdeleMeasureQuotient.lean:80–181,191–255,265–289` constructs and uses the measurable norm-one fundamental domain with compact closure. `TateTheta.lean:59–162` compares the translated and inverse domains, then integrates the character. `GlobalZetaSplit.lean:16–118` unfolds the original convergent integral. `TateThetaDecay.lean:255–348` subtracts the zero lattice point and controls the average. `TateMain.lean:16–371` constructs the shifted `thetaPair`, branches on the character restriction and forwards the two limits. `HeckeTheorem.lean:68–98`, `HeckeTheoremFE.lean:19–32,53–84` and `DedekindContinuation.lean:49–89` consume these same wrappers. [§2.5.2.8](../chapters/02-functional-equations-and-primitive-characters.md#tate-norm-one-residues)
+
+[Lean] The deeper covering input is `exists_isCompact_normOneSubgroup` (`IdeleGroups/NormOneCompact.lean:61`) together with `discreteTopology_principalSubgroup`. The theta inversion uses `tsum_smul_algebraMap_eq` (`AdelePoisson.lean:301`) via `TateTheta.lean:22`. The compact summability and decay inputs are `exists_summable_bound_smul_algebraMap` (`AdelePoissonUniform.lean:176`) and `exists_decay_bound_tensor_cosetIndicator` (`TateThetaDecay.lean:86`). The other retained inputs are the Fourier stability/inversion pair `adelicFourier_mem_schwartzBruhat` and `adelicFourier_adelicFourier` (`SchwartzBruhat.lean:121,147`), `existsUnique_cpow_of_pos_circle` (`ArchCharsUnitary.lean:37`), `integrable_infiniteZetaBound` (`GlobalZetaInfinite.lean:126`), `integrable_finiteZetaBound` (`GlobalZetaFinite.lean:272`), `globalZeta_testFunction` (`EulerFactors.lean:69`), and the Fourier test-function comparisons (`EulerFactorsFourier.lean:57`, `HeckeTheoremScaling.lean:143–150`).
+
+[Lean] Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The argument uses David Loeffler's `WeakFEPair.hasMellin`, `differentiableAt_Λ`, `functional_equation` and `Λ_residue_zero` / `Λ_residue_k`. The general Mellin argument is in Chapter 1. Mathlib also supplies the fundamental-domain integral comparison. [Mellin declarations](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/AbstractFuncEq.lean#L376-L458) · [Chapter 1, §1.2.2.6](../chapters/01-statement-and-fidelity.md#1226-from-the-theta-transformation-to-the-completed-hurwitz-functional-equation)
+
+[Paper] John Tate, *Fourier Analysis in Number Fields and Hecke's Zeta-Functions*, Princeton dissertation (1950), Main Theorem 4.4.1 and proof, original folios 4.16–4.18, PDF pp. 50–52. The original online scan was checked on 2026-12-02. PDF SHA-256 `0c40f263e8ab7924d1f0a8c7e40d81d464aec6620b8ec14101f21f7b07e6f0c8`. [Tate thesis scan](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=50)
+
+[Expository] The book follows the two zero lattice terms to the same Hecke and Dedekind consumers, calculates two rational test functions in A2's normalization and gives character and translation comparisons. [Open] Independent review, transitive proof review, kernel replay and Main reachability.
+
 <a id="chapter-3-local-fourier-and-plancherel"></a>
 
 ## Chapter 3 · Local Fourier and Plancherel
