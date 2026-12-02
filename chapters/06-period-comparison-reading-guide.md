@@ -1,4 +1,4 @@
-# Local period comparison (§§6.4.24–35)
+# Local period comparison (§§6.4.24–36)
 
 - [§6.4.24 The rank of potentially semistable periods](06-stepanovs-method-and-multiplicity.md#dpst-unramified-rank-bound) proves the unramified rank bound and traces its crystalline consumer.
 - [§6.4.25 From full-rank periods to a comparison isomorphism](06-stepanovs-method-and-multiplicity.md#period-ring-full-rank-surjectivity) uses the determinant's stable line to invert the period matrix over its coefficient ring.
@@ -16,5 +16,6 @@
 - [§6.4.33 Why the integral crystalline logarithm is μ times a unit](06-stepanovs-method-and-multiplicity.md#integral-crystalline-logarithm) derives integral coefficients, a uniform adic cutoff, and the unit factor of the logarithm used by the fitted core.
 - [§6.4.34 From residue invariants and Tate-twist vanishing to the fixed field of B_dR](06-stepanovs-method-and-multiplicity.md#bdr-fixed-field) proves the fixed-field law by clearing a power denominator, using both signs of the Tate-twist input, and lifting the fixed residue to the same scalar field.
 - [§6.4.35 Nonzero Tate twists of the completed residue field](06-stepanovs-method-and-multiplicity.md#nonzero-tate-twist-vanishing) bounds the normalized trace, uses Ax–Sen–Tate closure for two successive approximations, and passes to the given finite extension by a coset product.
+- [§6.4.36 How bounded orbits approximate the fixed field](06-stepanovs-method-and-multiplicity.md#ax-nearby-fixed-points) reduces the size of algebraic orbits using Hasse derivatives and uses the uniform bound to obtain the closure input.
 
 [Chapter 6, P7](./06-stepanovs-method-and-multiplicity.md) · [Proof map](../notes/proof-map.md#chapter-6-period-comparison)

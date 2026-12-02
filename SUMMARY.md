@@ -31,9 +31,10 @@
 <!-- Chapter 5 includes §5.3.1.30, How codifferents multiply in a tower (#53130-how-codifferents-multiply-in-a-tower). -->
 <!-- Chapter 5 includes §5.3.1.31, How the different detects ramification and residue separability (#53131-how-the-different-detects-ramification-and-residue-separability). -->
 - [6. Stepanov's method and multiplicity over the integers](chapters/06-stepanovs-method-and-multiplicity.md)
-  - [Local period comparison, crystalline matrices, norms, fixed field and Tate twists (§§6.4.24–35)](chapters/06-period-comparison-reading-guide.md)
+  - [Local period comparison, crystalline matrices, norms, fixed field, Tate twists and Ax approximation (§§6.4.24–36)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.25.1 (#determinant-norm-units) and §6.4.25.2 (#norm-selection-equivariance). -->
 <!-- Chapter 6 includes §6.4.35, the nonzero Tate twist argument (#nonzero-tate-twist-vanishing), linked from the local period comparison reading guide. -->
+<!-- Chapter 6 includes §6.4.36 on Ax approximation (#ax-nearby-fixed-points), linked from the local period comparison reading guide. -->
 <!-- Chapter 7 includes §7.4.3.21 (#74321-why-mirabolic-derivatives-have-finite-length) and §7.4.3.22 (#74322-smooth-actions-on-twisted-jacquet-quotients). -->
 <!-- Chapter 7 includes §7.4.3.23 (#74323-from-an-integral-lattice-basis-to-ordered-iwasawa-decomposition), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.24 (#74324-jacquets-lemma-and-admissibility-at-congruence-level) on Jacquet fixed-class lifting and admissibility, linked from the normalized-induction reading guide. -->

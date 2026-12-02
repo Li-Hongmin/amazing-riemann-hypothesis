@@ -3063,6 +3063,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **John Tate, Shankar Sen and James Ax** supply the classical antecedents for the trace and closure arguments. **Olivier Brinon and Brian Conrad** give the modern statements and Tate–Sen formalism. [Original sources](sources/SOURCES.md#nonzero-tate-twist-source)
 - **Hongmin Li with Codex** read the production bodies and wrote the conditional proof, two finite cyclotomic calculations and hypothesis tests, and the connection to the two signed residue arguments. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#nonzero-tate-twist-vanishing)
 
+### Chapter 6 §6.4.36 Ax approximation and the completed fixed field
+
+- **Levent Alpöge with Claude** supply the binary orbit induction, the nearby-root bound, the constant $16$ and the passage to the completion. **Mathlib contributors** supply the norm, derivative, binomial factorization, splitting and infinite Galois interfaces. [Pinned declarations](sources/SOURCES.md#ax-nearby-fixed-points-source)
+- **James Ax** supplies the classical derivative argument and fixed-field theorem. **Olivier Brinon and Brian Conrad** give the closed-subgroup formulation. [Original versions and pages](sources/SOURCES.md#ax-nearby-fixed-points-source)
+- **Hongmin Li with Codex** read the production bodies and wrote the textbook proof, the two finite orbit calculations, the premise tests and the connections to the two closure consumers. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#ax-nearby-fixed-points)
+
 ### Chapter 11 11.4.9.8 weighted deformation relations
 
 - **Levent Alpöge with Claude.** A2 supplies the fixed framed functor, the weighted relative presentation, and the obstruction and kernel-detection proof. [Declaration ledger](sources/SOURCES.md#chapter-11-weighted-deformation-relations-and-obstructions)

@@ -50,6 +50,8 @@ The crystalline period module follows the fixed-ratio and stable-line inputs to 
 
 The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core) · [The integral crystalline logarithm (§6.4.33)](#integral-crystalline-logarithm)
 
+The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points)
+
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)
 
 The local period comparison uses three steps. [Potentially semistable rank (§6.4.24)](#dpst-unramified-rank-bound) · [Full-rank comparison (§6.4.25)](#period-ring-full-rank-surjectivity) · [Crystalline period matrices (§6.4.25.3)](#crystalline-period-matrix-and-frobenius) · [Fixed coordinates (§6.4.26)](#semilinear-coordinate-descent) · [Restriction datum (§6.4.27)](#potentially-crystalline-restriction) · [Crystallinity up a finite extension (§6.4.28)](#crystalline-up-and-unramified-action) · [Crystalline to semistable (§6.4.29)](#crystalline-to-semistable) · [Crystalline ratio descent (§6.4.30)](#crystalline-ratio-descent)
@@ -4199,7 +4201,7 @@ Two arithmetic inputs concern the action on $F$.
 - **Weight zero (Ax–Sen–Tate).** For every $a\in F$ with $\tau_g(a)=a$ for all $g\in G_K$, there exists $k\in K$ whose image in $F$ equals $a$. This is the direction supplied by `cLTate_invariants_finiteExtension_mem`. The other inclusion follows from the action on $\Omega$.
 - **Nonzero Tate twists.** For every $i\in\mathbb Z$ with $i\ne0$ and every $a\in F$, if $\tau_g(a)\bar c_g^{\,i}=a$ for all $g\in G_K$, then $a=0$. This is `eq_zero_of_tateTwist_invariant_finiteExtension` for the same $C,K$. The convention is that $F(i)$ has action $a\mapsto\tau_g(a)\bar c_g^{\,i}$.
 
-The two residue statements are arithmetic inputs to the fixed-field argument. [§6.4.35](#nonzero-tate-twist-vanishing) proves the nonzero-weight statement under the Ax–Sen–Tate closure input. The classical statements appear in Brinon–Conrad, Proposition 2.1.2 and Theorem 2.2.7. [Precise versions and pages](../sources/SOURCES.md#bdr-fixed-field-source)
+The two residue statements are arithmetic inputs to the fixed-field argument. [§6.4.35](#nonzero-tate-twist-vanishing) proves the nonzero-weight statement using the closure input established in [§6.4.36](#ax-nearby-fixed-points). The classical statements appear in Brinon–Conrad, Proposition 2.1.2 and Theorem 2.2.7. [Precise versions and pages](../sources/SOURCES.md#bdr-fixed-field-source)
 
 #### Lemma 1. The period generates the same ideal and has cyclotomic weight
 
@@ -4295,7 +4297,7 @@ Fix the same prime $\ell$, finite intermediate field $K\subset\Omega=\overline{\
 
 Write $z_n=C.\zeta(n)$ and $E_n=\mathbb Q_\ell(z_n)$. The core gives $z_0=1$, $z_1\ne1$ and $z_{n+1}^\ell=z_n$. For $n>0$, the $\ell^n$-th and $\ell^{n-1}$-st powers of $z_n$ are $1$ and $z_1$, so $z_n$ is primitive of order $\ell^n$. The identity $z_{n+m}^{\ell^m}=z_n$ makes $E_\infty=\bigcup_n E_n$ an increasing union. Let $H$ fix $E_\infty$ pointwise. The character describes the action on $z_n$ by reduction modulo $\ell^n$. For $h\in H$, primitivity gives $\chi(h)\equiv1\pmod{\ell^n}$ for every $n$, hence $\chi(h)=1$.
 
-The Ax–Sen–Tate closure input applies in the same model. For a subgroup $J\subseteq G$, any $x\in F$ fixed by $J$ lies in the closure in $F$ of the image of $\Omega^J$. We use it for $J=H$, with $\Omega^H=E_\infty$ by algebraic Galois correspondence. This gives approximants within the cyclotomic tower. The subsequent estimate needs precisely this choice of algebraic approximants. The closure proof and its nearby-fixed-point estimate remain named inputs. [Closure declaration and reading boundary](../sources/SOURCES.md#nonzero-tate-twist-source)
+The Ax–Sen–Tate closure input applies in the same model. For a subgroup $J\subseteq G$, any $x\in F$ fixed by $J$ lies in the closure in $F$ of the image of $\Omega^J$. We use it for $J=H$, with $\Omega^H=E_\infty$ by algebraic Galois correspondence. This gives approximants within the cyclotomic tower. The subsequent estimate needs precisely this choice of algebraic approximants. [§6.4.36](#ax-nearby-fixed-points) supplies this closure theorem and its nearby-fixed-point estimate. [Closure declaration](../sources/SOURCES.md#ax-nearby-fixed-points-source)
 
 #### Lemma 1. Uniform bound for the relative average
 
@@ -4359,7 +4361,97 @@ This is the full-group fixed equation in twist $id$, and $id\ne0$. Lemma 3 makes
 
 **The two actual arguments.** In §6.4.34 the residue $\bar c_g=\theta(c_g)$ is exactly the image of $\chi_C(g)$ in this $F$. The source uses the equality `hθc` and passes the element $\langle g,h_g\rangle$ for $g\in G_K$ to adapt the forwarded theorem to the subgroup type. At positive order $r$, `eigen_eq` passes the residue satisfying $\tau_g(x)=\bar c_g^{\,r}x$ with exponent $-r$. At positive order $r$, `inv_ker_eq_zero` passes the residue satisfying $\tau_g(x)\bar c_g^{\,r}=x$ with exponent $+r$. This supplies their shared `tate` argument. See [§6.4.31](#bdr-field-production) for fieldhood, [§6.4.32](#fitted-local-period-core) for the fitted core, [§6.4.33](#integral-crystalline-logarithm) for the logarithm, and [§6.4.34](#bdr-fixed-field) for the two inductions and the outer `PD.invdR` assembly. [Exact calls](../sources/SOURCES.md#nonzero-tate-twist-source)
 
-**Classical result and reading scope.** Tate bounds normalized traces and states the classical twisted vanishing under the indicated cyclotomic tower hypotheses. Brinon–Conrad state both invariant-space results in Theorem 2.2.7 and give their Tate–Sen formalism in §14. The archive route here uses the cyclotomic coefficient estimate, the Ax–Sen–Tate closure input and the finite coset product. The production and forwarding bodies have local author-level source reading. The proof of the closure input, independent review, compiled `Main` reachability and Lean kernel replay remain open for this account. [Precise sources](../sources/SOURCES.md#nonzero-tate-twist-source)
+**Classical result and reading scope.** Tate bounds normalized traces and states the classical twisted vanishing under the indicated cyclotomic tower hypotheses. Brinon–Conrad state both invariant-space results in Theorem 2.2.7 and give their Tate–Sen formalism in §14. The archive route here uses the cyclotomic coefficient estimate, the Ax–Sen–Tate closure input and the finite coset product. The production and forwarding bodies have local author-level source reading. The closure proof is given in [§6.4.36](#ax-nearby-fixed-points). Independent review, compiled `Main` reachability and Lean kernel replay remain open for this account. [Precise sources](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+<a id="ax-nearby-fixed-points"></a>
+
+### 6.4.36 How bounded orbits approximate the fixed field
+
+A fixed element of $\mathbb C_p$ can be approximated by elements of $\overline{\mathbb Q}_p$. These approximants may move under Galois, but their entire orbit moves by at most a uniform multiple of the approximation error. To approximate by *fixed* algebraic elements, we need to replace each small orbit by a fixed point at a controlled distance. Averaging can cost the inverse norm of the orbit size. A2 instead takes a Taylor coefficient of the orbit polynomial, finds a root of that lower-degree polynomial, and repeats with the same subgroup. [Ax production and completion descent](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+#### Two finite orbits
+
+Use the $p$-adic norm with $|p|=p^{-1}$, write $\Omega=\overline{\mathbb Q}_p$, and let $G=\operatorname{Gal}(\Omega/\mathbb Q_p)$. Both examples use the full subgroup $H=G$, so the algebraic fixed field is $\mathbb Q_p$.
+
+**At $p=2$.** Put $x=\sqrt{2}$. The polynomial $X^2-2$ is Eisenstein and splits over the quadratic field $\mathbb Q_2(x)$. The two restrictions of $G$ send $x$ to $x$ and $-x$. Thus $|x|=2^{-1/2}$ and the maximum displacement is $r=|2x|=2^{-3/2}$. The orbit polynomial is $f(X)=X^2-2$. The coefficient of $U$ in $f(X+U)$ is $P(X)=2X$. Its only root is $b=0$, already fixed. At the chosen center, $|P(x)|=r=|2|\,|x-b|$, so the first step has distance $2r$. For any $y\in\mathbb Q_2^\times$, $|y|$ is an integral power of $2$ and hence differs from $|x|$. The ultrametric equality for unequal norms gives $|x-y|=\max(|x|,|y|)\ge |x|$. The point $0$ attains the minimum.
+
+**At $p=3$.** Put $x=\sqrt[3]{3}$ and let $\zeta$ be a primitive cube root of unity in $\Omega$. The polynomial $X^3-3$ is Eisenstein, and its splitting field is $\mathbb Q_3(x,\zeta)$. The element $u=\zeta-1$ satisfies $u^2+3u+3=0$, an Eisenstein equation of degree two. Hence $\zeta\notin\mathbb Q_3(x)$ by the tower degree formula and the splitting field has degree six. The orbit of $x$ consists of $x,\zeta x,\zeta^2 x$, since each conjugate embedding extends to $\Omega$. Now $|x|=3^{-1/3}$ and $(\zeta-1)^2=-3\zeta$ gives $|\zeta-1|=3^{-1/2}$. Also $\zeta+1=-\zeta^2$ has norm one, so $|\zeta^2-1|=3^{-1/2}$. Both nonidentity displacements of $x$ have norm $r=3^{-5/6}$.
+
+Here the coefficient of $U$ in $f(X+U)$ for $f(X)=X^3-3$ is $P(X)=3X^2$. The degree drops to two, and the root set is the singleton $\{0\}$ even though the root has multiplicity two. In real norms,
+$$
+|P(x)|=3^{-5/3}=r^2=|3|\,|x-0|^2 .
+$$
+The fixed point is at distance $3^{-1/3}=\sqrt{3}\,r$. Every nonzero $y\in\mathbb Q_3$ has norm different from $3^{-1/3}$, so again $0$ attains the minimum. The binary step with degree cap $4$ budgets $2r$, which covers this distance. [Worked examples and proof locations](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+#### The algebraic approximation theorem
+
+For an arbitrary subgroup $H\le G$, define
+$$
+\Omega^H=\{y\in\Omega : g(y)=y\text{ for every }g\in H\}.
+$$
+Write $D^{[q]}f(X)$ for the coefficient of $U^q$ in $f(X+U)$. This Hasse derivative is defined by the coefficients of $f$ and sends $X^j$ to $\binom{j}{q}X^{j-q}$ for $j\ge q$, and to zero for $j<q$.
+
+**Theorem (Ax approximation in A2) [Lean, read].** For every prime $p$, every subgroup $H\le G$, every $x\in\Omega$ and every $r\in\mathbb R$, if $|g(x)-x|\le r$ for every $g\in H$, there is one $y\in\Omega^H$ such that $|x-y|\le 16r$. The identity gives $r\ge0$, and the same choice of constant $16$ works for every prime and every subgroup. A2 states existence of a positive constant for each prime and supplies $16$ as the witness. [A2 theorem and its forwarding declaration](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+**Three estimates.** Let $T$ be a finite set in $\Omega$ of size $n$, contained in the closed ball of radius $r\ge0$ about $x$. Put $f_T(X)=\prod_{z\in T}(X-z)$.
+
+1. For $0\le q\le n$, expanding $f_T(x+U)=\prod_{z\in T}(U+(x-z))$ expresses $D^{[q]}f_T(x)$ as the sum over all subsets of $T$ of size $n-q$ of the product of their $x-z$ factors. Every product has norm at most $r^{n-q}$. The ultrametric inequality gives $|D^{[q]}f_T(x)|\le r^{n-q}$. An empty product is $1$.
+2. If $P$ has degree $d>0$ and leading coefficient $a$, choose a root $b$ minimizing $|b-x|$. In the splitting factorization each of the $d$ distances, counted with multiplicity, is at least $|b-x|$. Hence $|a|\,|b-x|^d\le |P(x)|$. This is A2's direct root supply and uses algebraic closedness and the multiplicative norm.
+3. If $n>0$ and $0\le q\le n$, then $n|\binom nq|\ge1$. To see the integer estimate underneath A2's Mathlib call, count multiples of each $p^j$ in factorials. With $v_p(p)=1$ this gives
+$$
+v_p\left(\binom nq\right)=\sum_{j\ge1}
+\left(\left\lfloor\frac n{p^j}\right\rfloor
+-\left\lfloor\frac q{p^j}\right\rfloor
+-\left\lfloor\frac{n-q}{p^j}\right\rfloor\right).
+$$
+Each summand is $0$ or $1$ by the floor addition rule and is zero for $p^j>n$. Thus $p^{v_p(\binom nq)}\le n$. The norm of $\binom nq$ in $\Omega$ is its $\mathbb Q_p$ norm, giving the estimate. [A2 estimates and pinned library inputs](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+**Proof by binary size bounds.** Set
+$$
+C_k=2^{4-(2k+4)/2^k},\qquad L_k=2^{(k+1)/2^k}\qquad(k\ge0).
+$$
+Then $C_0=1$, $C_{k+1}=C_kL_k$, and $L_k^{2^k}=2^{k+1}$. The difference of the two successive exponents of $C_k$ is $(k+1)/2^k$. Thus the losses multiply to $C_k=\prod_{j=0}^{k-1}L_j$, with $1\le C_k\le16$ since each $L_j\ge1$ and the exponent of $C_k$ is at most $4$.
+
+Fix $H$ throughout. At level $k$ suppose a finite set $S$ of size at most $2^k$ contains the $H$-orbit of $x$ and every displacement is at most $r$. We prove that some $y\in\Omega^H$ satisfies $|x-y|\le C_k r$. At level $0$, the orbit contains $x$ by the identity and has at most one element. Take $y=x$.
+
+For the passage from $k$ to $k+1$, first filter $S$ to the actual orbit $T$. Every $g\in H$ permutes $T$, since left multiplication by $g$ on $H$ is bijective. If $|T|\le2^k$, apply level $k$ with the same $x,r,T$ and use $C_k\le C_{k+1}$. Otherwise let $n=|T|$, $d=2^k$ and $q=n-d$, so $d<n\le2d$. The coefficients of $f_T$ are fixed by $H$ because $H$ permutes its linear factors. The same holds for $P=D^{[q]}f_T$, since its coefficients are obtained by multiplying coefficients of $f_T$ by integers. Its leading coefficient is $\binom nq\ne0$ and its degree is $d$.
+
+The three estimates give a root $b$ of $P$ with
+$$
+|b-x|^d\le n\,|P(x)|\le n r^d\le 2^{k+1}r^d=(L_k r)^d .
+$$
+Thus $|b-x|\le L_k r$. All translates $g(b)$ are roots of $P$, since $P$ has fixed coefficients. The set of distinct roots of $P$ has size at most $d$, including when some roots repeat. For each $g\in H$ the decomposition $g(b)-b=g(b-x)+(g(x)-x)+(x-b)$ gives
+$$
+|g(b)-b|\le\max(|b-x|,r)\le L_k r ,
+$$
+using the isometry of $g$ on $\Omega$. Apply level $k$ to $b$ with the distinct root set of $P$ and radius $L_k r$. It yields one $y$ fixed by every element of the original $H$ and with $|b-y|\le C_k L_k r$. The ultrametric inequality then gives $|x-y|\le C_{k+1}r$, because $|x-b|\le L_k r$ and $C_k\ge1$.
+
+For the initial finite set, take the distinct roots in $\Omega$ of the minimal polynomial of $x$ over $\mathbb Q_p$. Every $g\in G$ fixes its coefficients, so it contains the orbit. A2 takes $k$ equal to the size of this set, using $k\le2^k$. The uniform bound $C_k\le16$ finishes the proof. The argument also covers $r=0$, when every translate equals $x$. [A2 binary induction and final witness](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+#### From algebraic approximation to the completed fixed field
+
+Put $F=\mathbb C_p$, write $\iota:\Omega\to F$ for the dense isometric embedding and $\tau_g$ for the extended isometric action. These maps satisfy $\tau_g(\iota(a))=\iota(g(a))$.
+
+**Completion theorem.** For every subgroup $H\le G$ and every $u\in F$ fixed by all $\tau_g$ with $g\in H$, for every $\varepsilon>0$ there exists $y\in\Omega^H$ with $|u-\iota(y)|<\varepsilon$. Hence $F^H=\overline{\iota(\Omega^H)}$ for every subgroup. For $H$ closed in the Krull topology one can identify $H$ with $\operatorname{Gal}(\Omega/E)$ for $E=\Omega^H$ and write $F^H=\widehat E$ inside $F$. The forward inclusion is A2's `ax_sen_tate` [Lean, read]. The reverse inclusion follows from closedness of the fixed loci [Expository]. [Completion and Galois correspondence sources](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+**Proof.** A2 uses ordinary triangle inequalities in the completion. With $c=16$, take $\delta=\varepsilon/(2c+2)$ and choose $a\in\Omega$ with $|u-\iota(a)|<\delta$. For every $g\in H$, fixedness of $u$ and the isometry give
+$$
+|g(a)-a|=|\iota(g(a))-\iota(a)|
+=|(u-\iota(a))-\tau_g(u-\iota(a))|\le2|u-\iota(a)|<2\delta .
+$$
+Use the algebraic theorem with radius $2\delta$. Its $y$ is fixed by $H$, and $|u-\iota(y)|<\delta+2c\delta<\varepsilon$. Conversely, each map $u\mapsto\tau_g(u)-u$ is continuous in $u$, so its zero set is closed. The intersection over $H$ contains $\iota(\Omega^H)$ and therefore its closure. This closure is a complete field containing the embedded fixed field densely, which identifies it with its completion. [A2 completion argument](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+#### Remarks and the two closure consumers
+
+**Testing the radius and the loss.** Keep $\Omega$, its norm and the genuine absolute action in the $2$-adic example. If the displacement premise is deleted, taking $r=0$ demands $y=\sqrt{2}$ even though the nontrivial quadratic restriction moves it. With the displacement premise restored and $r=2^{-3/2}$, replacing $16$ by $1$ still fails, since every fixed point is at distance at least $2r$. The two examples measure losses in specific orbits. The theorem uses the uniform bound obtained from the binary proof.
+
+**Where Krull closedness enters.** Each algebraic stabilizer is open and closed in $G$, since it contains the open subgroup fixing a finite normal extension containing the point. Consequently $\Omega^H=\Omega^{\overline H}$, where $\overline H$ denotes the Krull closure in $G$. Infinite Galois correspondence recovers $\overline H$ as $\operatorname{Gal}(\Omega/\Omega^H)$. For an explicit test, take the unramified quotient $G\to\operatorname{Gal}(\mathbb Q_p^{\mathrm{nr}}/\mathbb Q_p)=\widehat{\mathbb Z}$. The residue Frobenius generates each finite cyclic layer, so the image of $\mathbb Z$ is dense in this inverse limit and proper, since the limit maps onto the uncountable $\mathbb Z_p$. The inverse image $H$ of $\mathbb Z$ is dense by openness of the quotient map, and proper by surjectivity. Here $\Omega^H=\mathbb Q_p$ and $F^H=\mathbb Q_p$. Dropping closedness breaks $H=\operatorname{Gal}(\Omega/\Omega^H)$, while the completed fixed-field equality still holds. [Closed-subgroup formulation and background](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+**The cyclotomic call in §6.4.35.** For the given core $C$, let $E_\infty$ be the union of its cyclotomic layers and $H_\infty$ its pointwise fixing subgroup. It is closed as an intersection of algebraic stabilizers. The character is trivial on $H_\infty$, so a vector satisfying the full-group twisted fixed equation is ordinarily fixed there. `TateTwist.full` invokes `GlobalTheory.MemLoc.ax_sen_tate` with exactly this subgroup. The algebraic identity $\Omega^{H_\infty}=E_\infty$ turns the closure witness into the algebraic approximant in the tower required by the two approximation steps. [Nonzero-twist consumer](#nonzero-tate-twist-vanishing) · [Exact call and algebraic input](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+**The weight-zero call in §6.4.34.** For the given finite intermediate field $K$, use $H=G_K$. `invariants_finExt` invokes `GlobalTheory.T.ax_sen_tate_complex_padic_fixed_closure` and uses $\Omega^{G_K}=K$. The $p$-adic base is complete and $K$ is finite-dimensional, so the isometric image of $K$ is complete and closed in $F$. Thus the closure witness gives an actual scalar of the same $K$. This supplies `cLTate_invariants_finiteExtension_mem` for the fixed residue; the existing two signed uses of twists and the filtration argument are in §§6.4.34–35. [Fixed-field consumer](#bdr-fixed-field) · [Exact call and completeness input](../sources/SOURCES.md#ax-nearby-fixed-points-source)
+
+**Classical antecedent and reading scope.** Ax's original paper obtains the fixed field by finding zeros of derivatives in controlled disks and using induction and completion. A2 uses the binary loss bound given here. The pinned source map records the direct root proof, the algebraic and completion bodies, and the library interfaces for the norm and Galois correspondence. Full dependency replay, compiled `Main` reachability and independent review remain [Open]. [Original pages and exact declarations](../sources/SOURCES.md#ax-nearby-fixed-points-source)
 
 ---
 
