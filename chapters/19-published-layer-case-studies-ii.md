@@ -4273,26 +4273,26 @@ parameter requires a strict inequality involving the two ranks.
 
 **Example 1 (large range).** Write $n=\operatorname{rank}A$,
 $m=\operatorname{rank}B$, and $r=w(B)$ for the rational Witt index.
-For the rank and Witt calculations, work over $mathbb Q(i)$ with
+For the rank and Witt calculations, work over $\mathbb Q(i)$ with
 complex conjugation. Let $A$ have Gram matrix $I_2$, and take
-$B$ with Gram matrix $Hoplus Hoplus [1]$, where
+$B$ with Gram matrix $H\oplus H\oplus [1]$, where
 $H=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The first basis vector
 of each plane gives a two-dimensional totally isotropic subspace.
 For every totally isotropic subspace $W$ of a nondegenerate
-five-dimensional space, $Wsubseteq W^perp$ implies
-$2dim Wle5$. Thus $(n,m,r)=(2,5,2)$. The theta margin is
+five-dimensional space, $W\subseteq W^\perp$ implies
+$2\dim W\le 5$. Thus $(n,m,r)=(2,5,2)$. The theta margin is
 $m-n-r=5-2-2=1$. Also $m-2n=1$, so $s_0=(5-2)/2=3/2$ lies
 $1/2$ to the right of $n/2=1$. The Weil branch evaluates there by
 absolute summation. [Expository]
 
-**Example 2 (small range).** Take Gram matrices $I_3$ and $Hoplus I_3$.
-The first basis vector of $H$ is isotropic. Over $mathbb C$, the vectors
+**Example 2 (small range).** Take Gram matrices $I_3$ and $H\oplus I_3$.
+The first basis vector of $H$ is isotropic. Over $\mathbb C$, the vectors
 $(1,1)$ and $(1,-1)$ diagonalize $H$ with Gram entries $2$ and $-2$.
 Together with the three positive lines this gives signature $(4,1)$.
 Projection to the single negative coordinate is injective on any
 totally isotropic subspace, since its kernel is positive definite.
 Scalar extension preserves dimension, so $r=1$ already over
-$mathbb Q(i)$. Here $m-n-r=5-3-1=1$, but $m-2n=-1$.
+$\mathbb Q(i)$. Here $m-n-r=5-3-1=1$, but $m-2n=-1$.
 Thus $s_0=1$ lies $1/2$ to the left of $n/2=3/2$.
 The theta condition still holds. Ichino's input gives the value
 at $s_0$. The Eisenstein summation argument applies to the
