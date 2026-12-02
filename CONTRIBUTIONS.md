@@ -2640,6 +2640,13 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Andrew V. Sutherland and Wee Teck Gan, Benedict H. Gross and Dipendra Prasad.** Their cited notes and paper give the classical prime-ideal background and the Bessel flag context, respectively. [Lecture 5](https://math.mit.edu/classes/18.785/2019fa/LectureNotes5.pdf) · [GGP](https://www.numdam.org/item/AST_2012__346__1_0.pdf)
 - **Hongmin Li with Codex assistance.** Wrote the conditional theorem, worked out the Gaussian and Eisenstein residue calculations and premise tests, and traced the same integral witness into the two identity calls. [§9.4.43](chapters/09-heights-slopes-and-near-orthogonality.md#9443-how-two-residue-characteristics-force-a-root-of-unity-to-be-one)
 
+### Chapter 9 the integral unitriangular flag lift (§9.4.44)
+
+- **Levent Alpöge with Claude.** The pinned A2 archive gives the integral adjoint correction, unitary lattice lift and the two final same-flag identity applications. [Source ledger](sources/SOURCES.md#chapter-9-the-integral-unitriangular-flag-lift)
+- **Mathlib contributors and community verifiers.** Mathlib supplies linear extensions, linear equivalences, geometric sums and submodule operations. The A2 record gives the scope of earlier community checks. [Fixed Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) · [A2 record](sources/SOURCES.md#a2)
+- **Wee Teck Gan, Benedict H. Gross and Dipendra Prasad.** Their original paper supplies the Bessel flag context and terminal pairing. [Original paper](https://www.numdam.org/item/AST_2012__346__1_0.pdf)
+- **Hongmin Li with Codex assistance.** Reconstructed the conditional proof, traced both identity witnesses and supplied explicit hyperbolic calculations and premise comparisons. [§9.4.44](chapters/09-heights-slopes-and-near-orthogonality.md#9444-lifting-a-unitriangular-flag-change-in-the-same-hermitian-lattice)
+
 ### Chapter 15 finite local extension norms and Haar
 
 Classical inputs are the complete DVR extension and norm comparison in Andrew V. Sutherland’s Lecture 10, and the residue-normalized Haar convention described by J. S. Milne. The A2 archive supplies the order proof, residue cardinality, Haar scaling and quadratic wrappers with their Whittaker uses. Mathlib supplies the determinant norm and ideal theory. The book connects these proofs to the existing half-density comparison and extends the original quadratic examples with volume and wrong-exponent calculations. [Subsection](chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus) · [Declaration ledger](sources/SOURCES.md#chapter-15-finite-local-extension-norms-and-haar)
