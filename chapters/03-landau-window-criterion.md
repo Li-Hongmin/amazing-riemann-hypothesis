@@ -30,7 +30,7 @@ remarks, Masullo's counterpart, and the Lean concordance.
 
 ---
 
-**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator.
+**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator. [§3.7.3 How a ramified shell integral becomes a finite Gauss sum](#ramified-gauss-sums) evaluates the ramified local epsilon factor on the unit quotient at the multiplicative conductor.
 
 ## 3.1 Motivation
 
@@ -3933,3 +3933,164 @@ which is integral on the support. This is `rW_fix_small`. The concluding case sp
 #### Remarks on supplies and attribution
 
 The general proof follows Alpöge with Claude's A2 declarations. The worked tables, the coordinate residue calculations and the failure controls are the book's exposition. Mathlib provides the foundational algebra, complex powers and integration interfaces. The supplied unramified norm character is recorded in Chapter 15. The trace conductor and self-dual mass come from §3.7.1. The norm integral uses additive shell averaging. A2's separate ramified epsilon and finite-quotient Gauss sum calculation and its local zeta functional equation are named at their interfaces in the source register. For comparison, Poonen's Spring 2015 notes give the conductor convention and self-dual normalization on printed pp. 15–16 and the normalized Tate functional equation on printed pp. 19–20. The status here is local reading of the cited production bodies, with independent review, kernel replay and compiled dependency reachability [Open]. [Poonen, Tate's thesis](https://math.mit.edu/~poonen/786/notes.pdf) · [Declaration register](../sources/SOURCES.md#chapter-3-unramified-quadratic-norm-gauss)
+
+<a id="ramified-gauss-sums"></a>
+
+### 3.7.3 How a ramified shell integral becomes a finite Gauss sum
+
+#### Motivation
+
+A ramified local epsilon factor is a Fourier integral over a single valuation shell. To evaluate it exactly, we need to find the cells on which both characters in the integrand are constant. The multiplicative conductor fixes a quotient of the units. The additive conductor fixes the shell on which the additive phase descends to that same quotient. The calculation then reduces to counting each cell with its correct measure. [Fixed A2 declarations](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+#### An example to keep in mind
+
+On $\mathbb Q_3$, take the additive character sending $a/3$ to $\exp(2\pi i a/3)$ and trivial on $\mathbb Z_3$. Take the quadratic character that distinguishes the two nonzero residues modulo $3$. The shell of valuation $-1$ has two cells, represented by $1/3$ and $2/3$. Their signed phases are $\exp(2\pi i/3)$ and $-\exp(4\pi i/3)$. Each cell is an additive translate of $\mathbb Z_3$. This is the simplest case of an exact sum over the unit quotient.
+
+#### Conductors, shells and measures
+
+Let $K$ be a non-Archimedean local field, equipped with its Borel measurable structure, with integers $\mathcal O$, maximal ideal $\mathfrak p$, residue cardinal $q>1$, and uniformizer $\pi$ of order $1$. Write $v$ for the integer valuation and $|x|=q^{-v(x)}$ for $x\ne0$. Let $B_j=\pi^j\mathcal O$ for $j\in\mathbb Z$, including $0$ in every ball. Put
+$$
+U_0=\mathcal O^\times,\qquad U_j=1+B_j\quad(j\ge1).
+$$
+A2 represents $K^\times$ by the field's type of units. Its `unitFiltrationUnits K j` is $U_j$ as a subgroup of this type. In particular, the condition $w-1\in B_j$ describes $U_j$ for $j\ge1$. At level zero the condition is $v(w)=0$. [A2, `PadicLogHom.lean:177–182`, `LocalZetaShell.lean:56–58`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+Let $\chi:K^\times\to\mathbb C^\times$ be a continuous multiplicative character, assumed ramified, so $\chi|_{U_0}$ is nontrivial. Let $\psi:K\to\mathbb T$ be a continuous nontrivial additive character, written multiplicatively in its values. Define
+$$
+ c=\min\{j\ge0:\chi|_{U_j}=1\},\qquad
+ n=\min\{j\in\mathbb Z:\psi|_{B_j}=1\},\qquad
+ m=n-c.
+$$
+The exponents are `quasiCharConductor χ` and `addCharConductor ψ`. Continuity puts the image of some $U_j$ inside a neighborhood of $1$ in $\mathbb C^\times$ containing no nontrivial subgroup. Thus the set defining $c$ is nonempty, and its minimum satisfies $U_c\subseteq\ker\chi$. Ramification gives $c\ge1$. For $n$ use the least trivial ball convention of §3.7.1. The signed difference $m$ is an integer. We write $S_j=B_j\setminus B_{j+1}=\pi^jU_0$, viewed in $K$ for additive integration and in $K^\times$ for multiplicative integration, where A2 calls it `ordShell K j`. The equality uses $v(\pi^j)=j$, including for negative $j$. [A2, `LocalZetaChar.lean:47–101`, `LocalFourierChar.lean:67–111`, `LocalZetaShell.lean:23–38,56–78`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+Write $dx_0$ for `haarIntegers K`, of mass $1$ on $\mathcal O$ and $q^{-j}$ on $B_j$. The measure `selfDualMeasure ψ` is $dx_\psi=q^{n/2}dx_0$. The measure `multHaar K` is
+$$
+ d^\times x=C|x|^{-1}dx_0\quad(x\ne0),\qquad C=(1-q^{-1})^{-1}.
+$$
+Here $C$ denotes the real value of `multHaarConst K`, finite and strictly positive. This normalization gives $d^\times x$ mass $1$ on $U_0$, since $|x|=1$ there and $dx_0(U_0)=1-q^{-1}$. All complex powers of $q$ mean $q^z=\exp(z\log q)$ with $\log q$ real. [A2, `LocalFourier.lean:17–37,135–153,278–312`, `LocalFourierHaar.lean:384–390`, `LocalZetaEpsilon.lean:16–42`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+#### Lemma 1. A unit integral is a sum over its cosets
+
+For $j\ge0$, put $T_j=U_0/U_j$. If $H:K^\times\to\mathbb C$ satisfies $H(uw)=H(u)$ for all $u\in U_0$ and $w\in U_j$, then for any representatives $r_t\in U_0$ of $t\in T_j$,
+$$
+ \int_{U_0} H(u)\,d^\times u
+   =\operatorname{vol}_{d^\times}(U_j)\sum_{t\in T_j} H(r_t).
+$$
+For $j\ge1$, the common mass is $Cq^{-j}$. [A2, `LocalZetaGauss.lean:17–141`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+*Proof.* In A2, `unitsModFiltration K j` takes the quotient inside $U_0$, using the subgroup of $U_0$ induced by $U_j\subseteq U_0$. The group $U_0$ is compact and $U_j$ is open, so the open cosets cover $U_0$ and a finite subcover exhausts all the cosets. The resulting finite type supplies the sum. At positive depth, reduction also identifies $T_j$ with $(\mathcal O/B_j)^\times$. A residue class is a unit exactly when its lift in $\mathcal O$ is a unit, and the kernel of reduction is $1+B_j$.
+
+The map `unitsModRep` chooses $r_t$ via `Quotient.out`. Its coset `unitsModCoset t` consists of the $u$ with $r_t^{-1}u\in U_j$. Each $u\in U_0$ belongs to the coset of its own quotient class. Every coset lies in $U_0$ because $r_t$ and $U_j$ lie in $U_0$. If $u$ belongs to two cosets, then
+$$
+ (r_t^{-1}u)(r_{t'}^{-1}u)^{-1}=r_t^{-1}r_{t'}\in U_j,
+$$
+so $t=t'$. On this finite measurable partition the integrand equals $H(r_t)$ on each piece. Equivalently, the indicator of $U_0$ times $H$ is a finite sum of coset indicators times constants. Each coset has the same mass as $U_j$ by left invariance, and that mass is at most $1$. Each constant times its coset indicator is therefore integrable. Integration and factoring out the common mass give the identity.
+
+For $j\ge1$, $1+B_j$ consists entirely of order-zero elements. There the density of $d^\times u$ relative to $dx_0$ is $C$. Additive translation by $1$ gives $\operatorname{vol}_{d^\times}(U_j)=C\,dx_0(B_j)=Cq^{-j}$. The A2 body gets this same mass by evaluating the local zeta integral of the indicator of $1+B_j$ with the trivial multiplicative character at $s=0$. [A2, `LocalZetaGauss.lean:119–141`, `LocalZetaEpsilon.lean:293–317`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+#### Lemma 2. Both factors descend at the conductor depth
+
+For $u\in U_0$ define
+$$
+ H_m(u)=\chi(\pi^m u)^{-1}\psi(\pi^m u).
+$$
+The value is constant on $uU_c$. In particular the finite sum
+$$
+ G(\chi,\psi)=\sum_{t\in T_c}\chi(\pi^m r_t)^{-1}\psi(\pi^m r_t)
+$$
+is independent of the representatives and is `gaussSum χ ψ` in A2. [A2, `LocalZetaGauss.lean:151–179`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+*Proof.* If $w\in U_c$, then $\chi(w)=1$, so $\chi(\pi^m uw)=\chi(\pi^m u)$. For the second factor,
+$$
+ \pi^m uw-\pi^m u=\pi^m u(w-1)\in B_{m+c}=B_n,
+$$
+because $v(\pi^m u)=m$ and $w-1\in B_c$. Thus additivity and triviality on $B_n$ give $\psi(\pi^m uw)=\psi(\pi^m u)$. Both equalities hold for every $u$ and $w$ as above, which proves `gaussSum_term_mul_eq`. The inverse is the multiplicative inverse of the entire $\chi$-value. One may extract $\chi(\pi)^{-m}$ from the sum. No unitarity hypothesis on $\chi(\pi)$ is needed. Changing the uniformizer to $\pi a$ with $a\in U_0$ permutes the classes by multiplication by $a^m$ and yields the same sum. [A2, `LocalZetaGauss.lean:151–179`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+#### The epsilon factor
+
+**Theorem [Lean, read].** With the hypotheses and normalizations above, for every $s\in\mathbb C$,
+$$
+ \varepsilon(\chi,\psi,s)=q^{(n-c)s-n/2}G(\chi,\psi).
+$$
+[A2, `LocalZetaGauss.lean:181–239`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+*Proof.* The ramified branch of `localEpsilon` integrates $\chi^{-1}$ extended to the field by zero, times $\psi(x)|x|^{-s}$, over $S_m$ against $dx_\psi$. The shell excludes $0$, so `quasiCharExt χ⁻¹` on it is exactly $x\mapsto\chi(x)^{-1}$. The order $m$ makes the norm weight $q^{ms}$. Set
+$$
+ A=\int_{S_m}\chi(x)^{-1}\psi(x)\,dx_0.
+$$
+Changing from $dx_\psi$ to $dx_0$ gives $\varepsilon=q^{ms}q^{n/2}A$. This is `localEpsilon_of_not_isUnramified_eq`. [A2, `LocalZetaEpsilon.lean:69–76,102–126,330–353`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+To evaluate $A$, first evaluate the same shell integral with multiplicative Haar. The substitution $x=\pi^m u$ sends $U_0$ bijectively onto $S_m$ and preserves multiplicative Haar. Lemmas 1 and 2 yield
+$$
+ \int_{S_m}\chi(x)^{-1}\psi(x)\,d^\times x
+   =\int_{U_0}H_m(u)\,d^\times u
+   =Cq^{-c}G(\chi,\psi).
+$$
+On $S_m$, the inverse modulus is $q^m$. To see the corresponding cutoff identity, put $h=1_{S_m}q^m\chi^{-1}\psi$ as a field function, extended by zero off the shell. On $K^\times$, the shell integrand cut off by $1_{S_m}$ is $h(x)|x|$, since $q^m|x|=1$ on $S_m$. The modulus-weighted comparison gives $\int_{K^\times}h(x)|x|\,d^\times x=C\int_K h(x)\,dx_0=Cq^m A$. The additive measure of $0$ is zero, since $dx_0(B_j)=q^{-j}$ tends to zero as $j$ increases. This is the cutoff argument in `setIntegral_ordShell_eq_haarIntegers`. The factor cancelled by `localEpsilon_eq_gaussSum` is $Cq^m$. Both $C$ and $q^m$ are nonzero, including when $m<0$. Therefore
+$$
+ A=q^{-m-c}G(\chi,\psi)=q^{-n}G(\chi,\psi).
+$$
+Equivalently the shell has the additive partition $S_m=\bigsqcup_{t\in T_c}(\pi^m r_t+B_n)$, since multiplication by $r_t$ preserves $B_c$. Each cell has $dx_0$ mass $q^{-n}$. Substituting into the epsilon factor and adding the exponents gives $q^{ms-n/2}G(\chi,\psi)$. This uses only $q>1$ for the complex power law. The proof cancels only the positive measure factor and uses no assumption on the value of $G$. At the half-point the multiplier is $q^{-c/2}$. $\square$ [A2, `LocalZetaGauss.lean:194–239`, `LocalZetaShell.lean:158–168`, `LocalZetaEpsilon.lean:263–289`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+#### Two complete calculations
+
+Write $\zeta_N=\exp(2\pi i/N)$. The standard character $\psi_p$ on $\mathbb Q_p$ is $\psi_p(x)=\zeta_{p^k}^{\,a}$ when $x\equiv a/p^k\bmod\mathbb Z_p$. Its kernel is $\mathbb Z_p$, so its conductor is $0$. The two examples use the positive phase in the A2 Fourier transform. [A2, `LocalFourierPadic.lean:119–156,170–182,197–222`, `LocalFourierSchwartz.lean:125`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+**Over $\mathbb Q_3$, a quadratic character of conductor $1$.** Take $\pi=3$, let $\chi(3)=1$, and on the units let $\chi$ take the values $1,-1$ on $1,2$ modulo $3$, respectively. The full character is defined by multiplying the values on the uniformizer power and the unit. It kills $U_1$ and has $\chi(2)=-1$, so $c=1$. With $\psi=\psi_3$ we have $(q,n,m)=(3,0,-1)$, and the complete quotient is as follows.
+
+| $r_t$ | $\chi(3^{-1}r_t)^{-1}$ | $\psi_3(3^{-1}r_t)$ | Product |
+|---|---|---|---|
+| $1$ | $1$ | $\zeta_3$ | $\zeta_3$ |
+| $2$ | $-1$ | $\zeta_3^2$ | $-\zeta_3^2$ |
+
+Hence $G=\zeta_3-\zeta_3^2=i\sqrt{3}$. Each multiplicative coset has mass $(3/2)3^{-1}=1/2$. The density on the shell is $(3/2)3^{-1}=1/2$ as well. Each additive cell thus has mass $1$. Since $dx_\psi=dx_0$, the exact values are
+$$
+ \varepsilon(\chi,\psi_3,s)=3^{-s}i\sqrt{3},\qquad
+ \varepsilon(\chi,\psi_3,1/2)=i.
+$$
+
+**Over $\mathbb Q_5$, a character of conductor $2$.** Take $\pi=5$. For $u\in\mathbb Z_5^\times$ define
+$$
+ \alpha(u)=4\frac{u^4-1}{5}\pmod5,\qquad
+ \chi(5^k u)=\zeta_5^{\,k+\alpha(u)} .
+$$
+The numerator $u^4-1$ belongs to $5\mathbb Z_5$. If $u^4=1+5b$ and $v^4=1+5d$, then $(uv)^4=1+5(b+d)+25bd$, so $\alpha$ is additive under multiplication of units. For $u=1+5t$ the binomial expansion gives $\alpha(u)=16t=t\bmod 5$. The formula is continuous because $\alpha$ depends only on $u\bmod25$ and valuation is locally constant on $\mathbb Q_5^\times$. It kills $U_2$ but $\chi(6)=\zeta_5\ne1$, proving $c=2$. In particular $\chi(5)=\zeta_5$. Choose $\psi(x)=\psi_5(x/5)$, so $\ker\psi=5\mathbb Z_5$ and $(q,n,m)=(5,1,-1)$. On the shell $\psi(u/5)=\zeta_{25}^{\,u}$ for unit representatives modulo $25$.
+
+The complete list is $u=r+5j$ with $1\le r\le4$ and $0\le j\le4$. Since $u=r(1+5j/r)$, the value of $\alpha(u)$ is $\alpha(r)+jr^{-1}$ modulo $5$. The four initial values $\alpha(1),\alpha(2),\alpha(3),\alpha(4)$ are $0,2,4,4$, and the inverses of $1,2,3,4$ modulo $5$ are $1,3,2,4$. The inverse of $\chi(u/5)$ contributes $\zeta_5^{1-\alpha(u)}$, including $\zeta_5$ from the uniformizer power. Since $\zeta_5=\zeta_{25}^5$, the product has exponent $r+5(1-\alpha(r)+(1-r^{-1})j)$ modulo $25$.
+
+| $r$ | Representatives in increasing $j$ | $\alpha(u)$ in the same order | Exponents of the product in base $\zeta_{25}$ |
+|---|---|---|---|
+| $1$ | $1,6,11,16,21$ | $0,1,2,3,4$ | $6,6,6,6,6$ |
+| $2$ | $2,7,12,17,22$ | $2,0,3,1,4$ | $22,12,2,17,7$ |
+| $3$ | $3,8,13,18,23$ | $4,1,3,0,2$ | $13,8,3,23,18$ |
+| $4$ | $4,9,14,19,24$ | $4,3,2,1,0$ | $14,24,9,19,4$ |
+
+In each of the last three rows, the five exponents exhaust a single congruence class modulo $5$. Its row sum is $\zeta_{25}^{\,r}(1+\zeta_5+\zeta_5^2+\zeta_5^3+\zeta_5^4)=0$. Thus $G=5\zeta_{25}^6$. The multiplicative mass per cell is $(5/4)5^{-2}=1/20$, and the density on $S_{-1}$ is $(5/4)5^{-1}=1/4$. The additive mass per cell is consequently $1/5$ for $dx_0$ and $1/\sqrt5$ for $dx_\psi$. Now
+$$
+ \varepsilon(\chi,\psi,s)=5^{-s-1/2}\,5\zeta_{25}^6,\qquad
+ \varepsilon(\chi,\psi,1/2)=\zeta_{25}^6.
+$$
+The modulus weight at $s=1/2$ is $5^{-1/2}$. Multiplying this weight by the self-dual cell mass and by the sum $5\zeta_{25}^6$ gives the half-point directly.
+
+#### Checks on the hypotheses and normalization
+
+- **Changing representatives or changing the depth.** In the $\mathbb Q_5$ example, replacing $u$ by $u+25$ multiplies it by $1+25/u\in U_2$. Both factors stay fixed. If one sums over the shallower quotient modulo $5$, the congruent representatives $2$ and $12$ give terms $\zeta_{25}^{22}$ and $\zeta_{25}^{2}$, whose ratio is $\zeta_5$. The sum with one representative per class modulo $5$ then depends on the choice. This is an explicit failure of the descent condition with $U_1$ in place of $U_c$.
+- **Inverting the character.** Replacing $\chi^{-1}$ by $\chi$ in the five-adic calculation gives exponents $r+5(-1+\alpha(r)+(1+r^{-1})j)$. Now only $r=4$ survives the sum over $j$, giving $5\zeta_{25}^{19}$. The half-point phase would be $\zeta_{25}^{19}$ instead of $\zeta_{25}^{6}$.
+- **Changing the measure in the defining shell integral.** With the same five-adic data and the same norm weight at the half-point, using $dx_0$ gives $\zeta_{25}^6/\sqrt5$. Using the mass-one multiplicative Haar gives $\zeta_{25}^6/(4\sqrt5)$. The correct self-dual additive answer is $\zeta_{25}^6$. The three cell masses are $1/5$, $1/20$ and $1/\sqrt5$, respectively.
+- **Dropping ramification.** Take $\chi=1$ and $\psi=\psi_3$ on $\mathbb Q_3$, so $c=n=0$. The unramified branch gives $\varepsilon=1$. Using the ramified shell prescription with $m=0$ gives $\int_{\mathbb Z_3^\times}1\,dx_0=2/3$. At depth zero, $U_0$ has mass $1$ under $d^\times x$, whereas the positive-depth expression $Cq^{-c}$ would give $3/2$. The bare sum formula at $c=0$ agrees with the unramified closed form: its one summand is $\chi(\pi^n)^{-1}$, since $\psi$ is trivial on $B_n$. It is the ramified shell identity and its proof that fail at $c=0$. [A2, `LocalZetaEpsilon.lean:102–126`, `LocalZetaGauss.lean:119–141`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+#### The same ramified test in the local functional equation
+
+Let $f=1_{1+B_c}$ and $Z(f,\chi,s)=\int_{K^\times}f(x)\chi(x)|x|^s\,d^\times x$ in the Tate notation of A2. This test has $Z(f,\chi,s)=Cq^{-c}\ne0$, since $\chi$ and the modulus are both $1$ on its support. Its positive-phase Fourier transform for $dx_\psi$ is
+$$
+ \widehat f(y)=dx_\psi(B_c)\,\psi(y)\,1_{B_m}(y),\qquad
+ dx_\psi(B_c)=q^{n/2-c}.
+$$
+Translation by $1$ gives the phase $\psi(y)$, and the additive annihilator of $B_c$ is $B_{n-c}$ by §3.7. The body of `localZeta_fourier_oneAddValBallIndicator` uses a unit $v\in U_{c-1}$ with $\chi(v)\ne1$, which exists by minimality of $c$. For $m<k<n$ and $y\in S_k$, the product $y(v-1)$ lies in $B_n$ since $k+c-1\ge n$. The phase is fixed by multiplying $y$ by $v$, and the inverse character changes the shell integral by the scalar $\chi(v)^{-1}\ne1$. Those shells vanish. The tail on $B_n$ vanishes in the ramified term of `localZeta_eq_sum`, since $\widehat f$ there is constant and the integral of the ramified character over each unit translate vanishes by multiplicative invariance. The shells below $m$ are outside the support. [A2, `LocalZetaChar.lean:89–96`, `LocalZetaEpsilon.lean:249–261,293–328,363–443`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+On the surviving shell the consumer multiplies $A$ by $dx_\psi(B_c)Cq^m q^{-m(1-s)}$. Dividing by the nonzero $Z(f,\chi,s)=Cq^{-c}$ gives $q^{ms+n/2}A$, the same epsilon factor evaluated above. In the archive the consumer uses the shell expression directly. The Gauss theorem rewrites that identical factor and yields
+$$
+ Z(\widehat f,\chi^{-1},1-s)=q^{ms-n/2}G(\chi,\psi)\,Z(f,\chi,s)
+$$
+under the consumer's convergence condition $\Re s<1-\operatorname{quasiCharExponent}(\chi)$. The ramified branch of `exists_localZeta_test` uses this $f$ and has both local $L$-factors equal to $1$. For arbitrary Schwartz–Bruhat input on the common convergence strip we use `localZeta_functionalEquation` at its stated interface. [A2, `LocalZetaEpsilon.lean:428–464,474–509`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+
+The exact finite reduction and its direct shell identities follow the fixed A2 bodies [Lean, read]. The two local examples and controls are this book's calculations [Expository]. The analytic commutation input `localZeta_mul_localZeta_fourier_comm`, its Fourier and zeta integrability, Fubini and scaling supplies, and the analytic shell-series infrastructure are named at their interfaces in the declaration register. Independent review and kernel replay are [Open]. Tate’s 1950 thesis, §2.5, folios 2.18–2.19, already gives the partition of the leading annulus for its standard additive character and a unit character extended trivially on the uniformizer. Poonen’s MIT 18.786 notes, Spring 2015, printed pp. 15–16 and 19–20, give the conductor, Haar and functional-equation conventions [Paper]. [Tate scan, PDF p. 25](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=25) · [Declaration register](../sources/SOURCES.md#chapter-3-ramified-gauss-sums) · [Poonen](https://math.mit.edu/~poonen/786/notes.pdf)

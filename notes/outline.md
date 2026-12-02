@@ -896,6 +896,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 [§3.7.2](../chapters/03-landau-window-criterion.md#unramified-quadratic-norm-gauss) evaluates the unramified quadratic norm integral by translation and two-step shell recursion, computes the half-point scalar, and returns to the same compact fixed vector. Worked examples use the unramified quadratic extensions of $\mathbb Q_3$ and $\mathbb Q_5$.
 
+[§3.7.3](../chapters/03-landau-window-criterion.md#ramified-gauss-sums) descends both phases on one shell to the unit quotient at the multiplicative conductor, compares the two Haar masses and evaluates the epsilon factor. Examples over $\mathbb Q_3$ and $\mathbb Q_5$ use conductors one and two.
+
 **Chapter 17, [§17.4.18.2](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different).** Trace integrality, localization, the different, and the weighted mixed lattice dual, with a fractional example and a proper-order control. [Source register](../sources/SOURCES.md#chapter-17-integral-trace-duals-and-the-different)
 
 **Chapter 17, [§17.4.18.3](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174183-why-the-different-and-codifferent-quotients-have-the-same-index).** A scalar chosen at the primes of a finite ideal factorization gives a linear isomorphism of fractional ideal quotients. Worked quadratic examples include a nonprincipal ideal. The different specialization connects the ideal norm and the trace determinant. [Source register](../sources/SOURCES.md#ch17-fractional-ideal-quotient)

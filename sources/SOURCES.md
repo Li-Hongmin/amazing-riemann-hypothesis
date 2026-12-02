@@ -10444,6 +10444,76 @@ Computational certificate for the hand computations: `scripts/cert.py` in run `r
 
 [Expository] Hongmin Li with Codex supplies the textbook derivation, the finite phase formula, the quotient-topology factorization and kernel statement, and the enlarged-error criterion and examples. The construction and listed bodies have an author-level local reading. [Open] Independent review, transitive proof review, Lean kernel replay and compiled `Main` reachability.
 
+<a id="chapter-3-ramified-gauss-sums"></a>
+
+### Chapter 3, §3.7.3 · How a ramified shell integral becomes a finite Gauss sum
+
+[Textbook section](../chapters/03-landau-window-criterion.md#ramified-gauss-sums) · [Additive Fourier](#chapter-3-local-fourier-and-plancherel) · [Trace conductor and self-dual Haar](#chapter-3-trace-character-conductor)
+
+[A2](#a2), Levent Alpöge with Claude, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` (`lean/lake-manifest.json:6–13`), Lean `v4.33.1` (`lean/lean-toolchain:1`). Paths in the tables are relative to `lean/src/GroundTheory/LocalFields/`. Names are in `GroundTheory.LocalField` unless qualified.
+
+#### Main bodies [Lean, read]
+
+| Declaration | Fixed locator | Role |
+|---|---|---|
+| `unitsModFiltration` | `LocalZetaGauss.lean:17–18` | Quotient of $U_0$ by the subgroup of $U_0$ induced by $U_c$. |
+| `finite_unitsModFiltration` | `LocalZetaGauss.lean:20–25` | Compact subtype $U_0$ and open subgroup pullback give finite index. |
+| `fintype_unitsModFiltration` | `LocalZetaGauss.lean:27–28` | Turn finiteness into the indexing type for a sum. |
+| `unitsModRep` | `LocalZetaGauss.lean:30–31` | Choose the quotient output in $U_0$ and coerce to $K^\times$. |
+| `unitsModRep_mem` | `LocalZetaGauss.lean:33–35` | Record membership in $U_0$. |
+| `unitsModCoset`, `mem_unitsModCoset` | `LocalZetaGauss.lean:37–41` | Preimage of $U_c$ under multiplication by the inverse representative. |
+| `mem_unitsModCoset_mk` | `LocalZetaGauss.lean:43–47` | The class of a unit gives a coset containing it. |
+| `unitsModCoset_subset` | `LocalZetaGauss.lean:49–54` | Each such coset is inside $U_0$. |
+| `eq_of_mem_unitsModCoset` | `LocalZetaGauss.lean:56–62` | Multiply the two membership witnesses to see the representatives are equivalent. |
+| `measurableSet_unitsModCoset` | `LocalZetaGauss.lean:70–72` | Openness of the subgroup and measurability of multiplication. |
+| `multHaar_unitsModCoset` | `LocalZetaGauss.lean:74–76` | Translate by the representative without changing mass. |
+| `multHaar_unitFiltrationUnits_lt_top` | `LocalZetaGauss.lean:78–82` | Bound every filtration subgroup by the mass-one $U_0$. |
+| `setIntegral_units_eq_sum` | `LocalZetaGauss.lean:84–117` | The indicator equality has exactly one term on $U_0$ and no terms outside. Integrate the finite sum of integrable constant indicators. |
+| `multHaar_unitFiltrationUnits` | `LocalZetaGauss.lean:119–141` | With $1\le c$, specialize the $1+B_c$ local zeta test to the trivial character and $s=0$ and read off its mass. |
+| `gaussSum` | `LocalZetaGauss.lean:151–154` | Evaluate the inverse-character and additive phase at the same $\pi^{n-c}r_t$. |
+| `gaussSum_term_mul_eq` | `LocalZetaGauss.lean:156–179` | Positive depth gives $w-1\in B_c$; its product with $\pi^{n-c}u$ lies in $B_n$. Independently $\chi(w)=1$. |
+| `localEpsilon_eq_gaussSum` | `LocalZetaGauss.lean:181–239` | Move the shell to $U_0$ (194–202); identify the inverse extension and compare the two measures (204–219); cancel $Cq^m\ne0$ and combine positive-base powers (221–239). |
+
+#### Direct definitions, supplies and the ramified consumer
+
+| Declaration | Fixed locator | Role and scope |
+|---|---|---|
+| `valBall`, `mem_valBall`, `valBall_antitone`, `mul_mem_valBall` | `PadicLogSeries.lean:24–39` | [Lean, read] Additive ball and product bound including negative indices. |
+| `unitFiltrationUnits`, `unitFiltrationUnits_antitone`, `mem_unitFiltrationUnits_zero_iff`, `isOpen_unitFiltrationUnits` | `ExistsUnitFiltrationUnitsLeAndRangePowLe.lean:12–23,113–125` | [Lean, read] Subgroup image, inclusions and open zero or positive-depth levels. |
+| `mem_unitFiltrationUnits_iff_valBall` | `PadicLogHom.lean:177–182` | [Lean, read] Positive depth gives the test on $w-1$. Uses `mem_unitFiltrationUnits_iff` at its interface. |
+| `exists_units_ord_eq_one`, `unifUnit`, `ord_unifUnit`, `ord_units_mul`, `ord_units_zpow`, `ord_unifUnit_zpow` | `LocalZetaShell.lean:16–38` | [Lean, read] Choose a field unit of order one; integer powers have the stated orders. |
+| `mem_unitFiltrationUnits_zero_iff_ord`, `ordShell`, `mem_ordShell`, `ordShell_zero`, `mul_mem_ordShell_iff`, `measurableSet_ordShell` | `LocalZetaShell.lean:56–78,113–121` | [Lean, read] Bridge between order, units and the measurable strata. |
+| `setIntegral_ordShell_mul`, `integral_eq_zero_of_mul_eq`, `setIntegral_ordShell_eq_zero` | `LocalZetaShell.lean:158–191` | [Lean, read] Translate between shells with multiplicative Haar; test a nonidentity scalar on one shell. |
+| `residueCard`, `one_lt_residueCard`, `residueCard_ne_zero`, `residueCard_pos_real`, `residueCard_ne_zero_complex` | `LocalFourierHaar.lean:106–112`, `LocalZetaShell.lean:197–201` | [Lean, read] Residue cardinal and the positivity and nonvanishing used in cancellation. |
+| `isCompact_unitFiltrationUnits_zero` | `LocalZetaChar.lean:24–39` | [Lean, read] The compact integers minus the open first ball stays compact; lift through the embedding of field units. |
+| `IsUnramifiedChar`, `quasiCharConductor`, `quasiCharExponent` | `LocalZetaChar.lean:47–51` | [Lean, read] Unit-kernel test, least depth and exponent appearing in the strip. |
+| `exists_unitFiltrationUnits_le_ker`, `unitFiltrationUnits_quasiCharConductor_le_ker`, `quasiCharConductor_eq_zero_iff`, `exists_apply_ne_one_of_not_isUnramified`, `quasiCharConductor_pos` | `LocalZetaChar.lean:71–101` | [Lean, read] Open kernel supplied by no small subgroups, attained minimum, previous-level witness and positive depth. |
+| `IsTrivialOn`, `addCharConductor`, `isTrivialOn_addCharConductor`, `isTrivialOn_iff` | `LocalFourierChar.lean:67–107` | [Lean, read] Inherited least trivial-ball convention with both character hypotheses. |
+| `haarIntegers`, `haarIntegers_integers`, `haarIntegers_valBall`, `selfDualMeasure`, `selfDualMeasure_integers` | `LocalFourierHaar.lean:336–337,384–390`, `LocalFourier.lean:17–32` | [Lean, read] Unit-ball additive normalization and the factor $q^{n/2}$ from the additive conductor. |
+| `multHaarConst`, `one_sub_inv_residueCard_ne_zero`, `multHaarConst_ne_zero`, `multHaarConst_ne_top`, `multHaar`, `integral_multHaar`, `multHaar_unitFiltrationUnits_zero` | `LocalFourier.lean:135–153,174–186,278–312` | [Lean, read] Inverse-modulus density, positive finite coefficient, measure comparison and unit mass. |
+| `haarIntegers_singleton_zero`, `integral_multHaar_mul_modulus` | `LocalZetaTate.lean:51–77` | [Lean, read] The origin is null by shrinking balls. The modulus absorbs the density on nonzero elements. |
+| `qcpow_zpow`, `qcpow_mul_qcpow`, `modulus_cpow_eq_qcpow`, `ofReal_qrpow` | `LocalZetaEpsilon.lean:16–36` | [Lean, read] Positive-base power bookkeeping; integer order controls the complex modulus weight. |
+| `isUnramifiedChar_inv_iff`, `unitFiltration_sub_one_mem_valBall`, `quasiCharExt`, `quasiCharExt_units` | `LocalZetaEpsilon.lean:50–76` | [Lean, read] Inversion retains ramification. The displacement bound includes level zero. The field extension agrees with the chosen character on units of the field. |
+| `localEpsilon`, `localEpsilon_of_isUnramified`, `localEpsilon_of_not_isUnramified`, `localEpsilon_of_not_isUnramified_eq` | `LocalZetaEpsilon.lean:102–126,330–353` | [Lean, read] Distinct closed and integral branches. The shell weight is $q^{ms}$ and replacement of self-dual Haar contributes $q^{n/2}$. |
+| `oneAddValBallIndicator`, `oneAddValBallIndicator_apply`, `oneAddValBallIndicator_add_one`, `oneAddValBallIndicator_mem_schwartzBruhat` | `LocalZetaEpsilon.lean:213–247` | [Lean, read] Define, evaluate and translate the compact open test. |
+| `localFourier`, `localFourier_indicator_valBall`, `localFourier_oneAddValBallIndicator` | `LocalFourierSchwartz.lean:125`, `LocalZetaEpsilon.lean:153–173,249–261` | [Lean, read] Positive phase. The inherited ball transform uses `integral_valBall_char`; translation gives the test's phase and support. |
+| `setIntegral_ordShell_eq_haarIntegers` | `LocalZetaEpsilon.lean:263–289` | [Lean, read] Identify the two shell cutoffs and insert the constant $q^m$ before applying the modulus-weighted measure comparison. |
+| `localZeta_oneAddValBallIndicator`, `localZeta_oneAddValBallIndicator_ne_zero` | `LocalZetaEpsilon.lean:293–328` | [Lean, read] The test has modulus and multiplicative phase one on $1+B_c$. Its value is $Cq^{-c}>0$. |
+| `setIntegral_ordShell_quasiChar`, `localZeta_eq_sum` | `LocalZetaChar.lean:162–182`, `LocalZetaIntegral.lean:210–283` | [Lean, read] A nontrivial unit character makes the tail zero; finite shells have explicit powers. Analytic summation and integrability inputs below remain interfaces. |
+| `localLFactor`, `localLFactor_of_not_isUnramified`, `localZeta` | `LocalZetaIntegral.lean:89–102,152–154` | [Lean, read] Ramified Euler factors equal one and the zeta test uses mass-one multiplicative Haar. |
+| `localZeta_fourier_oneAddValBallIndicator` | `LocalZetaEpsilon.lean:363–464` | [Lean, read] Use $\chi^{-1}$ at $1-s$, remove higher shells, and compare the result with the identical ramified epsilon branch. The Gauss equality rewrites the factor in this theorem. Its proof calls the shell identity. |
+| `exists_localZeta_test` | `LocalZetaEpsilon.lean:474–491` | [Lean, read] Read the ramified branch, which chooses the same test, uses its nonvanishing, and sets both $L$-factors to one. |
+| `localZeta_functionalEquation` | `LocalZetaEpsilon.lean:493–509` | [Lean] Interface on the common strip; analytic commutation with the nonzero test yields the normalized ratio. |
+| `fracRep`, `stdCharFun_eq`, `stdChar`, `stdChar_apply`, `stdChar_intCast_div_pow`, `addCharConductor_stdChar` | `LocalFourierPadic.lean:119–156,170–180,197–222` | [Lean] Inherited positive-phase character and conductor-zero supply from §3.7.1. |
+
+**Named deeper inputs [Lean].** The conductor proof uses `GroundTheory.Global.Complex.units_noSmallSubgroups` and `GroundTheory.Global.isOpen_ker_of_noSmallSubgroups` (`lean/src/GroundTheory/GlobalFields/TateThesis/NoSmallSubgroups.lean:86–114`) and `hasBasis_nhds_one_unitFiltrationUnits` (call at `LocalZetaChar.lean:74`). Topological and measure supplies include compact and open valuation balls, `measurableEmbedding_units_val`, multiplicative invariance of `multHaar` and the additive scaling `map_mul_left_eq_smul` (`LocalFourier.lean:103–118,188–239`, `LocalFourierHaar.lean:359–368`). The inherited Fourier inputs are `integral_valBall_char` (`LocalFourierSchwartz.lean:94–121`), `isTrivialOn_mulShift_iff_mem` (calls at `LocalZetaEpsilon.lean:167–172`) and `localFourier_mem_schwartzBruhat` (`LocalFourierSchwartz.lean:175`). The analytic zeta inputs are `integrable_localZeta`, `hasSum_setIntegral_ordShell`, `norm_quasiChar_unifUnit_mul_qpow_lt_one`, `hasSum_geometric_of_norm_lt_one` and `localLFactor_ne_zero` (`LocalZetaIntegral.lean:115–134,165–206,223–283`; `LocalZetaShell.lean:151–156`). The commutation input `localZeta_mul_localZeta_fourier_comm` uses `localZeta_mul_localZeta_fourier_eq`, `integral_multHaar_mul_localFourier_comm` and `integral_mul_localFourier_comm`; its lower-level analytic inputs include `measurePreserving_prod_mul`, `integral_integral_swap`, `integrable_of_mem_schwartzBruhat` (`LocalFourierSchwartz.lean:128–134`) and additive Haar scaling (`LocalZetaTate.lean:19–47,82–102,112–179`). These are used at their interfaces here.
+
+**Mathlib [Lean].** The fixed bodies call the community's `Subgroup.quotient_finite_of_isOpen`, `Fintype.ofFinite`, `QuotientGroup.out_eq'`, `QuotientGroup.eq`, `measure_preimage_mul`, `integrable_indicator_iff`, `integrableOn_const`, `integral_finset_sum`, `integral_indicator_const`, `ENNReal.toReal_ne_zero`, `Complex.cpow_add` and `Complex.ofReal_cpow`. The line locators above identify the A2 calls and the Mathlib pin fixes their version.
+
+**Classical sources [Paper].** John Tate, *Fourier Analysis in Number Fields and Hecke's Zeta-Functions*, Princeton thesis (1950), §2.5, original folios 2.18–2.19 (PDF pp. 25–26), discards the higher annuli and partitions the leading annulus into translates of the additive conductor ideal. His printed calculation is for the standard character with additive exponent $-d$, multiplicative conductor exponent denoted there by $n$, and a unit character extended with value one on the uniformizer. His quotient takes the zeta integral of the ramified annulus test over the zeta integral of its transform. The present notation follows A2's ratio for the translated-ball test, with the inverse character in the transformed integral. Bjorn Poonen, *Tate's thesis*, MIT 18.786, Spring 2015, printed pp. 15–16 and 19–20, gives the positive-phase convention, self-dual measure, relation of the two Haar measures and normalized local equation. Online copies checked on 2026-12-03. SHA-256 values are `0c40f263e8ab7924d1f0a8c7e40d81d464aec6620b8ec14101f21f7b07e6f0c8` and `4775c02ca6c2c005445b750fbe2858042061fc1b5f15ef383fe5ddfee165a66b`, respectively. [Tate scan, PDF p. 25](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=25) · [Poonen](https://math.mit.edu/~poonen/786/notes.pdf)
+
+[Expository] Hongmin Li with Codex supplies the textbook partition and power calculation, the two complete finite examples and the controls. [Open] Independent review of §3.7.3, transitive proof review, Lean kernel replay and compiled `Main` reachability.
+
 <a id="chapter-3-unramified-quadratic-norm-gauss"></a>
 
 ### Chapter 3, §3.7.2 · The unramified quadratic norm integral and the compact fixed vector
