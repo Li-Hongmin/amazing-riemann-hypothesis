@@ -2237,7 +2237,11 @@ editorial corrections. The rational checks cover the worked examples and finite 
 - **Classical sources.** Tate, Milne, the Stacks Project and the other citations at the exact comparison domain.
 - **This book.** Hongmin Li with AI assistance contributed the exposition of the transport diagrams, finite field and number-field computations, and the Selmer, local Tate and Sha examples.
 
-- [18.3.18 Single-model assembly](chapters/18-auditing-the-published-layer-case-studies.md#18318-single-model-assembly)
+#### Chapter 18 §18.3.18 Single-model Poitou–Tate assembly
+
+- **Alpöge with Claude.** A2 supplies `ptfsHyp_of_cmp`, the unit transfer and the finite kernel-duality packaging. The pinned Mathlib library supplies the linear and character tools. [Source ledger](sources/SOURCES.md#chapter-18-18318-single-model-poitou-tate-assembly)
+- **Classical sources.** Tate established global duality and the nine-term sequence, with independent contributions by Poitou. Milne gives the modern statement and attribution. [Original sources](sources/SOURCES.md#chapter-18-18318-single-model-poitou-tate-assembly)
+- **This book.** Hongmin Li with AI assistance supplies the original assembly exposition, the two nonfree modular examples and the deleted-compatibility example. The assembly is published at the manuscript's author-level local R3. [§18.3.18](chapters/18-auditing-the-published-layer-case-studies.md#18318-assembling-poitoutate-data-in-one-field-model)
 
 ### Chapter 6 §§6.4.24–26 Local period comparison
 
