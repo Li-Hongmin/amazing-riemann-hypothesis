@@ -30,6 +30,8 @@ statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bo
 
 [§4.10.32](#p13-second-zero-count) derives the second detector and the nonprincipal count at the original modulus. [§4.10.33](#p13-derivative-limit) explains why the locally uniform derivative limit differentiates the original Abel sum.
 
+[§4.10.34](#p13-analytic-identity) proves analytic uniqueness and traces its use in the same Abel equality and in the even completed functional equation.
+
 [Section 4.11](#411-from-separated-inertia-lines-to-residual-irreducibility) follows the bad-prime handoff to residual irreducibility. [Section 4.11.1](#4111-why-a-prime-cycle-forces-primitivity-in-small-degree) proves the small-degree primitivity input to its Jordan call. [Section 4.11.2](#4112-why-three-fixed-points-suffice-in-jordans-theorem) proves the alternating containment step.
 
 ---
@@ -6073,6 +6075,79 @@ The final summand uses the operator-norm inequality at $h$. The remainder at $y=
 For `G_differentiableOn` keep $G_f=\sum_n d_n$ from [§4.10.30](#p13-eta-tail), with the same Abel summands and bounded partial sums. At $s_0$ with $\Re s_0>0$, its call to `Complex.differentiableOn_tsum_of_summable_norm` uses $B(s_0,1)\cap\{\Re w>\Re s_0/2\}$ and the summable majorant $B(|s_0|+1)n^{-1-\Re s_0/2}$ for $n\ge1$, with the zero summand handled separately. The finite subsets of natural indices, ordered by inclusion, give the `atTop` filter. Their sums are holomorphic and converge uniformly on this neighbourhood by the majorant. The preceding Cauchy comparison and derivative-limit step give the holomorphy used by the same `G_differentiableOn`. In `LFunction_eq_G` this supplies `analyticOnNhd` on the connected right half-plane. The existing agreement with the same periodic $L$-function on a neighbourhood of $2$ supplies the identity theorem. The original `eta_partial_sums` then uses that equality with $G_\epsilon$. The Count1 argument uses the inherited nonprincipal continuation input in [§4.10.32](#p13-second-zero-count). [Pinned A2 consumers](../sources/SOURCES.md#ch04-derivative-limit-sources)
 
 **Reading scope.** The scalar wrapper, normalized-increment and Fréchet limit proofs, segment estimate and displayed calls have author-level R3 reading. The Cauchy formula and finite-subset summation retain the scope credited in Chapter 17. The periodic and Hurwitz continuation and analytic uniqueness supplies retain their Chapter 4 status. Independent mathematical review of this subsection, Lean kernel replay and declaration-level reachability from Main remain [Open]. [Source and review record](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+### 4.10.34 From local power series to analytic uniqueness {#p13-analytic-identity}
+
+**Motivation.** The [alternating Abel sum](#p13-eta-tail) and the periodic $L$-function agree on $\Re s>1$. The [locally uniform limit argument](#p13-derivative-limit) already supplies holomorphy for the same Abel sum on $\Re s>0$. To identify the two functions on this larger half-plane, we need to see how agreement near one point propagates. The finite Fourier functional equation in Chapter 1 uses the same step on a set with possible punctures. [Pinned declarations and call sites](../sources/SOURCES.md#ch04-analytic-identity-sources)
+
+**Example.** Consider
+$$
+P(z)=\frac{e^z-1-z}{z^2},
+\qquad Q(z)=\int_0^1 (1-t)e^{tz}\,dt.
+$$
+For a positive real $z$, integration by parts gives $P(z)=Q(z)$. The first calculation below shows how this real-variable comparison can identify the values on the negative axis as well.
+
+**Definitions.** Write $B(a,r)=\{z:|z-a|<r\}$. For $f,g:\mathbb C\to\mathbb C$, write $f={}^{\mathrm{ev}}_a g$ when they agree on some ambient disk $B(a,r)$ with $r>0$. This is Mathlib's eventual equality at the ordinary neighbourhood filter, including the centre. The punctured-neighbourhood filter deletes $a$. An analytic germ at $a$ is represented by a convergent power series on a disk about $a$. The hypothesis `AnalyticOnNhd` on $U$ supplies such an ambient disk at every point of $U$, even when $U$ has empty interior. Preconnectedness means that $U$ has no partition into two nonempty relatively open sets. The given point $a\in U$ supplies nonemptiness. [Analytic definitions and topology](../sources/SOURCES.md#ch04-analytic-identity-sources)
+
+**Local lemma [Lean, read].** If $h$ is analytic at $a$, it has a zero germ there or is nonzero on a sufficiently small punctured disk. In particular, a zero at the centre of a nonzero germ is isolated.
+
+**Proof.** Choose an expansion $h(a+w)=\sum_{n\ge0} b_nw^n$. If all $b_n$ vanish, the sum gives a zero disk. Otherwise the [lowest nonzero coefficient decomposition of Chapter 3](03-landau-window-criterion.md#why-a-nonzero-analytic-germ-has-a-first-nonzero-coefficient) gives, for $m=\min\{n:b_n\ne0\}$,
+$$
+h(a+w)=w^m H(w),\qquad H(w)=\sum_{j\ge0}b_{m+j}w^j,\qquad H(0)=b_m.
+$$
+The shifted sum converges absolutely at every positive radius smaller than the convergence radius by dividing the original absolute tail by that radius to the power $m$. Continuity gives $|H(w)-b_m|<|b_m|/2$ on a smaller disk, where $w^mH(w)\ne0$ whenever $w\ne0$. If $m=0$, then $h(a)\ne0$ as well. In the pinned source, each application of the extended difference quotient shifts the series by one place. After $m$ applications the constant term is $b_m$, and the vanishing of the preceding coefficients gives the factor $w^m$. [IsolatedZeros.lean:78–130](../sources/SOURCES.md#ch04-analytic-identity-sources)
+
+**Theorem 4.10.34 [Lean, read].** Suppose $f,g:\mathbb C\to\mathbb C$ are analytic at every point of a preconnected set $U\subseteq\mathbb C$. If $a\in U$ and $f={}^{\mathrm{ev}}_a g$, then $f(z)=g(z)$ for every $z\in U$. The same conclusion holds if the agreement points in $U$ accumulate at $a\in U$.
+
+**Proof.** Put $h=f-g$. Subtract the two convergent series on their common smaller disk at each point of $U$ to obtain a series for $h$. The zero germ set $W=\{x:h={}^{\mathrm{ev}}_x 0\}$ is open in $\mathbb C$. Every point of a zero disk is the centre of a smaller zero disk. Thus $U\cap W$ is relatively open. If $x\in U\cap\overline W$ lay outside $W$, every disk about $x$ would meet $W$ at a point other than $x$. Those points are zeros of $h$, contradicting the punctured disk supplied by the local lemma at $x$. Hence $U\cap\overline W\subseteq W$. The relative closure of $U\cap W$ is contained in $U\cap\overline W$, so $U\cap W$ is closed in $U$. The seed gives $a\in U\cap W$. By preconnectedness $U\cap W=U$, and evaluation at each centre gives $h|_U=0$. If agreement points accumulate at $a\in U$, every punctured disk about $a$ contains a zero of $h$. The local lemma then gives the same zero germ at $a$. $\square$ [Uniqueness.lean:159–228 and IsolatedZeros.lean:125–143,214–243](../sources/SOURCES.md#ch04-analytic-identity-sources)
+
+**How the pinned proof propagates the germ.** `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` forms the germ equality for $f-g$, calls `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` and uses `sub_eq_zero` pointwise. The zero-function lemma composes with the continuous linear embedding into the target's completion. The composition is analytic and has a zero germ at the same point. The complete-target auxiliary theorem gives vanishing after composition, which descends by injectivity. That theorem proves $\overline W\cap U\subseteq W$ by [changing the centre](03-landau-window-criterion.md#why-a-nonzero-analytic-germ-has-a-first-nonzero-coefficient). From $x\in\overline W\cap U$ and an expansion on a disk $B(x,r)$ of finite positive radius, take $y\in W$ with $|x-y|<r/2$. The translated expansion on $B(y,r/2)$ represents the zero germ at $y$. Power-series uniqueness makes every diagonal coefficient evaluation vanish. The expansion sums to zero on that disk, a neighbourhood of $x$. The topology lemma applies preconnectedness to the two ambient opens $W$ and $\mathbb C\setminus\overline W$. The separate one-variable accumulation version uses the isolated-zero dichotomy to turn punctured-filter frequent equality into a zero germ. [Pinned production chain](../sources/SOURCES.md#ch04-analytic-identity-sources)
+
+The theorem above takes $\mathbb K=E=F=\mathbb C$ in the pinned interface. The whole-neighbourhood theorem allows a nontrivially normed field $\mathbb K$ and normed $\mathbb K$-spaces $E,F$ with normed additive commutative groups. Its public statement has no completeness hypothesis on $F$. The general multilinear change of centre and the completion construction are inherited supplies. The isolated-zero and accumulation interfaces have source $\mathbb K$ and may still take values in a normed $\mathbb K$-space. [Exact interfaces](../sources/SOURCES.md#ch04-analytic-identity-sources)
+
+**Hand calculation A [Expository].** On $|z|\le R$ and $0\le t\le1$, the exponential series is uniformly absolutely convergent by the bound $R^n/n!$. Integrating term by term gives
+$$
+Q(z)=\sum_{n\ge0}\frac{z^n}{n!}
+\left(\frac1{n+1}-\frac1{n+2}\right)
+=\sum_{n\ge0}\frac{z^n}{(n+2)!}.
+$$
+This series has infinite radius, so $Q$ is entire. For $x>0$ the real integration gives
+$$
+Q(x)=\left[\frac{(1-t)e^{tx}}{x}\right]_0^1
++\frac1x\int_0^1 e^{tx}\,dt
+=-\frac1x+\frac{e^x-1}{x^2}=P(x).
+$$
+The points $1+1/n$ tend to $1$ in $\mathbb C\setminus\{0\}$. The punctured plane is preconnected: each circle about $0$ is connected and meets the connected positive real ray, and together they cover the set. Both functions are analytic at every point of the punctured plane. The theorem gives equality there, so $Q(-1)=P(-1)=e^{-1}$. The series gives $Q(0)=1/2$, the value of the removable extension of $P$.
+
+**Hand calculation B [Expository].** Let $D_1=B(1,1)$ and $D_2=B(3/2,3/4)$. For positive real $c$ define
+$$
+L_c(z)=\log c+\sum_{n\ge1}\frac{(-1)^{n+1}}{n}
+               \left(\frac{z-c}{c}\right)^n\qquad (|z-c|<c).
+$$
+Differentiating inside the convergence disk and summing the geometric series gives
+$$
+L'_c(z)=\frac1c\sum_{k\ge0}(-1)^k\left(\frac{z-c}{c}\right)^k
+       =\frac1z.
+$$
+The derivative of $e^{L_c(z)}/z$ is therefore zero. Integrating along the segment from $c$ to $z$ gives $e^{L_c(z)}/z=e^{L_c(c)}/c=1$. Thus $L_1$ on $D_1$ and $L_{3/2}$ on $D_2$ are logarithm branches. For $5/4<x<7/4$ both branches have value $\log x$, since integration from their real centres gives $\log c+\int_c^x du/u=\log x$. The overlap $D_1\cap D_2$ is convex and contains $3/2$, an accumulation point of this interval. The theorem identifies the branches on the overlap and they glue on the union. The point $2$ belongs only to $D_2$, where the continued branch is
+$$
+\log(3/2)+\sum_{n\ge1}\frac{(-1)^{n+1}}{n\,3^n}
+=\log(3/2)+\int_0^{1/3}\frac{dt}{1+t}=\log 2.
+$$
+Here integration of the uniformly convergent geometric series gives the middle equality. Adding $2\pi i$ to the second branch preserves its exponential and changes its value everywhere on the overlap. The theorem compares the values of the branches themselves.
+
+**Hypothesis tests [Expository].** Delete preconnectedness and take $U=B(0,1)\cup B(3,1)$, with $g=0$ and $f=0$ on the first disk and $f(z)=z-3$ on the second. Both functions may be extended arbitrarily off the two disks. They have ambient analytic germs at every point of $U$, agree near $0\in U$ and differ at $7/2$. For the accumulation version, delete only membership of the limit point in $U$. On the preconnected punctured plane take $g=0$ and $f(z)=\sin(\pi/z)$. The distinct points $1/n$ in $U$ give equality and tend to $0$ outside $U$, and $f(2)=1$. For the ordinary-neighbourhood version the first construction also tests seed membership alone: keep the same functions, take $U=B(3,1)$ and retain the germ equality near $0$.
+
+**Return to the same Abel series [Lean, read].** In A2's `EtaPartialSums.LFunction_eq_G` the two functions are exactly $f=\operatorname{LFunction}(\Phi_e)$ and $g=G(\mathrm{eps})$, with $\Phi_e(0)=-1$, $\Phi_e(1)=1$ and $\mathrm{eps}(n)=\Phi_e(n\bmod 2)$. For $U=\{\Re s>0\}$, convexity gives `hconn`. Zero period sum gives differentiability for $f$, and the same `G_differentiableOn eps norm_Ap_eps_le` from the previous section gives it for $g$. Openness of $U$ upgrades both to ambient analyticity. The inherited `LFunction_eq_G_of_one_lt` gives agreement on $\{\Re s>1\}$, an ambient neighbourhood of $2\in U$. Line 72 specializes the resulting `EqOn` at the original $s$. Lines 135–136 of `eta_partial_sums` rewrite the Euler-factor expression as this very Abel sum, to which the existing tail estimate applies. [A2 PNTDensLs.lean:59–72,133–153 and PNTDensLsA.lean:134–178](../sources/SOURCES.md#ch04-analytic-identity-sources)
+
+**The functional-equation call [Lean, read].** In `ZMod.completedLFunction_one_sub_even` for even $\Phi:\mathbb Z/N\mathbb Z\to\mathbb C$, the functions are $F(t)=\Lambda_\Phi(1-t)$ and $H(t)=N^{t-1}\Lambda_{\widehat\Phi}(t)$, with $\Lambda$ denoting `ZMod.completedLFunction`. The comparison set is
+$$
+U_\Phi=\{t:(t\ne0\ \text{or}\ \textstyle\sum_j\Phi(j)=0)
+              \ \text{and}\ (t\ne1\ \text{or}\ \Phi(0)=0)\}.
+$$
+It is open and preconnected as the complement of a subset of $\{0,1\}$. For $F$, reflection exchanges the two possible exceptional locations. For $H$, the Fourier value at zero is $\sum_j\Phi(j)$ and the sum of the Fourier values is $N\Phi(0)$ by double Fourier transformation. These are the two conditions used to obtain differentiability on $U_\Phi$. The inherited even comparison on $\Re t>1$ supplies an ambient germ at $2$, and line 504 applies the same identity declaration. At line 302 of `IsPrimitive.completedLFunction_one_sub`, the even primitive case with $N>1$ supplies both cancellations, so here $U_\Phi=\mathbb C$. The [Hurwitz/Mellin proof in Chapter 1](01-statement-and-fidelity.md#1226-from-the-theta-transformation-to-the-completed-hurwitz-functional-equation) supplies the earlier comparison. [ZMod.lean:409–424,459–504 and DirichletContinuation.lean:284–314](../sources/SOURCES.md#ch04-analytic-identity-sources)
+
+**Classical comparison [Paper].** Saeed Zakeri proves the interior-accumulation form for a complex domain via the order of a zero and an open-and-closed set argument. The whole-neighbourhood interface here also applies to preconnected subsets with ambient analyticity. [A Course in Complex Analysis, pp. 28–29, Lemma 1.52 and Theorem 1.53](https://pup-assets.s3.amazonaws.com/public/onix/images/9780691207582/9780691207582.pdf#page=32)
 
 ## 4.11 From separated inertia lines to residual irreducibility
 

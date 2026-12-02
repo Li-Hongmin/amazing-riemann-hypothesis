@@ -4,6 +4,10 @@
 
 Michael Stoll supplied the pinned Mathlib Euler-product construction and Dirichlet wrappers. The finite-support file credits Michael Stoll and Ralf Stephan, and the norm-product file credits Anatole Dedecker. David Loeffler and Michael Stoll are credited in the continuation file. Levent Alpöge with Claude supplied the A2 Gauss comparison, conductor-descent and product-witness consumers. Montgomery and Vaughan record the classical finite-prime proof. Hongmin Li with OpenAI Codex supplied the English exposition, exact truncations, boundary example and same-character comparison. [§2.6.4](chapters/02-functional-equations-and-primitive-characters.md#natural-number-euler-product) · [Declaration ledger](sources/SOURCES.md#ch02-natural-number-euler-product-sources)
 
+## Chapter 4 analytic identity and continuation (2026-12-03)
+
+Levent Alpöge with Claude supplied the A2 alternating Abel continuation call. The pinned Mathlib files credit Sébastien Gouëzel for analytic uniqueness, Vincent Beffara and Stefan Kebekus for isolated zeros, and David Loeffler for the even periodic functional equation. Saeed Zakeri supplies the classical comparison. Hongmin Li with OpenAI Codex supplied the English scalar exposition, hand calculations, premise deletions and the two declaration-level call traces. [§4.10.34](chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-analytic-identity) · [Source record](sources/SOURCES.md#ch04-analytic-identity-sources)
+
 ## Chapter 4 passing to the limit in a derivative (2026-12-03)
 
 Kevin H. Wilson supplied Mathlib's derivative-limit proof. Sébastien Gouëzel and Yury Kudryashov are credited in its mean value supplier, and Vincent Beffara in the holomorphic-limit file. William F. Trench supplies the classical compact-interval comparison. Levent Alpöge with Claude supplied the A2 Abel-series consumer and continuation call. Hongmin Li with OpenAI Codex supplied the English proof, two hand calculations, hypothesis-deletion examples and the declaration-level handoff. [§4.10.33](chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-derivative-limit) · [Source record](sources/SOURCES.md#ch04-derivative-limit-sources)
