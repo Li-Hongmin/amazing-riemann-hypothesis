@@ -70,6 +70,7 @@
 <!-- Chapter 11 includes §11.4.9.6 (#11496-when-the-same-dual-number-deformation-lies-on-the-local-crystalline-branch). -->
 <!-- Chapter 11 includes §11.4.9.7 (#11497-how-local-conditions-give-weighted-relations-for-the-same-global-deformation-ring). -->
 <!-- Chapter 11 includes §11.4.9.8 (#11498-why-obstruction-dimensions-bound-weighted-deformation-relations). -->
+<!-- Chapter 11 includes §11.4.9.9 (#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form). -->
 
 # Part III. Foundations built inside the archive
 

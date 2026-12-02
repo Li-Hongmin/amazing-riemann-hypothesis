@@ -4643,7 +4643,7 @@ $$
 $$
 For $x\in V$ choose a preimage in $P$ and expand through linear terms. Its constant coefficient lies in $\mathfrak m_O$ by reduction, and its old linear terms are in the base ideal. The remaining linear combination of new variables has zero class in $C$ because $p(x)=0$. Its coefficients are therefore in $\mathfrak m_O$, so its image is already in $\mathfrak m_A^2$. This is the role of `lp_taylor` and `lp_ker`.
 
-**Proof, the actual obstruction of a minimal relation.** Write $[u]:V\to k$ for the coefficient of $\epsilon_u$ in the kernel. In $A$ choose weighted, adically continuous, pointwise form-compatible matrices $\widetilde r(s)$ lifting $r(s)$ and weighted form-compatible $\widetilde\alpha_v$ lifting $\alpha_v$ with $\widetilde\alpha_{v_0}=1$. Also choose weighted admissible local lifts $r_q^*$ of $r\circ\psi_q$ over $A$. The weighted section and local lifting suppliers here are `hh_section` and `loc_graded_top`. The use of $2^{-1}$ in form lifting can be seen directly: if an invertible lift $U$ has form defect $D=U^tJU-J$ in the square-zero ideal, the right correction $1-\frac12J^{-1}D$ removes $D$, since $D^t=\pm D$ with the same sign as $J$. The archive's suppliers give the block, weight, continuity and local constraints in addition to this identity.
+**Proof, the actual obstruction of a minimal relation.** Write $[u]:V\to k$ for the coefficient of $\epsilon_u$ in the kernel. In $A$ choose weighted, adically continuous, pointwise form-compatible matrices $\widetilde r(s)$ lifting $r(s)$ and weighted form-compatible $\widetilde\alpha_v$ lifting $\alpha_v$ with $\widetilde\alpha_{v_0}=1$. Also choose weighted admissible local lifts $r_q^*$ of $r\circ\psi_q$ over $A$. The weighted section and local lifting suppliers here are `hh_section` and `loc_graded_top`. The use of $2^{-1}$ in form lifting can be seen directly: if an invertible lift $U$ has form defect $D=U^tJU-J$ in the square-zero ideal, the right correction $1-\frac12J^{-1}D$ removes $D$, since $D^t=\pm D$ with the same sign as $J$. [§11.4.9.9](#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form) constructs the continuous weighted matrix sections on the same small extension and follows their two uses in the obstruction proof. The admissible local lifts use the separate `loc_graded_top` supplier.
 
 For $u$ of weight $j$, apply $[u]$ entrywise to the following **kernel-valued** differences, and multiply on the right as shown over $k$:
 $$
@@ -4674,6 +4674,179 @@ For failure of the weight projection, put $P=k[[x,y]]$ with weights $1,0$ and $K
 **Arithmetic interface and sources.** For the fixed datum and local objects of [§11.4.9.7](#11497-how-local-conditions-give-weighted-relations-for-the-same-global-deformation-ring), the consumer `UpperTheory.V.U3.boxPres` takes `CohInp`, `LemmaP`, and `IsLocPres U (D.loc.It U) WB` and returns `BoxPres B WB`. Its application through `U3.boxPres_abs` takes `hP : Alg.LemmaP` and the weightwise finiteness and equality $\dim_k\mathrm{Ob}_j=\dim_k\mathrm{H1c}_j+\mathrm{boxDef}(j)$ for its specified frame and adjoint representation. The proof above supplies `Alg.lemmaP : Alg.LemmaP`. The local arithmetic count remains the separate input to that consumer.
 
 The proof uses the pinned A2 archive of Levent Alpöge with Claude. The announcement identifies the archive on p. 1 n. 1. For the classical Nakayama step see Stacks, Lemma 10.20.1, Tag 00DV. The two finite examples and the two premise deletions are expository calculations. The declaration map records the deeper named suppliers and the source-reading scope. [Alpöge](https://alpo.ge/remark.pdf#page=1) · [Stacks](https://stacks.math.columbia.edu/tag/00DV) · [Source ledger](../sources/SOURCES.md#chapter-11-weighted-deformation-relations-and-obstructions)
+
+#### 11.4.9.9 How continuous weighted matrix lifts preserve the same form
+
+**Motivation.** The obstruction in §11.4.9.8 measures the multiplication and framing errors of a matrix family over a small extension. To isolate those errors, the family must already satisfy the prescribed form equation. Its entries must also vary continuously on the entire parameter space and come from the prescribed weight submodules. Choosing a lift separately at each group element gives no control of continuity. The production proof makes a continuous choice in each entry, then repairs the form by an additive correction that respects the original blocks and weights.
+
+For the normalized family the archive uses $\operatorname{HH}$, which preserves $J$ exactly. In the obstruction calculation the unnormalized family recovers the similitude multiplier of the fixed reference representation by right multiplication. The form and its base changes are fixed throughout.
+
+**Example 1 (two paired blocks at residue characteristic five).** [Expository] Put $O=\mathbb Z/25\mathbb Z$, $A=O[[x]]/(x^2,5x)$, and $R=\mathbb F_5[x]/(x^2)$. The map $p:A\to R$ reduces the coefficients modulo $5$. Every element of $A$ is uniquely $a+bx$ with $a\in O$ and $b\in\mathbb F_5$. Thus $K=\ker p=(5)$ and $\mathfrak m_A=(5,x)$, so $\mathfrak m_AK=0$. The maximal ideal squares to zero in both rings. They are Noetherian complete local $O$-algebras, their structural maps are local, and every residue class is represented by a constant from $O$. The displayed quotient presents $A$ as `WPres` with one variable of weight zero in $X=\mathbb Z$. Its kernel is homogeneous, $W.z=x\in\mathfrak m_A$, and $W.\mathrm{part}(0)=A$.
+
+Take
+$$
+ J=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ (w(1),w(2))=(2,-2).
+$$
+Here the block set is $\{1,2\}$, the block map is the identity, the block involution interchanges $1$ and $2$, and the pairing weight is $c=0$. The determinant is $-1$, $J^t=J$, the block map has the prescribed codomain, and the swap squares to the identity. Both nonzero entries connect swapped blocks and have index weight sum $2-2=0$. This checks the fields `J`, `unit`, `sym`, `κ`, `blk`, `σ`, `invol`, `hblk`, `c`, and `hw` of `FormData`. In particular $J^{-1}=J$.
+
+Use $S=\mathbb Z_5$ with its usual topology and write $t$ for the residue of a point of $S$ modulo $5$. Because $5x=0$, the product $tx$ is well defined in $A$ using any integer representative. In $R$ take $h(t)=\operatorname{diag}(1+tx,1-tx)$. The two factors multiply to $1$. The matrix has the required block zeros and reduces to the identity over $\mathbb F_5$. Its diagonal entries have weight zero, and the off-diagonal zero entries belong to the required weights $4,-4$. All entries factor through the discrete quotient $S\to\mathbb F_5$. A continuous weighted preliminary lift, its defect, and its additive correction over $A$ are
+$$
+ H(t)=\begin{pmatrix}1+tx+5&0\\0&1-tx+10\end{pmatrix},\qquad
+ E(t)=15J,\qquad Z(t)=5I_2.
+$$
+Indeed the diagonal product is $1+15$, because $x^2=5x=25=0$ in $A$. The inverse of $2$ is $13$ in $O$, so $-13J^{-1}(15J)=5I_2$. The mask for the two distinct blocks keeps this diagonal matrix. Now
+$$
+ h'(t)=H(t)+Z(t)=
+ \begin{pmatrix}1+tx+10&0\\0&1-tx+15\end{pmatrix}.
+$$
+The new diagonal product is $1+25=1$. This verifies the form, block and residue conditions. The entries still factor through $S\to\mathbb F_5$, have the same assigned weights, and reduce to $h(t)$ under $p$ at every point.
+
+**Example 2 (a nonzero weight correction in one block).** [Expository] Let $k=O=\mathbb F_3$ and
+$$
+ A=k[[x,y]]/(x,y)^3,\qquad R=A/(xy),\qquad p:A\longrightarrow R.
+$$
+The kernel is the nonzero line $K=kxy$, killed by $\mathfrak m_A=(x,y)$. The two rings are finite-dimensional local $k$-algebras with nilpotent maximal ideals and residue field $k$. Their completeness, Noetherian property and local structural maps follow, and constants give all residue classes. Use the displayed presentation for $W$ with $\deg x=1$ and $\deg y=0$ in $X=\mathbb Z$. The monomial ideal $(x,y)^3$ is homogeneous and both variables map into $\mathfrak m_A$. In particular $x,xy\in W.\mathrm{part}(1)$ and $x^2\in W.\mathrm{part}(2)$.
+
+Take
+$$
+ J=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},\qquad
+ (w(1),w(2),w(3))=(1,0,-1).
+$$
+The block set is a singleton, the block map is constant and the involution is the identity, so every nonzero entry pairs the prescribed blocks. The determinant is $-1$, $J^t=J$, and $c=0$ works for each of the three nonzero entries $(1,3),(2,2),(3,1)$. Thus this also gives all the fields of `FormData`, with $J^{-1}=J$.
+
+Write $E_{ab}$ for a matrix unit. On $S=\mathbb Z_3$, let $t$ again denote the residue at a parameter point. Put $N=E_{12}-E_{23}$ and
+$$
+ B(t)=I_3+txN+2t^2x^2N^2
+     =\begin{pmatrix}1&tx&t^2x^2\\0&1&-tx\\0&0&1\end{pmatrix}.
+$$
+Here $N^2=-E_{13}$ and $2^{-1}=2$. From $N^tJ=-JN$ one gets $(N^2)^tJ=JN^2$ and $N^tJN=-JN^2$. In $B(t)^tJB(t)$ the linear terms cancel and the quadratic coefficient of $t^2x^2JN^2$ is $2+2-1=0$ in $k$. Higher terms vanish by $x^3=0$. Hence $B(t)$ preserves $J$ and is the identity modulo the maximal ideal. Take $h(t)=p(B(t))$ and choose $H(t)=B(t)+xyE_{12}$. Its $(1,2)$ and $(2,3)$ entries are of weight $1$ and its $(1,3)$ entry is of weight $2$. Its diagonal is of weight zero, and every remaining entry is zero.
+
+As $\mathfrak m_Axy=0$, the defect and correction are
+$$
+ E(t)=xy(E_{32}+E_{23}),\qquad
+ Z(t)=-2J^{-1}E(t)=xy(E_{12}+E_{23}).
+$$
+For the defect, $JE_{12}=E_{32}$ and $E_{21}J=E_{23}$. Multiplying the defect by $J^{-1}=J$ sends $E_{32}$ to $E_{12}$ and fixes $E_{23}$. The one-block mask keeps all entries. The same corrected family is
+$$
+ h'(t)=H(t)+Z(t)=
+ \begin{pmatrix}
+ 1&tx+2xy&t^2x^2\\
+ 0&1&-tx+xy\\
+ 0&0&1
+ \end{pmatrix}
+ =B(t)+2xyN .
+$$
+The added entries are in weight $1$. The linear contribution to the form of $B(t)+2xyN$ is $2xy(N^tJ+JN)=0$, since $B(t)-I_3$ has entries in $\mathfrak m_A$, and the quadratic contribution is zero since $(xy)^2=0$. Thus $h'(t)^tJh'(t)=J$. The block condition is automatic, the residue is the identity, all entries factor through $\mathbb F_3$, and $p(h'(t))=h(t)$ for all $t$.
+
+**Definitions.** [Lean, read] From here, source paths are relative to `src/Development/AutomorphicArithmetic/AutomorphicVarieties/CommutativeAlgebra/` in A2. Let $O$ be a commutative Noetherian local ring complete for its maximal ideal, and let $A,R$ be commutative $O$-algebras satisfying `IsCO`. This requires each algebra to be Noetherian, local and complete for its maximal ideal, the structural map to be local, and each residue class to come from $O$. Write $\mathfrak m_A,\mathfrak m_R$ for their maximal ideals and $k=O/\mathfrak m_O$. The maps to $k$ are the common residue maps $\operatorname{res}_A,\operatorname{res}_R$. For any $O$-algebra map $p:A\to R$, $\operatorname{res}_R\circ p=\operatorname{res}_A$. In particular $K=\ker p\subseteq\mathfrak m_A$. If $p$ is surjective, $p(\mathfrak m_A^n)=\mathfrak m_R^n$ for every $n$, by the residue identity and compatibility of ideal images with powers. [Lean, read] `ResMapBijective.lean:9–75` · `ContSection.lean:61–76`.
+
+Let $X$ be a finite free abelian group. A single presentation $W$ consists of a finite variable set $\Lambda$, variable weights $\operatorname{wt}:\Lambda\to X$, and a surjective $O$-algebra map $\pi:O[[z_\lambda:\lambda\in\Lambda]]\to A$ whose kernel is stable under projection onto each monomial weight. Write $P_j=W.\mathrm{part}(j)$ for the $O$-submodule of images of series supported at weight $j$. All variable images $W.z(\lambda)$ are required to be in $\mathfrak m_A$. The target weight condition is membership in $p(P_j)$ for this very presentation. We have $P_iP_j\subseteq P_{i+j}$ and $1\in P_0$. For a topological space $S$ and ideal $\mathfrak a$, `AdicCont` means that for every $n$ the function modulo $\mathfrak a^n$ is locally constant. This convention includes the whole of $S$ and imposes no compactness or group structure on it. [Lean, read] `ResMapBijective.lean:74–132,145–179`.
+
+Let $\iota$ be a finite matrix index set with decidable equality and $w:\iota\to X$ its weights. The data $\Phi=\mathrm{FormData}(O,w)$ consist of an invertible matrix $J$ over $O$ with $J^t=J$ or $J^t=-J$, a block map $b:\iota\to\kappa$, an involution $\sigma$ of the block set $\kappa$, and a common pairing weight $c\in X$. Each nonzero $J_{ad}$ satisfies $b(d)=\sigma(b(a))$ and $w(a)+w(d)=c$. Write $J_A,J_R$ for the images of this same $J$. A matrix $M$ over $D=A$ or $R$ satisfies $\Phi.\operatorname{HH}$ exactly when
+$$
+ M^tJ_D M=J_D,\qquad M_{ab}=0\ \text{if }b(a)\ne b(b),\qquad
+ \operatorname{res}_D(M)=I .
+$$
+In this equation and below, residue maps and $p$ act on matrices entry by entry. [Lean, read] `FramedTwoCoboundaries.lean:9–26,101–110`.
+
+**Lemma 11.4.9.9a (continuous selection in one prescribed weight).** [Lean, read] Let $p:A\to R$ be surjective with $\mathfrak m_AK=0$. Under the preceding hypotheses on $O,A,R,W$, let $x:S\to R$ be $\mathfrak m_R$-adically continuous and take values in $p(P_j)$. There is a function $y:S\to P_j$ such that $p(y(s))=x(s)$ for every $s$, and $y$ is $\mathfrak m_A$-adically continuous.
+
+*Proof.* Since $A$ is Noetherian and $\mathfrak m_A K=0$, $K$ is a finite-dimensional vector space over $k$. Multiplication by $a\in A$ on $K$ equals multiplication by any coefficient in $O$ lifting the residue of $a$. Consequently the intersection of $K$ with an $O$-submodule of $A$ is an $A$-submodule. The two descending chains
+$$
+ K\cap\mathfrak m_A^n,\qquad K\cap(P_j+\mathfrak m_A^n)
+$$
+therefore stabilize, say at $N_0$ and $N_1$, respectively. Krull intersection makes the stable value of the first chain zero. This means that $p$ is injective on $\mathfrak m_A^{N_0}$. The stable value of the second chain is $K\cap P_j$, by `part_closed`. [Lean, read] `ContSection.lean:6–53,77–108`.
+
+Here is the closure argument at the level used by the second chain. In the power series ring $Q=O[[z_\lambda]]$, let $I_Q$ be generated by the variables and the image of $\mathfrak m_O$. Its image under $\pi$ equals $\mathfrak m_A$. Inclusion follows from the hypotheses on the variable images and the local structural map. For the reverse inclusion, any series mapping into $\mathfrak m_A$ has nonunit constant coefficient, since a series with unit constant coefficient is a unit. Subtract that constant coefficient and use `mem_span_X` to put the remainder in the variable ideal. Its proof assigns each nonconstant monomial to a variable dividing it, factors that variable out, and sums the resulting finitely many variable multiples. The generators of $I_Q$ are homogeneous. So are the products generating $I_Q^n$, and the ideals they generate are stable under projection onto a weight. In fact the weight-$j$ component of a multiple of a weight-$d$ series is the weight-$(j-d)$ component of the multiplier times that series, by coefficient convolution. Now suppose $a=\pi(f)$ belongs to $P_j+\mathfrak m_A^n$ for all $n$. For each $n$ write $f=f_{j,n}+g_n+q_n$ where $f_{j,n}$ has weight $j$, $g_n\in I_Q^n$ and $q_n\in\ker\pi$. The choices of $f_{j,n},g_n,q_n$ may depend on $n$. If $\operatorname{pr}_j$ projects onto weight $j$, then $f-\operatorname{pr}_j f=(g_n-\operatorname{pr}_j g_n)+(q_n-\operatorname{pr}_j q_n)$. Its image belongs to every $\mathfrak m_A^n$, hence is zero. Thus $a=\pi(\operatorname{pr}_j f)\in P_j$. [Lean, read] `PartClosed.lean:6–134`.
+
+Set $d=\max(N_0,N_1)$. Each $a\in p(P_j)\cap\mathfrak m_R^d$ has a unique lift in $\mathfrak m_A^d$, and that lift belongs to $P_j$. Indeed, choose $e\in P_j$ with $p(e)=a$ and a deep lift $v\in\mathfrak m_A^d$ with $p(v)=a$ using $p(\mathfrak m_A^d)=\mathfrak m_R^d$. Then $e-v\in K\cap(P_j+\mathfrak m_A^{N_1})=K\cap P_j$, so $v\in P_j$. Uniqueness follows from injectivity on $\mathfrak m_A^{N_0}$. [Lean, read] `ContSection.lean:109–123`.
+
+For each class $q$ of $R/\mathfrak m_R^d$ represented by an element of $p(P_j)$, choose a representative $b_q\in P_j$ with $p(b_q)$ in that class. Assign zero on the other classes. For $q(s)=[x(s)]_d$, let $v_s$ be the unique deep lift of $x(s)-p(b_{q(s)})$. This difference belongs to $p(P_j)\cap\mathfrak m_R^d$. Set $y(s)=b_{q(s)}+v_s$. This proves the weight condition and the exact lift identity.
+
+For continuity fix $s_0\in S$ and a depth $n$. On a neighborhood of $s_0$ one has $x(s)-x(s_0)\in\mathfrak m_R^{\max(n,d)}$. There $q(s)=q(s_0)$. Lift the difference into $\mathfrak m_A^{\max(n,d)}$. This lift and $v_s-v_{s_0}$ have the same image and both lie in $\mathfrak m_A^{N_0}$, so they agree. Hence $y(s)-y(s_0)\in\mathfrak m_A^n$. One choice per quotient class and the uniqueness of the deep increments give the required local constancy at every depth. $\square$ [Lean, read] `ContSection.lean:124–177`.
+
+**Lemma 11.4.9.9b (the support of the inverse form).** [Lean, read] If $(J^{-1})_{ad}\ne0$, then $b(d)=\sigma(b(a))$ and $w(a)+w(d)=c$.
+
+*Proof.* Fix $a$. Let $D$ be the diagonal projector onto indices $i$ with $b(i)=b(a)$ and $w(i)=w(a)$, and let $D'$ project onto indices $i$ with $b(i)=\sigma(b(a))$ and $w(a)+w(i)=c$. For each nonzero entry $J_{ij}$, the conditions selecting $i$ for $D'$ and selecting $j$ for $D$ are equivalent. Indeed $b(j)=\sigma(b(i))$ with $\sigma^2=1$, and $w(i)+w(j)=c$. At zero entries both products vanish. Therefore $D'J=JD$ and $J^{-1}D'=DJ^{-1}$. At $(a,d)$ the right side is $(J^{-1})_{ad}$, so the left side can be nonzero only when $d$ is selected by $D'$. This uses the two-sided inverse of the original $J$ over $O$. Its image over $A$ has the same support implication, since a source entry zero over $O$ maps to zero. $\square$ [Lean, read] `HhSection.lean:47–78,237–245`.
+
+**Lemma 11.4.9.9c (small-extension linearization).** [Lean, read] Assume $\mathfrak m_A\ker p=0$. If $\operatorname{res}_A(H)=I$ and $p(Z)=0$, then
+$$
+ (H+Z)^tJ_A(H+Z)=H^tJ_AH+Z^tJ_A+J_AZ,
+ \qquad \operatorname{res}_A(H+Z)=I.
+$$
+
+*Proof.* The entries of $H-I$ and $Z$ lie in $\mathfrak m_A$, and the entries of $Z$ lie in $K$. Every summand of $(H-I)^tJ_AZ$, $Z^tJ_A(H-I)$ and $Z^tJ_AZ$ contains a factor from $\mathfrak m_A$ and one from $K$, so is zero. Expand the product and use $\operatorname{res}_A(Z)=0$. $\square$ [Lean, read] `HhSection.lean:5–45`.
+
+**Theorem 11.4.9.9 (one continuous weighted lift preserving the form).** [Lean, read] With $O,A,R,\iota,X,w,\Phi,W$ as above, assume $2\in O^\times$, $p:A\to R$ is a surjective $O$-algebra map, and $\mathfrak m_A\ker p=0$. Let $S$ be any topological space and let $h:S\to\operatorname{Mat}_\iota(R)$ satisfy $\Phi.\operatorname{HH}(h(s))$ for every $s$. Assume every entry is $\mathfrak m_R$-adically continuous on $S$ and $h(s)_{ab}\in p(P_{w(a)-w(b)})$ for all $s,a,b$. Then there exists one family $h':S\to\operatorname{Mat}_\iota(A)$ such that
+
+1. $\Phi.\operatorname{HH}(h'(s))$ for every $s$,
+2. $s\mapsto h'(s)_{ab}$ is $\mathfrak m_A$-adically continuous for all $a,b$,
+3. $h'(s)_{ab}\in P_{w(a)-w(b)}$ for all $s,a,b$, and
+4. $p(h'(s))=h(s)$ for every $s$.
+
+This is `UpperTheory.V.Alg.hh_section` in `HhSection.lean:212–262`.
+
+*Proof.* For each $(a,b)$, apply Lemma 11.4.9.9a to $x(s)=h(s)_{ab}$ at $j=w(a)-w(b)$ to choose a family $y_{ab}:S\to P_j$. Let $\mathcal B$ be the entrywise mask that keeps $(a,b)$ if the two indices lie in the same block and assigns zero otherwise. Define $H(s)=\mathcal B((y_{ab}(s))_{ab})$. The mask is fixed in $s$, so each entry of $H$ is continuous and of its assigned weight. The off-block target entries vanish by $\operatorname{HH}$, so $p(H(s))=h(s)$ everywhere. The residue identity then gives $\operatorname{res}_A(H(s))=I$. [Lean, read] `HhSection.lean:218–232`, with the residue step at `:91–98`.
+
+For a fixed parameter write
+$$
+ E=H^tJ_AH-J_A,\qquad
+ C=(J^{-1})_A,\qquad
+ u=(2^{-1})_A,\qquad Z_0=C(-uE),\qquad Z=\mathcal B(Z_0).
+$$
+The form identity over $R$ gives $p(E)=0$. If $J_A^t=\epsilon J_A$ with $\epsilon=1$ or $-1$, then $E^t=\epsilon E$. Also $E_{ab}$ is zero unless $b(b)=\sigma(b(a))$. In the sum for $(H^tJ_AH)_{ab}$, a nonzero summand $H_{da}(J_A)_{de}H_{eb}$ forces $b(d)=b(a)$ and $b(e)=b(b)$, and the middle entry forces $b(e)=\sigma(b(d))$. The same restriction holds for $(J_A)_{ab}$. [Lean, read] `HhSection.lean:96–129`.
+
+Since $J_AC=I$, one has $J_AZ_0=-uE$. Every entry of $Z_0$ is in $K$, and hence so is every entry of $Z$. The masked matrix still satisfies $J_AZ=-uE$. In the entry $(a,b)$ of $J_AZ$, each possibly nonzero factor $(J_A)_{ad}$ forces $b(d)=\sigma(b(a))$. If $b(b)=\sigma(b(a))$, the corresponding $(Z_0)_{db}$ survives the mask, giving $(J_AZ_0)_{ab}$. Otherwise all those terms vanish, as does $E_{ab}$ by its support rule. Taking the transpose of $J_AZ=-uE$ and using $\epsilon^2=1$ gives $Z^tJ_A=-uE$. Lemma 11.4.9.9c now gives
+$$
+ (H+Z)^tJ_A(H+Z)=J_A+E-2uE=J_A.
+$$
+The mask gives block support, the linearization gives congruence to the identity, and $p(Z)=0$ gives the original reduction. This is the pointwise calculation of `fix_point`, which only needs a right inverse of $J_A$. The production theorem specifically chooses $C=(J^{-1})_A$ to control the weights of the resulting family. [Lean, read] `HhSection.lean:80–166,233–241`.
+
+It remains to check continuity and the weight of this very correction. The predicate `Good` at weight $j$ means that an entry function is $\mathfrak m_A$-adically continuous and takes values in $P_j$. The zero function is good at every weight. Sums and differences of good functions of the same weight, and finite sums of such functions, remain good. A product has the sum of the weights. At each depth these assertions follow from closure of locally constant functions under the quotient ring operations. For weights they follow from the submodule and graded multiplication properties of $P_j$. A constant from $O$ is good at weight zero, and the zero constant can be used at any requested weight. In particular $(J_A)_{ad}$ is good at $c-w(a)-w(d)$ by the form support rule. By Lemma 11.4.9.9b, $C_{ad}$ is good at $w(a)+w(d)-c$. [Lean, read] `HhSection.lean:168–207,242–245`.
+
+In the entry $(a,b)$ of $E(s)$ the summand $H_{da}(J_A)_{de}H_{eb}$ has weight
+$$
+ (w(d)-w(a))+(c-w(d)-w(e))+(w(e)-w(b))=c-w(a)-w(b).
+$$
+Subtracting $(J_A)_{ab}$ therefore gives a good entry at that weight. In the entry $(a,b)$ of $C(-uE(s))$ each summand has weight
+$$
+ (w(a)+w(d)-c)+0+(c-w(d)-w(b))=w(a)-w(b).
+$$
+Here $-u$ is the image of the fixed scalar $-2^{-1}$ from $O$. Applying the mask again preserves goodness, since an erased entry becomes zero. Adding $H(s)$ gives a single good family $h'(s)=H(s)+Z(s)$ with the form and reduction identities already established for each $s$. This supplies all four clauses. $\square$ [Lean, read] `HhSection.lean:246–262`.
+
+**Remark (deleting the unit hypothesis).** [Expository] Take $O=A=\mathbb Z/8\mathbb Z$, $R=\mathbb Z/4\mathbb Z$, $p$ reduction, and $K=(4)$. The structural maps are local with common residue field $\mathbb F_2$, the rings are Noetherian and complete, and $\mathfrak m_AK=(2)(4)=0$. Use the empty-variable presentation of $A=O$ with $X=\mathbb Z$, so $P_0=A$. Take $J=I_2$, $w=(0,0)$, a single block, identity block involution, and $c=0$. The determinant is $1$, $J^t=J$, and each nonzero entry pairs the prescribed block and has weight sum zero. For a one-point parameter space let
+$$
+ h=\begin{pmatrix}1&2\\2&1\end{pmatrix}\pmod 4 .
+$$
+This reduces to $I_2$ modulo $2$, and $h^th=I_2$ modulo $4$, since the diagonal dot products are $5$ and the off-diagonal ones are $4$. The weight and continuity hypotheses hold. In any lift modulo $8$ the first column has an odd top entry and a bottom entry congruent to $2$ modulo $4$. Their squares modulo $8$ are $1$ and $4$, so the first diagonal entry of the lifted form is $5$. There is no lift preserving $J$. Here $2$ is a nonunit. The modulus-eight model tests precisely the deletion of that hypothesis.
+
+**Remark (square-zero alone in the calculation).** [Expository] For $O=\mathbb F_5$, let $A=O[[x]]/(x^6)$ and $R=O[[x]]/(x^3)$ with the quotient $p$, one variable of weight zero, and a singleton parameter space. Use the symmetric $J$, two blocks, involution, and index weights of Example 1. The rings are again Noetherian complete local with the same residue field. The ideal $K=(x^3)$ has $K^2=0$, and $\mathfrak m_AK=(x^4)\ne0$. The preliminary lift $H=\operatorname{diag}(1+x,1-x+x^2)$ is weighted, is block diagonal, and has residue $I_2$. The diagonal product is $1+x^3$, so its image is an isometry over $R$. Here $E=x^3J$ and $Z=2x^3I_2$ is the prescribed half-error correction. The corrected diagonal product in $A$ is
+$$
+ 1+x^3+2x^3(2+x^2)+4x^6=1+2x^5\ne1.
+$$
+The cross terms involving $H-I_2$ survive. This example shows failure of the formula. A different lift in this example exists, for instance $\operatorname{diag}(1+x,(1+x)^{-1})$.
+
+**The obstruction consumer.** [Lean, read] In `ObsClass.lean:94–125`, fix the same $p,W,\Phi$, reference lift $r_0$, framed object $(p\circ i,r,\alpha)$ and frame $F$ as in §11.4.9.8. Let $r_{0,D}$ denote the entrywise image of $r_0$ in the coefficient ring $D$. The first call to `hh_section` uses $S=\Gamma$ and
+$$
+ h(s)=r(s)r_{0,R}(s^{-1}).
+$$
+The form, block and residue clauses come from `InH` in `IsFramed`. The entries are adically continuous by `Lift.cont`, base change, continuity of inversion in $\Gamma$ and finite matrix multiplication. The reference matrices are supported at $w(a)=w(b)$ by the last field of `Normalises`, and their entries come from $O$. They therefore satisfy the required entry weights, and matrix multiplication adds $w(a)-w(d)$ and $w(d)-w(b)$ to $w(a)-w(b)$. The proof uses this rule in the image submodules $p(P_j)$. With the output $H_\Gamma$ of `hh_section`, it takes $\widetilde r(s)=H_\Gamma(s)r_{0,A}(s)$. Multiplication by the reference matrices preserves the continuity and entry weights. The reference inverse cancels on the right, so $\widetilde r(s)r_{0,A}(s^{-1})=H_\Gamma(s)$ and $p(\widetilde r(s))=r(s)$. In particular $\widetilde r(s)^tJ_A\widetilde r(s)=r_{0,A}(s)^tJ_A r_{0,A}(s)$, with the base-changed multiplier supplied by `Normalises`. At this stage $\widetilde r$ is a matrix-valued function, and its multiplicativity is tested by the obstruction. [Lean, read] `FramedTwoCoboundaries.lean:49–52,104–110,227–230` · `ResMapBijective.lean:276–279` · `ObsClass.lean:12–54,85–92,107–133`.
+
+The second call uses the original frame index set $F.T$ with the discrete topology and the given family $\alpha$. It returns a weighted $\operatorname{HH}$ lift $\beta$. The proof sets $\widetilde\alpha_{v_0}=I$ and $\widetilde\alpha_v=\beta_v$ elsewhere. The identity has the required weights and form, and it reduces to $\alpha_{v_0}=I$. This enforces the distinguished frame exactly. The local matrices $r_q^{\mathrm{loc}}$ are obtained separately by `loc_graded_top`, which also supplies the given local condition. [Lean, read] `ObsClass.lean:134–165`.
+
+The three resulting errors are
+$$
+ \begin{aligned}
+ &\widetilde r(s)\widetilde r(t)-\widetilde r(st),\\
+ &\widetilde r(\phi_v(s))\widetilde\alpha_v-
+           \widetilde\alpha_v\,(\rho_v\otimes_i A)(s),\\
+ &\widetilde r(\psi_q(s))-r_q^{\mathrm{loc}}(s).
+ \end{aligned}
+$$
+They have entries in $K$ by the exact reductions and the given multiplication and framing identities over $R$. Here $(\rho_v\otimes_i A)(s)$ denotes the specified local reference matrix mapped along $i:B\to A$. For each kernel generator $u$, apply its coefficient map `co u` entrywise and multiply on the right by $\bar r(st)^{-1}$, $\bar r(\phi_v(s))^{-1}$ or $\bar r(\psi_q(s))^{-1}$, respectively. The result is the triple that `obs_cocycle` supplies in `framedTwoCocycles` for the weight of the kernel generator $u$. Its image in `Frame.Ob` is the obstruction class for that generator. `ObsClass` maps these same lifts and errors through a test quotient and uses `obs_correct` when the class combination vanishes. This is the section supply consumed by `LemmaP` at `LemmaP.lean:371`. The arithmetic weighted-presentation theorem then uses `LemmaP` as specified in §11.4.9.7. [Lean, read] `ObsClass.lean:167–186,209–261` · `FramedTwoCoboundaries.lean:185–216` · `LemmaP.lean:371–373`.
+
+**Reading boundary.** The local [Lean, read] reconstruction includes the complete `hh_section` and `cont_section` bodies, and the weight-closure argument in `part_closed`. The finite-variable factorization is read in `IntegralCasts/CapelliIdentities/MemSpanVariable.lean:3–52` relative to `src/Development/AutomorphicArithmetic/`. The deeper continuous-choice inputs are Mathlib's Krull-intersection theorem `Ideal.iInf_pow_eq_bot_of_isLocalRing`, and the library construction making $K$ a finite Artinian module via `Module.IsTorsionBySet.module`, `Module.Finite.of_restrictScalars_finite`, `isArtinian_of_fg_of_artinian'`, `isArtinian_of_surjective_algebraMap` and `wellFounded_lt`. The library quotient and locally constant function interfaces and the determinant-based matrix inverse are used at their stated properties. The local lift, kernel coefficient and cochain correction inputs stay at the consumer boundary here. The two worked examples and the deletion checks are the book's calculations. The announcement locates A2 at p. 1 n. 1. For Krull intersection see the Stacks Project, *Commutative Algebra*, printed p. 121, Lemma 51.4, Tag 00IP (web Lemma 10.51.4). Independent review, kernel replay, and reachability from `Main` remain [Open] for this reading. [Author announcement](https://alpo.ge/remark.pdf#page=1) · [Krull intersection](https://stacks.math.columbia.edu/tag/00IP) · [Source ledger](../sources/SOURCES.md#chapter-11-continuous-weighted-matrix-lifts)
 
 ### 11.4.10 A torsion bound for exceptional twists
 
@@ -4797,6 +4970,7 @@ $\mathbb F_q(X)$ [Paper; Masullo pp. 534–536]).
 | `exists_unram`, `gd_chHom`, `oneChar_unram`, `U3.oneChar`; `coefSup`, `coefIndep`, `qoExt`; `exists_dat`, `dat_facts`, `gdLoc`; `sha_inj_gen`, `sha_inj`, `vlen_le`; `model_upper`, `twoPt_shape`, `isPt_push`, `ptHyp_of`; parallel `Th.oneChar`, `Z.Kato.oneChar` | `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/OneCharOf.lean:43,64,102,158`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/CoefSup.lean:104`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/CoefIndep.lean:68`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/SelmerTransport/QoExt.lean:17`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/ExistsDat.lean:134`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/DatFacts.lean:70`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/EqOfIndexTwo.lean:157`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/ShaInjGen.lean:338`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/ShaInj.lean:29`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/VlenLe.lean:52`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/ModelUpper.lean:103`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/PtShape.lean:85`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/IsPtOf.lean:124`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/PtHypOf.lean:64`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/TheoremsMuLinked/GaloisRepresentationTypes/OneChar.lean:196`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/KatoQuadraticCharacters/OneChar.lean:158` | [§11.4.9.1](#11491-how-an-unramified-single-character-enters-the-rigidity-bound): unramified coefficient replacement ($e_{\mathcal O'}=1$) and base-change invariance of `Vn`; inverse scalar action $\Psi^{-1}$, away-from-$\ell N$ inertia vanishing, $\ell$-adic inertia killer and weight-$-1$ skew-subdiagonal embedding `ShaU[b] → shaCoc` (`Vlen ≤ M.len`); graded trace-difference orbit bound `M.len / e_O ≤ 2 ∑ v_l(tr ρ(σ) - t)` over one-layer `[Lean]`/`[Open]` automorphy and commutative-algebra suppliers. | [Lean, read] |
 | `der_uniq`, `main_der`, `isDeform_normalised_iff`, `isDeform_cob` | `UnitaryThreeGroups/ModelLower.lean:183–191,296–365`, `UnitaryThreeGroups/DefNorm.lean:5–24`, `UnitaryThreeGroups/DefCob.lean:27–57` | [§11.4.9.2](#11492-from-square-zero-deformations-to-unique-derivations) constructs the unique global point derivation and its integral model comparison. | [Lean, read] |
 | `rtTangent`, `dualCr`, `on_iff_inDcr`, `chartCount` | `PadicHodgeTheory/RtTangent.lean:18–20`, `ModularityArgument/CrystallineOrdinaryIdeals/QcontDual.lean:47–72`, `PadicHodgeTheory/DualCr.lean:35–62`, `ModularityArgument/CrystallineOrdinaryIdeals/OnOrdinaryComponentIffContinuousCrystallineLift.lean:71–104`, `PadicHodgeTheory/ChartCount.lean:99–139` | [§11.4.9.6](#11496-when-the-same-dual-number-deformation-lies-on-the-local-crystalline-branch) identifies finite membership for the same lift and cocycle and traces the forward chart call. | [Lean, read] |
+| `cont_section`, `hh_section`, `obs_class` | `CommutativeAlgebra/ContSection.lean:55–177`, `CommutativeAlgebra/HhSection.lean:212–262`, `CommutativeAlgebra/ObsClass.lean:122–186` | [§11.4.9.9](#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form) repairs continuously selected entries in the prescribed weights and reuses the repaired matrices in the global and framing errors. | [Lean, read] |
 | `TWPl`, `LocCFT`, `ArPl`, `FirstOrderDualArithmeticBound`, `TaylorWilesObstructionBound`, `HasAut`, `PfromAut` | `src/Development/AutomorphicArithmetic/AutomorphicVarieties/PatchingModules/TaylorWilesObstructionBound.lean:88,115,119,126,136,147,150` | Definition 11.3(4): Taylor–Wiles prime systems and patching theorem `PfromAut` on universal ordinary determinant rings (statement `R3`, cone 1,711; 50k-line `PatchingModules/` proof cone `[Open]`). | [Lean, read] |
 | `vwin_of_hypotheses_H_E_alt`, `v_window_of_literal_automorphy_n`; `local_inputs_from_literature`, `automorphic_inputs_from_literature`, `cm_abelian_inputs_from_literature`, `automorphic_window_of_inputs`; `UpperTheory.One.vwin_of_row` | `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/WindowBoundOfLiteratureLevel.lean:25,33`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean:18,38,59,71`; `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean:4` | Theorem 11.4: top-level deduction of `VWin` from `Row0b` and `OpenImageCondition` (top files `R3`; 157,603-module internal proof cone `[Lean]` / `[Open]`). | [Lean, read] |
 | `isPerfectPairing_localInvRootsOfUnity`; `exists_injective_biproduct_coind`, `coindDualIso`, `bijective_dualityMap_coind`, `dualShortComplex_shortExact`, `cupPairing_δ_eq`, `dualityMap_δ`, `GroupDualityHypotheses.bijective_dualityMap`; `bijective_dualityMap_of_group`; `dualRepRootsOfUnityIso`, `bijective_localDualityPairing`, `bijective_localDualityPairing_flip`, `tate_local_duality` | `src/GroundTheory/ProfiniteCohomology/LocalTateDuality/EqZeroOfForallCupPairingZmodMulEqZeroLeft.lean:117`; `src/GroundTheory/ProfiniteCohomology/PoincareDuality/CupPairingEvalPairingCohomologyMap.lean:207`; `src/GroundTheory/ProfiniteCohomology/PoincareDuality/InducedDual.lean:259`; `src/GroundTheory/ProfiniteCohomology/PoincareDuality/Induced.lean:242`; `src/GroundTheory/ProfiniteCohomology/PoincareDuality/TensorHomZmodDualIsoZmodMulPairing.lean:116`; `src/GroundTheory/ProfiniteCohomology/PoincareDuality/DeltaPairing.lean:45`; `src/GroundTheory/ProfiniteCohomology/PoincareDuality/Devissage.lean:47,400`; `src/GroundTheory/ProfiniteCohomology/PoincareDuality.lean:333`; `src/GroundTheory/ProfiniteCohomology/CartierDual.lean:114`; `src/GroundTheory/ProfiniteCohomology/LocalTateDuality/TensorHomDualRepRootsOfUnityIsoCartierPairing.lean:130,146,174` | §§11.4.5–11.4.6: finite root-of-unity $(1,1)$ perfect cup pairing, coinduced cyclic embedding and contragredient exactness, $\delta$-pairing anti-commutativity, five-stage degree-two dévissage across $r+s=2$, and Cartier local Tate duality for arbitrary finite modules with $(\lvert M \rvert : K) \neq 0$. | [Lean, read] |

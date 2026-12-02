@@ -3100,3 +3100,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Armand Borel and Jacques Tits** give the rational disjoint Bruhat decomposition. [Original, §5.15, pp. 100–101](https://www.numdam.org/item/PMIHES_1965__27__55_0.pdf)
 - **Levent Alpöge with Claude** give the finite entry comparison, the disjointness and quotient proofs, and the Borel cell label in A2. **Chris Birkbeck and the Mathlib community** provide the double-coset API, permutation matrices, determinant and finite-sum algebra. [Pinned sources](sources/SOURCES.md#ch07-borel-uniqueness)
 - **Hongmin Li with Codex** explain the entry and quotient proofs and work out the complete flag intersections and the one-sided block comparisons on the two matrices from §7.4.3.26. [Subsection](chapters/07-chains-of-theta-lifts.md#74327-why-the-same-matrix-gives-only-one-permutation)
+
+### Chapter 11 11.4.9.9 continuous weighted matrix lifts
+
+- **Levent Alpöge with Claude.** The pinned A2 archive supplies the continuous scalar selector in a prescribed weight, the weighted form correction and its two applications in the obstruction construction. [Declaration ledger](sources/SOURCES.md#chapter-11-continuous-weighted-matrix-lifts)
+- **Mathlib contributors and the Stacks Project.** Johan Commelin is credited on the locally constant function file, Anne Baanen and Lu-Ming Zhang on the matrix inverse file, Andrew Yang on the filtration file containing Krull intersection, and Chris Hughes on the Artinian module file. Stacks records the classical Krull-intersection theorem. [Library and literature](sources/SOURCES.md#chapter-11-continuous-weighted-matrix-lifts)
+- **Hongmin Li with Codex.** The English proof explanation, two finite lifting models, two premise checks, and the account of the same global and framing lifts in the obstruction consumer. [Chapter text](chapters/11-the-window-bound-vwin.md#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form)
