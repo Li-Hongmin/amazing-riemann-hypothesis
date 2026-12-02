@@ -2975,6 +2975,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib and classical background.** Johan Commelin is credited on module finiteness. Mario Carneiro, Kevin Buzzard and María Inés de Frutos-Fernández are credited on the Noetherian module file. John Voight supplies the classical left order construction and proof over a Noetherian domain. [Source register](sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
 - **Open book.** Hongmin Li with OpenAI Codex assistance supplies the English derivation, the matrix and dual-number calculations, the deletion controls and the traced consumer. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#why-every-finite-dimensional-rational-algebra-has-a-full-integral-order)
 
+### Chapter 12 §12.4.4, local freeness and Azumaya orders
+
+- **Levent Alpöge with Claude.** A2 supplies the fixed-basis coordinate descent, the determinant calculation and its Azumaya instance, together with the call in the local matrix construction. [Declaration register](sources/SOURCES.md#chapter-12-local-freeness-and-azumaya-orders)
+- **Mathlib and classical background.** Yunzhou Xie and Jujian Zhang are credited on the Azumaya definitions. The source register credits the determinant, inversion and flatness inputs. John Voight gives the classical action isomorphism and the Lipschitz order. [Source register](sources/SOURCES.md#chapter-12-local-freeness-and-azumaya-orders)
+- **Open book.** Hongmin Li with OpenAI Codex assistance supplies the English proof, the two full action-matrix calculations, the deletion controls and the connection to the published model. [Subsection](chapters/12-galois-representations-and-local-langlands.md#why-a-fixed-integral-order-is-azumaya-at-almost-every-prime)
+
 ### Chapter 12 §12.4.4, cofinite integral matrix models
 
 - **Levent Alpöge with Claude.** A2 supplies the cofinite matrix units, the single normalized coordinate model, and the descent of a fixed polynomial and its Bézout witnesses to the integral center. [Source register](sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
