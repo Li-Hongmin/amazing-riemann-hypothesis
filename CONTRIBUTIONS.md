@@ -2880,7 +2880,7 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude.** The A2 archive defines `LFun.dv` and proves `LvTw_div_dv_split` and `localZetaOn_split`, which turn `UnramifiedDoublingGL` into the local zeta statement used on the main path by `heckeForm_of_doubling'`. [Lean, read] [Source record](sources/SOURCES.md#chapter-19-split-place-dv)
 - **Chao Li; W. T. Gan, Y. Qiu and S. Takeda.** The restated factor $b_{k,v}(s)=\prod_{i=1}^kL(2s+i,\eta_v^{k-i})$ (arXiv:2402.12159v2, p. 6) and the pointer to Lapid–Rallis p. 334 (§11.6, p. 54). [Paper]
 - **Michael Harris, Stephen S. Kudla and William J. Sweet.** The local normalizing factor $b_n(s,\chi)=\prod_{r=0}^{n-1}L(2s+n-r,\chi^\circ\varepsilon_{E/F}^{\,r})$ in `(6.16)`, p. 970, used in the spherical intertwining ratio `(6.14)` and reciprocal Whittaker normalization `(6.17)`. [Paper] [Source record](sources/SOURCES.md#chapter-19-split-place-dv)
-- **This book.** Hongmin Li with AI assistance wrote §19.5.1: the $\mathrm{GL}_1$ hand computation, an exact-arithmetic $\mathrm{GL}_2$ check of the number of factors, the textbook proof of the split-place lemma, and the comparison of the archive's $\eta^{a+b-j}$ with Li's $\eta^{k-i}$. The Lapid–Rallis page itself remains unread. [Expository]
+- **This book.** Hongmin Li with AI assistance wrote §19.5.1: the $\mathrm{GL}_1$ hand computation, an exact-arithmetic $\mathrm{GL}_2$ check of the number of factors, the textbook proof of the split-place lemma, and the comparison of the archive's $\eta^{a+b-j}$ with Li's $\eta^{k-i}$. The original inert comparison is in [§19.6.5.1](chapters/19-published-layer-case-studies-ii.md#19651-the-lapidrallis-denominator-at-an-inert-place). [Expository]
 
 ### Chapter 18 §18.3.30, single-field NineAdd ladder and local cup-trace squares
 
@@ -3242,6 +3242,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude.** The pinned local and adelic producers, quotient and coset-measure arguments, and Euler-factor rewrites. **Mathlib contributors** supply the ideal norm, complex power, summation and Haar integration infrastructure. [Declaration ledger](sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)
 - **Michael Harris, Stephen S. Kudla and W. Jay Sweet.** The unramified factor in (6.16), used for the termwise comparison. [JAMS 9 (1996)](https://doi.org/10.1090/S0894-0347-96-00198-1)
 - **Hongmin Li with Codex.** The English conditional theorem and proof, the rank-two and rank-three calculations, the convergence and shift comparisons, and the production and consumer map. [§19.6.5](chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor)
+
+### Chapter 19 §19.6.5.1, the Lapid–Rallis inert denominator
+
+- **Erez M. Lapid and Stephen Rallis.** The spherical integral quotient and its Hermitian denominator, (22) and Remark 3 on printed pp. 333–334. **Harris, Kudla and Sweet** supply the earlier factor (6.16). **Alberto Mínguez** supplies the spherical classification and standard unramified base change. [Original pages](https://web.archive.org/web/20140907232426/http://www.math.huji.ac.il/~erezla/papers/13_LR.pdf#page=25)
+- **Levent Alpöge with Claude and the Mathlib contributors.** A2's inert local integral and its downstream use, with the algebra, measure and summation libraries recorded in the source register. [Source register](sources/SOURCES.md#chapter-19-the-lapidrallis-denominator-at-an-inert-place)
+- **Hongmin Li with Codex.** The English comparison of the original integral with the fixed A2 statement, the two normalization calculations and the restriction-deletion example. [§19.6.5.1](chapters/19-published-layer-case-studies-ii.md#19651-the-lapidrallis-denominator-at-an-inert-place)
 
 ### Chapter 19 §19.6.9, integral unitary double cosets
 

@@ -167,6 +167,7 @@
 <!-- Chapter 19 includes the §19.6 convergent Rallis pairing and seesaw Fubini subsection (#from-a-pairing-of-theta-lifts-to-a-nonvanishing-test). -->
 <!-- Chapter 19 includes §19.6.1 on conjugate orientations in the absolutely convergent range (#1961-conjugate-orientations-in-the-absolutely-convergent-range). -->
 <!-- Chapter 19 includes §19.6.4 on the two Fock Siegel–Weil ranges (#1964-two-ranges-for-the-fock-siegelweil-formula). -->
+<!-- Chapter 19 includes §19.6.5.1 (#19651-the-lapidrallis-denominator-at-an-inert-place) on the original inert spherical normalization. -->
 <!-- Chapter 19 includes §19.6.6 on the bound from a bounded zonal function (#1966-how-bounded-zonal-functions-constrain-satake-parameters). -->
 <!-- Chapter 19 includes §19.6.7 on opposite unitary Cartan exponents (#1967-why-unitary-cartan-exponents-come-in-opposite-pairs). -->
 <!-- Chapter 19 includes §19.6.8 on compatible bases over a PID (#1968-why-a-submodule-and-its-ambient-module-have-compatible-bases). -->

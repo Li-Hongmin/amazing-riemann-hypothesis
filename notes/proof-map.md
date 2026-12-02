@@ -345,8 +345,8 @@ traces each proposition from `src/Main.lean` downwards (Lemma 19.1). Findings at
 - The split-place normalization of `UnramifiedDoublingGL`: R3 [Lean, read] for `LFun.dv`,
   `LvTw_div_dv_split` and the body of `localZetaOn_split` (§19.5.1); at split places
   $d_v=\prod_{i=1}^n\zeta_v(2s+i)$, matching Li's restatement, while Harris–Kudla–Sweet `(6.16)`
-  matches `LFun.dv` term by term at nonsplit places (including odd $b$). Checking
-  [LapidRallis2005, Remark 3, p. 334] for the odd-$b$ doubling-zeta denominator remains [Open]. The conditional archive comparison for inert places is now read in [§19.6.5](../chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor).
+  matches `LFun.dv` term by term at nonsplit places (including odd $b$).
+  Lapid–Rallis (22) and Remark 3 give the same inert normalization, including odd $b$, within the odd-residue-characteristic range of [§19.6.5.1](../chapters/19-published-layer-case-studies-ii.md#19651-the-lapidrallis-denominator-at-an-inert-place).
 
 **P18 (rational reduction, §19.3.2).** R3 [Lean, read] for `RedCov.cov_main`,
 `step` and `hasRed_all` at
@@ -1744,7 +1744,7 @@ Chapter 16, [§16.6.8](../chapters/16-open-problems-and-what-remains.md#1668-sam
 
 ### Chapter 19 §19.6.5, the inert local zeta integral
 
-`domain_of_bound` uses both entries of each reciprocal pair. `localZetaOn_inert` pulls back the supplied spherical section, transports `hasSum_doubling_inert` through the stabilizer chart, then uses `LvTw_div_dv_inert_eq_stdL` to produce `LocalZetaOn`. The far-right Euler product uses this result with the split branch. The chart, geometric sum and bounded-zonal inputs are named in the source record. This is author-level local R3 [Lean, read]. The scoped same-source preliminary review accepted the internal A2 chain. The literature-denominator bridge, distinct-source review and kernel replay remain [Open]. [Subsection](../chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) · [Declarations](../sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)
+`domain_of_bound` uses both entries of each reciprocal pair. `localZetaOn_inert` pulls back the supplied spherical section, transports `hasSum_doubling_inert` through the stabilizer chart, then uses `LvTw_div_dv_inert_eq_stdL` to produce `LocalZetaOn`. The far-right Euler product uses this result with the split branch. The chart, geometric sum and bounded-zonal inputs are named in the source record. This is author-level local R3 [Lean, read]. The scoped same-source preliminary review accepted the internal A2 chain. [§19.6.5.1](../chapters/19-published-layer-case-studies-ii.md#19651-the-lapidrallis-denominator-at-an-inert-place) proves the original-page comparison in odd residue characteristic at author level. Distinct-source review and kernel replay remain [Open]. [Subsection](../chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) · [Declarations](../sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)
 
 ### Chapter 6 §6.4.40, valuation rings and units
 
