@@ -3085,6 +3085,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **J. S. Milne.** The notes give the classical simple-root lifting, Teichmüller representatives and residue-field correspondence used for comparison. [Paper] [Editions and pages](sources/SOURCES.md#chapter-18-18336-lifting-finite-field-roots-to-unramified-layers)
 - **This book.** Hongmin Li with OpenAI Codex explains the quantified valuation structures and exact arithmetic call sites and gives the residue-first proof, the two field calculations and the residue-prime test. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18336-lifting-finite-field-roots-to-unramified-layers)
 
+### Chapter 18 §18.3.37 How the prime layers add up to the extension degree
+
+- **Levent Alpöge with Claude.** A2 supplies finiteness of the relative integer ring, the singleton reduction and the degree comparisons used in the primitive-root and local-unit arguments. [Lean, read] [Fixed source ledger](sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree)
+- **Mathlib contributors.** Thomas Browning supplies the ramification–inertia and local-length proofs. Jingting Wang, Junyan Xu and Andrew Yang supply the fiber file. Filippo A. E. Nuccio and Andrew Yang supply the Artinian dimension sum, Johan Commelin the product of localizations, and Andrew Yang the length and stalk-rank files. The ledger cites the pinned files. [Lean, read] [Fixed library sources](sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree)
+- **J. S. Milne.** The Dedekind prime-power count and complete discrete local comparison furnish the classical references. [Paper] [Version and print pages](sources/SOURCES.md#chapter-18-18337-how-the-prime-layers-add-up-to-the-extension-degree)
+- **This book.** Hongmin Li with OpenAI Codex gives the length and dimension proof in textbook order, the split and ramified calculations in one Gaussian field, the relative example and three hypothesis controls. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18337-how-the-prime-layers-add-up-to-the-extension-degree)
+
 ### Chapter 19 §19.6.3, the convergent doubling identity
 
 - **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)

@@ -137,6 +137,7 @@
 <!-- Chapter 18 includes §18.3.34 (#18334-identifying-finite-roots-of-unity-with-the-local-cyclotomic-character) on the finite local cyclotomic representation. -->
 <!-- Chapter 18 includes §18.3.35 (#18335-why-the-same-local-cup-has-the-same-brauer-coordinate) on the root trace and Brauer coordinate. -->
 <!-- Chapter 18 includes §18.3.36 (#18336-lifting-finite-field-roots-to-unramified-layers) on Hensel lifting and unramified layers. -->
+<!-- Chapter 18 includes §18.3.37 (#18337-how-the-prime-layers-add-up-to-the-extension-degree) on the finite prime-layer sum and its relative local specialization. -->
 <!-- Chapter 18 includes §18.7 (#187-arithmetic-hilbertsamuel-through-small-sections) on arithmetic Hilbert–Samuel through small sections. -->
 
 <!-- Chapter 19 includes the general raw host bounds in §19.3.20 (#19320-root-discriminant-bounds-for-the-general-raw-host). -->

@@ -244,6 +244,8 @@ Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and
 
 **Chapter 18 §18.3.36 (P18).** [Lean, read] Lift a primitive finite-residue-field root, use uniqueness to identify the kernel of the residue action, and use arithmetic Frobenius to compute the field degree. Follow the two base fields in the Brauer splitting layer. [Subsection](../chapters/18-auditing-the-published-layer-case-studies.md#18336-lifting-finite-field-roots-to-unramified-layers)
 
+**Chapter 18 §18.3.37 (P18).** [Lean, read] Identify each local fiber with a quotient of the localized integer ring, count its composition factors over the base residue field, and compare the sum with the fraction-field dimension. Apply the singleton case to the primitive-root degree comparison. [Subsection](../chapters/18-auditing-the-published-layer-case-studies.md#18337-how-the-prime-layers-add-up-to-the-extension-degree)
+
 - **Chapter 12, P14, §12.4.4.** Teach the odd-rank seed’s finite étale holomorphic Lefschetz input using a permutation matrix, then prove the conditional formula by clopen trace gluing and the integral Čech assembly. Follow the actual Hecke specialization to `GeoOne`. [Chapter 12](../chapters/12-galois-representations-and-local-langlands.md#the-holomorphic-lefschetz-input-to-the-odd-rank-seed)
 
 - **P14, Chapter 12.** After the two-leg formula, compute the local weight in dimensions one and two, then prove the chart identity through the cochain lift, exterior trace, Koszul comparison and reduced-fibre trace. [Local Lefschetz weight](../chapters/12-galois-representations-and-local-langlands.md#from-a-finite-étale-chart-to-the-local-lefschetz-weight)
