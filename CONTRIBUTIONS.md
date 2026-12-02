@@ -3305,3 +3305,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude** supply the A2 diagonal evaluation, integral reduction and coefficient normalization equality. **The Mathlib community** supplies the Smith basis and finite product reindexing. [Declaration and literature sources](sources/SOURCES.md#chapter-7-cell-modulus-on-integral-matrices-and-diagonal-powers)
 - **I. N. Bernstein and A. V. Zelevinsky** give the normalized functors and geometric filtration in BZ I. **A. V. Zelevinsky** gives the general linear block-matrix form in Zelevinsky II. [BZ I](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0/) · [Zelevinsky II](https://www.numdam.org/item/ASENS_1980_4_13_2_165_0/)
 - **Hongmin Li with Codex** explain the root coordinates, the shared diagonal witness and the call at the coefficient intertwiner. They supply the two worked cells and the hypothesis and direction tests. [§7.4.3.31](chapters/07-chains-of-theta-lifts.md#74331-recovering-the-cell-modulus-from-integral-matrices-and-diagonal-powers)
+
+### Chapter 6 §6.4.38 The Teichmüller lift from arbitrary representatives
+
+- **Mathlib.** Kenny Lau is credited in the pinned files for the Teichmüller construction and the power congruences. Jiedong Jiang is credited in the wrapper for untilting. [Pinned declarations](sources/SOURCES.md#perfection-teichmuller-limit-source)
+- **Levent Alpöge with Claude.** The A2 archive supplies the fixed cyclotomic tail, its integral representatives and the `eps_root` call in the fitted core. [A2 consumer](sources/SOURCES.md#perfection-teichmuller-limit-source)
+- **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad.** Their cited works supply the classical context for the power limits in the $p$-adic setting. [Printed references](sources/SOURCES.md#perfection-teichmuller-limit-source)
+- **Hongmin Li with AI assistance.** The book explains the pinned production proof, the uniform endpoint estimate, two model calculations and the effect of removing each completeness premise. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#perfection-teichmuller-limit)
