@@ -62,6 +62,7 @@
 # Part III. Foundations built inside the archive
 
 - [12. Galois representations and partial local Langlands](chapters/12-galois-representations-and-local-langlands.md)
+<!-- Chapter 12, §12.4.4 includes Lifting idempotents in finite algebras (#lifting-idempotents-in-finite-algebras). -->
 <!-- Chapter 12, §12.4.1 includes the three-input assembly of RecTExists with GL(1)/GL(2) examples and deletion tests (#1241-multisegment-assembly-of-partial-local-langlands-srcdevelopmentautomorphicarithmeticfoundationslocallanglandslocalcentralunitsrectexistslean). -->
 <!-- Chapter 12, §12.4.4 includes Why finite projective charts are integral closures (#why-finite-projective-charts-are-integral-closures). -->
 <!-- Chapter 12, §12.4.4 includes the regular-local domain proof (#why-a-regular-local-ring-is-a-domain). -->

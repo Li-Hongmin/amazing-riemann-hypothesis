@@ -2788,6 +2788,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib and classical sources.** Johan Commelin supplies the Henselian interface. Kenny Lau, Devon Tuma and Wojciech Nawrocki are credited on the Jacobson unit test, Thomas Browning and Kexing Ying on the group counts, and Yunzhou Xie, Kenny Lau, Jiayang Hong and Antoine Chambert-Loir on the quadratic algebra files. Milne gives the field comparison and the Stacks Project gives the Henselian-pair background. [Pinned declarations and original pages](sources/SOURCES.md#chapter-12-henselian-norms-of-fixed-units)
 - **Open book.** Hongmin Li with AI assistance presents the residue norm and principal correction, checks both call sites, and gives two truncated-ring calculations and two deletion controls. The production-body reading is author-level local R3. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#lifting-fixed-units-as-norms-in-henselian-rings)
 
+### Chapter 12 §12.4.4, idempotent lifting in finite algebras
+
+- **Levent Alpöge with Claude.** A2 supplies étale specialization from a Henselian local target, the maximal-spectrum projectors, their patching and the two lift declarations. The original root constructor uses the existence declaration. [Source register](sources/SOURCES.md#chapter-12-idempotent-lifting-in-finite-algebras)
+- **Mathlib and the Stacks Project.** Andrew Yang supplies the pinned standard étale and quasi-finite factor constructions. Johan Commelin supplies the Henselian interface. The algebra and ideal contributors credited in the source register supply contraction, ideal correspondence and the Jacobson unit test. The Stacks Project provides the classical comparisons. [Pinned declarations and original pages](sources/SOURCES.md#chapter-12-idempotent-lifting-in-finite-algebras)
+- **Open book.** Hongmin Li with AI assistance explains the support construction and Jacobson cancellation, computes both lift tables and deletion controls, and traces the same projection through the root constructor. The source reading is author-level local R3. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#lifting-idempotents-in-finite-algebras)
+
 ### Chapter 12 §12.4.4, fixed-polynomial pair fibers
 
 - **Levent Alpöge with Claude.** A2 supplies the regular conjugacy and pair transport, the good-place scalar-norm reduction, the fixed-unit class argument and the quotient finiteness proof. [Declaration ledger](sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
