@@ -3114,6 +3114,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Michael Harris, Stephen S. Kudla and W. Jay Sweet.** The unramified factor in (6.16), used for the termwise comparison. [JAMS 9 (1996)](https://doi.org/10.1090/S0894-0347-96-00198-1)
 - **Hongmin Li with Codex.** The English conditional theorem and proof, the rank-two and rank-three calculations, the convergence and shift comparisons, and the production and consumer map. [§19.6.5](chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor)
 
+### Chapter 19 §19.6.7, opposite Cartan exponents at inert places
+
+- **Levent Alpöge with Claude.** The fixed A2 general linear Cartan, dual-label and tail comparison bodies, the public forwarder and the local Cartan adapter. [Declarations](sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+- **Mathlib contributors.** The full-rank Smith basis and the discrete valuation, matrix and finite sum infrastructure. [Pinned source record](sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+- **Hongmin Li with Codex.** The source reading, textbook proofs and two local calculations, the deletion of unitary membership and the connection to the existing spherical sums. [§19.6.7](chapters/19-published-layer-case-studies-ii.md#1967-why-unitary-cartan-exponents-come-in-opposite-pairs)
+
 ### Chapter 19 §19.6.6, the bound from a bounded zonal function
 
 - **Levent Alpöge with Claude.** The fixed A2 standard-model construction, bounded-zonal Satake proof and transport to the nonsplit `ParamBoundOn`. [Declarations](sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function)

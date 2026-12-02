@@ -29,6 +29,7 @@ Within the Rallis case study, [§19.6.3](#1963-unfolding-the-doubling-basic-iden
 
 [§19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) assembles the Fock Siegel–Weil formula over both rank ranges. [§19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) evaluates the inert local integral for the same adelic section and coefficient in the local far-right half-plane.
 [§19.6.6](#1966-how-bounded-zonal-functions-constrain-satake-parameters) derives the Satake bound from boundedness and the inert local integral.
+[§19.6.7](#1967-why-unitary-cartan-exponents-come-in-opposite-pairs) proves the symmetry of the elementary divisors used by the inert Cartan adapter.
 
 ## 19.0 How the main path reaches the literature layer
 
@@ -4862,6 +4863,140 @@ Write $q=|\mathcal O_F/v|$ and $Q=|\mathcal O_E/\mathfrak w|=q^2$ at the same in
 
 **Scope and references.** The theorem is a [Lean, read] explanation of `GlobalTheory.ZonalBound.trivialBound_of_bounded` and its public forwarder in fixed archive A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, with Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Its bound allows the moduli displayed in the constant-function examples. The integral premise stays explicit. The named deeper inputs, the literature comparison, and review status are recorded in the source ledger. Gan–Qiu–Takeda, arXiv:1207.4709v3, §11.6, p. 54, give context for the unramified zeta quotient and refer to Lapid–Rallis for the explicit factors. The normalization bridge at the cited Lapid–Rallis p. 334 remains [Open] as in §19.6.5. [Source ledger](../sources/SOURCES.md#chapter-19-the-bound-from-a-bounded-zonal-function) · [Gan–Qiu–Takeda v3, p. 54](https://arxiv.org/pdf/1207.4709v3#page=54)
 
+### 19.6.7 Why unitary Cartan exponents come in opposite pairs
+
+**Motivation.** The inert spherical sum uses diagonal representatives for the integral unitary double cosets. Ordinary elementary divisors first give a diagonal with integer exponents. What forces its largest exponent to be the negative of its smallest? The unitary condition makes the image lattice self-dual. Comparing determinants on terminal coordinate sets turns that equality of lattices into equality of ordered exponent lists.
+
+#### Two local calculations
+
+Use $L=\mathbb Q_3(\iota)$, $\iota^2=-1$, and $\sigma(a+b\iota)=a-b\iota$. For a nonzero $a+b\iota$, the order is $\min(\operatorname{ord}_3 a,\operatorname{ord}_3 b)$, with a zero coordinate assigned $+\infty$. After dividing out the smaller power of $3$, reduction is nonzero in the field $\mathbb F_3[T]/(T^2+1)$, since $T^2+1$ has no root in $\mathbb F_3$. Products of such reductions are nonzero, giving the valuation and showing that its ring is $\mathcal O=\mathbb Z_3[\iota]$, with maximal ideal $3\mathcal O$. Completeness follows from completeness in both coordinates. The extension is quadratic and unramified, with nine residue classes. Conjugation preserves order and squares to the identity. For $\varpi=3$ and $q=3$, it fixes $\varpi$, whose order is $1$, and $\sigma(\iota)-\iota=-2\iota$ has order $0$. These are exactly the field conditions below.
+
+**Rank two.** In a hyperbolic basis set
+$$
+J_2=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad
+g_2=\begin{pmatrix}9&0\\0&1/9\end{pmatrix}.
+$$
+Write $g^\dagger=(\sigma(g_{ji}))_{i,j}$. Both diagonal entries lie in the fixed field, so $g_2^\dagger=g_2$. Then
+$$
+g_2^\dagger J_2=\begin{pmatrix}0&9\\1/9&0\end{pmatrix},
+\qquad
+g_2^\dagger J_2g_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+The inverse is $\operatorname{diag}(1/9,9)$. The entries on the diagonal have additive orders $2,-2$ and multiplicative values $\exp(-2),\exp(2)$ in the value group below. The displayed matrix gives $d=(2,-2)$ with identity integral factors. Its terminal determinants at $0,1$ are $1,1/9$, with orders $0,-2$. Successive differences, appending $0$ for the empty terminal set, recover $2,-2$. The lattice $9\mathcal O e_0\oplus (1/9)\mathcal O e_1$ is self-dual, since dualizing inverts the powers and interchanges the coordinates.
+
+**Rank three.** Take a hyperbolic pair in positions $0,2$ and an orthogonal norm-one vector in position $1$. Then
+$$
+J_3=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},
+\quad
+g_3=\begin{pmatrix}27&0&0\\0&\iota&0\\0&0&1/27\end{pmatrix},
+\quad
+g_3^\dagger=\begin{pmatrix}27&0&0\\0&-\iota&0\\0&0&1/27\end{pmatrix}.
+$$
+Multiplication gives
+$$
+g_3^\dagger J_3=\begin{pmatrix}0&0&27\\0&-\iota&0\\1/27&0&0\end{pmatrix},
+\qquad
+g_3^\dagger J_3g_3=
+\begin{pmatrix}0&0&27/27\\0&-\iota^2&0\\27/27&0&0\end{pmatrix}=J_3.
+$$
+The inverse is $\operatorname{diag}(1/27,-\iota,27)$. The diagonal entries of $g_3$ have orders $3,0,-3$ and values $\exp(-3),1,\exp(3)$. Absorb the middle unit into the integral factor $\operatorname{diag}(1,\iota,1)$, whose inverse is $\operatorname{diag}(1,-\iota,1)$. This gives $d=(3,0,-3)$. The terminal determinants are $\iota,\iota/27,1/27$ and their orders are $0,-3,-3$, giving $3,0,-3$ by successive differences. The image lattice spanned by $27e_0,\iota e_1,(1/27)e_2$ is self-dual. Pairing with the outer generators interchanges the two scale constraints, and $\iota\mathcal O=\mathcal O$ gives the same constraint in the middle.
+
+#### Definitions and the theorem
+
+In A2, $L$ is a field with a multiplicative valuation $v$ in $\mathbb Z_{\mathrm{mult}}\cup\{0\}$, the ordered multiplicative copy of the integers with an adjoined bottom element. Write $\exp(j)$ for the value group element corresponding to $j$, with $\exp(0)=1$. Put $\operatorname{ord}(x)=-j$ when $v(x)=\exp(j)$ for $x\ne0$. For valuation inequalities we extend the additive order by $+\infty$ at zero. Lean's total `ordL` takes value $0$ at zero. Put $\mathcal O=\{x:v(x)\le1\}$. For $\varpi\in L$, a ring homomorphism $\sigma:L\to L$, and $q\in\mathbb N$, the exact hypothesis `IsUnramInv` is the conjunction
+$$
+\begin{gathered}
+\sigma(\sigma(x))=x,\quad v(\sigma(x))=v(x)\quad\text{for every }x\in L,\\
+\sigma(\varpi)=\varpi,\qquad v(\varpi)=\exp(-1),\\
+\exists x\in\mathcal O\ \ v(\sigma(x)-x)=1,\qquad q\ge2,\qquad
+|\mathcal O/\mathfrak m_{\mathcal O}|=q^2.
+\end{gathered}
+$$
+The first condition makes $\sigma$ an involution, the fifth detects a nontrivial action on residues, and the value of $\varpi$ makes it nonzero and of order $1$. Completeness enters at the later unitary double-coset interface. [`StatementF.lean:9–27`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+Index coordinates by $0,\ldots,n-1$ and put $i^{\mathrm{rev}}=n-1-i$. The matrix $J=\mathrm{antiJ}$ has entry $1$ when $j=i^{\mathrm{rev}}$ and $0$ elsewhere. Write $G=\mathrm{GU}(\sigma,n)$ for the subgroup defined by $g^\dagger Jg=J$. Let $H=\mathrm{GL}_n(\mathcal O)$ inside $\mathrm{GL}_n(L)$, so both the matrix and its inverse have integral entries. A2 calls this image `GLint`. The integral unitary subgroup $K=\mathrm{KU}(\sigma,n)$ is $G\cap H$, regarded as a subgroup of $G$. Write $D_\pi(d)=\operatorname{diag}(\pi^{d_i})$ for a list of length $n$ and any uniformizer $\pi$. In Lean the exponent is `d.getD i.val 0`, whose default is unused at length $n$. In `HasDiv` the uniformizer is existential and the factors belong to $H$. The predicate `Good n d` requires length $n$, $d_i\ge d_j$ for every $i<j$, and $\operatorname{dualLab}(d)=d$, where
+$$
+\operatorname{dualLab}(d)=(-d_{n-1},\ldots,-d_0).
+$$
+[`Statement.lean:13–28,48–52,197–198` · `GaloisOfRegularForms.lean:20–24` · `ScalarOnPartsFull.lean:205` · `ExistsAntiJFrame.lean:13–33`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+**Theorem 19.6.7 (symmetric elementary divisors).** Under `IsUnramInv`, for every $n\in\mathbb N$ and $g\in G$ there is a list $d$ with `Good n d` and a factorization $g=A D_\varpi(d)B$ with $A,B\in H$. Every decreasing list of length $n$ in a factorization of this kind is this same $d$, even with a different uniformizer. The existence assertion is `UnitaryDiv.exists_good_div`. The declaration `GlobalTheory.T.exists_symmetric_elementaryDivisors_unitary` forwards that signature exactly. The uniqueness assertion here states the list comparison in the proof for any two integral factorizations. [`ExistsSymmetricElementaryDivisorsUnitary.lean:15–68` · `ExistsSymmetricElementaryDivisorsUnitaryStatement.lean:8–9`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+#### Proof
+
+**Lemma 19.6.7a (clear denominators and diagonalize).** Every $g\in\mathrm{GL}_n(L)$ admits $g=A D_\varpi(d)B$ with $A,B\in H$ and a decreasing list $d$ of length $n$.
+
+*Proof.* The value of $\varpi$ supplies nontriviality and generates the nonzero value group. For $x\ne0$, $v(x)=v(\varpi)^{\operatorname{ord}(x)}$. Every nonzero integral ideal is generated by an element of least order: all its elements divided by that element lie in $\mathcal O$. The valuation ring is a DVR and hence a PID. Choose a nonzero $c\in\mathcal O$ making $cg$ integral, for example a single power of $\varpi$ large enough for the finite set of entries. The archive's `glint_exists_denom` chooses a common denominator for $g$ and $g^{-1}$. This call uses the integrality of $cg$. The integral matrix has nonzero determinant, since over $L$ it is $c^n\det g$.
+
+Apply the full-rank Smith basis theorem over $\mathcal O$ to the image of $cg:\mathcal O^n\to\mathcal O^n$. The map is an isomorphism onto its image because it is injective. Smith gives an ambient basis $f_i$ and an image basis $u_i f_i$ with $u_i\in\mathcal O\setminus\{0\}$. The ambient basis matrix $P$ and the isomorphism $C$ into the image, written in its chosen basis, are integral invertible. Thus $cg=P\operatorname{diag}(u_i)C$. Divide each diagonal entry by $c$. Write $u_i/c=\epsilon_i\varpi^{a_i}$, where $a_i=\operatorname{ord}(u_i/c)$ and $\epsilon_i$ and its inverse have valuation one. Absorb the diagonal unit matrix into $P$. Permuting the diagonal and absorbing the two inverse permutation matrices into the integral factors gives the antitone tuple of `exists_cartan`. Taking `List.ofFn` preserves length $n$, antitonicity gives the pairwise inequality, and in-range lookup preserves the matrix identity. [`FSatakeA.lean:12–20` · `GlintPrincRelIndexNeZero.lean:114–140` · `Cartan.lean:13–65,221–333` · `ExistsSymmetricElementaryDivisorsUnitary.lean:15–29,56–68`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+**Lemma 19.6.7b (the dual lattice gives a second label).** If $g\in G$ has a factorization $g=A D_\varpi(d)B$ with $A,B\in H$ and $|d|=n$, then $g$ also has one with label $\operatorname{dualLab}(d)$, uniformizer $\sigma(\varpi)$, and two integral general linear factors.
+
+*Proof.* For the pairing $x^\dagger Jy$, the lattice $\Lambda=\mathcal O^n$ is self-dual. Pairing against the $j$-th basis vector tests integrality of the conjugate of coordinate $j^{\mathrm{rev}}$, and $\sigma$ preserves $\mathcal O$. For an invertible $M$, put $M^\vee=J(M^{-1})^\dagger J$. Since
+$$
+x^\dagger JM y=(JM^\dagger J x)^\dagger J y,
+$$
+the condition $x^\dagger JM\Lambda\subseteq\mathcal O$ is equivalent to $JM^\dagger J x\in\Lambda$. That matrix has inverse $M^\vee$, so $(M\Lambda)^\vee=M^\vee\Lambda$. Unitarity gives $Jg^\dagger J=g^{-1}$ and hence $g^\vee=g$.
+
+The archive implements the duality by matrix identities. Conjugate transpose and inversion both reverse multiplication, and $J^2=1$, so $(MN)^\vee=M^\vee N^\vee$. If $U\in H$, the entries of $U^\vee$ are the conjugates of entries of $U^{-1}$ with indices transposed and reversed. Its inverse $JU^\dagger J$ has entries obtained from $U$ by the same operations. Both matrices are integral by valuation preservation. Their two inverse equations hold over $\mathcal O$ because it embeds in $L$, yielding $U^\vee\in H$ via `exists_glint` and `exists_dual`. Inverting $D_\varpi(d)$ negates every exponent. Transposition leaves a diagonal, $\sigma$ replaces $\varpi$ by $\sigma(\varpi)$, and the two $J$'s reverse the diagonal. The exponent in position $i$ is therefore $-d_{i^{\mathrm{rev}}}$. We obtain the second factorization of the same matrix
+$$
+g=g^\vee=A^\vee D_{\sigma(\varpi)}(\operatorname{dualLab}(d))B^\vee.
+$$
+Here $v(\sigma(\varpi))=\exp(-1)$, and `IsUnramInv` gives $\sigma(\varpi)=\varpi$. This is `hasDiv_dualLab`, which uses valuation preservation and permits the resulting uniformizer to be $\sigma(\varpi)$. The new list has length $n$. If $d$ is decreasing, negation reverses the inequalities and reversing the order of entries restores decreasing order. [`UnitaryDivisorDualLabel.lean:12–133` · `ExistsSymmetricElementaryDivisorsUnitary.lean:35–41`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+**Lemma 19.6.7c (compare the terminal determinants).** Let $\mu$ be a decreasing exponent tuple. Suppose $M=A D_\pi(\mu)B$ is upper triangular with diagonal entries $(\pi')^{a_i}$, all entries of $A,B$ are integral, and $v(\pi)=v(\pi')=\exp(-1)$. For $0\le k<n$, set $I=\{k,\ldots,n-1\}$. Then
+$$
+\sum_{i\in I}\mu_i\le\sum_{i\in I}a_i.
+$$
+
+*Proof.* The terminal principal submatrix $M_{I,I}$ is upper triangular and its determinant has order $\sum_{i\in I}a_i$. Expand this determinant by multilinearity. Column $i$ is a sum of columns $j$ of $A$ restricted to $I$, weighted by $\pi^{\mu_j}B_{ji}$. Thus
+$$
+\det M_{I,I}=
+\sum_{p:I\to\{0,\ldots,n-1\}}
+  \det A_{I,p}\ \prod_{i\in I}\pi^{\mu_{p(i)}}\
+                 \prod_{i\in I}B_{p(i),i},
+$$
+where $A_{I,p}$ uses columns $p(i)$ in the order of $i\in I$. If $p$ repeats an index, the determinant has equal columns and vanishes. For an injective $p$, the determinant of the integral matrix and the product of integral entries both have nonnegative orders. The power product has order $\sum_{j\in p(I)}\mu_j$. Put $S=p(I)$. Cancel $I\cap S$ from the two subset sums. The sets $I\setminus S$ and $S\setminus I$ have equal cardinality. On the first set $\mu_i\le\mu_k$, and on the second $\mu_j\ge\mu_k$. Hence $\sum_{j\in S}\mu_j\ge\sum_{i\in I}\mu_i$. Every nonzero term therefore has order at least the latter sum, and the nonarchimedean inequality gives the same lower bound on the whole determinant. In the multiplicative convention this is the upper bound $\exp(-\sum_{i\in I}\mu_i)$ on $v(\det M_{I,I})$. Comparing with the order from the upper triangular diagonal proves the inequality. [`ExistsAntiJFrame.lean:35–44,60–108` · `Cartan.lean:103–107`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+**Apply the comparison in both directions.** Write $g=A D_\varpi(d)B=C D_{\pi'}(e)F$, where $e=\operatorname{dualLab}(d)$ and $\pi'=\sigma(\varpi)$. Cancelling the factors gives
+$$
+\begin{aligned}
+D_\varpi(d)&=(A^{-1}C) D_{\pi'}(e)(FB^{-1}),\\
+D_{\pi'}(e)&=(C^{-1}A)D_\varpi(d)(BF^{-1}).
+\end{aligned}
+$$
+The four parenthesized factors belong to $H$ by subgroup closure, providing integral entries in both directions. Write $T_d(k)=\sum_{i\ge k}d_i$ and similarly for $e$. Apply `tail_le` to the first equality with input exponents $e$ and output exponents $d$. This gives $T_e(k)\le T_d(k)$. The second equality gives $T_d(k)\le T_e(k)$. Thus the tails agree. With $T_d(n)=T_e(n)=0$, equality of tails at $k$ and $k+1$ gives
+$$
+d_k=T_d(k)-T_d(k+1)=T_e(k)-T_e(k+1)=e_k .
+$$
+Equivalently, cancel the already equal strictly later entries by descending induction, as in `eq_of_tails`. Equality of the length-$n$ tuples implies equality of the lists by `eq_of_getD`. For $n=0$ both lists are empty. The three fields of `Good n d` now hold, proving `good_of_mem`. Applied to the list from `exists_cartan` this gives `exists_good_div`. The same two inequalities and cancellation work for any two decreasing labels of a single matrix, proving the uniqueness assertion. [`ExistsSymmetricElementaryDivisorsUnitary.lean:31–68` · `ExistsAntiJFrame.lean:15–28,46–54`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+#### Signs, the hypothesis boundary, and the spherical sum
+
+**Parity and signs.** For $n=2m$, set $\lambda_i=d_i$ for $i<m$. Each reflected partner comes later, so $d_i\ge -d_i$ and $\lambda_i\ge0$. The first half is decreasing, and the complete list is
+$$
+(\lambda_0,\ldots,\lambda_{m-1},-\lambda_{m-1},\ldots,-\lambda_0).
+$$
+For $n=2m+1$ the same comparison applies to $i<m$. The middle index is fixed by reversal, so $2d_m=0$ in $\mathbb Z$. Insert $0$ between the halves. This includes the empty and rank-one lists, and permits zero pairs. A positive exponent forces a negative exponent at its reflected position and vice versa. A negative exponent has negative order and gives a diagonal entry outside $\mathcal O$. The matrix $g$ then has a nonintegral entry as well, since an integral $g$ would make $A^{-1}gB^{-1}$ integral. The full exponent sum is zero, and the sum of the positive exponents is $\sum_{i<m}\lambda_i$. [`ExistsAntiJFrame.lean:30–33,126–148`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+**Deleting the unitary premise.** Keep the same $L,\sigma,\varpi,q,J_3$ and set $h=\operatorname{diag}(9,3,1/27)$. It is invertible with determinant $1$ and $h^\dagger=h$. The orders $2,1,-3$ give an already decreasing label with identity factors. The terminal determinant orders are $0,-2,-3$, giving those exponents by subtraction. The reversed negative list $(3,-1,-2)$ differs from $(2,1,-3)$, and uniqueness excludes a symmetric decreasing label with any integral factors and uniformizer. Directly,
+$$
+h^\dagger J_3h=\begin{pmatrix}0&0&1/3\\0&9&0\\1/3&0&0\end{pmatrix}\ne J_3.
+$$
+This deletes precisely the unitary membership hypothesis of `good_of_mem`, with all the field and factorization data retained.
+
+**Return to the spherical sum.** The first call of `ZetaSumU.cartan_complete` is directly to `UnitaryDiv.exists_good_div`. Its factors $A,B$ belong to $H$. For example, the rank-two factorization also allows the outer factors $2I_2$ and $(1/2)I_2$, both in $H$. The first scales $J_2$ by $4$ under the unitary test, and the second scales it by $1/4$. The second call, `InertThetaCompare.exists_diag`, constructs $t\in G$ with matrix $D_\varpi(d)$. At the anti-diagonal entries the unitary equation reduces to
+$$
+\sigma(\varpi^{d_i})\,\varpi^{d_{i^{\mathrm{rev}}}}
+=\varpi^{d_i+d_{i^{\mathrm{rev}}}}=1.
+$$
+Both sides of $t^\dagger Jt=J$ vanish off the anti-diagonal. The third call, `GlobalTheory.T.unitaryDoubleCoset_of_GLintDoubleCoset`, takes the complete-field structure, the two unitary elements $t,g$, and their ordinary integral double-coset relation. This separate interface supplies new factors $k_1,k_2\in K$ with $g=k_1tk_2$. [`ExistsAntiJFrame.lean:150–154` · `FSatakeB.lean:87–114` · `HasSumUnramifiedZetaSumUnitaryInert.lean:27–34` · `UnitaryDoubleCosetOfGLintDoubleCosetStatement.lean:8–9`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+The graph-section formula evaluates the pullback on $k_1tk_2$ by $X^{\sum_i\max(d_i,0)}$. Multiplying on the right by $k\in K$ replaces $k_2$ by $k_2k$ and preserves this value. The two worked examples have degrees $2$ and $3$. In the integer-$t$ theorem `hasSum_zetaSum_inert`, `sph_eq` uses `cartan_complete` to identify the graph pullback with the given `KerU` weight $\phi$, and `kerU_biInv` uses it for invariance of the weight on each unitary double coset. These are the inputs at lines 155, 161–162 and 209–211 of the proof of the sum of $\phi(a.\mathrm{out})\ell(\rho(a.\mathrm{out})x)$ over $a\in G/K$. The arbitrary-complex-$s$ argument of §19.6.5 uses `DoublingSumU.hasSum_doubling_inert`, whose first step makes the same substitution $k_2k$. In §19.6.6, `ZonalBound.exists_deg` chooses the representatives and their exponents before varying $X$, giving the fixed grading in its two-sided bound. [`HasSumUnramifiedZetaSumUnitaryInert.lean:39–50,139–220` · `SphericalDoublingSectionGraphDiagonalEq.lean:182–208` · `HasSumDoublingInert.lean:21–27` · `SatakeTrivialBoundOfBoundedZonalSphericalUnitary.lean:134–164`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+
+**Scope.** The paired-label proof is a local [Lean, read] account of fixed archive A2. The matrix examples are [Expository]. The source ledger records the separate completion and graph interfaces, the pinned Smith theorem and the review status. For the integral's literature context, Gan–Qiu–Takeda, arXiv:1207.4709v3, §11.6, printed p. 54, give the unramified quotient and refer to Lapid–Rallis for the denominator. The normalization comparison at the cited Remark 3 remains [Open] as in §19.6.5. [Source ledger](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places) · [Gan–Qiu–Takeda v3, p. 54](https://arxiv.org/pdf/1207.4709v3#page=54)
+
 ## 19.7 Status of the open items
 
 | Section | Earlier [Open] item | Status now |
@@ -4899,6 +5034,7 @@ Write $q=|\mathcal O_F/v|$ and $Q=|\mathcal O_E/\mathfrak w|=q^2$ at the same in
 | [19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) | Both ranges of the Fock Siegel–Weil formula | Author-level local R3 [Lean, read] for the range assembly, with the three named Published hypotheses. Independent review and kernel replay [Open]. |
 | [19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) | Inert local zeta integral | [Lean, read] at author-level local R3 for the conditional far-right evaluation, including the spherical-domain bound, coset transport and the exact archive ratio. A scoped same-source preliminary review accepted the internal A2 steps. Distinct-source review, kernel replay and the Lapid–Rallis normalization bridge remain [Open]. |
 | [19.6.6](#1966-how-bounded-zonal-functions-constrain-satake-parameters) | Trivial Satake bound from boundedness | [Lean, read] at author-level local R3 under `UnramDoublingInert`, with the same nonsplit `ParamBoundOn` consumer. Review and replay [Open]. |
+| [19.6.7](#1967-why-unitary-cartan-exponents-come-in-opposite-pairs) | Symmetric elementary divisors at inert places | [Lean, read] at author-level local R3. The separate unitary double-coset conversion is a named interface. |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in
 Sections 19.4 and 19.6 adds a case to the polarity table of Section 18.1.2: a literature slot
