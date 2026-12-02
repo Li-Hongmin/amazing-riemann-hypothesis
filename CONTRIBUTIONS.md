@@ -2917,6 +2917,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib contributors and classical background.** Robert Y. Lewis, Mario Carneiro and Johan Commelin are credited in the pinned $p$-adic files. The source register records the Mathlib authors for the monic-factor, root-scaling and flat base-change inputs. Milne gives the completion background and the field coefficient criterion in v3.08, pp. 28 and 115–116. [Mathlib credits](sources/SOURCES.md#chapter-12-rational-approximation-of-local-units) · [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 - **Open book.** Hongmin Li with OpenAI Codex assistance supplies the English derivation, split and nilpotent calculations, deletion controls and the traced call to the existing norm comparison. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#how-a-local-unit-factors-through-a-rational-element-and-a-small-integral-correction)
 
+### Chapter 12 §12.4.4, Monic fraction-field factor descent
+
+- **Levent Alpöge with Claude.** A2 applies the descent to the local minimal polynomial of the original comparison element and clears its rational coefficients using their denominator product. [A2 call sites](sources/SOURCES.md#chapter-12-monic-fraction-field-factor-descent)
+- **Mathlib community.** Aaron Anderson's Gauss lemma file constructs the normalized lift. The pinned splitting, root, integral-closure and coefficient-map inputs are credited in the source register. [Mathlib declarations](sources/SOURCES.md#chapter-12-monic-fraction-field-factor-descent)
+- **This book.** Hongmin Li with Codex explains the production proof and the handoff to the local denominator calculation. The examples work over the integers and over the integrally closed non-UFD $\mathbb Z[\sqrt{-5}]$. [Subsection](chapters/12-galois-representations-and-local-langlands.md#why-monic-fraction-field-factors-descend-to-the-coefficient-ring)
+
 ### Chapter 12 §12.4.4, full integral orders by left multipliers
 
 - **Levent Alpöge with Claude.** A2 supplies the span denominator lemma, the left multiplier construction and the full order existence proof, with the forwarding call for cofinite integral matrix units. [Declaration register](sources/SOURCES.md#chapter-12-full-integral-orders-by-left-multipliers)
