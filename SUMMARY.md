@@ -17,6 +17,7 @@
 <!-- Chapter 2 includes §2.3.2.7.10 (#l2-increasing-observations) on the L2 limit of increasing observations. -->
 <!-- Chapter 2 includes §2.5.2 (#dirichlet-grh-and-dedekind-zeta) on Dirichlet GRH and Dedekind zeta functions, and §2.5.2.7 (#dedekind-zeta-continuation) on the matched Tate continuation, followed by §2.5.2.8 (#tate-norm-one-residues) on the norm-one constants and Tate residues. -->
 <!-- Chapter 2 includes §2.5.2.9 (#adelic-poisson) on the scaled adelic lattice sum and its trace dual. -->
+<!-- Chapter 2 includes §2.5.2.11 (#norm-one-idele-class-compactness) on compactness of the norm-one idele class group. -->
 - [3. Prime sums with a sign: the Landau-window criterion](chapters/03-landau-window-criterion.md)
 <!-- Chapter 3 includes §3.7.3, How a ramified shell integral becomes a finite Gauss sum (#ramified-gauss-sums). -->
 <!-- Chapter 3, §3.4.1 includes #from-compact-exhaustions-to-radon-inner-regularity. -->

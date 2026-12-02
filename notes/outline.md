@@ -891,6 +891,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 **Chapter 2, [§2.5.2.10](../chapters/02-functional-equations-and-primitive-characters.md#adelic-character-choice).** Construct the trace character by finite approximation modulo the codifferent. Use the integer trace of the difference of two representatives to prove independence, continuity and descent to the additive adelic quotient. Work through the rational and Gaussian cases and return to the same Fourier kernel.
 
+**Chapter 2, [§2.5.2.11](../chapters/02-functional-equations-and-primitive-characters.md#norm-one-idele-class-compactness).** Lift finitely many ideal classes to ideles, bound the infinite module from the norm-one condition, and reduce the deleted-coordinate logarithms by a unit. The resulting compact box gives the cover used in the Tate fundamental domain.
+
 ### Chapter 3 reader's reference
 
 [§3.7](../chapters/03-landau-window-criterion.md#local-fourier-plancherel) develops finite-quotient Fourier inversion, compatibility of levels, and local additive Plancherel for the Chapter 12 reader.
