@@ -91,6 +91,7 @@
 <!-- Chapter 18 includes §18.3.31 (#18331-continuous-cochains-to-categorical-cohomology-locally-constant-tuples-and-gc0-gc1-gc2) on the continuous-to-categorical cochain comparisons gcRep, gcn, gc0, gc1, gc2. -->
 <!-- Chapter 18 includes §18.3.32 (#18332-higher-global-cohomology-vanishes-under-the-poitoutate-hypotheses) on higher global cohomology. -->
 <!-- Chapter 18 includes §18.3.33 (#18333-from-categorical-local-tate-duality-to-four-cochain-cup-bijections) on four local Tate cup adjoints. -->
+<!-- Chapter 18 includes §18.3.34 (#18334-identifying-finite-roots-of-unity-with-the-local-cyclotomic-character) on the finite local cyclotomic representation. -->
 <!-- Chapter 18 includes §18.7 (#187-arithmetic-hilbertsamuel-through-small-sections) on arithmetic Hilbert–Samuel through small sections. -->
 
 <!-- Chapter 19 includes the general raw host bounds in §19.3.20 (#19320-root-discriminant-bounds-for-the-general-raw-host). -->

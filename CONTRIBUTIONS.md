@@ -2884,6 +2884,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **John Tate and J. S. Milne** give the classical local cup duality and its class-formation context. **Mathlib contributors**, including Lawrence Wu on residue-ring linearity, provide the library operations used by the production. [Tate](https://math.stanford.edu/~conrad/BSDseminar/refs/TateICM.pdf) · [Milne](https://www.jmilne.org/math/Books/ADTnot.pdf#page=34) · [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/ZMod.lean#L74-L87)
 - **This book** tracks each class to the common trace, distinguishes transposition from cup exchange, and supplies two finite-module calculations and a finite-hypothesis test. [Textbook subdivision](chapters/18-auditing-the-published-layer-case-studies.md#18333-from-categorical-local-tate-duality-to-four-cochain-cup-bijections)
 
+### Chapter 18 §18.3.34 Finite local cyclotomic roots
+
+- **Levent Alpöge with Claude.** A2 supplies `cycKSpec`, `gcMu`, the root-module action, cyclic-isomorphism producer and the call at `top_tate`. [Lean, read] [Source ledger](sources/SOURCES.md#chapter-18-18334-finite-local-cyclotomic-roots)
+- **Mathlib contributors and classical sources.** The pinned cyclotomic character file credits Kevin Buzzard, Hanneke Wiersema and Andrew Yang. Michael Stoll is credited in the enough-roots file. J. S. Milne gives the classical exponent and Eisenstein results. [Lean] [Paper] [Source ledger](sources/SOURCES.md#chapter-18-18334-finite-local-cyclotomic-roots)
+- **This book.** Hongmin Li with OpenAI Codex explains the coefficient identification on one fixed local field, the inverse direction and generator dependence, and gives two complete local action tables, exact finite checks, failure cases and the Tate consumer table. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18334-identifying-finite-roots-of-unity-with-the-local-cyclotomic-character)
+
 ### Chapter 19 §19.6.3, the convergent doubling identity
 
 - **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
