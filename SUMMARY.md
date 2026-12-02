@@ -102,6 +102,7 @@
 <!-- Chapter 12, §12.4.4 includes How a finite set of coefficients makes integrality transitive (#how-a-finite-set-of-coefficients-makes-integrality-transitive). -->
 <!-- Chapter 12, §12.4.4 includes How an integral map lifts a prescribed prime (#how-an-integral-map-lifts-a-prescribed-prime). -->
 <!-- Chapter 12, §12.4.4 includes Lifting idempotents in finite algebras (#lifting-idempotents-in-finite-algebras). -->
+<!-- Chapter 12, §12.4.4 includes the universal coprime factorization ring and its residue points (#the-universal-coprime-factorization-ring-and-its-residue-points). -->
 <!-- Chapter 12, §12.4.1 includes the three-input assembly of RecTExists with GL(1)/GL(2) examples and deletion tests (#1241-multisegment-assembly-of-partial-local-langlands-srcdevelopmentautomorphicarithmeticfoundationslocallanglandslocalcentralunitsrectexistslean). -->
 <!-- Chapter 12, §12.4.4 includes Why finite projective charts are integral closures (#why-finite-projective-charts-are-integral-closures). -->
 <!-- Chapter 12, §12.4.4 includes the regular-local domain proof (#why-a-regular-local-ring-is-a-domain). -->

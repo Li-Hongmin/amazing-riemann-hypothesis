@@ -2962,6 +2962,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib and the Stacks Project.** Andrew Yang supplies the pinned standard étale and quasi-finite factor constructions. Johan Commelin supplies the Henselian interface. The algebra and ideal contributors credited in the source register supply contraction, ideal correspondence and the Jacobson unit test. The Stacks Project provides the classical comparisons. [Pinned declarations and original pages](sources/SOURCES.md#chapter-12-idempotent-lifting-in-finite-algebras)
 - **Open book.** Hongmin Li with AI assistance explains the support construction and Jacobson cancellation, computes both lift tables and deletion controls, and traces the same projection through the root constructor. The source reading is author-level local R3. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#lifting-idempotents-in-finite-algebras)
 
+### Chapter 12 §12.4.4, universal coprime factorization and residue points
+
+- **Levent Alpöge with Claude.** A2 uses the residue-preserving étale isolation and specializes its projector to the Henselian base. [Source register](sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)
+- **Mathlib and the Stacks Project.** Andrew Yang supplies the pinned factorization algebra, point construction and quasi-finite consumer. The Stacks Project gives the classical coefficient equations, resultant, and residue-preserving lift. The predecessor's same-source preliminary review checked the use of the interface. [Declarations, literature and reading scope](sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)
+- **Open book.** Hongmin Li with AI assistance gives the quotient and tensor comparison, coefficient recovery and canonical point proof, two hand calculations and the repeated-factor deletion examples, and traces the original call. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#the-universal-coprime-factorization-ring-and-its-residue-points)
+
 ### Chapter 12 §12.4.4, fixed-polynomial pair fibers
 
 - **Levent Alpöge with Claude.** A2 supplies the regular conjugacy and pair transport, the good-place scalar-norm reduction, the fixed-unit class argument and the quotient finiteness proof. [Declaration ledger](sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
