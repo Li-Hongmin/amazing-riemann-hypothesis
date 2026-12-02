@@ -81,6 +81,7 @@
 <!-- Chapter 11 includes §11.4.9.7 (#11497-how-local-conditions-give-weighted-relations-for-the-same-global-deformation-ring). -->
 <!-- Chapter 11 includes §11.4.9.8 (#11498-why-obstruction-dimensions-bound-weighted-deformation-relations). -->
 <!-- Chapter 11 includes §11.4.9.9 (#11499-how-continuous-weighted-matrix-lifts-preserve-the-same-form). -->
+<!-- Chapter 11 includes §11.4.9.10 (#114910-from-coefficient-limits-to-complete-local-power-series-and-quotients) on adic completeness of finite series and local quotients. -->
 
 # Part III. Foundations built inside the archive
 
