@@ -30,7 +30,7 @@ remarks, Masullo's counterpart, and the Lean concordance.
 
 ---
 
-**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator. [§3.7.3 How a ramified shell integral becomes a finite Gauss sum](#ramified-gauss-sums) evaluates the ramified local epsilon factor on the unit quotient at the multiplicative conductor. [§3.7.4 Why a continuous multiplicative quasi-character has finite conductor](#multiplicative-character-open-kernel) proves the open-kernel and conductor assertions used in that calculation.
+**Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator. [§3.7.3 How a ramified shell integral becomes a finite Gauss sum](#ramified-gauss-sums) evaluates the ramified local epsilon factor on the unit quotient at the multiplicative conductor. [§3.7.4 Why a continuous multiplicative quasi-character has finite conductor](#multiplicative-character-open-kernel) proves the open-kernel and conductor assertions used in that calculation. [§3.7.5 Why the two local Tate products agree](#local-tate-product-symmetry) proves the analytic symmetry on the common strip and uses the existing nonzero test to recover the local functional equation.
 
 ## 3.1 Motivation
 
@@ -4091,9 +4091,9 @@ On the surviving shell the consumer multiplies $A$ by $dx_\psi(B_c)Cq^m q^{-m(1-
 $$
  Z(\widehat f,\chi^{-1},1-s)=q^{ms-n/2}G(\chi,\psi)\,Z(f,\chi,s)
 $$
-under the consumer's convergence condition $\Re s<1-\operatorname{quasiCharExponent}(\chi)$. The ramified branch of `exists_localZeta_test` uses this $f$ and has both local $L$-factors equal to $1$. For arbitrary Schwartz–Bruhat input on the common convergence strip we use `localZeta_functionalEquation` at its stated interface. [A2, `LocalZetaEpsilon.lean:428–464,474–509`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
+under the consumer's convergence condition $\Re s<1-\operatorname{quasiCharExponent}(\chi)$. The ramified branch of `exists_localZeta_test` uses this $f$ and has both local $L$-factors equal to $1$. For arbitrary Schwartz–Bruhat input on the common convergence strip, [§3.7.5](#local-tate-product-symmetry) derives `localZeta_functionalEquation` from the same nonzero test and the product symmetry. [A2, `LocalZetaEpsilon.lean:428–464,474–509`](../sources/SOURCES.md#chapter-3-ramified-gauss-sums)
 
-The exact finite reduction and its direct shell identities follow the fixed A2 bodies [Lean, read]. The two local examples and controls are this book's calculations [Expository]. The analytic commutation input `localZeta_mul_localZeta_fourier_comm`, its Fourier and zeta integrability, Fubini and scaling supplies, and the analytic shell-series infrastructure are named at their interfaces in the declaration register. Independent review and kernel replay are [Open]. Tate’s 1950 thesis, §2.5, folios 2.18–2.19, already gives the partition of the leading annulus for its standard additive character and a unit character extended trivially on the uniformizer. Poonen’s MIT 18.786 notes, Spring 2015, printed pp. 15–16 and 19–20, give the conductor, Haar and functional-equation conventions [Paper]. [Tate scan, PDF p. 25](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=25) · [Declaration register](../sources/SOURCES.md#chapter-3-ramified-gauss-sums) · [Poonen](https://math.mit.edu/~poonen/786/notes.pdf)
+The exact finite reduction and its direct shell identities follow the fixed A2 bodies [Lean, read]. The two local examples and controls are this book's calculations [Expository]. The analytic commutation input `localZeta_mul_localZeta_fourier_comm` and its direct zeta integrability are developed in [§3.7.5](#local-tate-product-symmetry). General Fubini and the shell-series infrastructure enter through the interfaces in the declaration register. Independent review and kernel replay are [Open]. Tate’s 1950 thesis, §2.5, folios 2.18–2.19, already gives the partition of the leading annulus for its standard additive character and a unit character extended trivially on the uniformizer. Poonen’s MIT 18.786 notes, Spring 2015, printed pp. 15–16 and 19–20, give the conductor, Haar and functional-equation conventions [Paper]. [Tate scan, PDF p. 25](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=25) · [Declaration register](../sources/SOURCES.md#chapter-3-ramified-gauss-sums) · [Poonen](https://math.mit.edu/~poonen/786/notes.pdf)
 
 <a id="multiplicative-character-open-kernel"></a>
 
@@ -4172,3 +4172,178 @@ The other output of minimality goes to `localZeta_fourier_oneAddValBallIndicator
 #### Notes on sources and scope
 
 Tate's Princeton thesis (1950), §2.3, printed folios 2.05–2.07, separates the compact unit character from the unramified power of the absolute value and passes to the finite unit quotient at the least depth. Poonen's *Tate's thesis*, MIT 18.786, Spring 2015, printed p. 9 and pp. 17–18, treats the compact unit restriction, the modulus factor and the least conductor ideal. The open-kernel proof above follows the fixed A2 formalization by Levent Alpöge with Claude, with the clopen and quotient interfaces supplied by Mathlib. The book supplies the worked calculations and the deleted-hypothesis example. Independent review of this subsection, kernel replay and compiled reachability are [Open]. [Tate scan, PDF pp. 12–14](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=12) · [Poonen, pp. 17–18](https://math.mit.edu/~poonen/786/notes.pdf#page=17) · [Declaration register](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
+
+<a id="local-tate-product-symmetry"></a>
+
+### 3.7.5 Why the two local Tate products agree
+
+#### Motivation
+
+The ramified test of §3.7.3 evaluates the epsilon factor using a particular function with nonzero zeta value. To pass from that test to an arbitrary function, we first need a bilinear identity. It comes from additive Fourier symmetry and a multiplicative change of variables. The change leaves one power of the modulus, which is precisely what turns the inner integral into an additive one. [Ramified test](#ramified-gauss-sums)
+
+#### Two examples to keep in mind
+
+Over $\mathbb Q_p$, two balls of different radii have transforms supported on balls of reciprocal radii. The weighted inner integral measures the intersection of two concentric balls. Over $\mathbb Q_3$, two different valuation shells carry the same quadratic unit character. In that example the outer integral reduces to one shell.
+
+#### Definitions and hypotheses
+
+Fix a nonarchimedean local field $K$ with its valuation topology and Borel structure. Let $\mathcal O$ be its ring of integers, $\pi$ a uniformizer, and $q>1$ the residue cardinality. Write $B_j=\pi^j\mathcal O$ and $S_j=B_j\setminus B_{j+1}$ for $j\in\mathbb Z$. The modulus is $|x|=q^{-\operatorname{ord}(x)}$ for $x\ne0$, with $|0|=0$. Write $dx_0$ for additive Haar of mass one on $\mathcal O$ and $d^\times x$ for multiplicative Haar of mass one on $\mathcal O^\times$. With $C_q=(1-q^{-1})^{-1}$, the inherited formulas are
+$$
+ dx_0(B_j)=q^{-j},\qquad d^\times x=C_q|x|^{-1}\,dx_0\quad (x\ne0),
+ \qquad d^\times x(S_j)=1 .
+$$
+Use one arbitrary additive Haar measure $\mu$ for both transforms and the same continuous nontrivial additive character $\psi:K\to S^1$. We regard each phase as a complex scalar. A Schwartz–Bruhat function is a locally constant complex function of compact support. For such a function $h$ and a continuous multiplicative quasi-character $\chi:K^\times\to\mathbb C^\times$, define
+$$
+ \widehat h(y)=\int_K h(z)\psi(zy)\,d\mu(z),\qquad
+ Z(h,\chi,s)=\int_{K^\times} h(x)\chi(x)|x|^s\,d^\times x .
+$$
+Write $a=\operatorname{quasiCharExponent}(\chi)=-\log_q|\chi(\pi)|$. The inverse character is continuous and has exponent $-a$. For $r>0$, powers use $r^s=\exp(s\log r)$, with the real logarithm. [Fixed definitions](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry) · [Fourier and Haar foundations](#local-fourier-plancherel)
+
+#### Lemma 1. Additive Fourier symmetry [Lean, read]
+
+For all Schwartz–Bruhat $f,g$ and $y\in K$,
+$$
+ \int_K f(x)\widehat g(xy)\,d\mu(x)=\int_K g(z)\widehat f(zy)\,d\mu(z). \tag{1}
+$$
+The functions $f$ and $g$ are continuous, bounded and supported on compact sets of finite Haar mass, so they are integrable. The kernel $H_y(x,z)=f(x)g(z)\psi(z(xy))$ is continuous and
+$$
+ |H_y(x,z)|=|f(x)|\,|g(z)|,\qquad
+ \int_{K\times K}|H_y|\,d(\mu\otimes\mu)=\|f\|_{L^1(\mu)}\|g\|_{L^1(\mu)}<\infty .
+$$
+The norm equality uses the circle-valued phase. The product estimate uses Tonelli, with sigma finiteness from the countable compact ball cover. At each fixed $x$ or $z$ the inner integral is absolutely convergent by the same bound. Pull the constant $f(x)$ inside the transform and apply Fubini:
+$$
+\begin{aligned}
+ \int_K f(x)\widehat g(xy)\,d\mu(x)
+ &=\int_K\int_K f(x)g(z)\psi(z(xy))\,d\mu(z)\,d\mu(x)\\
+ &=\int_K\int_K g(z)f(x)\psi(x(zy))\,d\mu(x)\,d\mu(z)\\
+ &=\int_K g(z)\widehat f(zy)\,d\mu(z).
+\end{aligned}
+$$
+The middle equality uses $z(xy)=x(zy)$ after the exchange. The symmetry is complex bilinear. [A2, LocalZetaTate.lean:19–45](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)
+
+#### Lemma 2. The compensating modulus [Lean, read]
+
+For all $n\ge0$, $\{0\}\subseteq B_n$, so $dx_0(\{0\})\le q^{-n}$. Letting $n$ grow gives $dx_0(\{0\})=0$. If $h$ is integrable against $dx_0$, the density formula on $K^\times$ makes $h(x)|x|$ integrable against $d^\times x$, with its absolute integral equal to $C_q\|h\|_{L^1(dx_0)}$. In the complex integral the same cancellation yields
+$$
+ \int_{K^\times}h(x)|x|\,d^\times x
+ =C_q\int_{K\setminus\{0\}}h(x)|x|^{-1}|x|\,dx_0
+ =C_q\int_K h(x)\,dx_0. \tag{2}
+$$
+The first step uses $|x|\ne0$ on the multiplicative group. The second removes the restriction to the complement of the null singleton. The Lean statement applies to all $h:K\to\mathbb C$ using the totalized Bochner integral and the real scalar action on $\mathbb C$.
+
+Let $m=\mu(\mathcal O)$. Compactness and openness of $\mathcal O$ give $0<m<\infty$. Haar uniqueness with this normalization gives $\mu=m\,dx_0$. For each $y$ the function $f(x)\widehat g(xy)$ is measurable by Fourier closure and integrable against $dx_0$ since $|\widehat g(t)|\le\|g\|_{L^1(\mu)}$ for all $t$. Therefore
+$$
+ J_y(f,g)=\int_{K^\times} f(x)\widehat g(xy)|x|\,d^\times x
+          =\frac{C_q}{m}\int_K f(x)\widehat g(xy)\,d\mu(x).
+$$
+By (1), $J_y(f,g)=J_y(g,f)$. The archive converts both sides by (2), writes the additive identity with respect to $m\,dx_0$ and cancels $m\ne0$. [A2, LocalZetaTate.lean:51–102](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)
+
+#### Lemma 3. Convergence and the multiplicative change of variables [Lean, read]
+
+For any Schwartz–Bruhat $h$ and $\Re(t)>-a$, the zeta integrand is continuous on $K^\times$ since the modulus there is positive and continuous. The restriction of $\chi$ to the compact unit group has norm one by §3.7.4. With $x=\pi^k u$ on $S_k$ for $u\in\mathcal O^\times$, we have
+$$
+ |\chi(x)|\,\bigl||x|^t\bigr|=|\chi(\pi)|^k q^{-k\Re(t)}=\rho^k,
+ \qquad \rho=q^{-(a+\Re(t))}\in(0,1).
+$$
+Choose $M\in\mathbb Z$ with $h$ supported in $B_M$ and a bound $|h|\le D$ with $D\ge0$. The mass-one shell partition gives
+$$
+ \int_{K^\times}|h(x)\chi(x)|\,\bigl||x|^t\bigr|\,d^\times x
+ \le\sum_{k\ge M}D\rho^k=\frac{D\rho^M}{1-\rho}.
+$$
+This is the majorant used by `integrable_localZeta`. The shell comparison bounds the integral of the norm by the sum of these scalar bounds. For $\chi^{-1}$ and $t=1-s$, the condition becomes $a<1-\Re(s)$. Fourier closure gives the Schwartz–Bruhat hypothesis for each transformed function. Thus all four integrals for $f,g$ converge absolutely on $-a<\Re(s)<1-a$. [A2, LocalZetaIntegral.lean:136–206](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)
+
+Set $F(x)=f(x)\chi(x)|x|^s$ and $G(v)=\widehat g(v)\chi(v)^{-1}|v|^{1-s}$. Their product on $K^\times\times K^\times$ has absolute integral $\|F\|_1\|G\|_1$ by Tonelli. The measurable map $T(x,y)=(x,xy)$ has inverse $(x,v)\mapsto(x,x^{-1}v)$. For any nonnegative measurable function $U$ on the product, left invariance at fixed $x$ gives
+$$
+ \int_{K^\times}\int_{K^\times} U(x,xy)\,d^\times y\,d^\times x
+ =
+ \int_{K^\times}\int_{K^\times} U(x,v)\,d^\times v\,d^\times x .
+$$
+Tonelli identifies both sides as product integrals, using sigma finiteness from the countable shell partition. Taking $U$ to be an indicator proves that $T$ preserves product measure. Applying this equality to the product of the absolute values gives
+$$
+ \int_{K^\times\times K^\times}|F(x)G(xy)|\,d^\times x\,d^\times y
+ =\|F\|_1\|G\|_1<\infty .
+$$
+This is the specific use of Mathlib's product shear and its integrability transport. [A2, LocalZetaTate.lean:119–130](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)
+
+For $x,y\in K^\times$,
+$$
+\begin{aligned}
+ \chi(x)\chi(xy)^{-1}&=\chi(x)\chi(x)^{-1}\chi(y)^{-1}=\chi(y)^{-1},\\
+ |xy|^{1-s}&=|x|^{1-s}|y|^{1-s},\\
+ |x|^s|x|^{1-s}&=\exp((s+1-s)\log|x|)=|x|.
+\end{aligned}
+$$
+The product rule uses $\log(|x||y|)=\log|x|+\log|y|$ for positive bases. The character values and moduli are nonzero. Thus $F(x)G(xy)=\chi(y)^{-1}|y|^{1-s}f(x)\widehat g(xy)|x|$. We obtain
+$$
+\begin{aligned}
+ Z(f,\chi,s)\,Z(\widehat g,\chi^{-1},1-s)
+ &=\int_{K^\times}F(x)\left(\int_{K^\times}G(v)\,d^\times v\right)d^\times x\\
+ &=\int_{K^\times}\int_{K^\times}F(x)G(xy)\,d^\times y\,d^\times x\\
+ &=\int_{K^\times}\int_{K^\times}F(x)G(xy)\,d^\times x\,d^\times y\\
+ &=\int_{K^\times}\chi(y)^{-1}|y|^{1-s} J_y(f,g)\,d^\times y .
+\end{aligned} \tag{3}
+$$
+The second equality uses left invariance in the inner integral. The third uses absolute integrability of the pullback. The last pulls out the factor independent of $x$. The absolute integral of the final expression is bounded by the double integral of $|F(x)G(xy)|$. [A2, LocalZetaTate.lean:112–168](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)
+
+#### The product symmetry theorem [Lean, read]
+
+For every fixed $K,\mu,\psi,\chi$ as above, every pair of Schwartz–Bruhat functions $f,g$ and every $s\in\mathbb C$ with $-a<\Re(s)<1-a$, all four zeta integrals are absolutely convergent and
+$$
+ \boxed{Z(f,\chi,s)\,Z(\widehat g,\chi^{-1},1-s)
+       = Z(g,\chi,s)\,Z(\widehat f,\chi^{-1},1-s).}
+$$
+*Proof.* Apply (3) to $(f,g)$ and $(g,f)$ with the same parameters. For every $y\in K^\times$ the outer factor agrees and Lemma 2 identifies the inner integrals. Integrate their pointwise equality. [A2, LocalZetaTate.lean:170–179](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)
+
+#### Two hand calculations [Expository]
+
+**Balls of different radii over $\mathbb Q_p$.** Take the standard positive phase $\psi_p$ of §3.7.3, which sends $a/p^n$ to $\exp(2\pi i a/p^n)$ and is trivial on $\mathbb Z_p$. Take $\mu=m\,dx_0$ for arbitrary $m>0$. Set $\chi=1$, $f=1_{B_0}$ and $g=1_{B_1}$, where $B_j=p^j\mathbb Z_p$. The ball transform from §3.7 gives $\widehat{1_{B_k}}=m p^{-k}1_{B_{-k}}$. The shell $S_j$ has additive masses $(1-p^{-1})p^{-j}$ under $dx_0$ and $m(1-p^{-1})p^{-j}$ under $\mu$. Its multiplicative mass is one, with density $C_p p^j$ relative to $dx_0$. Write $A=p^{-s}$ and $B=p^{-(1-s)}$. On $0<\Re(s)<1$ both have norm less than one and $AB=p^{-1}$. Summing from the first shell of each ball gives
+$$
+ Z(f,1,s)=\frac1{1-A},\quad Z(g,1,s)=\frac{A}{1-A},\quad
+ Z(\widehat f,1,1-s)=\frac{m}{1-B},\quad
+ Z(\widehat g,1,1-s)=\frac{mp^{-1}B^{-1}}{1-B}=\frac{mA}{1-B}.
+$$
+Both products are $mA/((1-A)(1-B))$. For $\operatorname{ord}(y)=j$, the first weighted inner integral is $C_p mp^{-1}$ times the $dx_0$ mass of $B_{\max(0,-1-j)}$. The reversed one is $C_p m$ times the mass of $B_{\max(1,-j)}$. Both give $C_p m p^{-\max(1,-j)}$. The outer factor is $p^{-j(1-s)}$. Splitting at $j=-1$, the parts for $j\ge-1$ and $j\le-2$ are
+$$
+ C_p m\,\frac{p^{-1}B^{-1}}{1-B},\qquad C_p m\,\frac{A^2}{1-A}.
+$$
+Their sum is $C_p mA(1-AB)/((1-A)(1-B))$, which equals the product above.
+
+**A ramified character on two shells over $\mathbb Q_3$.** Use the same convention for $\psi_3$ and $\mu=m\,dx_0$. Let $\theta(1)=1,\theta(2)=-1$ on the nonzero residues and extend by reduction to $\mathbb Z_3^\times$. Define $\chi(3^k u)=\theta(u)$ on $\mathbb Q_3^\times$. Then $\chi$ is continuous with conductor one, $\chi^{-1}=\chi$ and $a=0$. Let $h_k(3^k u)=\theta(u)$ for units $u$ and $h_k=0$ off $S_k$. The functions $f=h_0$, $g=h_1$ are locally constant with compact support. On $S_j$ the masses are $(2/3)3^{-j}$ for $dx_0$, $m(2/3)3^{-j}$ for $\mu$ and one for $d^\times x$, whose density is $(3/2)3^j$ relative to $dx_0$.
+
+Use the conductor-one sum $G_3=i\sqrt3$ already evaluated in §3.7.3. For $h_0$ the cosets $r+3\mathbb Z_3$, $r=1,2$, have $\mu$ mass $m/3$ each. Their transforms vanish outside $B_{-1}$ by the ball identity. On $B_0$ the two signed contributions cancel. At $3^{-1}v$ for a unit $v$, multiplication by $v$ permutes the nonzero residues and gives signed sum $\theta(v)G_3$. For $h_k(x)=h_0(3^{-k}x)$ the additive substitution $x=3^k z$ contributes $3^{-k}$ and replaces the frequency by $3^k y$. Hence
+$$
+ \widehat h_k(3^{-k-1}v)=m\,3^{-k-1}G_3\theta(v),\qquad
+ \widehat h_k=0\ \text{off }S_{-k-1}.
+$$
+Using $\theta(u)^2=1$ and the unit mass of each shell gives
+$$
+ Z(h_k,\chi,s)=3^{-ks},\qquad
+ Z(\widehat h_k,\chi^{-1},1-s)=m G_3\,3^{-k-1}3^{(k+1)(1-s)}
+ =m G_3\,3^{-(k+1)s}.
+$$
+For $k=0,1$ the two products are $mG_3\,3^{-2s}$. Both weighted inner integrals in (3) vanish unless $y=3^{-2}v$ with $v$ a unit. For $J_y(f,g)$ the $x$ shell is $S_0$ with $|x|=1$ and Fourier coefficient $mG_3/9$. For $J_y(g,f)$ it is $S_1$ with $|x|=1/3$ and coefficient $mG_3/3$. In both cases $\theta(u)\theta(uv)=\theta(v)$ and the $x$ shell has mass one. Thus $J_y=mG_3\theta(v)/9$. The outer character cancels $\theta(v)$ and the outer power is $3^{2(1-s)}$. The outer shell also has mass one, giving $mG_3\,3^{-2s}$. [Conductor-one sum](#ramified-gauss-sums)
+
+#### What the two strip bounds supply [Expository]
+
+In the ball example take real $s=0$. The upper bound still holds, the transformed factors at $1$ converge, and $Z(f,1,0)$ is the divergent positive sum of one over every $S_j$ with $j\ge0$. At real $s=1$ the lower bound still holds and the original factors converge. But $\widehat f=m1_{B_0}$ gives the divergent positive sum $\sum_{j\ge0}m$ for $Z(\widehat f,1,0)$. Thus either bound is essential to the assertion of absolute convergence for every Schwartz–Bruhat input. These tests concern the actual integrals. The totalized Bochner values and the meromorphic continuations have their own semantics outside the convergence domain.
+
+#### Return to the same local functional equation [Lean, read]
+
+Specialize $\mu$ to $\operatorname{selfDualMeasure}(\psi)$. For the same $\chi,\psi,s$ write $Z_h=Z(h,\chi,s)$, $\widetilde Z_h=Z(\widehat h,\chi^{-1},1-s)$, $L_1=L(\chi,s)$, $L_2=L(\chi^{-1},1-s)$ and $\varepsilon=\operatorname{localEpsilon}(\chi,\psi,s)$. The local factor $L(\chi,s)$ is one for ramified $\chi$ and $(1-\chi(\pi)q^{-s})^{-1}$ for unramified $\chi$. The strip gives $L_1,L_2\ne0$ because the coefficient subtracted from one in each unramified factor has norm less than one.
+
+The existing nonzero-test theorem gives Schwartz–Bruhat $g$ with $Z_g\ne0$ and $\widetilde Z_g L_1=\varepsilon Z_g L_2$. The unramified branch uses $1_{\mathcal O}$ with $Z_g=L_1$. The ramified branch uses $1_{1+B_c}$ with $Z_g=C_q q^{-c}$ for the positive conductor $c$. Using the test identity and the product theorem gives
+$$
+ Z_g\,\widetilde Z_f L_1=Z_f\,\widetilde Z_g L_1=Z_f\,\varepsilon Z_g L_2 .
+$$
+Cancel $Z_g$ and divide by $L_1L_2$ to get the local functional equation for every Schwartz–Bruhat $f$ on the strip:
+$$
+ \frac{Z(\widehat f,\chi^{-1},1-s)}{L(\chi^{-1},1-s)}
+ =\operatorname{localEpsilon}(\chi,\psi,s)\,\frac{Z(f,\chi,s)}{L(\chi,s)} .
+$$
+Line 503 calls the product theorem at exactly this self-dual measure with both strip bounds. Lines 506–507 cancel $Z_g$ and lines 508–509 use the two nonzero local factors. [A2, LocalZetaEpsilon.lean:474–509](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)
+
+#### Notes on sources and scope
+
+Tate's 1950 thesis gives the classical shear and additive-symmetry argument in Lemma 2.4.2, printed folios 2.10–2.11 [Paper]. Poonen's MIT 18.786 notes, Spring 2015, printed pp. 19–20 and 24–25, state the normalized local equation and use the product identity to pass from one test to arbitrary input. Poonen's exponent is that of the total quasi-character $\chi|\cdot|^s$, namely $a+\Re(s)$ here, and its dual is $\chi^{-1}|\cdot|^{1-s}$. Here the two Fubini steps have separate integrable kernels. [Tate thesis](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=17) · [Poonen, Lemma 4.22](https://math.mit.edu/~poonen/786/notes.pdf#page=24)
+
+The six local production bodies, the shell estimate and the cancellation are read against the fixed archive [Lean, read], at author-level local R3. The hand calculations are [Expository]. The general Mathlib Fubini, measure-preservation and Bochner transport proofs enter through the interfaces in the declaration register. Fourier closure, the Haar construction and the nonzero tests use the preceding sections. Independent review of this section, kernel replay and compiled reachability are [Open]. [Declaration register](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)

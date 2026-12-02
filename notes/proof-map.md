@@ -1611,6 +1611,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 ### Chapter 3, §3.7.4 · Why a continuous multiplicative quasi-character has finite conductor
 
+[§3.7.5](../chapters/03-landau-window-criterion.md#local-tate-product-symmetry) reads `LocalZetaTate.lean:19–179` at local R3 [Lean, read]. Absolute integrability of the additive kernel yields pointwise symmetry. The modulus cancels the multiplicative Haar density away from the null origin. The two strip bounds give the `integrable_localZeta` inputs before the product substitution. At `LocalZetaEpsilon.lean:503` the symmetry is applied to the exact nonzero test from line 502 with the self-dual measure, before cancellation at 506–509. Mathlib Fubini and measure transport enter at their named interfaces. [Declaration register](../sources/SOURCES.md#chapter-3-local-tate-product-symmetry)
+
 [§3.7.4](../chapters/03-landau-window-criterion.md#multiplicative-character-open-kernel) follows `Complex.units_noSmallSubgroups`, `isOpen_ker_of_noSmallSubgroups` and `exists_unitFiltrationUnits_le_ker` [Lean, read]. The profinite branch goes through the clopen subgroup basis and the finite kernel quotient. The attained minimum is consumed at `LocalZetaGauss.lean:167–168` and the previous-level witness at `LocalZetaEpsilon.lean:393–396`. The published compact-open and Gauss arguments supply their existing interfaces. [Declaration register](../sources/SOURCES.md#chapter-3-multiplicative-character-open-kernel)
 
 ### Chapter 3, §3.7.3 · How a ramified shell integral becomes a finite Gauss sum

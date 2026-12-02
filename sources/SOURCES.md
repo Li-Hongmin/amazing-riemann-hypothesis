@@ -10571,6 +10571,83 @@ The principal case of `FractionalIdeal.finprod_heightOneSpectrum_factorization_p
 
 [Expository] The textbook supplies the English proof, the logarithmic identity, two calculations and the normalization tests. [Open] Independent review, transitive dependency review and Lean replay for this increment. [Chapter 2 §2.5.2.12](../chapters/02-functional-equations-and-primitive-characters.md#global-product-formula)
 
+<a id="chapter-3-local-tate-product-symmetry"></a>
+
+### Chapter 3, §3.7.5 · Why the two local Tate products agree
+
+[Textbook section](../chapters/03-landau-window-criterion.md#local-tate-product-symmetry) · [Fourier and Haar](#chapter-3-local-fourier-and-plancherel) · [Finite Gauss evaluation](#chapter-3-ramified-gauss-sums) · [Open kernel and conductor](#chapter-3-multiplicative-character-open-kernel)
+
+[A2](#a2) is the fixed formalization by Levent Alpöge with Claude, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The toolchain is Lean `v4.33.1` (`lean/lean-toolchain:1`). Mathlib is pinned at `0df444a360eaa60ab8c11dca51a86af692955474` (`lean/lake-manifest.json:5–15`). Unless qualified, the A2 declarations below are in `GroundTheory.LocalField`, and the short file paths start at `lean/src/GroundTheory/LocalFields/`.
+
+#### Local production bodies [Lean, read]
+
+| Declaration | Fixed locator | Production step and classical counterpart |
+|---|---|---|
+| `integral_mul_localFourier_comm` | `LocalZetaTate.lean:19–45` | Lines 22–32 establish measurability and domination by the product of two $L^1$ norms using `Circle.norm_coe`. Lines 33–44 identify both iterated integrals by moving constants and commuting the three field factors in the phase. Line 45 uses Fubini. Tate Lemma 2.4.2, printed folios 2.10–2.11. |
+| `haarIntegers_singleton_zero` | `LocalZetaTate.lean:51–64` | Rewrite the ball mass as the $n$th power of $q^{-1}$. Bound the singleton by every ball and pass to the limit. This is the A2 justification for discarding the origin in the additive-to-multiplicative comparison. |
+| `integral_multHaar_mul_modulus` | `LocalZetaTate.lean:66–77` | Rewrite using `integral_multHaar` and complex scalar multiplication. Lines 71–75 remove the restriction to the complement of the null singleton. Line 77 cancels the inverse density at each nonzero element. The declaration uses the totalized integral for arbitrary $h$. Compare Tate Lemma 2.3.2 and its use in Lemma 2.4.2, printed folio 2.11. |
+| `integral_multHaar_mul_localFourier_comm` | `LocalZetaTate.lean:82–102` | Convert both weighted inner integrals. Scale the additive identity to the same normalized measure on both sides. Lines 91–96 show positive finite integer-ball mass, and 102 cancels it. Tate Lemma 2.4.2, folio 2.11. |
+| `localZeta_mul_localZeta_fourier_eq` | `LocalZetaTate.lean:112–168` | Lines 119–125 establish both $L^1$ inputs, including exponent inversion. Lines 126–130 transport product integrability through $(x,y)\mapsto(x,xy)$. Lines 131–156 cancel the $x$ character and reduce the $x$ power to $\lvert x\rvert$. Lines 157–168 use scalar integration, left invariance, Fubini and the outer weight. Tate Lemma 2.4.2, folio 2.10. |
+| `localZeta_mul_localZeta_fourier_comm` | `LocalZetaTate.lean:170–179` | Apply the preceding representation in both orders. The same outer weight multiplies a pointwise symmetric inner integral. Tate Lemma 2.4.2, folios 2.10–2.11, and Poonen Lemma 4.22, printed p. 24. |
+
+#### Direct integrability and consumer [Lean, read]
+
+| Declaration | Fixed locator | Role |
+|---|---|---|
+| `continuous_localZeta_integrand` | `LocalZetaIntegral.lean:157–163` | The field-unit coercion composes with $f$. The modulus is positive on field units, so the base of the complex power belongs to the slit plane. |
+| `norm_quasiChar_unifUnit`, `norm_quasiChar_unifUnit_mul_qpow_lt_one` | `LocalZetaIntegral.lean:106–118` | Compute the modulus of the uniformizer value from the exponent. On the lower half-plane bound $-a<\Re(s)$, the geometric ratio is $q^{-(a+\Re(s))}<1$. |
+| `norm_quasiChar_mul_modulus_cpow` | `LocalZetaIntegral.lean:136–144` | Factor a point on shell $k$ into the $k$th power of the chosen uniformizer and an integer unit. The unit norm is one and the remaining norm is the $k$th power of the ratio, for signed $k$. |
+| `norm_qpow`, `qpow_ne_zero` | `LocalZetaShell.lean:215–221` | The norm is the real power at the real part. The complex power of $q>0$ is nonzero. |
+| `integrable_localZeta` | `LocalZetaIntegral.lean:165–206` | Take a support ball and a uniform bound (169–174), then bound shell $k$ by zero for $k<M$ and $D\rho^k$ for $k\ge M$ (176–203). Sum using the shell estimate (204–206). Compare Poonen, proof of Theorem 4.18(a), printed pp. 19–20. |
+| `lintegral_multHaar_eq_tsum`, `lintegral_multHaar_le_tsum` | `LocalZetaShell.lean:138–149` | Split the nonnegative integral over measurable disjoint shells. Bound by the integral of a constant and use shell mass one. |
+| `one_sub_quasiChar_unifUnit_mul_qpow_ne_zero`, `localLFactor_ne_zero` | `LocalZetaIntegral.lean:120–134` | A ratio of norm less than one cannot equal one. The reciprocal is nonzero. The ramified factor is one. |
+| `exists_localZeta_test` | `LocalZetaEpsilon.lean:474–491` | Existing witness selection. For the integer ball, use the local $L$-factor as the nonzero value (480–484). For the translated conductor ball, use the positive mass and both ramified factors equal to one (486–491). |
+| `localZeta_functionalEquation` | `LocalZetaEpsilon.lean:493–509` | Lines 497–501 get the dual inequality and both nonzero denominators. Line 502 supplies $g$ with $Z(g)\ne0$ and its own identity. Line 503 uses this exact $g$, the same $\chi,\psi,s$, and `selfDualMeasure ψ`. Lines 504–507 derive the cross-multiplied identity by canceling $Z(g)$. Lines 508–509 restore the normalized ratio. Poonen Theorem 4.18(e) and its proof, printed pp. 19–20, 24–25. |
+
+#### Inherited definitions and supplies
+
+| Declaration | Fixed locator | Use |
+|---|---|---|
+| `valBall`, `mem_valBall_iff_le_ord`, `isOpen_valBall`, `isCompact_valBall` | `PadicLogSeries.lean:24–28,50–61`, `LocalFourierHaar.lean:22–28,75–80` | Ball cover, support cutoff and positive finite integer-ball mass. |
+| `residueCard`, `one_lt_residueCard`, `modulus`, `modulus_of_ne_zero`, `modulus_pos`, `modulus_mul`, `continuous_modulus` | `LocalFourierHaar.lean:106–112,124–153`; `LocalFourierHaar.lean:203–223` (called at `LocalZetaIntegral.lean:162`) | Normalized modulus, positive on units of the field, multiplicative and continuous. |
+| `haarIntegers`, `haarIntegers_integers`, `haarIntegers_valBall`, `eq_smul_haarIntegers` | `LocalFourierHaar.lean:336–337,384–396` | Normalization, ball masses and additive Haar uniqueness. |
+| `multHaarConst`, `multHaar`, `integral_multHaar`, `multHaar_unitFiltrationUnits_zero` | `LocalFourier.lean:135–153,174–186,278–312` | The factor $(1-q^{-1})^{-1}$, inverse-modulus density and integral conversion. Multiplicative invariance is supplied at `LocalFourier.lean:188–239`. |
+| `selfDualMeasure`, `selfDualMeasure_integers` | `LocalFourier.lean:17–32` | Fix the additive measure actually used by the consumer, with mass $q^{n/2}$. |
+| `unifUnit`, `ord_unifUnit`, `ord_unifUnit_zpow`, `ordShell`, `iUnion_ordShell` | `LocalZetaShell.lean:23–38,60–86` | The chosen order-one unit, integer orders and the cover of $K^\times$. |
+| `measurableSet_ordShell`, `multHaar_ordShell`, `instSigmaFiniteMultHaar` | `LocalZetaShell.lean:113–136` | Measurability, mass one from left translation and the countable finite-mass cover. The product uses measurable multiplication on field units (96–111). |
+| `hasSum_int_of_shift`, `modulus_cpow_eq_zpow` | `LocalZetaIntegral.lean:71–79`, `LocalZetaShell.lean:203–213` | Convert the integer sum with lower cutoff into a natural-number geometric sum. Express the positive-base complex modulus power by the signed order. |
+| `eq_unifUnit_zpow_mul`, `quasiCharExponent`, `norm_quasiChar_apply_eq_one` | `LocalZetaChar.lean:20–22,51,103–123` | Valuation decomposition and exponent definition. The Lean unit-norm proof bounds all positive powers of each unit and of its inverse using compactness. The text uses the already established finite image on the compact units. |
+| `continuous_quasiChar_inv`, `quasiCharExponent_inv` | `LocalZetaChar.lean:141–152` | Inversion is continuous and negates the exponent. The dual lower inequality follows from the original upper inequality. |
+| `schwartzBruhat`, `exists_invariant_of_mem_schwartzBruhat`, `localFourier` | `LocalFourierSchwartz.lean:17–21,36–80,125` | Locally constant compact support, support in a valuation ball and positive phase. |
+| `integrable_of_mem_schwartzBruhat`, `integrable_mul_char_of_mem_schwartzBruhat`, `localFourier_mem_schwartzBruhat` | `LocalFourierSchwartz.lean:128–139,175–181` | Compact support supplies additive $L^1$. The transform and its closure supply the dual zeta integrability. |
+| `localZeta`, `localLFactor` | `LocalZetaIntegral.lean:89–102,152–153` | The unnormalized zeta integral and its ramified and unramified normalizing factors. |
+| `localZeta_indicator_valBall_of_isUnramified`, `localFourier_indicator_valBall`, `localZeta_fourier_indicator_integers` | `LocalZetaEpsilon.lean:142–173,183–208` | Inherited unramified witness. The ball transform supports the first hand calculation and its rescaling by the mass of the Haar measure. |
+| `localEpsilon`, `localZeta_oneAddValBallIndicator`, `localZeta_oneAddValBallIndicator_ne_zero`, `localZeta_fourier_oneAddValBallIndicator` | `LocalZetaEpsilon.lean:102–126,293–328,363–464` | Inherited epsilon definition, translated-ball evaluation and ramified test. The current proof begins from the existing test identity. |
+| `stdChar`, `stdChar_intCast_div_pow`, `addCharConductor_stdChar`, `localEpsilon_eq_gaussSum` | `LocalFourierPadic.lean:170–180,197–222`; `LocalZetaGauss.lean:181–239` | Inherited standard positive phase of conductor zero and the earlier finite Gauss evaluation used in the second example. |
+
+#### Mathlib interfaces [Lean]
+
+The locators here start at `Mathlib/` at the pinned revision. The book verifies the A2 call and exhibits the specialization on the local measures. The general library proofs remain named.
+
+| Declaration | Fixed locator | A2 call |
+|---|---|---|
+| `Integrable.mul_prod`, `integral_integral_swap` | `MeasureTheory/Integral/Prod.lean:301–303,482–484` | `LocalZetaTate.lean:28,45,127,164`, product domination and the two Fubini exchanges. |
+| `measurePreserving_prod_mul` | `MeasureTheory/Group/Prod.lean:83–86` | `LocalZetaTate.lean:130`, left-invariant second factor in the shear. |
+| `MeasurePreserving.integrable_comp_of_integrable` | `MeasureTheory/Function/L1Space/Integrable.lean:388–391` | `LocalZetaTate.lean:130`, $L^1$ transport under that shear. |
+| `integral_mul_left_eq_self` | `MeasureTheory/Group/Integral.lean:92–94` | `LocalZetaTate.lean:163`, fixed-$x$ left translation in the second integration. |
+| `integral_const_mul`, `integral_mul_const`, `integral_smul_measure` | `MeasureTheory/Integral/Bochner/Basic.lean:288–294,1014` | `LocalZetaTate.lean:36,40,100,159,163,168`, factoring complex constants and scaling the measure. |
+| `Measure.restrict_eq_self_of_ae_mem` | `MeasureTheory/Measure/Restrict.lean:337–339` | `LocalZetaTate.lean:74`, full additive measure from the complement of the null singleton. |
+| `Complex.mul_cpow_ofReal_nonneg`, `Complex.cpow_add` | `Analysis/SpecialFunctions/Pow/Complex.lean:186,81` | `LocalZetaTate.lean:142,145`, real-base multiplicativity and the exponent sum on a nonzero base. |
+| `NNReal.tendsto_pow_atTop_nhds_zero_of_lt_one`, `Circle.norm_coe`, `ENNReal.toReal_ne_zero` | Calls at `LocalZetaTate.lean:61,32,92` | Shrinking masses, the norm of the unit-circle phase, and the nonzero real mass in the Haar comparison. |
+
+#### Classical sources and reading scope
+
+John Tate, *Fourier Analysis in Number Fields and Hecke's Zeta-Functions*, Princeton thesis (1950), Lemma 2.4.2, printed folios 2.10–2.11 (scan pp. 17–18), gives the measure-preserving shear, additive Fubini and Haar compensation. The following theorem uses the test-function quotient. The scan obtained online on 2026-12-03 has SHA-256 `0c40f263e8ab7924d1f0a8c7e40d81d464aec6620b8ec14101f21f7b07e6f0c8`. [Tate thesis, scan p. 17](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=17)
+
+Bjorn Poonen, *Tate's thesis*, MIT 18.786, Spring 2015, printed pp. 19–20 and 24–25 (same PDF page numbers), gives Theorem 4.18, the product identity in Lemma 4.22, and cancellation to obtain the normalized equation. Its total quasi-character is $\chi|\cdot|^s$ here, its real exponent is $a+\Re(s)$ and its dual is $\chi^{-1}|\cdot|^{1-s}$. The notes use the classical normalization $d^\times x=dx/|x|$ in the symmetry proof. A2 keeps $dx_0$ and $\mu$ distinct and tracks their ratio explicitly. The PDF obtained online on 2026-12-03 has SHA-256 `4775c02ca6c2c005445b750fbe2858042061fc1b5f15ef383fe5ddfee165a66b`. [Poonen, Theorem 4.18](https://math.mit.edu/~poonen/786/notes.pdf#page=19) · [Poonen, Lemma 4.22](https://math.mit.edu/~poonen/786/notes.pdf#page=24)
+
+[Expository] Hongmin Li with OpenAI Codex supplies the textbook proof walkthrough, the unequal-ball and ramified-shell examples and the divergence controls. The local production bodies, direct integrability argument and exact consumer are author-level local R3 [Lean, read]. Independent review of §3.7.5, transitive proof review, Lean kernel replay and compiled `Main` reachability are [Open].
+
 <a id="chapter-3-multiplicative-character-open-kernel"></a>
 
 ### Chapter 3, §3.7.4 · Why a continuous multiplicative quasi-character has finite conductor
@@ -10620,7 +10697,7 @@ The principal case of `FractionalIdeal.finprod_heightOneSpectrum_factorization_p
 | `localZeta_oneAddValBallIndicator`, `localZeta_oneAddValBallIndicator_ne_zero` | `LocalZetaEpsilon.lean:293–328` | [Lean, read] Inherited evaluation and nonvanishing for the test at positive depth. Use the attained kernel inclusion. |
 | `localZeta_fourier_oneAddValBallIndicator` | `LocalZetaEpsilon.lean:363–446` | [Lean, read] Calls positivity at 372, inverse ramification at 376, the previous-level witness at 393–396, inverse continuity at 431, and attainment at 445–446. On intermediate shells it uses `setIntegral_ordShell_eq_zero` (`LocalZetaShell.lean:170–191`), and it calls `localZeta_eq_sum` (`LocalZetaIntegral.lean:210–283`). The latter and the deeper analytic supplies are used through the existing Gauss section. |
 | `exists_localZeta_test` | `LocalZetaEpsilon.lean:474–491` | [Lean, read] The actual ramified branch calls positivity and attainment at 487–488 and the transformed test at 489. At depth zero the `IsUnramifiedChar` branch chooses the additive integer-ball indicator. |
-| `localZeta_functionalEquation` | `LocalZetaEpsilon.lean:493–509` | [Lean] The existing test is consumed at 502, and analytic commutation at 503 remains the named `localZeta_mul_localZeta_fourier_comm` input. |
+| `localZeta_functionalEquation` | `LocalZetaEpsilon.lean:493–509` | [Lean] The existing test is consumed at 502, and analytic commutation at 503 uses `localZeta_mul_localZeta_fourier_comm`, proved in [§3.7.5](#chapter-3-local-tate-product-symmetry). |
 
 #### Mathlib interfaces
 
@@ -10700,10 +10777,10 @@ The principal case of `FractionalIdeal.finprod_heightOneSpectrum_factorization_p
 | `localLFactor`, `localLFactor_of_not_isUnramified`, `localZeta` | `LocalZetaIntegral.lean:89–102,152–154` | [Lean, read] Ramified Euler factors equal one and the zeta test uses mass-one multiplicative Haar. |
 | `localZeta_fourier_oneAddValBallIndicator` | `LocalZetaEpsilon.lean:363–464` | [Lean, read] Use $\chi^{-1}$ at $1-s$, remove higher shells, and compare the result with the identical ramified epsilon branch. The Gauss equality rewrites the factor in this theorem. Its proof calls the shell identity. |
 | `exists_localZeta_test` | `LocalZetaEpsilon.lean:474–491` | [Lean, read] Read the ramified branch, which chooses the same test, uses its nonvanishing, and sets both $L$-factors to one. |
-| `localZeta_functionalEquation` | `LocalZetaEpsilon.lean:493–509` | [Lean] Interface on the common strip; analytic commutation with the nonzero test yields the normalized ratio. |
+| `localZeta_functionalEquation` | `LocalZetaEpsilon.lean:493–509` | [Lean] On the common strip, analytic commutation with the nonzero test yields the normalized ratio. See [§3.7.5](#chapter-3-local-tate-product-symmetry). |
 | `fracRep`, `stdCharFun_eq`, `stdChar`, `stdChar_apply`, `stdChar_intCast_div_pow`, `addCharConductor_stdChar` | `LocalFourierPadic.lean:119–156,170–180,197–222` | [Lean] Inherited positive-phase character and conductor-zero supply from §3.7.1. |
 
-**Named deeper inputs [Lean].** The multiplicative conductor production is unfolded in [§3.7.4](#chapter-3-multiplicative-character-open-kernel). Its source uses `GroundTheory.Global.Complex.units_noSmallSubgroups` and `GroundTheory.Global.isOpen_ker_of_noSmallSubgroups` (`lean/src/GroundTheory/GlobalFields/TateThesis/NoSmallSubgroups.lean:86–111`) and `hasBasis_nhds_one_unitFiltrationUnits` (call at `LocalZetaChar.lean:74`). Topological and measure supplies include compact and open valuation balls, `measurableEmbedding_units_val`, multiplicative invariance of `multHaar` and the additive scaling `map_mul_left_eq_smul` (`LocalFourier.lean:103–118,188–239`, `LocalFourierHaar.lean:359–368`). The inherited Fourier inputs are `integral_valBall_char` (`LocalFourierSchwartz.lean:94–121`), `isTrivialOn_mulShift_iff_mem` (calls at `LocalZetaEpsilon.lean:167–172`) and `localFourier_mem_schwartzBruhat` (`LocalFourierSchwartz.lean:175`). The analytic zeta inputs are `integrable_localZeta`, `hasSum_setIntegral_ordShell`, `norm_quasiChar_unifUnit_mul_qpow_lt_one`, `hasSum_geometric_of_norm_lt_one` and `localLFactor_ne_zero` (`LocalZetaIntegral.lean:115–134,165–206,223–283`; `LocalZetaShell.lean:151–156`). The commutation input `localZeta_mul_localZeta_fourier_comm` uses `localZeta_mul_localZeta_fourier_eq`, `integral_multHaar_mul_localFourier_comm` and `integral_mul_localFourier_comm`; its lower-level analytic inputs include `measurePreserving_prod_mul`, `integral_integral_swap`, `integrable_of_mem_schwartzBruhat` (`LocalFourierSchwartz.lean:128–134`) and additive Haar scaling (`LocalZetaTate.lean:19–47,82–102,112–179`). These are used at their interfaces here.
+**Named deeper inputs [Lean].** The multiplicative conductor production is unfolded in [§3.7.4](#chapter-3-multiplicative-character-open-kernel). Its source uses `GroundTheory.Global.Complex.units_noSmallSubgroups` and `GroundTheory.Global.isOpen_ker_of_noSmallSubgroups` (`lean/src/GroundTheory/GlobalFields/TateThesis/NoSmallSubgroups.lean:86–111`) and `hasBasis_nhds_one_unitFiltrationUnits` (call at `LocalZetaChar.lean:74`). Topological and measure supplies include compact and open valuation balls, `measurableEmbedding_units_val`, multiplicative invariance of `multHaar` and the additive scaling `map_mul_left_eq_smul` (`LocalFourier.lean:103–118,188–239`, `LocalFourierHaar.lean:359–368`). The inherited Fourier inputs are `integral_valBall_char` (`LocalFourierSchwartz.lean:94–121`), `isTrivialOn_mulShift_iff_mem` (calls at `LocalZetaEpsilon.lean:167–172`) and `localFourier_mem_schwartzBruhat` (`LocalFourierSchwartz.lean:175`). The analytic zeta inputs are `integrable_localZeta`, `hasSum_setIntegral_ordShell`, `norm_quasiChar_unifUnit_mul_qpow_lt_one`, `hasSum_geometric_of_norm_lt_one` and `localLFactor_ne_zero` (`LocalZetaIntegral.lean:115–134,165–206,223–283`; `LocalZetaShell.lean:151–156`). The commutation input `localZeta_mul_localZeta_fourier_comm` uses `localZeta_mul_localZeta_fourier_eq`, `integral_multHaar_mul_localFourier_comm` and `integral_mul_localFourier_comm`; its lower-level analytic inputs include `measurePreserving_prod_mul`, `integral_integral_swap`, `integrable_of_mem_schwartzBruhat` (`LocalFourierSchwartz.lean:128–134`) and additive Haar scaling (`LocalZetaTate.lean:19–47,82–102,112–179`). This Gauss section uses these interfaces. [§3.7.5](#chapter-3-local-tate-product-symmetry) develops the analytic commutation and direct integrability.
 
 **Mathlib [Lean].** The fixed bodies call the community's `Subgroup.quotient_finite_of_isOpen`, `Fintype.ofFinite`, `QuotientGroup.out_eq'`, `QuotientGroup.eq`, `measure_preimage_mul`, `integrable_indicator_iff`, `integrableOn_const`, `integral_finset_sum`, `integral_indicator_const`, `ENNReal.toReal_ne_zero`, `Complex.cpow_add` and `Complex.ofReal_cpow`. The line locators above identify the A2 calls and the Mathlib pin fixes their version.
 

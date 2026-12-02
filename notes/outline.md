@@ -917,6 +917,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 [§3.7.4](../chapters/03-landau-window-criterion.md#multiplicative-character-open-kernel) proves that continuous complex multiplicative quasi-characters have an open kernel and a least unit depth. It treats inversion and finite image on the compact units, with worked examples over the three-adic and five-adic fields and an identity-map counterexample for targets with small subgroups.
 
+[§3.7.5](../chapters/03-landau-window-criterion.md#local-tate-product-symmetry) proves the local Tate product identity on the common convergence strip. It uses additive Fourier symmetry, the weighted Haar conversion and the multiplicative product substitution, then cancels the existing nonzero test in the functional equation. The worked examples use unequal balls and ramified shells.
+
 **Chapter 17, [§17.4.18.2](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different).** Trace integrality, localization, the different, and the weighted mixed lattice dual, with a fractional example and a proper-order control. [Source register](../sources/SOURCES.md#chapter-17-integral-trace-duals-and-the-different)
 
 **Chapter 17, [§17.4.18.3](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174183-why-the-different-and-codifferent-quotients-have-the-same-index).** A scalar chosen at the primes of a finite ideal factorization gives a linear isomorphism of fractional ideal quotients. Worked quadratic examples include a nonprincipal ideal. The different specialization connects the ideal norm and the trace determinant. [Source register](../sources/SOURCES.md#ch17-fractional-ideal-quotient)
