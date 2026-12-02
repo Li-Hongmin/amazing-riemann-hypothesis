@@ -533,7 +533,7 @@ number-theoretic map of what is formalized inside that cone:
      boundary and endoscopic terms legitimately;
    - Over $\mathbb C$, fixed points of Hecke correspondences on the Kuga–Sato variety are matched via
      complex period-lattice uniformization (`FixK_holds`) with orbital sums on **definite** unitary inner
-     forms. The [polynomial move](#how-an-odd-rank-polynomial-move-changes-the-hermitian-form) explains the role of quadratic reciprocity and odd rank. The [orbital comparison](#why-local-isometry-preserves-the-kottwitz-orbital-term) carries the tested terms to the definite representatives. The [regular twisted norm proof](#why-a-regular-twisted-norm-determines-a-compatible-twisted-conjugacy-class) explains why the tested term is independent of the choice of local norm data. The [tensor Hilbert 90 proof](#how-norm-one-produces-a-unit-frobenius-coboundary) produces the required unit in the place algebra. An **algebraically proved Atiyah–Bott holomorphic Lefschetz formula** matches the sums with traces on coherent Hodge cohomology
+     forms. The [polynomial move](#how-an-odd-rank-polynomial-move-changes-the-hermitian-form) explains the role of quadratic reciprocity and odd rank. The [orbital comparison](#why-local-isometry-preserves-the-kottwitz-orbital-term) carries the tested terms to the definite representatives. The [regular twisted norm proof](#why-a-regular-twisted-norm-determines-a-compatible-twisted-conjugacy-class) explains why the tested term is independent of the choice of local norm data. The [tensor Hilbert 90 proof](#how-norm-one-produces-a-unit-frobenius-coboundary) produces the required unit in the place algebra. The [local rational approximation proof](#how-a-local-unit-factors-through-a-rational-element-and-a-small-integral-correction) handles the integral comparison ratios in the fixed-polynomial counting argument. An **algebraically proved Atiyah–Bott holomorphic Lefschetz formula** matches the sums with traces on coherent Hodge cohomology
      (`lefschetz_fixedPoint_finite_etale_correspondence`, `src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GeometricFlagBases/WeightOneGeometricRealization.lean:9` `[Lean]`). The argument then transfers the resulting eigensystem occurrence to $\ell$-adic étale cohomology by a Faltings-style crystalline Hodge–Tate comparison
      (`PadicHodgeComparison/`, 538 files `[Open]`) [Community]!
 2. **All odd-rank forms via $\ell$-adic congruences and pseudo-characters (`CongFinOdd`, `limFinOdd_of`):**
@@ -3233,7 +3233,7 @@ Set $b=m\,\mathrm{sh}_w(m)\beta_1^{-1}$. Substitution gives $a=\lambda z b\,\tau
 
 **Lemma 3. Finitely many centralizer classes [Lean, read].** Let $E$ be any finite étale $\mathbb Q$-algebra with involution $\tau$, and let $S$ be a finite set of rational primes. The fixed units satisfying Lemma 2's local scalar-norm condition have a finite list $A$ of representatives modulo rational scalars and involution norms. Thus each is $a=r e a_0\tau(e)$ for some $a_0\in A$, $r\in\mathbb Q^\times$ and $e\in E^\times$.
 
-**Proof.** First convert the local equality to a global approximation at a single prime $\ell$. Write $u_\ell=c_\ell R_\ell$ for $c_\ell\in\mathbb Q^\times$ and $R_\ell\in\mathbb Z_\ell^\times$. Approximate $z_\ell$ by $b_\ell\in E$ so that in the completion $b_\ell=z_\ell v_\ell$ with $v_\ell$ and $v_\ell^{-1}$ integral over $\mathbb Z_\ell$. The producer chooses $v_\ell=1+\ell s$ with $s$ integral and calls the integral-inverse input for this unit. Being a unit after extension implies $b_\ell\in E^\times$ by invertibility of left multiplication. For $m_\ell=c_\ell b_\ell\tau(b_\ell)$ the two ratios $a/m_\ell=R_\ell v_\ell^{-1}\tau_\ell(v_\ell^{-1})$ and $m_\ell/a=R_\ell^{-1}v_\ell\tau_\ell(v_\ell)$ are locally integral. The approximation interface expresses this by an integer $d$ prime to $\ell$ clearing both ratios to elements integral over $\mathbb Z$.
+**Proof.** First convert the local equality to a global approximation at a single prime $\ell$. Write $u_\ell=c_\ell R_\ell$ for $c_\ell\in\mathbb Q^\times$ and $R_\ell\in\mathbb Z_\ell^\times$. Approximate $z_\ell$ by $b_\ell\in E$ so that in the completion $b_\ell=z_\ell v_\ell$ with $v_\ell$ and $v_\ell^{-1}$ integral over $\mathbb Z_\ell$. The producer chooses $v_\ell=1+\ell s$ with $s$ integral and calls the integral-inverse input for this unit. Being a unit after extension implies $b_\ell\in E^\times$ by invertibility of left multiplication. For $m_\ell=c_\ell b_\ell\tau(b_\ell)$ the two ratios $a/m_\ell=R_\ell v_\ell^{-1}\tau_\ell(v_\ell^{-1})$ and $m_\ell/a=R_\ell^{-1}v_\ell\tau_\ell(v_\ell)$ are locally integral. The approximation interface expresses this by an integer $d$ prime to $\ell$ clearing both ratios to elements integral over $\mathbb Z$. The [local approximation subsection](#how-a-local-unit-factors-through-a-rational-element-and-a-small-integral-correction) proves the three supplies and follows them through this same norm identity.
 
 Choose a nonzero integer $D$ making both $Da$ and $Da^{-1}$ integral. At primes outside $S$ dividing $D$, give a rational scalar $q_0$ valuation $v_\ell(c_\ell)$ by taking the product of the corresponding prime powers. At these primes $c_\ell/q_0$ is a unit, so $a/q_0$ and $b_\ell\tau(b_\ell)$ have the same valuations in every field factor above $\ell$. Indeed the comparison ratios are reciprocal and $d$ has valuation zero. At the other primes outside $S$, $a/q_0$ is already locally a unit and one uses the comparison norm $1$. Here $D$ and $q_0$ may depend on $a$. The exceptional set $S$ was fixed before $a$.
 
@@ -3276,6 +3276,124 @@ For the public statement, unfold a nonzero orbital term. Its zero branch is excl
 **Remarks on the interface.** The pair's own regularity is consumed in rational conjugacy, the étale centralizer and the two good-place inputs. The separate regularity condition on nonzero arguments of $f$ is forwarded by `finite_fixed` and discarded by `local_pair_scalar_norm`. The away-from-$p$ `IsTest` contributes its finite-double-coset cover, together with compactness of the level. The production signature also keeps $G.a=1$ and the local `IsTest` at $p$, both discarded at entry, and the mark predicate, which is never selected. Nonvanishing of the term supplies the away-from-$p$ evaluation. The signature of `classes_mod_rat_norms` retains an anti-fixed unit and its two hypotheses. The body discards all three, while the good-place norm producer uses an anti-fixed central element.
 
 The public `GlobalTheory.T.finite_kottwitz_classes_per_minpoly_a_eq_one` dispatches to `finite_classes_of_pol_a_one`. At line 286 of `FiniteMarkedPairClassesDegreeOneTermNeZero.lean`, `finite_cls_term_one_a_one` passes $G.a=1$, both tests and the pointwise regularity condition to this wrapper for each polynomial in the previously bounded list. The subset step uses the same `Quot.out`, mark and nonzero term. The signature count and the local test still have work in the preceding polynomial bound. The source register locates the production bodies through number-field finiteness and the deeper local and foundational inputs. [Finite marked orbital support](#why-regular-tests-have-finite-marked-orbital-support) · [Source register](../sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
+
+#### How a local unit factors through a rational element and a small integral correction
+
+**Motivation.** The [fixed-polynomial fiber argument](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes) receives an exact scalar-norm identity in a completed centralizer. It needs a rational scalar-norm expression whose quotient with the original element is integral in both directions at the chosen prime. To get such a quotient, measure the approximation error relative to the given local unit. First clear the local denominators of its inverse. Then take one more power of the prime in the approximation to the unit itself.
+
+**Two examples [Expository].** In the calculations, we identify each rational element with its image in the completed algebra. We include the scalar-norm data used by the consumer so that the elements whose denominators we clear can be traced to the same correction.
+
+1. **A split algebra.** Take $\ell=5$, $E=\mathbb Q\times\mathbb Q$, and $z=(1/5,5)$ in $\mathbb Q_5\times\mathbb Q_5$. The inverse is $(5,1/5)$. With $N=1$ we have $5^N z^{-1}=(25,1)$. Choose $b=(626/5,630)$ in $E$. The additive error is $(125,625)=5^{N+1}(5,25)$, and both error coordinates have $5$-adic norm strictly less than $5^{-(N+1)}$. Thus
+   $$
+   t=(5,25),\qquad s=(25,1)t=(125,25),\qquad v=1+5s=(626,126).
+   $$
+   Multiplication by $z$ gives $zv=(626/5,630)=b$. The same correction has inverse $\rho=(1/626,1/126)$ with both coordinates in $\mathbb Z_5$. Each pair with coordinates in $\mathbb Z_5$ is integral over $\mathbb Z_5$ by the monic product of its two coordinate polynomials.
+
+   Let $\tau$ swap the two coordinates and take $u=c=1$, so $a=z\tau(z)=(1,1)$. Then $m=c\,b\tau(b)=(D,D)$ with $D=626\cdot126=78876$. The comparison elements are
+   $$
+   w=x=am^{-1}=(1/D,1/D),\qquad y=ma^{-1}=(D,D).
+   $$
+   Here $x=\rho\tau(\rho)$ and $y=v\tau(v)$ in the completion. The minimal polynomial of $w$ is $X-1/D$. Its denominator product gives $d=D$, with $5\nmid d$. In particular $dw=(1,1)$ and $dy=(D^2,D^2)$ are integral over $\mathbb Z$.
+
+2. **A nilpotent direction.** Take $\ell=3$, $E=\mathbb Q[\varepsilon]/(\varepsilon^2)$ and $z=3+\varepsilon$. Multiplication gives $z^{-1}=1/3-\varepsilon/9$. With $N=2$ we have $3^N z^{-1}=3-\varepsilon$. Choose $b=3+82\varepsilon$. The error $81\varepsilon$ is $3^{N+1}(3\varepsilon)$, with the nonzero coefficient of norm $3^{-4}<3^{-(N+1)}$. Now
+   $$
+   t=3\varepsilon,\qquad s=(3-\varepsilon)t=9\varepsilon,\qquad
+   v=1+27\varepsilon,\qquad \rho=1-27\varepsilon .
+   $$
+   The identity $zv=3+(81+1)\varepsilon=b$ uses $\varepsilon^2=0$, as does $v\rho=1$. The elements $s$ and $t$ satisfy $X^2$, and $v,\rho$ satisfy $(X-1)^2$ over $\mathbb Z_3$.
+
+   Take $\tau$ to be the identity and $u=1/4=cR$ with $c=1$ and $R=1/4\in\mathbb Z_3^\times$. Then $a=u z^2=9/4+(3/2)\varepsilon$ is a rational unit and $m=b^2=9+492\varepsilon$. The two comparison elements are
+   $$
+   w=x=am^{-1}=\tfrac14(1-54\varepsilon)=\tfrac14-\tfrac{27}{2}\varepsilon,\qquad
+   y=ma^{-1}=4(1+54\varepsilon)=4+216\varepsilon .
+   $$
+   Here $N=2$ is an admissible exponent obtained by clearing the two coefficients of the inverse. The nilpotent direction allows extra integral elements. For example, $\varepsilon/3$ satisfies $X^2$ over $\mathbb Z_3$. The displayed expressions are $R\rho^2$ and $R^{-1}v^2$. The minimal polynomial of $w$ is $(X-1/4)^2=X^2-\frac12 X+\frac1{16}$: its square relation holds and its nonzero nilpotent part excludes a linear relation. The denominator product is $d=2\cdot16=32$, prime to $3$. The element $dw=8-432\varepsilon$ satisfies $(X-8)^2$. The element $y$ already satisfies $(X-4)^2$ over $\mathbb Z$, and $dy=128+6912\varepsilon$ satisfies $(X-128)^2$.
+
+**Definitions.** Let $E$ be a finite-dimensional, commutative, unital $\mathbb Q$-algebra and $\ell$ a prime. Set
+$$
+L=\mathbb Q_\ell,\qquad O=\mathbb Z_\ell=\{q\in L:|q|_\ell\le 1\},\qquad
+S=L\otimes_{\mathbb Q} E,\qquad \iota(w)=1\otimes w .
+$$
+Use $|\ell|_\ell=\ell^{-1}$. The algebraic tensor product has elements given by finite sums of pure tensors, with $(a\otimes c)(a'\otimes c')=aa'\otimes cc'$. All scalar maps preserve $1$. An element is integral over a base ring if a monic polynomial over the base kills it. For a commutative unital $O$-algebra $T$, write $B_T$ for the subring of elements integral over $O$. In particular, $B_S$ is defined using monic equations in $S$, with no choice of coordinates.
+
+We use that integral elements form a subring. If $s,t$ satisfy monic equations of degrees $m,n$, the algebra generated by them is spanned over the base by the products $s^i t^j$ for $0\le i<m$, $0\le j<n$. Multiplication by any element of this algebra acts on the finite generating list by a matrix over the base. The adjugate identity gives a monic polynomial of that matrix which kills the generating list under the multiplication action, hence kills $1$. This gives a monic equation for the element. Scalar extension on coefficients and homomorphisms of algebras preserve such equations. For background on density and the valuation ring of the completion see Milne, *Algebraic Number Theory*, v3.08, Remark 7.24 and the following discussion, pp. 115–116. [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+**Lemma 1. Additive approximation on the tensor algebra [Lean, read].** Every $x\in S$ admits $N\ge0$ with $\ell^N x\in B_S$. For each prescribed $k\ge0$, every $x\in S$ admits $b\in E$ and $t\in B_S$ with $\iota(b)=x+\ell^k t$.
+
+**Proof.** Start with a pure tensor $a\otimes c$. The powers of $c$ are linearly dependent in $E$ over $\mathbb Q$, so $c$ satisfies a monic rational equation $X^n+\sum_{i<n}f_iX^i$. Take a positive integer $m$ clearing all its coefficients. The element $c'=mc$ satisfies the monic integer equation with coefficients $m^{n-i}f_i$ below degree $n$. This is the integral multiple produced by the algebraic-to-integral step in A2. Tensor balancing yields
+$$
+a\otimes c=a'\otimes c',\qquad a'=a/m .
+$$
+The image $1\otimes c'$ retains its monic equation after mapping $\mathbb Z$ to $O$. If $|q|_\ell\le1$, the element $q\otimes c'=q(1\otimes c')$ therefore belongs to $B_S$. This proves the integrality test for each rescaled pure tensor.
+
+For the first assertion on a pure tensor, choose $N$ with $\ell^N\ge |a'|_\ell$ in the real numbers. Then $|\ell^N a'|_\ell\le1$ in $L$, and $\ell^N(a'\otimes c')=(\ell^N a')\otimes c'$ is integral. The zero tensor uses $N=0$. If $x_1,x_2$ work at exponents $M,N$ respectively, use $M+N$: the expression for $x_1+x_2$ is
+$$
+\ell^N(\ell^M x_1)+\ell^M(\ell^N x_2),
+$$
+which is integral. These pure tensor, zero and addition steps are the tensor induction in the first assertion.
+
+For the second assertion, keep the prescribed $k$ fixed through the entire tensor induction. In the pure tensor case choose $q\in\mathbb Q$ with $|q-a'|_\ell<\ell^{-k}$ by density. Put
+$$
+b=q c',\qquad t=\left(\frac{q-a'}{\ell^k}\right)\otimes c' .
+$$
+The scalar in the tensor has norm at most one, so $t\in B_S$. Tensor balancing gives $\iota(b)=q\otimes c'=a'\otimes c'+\ell^k t$. For zero take $(b,t)=(0,0)$. For a sum, add the two $b$'s and the two $t$'s at that same $k$, using the additive closure of $B_S$. [A2 declarations](../sources/SOURCES.md#chapter-12-rational-approximation-of-local-units)
+
+**Lemma 2. A relative error and its integral inverse [Lean, read].** For every $z\in S^\times$ there are $b\in E$ and $s\in B_S$ such that
+$$
+\iota(b)=z(1+\ell s).
+$$
+For every commutative unital $O$-algebra $T$ and every $s\in B_T$, the element $v=1+\ell s$ has an inverse $\rho\in B_T$. In particular these assertions give $z=\iota(b)\rho$ with the inverse of the very correction used in the first identity.
+
+**Proof.** Apply the first part of Lemma 1 to the inverse of the given $z$, obtaining $\ell^N z^{-1}\in B_S$. Apply the second part to $z$ at $k=N+1$, obtaining $\iota(b)=z+\ell^{N+1}t$ with $t\in B_S$. Take
+$$
+s=(\ell^N z^{-1})t .
+$$
+This is integral. Multiplication by the original $z$ now gives $z(1+\ell s)=z+\ell^{N+1}t$. The extra power of $\ell$ survives the multiplication by $z^{-1}$. These choices are the two calls and the product in the production proof at `ExistsApproxUnitPadicTensor.lean:91–100`.
+
+For the inverse, work inside $B_T$. Assume $v$ is a nonunit there and take a maximal ideal $M$ containing it. The contraction of $M$ to $O$ is maximal because $B_T$ is integral over $O$: the field $B_T/M$ is integral over the image $O/(M\cap O)$, where $M\cap O$ denotes contraction along the scalar map. An integral subring of a field over which the whole field is integral is itself a field. Indeed, for any nonzero element $a$ of that subring, a monic equation for $a^{-1}$ multiplied by $a^{n-1}$ exhibits $a^{-1}$ in the subring. Since $O$ is local with maximal ideal $\ell O$, the image of $\ell$ lies in $M$. Then $\ell s\in M$, so $v-\ell s=1$ lies in $M$, an impossibility. Consequently $v$ is a unit in $B_T$, and its inverse there is the required integral $\rho$ in $T$, as in `ExistsIntegralInvOneAddPrimeMulPadic.lean:6–29`. It even satisfies $\rho=1-\ell s\rho$. The zero ring case is included, since its identity is a unit. [A2 declarations](../sources/SOURCES.md#chapter-12-rational-approximation-of-local-units)
+
+**Why $b$ is a rational unit.** The approximation statement returns $b\in E$. The consumer proves its invertibility after constructing $\rho$. The inclusion $\iota$ is injective because scalar extension carries a $\mathbb Q$-basis of $E$ to an $L$-basis of $S$. If $bx=by$ in $E$, applying $\iota$ gives $\iota(b)\iota(x)=\iota(b)\iota(y)$. Since $\iota(b)=zv$ is a unit we can cancel, and injectivity gives $x=y$. Multiplication by $b$ on the finite-dimensional $\mathbb Q$-space $E$ is thus surjective. Taking a preimage of $1$ gives an inverse in $E$. [A2 unit descent](../sources/SOURCES.md#chapter-12-rational-approximation-of-local-units)
+
+**Lemma 3. Prime-to-$\ell$ denominator clearing [Lean, read].** For $w\in E$ with $\iota(w)\in B_S$, there is $d\in\mathbb N$ with $\ell\nmid d$ such that $dw$ is integral over $\mathbb Z$.
+
+**Proof.** Let $f=\min_{\mathbb Q}(w)$ be the monic polynomial of least degree annihilating $w$ and let $n=\deg f$. It exists by finite dimensionality. The elements $1,w,\ldots,w^{n-1}$ are linearly independent by minimality and remain independent after extending scalars to $L$. The map of $f$ to $L[X]$ kills $\iota(w)$, and independence excludes any annihilating monic polynomial of smaller degree. Hence
+$$
+\min_L(\iota(w))=f_L .
+$$
+This argument includes degree zero, for which the monic polynomial is $1$. No separability condition enters the calculation of the degree.
+
+By hypothesis some monic $P\in O[X]$ kills $\iota(w)$. Division by the monic $f_L$ gives a remainder of smaller degree annihilating the same element, so $f_L$ divides $P$ in $L[X]$. To see that $f_L$ lies in $O[X]$, split $P$ in an algebraic closure of $L$. Every root of the monic factor $f_L$, with its multiplicity, is a root of $P$ and hence integral over $O$. The elementary symmetric polynomials in these roots show that the coefficients of $f_L$ are integral over $O$. These coefficients lie in $L$. Any element of $L$ of absolute value $>1$ has a leading term of strictly greater absolute value than every other term in a monic equation over $O$, so it cannot be integral over $O$. This proves the required monic-factor assertion. Compare the field case in Milne, v3.08, Proposition 2.11, p. 28. [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+Write $f_i$ for the coefficient of $X^i$ in $f$. A reduced rational fraction has $\ell$-adic norm at most one exactly when $\ell$ does not divide its positive denominator: if $\ell$ divides that denominator, coprimality forces the numerator to have valuation zero. Thus
+$$
+d=\prod_{0\le i<n}\operatorname{den}(f_i)
+$$
+is prime to $\ell$. Each $\operatorname{den}(f_i)$ divides $d$. The polynomial with scaled roots
+$$
+X^n+\sum_{i<n} d^{n-i} f_i X^i
+$$
+has integer coefficients because $n-i\ge1$ for each lower coefficient. It evaluates at $dw$ to $d^n f(w)=0$. For $n=0$ the empty product is $d=1$ and the equation is the inherited degree-zero equation. This proves integral descent with the denominator chosen in `ExistsCoprimeMulIsIntegralOfPadicIntegral.lean:29–63`. [A2 declarations](../sources/SOURCES.md#chapter-12-rational-approximation-of-local-units)
+
+**The actual norm comparison [Lean, read].** In addition to the hypotheses on $E,\ell$, take a unital $\mathbb Q$-algebra endomorphism $\tau$ of $E$, with scalar extension $\tau_\ell=1\otimes\tau$ on $S$. The consumer takes $a\in E^\times$, $u\in L^\times$ and $z\in S^\times$ together with the exact input
+$$
+\iota(a)=u\,z\,\tau_\ell(z).
+$$
+The map $\tau$ is the centralizer involution in the fiber application. The approximation producer itself works with the endomorphism just specified.
+
+By density, choose $c\in\mathbb Q$ with $|c-u|_\ell<|u|_\ell$. The ultrametric inequality gives $|c|_\ell=|u|_\ell>0$, so $R=u/c$ belongs to $O^\times$. On the input $z$ take $b,v,\rho$ from Lemma 2. The rational element $m=c\,b\tau(b)$ is a unit by the unit descent and preservation of units under $\tau$. Its image is $c\,z\,\tau_\ell(z)\,v\,\tau_\ell(v)$, since $\tau_\ell\iota=\iota\tau$. Thus the comparison elements $x=am^{-1}$ and $y=ma^{-1}$ satisfy
+$$
+\iota(x)=R\,\rho\,\tau_\ell(\rho),\qquad
+\iota(y)=R^{-1}v\,\tau_\ell(v).
+$$
+Both right sides are integral. The scalar factors lie in $O$ and $\tau_\ell$, as an $O$-algebra map, preserves monic equations. These identities use the exact local norm equality for the same $z$. Lemma 3 yields $d_1,d_2$ prime to $\ell$ for $x,y$ respectively. Then $d=d_1d_2$ is prime to $\ell$ and clears both ratios, since multiplying an integral element by an integer preserves integrality. This gives the consumer's two equations $a=xm$ and $m=ya$ with a common denominator.
+
+In A2, `ExistsGlobalNormApproxOfLocalPadicNorm.lean:59–60,100–105` calls approximation and inversion, then applies descent to each ratio. Its caller in `FiniteFixedUnitClassesCentralizerRegular.lean:135–173` uses the rational centralizer $E_c$. The scalar-extended centralizer inclusion is injective with image the completed commutant. The proof lifts the local centralizing unit and its inverse into $L\otimes E_c$, and uses injectivity to certify the lifted inverse. It transports the scalar-norm identity into this algebra before passing the lifted unit, the same scalar $u$ and that identity to the public approximation theorem. The resulting two ratios and their common prime-to-$\ell$ denominator enter the existing [fixed-unit class argument](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes). There they give zero valuation for the reciprocal ratios at primes above $\ell$, as needed for the already established ideal-class and fixed-unit-square finiteness argument. [A2 call sites](../sources/SOURCES.md#chapter-12-rational-approximation-of-local-units)
+
+**Hypothesis checks [Expository].** Take $\ell=5$ and $E=\mathbb Q(\sqrt6)$. Choose $\alpha^2=6$ and $\alpha\equiv1\pmod5$. For existence, start at $1$ modulo $5$ and lift a root modulo $5^k$ by adding $j5^k$. The coefficient $2\alpha\bmod5$ is $2$, so there is exactly one $j\bmod5$ cancelling the next digit of the error. The compatible residues converge to $\alpha$. The two distinct roots $\alpha,-\alpha$ give $S\simeq\mathbb Q_5\times\mathbb Q_5$ by evaluation. Choose $z=(1,0)$. The image of a nonzero $b\in E$ has both coordinates nonzero, since each evaluation is a unital map of fields. The equality $\iota(b)=z(1+5s)$ would have second coordinate zero and first coordinate a unit, because the first projection of an integral $s$ belongs to $\mathbb Z_5$. This is impossible even for arbitrary $b\in E$.
+
+For the denominator condition take $w=1/5$ in $E=\mathbb Q$. The integer $5$ clears $w$ over $\mathbb Z$, yet $w$ has negative valuation at $5$. Every $d$ prime to $5$ gives $v_5(dw)=-1$, so $dw$ cannot be integral over $\mathbb Z$. Allowing a denominator divisible by the selected prime would lose the information about local integrality precisely where the comparison ratios are used.
+
+**Reading and attribution.** The algebra and the norm comparison above follow Levent Alpöge with Claude, A2, SHA-256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc. The source register gives the production, wrapper and consumer line numbers and the pinned Mathlib inputs. The English derivation and the worked examples are the open book's contribution. The status is author-level local reading. The deeper arithmetic and completion interfaces and review status are recorded in the source register. [A2 declaration ledger](../sources/SOURCES.md#chapter-12-rational-approximation-of-local-units)
 
 #### Why one fixed polynomial has a separable integral matrix model at almost every place
 

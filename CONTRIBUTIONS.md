@@ -2858,6 +2858,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 
 
 
+### Chapter 12 §12.4.4, Rational approximation of local units
+
+- **Levent Alpöge with Claude.** A2 provides the tensor induction, the integral inverse and denominator descent, and the norm comparison in the fixed-polynomial route. [Declaration ledger](sources/SOURCES.md#chapter-12-rational-approximation-of-local-units)
+- **Mathlib contributors and classical background.** Robert Y. Lewis, Mario Carneiro and Johan Commelin are credited in the pinned $p$-adic files. The source register records the Mathlib authors for the monic-factor, root-scaling and flat base-change inputs. Milne gives the completion background and the field coefficient criterion in v3.08, pp. 28 and 115–116. [Mathlib credits](sources/SOURCES.md#chapter-12-rational-approximation-of-local-units) · [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- **Open book.** Hongmin Li with OpenAI Codex assistance supplies the English derivation, split and nilpotent calculations, deletion controls and the traced call to the existing norm comparison. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#how-a-local-unit-factors-through-a-rational-element-and-a-small-integral-correction)
+
 ### Chapter 12 §12.4.4, cofinite integral matrix models
 
 - **Levent Alpöge with Claude.** A2 supplies the cofinite matrix units, the single normalized coordinate model, and the descent of a fixed polynomial and its Bézout witnesses to the integral center. [Source register](sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
