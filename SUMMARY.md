@@ -54,6 +54,7 @@
 <!-- Chapter 10 includes §10.4.7.14.1 (#1047141-from-finite-detectors-to-a-continuous-lattice-cocycle) on compatible finite detectors and lattice recovery, linked from §10.4.7.14. -->
 <!-- Chapter 10 includes §10.4.7.14.2 (#1047142-finite-cocycle-sets-and-nonboundary-lifts) on finite cocycle sets and nonboundary lifts. -->
 <!-- Chapter 10 includes §10.4.7.14.3 (#1047143-a-common-uniformizer-bound-for-a-divisible-cocycle) on the common uniformizer bound, linked from §10.4.7.14.2. -->
+<!-- Chapter 10 includes §10.4.7.14.4 (#1047144-how-finite-tate-pairings-detect-nonboundaries-in-a-divisible-target) on finite Tate detection in the divisible target. -->
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
 <!-- Chapter 11 includes §11.4.3.19 (#114319-cyclic-cup-products-and-the-norm-criterion). -->
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->
