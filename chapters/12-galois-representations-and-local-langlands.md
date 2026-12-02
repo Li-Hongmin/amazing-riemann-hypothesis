@@ -4366,6 +4366,139 @@ Lines 264–265 pass exactly $R$, $\pi$, its surjectivity, and `he₀` to the ex
 
 **Sources and scope.** Levent Alpöge with Claude supply the A2 proof under the pinned Mathlib input. The Stacks Project, version `ed88ff78` (14 July 2026), gives the classical comparisons in *Algebra*, Proposition 144.4 (p. 388) and Lemma 145.2 (pp. 392–393), and *More on Algebra*, Lemmas 10.2 (p. 27), 11.6 (pp. 30–32) and 11.8 (p. 32). The finite-algebra clause of Lemma 11.6 concerns reduction by the extended ideal from a Henselian pair. The A2 statements above use the displayed arbitrary surjection and record its Jacobson condition for uniqueness. The book supplies the coordinate calculations and deletion examples. This is author-level local R3 source reading. The deeper infrastructure and the independent-review and kernel-replay status are recorded with the pinned declarations. [Stacks, *Algebra*](https://stacks.math.columbia.edu/download/algebra.pdf) · [Stacks, *More on Algebra*](https://stacks.math.columbia.edu/download/more-algebra.pdf) · [Declaration ledger](../sources/SOURCES.md#chapter-12-idempotent-lifting-in-finite-algebras)
 
+#### Why a polynomial tensor product has two sets of variables
+
+**Motivation.** In the universal monic factorization map, one polynomial ring records the product coefficients and a tensor product records the coefficients of both factors. Over $\mathbb Z$ the proof needs that tensor target to be a domain. To use the same integral equations after specialization, it also needs to know where each of the two sets of variables goes under a single coefficient map. The two facts come from the same explicit algebra equivalence.
+
+**1. Reduction modulo six.** Take $R=\mathbb Z$, $S=\mathbb Z/6$, with one variable in each block. In $S[x]\otimes_{\mathbb Z}\mathbb Z[y]$ consider
+$$
+z=(4+5x)\otimes(3+2y)+x^2\otimes(7-y).
+$$
+The image in $S[x,y]$ is
+$$
+12+15x+8y+10xy+7x^2-x^2y
+=3x+2y+4xy+x^2+5x^2y.
+$$
+Its inverse is
+$$
+3x\otimes1+2\otimes y+4x\otimes y+x^2\otimes1+5x^2\otimes y.
+$$
+Indeed, expanding $z$ and transferring each right integer coefficient to the left gives $12\otimes1+15x\otimes1+8\otimes y+10x\otimes y+7x^2\otimes1-x^2\otimes y$. Reducing the left coefficients modulo six gives precisely the displayed inverse.
+
+**2. A dual-number base.** Take $R=S=D=\mathbb Z[\epsilon]/(\epsilon^2)$ with its identity scalar map. For
+$$
+w=(1+\epsilon x^2)\otimes(\epsilon+(2+\epsilon)y)
+   +2\epsilon x\otimes(1+y)
+$$
+the image in $D[x,y]$ is
+$$
+\epsilon+(2+\epsilon)y+2\epsilon x^2y+2\epsilon x+2\epsilon xy,
+$$
+since $\epsilon^2x^2=0$ and $\epsilon(2+\epsilon)x^2y=2\epsilon x^2y$. The inverse is
+$$
+\epsilon\otimes1+(2+\epsilon)\otimes y
+  +2\epsilon x^2\otimes y+2\epsilon x\otimes1+2\epsilon x\otimes y.
+$$
+Direct expansion of $w$ gives $1\otimes\epsilon$, $1\otimes(2+\epsilon)y$, $\epsilon x^2\otimes\epsilon$, $\epsilon x^2\otimes(2+\epsilon)y$, $2\epsilon x\otimes1$ and $2\epsilon x\otimes y$. Balancing over $D$ moves $\epsilon$ and $2+\epsilon$ to the left. The third term vanishes and the other five give the inverse above.
+
+**Definitions.** Let $\alpha:R\to S$ be a unital map of commutative rings and let $\sigma,\iota$ be arbitrary sets. For a set $I$, write $E_I=\mathbb N^{(I)}$ for the additive monoid of exponent functions with finite support. An element of $A[I]$ is a finitely supported family of coefficients indexed by $E_I$, written uniquely as a finite sum of monomials. We use $x^u$ and $y^v$ for the monomials in the two blocks, with $x^0=y^0=1$. Restriction to the two labeled summands gives $E_{\sigma\sqcup\iota}\simeq E_\sigma\times E_\iota$. Its inverse joins the two functions, with support the union of the two tagged finite supports. Thus every polynomial in the union has a unique finite expansion $\sum_{u,v}c_{u,v}x^uy^v$.
+
+**Lemma (balanced multiplication).** Put $T=S[\sigma]\otimes_R R[\iota]$. The rule $(p,q)\mapsto p(x)\alpha_\iota(q)(y)$ induces an $S$-algebra map $\theta:T\to S[\sigma\sqcup\iota]$, where $\alpha_\iota$ applies $\alpha$ coefficientwise and $S$ acts on $T$ through $s\mapsto s\otimes1$.
+
+**Proof.** The rule is additive in each argument, and replacing $(p,q)$ by $(\alpha(r)p,q)$ or $(p,rq)$ multiplies the result by the same $\alpha(r)$ for any $r\in R$. It therefore descends through the defining tensor relations. The unit goes to the unit. On pure tensors, $(p\otimes q)(p'\otimes q')=pp'\otimes qq'$ and the images multiply by commutativity, so the rule preserves products on all finite sums. It takes $s\otimes1$ to the constant $s$. In coordinates the formula is
+$$
+\theta\left(\left(\sum_u a_u x^u\right)\otimes
+                 \left(\sum_v b_v y^v\right)\right)
+=\sum_{u,v}a_u\alpha(b_v)x^uy^v.
+$$
+
+**Theorem (two polynomial variable sets) [Lean, read].** The map $\theta$ is an $S$-algebra equivalence. Its inverse is
+$$
+\psi\left(\sum_{u,v}c_{u,v}x^uy^v\right)
+     =\sum_{u,v}(c_{u,v}x^u)\otimes y^v,
+$$
+where the monomial on the right has coefficient $1$ in $R$. The four generator identities are
+$$
+\theta(x_i\otimes1)=x_i,\qquad \theta(s\otimes1)=s,\qquad
+\theta(1\otimes y_j)=y_j,\qquad \theta(1\otimes r)=\alpha(r).
+$$
+Here $i\in\sigma$, $j\in\iota$, $s\in S$ and $r\in R$. In the union the variables are tagged by the left and right inclusions. Consequently the left factor map becomes inclusion of the left variables over $S$, and the right factor map becomes coefficient extension along $\alpha$ followed by inclusion of the right variables. The corresponding inverse sends these tagged variables to their indicated pure tensors.
+
+**Proof.** Unique finite monomial expansion makes $\psi$ well-defined, and the addition rule for coefficients makes it additive. Its unit is $1\otimes1$, and $\psi(s)=s\otimes1$. On two monomials the tensor multiplication rule gives
+$$
+((c x^u)\otimes y^v)((d x^{u'})\otimes y^{v'})
+=cd\,x^{u+u'}\otimes y^{v+v'}.
+$$
+This is the image under $\psi$ of their product in the union. Distributivity extends the identity to arbitrary polynomials. Applying $\theta\psi$ returns every coefficient to its original exponent pair. In the other direction,
+$$
+\psi\theta(p\otimes q)
+=\sum_{u,v}a_u\alpha(b_v)x^u\otimes y^v
+=\sum_{u,v}a_u x^u\otimes b_v y^v
+=p\otimes q.
+$$
+The middle equality is balance over $R$, and additivity extends the composite identity to every element of $T$. The four identities follow by substitution into the forward formula. Constants and variables generate their respective factors, which proves both inclusion identities. Every sum used has finite support, even with infinitely many available variables. For $S=0$ each side is the zero ring, with the same formulas. For $R=0$ the unital algebra map forces $S=0$. Empty variable sets correspond to the single zero exponent in that block.
+
+**How the pinned construction implements the formulas.** First, with $A=S[\sigma]$, the map called <code>algebraTensorAlgEquiv</code> is the specialization of <code>AddMonoidAlgebra.scalarTensorEquiv</code> to the exponent monoid $E_\iota$. On $a\otimes r y^v$ its value is $a\alpha(r)y^v$ in $A[\iota]$, where $\alpha(r)$ acts as a constant in $A$. Its inverse on $a y^v$ is $a\otimes y^v$. The underlying monoid-algebra step first keeps $a\otimes r$ as the coefficient of $y^v$ in $(A\otimes_R R)[E_\iota]$. The right unit equivalence replaces $a\otimes r$ by $a\alpha(r)$, with inverse $a\mapsto a\otimes1$. Before the unit step the reverse coefficient map at exponent $v$ sends $a\otimes r$ to $a\otimes ry^v$. It is well-defined by $R$-balance since the map $r\mapsto ry^v$ is $R$-linear. The forward and inverse coefficient formulas preserve multiplication by addition of exponents and multiplication of tensor coefficients. The two compositions fix these monomials and pure tensors, which generate additively. Restricting scalars from $A$ to $S$ gives the first arrow in <code>tensorEquivSum</code>.
+
+Next <code>sumAlgEquiv</code> with outer variables $\iota$ and inner variables $\sigma$ groups a finite coefficient family by its outer exponent $v$. Its inverse takes the coefficient of $x^u$ in the coefficient of $y^v$ and places it at $(v,u)$ in the sum of variables in that order. Grouping and flattening are inverse because every finite family of finite supports has finite union. Multiplication is preserved because convolution adds $v$ coordinates and $u$ coordinates separately. Finally <code>renameEquiv</code> for the sum swap moves the labels to $\sigma\sqcup\iota$. This acts bijectively on exponents and preserves exponent addition. The composite sends $a_u x^u\otimes b_v y^v$ to $a_u\alpha(b_v)x^uy^v$. This identifies the textbook maps with the pinned composite and yields its four variable and constant simplification identities. [Pinned implementation][tensor-implementation]
+
+**Lemma (naturality for coefficient maps).** Suppose $\alpha':R'\to S'$ and unital maps $f:R\to R'$, $g:S\to S'$ satisfy $g\alpha=\alpha'f$. Keep the two label sets fixed. There is an induced ring map $F_{f,g}:T\to S'[\sigma]\otimes_{R'}R'[\iota]$ given by
+$$
+F_{f,g}(p\otimes_R q)=g_\sigma(p)\otimes_{R'} f_\iota(q),
+$$
+where the subscripts denote coefficientwise maps. This map respects $S$-scalars via $g$. Writing $\theta'$ and $\psi'$ for the maps at $\alpha'$, one has
+$$
+\theta' F_{f,g}=g_{\sigma\sqcup\iota}\theta,\qquad
+F_{f,g}\psi=\psi' g_{\sigma\sqcup\iota}.
+$$
+It also commutes with the two factor inclusions via $g_\sigma$ and $f_\iota$ respectively.
+
+**Proof.** In the first argument multiplication by $\alpha(r)$ becomes multiplication by $\alpha'(f(r))$, and in the second argument multiplication by $r$ becomes multiplication by $f(r)$. The two agree across the target tensor by balance over $R'$. Additivity and this balance give the induced map, viewing the target as an $R$-module through $f$. Multiplicativity and the unit follow on pure tensors. The coefficient of $x^uy^v$ in either forward composite on $p\otimes q$ is $g(a_u)\alpha'(f(b_v))=g(a_u\alpha(b_v))$. Equality extends to every tensor by additivity. For the inverse equality, both sides take $c x^uy^v$ to $g(c)x^u\otimes_{R'}y^v$ because coefficient maps preserve the monomial's unit coefficient. Substitution of $1$ in either factor proves compatibility with the inclusions. With $f$ the identity this gives naturality in the $R$-algebra $S$. With $f=g$ and identity structure maps it gives simultaneous coefficient change on both tensor factors, as used below.
+
+**The integer coefficient square.**
+
+Fix $n=m+k$ with the three original index sets $\operatorname{Fin}(n)$, $\operatorname{Fin}(m)$ and $\operatorname{Fin}(k)$. For each coefficient ring $K$, use the product coefficient ring $D_K=K[t_i:i<n]$, the ordered factor coefficient tensor $B_K=K[a_i:i<m]\otimes_K K[b_j:j<k]$, and $U_K=\texttt{universalFactorizationMap}$ from $D_K$ to $B_K$. Write $\theta_K$ for the two-block equivalence with coefficient ring and tensor base both $K$.
+
+For the original $\rho:\mathbb Z\to R$, the two commuting faces are recorded by
+$$
+\begin{array}{ccccc}
+D_{\mathbb Z}&\xrightarrow{U_{\mathbb Z}}&B_{\mathbb Z}&\xrightarrow{\theta_{\mathbb Z}}&\mathbb Z[a,b]\\
+\downarrow{\rho_D}&&\downarrow F&&\downarrow{\rho_{a,b}}\\
+D_R&\xrightarrow{U_R}&B_R&\xrightarrow{\theta_R}&R[a,b].
+\end{array}
+$$
+Here $\rho_D$ and $\rho_{a,b}$ extend $\rho$ on coefficients. The same $F$ sends $p\otimes q$ to $\rho(p)\otimes_R\rho(q)$ for all pure tensors. The left equality $FU_{\mathbb Z}=U_R\rho_D$ is the pinned coefficient identity at :156–168. The right equality is coefficient naturality of the two-block equivalence.
+
+| Original line in UniversalFactorizationRing.lean | Role on these objects |
+|---|---|
+| 343 | Use the $D_R$-algebra structure on $B_R$ defined by $U_R$. |
+| 344 | The target of the integer map is $B_{\mathbb Z}$. |
+| 345 | Apply $\theta_{\mathbb Z}$ and pull the domain instance back from the polynomial ring on the indexed disjoint union. |
+| 346 | Use the $D_{\mathbb Z}$-algebra structure defined by $U_{\mathbb Z}$. |
+| 347–348 | The vertical arrow $F$ is a $\mathbb Z$-algebra map out of $B_{\mathbb Z}$ into $B_R$. |
+| 349 | Lift the two algebra maps through the integer-balanced tensor. |
+| 350 | Extend coefficients by $\rho$ on the left and include at the left. |
+| 351 | Extend coefficients by $\rho$ on the right and include at the right, restricting scalars to $\mathbb Z$. |
+| 352 | The images commute in the commutative target. |
+
+If $H(T)=\sum_h d_hT^h$ is either original monic equation over $D_{\mathbb Z}$, evaluated at its original variable $z$ in $B_{\mathbb Z}$, then
+$$
+0=F(0)=F\left(\sum_h U_{\mathbb Z}(d_h)z^h\right)
+=\sum_h U_R(\rho_D(d_h))F(z)^h.
+$$
+For $z=a_i\otimes1$, $F(z)=a_i\otimes1$ in $B_R$. For $z=1\otimes b_j$, $F(z)=1\otimes b_j$ there. The mapped monic coefficient remains $1$. The pinned proof uses this calculation at :353–360 and :361–369. The finite-map conclusion and its use in the existing specialization are inherited from the published finite-factorization section.
+
+**3. What fails when the balancing ring changes.** Keep both polynomial factors $D[x],D[y]$ in Example 2 and use $\mathbb Z$ as the tensor base. Put $\delta=\epsilon\otimes1-1\otimes\epsilon$. The multiplication map to $D[x,y]$ kills $\delta$. In the tensor over $\mathbb Z$, apply the linear map induced by $(p,q)\mapsto p(0)\overline{q(0)}\in D$, where the bar sends $\epsilon$ to zero using $D\to\mathbb Z$. The pairing is $\mathbb Z$-bilinear and sends $\delta$ to $\epsilon\ne0$. Thus the multiplication map is noninjective on this legitimate tensor product. In the tensor over $D$, balance with scalar $\epsilon$ makes $\delta=0$. The theorem uses its specified common base and the right polynomial ring over that base.
+
+**Remarks on scope.** The tensor relations in Chapter 9 use the same module tensor balance to extract finite relation witnesses. The norm argument later in this chapter tensors a matrix-generated algebra, which already has polynomial relations, with a field carrying Frobenius. Here the explicit inverse works on a full polynomial ring because the two free monomial sets give unique disjoint exponent coordinates. The coefficient naturality proof keeps the same map on both sets of variables throughout. [Chapter 9][tensor-relations] · [Twisted norm section][twisted-norm]
+
+The pinned equivalence and its direct implementation are [Lean, read] at author-level local R3. The calculations and change-of-base control are [Expository]. The finite module conclusion and the coprime residue-point construction retain their own source and review records. Independent mathematical review of the new exposition is [Open]. [Declaration and literature register][tensor-register]
+
+[tensor-implementation]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/TensorProduct/MvPolynomial.lean#L97-L172
+[tensor-relations]: https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/09-heights-slopes-and-near-orthogonality.html#9446-how-a-tensor-zero-gives-finite-coefficient-relations
+[twisted-norm]: https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/12-galois-representations-and-local-langlands.html#why-a-regular-twisted-norm-determines-a-compatible-twisted-conjugacy-class
+[tensor-register]: https://li-hongmin.github.io/amazing-riemann-hypothesis/sources/SOURCES.html#chapter-12-polynomial-tensor-products-and-two-variable-sets
+
 #### Why the universal monic factorization ring is finite
 
 **Motivation.** Prescribe the degrees of two ordered monic factors of a polynomial $p$. Their coefficients satisfy the equations obtained by multiplying out and comparing with $p$. Those equations make the factorization ring a finitely generated algebra. To make it a finite module over the coefficient ring, we need a monic equation for each coefficient of each factor. The production proof obtains those equations with integer coefficients and free product coordinates, so one proof supplies equations after every coefficient substitution.

@@ -2976,6 +2976,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib and the Stacks Project.** Andrew Yang supplies the pinned standard étale and quasi-finite factor constructions. Johan Commelin supplies the Henselian interface. The algebra and ideal contributors credited in the source register supply contraction, ideal correspondence and the Jacobson unit test. The Stacks Project provides the classical comparisons. [Pinned declarations and original pages](sources/SOURCES.md#chapter-12-idempotent-lifting-in-finite-algebras)
 - **Open book.** Hongmin Li with AI assistance explains the support construction and Jacobson cancellation, computes both lift tables and deletion controls, and traces the same projection through the root constructor. The source reading is author-level local R3. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#lifting-idempotents-in-finite-algebras)
 
+### Chapter 12 §12.4.4, polynomial tensor products and two variable sets
+
+- **Mathlib.** Antoine Chambert-Loir is credited in the polynomial tensor file and Michał Mrugała in its monoid-algebra supplier. Johannes Hölzl, Johan Commelin, Mario Carneiro and Elias Judin are credited in the variable equivalence files. Andrew Yang supplies the factorization consumer. [Fixed declarations](sources/SOURCES.md#chapter-12-polynomial-tensor-products-and-two-variable-sets)
+- **Levent Alpöge with Claude.** The pinned A2 proof calls the étale fiber projector downstream of the coprime factorization wrapper. [A2](sources/SOURCES.md#a2)
+- **Open book.** Hongmin Li with Codex writes out the balanced monomial maps, the coefficient naturality proof, the two calculations and the change-of-base counterexample, and identifies the original integer-map consumer. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#why-a-polynomial-tensor-product-has-two-sets-of-variables)
+
 ### Chapter 12 §12.4.4, finite universal monic factorization
 
 - **Mathlib.** Andrew Yang supplies the pinned coefficient integrality and universal factorization proofs. Mathlib supplies finite-module base change. The Stacks Project records the classical integer coefficient-map argument. [Source register](sources/SOURCES.md#chapter-12-finiteness-of-the-universal-monic-factorization-ring)
