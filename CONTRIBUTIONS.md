@@ -2967,6 +2967,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Spencer Bloch and Kazuya Kato, Mark Kisin, and J. S. Milne.** The classical crystalline kernel, finite-algebra testing for potentially crystalline deformation rings, and the procyclic unramified quotient, respectively. [Literature and scope](sources/SOURCES.md#chapter-11-the-local-crystalline-tangent-criterion)
 - **This book.** Hongmin Li with Codex gives the conditional proof, the two exact sign-sensitive matrix calculations, the two premise deletions, and the map from the production proof to the chart call. [Textbook section](chapters/11-the-window-bound-vwin.md#11496-when-the-same-dual-number-deformation-lies-on-the-local-crystalline-branch)
 
+### Chapter 11 §11.4.9.7, local conditions and weighted box relations
+
+- **Levent Alpöge with Claude.** The A2 proof supplies bad-prime descent, the tame local conditions, the relative obstruction-space count, and the transport to the given box representation. [Declaration ledger](sources/SOURCES.md#chapter-11-local-conditions-and-weighted-box-relations)
+- **Mathlib contributors.** Thomas Browning supplies the relative-index library used in the local calculation. Johannes Hölzl, Mario Carneiro, Patrick Massot and Yury Kudryashov are credited for the pinned quotient-topology file. [Library references](sources/SOURCES.md#chapter-11-local-conditions-and-weighted-box-relations)
+- **John Tate and Georges Poitou, as presented by J. S. Milne.** Classical Euler characteristics and the global localization exact sequence. [Bibliography](sources/SOURCES.md#chapter-11-local-conditions-and-weighted-box-relations)
+- **Hongmin Li with Codex.** The English proof and interface explanation, the two weighted finite examples with small-extension computations, and the two premise deletions. [Chapter text](chapters/11-the-window-bound-vwin.md#11497-how-local-conditions-give-weighted-relations-for-the-same-global-deformation-ring)
+
 ### Chapter 5 §5.3.1.29 · Finite ramification and the discriminant
 
 - **Levent Alpöge with Claude.** A2's prime support, trace-idempotent, different exponent and absolute discriminant proofs. [A2 declaration ledger](sources/SOURCES.md#ch05-ramification-discriminant)

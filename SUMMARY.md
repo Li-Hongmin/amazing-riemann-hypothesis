@@ -58,6 +58,7 @@
 <!-- Chapter 11 includes §11.4.9.2 (#11492-from-square-zero-deformations-to-unique-derivations). -->
 <!-- Chapter 11 includes §11.4.9.5 (#11495-how-nine-adjoint-weights-give-the-local-finite-cocycle-dimensions). -->
 <!-- Chapter 11 includes §11.4.9.6 (#11496-when-the-same-dual-number-deformation-lies-on-the-local-crystalline-branch). -->
+<!-- Chapter 11 includes §11.4.9.7 (#11497-how-local-conditions-give-weighted-relations-for-the-same-global-deformation-ring). -->
 
 # Part III. Foundations built inside the archive
 
