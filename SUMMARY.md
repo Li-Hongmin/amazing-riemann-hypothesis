@@ -166,6 +166,7 @@
 <!-- Chapter 18 includes §18.3.37 (#18337-how-the-prime-layers-add-up-to-the-extension-degree) on the finite prime-layer sum and its relative local specialization. -->
 <!-- Chapter 18 includes §18.3.38 (#18338-how-compatible-local-fractions-give-one-global-element) on principal-open gluing and the canonical localization product. -->
 <!-- Chapter 18 includes §18.3.39 (#18339-when-every-tuple-of-local-elements-comes-from-the-ring) on the converse for the canonical prime-localization product. -->
+<!-- Chapter 18 includes §18.3.40 (#18340-why-the-prime-spectrum-is-quasi-compact) on the compact unit ideal and quasi-compact prime spectra. -->
 <!-- Chapter 18 includes §18.7 (#187-arithmetic-hilbertsamuel-through-small-sections) on arithmetic Hilbert–Samuel through small sections. -->
 
 <!-- Chapter 19 includes the general raw host bounds in §19.3.20 (#19320-root-discriminant-bounds-for-the-general-raw-host). -->

@@ -3216,6 +3216,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **The Stacks Project contributors.** The literature comparison uses localization, local detection, quasi-compactness and the Artinian case. [Paper] [Version and printed pages](sources/SOURCES.md#ch18-localization-product-classification)
 - **This book.** Hongmin Li with OpenAI Codex supplies the textbook proof, explicit inverses and counterexamples, and the comparison with the same arithmetic fiber. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18339-when-every-tuple-of-local-elements-comes-from-the-ring)
 
+### Chapter 18 §18.3.40 Why the prime spectrum is quasi-compact
+
+- **Levent Alpöge with Claude.** A2 supplies the local-integer consumer of the finite fiber calculation and the Chapter 12 transversal-zero theorem used for comparison. [Lean, read] [Archive declarations](sources/SOURCES.md#ch18-compact-spectrum)
+- **Mathlib contributors.** The pinned files credit Oliver Nash for compact-element theory, Kenny Lau, Chris Hughes and Mario Carneiro for ideal spans, Johannes Hölzl, Mario Carneiro and Yury Kudryashov for the compactness file, and Johan Commelin for prime-spectrum topology. [Lean, read] [Declaration map](sources/SOURCES.md#ch18-compact-spectrum)
+- **The Stacks Project contributors.** Open-cover quasi-compactness, maximal ideals and zero loci, and the principal-open proof for spectra. [Paper] [Version and printed pages](sources/SOURCES.md#ch18-compact-spectrum)
+- **This book.** Hongmin Li with OpenAI Codex supplies the textbook derivation, the two hand calculations and lattice deletion examples, and the comparison of witnesses on the original principal cover and arithmetic fiber. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18340-why-the-prime-spectrum-is-quasi-compact)
+
 ### Chapter 19 §19.6.3, the convergent doubling identity
 
 - **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
