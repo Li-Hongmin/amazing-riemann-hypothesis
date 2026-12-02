@@ -17,6 +17,7 @@
 > the initial positive-order seed `StartInd.start_of_resBound` with its scalar-descent, unused-left-place, tame-scalar and ramified-subgroup suppliers read in §10.4.7.6,
 > the common corank witness, both residual span arguments, and equal dimensions of the original Selmer spaces in §§10.4.7.7–10,
 > the [lattice lifting criterion](#104711-lifting-residual-cocycles-to-the-blochkato-lattice) and [integral annihilator theorem](#104712-integral-local-duality-and-the-two-finite-condition-annihilators) in §§10.4.7.11–12,
+> the [common uniformizer bound for a divisible cocycle](#1047143-a-common-uniformizer-bound-for-a-divisible-cocycle) in §10.4.7.14.3,
 > the [compatible Tate generator](#10414-a-compatible-tate-generator-for-torsion-coefficients) and its local top-degree consumer in §10.4.14,
 > and for the local and conditional matrix proofs in
 > §§10.4.8–10.4.13, including the global invariant sum read in §10.4.11.1. Each subsection records its reading boundary.
@@ -3576,7 +3577,88 @@ $$
 $$
 where $s_h\in T'$ is the remainder of Theorem 2. The last summand belongs to $O$ by stability of $T'$ and integrality of $m$ on $T\times T'$. Both cochains have the same reduction, hence the same `CobO` predicate, and $z\in Y_k$. These are the finite and nonempty arguments at lines 116–142 of `LatticeDualPairingCyclotomic.lean`. At line 155 the already proved selection theorem acts on the $Y_k$ on the $T$ side. Ordinary reduction sends the right-hand $c_{n+1}$ to $\varpi c_n$, by the formulas in Theorem 2. The compatibility of the selected detectors comes from the transition argument for $Y_k$. [A2 call sites and §10.4.7.14.1](../sources/SOURCES.md#chapter-10-1047142-finite-cocycle-supplies)
 
-**Scope and sources.** The classical finiteness input is treated in Tate, *Duality theorems in Galois cohomology over number fields*, Theorem 2.1, pp. 288–289, and Milne, *Arithmetic Duality Theorems*, I §2, Theorem 2.1, pp. 26–28. Here we use its named archive form, as in [§10.4.15](#10415-finite-first-cohomology-for-the-fundamental-local-cocycle). The full `LocalTateDualityK`, the uniform torsion bound's producer, the finite Tate comparison and the deeper arithmetic stay at their named interfaces. The reading grade is local R3 for the indicated supplies in A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Independent review of this subsection, Lean kernel replay and compiled Main reachability remain open. [Tate](https://math.stanford.edu/~conrad/BSDseminar/refs/TateICM.pdf) · [Milne](https://www.jmilne.org/math/Books/ADTnot.pdf) · [Declaration map](../sources/SOURCES.md#chapter-10-1047142-finite-cocycle-supplies)
+**Scope and sources.** The classical finiteness input is treated in Tate, *Duality theorems in Galois cohomology over number fields*, Theorem 2.1, pp. 288–289, and Milne, *Arithmetic Duality Theorems*, I §2, Theorem 2.1, pp. 26–28. Here we use its named archive form, as in [§10.4.15](#10415-finite-first-cohomology-for-the-fundamental-local-cocycle). The common exponent used here is proved in [§10.4.7.14.3](#1047143-a-common-uniformizer-bound-for-a-divisible-cocycle). The full `LocalTateDualityK`, the finite Tate comparison and the deeper arithmetic stay at their named interfaces. The reading grade is local R3 for the indicated supplies in A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Independent review of this subsection, Lean kernel replay and compiled Main reachability remain open. [Tate](https://math.stanford.edu/~conrad/BSDseminar/refs/TateICM.pdf) · [Milne](https://www.jmilne.org/math/Books/ADTnot.pdf) · [Declaration map](../sources/SOURCES.md#chapter-10-1047142-finite-cocycle-supplies)
+
+##### 10.4.7.14.3 A common uniformizer bound for a divisible cocycle
+
+###### Motivation
+
+The right-hand cocycle in [§10.4.7.14.2](#1047142-finite-cocycle-sets-and-nonboundary-lifts) takes values in $V'/T'$. To start the finite-level argument, choose a depth $r$ so that multiplying any chosen representative by $\varpi^r$ puts it in the original lattice $T'$. Every depth $n\ge r$ can then be used on that same cocycle. Clearing denominators in one vector gives a pointwise bound. Compactness will let us take a maximum over finitely many **quotient values**, even when the group is infinite.
+
+###### Two calculations [Expository]
+
+**A rotation preserving a lattice with unequal coordinate scales.** Let $O=\mathbb Z_5$, $L=\mathbb Q_5$, $V=L^2$ and $T=O\times 5O$. In the lattice basis $(1,0),(0,5)$, let $A(a,b)=(-b,a)$. In the original coordinates this is $(x,y)\mapsto(-y/5,5x)$, so it preserves $T$. Let the generator $s$ of $C_4$ act by $A$. In lattice coordinates set $v=(1/25,2/125)$, and let $c(s^i)$ be the class of the sum of the first $i$ vectors $v,Av,A^2v,A^3v$. The four-term sum is zero since $A^2=-1$. For all $i,j$, concatenation gives the sum of length $i+j$ as the sum of length $i$ plus $A^i$ times the sum of length $j$. A full block of length four contributes zero, so this proves the cocycle law for every pair of group elements. The finite discrete group makes $c$ locally constant.
+
+| Group element | Representative in lattice coordinates | After multiplication by $5^3$ |
+|---|---|---|
+| $1$ | $(0,0)$ | $(0,0)$ |
+| $s$ | $(5,2)/125$ | $(5,2)$ |
+| $s^2$ | $(3,7)/125$ | $(3,7)$ |
+| $s^3$ | $(-2,5)/125$ | $(-2,5)$ |
+
+Thus $r=3$ works. At $s$ multiplication by $5^2$ leaves second lattice coordinate $2/5$, so $3$ is minimal. In these coordinates an arbitrary change of representative is $(a_i,b_i)$ with $a_i,b_i\in O$. It adds $(5^n a_i,5^n b_i)$ after multiplication by $5^n$. This preserves membership for all $n\ge3$ and cannot remove $2/5$ modulo $O$ at depth $2$. In ambient coordinates the second coordinate must lie in $5O$.
+
+**An infinite compact group with a sign action.** Let $O=\mathbb Z_3$, $V=\mathbb Q_3^2$, $T=O\times 9O$, and $G=(\mathbb Z_3\rtimes C_2)\times\mathbb Z_3$. Write its elements as $(x,e,y)$ with $e=0,1$. The product with $(x',f,y')$ is $(x+(-1)^e x',e\oplus f,y+y')$ with $e\oplus f=e+(-1)^e f$. The product topology is compact. The action on $V$ multiplies the first coordinate by $(-1)^e$ and fixes the second, so $T$ is stable. Define the representative and its class by
+$$
+u(x,e,y)=(x/27+e/81,y/3),
+\qquad c(x,e,y)=u(x,e,y)+T.
+$$
+For each pair of group elements, the first coordinate of the representative of their product is
+$$
+\frac{x+(-1)^e x'}{27}+\frac{e+(-1)^e f}{81}
+=\left(\frac{x}{27}+\frac{e}{81}\right)
++(-1)^e\left(\frac{x'}{27}+\frac{f}{81}\right),
+$$
+and the second is $(y+y')/3$. This proves the cocycle identity even in $V$ for this choice. The class depends only on $e$, $x\bmod 27$ and $y\bmod 27$. These have open fibers, giving local constancy on the whole group. Multiplication by $3^4$ gives $(3x+e,27y)\in T$. At $(0,1,0)$ multiplication by $3^3$ gives $(1/3,0)$, proving that the least common exponent is $4$. The second coordinate alone can require depth $3$, since at $(0,0,1)$ depth $2$ gives $3\notin 9O$. For arbitrary representatives $u(x,e,y)+(a,9b)$ with $a,b\in O$ allowed to depend on the group element, multiplication by $3^n$ adds $(3^n a,3^{n+2}b)$. This lies in $T$ at every $n\ge0$. In particular the bound $4$ works for every such choice, and the witness at depth $3$ still fails. Every boundary has zero second quotient coordinate because the action there is trivial. The value at $(0,0,1)$ has second coordinate $1/3+9O$, so the cocycle in this example is nonboundary.
+
+###### Definitions
+
+Let $O$ be a discrete valuation ring, $L=\operatorname{Frac}(O)$, and $\varpi\in O$ a uniformizer. Write $\varpi$ also for its image under $O\to L$. Let $T$ be an $O$-submodule of an $L$-vector space $V$, using the restricted scalar action. For the group argument take an $L$-linear $G$-action preserving $T$. Then $D=V/T$ is an $O$-module with induced action $g[v]=[gv]$. Multiplication by each positive power of $\varpi$ is surjective on $D$, since $[v]=\varpi^j[\varpi^{-j}v]$. The torsion property needed here is that every element is killed by some nonnegative power, which will follow from $\operatorname{span}_L T=V$.
+
+The archive's `Lattice` includes stability, finite generation, freeness and $L$-spanning. In `StatementTor.lean:103–117`, imported by `LocCoh.lean`, `actD` is the induced quotient action, and `divisibleCocycles` is the submodule of functions $c:G\to D$ with `IsLocallyConstant` as a predicate on the function and the equation $c(gh)=c(g)+g c(h)$ for every $g,h$. Here local constancy means every $g$ has an open neighborhood on which the value is constant. In `LocCoh.lean:111–112`, `liftD` selects one vector above each quotient value by surjectivity of $V\to D$. Write $s(y)$ for this selection, so $[s(y)]=y$. [A2 definitions](../sources/SOURCES.md#chapter-10-1047143-common-uniformizer-bound)
+
+###### Lemma. Clearing denominators in a spanning submodule [Lean, read]
+
+If $\operatorname{span}_L T=V$, then for each $v\in V$ there is $k\in\mathbb N$ such that $\varpi^j v\in T$ for every $j\ge k$. This is the quantifier order in `GlobalTheory.TorsCoc.exists_pow_smul_mem` at lines 13–17.
+
+**Proof.** First, membership persists as the exponent increases. Write $j=k+i$ with $i\ge0$. If $\varpi^k v\in T$, then $\varpi^j v=\varpi^i(\varpi^k v)\in T$ because $\varpi^i\in O$. This uses the scalar tower to identify the restricted $O$-action with multiplication by the image in $L$. It is the local argument `up` at lines 20–25.
+
+Use induction on membership in the $L$-span, as at lines 26–55. An element of $T$ and the zero vector have bound $0$. For a sum $x+y$, if the bounds are $a$ and $b$, use $\max(a,b)$. Every larger exponent puts both scaled summands in $T$, hence puts their sum there.
+
+For a scalar multiple $\alpha x$, suppose the bound for $x$ is $k$. Write $\alpha=b/d$ with $b,d\in O$ and $d\ne0$, which is the fraction-ring surjectivity step at line 37. The nonzero denominator has the form $d=u\varpi^m$ with $u\in O^\times$ and $m\ge0$. Indeed, $m$ is its normalized nonnegative valuation, and the ratio $d/\varpi^m$ has valuation zero, so both that ratio and its inverse lie in $O$. Thus $\varpi^m\alpha=bu^{-1}\in O$. In Lean the denominator stays nonzero under the fraction-field map, so the equality is proved by multiplying through by its image and using $u^{-1}u=1$. Commuting the scalar factors now gives
+$$
+\varpi^{m+k}(\alpha x)=(bu^{-1})(\varpi^k x)\in T.
+$$
+Use the first step for all $j\ge m+k$. These cases exhaust the $L$-span. In particular every quotient class in $D$ is killed by a power of $\varpi$. $\square$ [A2 production and pinned library steps](../sources/SOURCES.md#chapter-10-1047143-common-uniformizer-bound)
+
+###### Theorem. One bound for the entire cocycle [Lean, read]
+
+Fix a compact topological group $G$, a stable spanning submodule $T$ as above, a uniformizer $\varpi$ and a locally constant cocycle $c:G\to V/T$. There exists a single $r\in\mathbb N$ with
+$$
+\forall g\in G\quad\forall n\ge r\quad\forall v\in V,
+\qquad [v]=c(g)\ \Longrightarrow\ \varpi^n v\in T.
+$$
+The archive states the specialization at $G=G_K$, depth $r$, and $v=\operatorname{liftD}(c(g))$. The extra quantifiers in the displayed formulation follow from exponent monotonicity and representative independence.
+
+**Proof.** The fibers $c^{-1}(\{y\})$ for $y\in c(G)$ are open by local constancy and cover $G$. They are disjoint and nonempty, so a finite subcover implies that $S=c(G)$ is finite. Equivalently, give $D$ the discrete topology so $c$ is continuous. Its image is compact, and the singleton cover of a compact discrete space has a finite subcover. This is the route of the pinned Mathlib `IsLocallyConstant.range_finite` used at line 67.
+
+For each quotient value $y$, apply the lemma to the fixed representative $s(y)$ to choose a threshold $f(y)$ such that every $j\ge f(y)$ works. The source makes this choice on $D$ and takes the supremum only over the finite set $S$ at lines 68–71. In $\mathbb N$ this supremum is the maximum of the finitely many $f(y)$, with empty supremum $0$. Since $c(g)\in S$ for every $g$, the one integer $r=\sup_{y\in S}f(y)$ satisfies $f(c(g))\le r$. It follows that $\varpi^n s(c(g))\in T$ for all $g$ and all $n\ge r$. If $[v]=c(g)$ then $v-s(c(g))\in T$, so $\varpi^n(v-s(c(g)))\in T$ at every $n\ge0$. Addition and subtraction give the same membership test for every representative at every such $n$. $\square$
+
+**The compact group in A2.** For a prime $\ell$, the archive models $K$ as a finite intermediate extension of $\mathbb Q_\ell$ inside its algebraic closure. The ambient Galois group of the closure over $\mathbb Q_\ell$ has its compact Krull topology. One can see compactness by restricting automorphisms to finite Galois subextensions. The compatible tuples of restrictions are defined by closed equations in a product of finite discrete groups. Every compatible tuple defines an automorphism on the union of the subextensions, and the restriction maps generate the Krull topology. For any automorphism $\sigma$ outside the fixing subgroup, choose $a\in K$ moved by $\sigma$. The coset of the subgroup fixing a finite Galois subextension containing $a$, translated by $\sigma$, is an open neighborhood on which every automorphism still sends $a$ to $\sigma(a)\ne a$. The complement of the fixing subgroup is therefore open. This is the Mathlib closedness proof invoked at lines 64–66. It gives compactness of $G_K$ with its subspace topology. The finite-dimensionality witness comes from the definition of $K$. Line 63 obtains the domain, DVR and fraction-ring hypotheses from `GoodO`. The statement file at lines 11–12 forwards to `GlobalTheory.TorsCoc.cocycle_pow_smul_mem`. [A2 and Mathlib](../sources/SOURCES.md#chapter-10-1047143-common-uniformizer-bound) · [Milne, *Fields and Galois Theory*, v5.10, §7, pp. 95–97](https://www.jmilne.org/math/CourseNotes/FT.pdf)
+
+###### Remarks and the finite-level handoff
+
+**The least possible bound.** For $y\in D$, let $e(y)$ be the least $j\ge0$ with $\varpi^j y=0$. The lemma gives existence, and the lift test is equivalent to $\varpi^j y=0$. Hence the least common bound is $\max_{y\in c(G)}e(y)$. The archive chooses working bounds $f(y)$ by existence, so its supremum need only be a working bound for this particular $c$.
+
+**What is used about the choice.** The definition of `liftD` provides only a set-theoretic section, with no continuity or linearity field. The finite-range step concerns $c$ itself. A fixed function of the locally constant quotient value, including $g\mapsto s(c(g))$, is automatically locally constant because it is constant on each open fiber of $c$. For arbitrary representatives chosen separately at each $g$, only the pointwise difference in $T$ is needed. Such representatives can be discontinuous. For example, lift the zero cocycle on $\mathbb Z_3$ to the function that equals $1\in\mathbb Z_3$ at $0$ and $0$ elsewhere in $\mathbb Q_3$. This function is discontinuous at $0$, and every value is already integral. The cocycle law is used for the finite-level application. The bound itself applies to every locally constant function to $D$.
+
+**Deleting compactness.** Use the additive group $G=\mathbb Q_3$ with its usual topology and trivial action, and $T=\mathbb Z_3\subset V=\mathbb Q_3$. The group is noncompact, as the increasing open subgroups $3^{-k}\mathbb Z_3$ for $k\ge0$ cover it with no finite subcover. The quotient map $c(x)=x+T$ is an additive cocycle and locally constant on the open cosets of $T$. Every value is individually killed by some power of $3$. For any proposed $r\ge0$, evaluate at $x=3^{-(r+1)}$. Multiplication by $3^r$ gives $1/3\notin T$, and every other representative differs by an element of $T$ that becomes integral under the same multiplication.
+
+**Deleting spanning.** Take $G=C_2$ acting on $V=\mathbb Q_3^2$ by $s(x,y)=(x,-y)$, with the stable submodule $T=\mathbb Z_3\times\{0\}$. It is free and finitely generated and its span is the first coordinate line. Put $c(1)=0$, $c(s)=[(0,1)]$. For $(s,s)$ the cocycle equation is $0=[(0,1)]+[(0,-1)]$, and the pairs involving the identity satisfy it directly. This is locally constant on the finite group with the discrete quotient convention of the theorem. The second coordinate of every lift of $c(s)$ equals $1$. After multiplication by any $3^n$ that coordinate is $3^n\ne0$, so even this single value has no bound.
+
+**The handoff in the original lattices.** At `LatticeDualPairingCyclotomic.lean:60`, the inputs are the fixed right lattice `LA'` with underlying $T'$, the fixed $c$, and the chosen $\varpi$. The call returns $r$ and `hr`, the membership at depth $r$ for **every** group element. Lines 109–114 increase the exponent to $r+k$ and use stability to put $\varpi^{r+k}g\operatorname{liftD}(c(h))$ in $T'$ for every $g,h$. This is the same assertion for all $n\ge r$. The left lattice $T$ supplies the detector quotients at those depths. At lines 120–123 the stable submodule is $\varpi^{r+k}T'$ in the same right lattice. The supplied nonboundary lift is called with the original $c$, its nonboundary hypothesis, and the same $r$ and `hr`. Every $n\ge r$ occurs as $r+k$, including $k=0$. The finite counting and lifting in §10.4.7.14.2 and the compatible choice and recovery in [§10.4.7.14.1](#1047141-from-finite-detectors-to-a-continuous-lattice-cocycle) use these depths. [Actual calls](../sources/SOURCES.md#chapter-10-1047143-common-uniformizer-bound)
+
+**Reading scope.** [Lean, read] Author-level local R3 covers both Alpöge–Claude production bodies and the stated handoff in A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. [Paper] Milne gives the Krull topology and compactness in §7, Propositions 7.6–7.8, pp. 95–97. The Stacks Project, Lemmas 10.50.16–18, gives the valuation-ring and DVR background for the unit-times-power decomposition. [Expository] The calculations and dropped-hypothesis examples above explain the bound. [Open] Independent review of this reading, Lean kernel replay and compiled Main reachability have separate scopes. The deeper `LocalTateDualityK` arithmetic, finite Tate comparison and Breuil–Kisin inputs keep their named interfaces. [Milne](https://www.jmilne.org/math/CourseNotes/FT.pdf) · [Stacks, Tag 00I8](https://stacks.math.columbia.edu/tag/00I8) · [Declaration map and provenance](../sources/SOURCES.md#chapter-10-1047143-common-uniformizer-bound)
 
 #### 10.4.7.15 Descending a cyclotomic coboundary to finite coefficients
 
