@@ -96,6 +96,7 @@
 - [12. Galois representations and partial local Langlands](chapters/12-galois-representations-and-local-langlands.md)
 <!-- Chapter 12, §12.4.4 includes Why monic fraction-field factors descend to the coefficient ring (#why-monic-fraction-field-factors-descend-to-the-coefficient-ring). -->
 <!-- Chapter 12, §12.4.4 includes How a finite set of coefficients makes integrality transitive (#how-a-finite-set-of-coefficients-makes-integrality-transitive). -->
+<!-- Chapter 12, §12.4.4 includes How an integral map lifts a prescribed prime (#how-an-integral-map-lifts-a-prescribed-prime). -->
 <!-- Chapter 12, §12.4.4 includes Lifting idempotents in finite algebras (#lifting-idempotents-in-finite-algebras). -->
 <!-- Chapter 12, §12.4.1 includes the three-input assembly of RecTExists with GL(1)/GL(2) examples and deletion tests (#1241-multisegment-assembly-of-partial-local-langlands-srcdevelopmentautomorphicarithmeticfoundationslocallanglandslocalcentralunitsrectexistslean). -->
 <!-- Chapter 12, §12.4.4 includes Why finite projective charts are integral closures (#why-finite-projective-charts-are-integral-closures). -->
