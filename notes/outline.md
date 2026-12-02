@@ -900,6 +900,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 **Chapter 2, [§2.5.2.11](../chapters/02-functional-equations-and-primitive-characters.md#norm-one-idele-class-compactness).** Lift finitely many ideal classes to ideles, bound the infinite module from the norm-one condition, and reduce the deleted-coordinate logarithms by a unit. The resulting compact box gives the cover used in the Tate fundamental domain.
 
+**Chapter 2, [§2.5.2.12](../chapters/02-functional-equations-and-primitive-characters.md#global-product-formula).** Prove the product formula by comparing the finite prime-power norms and the weighted embedding product to the same absolute field norm. Apply it to the diagonal module and its quotient.
+
 ### Chapter 3 reader's reference
 
 [§3.7](../chapters/03-landau-window-criterion.md#local-fourier-plancherel) develops finite-quotient Fourier inversion, compatibility of levels, and local additive Plancherel for the Chapter 12 reader.

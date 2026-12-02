@@ -3342,7 +3342,7 @@ J^1=\ker|\cdot|,\qquad
 |x|_\infty=\prod_{w\mid\infty}|x_w|^{m_w},\qquad
 |x|_f=\prod_{v\nmid\infty}|x_v|_v.
 $$
-The finite product has finite support away from $1$. Put $C=J/\delta(K^\times)$ with quotient map $q$ and write $C^1$ for the kernel of the descended module on $C$. The product formula gives $|\delta(k)|=1$ for every $k\in K^\times$. Use the subgroup
+The finite product has finite support away from $1$. Put $C=J/\delta(K^\times)$ with quotient map $q$ and write $C^1$ for the kernel of the descended module on $C$. The [product formula](#global-product-formula) gives $|\delta(k)|=1$ for every $k\in K^\times$. Use the subgroup
 $$
 U=\prod_{w\mid\infty}K_w^\times\times\prod_{v\nmid\infty}\mathcal O_v^\times.
 $$
@@ -3394,6 +3394,108 @@ The set $E=\bigcup_{r\in R} S_M r$ is compact by Lemma 2, continuity of right tr
 **Return to the Tate integral.** In `IdeleMeasureQuotient.lean:191–202`, `exists_fundamentalDomain_normOne` takes exactly $D$ from `exists_isCompact_normOneSubgroup`, pulls it back to the subgroup, and uses the already established discreteness of the diagonal to choose measurable orbit slices with compact closure. This is the producer of the domain $D_1$ of [§2.5.2.8](#tate-norm-one-residues). Its restricted Haar measure pushes forward to `normOneClassMeasure`, with finite positive mass as in that section. On the same domain, `TateTheta.lean:207–239` uses the scaled Poisson identity of [§2.5.2.9](#adelic-poisson) under inversion, and the constant terms in `TateMain.lean:248–330` give the two residue limits. John Tate's 1950 thesis, Definition and Theorem 4.3.2 and Corollary 4.3.1, original folios 4.13–4.14, performs the ideal-class and unit reduction in its construction of a fundamental domain and deduces compactness of the norm-one quotient. [Tate thesis](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=47)
 
 **Reading scope.** [Lean, read] applies to the fixed local covering, box, and class-map bodies listed in the source register. The English proof and calculations are this book's exposition. The register names the inherited ideal factorization, class-number finiteness, product formula and Dirichlet inputs. Independent review of this subsection, a full dependency audit and Lean kernel replay are [Open]. [Source register](../sources/SOURCES.md#ch02-norm-one-idele-class-compactness-sources)
+
+<a id="global-product-formula"></a>
+
+#### 2.5.2.12 Why the local factors of a diagonal idele cancel
+
+**Motivation.** A class of ideles has many representatives: multiplying by the diagonal image of $k\in K^\times$ gives another representative of the same class. To measure the size of the class by multiplying its local sizes, we need the diagonal image of every such $k$ to have module one. The factors of this diagonal module come from two descriptions of $|N_{K/\mathbb Q}(k)|$. Multiplication by $k$ on the field gives a determinant. At infinity the embeddings give its eigenvalues, and at the finite primes the principal fractional ideal gives the reciprocal of its absolute value. This is the input used in [the compact-cover proof](#norm-one-idele-class-compactness).
+
+**Example 1 (a rational fraction).** Take $x=-45/28=-3^2\cdot5/(2^2\cdot7)$ in $\mathbb Q^\times$. The order at $p$ is the exponent of $p$ in the numerator minus the exponent in the denominator. The uniformizer $p$ has size $p^{-1}$ since the residue field has $p$ elements.
+
+| Prime $p$ | Order of $45$ | Order of $28$ | Order of $x$ | $p^{-\operatorname{ord}_p(x)}$ |
+|---|---:|---:|---:|---:|
+| $2$ | $0$ | $2$ | $-2$ | $4$ |
+| $3$ | $2$ | $0$ | $2$ | $1/9$ |
+| $5$ | $1$ | $0$ | $1$ | $1/5$ |
+| $7$ | $0$ | $1$ | $-1$ | $7$ |
+
+Both numerator and denominator are units at every other finite prime, so the remaining factors are one. The finite product is $4\cdot(1/9)\cdot(1/5)\cdot7=28/45$. The single real factor is $45/28$, the absolute value of the signed field norm $-45/28$. The product is $1$. In logarithms the real contribution $2\log 3+\log 5-2\log 2-\log 7$ is canceled by $2\log 2-2\log 3-\log 5+\log 7$.
+
+**Example 2 (one Gaussian fraction at three types of primes).** Work in $R=\mathbb Z[i]$, the ring of integers of $\mathbb Q(i)$. Take
+$$
+a=3(2+i)^2(1+i)=-3+21i,\qquad b=2,\qquad x=a/b.
+$$
+Here are the prime ideals needed to factor $(a)$ and $(b)$.
+
+- Over $2$, $\mathfrak r=(1+i)$ is prime since $R/\mathfrak r\simeq\mathbb F_2$ by reduction with $i=-1$. The identity $2=-i(1+i)^2$ gives $(2)=\mathfrak r^2$, so $2$ ramifies.
+- Over $3$, $\mathfrak t=(3)$ is prime since $R/(3)=\mathbb F_3[T]/(T^2+1)$ has $9$ elements and $T^2+1$ has no root in $\mathbb F_3$. Thus $3$ is inert.
+- Over $5$, $\mathfrak s=(2+i)$ and $\overline{\mathfrak s}=(2-i)$ both have quotient $\mathbb F_5$, by reducing with $i=-2$ and $i=2$, respectively. These are distinct maps with distinct kernels, and $(2+i)(2-i)=5$. Hence $(5)=\mathfrak s\,\overline{\mathfrak s}$ splits.
+
+The displayed expressions give $(a)=\mathfrak t\,\mathfrak s^2\mathfrak r$ and $(b)=\mathfrak r^2$. The principal fractional ideal of $x$ is $\mathfrak t\,\mathfrak s^2\mathfrak r^{-1}$, so $x$ is a non-unit with a negative order at the ramified prime.
+
+| Prime ideal $\mathfrak p$ | $q_{\mathfrak p}=\#(R/\mathfrak p)$ | Order of $a$ | Order of $b$ | Order of $x$ | $q_{\mathfrak p}^{-\operatorname{ord}_{\mathfrak p}(x)}$ |
+|---|---:|---:|---:|---:|---:|
+| $\mathfrak r$ | $2$ | $1$ | $2$ | $-1$ | $2$ |
+| $\mathfrak t$ | $9$ | $1$ | $0$ | $1$ | $1/9$ |
+| $\mathfrak s$ | $5$ | $2$ | $0$ | $2$ | $1/25$ |
+| $\overline{\mathfrak s}$ | $5$ | $0$ | $0$ | $0$ | $1$ |
+
+All other finite factors are one by the two ideal factorizations. The two embeddings give $(-3+21i)/2$ and $(-3-21i)/2$. They define a single complex place. Its ordinary modulus is $15/\sqrt 2$ and its module factor is the square $(9+441)/4=225/2$. Thus the finite product $2/(9\cdot25)=2/225$ cancels it. The infinite logarithm is $2\log 3+2\log 5-\log 2$ and the finite logarithm is $\log 2-2\log 3-2\log 5$.
+
+**Definitions.** Let $K/\mathbb Q$ be any number field and $R=\mathcal O_K$. Write $N(x)=N_{K/\mathbb Q}(x)$ for the determinant of multiplication by $x$ on $K$. For a nonzero integral ideal $I$, write $N(I)=\#(R/I)$ for its absolute ideal norm. A finite place is indexed by a nonzero prime ideal $\mathfrak p$ of $R$. These are the points of `HeightOneSpectrum R` and are maximal because $R$ is Dedekind. The norm on the completion defines the finite absolute value
+$$
+|x|_{\mathfrak p}=q_{\mathfrak p}^{-\operatorname{ord}_{\mathfrak p}(x)}
+\qquad (x\ne0),\qquad q_{\mathfrak p}=N(\mathfrak p).
+$$
+The additive order is normalized to be one on a uniformizer. In the pinned Lean definition the multiplicative valuation of a nonzero $x$ is `exp` of the negative additive order in the multiplicative copy of $\mathbb Z$. The map to the completion norm sends `exp` of $j$ to $q_{\mathfrak p}^{j}$. If $\mathfrak p$ lies above $p$, then $R/\mathfrak p$ is a finite extension of $\mathbb F_p$, so $q_{\mathfrak p}=p^{f_{\mathfrak p}}$ with $f_{\mathfrak p}=[R/\mathfrak p:\mathbb F_p]$.
+
+Mathlib's `FinitePlace K` consists of the particular absolute values obtained this way. The map `FinitePlace.mk` takes $\mathfrak p$ to the norm of the canonical embedding into $K_{\mathfrak p}$. Its image is every finite place by definition. If $\mathfrak p\ne\mathfrak q$, maximality gives an $a\in\mathfrak p\setminus\mathfrak q$. The two absolute values of $a$ are respectively less than one and equal to one. Indeed the localization of $R$ at either prime is a discrete valuation ring, where an integral element lies in the maximal ideal exactly when its order is positive. This proves injectivity. The inverse in `equivHeightOneSpectrum` sends each finite place to the unique prime that gives it. Evaluation under the inverse equivalence is precisely the completion norm. [Pinned finite-place construction](../sources/SOURCES.md#ch02-global-product-formula-sources)
+
+At an infinite place $w$, choose an embedding $\sigma_w:K\hookrightarrow\mathbb C$. The value $w(x)$ in Mathlib is $|\sigma_w(x)|$ with the ordinary complex modulus. The place is a real embedding or a pair of conjugate nonreal embeddings. Put $m_w=1$ in the first case and $m_w=2$ in the second. In the product formula and idèle module the local factor is $w(x)^{m_w}$. On $\mathbb C$ the square is a multiplicative scaling factor. The completion uses the ordinary modulus as its norm.
+
+**Lemma 1 (finite factors from the principal fractional ideal).** For $x\in K^\times$, write $x=a/b$ with $a,b\in R\setminus\{0\}$. Denote by $e_{\mathfrak p}(a)$ the exponent of $\mathfrak p$ in $(a)$, and likewise for $b$. Then
+$$
+(x)=\prod_{\mathfrak p}\mathfrak p^{e_{\mathfrak p}(a)-e_{\mathfrak p}(b)},
+\qquad
+\operatorname{ord}_{\mathfrak p}(x)=e_{\mathfrak p}(a)-e_{\mathfrak p}(b),
+\qquad
+\prod_{\mathfrak p}|x|_{\mathfrak p}=|N(x)|^{-1}.
+$$
+
+*Proof.* Use the nonzero ideal reconstruction of [§17.4.18.5](17-behrends-sphere-lemma-and-host-geometry.md#174185-why-finitely-many-prime-powers-recover-an-ideal) on $(a)$ and $(b)$. Multiplying $(a)$ by the inverse of $(b)$ subtracts the exponents and gives $xR$. Localizing at $\mathfrak p$ turns every different prime into the unit ideal and $\mathfrak p$ into the uniformizer ideal. This gives $\operatorname{ord}_{\mathfrak p}(a)=e_{\mathfrak p}(a)$ and the corresponding equality for $b$. Dividing the two elements subtracts their orders. The possible nonzero orders of $x$ lie in the finite union of the supports of $(a)$ and $(b)$.
+
+For $a\ne0$ in $R$, let $B_{\mathfrak p}=\mathfrak p^{e_{\mathfrak p}(a)}$. By the absolute ideal norm multiplicativity of [§17.4.23](17-behrends-sphere-lemma-and-host-geometry.md#17423-multiplicativity-of-the-absolute-ideal-norm), $N(B_{\mathfrak p})=q_{\mathfrak p}^{e_{\mathfrak p}(a)}$ and $N((a))=\prod_{\mathfrak p}N(B_{\mathfrak p})$. Multiplication by $a$ takes the integer lattice $R$ onto $aR$. The index is the absolute determinant of this map in an integral basis, by the lattice index formula in [§17.4.22](17-behrends-sphere-lemma-and-host-geometry.md#17422-finite-ideal-quotients-and-the-absolute-norm). The same basis is a rational basis of $K$, so the determinant is $N(a)$. Thus
+$$
+|a|_{\mathfrak p}\,N(B_{\mathfrak p})=1
+\quad\Longrightarrow\quad
+\left(\prod_{\mathfrak p}|a|_{\mathfrak p}\right)|N(a)|=1.
+$$
+All products here may be taken over the primes dividing $(a)$. This is the integral proof in `ProductFormula.lean:45–72`: it reindexes the finite places, bounds the supports of both factors by the primes dividing $(a)$, applies the absolute ideal norm to the factorization, and multiplies the local identities `embedding_mul_absNorm`. For $x=a/b$, take both products over the union of the two integral supports. Multiplicativity of the local absolute values and of the determinant now gives
+$$
+\prod_{\mathfrak p}|x|_{\mathfrak p}
+=\frac{|N(a)|^{-1}}{|N(b)|^{-1}}
+=\frac{|N(b)|}{|N(a)|}
+=|N(x)|^{-1}.
+$$
+The cast in `coe_norm_int` identifies the integral determinant with the rational one. The two determinants are nonzero because multiplication by a nonzero field element is invertible. This is the denominator step in `ProductFormula.lean:76–93`. [Fixed declarations](../sources/SOURCES.md#ch02-global-product-formula-sources)
+
+**Lemma 2 (infinite factors from the embeddings).** For every $x\in K$,
+$$
+\prod_{w\mid\infty} w(x)^{m_w}=|N(x)|.
+$$
+
+*Proof.* Take a primitive element $\theta$ of the finite separable extension $K/\mathbb Q$. Its minimal polynomial splits over $\mathbb C$ into distinct linear factors. The Chinese remainder theorem identifies $K\otimes_{\mathbb Q}\mathbb C$ with a product of copies of $\mathbb C$, by evaluating $\theta$ at each root. Each evaluation restricts to a distinct embedding $\sigma:K\hookrightarrow\mathbb C$, and these are all the embeddings. In this product, multiplication by $x$ is diagonal with entries $\sigma(x)$. Extending scalars preserves the determinant. Thus $N(x)=\prod_\sigma\sigma(x)$ inside $\mathbb C$, with each embedding counted once. The modulus of the determinant is thus the product of the ordinary moduli over all embeddings. The fiber description can be seen on the same primitive element. Two embeddings giving the same place agree in modulus on both $\theta$ and $\theta+1$. Since $|z+1|^2-|z|^2=2\Re z+1$, their values at $\theta$ have equal real parts and equal absolute imaginary parts. These values are equal or conjugate and determine the embeddings. Conjugation always preserves the modulus. Regroup by the fibers of $\sigma\mapsto w_\sigma$: a real embedding contributes $w(x)$, and a nonreal pair contributes $|\sigma(x)|\,|\overline{\sigma(x)}|=w(x)^2$. This is the regrouping in `InfinitePlace/Basic.lean:370–380`, where `card_filter_mk_eq` supplies the fiber sizes. [Fixed declarations](../sources/SOURCES.md#ch02-global-product-formula-sources)
+
+**Theorem (product formula and its logarithm).** For every number field $K$ and every $x\in K^\times$,
+$$
+\left(\prod_{w\mid\infty} w(x)^{m_w}\right)
+\left(\prod_{\mathfrak p}|x|_{\mathfrak p}\right)=1,\qquad
+\sum_{w\mid\infty}m_w\log w(x)
+-\sum_{\mathfrak p} \operatorname{ord}_{\mathfrak p}(x)\log q_{\mathfrak p}=0 .
+$$
+
+*Proof.* Lemma 2 gives $|N(x)|$ and Lemma 1 gives its reciprocal for the same $x$. This is the final rewrite in Mathlib's `NumberField.prod_abs_eq_one`, `ProductFormula.lean:97–99`. All factors are positive and only finitely many finite factors differ from one. Taking the real logarithm of the product gives the displayed sum, using $\log|x|_{\mathfrak p}=-\operatorname{ord}_{\mathfrak p}(x)\log q_{\mathfrak p}$. [Pinned theorem](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/ProductFormula.lean#L95-L99)
+
+**What each hypothesis and normalization does.** Keep the nonzero Gaussian element of Example 2 and all the finite factors fixed. If the complex place is counted once with ordinary modulus and the square is omitted, the product is $(15/\sqrt2)(2/225)=\sqrt2/15$. Keep the complex square and all its orders fixed, but use $p^{-\operatorname{ord}_{\mathfrak p}(x)}$ at every $\mathfrak p$ over $p$. This deletes the multiplier $f_{\mathfrak p}$ in the exponent of $p$. The finite product becomes $2/(3\cdot25)$ and the total is $3$ because the inert factor lost its residue degree. Treating the two places over $5$ as a single rational exponent would also obscure their distinct local orders $2$ and $0$. These are changes to the local factors of a genuine nonzero diagonal element. In the field-valued statement, dropping $x\ne0$ permits $x=0$ in $\mathbb Q$. The infinite factor is then zero and the product on the left is zero, including under Lean's `finprod` convention for infinite multiplicative support. The logarithm and the idèle statement use nonzero components.
+
+**Return to the same diagonal.** Let $k\in K^\times$ and let $\delta(k)$ be its image in $J=\mathbb A_K^\times$. A2 defines `infiniteModule` using the ordinary completion norms raised to $m_w$, and `finiteModule` using the completion norms indexed by `HeightOneSpectrum`. In `IdeleNorms.lean:180–184`, `infiniteModule_diagonal` evaluates each diagonal coordinate via `InfinitePlace.Completion.norm_coe`. In lines 186–190, `finiteModule_diagonal` reindexes by `FinitePlace.equivHeightOneSpectrum.symm` and evaluates by `equivHeightOneSpectrum_symm_apply`. These are the same absolute values as in the theorem. In lines 192–195, `ideleModule_diagonal` compares the underlying real values of the positive-real subtype and applies `prod_abs_eq_one k.ne_zero`. In particular
+$$
+\operatorname{ideleModule}_K(\delta(k))=1 .
+$$
+Consequently $\delta(K^\times)\subseteq J^1=\ker(\operatorname{ideleModule}_K)$. For any $y\in J$, multiplicativity gives $|\delta(k)y|=|y|$, so $[y]\mapsto |y|$ is well-defined on $J/\delta(K^\times)$. These are `range_diagonal_le_normOneSubgroup` and the `QuotientGroup.lift` in `IdeleClassGroup.ideleModule` at lines 218–227. The compact-cover proof rewrites the module of its actual representative $\delta(k)y r^{-1}$ for $y\in J^1$ as $|r|^{-1}$ using this diagonal identity at `NormOneCompact.lean:43–47`. The same kernel inclusion places the translated representative in $J^1$ at lines 61–69. The inclusion also gives the codomain restriction `diagonalToNormOne` at `IdeleMeasureQuotient.lean:44–51`. The resulting compact set is the one taken at `IdeleMeasureQuotient.lean:191–202` to choose the domain whose restricted measure is pushed to the quotient at lines 239–240. [Source register](../sources/SOURCES.md#ch02-global-product-formula-sources)
+
+**Reading note.** [Lean, read] covers the fixed product-formula bodies and the diagonal bridge identified in the source register. [Expository] The English proofs, both calculations, and the changes of normalization are this book's exposition. Milne's *Algebraic Number Theory*, v3.08 (July 19, 2020), §8, pp. 137–138, uses these same local scaling factors and proves Theorem 8.8 by local norm compatibility and the rational product formula. Here the ideal-norm and embedding computations give the two halves directly. [Open] Independent review and Lean replay of this increment. [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=139) · [Fixed sources](../sources/SOURCES.md#ch02-global-product-formula-sources)
 
 ### 2.5.3 Masullo's counterpart
 
