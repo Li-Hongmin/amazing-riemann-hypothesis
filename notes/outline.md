@@ -171,6 +171,8 @@ Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and
 
 **Chapter 10, §10.4.12.2.** Construct an injective target by evaluating additive characters and coextending scalars. Prove the equivalence between categorical and linear extension and trace the fixed residue embedding into the original Selmer coefficient sequence. [Subsection](../chapters/10-congruence-modules-to-sha.md#injective-target-for-selmer-relations)
 
+**Chapter 10, §10.4.12.3.** Prove finite-module precompleteness via the completion tensor map and separation via Krull intersection. Compare the image ideal with the target maximal ideal in the original Selmer supply and recover the original relation module along its own filtration. [Subsection](../chapters/10-congruence-modules-to-sha.md#finite-modules-along-the-same-ideal)
+
 **Chapter 10, §§10.4.9–10.4.12.** The last subsection supplies the conditional square presentation, scalar transfer on the same coefficient module, and the determinant-length consumer. See the [reading boundary](../chapters/10-congruence-modules-to-sha.md#10412-a-square-presentation-of-the-global-selmer-functor).
 
 **Chapter 10, §10.4.13.** Two worked Frobenius examples lead to degree-one selection, independent character correction in the two-batch selector, and the conjugacy-invariant Selmer test used when Step adjoins a place. [Subsection](../chapters/10-congruence-modules-to-sha.md#10413-choosing-the-auxiliary-primes-in-a-common-galois-quotient)

@@ -21,6 +21,7 @@
 > [finite Tate detection in the divisible target](#1047144-how-finite-tate-pairings-detect-nonboundaries-in-a-divisible-target) in §10.4.7.14.4,
 > and the [open coefficient-ring proof](#1047145-open-coefficient-rings-finite-quotients-and-adic-completeness) in §10.4.7.14.5,
 > the [Artin–Rees proof and common relation truncation](#artin-rees-uniform-truncation) in §10.4.12.1,
+> [finite-module adic completion](#finite-modules-along-the-same-ideal) in §10.4.12.3,
 > the [construction of one injective target](#injective-target-for-selmer-relations) in §10.4.12.2,
 > the [compatible Tate generator](#10414-a-compatible-tate-generator-for-torsion-coefficients) and its local top-degree consumer in §10.4.14,
 > and for the local and conditional matrix proofs in
@@ -5035,6 +5036,8 @@ All archive references are to A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6
 
 ### 10.4.12 A square presentation of the global Selmer functor
 
+The coefficient-ring completeness supply and the intrinsic completion of the finite relation module are developed in [§10.4.12.3](#finite-modules-along-the-same-ideal).
+
 #### Motivation
 
 The local evaluations in §§10.4.8–10.4.11 give relations on global classes. To apply those relations to a determinant we first need a square matrix representing the global Selmer functor, with the same matrix used on every torsion coefficient module. The arithmetic estimate responsible for squareness bounds the obstruction to lifting a global class across an extension with simple kernel.
@@ -5319,6 +5322,100 @@ The actual caller `few_relations` uses $P=\Lambda^a$ and $N=\bigcap_n\ker p_n$ f
 **Sources and reading scope.** Levent Alpöge with Claude supplied the A2 statement and its use. Jujian Zhang and Junyan Xu are credited for the abelian-group presentation file and Jujian Zhang for the module-category injective and enough-injectives files. The declaration ledger records the other Mathlib file credits. Hongmin Li with OpenAI Codex supplied the prose proofs, calculations and comparison. The Stacks Project's *More on Algebra*, 14 July 2026 UTC PDF build, printed pp. 138–141, gives the divisible-group criterion, cyclic character separation and a product of copies of the coinduced rational circle. Its *Homological Algebra*, same build date, printed pp. 72 and 74, gives the categorical definitions and adjunction argument. The source reading here is local to the indicated declarations. [More on Algebra, pp. 138–141](https://stacks.math.columbia.edu/download/more-algebra.pdf#page=138) · [Homological Algebra, pp. 72–74](https://stacks.math.columbia.edu/download/homology.pdf#page=72) · [Pinned declaration map](../sources/SOURCES.md#chapter-10-injective-target)
 
 ---
+
+#### 10.4.12.3 Completing a finite module along the same ideal {#finite-modules-along-the-same-ideal}
+
+**Motivation.** A finite set of generators gives a surjection from a finite free module. Relations can make the target nonfree, so a compatible family in the target needs compatible lifts through that surjection. The completion argument below constructs those lifts and then proves uniqueness of the recovered element. In the square Selmer presentation the coefficient algebra is first made complete at its own maximal ideal. The finite relation module then has a completion map along that same ideal.
+
+##### Example 10.4.12.3a. A free coordinate and a torsion coordinate [Expository]
+
+Take $R=\mathbb Z_3$, $I=(3)$, and $M=R\oplus R/(27)$. The vector $(0,\overline 1)$ is nonzero and killed by $27$, so $M$ cannot be free over this domain. For every $n\ge1$,
+$$
+I^nM=3^nR\oplus 3^n(R/(27)),\qquad M/I^nM\simeq(\mathbb Z/3^n)\oplus(\mathbb Z/3^{\min(n,3)}).
+$$
+The transition reduces each coordinate to the indicated modulus. For a compatible family $(a_n,b_n)$ take $a_0=0$ and choose least nonnegative integer representatives for the $a_n$. Then $a_{j+1}-a_j=d_j3^j$ with $d_j\in\{0,1,2\}$. The sum $a=\sum_{j\ge0}d_j3^j$ in $\mathbb Z_3$ reduces to $a_n$ for every $n$. The torsion coordinate recovers as $b=b_3$ in $\mathbb Z/27$. For $n<3$ reduce $b_3$, and for $n\ge3$ the transition on the second coordinate is the identity. Thus $(a,b)$ reduces to the original family. Conversely, the first-coordinate digits and the second coordinate at level 3 recover the original vector.
+
+For instance the residues $(1,2),(4,5),(13,23),(40,23)$ at levels 1 through 4 extend by taking $a_n=(3^n-1)/2$ and $b_n=23\bmod 3^{\min(n,3)}$. They recover $(-1/2,\overline{23})$. The first-coordinate difference is $-3^n/2$ at level $n$. The level-zero quotient is zero.
+
+##### Example 10.4.12.3b. Completion transverse to one branch of a plane curve [Expository]
+
+Let $R=k[[x,y]]$, the two-dimensional complete regular local ring over a field $k$, and take $I=(x)$ and $S=R/(xy)$. The ring $R$ is also $(x)$-adically complete. Regroup a series by $x$-degree with coefficients in $k[[y]]$ and recover each coefficient from any truncation beyond its degree. The $R$-module $S$ is cyclic, nonzero, and killed by $xy\ne0$, so it is nonfree. Every class in $S$ has a unique form
+$$
+a_0+\sum_{i\ge1}a_i x^i+\sum_{j\ge1}b_j y^j.
+$$
+The discarded series are exactly the multiples of $xy$. At level $n\ge1$, the submodule $I^nS$ consists of $x^nf(x)$ for $f(x)\in k[[x]]$, because $x^ny=0$. The normal form modulo $I^nS$ is
+$$
+a_0+\sum_{1\le i<n}a_i x^i+\sum_{j\ge1}b_j y^j.
+$$
+The transition deletes the last $x$-coefficient and leaves the constant and entire $y$-series. For a compatible family, level 1 gives $a_0$ and every $b_j$, and level $i+1$ gives $a_i$. The resulting series reduces to the family at each level. Starting with a series, the same rule recovers every coefficient. For example, take the levels $1+y/(1-y)$, $1+x+y/(1-y)$, $1+x+x^2+y/(1-y)$, and in general $\sum_{i=0}^{n-1}x^i+y/(1-y)$. They recover $1/(1-x)+y/(1-y)$.
+
+The image ideal is $J=(\bar x)$ and the maximal ideal is $\mathfrak n=(\bar x,\bar y)$. For every $e\ge1$, $\bar y^e\in\mathfrak n^e$ survives in $S/J=k[[y]]$. Consequently no $\mathfrak n^e$ is contained in $J$. The image ideal of an arbitrary ideal can define a genuinely different topology from the maximal-ideal topology. For formal power series and Noetherianity see the Stacks Project, *Commutative Algebra*, Lemma 31.2, printed p. 63. [Stacks, Tag 0306](https://stacks.math.columbia.edu/tag/0306)
+
+##### Definition 10.4.12.3c. The comparison map and its two properties [Lean, read]
+
+Let $R$ be a commutative ring, $I\subseteq R$ an ideal and $M$ an $R$-module. Write $I^nM$ for the submodule of finite sums of $am$ with $a\in I^n$ and $m\in M$. In Lean it is the action of $I^n$ on the top submodule. Write $Q_n(M)=M/I^nM$ and let $q_n^M$ be the quotient map. For $m\le n$ the transition $Q_n(M)\to Q_m(M)$ sends $[z]_n$ to $[z]_m$. Put
+$$
+\widehat M_I=\varprojlim_{n\ge0}Q_n(M),\qquad
+\eta_M(z)=(q_n^M(z))_{n\ge0}.
+$$
+The limit consists of compatible families with operations at each level. One-step compatibility gives compatibility for every $m\le n$ by composition. The comparison is Lean's linear map `AdicCompletion.of`. Level zero is zero since $I^0M=M$.
+
+A sequence $z_n$ with $z_m-z_n\in I^mM$ whenever $m\le n$ is adic Cauchy in the sense used here. Precompleteness says that for every such sequence there is a $z$ with $z_n-z\in I^nM$ for all $n$. This is equivalent to surjectivity of $\eta_M$. In one direction, apply surjectivity to $(q_n^M(z_n))_n$ and evaluate at every level. In the other, choose representatives of a compatible family to get an adic Cauchy sequence, and use a precomplete limit. Separation (`IsHausdorff`) says $\bigcap_{n\ge0}I^nM=0$, precisely the kernel condition for $\eta_M$. Adic completeness (`IsAdicComplete`) consists of both fields. [Pinned definitions and comparison](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+
+##### Lemma 10.4.12.3d. The completion tensor map is surjective for finite modules [Lean, read]
+
+Set $\widehat R=\widehat R_I$. The map $\eta_R$ is the scalar map $R\to\widehat R$. Each $Q_n(M)$ is an $R/I^n$-module, so $\widehat R$ acts on $\widehat M_I$ by multiplication in each coordinate. There is a $\widehat R$-linear comparison
+$$
+T_M:\widehat R\otimes_R M\longrightarrow\widehat M_I,\qquad
+(T_M(a\otimes z))_n=a_n q_n^M(z).
+$$
+It is the balanced lift of $(a,z)\mapsto a\,\eta_M(z)$. The products are compatible, and $T_M(1\otimes z)=\eta_M(z)$. For $f:M\to N$ linear, its completion $\widehat f$ is induced by $f$ at every level. Thus $\widehat f\,T_M=T_N(1\otimes f)$ on pure tensors and hence everywhere.
+
+First consider a surjection $p:P\to M$ of any modules. For $c\in\widehat M_I$ choose representatives $z_n$ of $c_n$ and lift $z_0$ to $u_0$. Given $u_n$ lifting $z_n$, choose $v$ lifting $z_{n+1}$. The difference $p(u_n-v)=z_n-z_{n+1}$ belongs to $I^nM$. Since $p(I^nP)=I^nM$, choose $d\in I^nP$ with this same image and set $u_{n+1}=u_n-d$. It lifts $z_{n+1}$ and agrees with $u_n$ modulo $I^nP$. Adding adjacent differences gives a compatible family of classes in $\widehat P_I$. Its image is $c$ at every level. This is the correction in `AdicCompletion.map_surjective`.
+
+For $P=R^d$ with $d$ finite, $I^nP=(I^n)^d$ by expansion in the coordinate vectors $e_i$. Consequently $\widehat P_I=\widehat R^d$, and $T_P$ sends $a\otimes(r_i)_i$ to $(a\eta_R(r_i))_i$. Its inverse sends $(a_i)_i$ to $\sum_i a_i\otimes e_i$. The composites are the coordinate expansion and the tensor balancing identity. These are the finite-product and scalar-tensor identifications in the fixed proof.
+
+Finite generation of $M$ now gives a surjection $p:R^d\to M$ sending each $e_i$ to a chosen generator. The composite $\widehat p\,T_P$ is surjective. Naturality identifies it with $T_M(1\otimes p)$. Explicitly, lift $c$ to $\widehat P_I$, take its coordinates $(a_i)_i$, and apply $T_M$ to $\sum_i a_i\otimes p(e_i)$. This gives $c$ in every degree. The argument works over any commutative $R$, for every ideal $I$. [Pinned tensor map and its surjectivity proof](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+
+**The Noetherian tensor comparison.** The pinned library also proves that $T_M$ is bijective for finite $M$ over Noetherian $R$. With $K=\ker p$, tensor right exactness gives $\widehat R\otimes_R K\to\widehat R\otimes_R P\to\widehat R\otimes_R M\to0$. The completed row $\widehat K_I\to\widehat P_I\to\widehat M_I\to0$ is exact by the named `AdicCompletion.map_exact` and the surjectivity of $\widehat p$. The exactness uses the [Artin–Rees comparison](#artin-rees-uniform-truncation) of the induced and intrinsic filtrations on $K$. Given $t\in\ker T_M$, lift it to $s$ in the middle tensor term. Then $T_P(s)$ comes from $\widehat K_I$. Since $K$ is finite by Noetherianity, that preimage is $T_K(r)$ for some $r$. Subtracting the image of $r$ from $s$ gives an element with zero $T_P$ image by naturality. Injectivity of $T_P$ makes this difference zero, so $t=0$. The resulting equivalence sends $\eta_M(z)$ back to $1\otimes z$. For this stronger declaration, Lean places $R$ and $M$ in the same universe. The surjectivity lemma has independently polymorphic ring and module types. [Fixed exactness and tensor comparison](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+
+##### Lemma 10.4.12.3e. Completeness of the ring supplies the Jacobson condition [Lean, read]
+
+If $R$ is $I$-adically complete, then $I\subseteq\operatorname{Jac}(R)$. Fix $x\in I$ and $y\in R$, and set $z=xy$. For $f_n=\sum_{j=0}^{n-1}z^j$, the difference $f_n-f_m$ lies in $I^m$ when $m\le n$ because each tail term is divisible by $z^m$. By precompleteness choose $L\in R$ with $L-f_n\in I^n$ for all $n$. The identity $(1-z)f_n=1-z^n$ gives
+$$
+(1-z)L-1=(1-z)(L-f_n)-z^n\in I^n\qquad(n\ge0).
+$$
+Separation makes this error zero. Thus $1-xy$ is a unit for every $y$. The unit criterion puts $x$ in $\operatorname{Jac}(R)$, written `Ideal.jacobson ⊥`. The Lean proof uses negation to apply the criterion for $1+xy$. Ring precompleteness gives the geometric sum and ring separation makes the error vanish. [Pinned geometric-series proof and unit criterion](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+
+##### Theorem 10.4.12.3f. Existence and uniqueness in a finite module [Lean, read]
+
+Let $M$ be finitely generated over the commutative ring $R$, and let $I$ be any ideal of $R$.
+
+1. If $R$ is $I$-adically precomplete, $\eta_M$ is surjective and $M$ is $I$-adically precomplete. The Foundation declaration assumes `IsAdicComplete I R` and uses its precompleteness field. The Selmer-side declaration has the weaker `IsPrecomplete I R` hypothesis.
+2. If $R$ is Noetherian and $I\subseteq \operatorname{Jac}(R)$, $\eta_M$ is injective. In particular, if $R$ is Noetherian and $I$-adically complete, $\eta_M$ is a linear isomorphism. For every compatible family $c$, there is a unique $z\in M$ satisfying $q_n^M(z)=c_n$ for every $n$.
+3. If $R$ is Noetherian and $I$-adically complete and $S$ is a commutative $R$-algebra finite as an $R$-module, then $S$ is complete for the extended ideal $J=IS$. The comparison in part 2 for the underlying $R$-module $S$ corresponds to the ring isomorphism $s\mapsto(s\bmod J^n)_n$.
+
+*Proof.* For part 1 choose $t$ with $T_M(t)=c$ by Lemma 10.4.12.3d. The zero tensor lifts to $0$. For a pure tensor $a\otimes m$, choose $r$ with $\eta_R(r)=a$, using base precompleteness. Its image is $\eta_M(rm)$ by linearity and the scalar map identification. For a sum of tensors, add the witnesses. This is tensor induction in `GlobalTheory.isPrecomplete_of_finite` and in the separate `GlobalTheory.AdicCompleteFinite.isPrecomplete_of_finite`. Equivalently, for the tensor obtained from generators, the single element $z=\sum_i r_i p(e_i)$ works at every level because $\eta_R(r_i)=a_i$ holds in all degrees.
+
+For part 2 put $L=\bigcap_n I^nM$. It is a finite submodule because $R$ is Noetherian and $M$ is finite. Apply the [Artin–Rees equality](#artin-rees-uniform-truncation) to $L\subseteq M$. The intersection $L\cap I^nM$ is $L$ at every level, so its stable recurrence gives $L=IL$. The determinant form of Nakayama supplies $r\in I$ with $r\ell=\ell$ for every $\ell\in L$. Since $r$ lies in the Jacobson radical, $1-r$ is a unit, and $(1-r)\ell=0$ implies $\ell=0$. This is the direction of Krull intersection used by `IsHausdorff.of_le_jacobson`. Thus equal reductions force the difference to vanish. For a complete Noetherian base, Lemma 10.4.12.3e supplies the Jacobson condition and part 1 supplies existence. The inverse sends $c$ to its unique $z$. Reducing this $z$ returns $c_n$ for every $n$. Starting with $z$, applying the inverse to its reductions returns $z$ by the same uniqueness. The inverse is linear because sums and scalar multiples of the recovered elements have the prescribed reductions. [Fixed separation and assembly](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+
+For part 3, $J^n=(I^n)S$ since ideal extension preserves products and the unit ideal. More generally, for an $S$-module $E$ viewed over $R$, $J^nE=I^nE$ as additive subgroups. A generator $(\varphi(a)b)e$ after expanding the extended ideal is $a(be)$ for $a\in I^n$, $b\in S$ and $\varphi:R\to S$ the algebra map. The reverse inclusion uses $b=1$. Matching the class of each representative intertwines all transitions. The Cauchy and limiting congruences coincide, giving the transport by `IsAdicComplete.map_algebraMap_iff`. Apply part 2 to $E=S$. The quotient maps of $S$ preserve products and identity, so the comparison and its inverse are ring maps. The three Foundation declarations use separate implicit universes for $R$ and $M$ or $S$. [Fixed image-ideal comparison](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+
+##### The original Selmer coefficients and relations [Lean, read]
+
+The Selmer producer has $A=\mathbb Z_\ell$, $O=X.O0\,i$, and $\Lambda$ the group algebra denoted `abelian₂ X i M ι` in §10.4.12. Finiteness over $O$ and finite-module transitivity give finiteness over $A$. The producer obtains that $\Lambda$ is local and Noetherian. Write $I_A=\mathfrak m_A$, $J=I_A\Lambda$, and $\mathfrak m=\mathfrak m_\Lambda$. Part 3 gives completion along $J$. The call at `SelmerTheoremOfLocalComponents.lean:294` needs completion along $\mathfrak m$. Its `complete_of_finite` forwards to the different, small-universe `GlobalTheory.AdicCompleteFinite.isAdicComplete_of_finite`, with both rings local.
+
+For this finite local algebra, integrality gives $\varphi^{-1}(\mathfrak m)=\mathfrak m_A$, so $J\subseteq\mathfrak m$. A prime of $\Lambda$ containing $J$ contracts to $\mathfrak m_A$ since the contraction is proper. Integrality makes that prime maximal, whence it equals $\mathfrak m$. Thus $\sqrt J=\mathfrak m$. Take generators of $\mathfrak m$, each with a positive power in $J$. Choose $e=1+\sum_i(e_i-1)$ from those exponents. Every degree-$e$ product of the generators contains one of the indicated powers, so $\mathfrak m^e\subseteq J$, including the case of zero maximal ideal. Now $\mathfrak m^{en}\subseteq J^n\subseteq\mathfrak m^n$ for every $n$. For a $\Lambda$-module $E$, a $J$-tower family gives its $\mathfrak m$-tower family at level $n$ by reducing the level-$n$ class. In the reverse direction take the class at level $en$ of the $\mathfrak m$-tower and reduce it modulo $J^n E$. In either composite, the resulting class at level $n$ equals the original class by compatibility between levels $en$ and $n$. The comparisons commute with reduction of each $v\in E$. If $x_n$ is $\mathfrak m$-adic Cauchy, then $x_{en}$ is $J$-adic Cauchy. A $J$-adic precomplete witness $L$ satisfies $x_{en}-L\in J^n\subseteq\mathfrak m^n$. Since $x_n-x_{en}\in\mathfrak m^n$, this recovers the original sequence at every $n$. The fixed local proof starts with the Selmer-side precompleteness result, transports to $J$, and takes the positive step $k+1$ from the supplied power bound $k$. Separation at $\mathfrak m$ is the Noetherian local Krull intersection instance. [Local forwarder, production and call](../sources/SOURCES.md#chapter-10-finite-adic-completion)
+
+Use that very $\Lambda$ and $I=\mathfrak m$. In `kernelRep` put $P=\Lambda^a$, with the original surjections $p_n:P\to M_0(n+1)$ at the level killed by $\mathfrak m^{n+1}$, and $N=\bigcap_n\ker(p_n)$. The original presentation feeds precompleteness of $\Lambda$ into `chain_le_iInf_sup_pow_smul_top_of_precomplete` and passes the same $N$ to `assemble` and `few_relations`. The existing §10.4.12 proves its generation and limit assertions, in particular $\ker(p_n)=N+\mathfrak m^{n+1}P$. This identifies the class of $v+N$ modulo $\mathfrak m^{n+1}(P/N)$ with $p_n(v)$, respecting transitions. These are the positive layers of the completion of the finite module $P/N$. Its comparison isomorphism sends $v+N$ to the compatible family $(p_n(v))_n$ under this identification. It also applies to the finite relation module $N$ itself: $v\in N$ goes to $(v+\mathfrak m^nN)_n$ and recovers uniquely. The intrinsic $\mathfrak m^nN$ compares by Artin–Rees to $N\cap\mathfrak m^nP$, the filtration used by the common cutoff for relation functionals. The local completion theorem supplies the coefficient-ring instance at the actual call site. The completed relation and quotient modules are applications on those same objects. [Original assembly and relation call](../sources/SOURCES.md#chapter-10-finite-adic-completion) · [Common truncation](#artin-rees-uniform-truncation) · [Injective target](#injective-target-for-selmer-relations)
+
+##### Remarks on the hypotheses and sources
+
+**Deleting base completeness.** Let $R=k[t]_{(t)}$, $I=(t)$, and $M=R$. The base is a Noetherian local domain and the module is cyclic. Take the truncations of $F=\sum_{j\ge0}t^{2^j}$ modulo $t^n$. They form a compatible family since $R/(t^n)=k[t]/(t^n)$, where polynomials with nonzero constant term are units. If $f/g\in R$ represented the family, then $gF=f$ as formal series with $g(0)\ne0$. Choose $j\ge1$ with $2^j>\deg f$ and $2^j-2^{j-1}>\deg g$. The coefficient of degree $2^j$ in $gF$ is $g(0)$, because all earlier exponents of $F$ fall below the range of contributions and all later exponents are above it. The coefficient in $f$ is zero. Thus $\eta_M$ is injective by the Noetherian Jacobson criterion and fails to be surjective.
+
+**Deleting finite generation.** Let $R=\mathbb Z_p$, $I=(p)$, and $M=\bigoplus_{j\ge0}Re_j$. Take $c_n$ to be the class of $\sum_{0\le j<n}p^j e_j$ modulo $p^nM$. The adjacent difference is $p^n e_n$, so the family is compatible. If a vector $z$ of finite support lifted it, choose $j$ outside its support. At level $j+1$ its $j$-th coordinate would have to be $p^j\bmod p^{j+1}$, which is nonzero. Here separation still holds coordinatewise. Without finite generation even separation can fail over the same base. For $M=\mathbb Q_p$, multiplication by $p$ is invertible, so $I^nM=M$ for all $n$ and the entire nonzero module is the kernel of $\eta_M$.
+
+**Sources and scope.** The Stacks Project, *Commutative Algebra*, 14 July 2026 UTC PDF build, Lemma 96.1 and Definition 96.2, printed p. 223, gives the surjective comparisons and the completion map. Lemma 51.5, p. 121, gives the Jacobson form of Krull intersection, Lemma 96.9, p. 225, compares cofinal powers, and Lemma 97.1, pp. 226–227, gives the Noetherian tensor isomorphism. The archive and Mathlib body ranges are in the ledger. The worked examples and deletion checks are textbook calculations. The source reading is author-level local R3 for the indicated production and consumption. Independent review and kernel replay are [Open]. [Stacks PDF](https://stacks.math.columbia.edu/download/algebra.pdf) · [Declaration ledger](../sources/SOURCES.md#chapter-10-finite-adic-completion)
 
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
