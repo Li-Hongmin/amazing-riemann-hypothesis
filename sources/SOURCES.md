@@ -13442,3 +13442,84 @@ Olivier Brinon and Brian Conrad, *CMI Summer School Notes on p-adic Hodge Theory
 **Named reading boundaries [Open].** The generic `Commute.mul_neg_geom_sum₂` factorization and the quotient-choice implementation `Quotient.out` enter at their interfaces. In the valuation-ring application, `PadicComplex.norm_extends'`, `Padic.norm_p_lt_one`, the field's `CompleteSpace` and `IsAlgClosed` instances, `IsAlgClosed.exists_pow_nat_eq`, and the scalar embedding into the completed field enter through the cited A2 instance chain and fields. The exact-tower equivalence `Perfection.quotientMulEquiv`, Witt ghost-component proofs, formal series adic closure, and Artin–Rees are outside this local proof. Independent review and Lean kernel replay for this subsection are open.
 
 **Claim status.** The full congruence and construction proof in §6.4.38 is author exposition checked against the pinned bodies. The two calculations have finite integer checks accompanying the manuscript. The existing same-source initial reviews of §§6.4.31 and 6.4.32 cover their uses of the specification. Review of this construction at either independent review level is [Open].
+
+<a id="ch05-normal-host-lifting"></a>
+
+### Chapter 5 §5.3.1.33 — Lifting subfield isomorphisms in a normal host
+
+[A2](#a2) is Levent Alpöge with Claude's archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its `lean/lake-manifest.json:6–13` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Mathlib paths below start at `Mathlib/`. A2 paths start at `lean/src/`. Kenny Lau, Thomas Browning and Patrick Lutz are credited in the Mathlib Normal files. [§5.3.1.33](../chapters/05-the-square-root-barrier-core-gm.md#normal-host-lifting) gives the book's theorem synthesis, diagrams, worked examples and counterexamples.
+
+#### Chosen lift and restriction [Lean, read]
+
+| Pinned declaration | Source | Proof and consumer |
+|---|---|---|
+| `Normal`, `Normal.splits`, `Normal.out` | `FieldTheory/Normal/Defs.lean:28–53` | The class extends algebraicity and carries splitting. `normal_iff` pairs each split image of a minimal polynomial with integrality. |
+| `IsGalois`, `isGalois_iff` | `FieldTheory/Galois/Basic.lean:54–68` | Normality supplies lifting and splitting. The separate separability field supplies the unweighted norm formula in A2. |
+| `AlgHom.liftNormal` | `FieldTheory/Normal/Basic.lean:182–199` | Source scalar map is the given inclusion of the first field. Target scalar map is the embedding through the second field. Apply the integral and split supplies for every source element and the generating-set extension theorem, choose a map, and forget to the original base. |
+| `AlgHom.liftNormal_commutes` | `FieldTheory/Normal/Basic.lean:201–205` | The explicitly instantiated scalar identity of the chosen map gives agreement on every subfield element. |
+| `AlgHom.restrict_liftNormal` | `FieldTheory/Normal/Basic.lean:207–212` | Compose the two pointwise identities and cancel the injection of the normal subfield. |
+| `AlgEquiv.liftNormal` | `FieldTheory/Normal/Basic.lean:214–217` | Apply the homomorphism lift to the underlying map and package it by `ofBijective`, using `normal_bijective`. |
+| `AlgEquiv.liftNormal_commutes` | `FieldTheory/Normal/Basic.lean:219–222` | Immediately the homomorphism identity for the same forward function. |
+| `AlgEquiv.restrict_liftNormal` | `FieldTheory/Normal/Basic.lean:224–229` | By equivalence extensionality and injectivity, the restriction square identifies the result with the original equivalence. |
+| `AlgEquiv.restrictNormalHom_surjective` | `FieldTheory/Normal/Basic.lean:231–235` | The witness for each automorphism is its chosen lift, with the previous restriction identity. |
+| `AlgHom.restrictNormalAux` | `FieldTheory/Normal/Defs.lean:127–146` | Transport integrality through both maps and up the target tower. The minimal polynomial over the normal subfield divides the split image of the original minimal polynomial. Being split and irreducible, it is linear and the image belongs to the scalar range. |
+| `AlgHom.restrictNormal`, `AlgHom.restrictNormal'`, `AlgHom.restrictNormal_commutes`, `AlgHom.restrictNormal_comp` | `FieldTheory/Normal/Defs.lean:148–169` | Transport along equivalences with the two ranges, package the resulting algebraic self-map as needed, and recover its pointwise identity by the range inverse law. Composition follows by cancellation in the target. |
+| `AlgEquiv.restrictNormal`, `AlgEquiv.restrictNormal_commutes`, `AlgEquiv.restrictNormal_apply`, `AlgEquiv.restrictNormal_eq_one_iff` | `FieldTheory/Normal/Defs.lean:171–186` | Restrict the underlying map, then use the scalar identity both inside the tower and for an actual intermediate field. The identity fibre is the pointwise fixing subgroup. |
+| `AlgEquiv.restrictNormal_trans`, `AlgEquiv.restrictNormalHom`, `AlgEquiv.restrictNormalHom_apply` | `FieldTheory/Normal/Defs.lean:188–200` | Inclusion cancels on the composed squares. `MonoidHom.mk'` packages the multiplicative map. No multiplicative section follows. |
+
+#### Direct mathematical supplies
+
+| Declaration | Pinned file and lines | Proof use and scope |
+|---|---|---|
+| `IsIntegral.tower_top` | `RingTheory/IntegralClosure/IsIntegral/Basic.lean:158–163` | Map the annihilating monic polynomial along the lower algebra map, then evaluate by the tower equality. |
+| `minpoly.dvd`, `minpoly.dvd_map_of_isScalarTower` | `FieldTheory/Minpoly/Field.lean:66–90` | A monic-division remainder would annihilate the element with smaller degree. Apply this to the coefficient image of the base minimum polynomial. |
+| `IsIntegral.minpoly_splits_tower_top'`, `IsIntegral.minpoly_splits_tower_top` | `RingTheory/Adjoin/Field.lean:144–157` | The ring-homomorphism version maps the divisibility and applies `Splits.of_dvd` to a nonzero monic image. The algebra version rewrites the algebra map as a composite. The target copy of the host uses the new scalar map. |
+| `Splits.of_dvd`, `splits_mul`, `Splits.degree_eq_one_of_irreducible` | `Algebra/Polynomial/Splits.lean:436–459,476–478,637–640` | Factor splitting passes through a nonzero product. A split irreducible has degree one. The text uses the equivalent linear factorization argument over a field. |
+| `minpoly.aeval`, `minpoly.aeval_algHom`, `minpoly.mem_range_of_degree_eq_one`, `minpoly.irreducible` | `FieldTheory/Minpoly/Basic.lean:89–99,121–130,269–277` | The coefficient-respecting map preserves evaluation. A monic linear minimum polynomial identifies its root with a scalar. Irreducibility follows from the minimality argument. |
+| `IntermediateField.adjoin_univ` | `FieldTheory/IntermediateField/Adjoin/Defs.lean:359–363` | The full element set generates the full field. |
+| `IntermediateField.nonempty_algHom_of_adjoin_splits`, `exists_algHom_of_adjoin_splits` | `FieldTheory/Extension.lean:297–317` | Completes the extension from the bottom field and transports along the identification of the adjoin with the full field. Consumes the chain-union, single-root and maximal-extension proofs already read in §6.4.15. |
+| `IsAlgClosed.lift`, `liftAux` | `FieldTheory/IsAlgClosed/Basic.lean:324–357` | The closure argument invokes this through §6.4.15, with the target structure given by the composite subfield embedding. The closure proof is the book's derivation of the same existence statement. |
+| `IsScalarTower.toAlgHom`, `AlgHom.restrictScalars` | `Algebra/Algebra/Hom.lean:374–388; Algebra/Algebra/Tower.lean:178–197` | The tower gives a base-compatible structural embedding. Restriction of scalars retains the same underlying map. |
+| `Algebra.IsAlgebraic.algHom_bijective`, `algHom_bijective₂`, `bijective_of_isScalarTower'` | `RingTheory/Algebraic/Basic.lean:491–515` | The map injects each finite root set of a nonzero annihilator into itself. That permutation gives every target element a preimage. Two injective opposing embeddings are both surjective when their composite is, and the tower supplies the opposing map. Consumes §5.3.1.15. |
+| `AlgHom.normal_bijective` | `FieldTheory/Normal/Defs.lean:76–77` | A one-line application of the mutual embedding result to the algebraicity component of normality. |
+| `AlgEquiv.ofBijective`, `coe_ofBijective`, `ofInjectiveField` | `Algebra/Algebra/Equiv.lean:556–574`, `Algebra/Algebra/Subalgebra/Basic.lean:640–647` | Give the original forward map an inverse, or identify an injective field map with its range. |
+| `Normal.tower_top_of_normal`, `IntermediateField.normal` | `FieldTheory/Normal/Defs.lean:61–74` | Transport integrality up the tower and use the split-divisor argument for the ordinary inclusion. Gives normality of the host over the intermediate field. |
+| `Normal.of_isSplittingField`, `Polynomial.SplittingField.instNormal` | `FieldTheory/Normal/Basic.lean:62–90` | Zero polynomial case adjoins the empty root set and uses the base equivalence. Otherwise split the product of the generating polynomial with the minimum polynomial of one element. Each minimum-polynomial root gives a lift over the corresponding simple extension. The lifts have a common range generated by the original polynomial's roots, so all minimum-polynomial roots descend along the first embedding. |
+| `IsSplittingField.map`, `lift`, `finiteDimensional`, `adjoin_rootSet_eq_range` | `FieldTheory/SplittingField/IsSplittingField.lean:62–71,109–131,147–149` | Splitting and generation persist over the enlarged base. The lift and finite-dimensionality use the original finite family of integral roots. The range is the adjoin of all mapped roots. The splitting-field construction and extension machinery enter through §5.3.1.14. |
+| `algHomAdjoinIntegralEquiv`, `algHomAdjoinIntegralEquiv_symm_apply_gen` | `FieldTheory/IntermediateField/Adjoin/Basic.lean:598–610` | The power-basis evaluation map sends the generator to the specified root and fixes the original coefficients. |
+| `Splits.of_splits_map`, `of_splits_map_of_injective`, `adjoin_rootSet_eq_range` | `Algebra/Polynomial/Splits.lean:340–347,540–546,565–577` | The descent chooses a preimage for each root in the multiset and cancels the injective coefficient map. The range calculation maps the generating set using the transported root multiset. |
+| `AlgHom.natCard_of_splits`, `AlgHom.card_of_splits` | `FieldTheory/PrimitiveElement.lean:343–357` | For the finite separable branch, a primitive element and its distinct roots count the embeddings into the splitting target. The same count over the intermediate field counts lifts in a fibre. Consumes §§5.3.1.9–14. |
+
+#### A2 transport into the original norm
+
+Here `LAD` denotes `GroundTheory/LocalFields/LocalAxiomDictionary.lean`.
+
+| Declaration | A2 lines | Actual use |
+|---|---|---|
+| `restrictEmbedding`, `restrictEmbedding_apply` | LAD:190–202 | Compose a host automorphism with `L.val`. Its value at the embedded element is definitional. |
+| `restrictEmbedding_eq_iff` | LAD:204–217 | Pointwise agreement is equivalent to membership of the difference `σ⁻¹ * τ` in the fixing subgroup. |
+| `restrictEmbedding_surjective` | LAD:219–225 | Choose `τ.liftNormal Ω`, prove it bijective directly by `Algebra.IsAlgebraic.algHom_bijective`, and cancel the packaging with `coe_ofBijective` to apply the pointwise identity. The embedding target is the original host. |
+| `cosetEmbeddingEquiv`, `cosetEmbeddingEquiv_mk` | LAD:227–249 | Use the left coset relation for well-definedness and injectivity. The preceding surjectivity supplies a representative for each embedding. The evaluation rule on a representative is definitional. |
+| `fixedModuleUnitsEquiv`, `coe_fixedModuleUnitsEquiv`, `coe_fixedModuleUnitsEquiv_symm` | LAD:145–158 | The same fixed unit becomes a unit of the intermediate field without changing the ambient value. |
+| `baseUnitsEquiv`, `algebraMap_botEquiv`, `algebraMap_baseUnitsEquiv` | LAD:160–176 | Through the bottom intermediate field, putting the base unit back in the host gives its original value. |
+| `algebraMap_norm_eq_prod_embeddings_of_splits` | LAD:12–33 | The existing comparison from §5.3.1.32. Composition with the closure inclusion is injective and has equal finite cardinalities on the two embedding sets. |
+| `coe_norm_top` | LAD:251–268 | Hypotheses are finite-dimensional intermediate field and the stated finite index. Separability descends from the Galois host. The same minimal polynomial splits by transport to the host and `Normal.splits`. Apply the existing comparison, then `Fintype.prod_equiv` to the same factors with equality on representatives by `rfl`. |
+| `baseUnitsEquiv_norm` | LAD:270–275 | Extend both sides to the same ambient value by the previous equality. Cancel the injection of the base field after taking underlying unit values. |
+| `restrictEmbeddingRel_surjective`, `cosetEmbeddingEquivRel` | LAD:420–443 | Parallel use of the lift after passing normality up the base tower and bringing the lift into the designated fixing subgroup. The downstream relative norm is an interface here. |
+
+#### Inherited and named dependencies
+
+| Inputs | Pinned location | Status in this section |
+|---|---|---|
+| `Lifts.union`, `Lifts.exists_upper_bound`, `Lifts.exists_lift_of_splits`, `exists_algHom_adjoin_of_splits`, `zorn_le_nonempty_Ici₀` | `FieldTheory/Extension.lean:111–138,208–228,297–303` | Consumed via §6.4.15 and its source record. The maximal-extension proof was already delivered there. |
+| `Field.exists_primitive_element`, `Field.powerBasisOfFiniteOfSeparable`, `AlgHom.natCard_of_powerBasis`, `adjoin.powerBasis`, `PowerBasis.liftEquiv'` | `FieldTheory/PrimitiveElement.lean`, `FieldTheory/IntermediateField/Adjoin/Basic.lean:598–610`, `RingTheory/PowerBasis.lean` | Inherited from the primitive-element, power-basis and embedding-norm sections, with the split-target count taken at its stated hypotheses. |
+| `Polynomial.SplittingField.splits`, `fg_adjoin_of_finite`, `Algebra.bijective_algebraMap_iff` | `FieldTheory/SplittingField/Construction.lean:273–274`, `FieldTheory/SplittingField/IsSplittingField.lean:126–131`, `FieldTheory/Normal/Basic.lean:63–71` | Named general supplies for the splitting-field producer and its zero branch. |
+| `Equiv.ofBijective`, `QuotientGroup.leftRel_apply`, `QuotientGroup.eq`, `Subgroup.mem_subgroupOf`, `IntermediateField.mem_fixingSubgroup_iff` | LAD:206–249, `GroupTheory/Coset/Defs.lean:60–82` and `FieldTheory/Galois/Basic.lean:250–251` | Set quotient interfaces and the definition of the fixing condition. |
+| `Algebra.isSeparable_tower_bot_of_isSeparable`, `minpoly.algebraMap_eq`, `Fintype.ofFinite`, `Fintype.prod_equiv`, `finprod_eq_prod_of_fintype`, `Units.coe_prod` | `FieldTheory/Separable.lean:684–687`, `FieldTheory/Minpoly/Basic.lean:75–82`, `Algebra/BigOperators/Group/Finset/Defs.lean:738–745`, LAD:258–268 | Named comparison utilities. The local use of each is read in the fixed-unit comparison. |
+| `coe_norm`, `norm`; `normUnits`, `coe_normUnits` | A2 `GroundTheory/LocalFields/AbstractLocalReciprocity/ExistsOpenSubgroupMemFixedModule.lean:122–138`; `GroundTheory/LocalFields/ExistsUnitFiltrationUnitsLeRangeNormUnits.lean:20–26` | The same group-action product and determinant norm on units are inputs to the evaluation and unit squares. |
+| Chapter 19 host and layer, Chapter 11 cup | A2 `Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/InertiaGaloisSymmetry/CycBasic.lean:17–21`, `Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/Galois.lean:290–294`, `GroundTheory/ProfiniteCohomology/LocalClassFormation/CupSymbol.lean:173–177` | Interface use of `AlgEquiv.liftNormal` and its scalar identity. The arithmetic chains are outside this delivery. |
+
+#### Literature and verification
+
+- Classical precedent for both normal restriction and extension to the same normal field: The Stacks Project, *Fields*, version `ed88ff78`, compiled 14 July 2026, Lemma 15.7, printed pp. 21–22. The online tag and PDF were checked. The proof consumes extension to a closure, then uses the characterization of normality by equality of images. The textbook supplies containment and the algebraic self-embedding argument separately. [PDF](https://stacks.math.columbia.edu/download/fields.pdf#nameddest=0BME) · [Tag](https://stacks.math.columbia.edu/tag/0BME)
+- Author-level reading of the listed new proof bodies, with the hand calculations and counterexamples proved in the text. Inherited readings and their reviews cover only their own stated predecessors. Independent review of this subsection and Lean kernel replay are [Open].

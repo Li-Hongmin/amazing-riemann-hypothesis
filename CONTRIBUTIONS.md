@@ -3312,3 +3312,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude.** The A2 archive supplies the fixed cyclotomic tail, its integral representatives and the `eps_root` call in the fitted core. [A2 consumer](sources/SOURCES.md#perfection-teichmuller-limit-source)
 - **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad.** Their cited works supply the classical context for the power limits in the $p$-adic setting. [Printed references](sources/SOURCES.md#perfection-teichmuller-limit-source)
 - **Hongmin Li with AI assistance.** The book explains the pinned production proof, the uniform endpoint estimate, two model calculations and the effect of removing each completeness premise. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#perfection-teichmuller-limit)
+
+### Chapter 5 §5.3.1.33 · Lifting subfield isomorphisms in a normal host
+
+- **Mathlib.** The pinned Normal files credit Kenny Lau, Thomas Browning and Patrick Lutz. The extension and algebraicity library supplies the split-target construction and the passage from a self-embedding to an automorphism. [Pinned library](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Basic.lean#L182-L235)
+- **Archive A2.** Levent Alpöge with Claude use the lift in the restriction-to-embeddings proof, the coset equivalence and the fixed-unit norm comparison. [A2](sources/SOURCES.md#a2) · [Declaration map](sources/SOURCES.md#ch05-normal-host-lifting)
+- **This book.** Hongmin Li with OpenAI Codex explains the return from the closure and the in-host Lean construction, computes the full restriction fibres, and gives the failure of lifting without normality and the example of a restriction map with no group section. [§5.3.1.33](chapters/05-the-square-root-barrier-core-gm.md#normal-host-lifting)

@@ -3642,6 +3642,8 @@ Over an algebraic closure there is one embedding value $r$ with $r^3=i(t)$, and 
 
 **Reading record.** These are local proof-body readings in A2 (archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`) and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The power-basis construction, primitive element theorem, trace matrix and discriminant argument enter through the earlier sections. The declaration ledger lists the direct proofs and the deeper inputs that remain at interface level. Independent mathematical review, kernel replay and compiled reachability are [Open]. [Declaration ledger][a2-norm]
 
+The restriction of host automorphisms and the coset indexing for this same norm comparison are proved in [§5.3.1.33](#normal-host-lifting).
+
 [norm-def]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Norm/Defs.lean#L59-L101
 [norm-basic]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Norm/Basic.lean#L63-L190
 [norm-adjoin]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Norm/Basic.lean#L150-L168
@@ -3664,6 +3666,195 @@ Over an algebraic closure there is one embedding value $r$ with $r^3=i(t)$, and 
 [a2-norm]: ../sources/SOURCES.md#ch05-embedding-norm
 [conrad]: https://kconrad.math.uconn.edu/blurbs/galoistheory/tracenorm.pdf#page=10
 [stacks-insep]: https://stacks.math.columbia.edu/tag/09HD
+
+<a id="normal-host-lifting"></a>
+
+### 5.3.1.33 Why an isomorphism of subfields lifts to the same normal field
+
+#### Motivation
+
+The local norm comparison in §5.3.1.32 needs every embedding of an intermediate field $L$ into a fixed Galois field $\Omega$ to occur as the restriction of a symmetry of $\Omega$. An isomorphism between two subfields of $\Omega$ gives just such an embedding after composing with the second inclusion. The question is whether one automorphism of the original $\Omega$ realizes the isomorphism on **every** element of its domain. The answer comes from the splitting of the minimal polynomials of elements of the host.
+
+#### Two examples by hand [Expository]
+
+**All restrictions in a biquadratic field.** Put $a=\sqrt{2}$, $b=\sqrt{3}$, $c=ab$ and $E=\mathbb Q(a,b)$. If $b=u+va$ with $u,v\in\mathbb Q$, squaring gives $uv=0$. The resulting alternatives $u^2=3$ and $v^2=3/2$ are impossible by parity of the rational prime valuations. Thus $[E:\mathbb Q]=4$, and $1,a,b,c$ is a basis. The field is the splitting field of $(X^2-2)(X^2-3)$, which has four distinct roots. Equivalently, the presentation by $a^2=2$, $b^2=3$ has basis $1,a,b,ab$, so assigning independent signs to $a$ and $b$ defines an automorphism with inverse given by the same signs. Write $s$ for the change of sign of $a$ and $t$ for the change of sign of $b$. An automorphism must send each generator to a root of its quadratic, so the full group is $\{1,s,t,st\}$ with $st=ts$ and $s^2=t^2=1$. On a general element the two signs $\epsilon,\delta$ give
+$$
+u+va+wb+zc\longmapsto u+\epsilon va+\delta wb+\epsilon\delta zc.
+$$
+The fixed spaces of $s,t,st$ are respectively $\mathbb Q+\mathbb Q b$, $\mathbb Q+\mathbb Q a$, and $\mathbb Q+\mathbb Q c$, by independence of the basis and characteristic zero. The common fixed space of $s,t$ is $\mathbb Q$. To see that the list is exhaustive, let $M$ be a proper intermediate field other than $\mathbb Q$. The tower law gives $[E:M]=[M:\mathbb Q]=2$. For $z\in E\setminus M$, the monic quadratic of $z$ over $M$ has its other root in $E$ by the sum-of-roots identity. That root differs from $z$ in characteristic zero. Sending $z$ to it defines the nontrivial $M$-automorphism of $E=M(z)$. It is one of $s,t,st$, so $M$ lies in one of the three fixed spaces just computed. Both fields have degree two over $\mathbb Q$, giving equality.
+
+For a quadratic row, $+$ and $-$ denote the restrictions sending the indicated generator to itself or to its negative. Each is determined on the whole subfield by $u+vg\mapsto u\pm vg$. For the bottom and top rows the entries name the actual maps. Here all subfields are normal over $\mathbb Q$, so the restrictions have both an embedding-set interpretation and a group kernel.
+
+| Subfield | Restrictions of $1,s,t,st$, in this order | Kernel | Full fibres |
+|---|---|---|---|
+| $\mathbb Q$ | $\mathrm{id},\mathrm{id},\mathrm{id},\mathrm{id}$ | $\{1,s,t,st\}$ | $\mathrm{id}\colon\{1,s,t,st\}$ |
+| $\mathbb Q(a)$ | $+,-,+,-$ | $\{1,t\}$ | $+\colon\{1,t\}$, $-\colon\{s,st\}$ |
+| $\mathbb Q(b)$ | $+,+,-,-$ | $\{1,s\}$ | $+\colon\{1,s\}$, $-\colon\{t,st\}$ |
+| $\mathbb Q(c)$ | $+,-,-,+$ | $\{1,st\}$ | $+\colon\{1,st\}$, $-\colon\{s,t\}$ |
+| $E$ | $1,s,t,st$ | $\{1\}$ | Each restriction has its singleton fibre |
+
+For $L=\mathbb Q(c)$, take the unit $1+c$. The cosets represented by $1$ and $s$ give the two factors $1+c$ and $1-c$, and their product is $1-c^2=-5$. Using $st$ and $t$ gives these same factors. The multiplication matrix on $1,c$ has columns $(1,1)$ and $(6,1)$, hence determinant $-5$. This checks the reindexing for an actual nonzero element and shows where the duplicate values from the four automorphisms are removed.
+
+**Two non-inclusion embeddings of a cubic subfield.** Let $\alpha=\sqrt[3]{2}>0$, let $\zeta=(-1+i\sqrt{3})/2$, and set $A=\mathbb Q(\alpha)$ and $E=A(\zeta)$. The polynomial $X^3-2$ is Eisenstein at $2$, so $[A:\mathbb Q]=3$. Since $A$ is real, $X^2+X+1$ is irreducible over $A$, so $[E:A]=2$. The three roots of $X^3-2$ in $E$ are $\alpha,\zeta\alpha,\zeta^2\alpha$ and they generate $E$, since dividing the second by the first gives $\zeta$. Its splitting field $E$ is Galois over $\mathbb Q$. The subfield $A$ is nonnormal because the two nonreal roots lie outside it.
+
+Write $\tau_j(u+v\alpha+w\alpha^2)=u+v\zeta^j\alpha+w\zeta^{2j}\alpha^2$, for $j=0,1,2$ and $u,v,w\in\mathbb Q$. These are all embeddings into $E$: each is evaluation of the quotient by $X^3-2$ at a root, and the image of $\alpha$ determines the map. For $j=1,2$ each is an isomorphism onto the cubic subfield $\mathbb Q(\zeta^j\alpha)$. Define $r$ by $\alpha\mapsto\zeta\alpha$, $\zeta\mapsto\zeta$. Indeed $[E:\mathbb Q(\zeta)]=3$, so $X^3-2$ is the minimal polynomial over $\mathbb Q(\zeta)$ and the assignment gives an endomorphism by the polynomial quotient. Its inverse sends $\alpha$ to $\zeta^2\alpha$ and fixes $\zeta$. Let $d$ be complex conjugation, which fixes $\alpha$ and sends $\zeta$ to $\zeta^2$. Then $r^3=d^2=1$ and $drd=r^{-1}$ by evaluation on both generators. These rules give all six automorphisms $r^j$ and $r^jd$, since the images of $\alpha$ and $\zeta$ have at most three and two choices respectively. Composition acts from right to left.
+
+| Embedding of $A$ | Image of $\alpha$ under both lifts | Lift fixing $\zeta$ | Lift sending $\zeta$ to $\zeta^2$ |
+|---|---|---|---|
+| $\tau_0$ | $\alpha$ | $1$ | $d$ |
+| $\tau_1$ | $\zeta\alpha$ | $r$ | $rd$ |
+| $\tau_2$ | $\zeta^2\alpha$ | $r^2$ | $r^2d$ |
+
+Each pair agrees on $A$ and differs on $\zeta$. The fixing subgroup $H=\{1,d\}$ is the fibre of inclusion. It is nonnormal, since $rdr^{-1}=r^2d\notin H$. The fibres are the left cosets $r^jH$. The three cubic images are distinct: two roots in the same cubic field would give $\zeta$ or $\zeta^2$ by division, contradicting the tower law for a quadratic subfield. For example $Hr=\{r,r^2d\}$ contains lifts of *different* embeddings. The distinction matters when one reindexes a product by restriction.
+
+#### Definitions and lemmas
+
+An $F$-embedding of fields is a unital field homomorphism compatible with the maps from $F$. Let $G=\operatorname{Aut}_F(E)$ with $\sigma\tau=\sigma\circ\tau$. We allow two specified $F$-embeddings $i_1:K_1\hookrightarrow E$ and $i_2:K_2\hookrightarrow E$, so that the fields need not be presented as literal subsets. An algebraic extension $E/F$ is **normal** if for every $x\in E$ the monic minimal polynomial $m_{F,x}$ splits over $E$. Repeated roots are allowed. In Lean, `Normal.splits` splits the coefficient image of that polynomial, and `Normal.out` also supplies integrality. The notation `Gal(E/F)` denotes the automorphism group throughout. A Galois extension is normal and separable. [Mathlib, Normal/Defs.lean:28–53][nh-def] · [Mathlib, Galois/Basic.lean:54–68][nh-galois]
+
+**Lemma 1 (return to the host).** If $E/F$ is normal, $j:E\hookrightarrow C$ is an $F$-embedding, and $f:E\hookrightarrow C$ is another $F$-embedding for that same structure on $C$, then $f(E)\subseteq j(E)$.
+
+*Proof.* For $x\in E$, write the factorization in $E[X]$ as $m_{F,x}(X)=\prod_{\ell=1}^n(X-x_\ell)$ using the structural map on coefficients. In $C[X]$ the same polynomial over $F$ is $\prod_{\ell=1}^n(X-j(x_\ell))$. It vanishes at $f(x)$ since $f$ fixes the coefficient map from $F$ and $m_{F,x}(x)=0$. Thus a factor vanishes at $f(x)$ and $f(x)=j(x_\ell)$ for some $\ell$. This pointwise containment is for the entire map $f$. The same argument with $E$ replaced by a normal subfield proves the range containment used in normal restriction. $\square$
+
+**Lemma 2 (algebraic self-embeddings).** If $E/F$ is algebraic, every $F$-embedding $u:E\hookrightarrow E$ is bijective.
+
+*Proof.* Apply the finite-root-set argument of [§5.3.1.15](#53115-mutual-embeddings-of-algebraic-extensions) to $u$ and an arbitrary target $y\in E$. Choose a nonzero annihilating polynomial $p\in F[X]$ for $y$. The map $u$ preserves the finite set of its roots in $E$, by coefficient compatibility, and induces an injection there. It therefore permutes that set. The preimage of $y$ in the set is also its preimage under $u$ on $E$. The finite set is attached to one polynomial at a time, so this proof applies in infinite degree. $\square$ [Mathlib, Algebraic/Basic.lean:485–515][nh-alg]
+
+**Lemma 3 (splitting after transporting the intermediate scalars).** Suppose $E/F$ is normal and $s:K_1\hookrightarrow E$ is an $F$-embedding. Regard the source $E$ as a $K_1$-algebra by $i_1$ and a second copy of its scalar structure as given by $s$. For every $x\in E$, the image of $m_{K_1,x}$ under $s$ splits in $E$, where $m_{K_1,x}$ is computed using $i_1$.
+
+*Proof.* The coefficient image of $m_{F,x}$ in $K_1[X]$ annihilates $x$ using $i_1$. Its remainder upon division by $m_{K_1,x}$ would also annihilate $x$, so the remainder is zero by minimality. Map this divisibility by $s$. The larger polynomial is the coefficient image in $E[X]$ of $m_{F,x}$, because $s$ is an $F$-map. This polynomial is nonzero and splits. A divisor of a nonzero polynomial that factors into linears over a field also factors into linears, by unique factorization in that polynomial ring. This proves the claim, including when $s=i_1$. In the latter case it gives normality of $E/K_1$ with algebraicity inherited from $E/F$. $\square$ [Mathlib, Adjoin/Field.lean:144–157][nh-splits-tower] · [Mathlib, Minpoly/Field.lean:66–90][nh-minpoly] · [Mathlib, Normal/Defs.lean:61–74][nh-tower] · [Mathlib, Splits.lean:476–478][nh-divisor]
+
+#### The normal-host lifting theorem
+
+**Theorem [Lean, read].** Let $E/F$ be an algebraic normal extension of fields. For any two $F$-embeddings $i_1:K_1\hookrightarrow E$ and $i_2:K_2\hookrightarrow E$ and any $F$-homomorphism $\varphi:K_1\to K_2$, there is an automorphism $\sigma\in\operatorname{Aut}_F(E)$ with
+$$
+\begin{array}{ccc}
+K_1&\xrightarrow{\varphi}&K_2\\
+{\scriptstyle i_1}\downarrow&&\downarrow{\scriptstyle i_2}\\
+E&\xrightarrow{\sigma}&E .
+\end{array}
+$$
+In particular, if $\varphi$ is an isomorphism, $\sigma$ carries $i_1(K_1)$ onto $i_2(K_2)$ and induces that very isomorphism. For any one such $\sigma$ the set of all lifts is $\sigma H_1$ where $H_1=\operatorname{Aut}_{i_1(K_1)}(E)$.
+
+*Proof via the algebraic closure.* Put $s=i_2\circ\varphi$ and take $j:E\hookrightarrow C=\overline E$. Use $j\circ s$ as the structure map from $K_1$ to $C$. The source $E$, with structure map $i_1$, is algebraic over $K_1$: an annihilating monic polynomial over $F$ remains monic and annihilates the element over $K_1$. Apply the algebraically closed lift of [§6.4.15](06-stepanovs-method-and-multiplicity.md#6415-extending-a-real-embedding-to-the-host-field-the-algebraically-closed-lift). Its scalar identity gives an embedding $f:E\to C$ in the first square below. For $a\in F$, this identity on the image of $a$ in $K_1$ says $f(a)=j(a)$ when base elements are written using their structure maps. Thus $f$ and $j$ have the same $F$-structure.
+$$
+\begin{array}{ccc}
+K_1&\xrightarrow{j\circ s}&C\\
+{\scriptstyle i_1}\downarrow&&\downarrow{\scriptstyle \mathrm{id}}\\
+E&\xrightarrow{f}&C
+\end{array}
+\qquad
+\begin{array}{ccc}
+E&\xrightarrow{\sigma}&E\\
+{\scriptstyle f}\downarrow&&\downarrow{\scriptstyle j}\\
+C&\xrightarrow{\mathrm{id}}&C .
+\end{array}
+$$
+By Lemma 1 we may define $\sigma(x)=j^{-1}(f(x))$, using the inverse $j(E)\to E$. This is an $F$-embedding by composition of field maps. Lemma 2 gives surjectivity. In particular the image of $f$ is exactly $j(E)$. For **each** $a\in K_1$,
+$$
+j\bigl(\sigma(i_1(a))\bigr)=f(i_1(a))=j(s(a)).
+$$
+Cancellation of $j$ proves the theorem's square for this same $\sigma$. Surjectivity of $\varphi$ gives the asserted equality of subfield images in the isomorphism case. Finally a second automorphism $\tau$ has $\tau i_1=s$ exactly when $\sigma^{-1}\tau i_1=i_1$, which says $\sigma^{-1}\tau\in H_1$. This proves the fibre statement. $\square$ [Mathlib, IsAlgClosed/Basic.lean:324–357][nh-closure-lift] · [Stacks Project, Fields, ed88ff78, Lemma 15.7, pp. 21–22][nh-stacks]
+
+**How the pinned proof works in the host.** `AlgHom.liftNormal` uses the same source $K_1$-structure $i_1$ but makes its target $E$ a $K_1$-algebra by $s$. Both structures restrict to the specified one over $F$. In the code $s$ is `(IsScalarTower.toAlgHom F K₂ E).comp ϕ`. From `Normal.out` it obtains integrality over $F$ and splitting over $E$. It raises integrality to $K_1$ and applies `IsIntegral.minpoly_splits_tower_top`, the split-divisor argument of Lemma 3, with the twisted target structure. It takes all of the source $E$ as generators, so `adjoin_univ` supplies generation. The previously read split-target extension theorem gives a nonempty type of $K_1$-algebra maps from the source $E$ to this target $E$. The code chooses one and applies `restrictScalars F`. Write $E_{i_1}$ and $E_s$ for the two $K_1$-algebra structures on $E$, and $h:E_{i_1}\to E_s$ for the chosen map over $K_1$. Forgetting to $F$ leaves the same function $u$. The two vertical arrows below are the identity on elements.
+$$
+\begin{array}{ccc}
+E_{i_1}&\xrightarrow{h}&E_s\\
+\downarrow&&\downarrow\\
+E&\xrightarrow{u}&E
+\end{array}
+\qquad
+\begin{array}{ccc}
+K_1&\xrightarrow{\mathrm{id}}&K_1\\
+{\scriptstyle i_1}\downarrow&&\downarrow{\scriptstyle s}\\
+E_{i_1}&\xrightarrow{h}&E_s .
+\end{array}
+$$
+`AlgHom.liftNormal_commutes` is the scalar identity in the second square, expressed for $u$ in the first. The proof via the closure and the pinned construction each provide a lift and may make different choices. [Mathlib, Normal/Basic.lean:161–166,182–205][nh-lift] · [Mathlib, Extension.lean:297–317][nh-extension] · [Mathlib, Algebra/Algebra/Tower.lean:178–195][nh-scalars]
+
+For an isomorphism $\chi$, `AlgEquiv.liftNormal` first applies this construction to `χ.toAlgHom`. It then uses `AlgHom.normal_bijective` and `AlgEquiv.ofBijective`; the equivalence has literally the same forward map. The general `normal_bijective` has a tower $F\to K\to E$ and uses the algebraicity of $E/F$. For an $F$-map $E\to K$, compose with the structure embedding $K\to E$. Lemma 2 makes the composite onto, so the structure embedding is onto. Because it is injective, surjectivity of the composite also supplies preimages in $E$ for every element of $K$. This is the mutual-embedding argument behind `bijective_of_isScalarTower'`. In `liftNormal` the tower uses $K=E$ and the identity structure. The archive's embedding consumer instead calls `algHom_bijective` directly. In both cases the commutative square is the one for the original chosen function. [Mathlib, Normal/Basic.lean:214–222][nh-equivalence] · [Mathlib, Normal/Defs.lean:61–77][nh-tower] · [Mathlib, Algebraic/Basic.lean:485–515][nh-alg] · [Mathlib, Algebra/Algebra/Equiv.lean:556–574][nh-package]
+
+**Where normality comes from for splitting fields.** The examples use `Normal.of_isSplittingField`. Here is the producer's argument. If the generating polynomial $p$ is zero, its root set in the library is empty and generation gives the base field. For $p\ne0$, let $E$ be generated by the roots of $p$ and fix $x\in E$. Splitting fields are finite, so $x$ is integral. Take the splitting field $D$ of $p\,m_{F,x}$. Its two factors split there, giving an embedding $j_0:E\to D$ from the splitting-field lift of §5.3.1.14. For each root $y$ of $m_{F,x}$ in $D$, the quotient presentation of $F(x)$ gives a map $F(x)\to D$ sending $x$ to $y$. Apply the same splitting-field lift to $E$ over $F(x)$ for the coefficient image of $p$, with $D$ carrying this new scalar structure. Indeed $p$ still splits in $E$ and its roots still generate over the larger base. The resulting map $j_y:E\to D$ sends $x$ to $y$. Over $F$ both $j_0$ and $j_y$ have image the subfield generated by the roots of $p$ in $D$. To see this, map the split factorization of $p$ along either embedding. It gives every root in $D$, and generation of $E$ says there are no other generators of the image. Hence every root $y$ belongs to $j_0(E)$. Pull the split factorization of $m_{F,x}$ back along $j_0$, with multiplicities, and cancel the injective coefficient map to obtain its splitting over $E$. This supplies normality for every $x$ in the original field. [Mathlib, Normal/Basic.lean:62–90][nh-split-normal] · [Mathlib, SplittingField/IsSplittingField.lean:109–149][nh-split-input]
+
+#### Restriction, fibres and the norm consumer
+
+**Normal intermediate field.** If $A/F$ is normal and $i:A\hookrightarrow E$ is an $F$-embedding, every $\sigma\in G$ preserves $i(A)$ by Lemma 1 applied to $i$ and $\sigma i$. The induced embedding $v:A\to A$ is an automorphism by Lemma 2. In the Lean construction, the minimal polynomial over $A$ of $\sigma(i(a))$ divides the image of the $F$-minimal polynomial of $a$. The latter splits over $A$, so the former is a split irreducible polynomial, hence linear. Its root is therefore in $i(A)$. The restriction is obtained by transporting between the two ranges and $A$. It satisfies the square
+$$
+\begin{array}{ccc}
+A&\xrightarrow{v}&A\\
+{\scriptstyle i}\downarrow&&\downarrow{\scriptstyle i}\\
+E&\xrightarrow{\sigma}&E .
+\end{array}
+$$
+Composition of two squares, then cancellation of the inclusion, gives multiplicativity, and the identity square gives preservation of the identity. For $\chi:A\to A$ an $F$-automorphism, choose its lift $\sigma$. The lift square says $\sigma i=i\chi$ and the restriction square says $\sigma i=iv$. Thus $iv(a)=i\chi(a)$ for every $a$, and injectivity of $i$ gives $v=\chi$. These are the equalities in `restrict_liftNormal` for algebra homomorphisms and algebra equivalences. The latter gives the witness in `restrictNormalHom_surjective`. The kernel consists of automorphisms fixing $i(A)$ pointwise. The two ways of restricting an automorphism agree in the square
+$$
+\begin{array}{ccc}
+G&\xrightarrow{\operatorname{res}_A}&\operatorname{Aut}_F(A)\\
+{\scriptstyle \sigma\mapsto\sigma i}\downarrow&&
+\downarrow{\scriptstyle v\mapsto i v}\\
+\operatorname{Emb}_F(A,E)&\xrightarrow{\mathrm{id}}&\operatorname{Emb}_F(A,E).
+\end{array}
+$$ [Mathlib, Normal/Defs.lean:118–200][nh-restrict] · [Mathlib, Normal/Basic.lean:207–235][nh-equivalence]
+
+**Arbitrary intermediate field.** Write $L\subseteq E$, with inclusion $i_L$, and $H=\{\gamma\in G:\gamma i_L=i_L\}$. Restriction now takes values in the set $\operatorname{Emb}_F(L,E)$. Use the lifting theorem with $K_1=L$, $K_2=E$ and $i_2=\mathrm{id}_E$. Every embedding occurs, and two restrictions agree precisely when $\sigma^{-1}\tau\in H$. Thus the following square of sets commutes and its bottom arrow is a bijection. The quotient uses cosets $\sigma H$.
+$$
+\begin{array}{ccc}
+G&\xrightarrow{\sigma\mapsto\sigma i_L}&\operatorname{Emb}_F(L,E)\\
+\downarrow&&\downarrow{\scriptstyle \mathrm{id}}\\
+G/H&\xrightarrow{\sigma H\mapsto\sigma i_L}&\operatorname{Emb}_F(L,E).
+\end{array}
+$$
+Indeed the equivalence relation gives well-definedness and injectivity, and the lifting theorem gives surjectivity. For an abstract embedding $i:A\to E$, the same argument uses the image $i(A)$. When $A/F$ is normal, the embedding-set bijection also identifies with the group quotient for the restriction homomorphism. [Mathlib, Normal/Basic.lean:182–235][nh-lift] · [A2, LocalAxiomDictionary.lean:190–249][nh-ledger]
+
+**What finiteness and separability contribute.** All the lift and fibre assertions above require only algebraic normality of the host. In the finite Galois case, $L/F$ is finite separable, so its distinct embeddings into the host have cardinality $[L:F]$ by splitting and separable root counting. Each fibre has cardinality $[E:L]$ since $E/L$ is finite, separable and normal by Lemma 3. The finite-dimensional argument for bijectivity would suffice in this case, but finite-dimensionality is absent from the source lifting declarations. In the finite Galois case, the tower law multiplies these two finite cardinalities to $[E:F]$. For the A2 norm comparison the host $\Omega/K$ is Galois and may be infinite. The intermediate $L/K$ is finite-dimensional and inherits separability from $\Omega/K$. Finiteness is used on the embedding and coset **indices**, and separability is used in the unweighted embedding product of §5.3.1.32. [Mathlib, PrimitiveElement.lean:343–362][nh-count] · [A2, LocalAxiomDictionary.lean:251–275][nh-ledger]
+
+**The same norm factors [Lean, read].** With $G=\operatorname{Aut}_K(\Omega)$, A2's `restrictEmbedding` composes with $L$'s inclusion, `restrictEmbedding_surjective` packages the chosen lift using Lemma 2, and `cosetEmbeddingEquiv` is the bottom arrow above. The code writes the whole group as $\top$ and takes the quotient by the fixing subgroup viewed inside $\top$. Its evaluation rule `cosetEmbeddingEquiv_mk` is definitional. For the same fixed unit $a$ in the published calculation, put $x$ equal to the underlying element of `fixedModuleUnitsEquiv L a`. Then $i_L(x)$ is the original value of $a$ in $\Omega$. For every coset the actual factor identity used by `Fintype.prod_equiv` is the evaluation square
+$$
+\begin{array}{ccc}
+G/H&\xrightarrow{\mathrm{cosetEmbeddingEquiv}}&\operatorname{Emb}_K(L,\Omega)\\
+{\scriptstyle \sigma H\mapsto\sigma(i_L(x))}\downarrow&&
+\downarrow{\scriptstyle \tau\mapsto\tau(x)}\\
+\Omega&\xrightarrow{\mathrm{id}}&\Omega .
+\end{array}
+$$
+Changing the representative applies a pointwise fixer first, so the left arrow is defined on the quotient. In `coe_norm_top`, splitting is obtained by comparing the minimal polynomial of $x$ with that of $i_L(x)$ and applying `Normal.splits` in $\Omega$. The evaluation square reindexes the existing coset product, term for term, into the embedding product of §5.3.1.32 for $x$. Finally `baseUnitsEquiv_norm` uses the compatibility of the base-units equivalence with $K\hookrightarrow\Omega$. Write $U_H=(\Omega^\times)^H$ for the fixed units, $b:U_G\to K^\times$ for `baseUnitsEquiv`, and $\nu:U_H\to L^\times$ for `fixedModuleUnitsEquiv L`. The resulting square of unit maps is
+$$
+\begin{array}{ccc}
+U_H&\xrightarrow{\nu}&L^\times\\
+{\scriptstyle \operatorname{norm}}\downarrow&&
+\downarrow{\scriptstyle \operatorname{normUnits}}\\
+U_G&\xrightarrow{b}&K^\times .
+\end{array}
+$$
+After mapping both outputs to $\Omega$, the previous evaluation square and the published norm identity give equality. Injectivity of $K\hookrightarrow\Omega$ then proves commutativity in $K^\times$. This uses the same $a$ and $x$ as the preceding section. [A2, LocalAxiomDictionary.lean:12–33,145–176,190–275][nh-ledger]
+
+#### Remarks
+
+**Deleting normality of the host.** Take the single real field $E_0=\mathbb Q(\beta)\subset\mathbb R$ for $\beta=\sqrt[4]{2}>0$, and $A_0=\mathbb Q(\beta^2)\subset E_0$. The polynomial $X^4-2$ is Eisenstein at $2$ and has nonreal roots $\pm i\beta$, so the host is algebraic, finite and separable but nonnormal. The sign map $\chi$ of the normal quadratic field $A_0$ is a genuine $\mathbb Q$-automorphism of $A_0$ inside that host. A lift $\sigma$ would satisfy $\sigma(\beta)^2=\sigma(\beta^2)=-\sqrt{2}$, impossible in $E_0\subseteq\mathbb R$. The failure is in the same field even for an automorphism of a normal subfield.
+
+**Choice and group sections.** The fibre $\sigma H_1$ gives uniqueness exactly when $H_1$ is trivial. A choice of one lift per embedding supplies a set-theoretic right inverse of restriction. Even for a normal intermediate field, that right inverse need not respect multiplication. Take $E=\mathbb Q(\xi)$ with $\xi$ a primitive fifth root of unity. The polynomial $X^4+X^3+X^2+X+1$ becomes Eisenstein at $5$ after $X\mapsto X+1$. Its four roots $\xi^k$ for $1\le k\le4$ give the full group, generated by $\rho:\xi\mapsto\xi^2$, of order four since $2,4,3,1$ are the successive powers of $2$ modulo $5$. Set $u=\xi+\xi^{-1}$. The cyclotomic relation gives $\xi^2+\xi^{-2}=-1-u$ and hence $u^2=1-u$. The polynomial $X^2+X-1$ is irreducible, with roots $u,-1-u$, so $A=\mathbb Q(u)$ is normal quadratic and $\rho$ induces its nontrivial automorphism. The kernel is $\{1,\rho^2\}$ and the two preimages of the nontrivial element are $\rho,\rho^3$, each of order four. A homomorphism from $\operatorname{Aut}_{\mathbb Q}(A)$ must send its involution to an element whose square is the identity, so no group-homomorphic section exists here. In the biquadratic example the map for $\mathbb Q(a)$ does split: send the nontrivial automorphism to the involution $s$.
+
+**Other occurrences and reading scope.** Chapter 19's cyclotomic host inputs and layer supply use the isomorphism lift and its pointwise identity in `CycBasic.lean:17–21` and `Galois.lean:290–294`. Chapter 11's cup evaluation uses that identity for the lift of the local Artin image in `CupSymbol.lean:173–177`. Those calls locate the same interface. The relative variant in `LocalAxiomDictionary.lean:420–443` first passes normality up the base tower and uses the same lift over that intermediate base before taking the subgroup cosets. The worked calculations and diagrams above are textbook explanations. The pinned production bodies, inherited lemmas and named interfaces are indexed in the source ledger. Independent review and kernel replay of this reading are [Open]. [Declaration ledger][nh-ledger]
+
+[nh-def]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Defs.lean#L28-L53
+[nh-galois]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Galois/Basic.lean#L54-L68
+[nh-alg]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Algebraic/Basic.lean#L485-L515
+[nh-splits-tower]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Adjoin/Field.lean#L144-L157
+[nh-minpoly]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Minpoly/Field.lean#L66-L98
+[nh-tower]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Defs.lean#L61-L77
+[nh-divisor]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Splits.lean#L476-L478
+[nh-closure-lift]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/IsAlgClosed/Basic.lean#L324-L357
+[nh-stacks]: https://stacks.math.columbia.edu/download/fields.pdf#nameddest=0BME
+[nh-lift]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Basic.lean#L182-L235
+[nh-extension]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Extension.lean#L297-L317
+[nh-scalars]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Algebra/Tower.lean#L178-L195
+[nh-equivalence]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Basic.lean#L207-L235
+[nh-package]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Algebra/Equiv.lean#L556-L574
+[nh-split-normal]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Basic.lean#L62-L90
+[nh-split-input]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/SplittingField/IsSplittingField.lean#L109-L149
+[nh-restrict]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Normal/Defs.lean#L118-L200
+[nh-count]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/PrimitiveElement.lean#L343-L362
+[nh-ledger]: ../sources/SOURCES.md#ch05-normal-host-lifting
+
 
 ## 5.4 Lemmas and proofs
 
