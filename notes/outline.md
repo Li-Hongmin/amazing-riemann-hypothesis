@@ -236,6 +236,8 @@ Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and
 
 **Chapter 18 §18.3.34 (P18).** Identify the finite roots in the same local closure with the reduced cyclotomic character via `cycKSpec` and `gcMu`. Follow the inverse equivalence into `tate_of` with complete eighth- and ninth-root calculations and the modulus-one endpoint. [§18.3.34](../chapters/18-auditing-the-published-layer-case-studies.md#18334-identifying-finite-roots-of-unity-with-the-local-cyclotomic-character)
 
+**Chapter 18 §18.3.35 (P18).** [Lean, read] Construct the root trace by the Kummer image inside the local Brauer group and compare the same evaluated cup in the two targets. Compute modulus-three and modulus-eight dual and second-dual coordinates and test trace rescaling. [§18.3.35](../chapters/18-auditing-the-published-layer-case-studies.md#18335-why-the-same-local-cup-has-the-same-brauer-coordinate)
+
 - **Chapter 12, P14, §12.4.4.** Teach the odd-rank seed’s finite étale holomorphic Lefschetz input using a permutation matrix, then prove the conditional formula by clopen trace gluing and the integral Čech assembly. Follow the actual Hecke specialization to `GeoOne`. [Chapter 12](../chapters/12-galois-representations-and-local-langlands.md#the-holomorphic-lefschetz-input-to-the-odd-rank-seed)
 
 - **P14, Chapter 12.** After the two-leg formula, compute the local weight in dimensions one and two, then prove the chart identity through the cochain lift, exterior trace, Koszul comparison and reduced-fibre trace. [Local Lefschetz weight](../chapters/12-galois-representations-and-local-langlands.md#from-a-finite-étale-chart-to-the-local-lefschetz-weight)

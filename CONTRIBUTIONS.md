@@ -2977,6 +2977,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib contributors and classical sources.** The pinned cyclotomic character file credits Kevin Buzzard, Hanneke Wiersema and Andrew Yang. Michael Stoll is credited in the enough-roots file. J. S. Milne gives the classical exponent and Eisenstein results. [Lean] [Paper] [Source ledger](sources/SOURCES.md#chapter-18-18334-finite-local-cyclotomic-roots)
 - **This book.** Hongmin Li with OpenAI Codex explains the coefficient identification on one fixed local field, the inverse direction and generator dependence, and gives two complete local action tables, exact finite checks, failure cases and the Tate consumer table. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18334-identifying-finite-roots-of-unity-with-the-local-cyclotomic-character)
 
+### Chapter 18 §18.3.35 The root trace and the Brauer coordinate
+
+- **Levent Alpöge with Claude.** A2 produces the trace via the root inclusion and the local class formation, proves the tensor comparison and identifies the two local pairings. [Lean, read] [Source ledger](sources/SOURCES.md#chapter-18-18335-the-root-trace-and-the-brauer-coordinate)
+- **Mathlib contributors.** The pinned residue-ring lift and integer-cast lemmas support the fraction coordinate. [Lean, read] [Pinned source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/ZMod/Basic.lean#L1148-L1163)
+- **John Tate and J. S. Milne.** Tate gives the evaluated cup and local invariant pairing. Milne gives the valuation and Frobenius construction and the restriction law. [Paper] [Original references](sources/SOURCES.md#chapter-18-18335-the-root-trace-and-the-brauer-coordinate)
+- **This book.** Hongmin Li with OpenAI Codex presents the equality on each cup class, the two finite coordinate and second-dual calculations, and the rescaled-trace and dropped-hypothesis examples. [Expository] [§18.3.35](chapters/18-auditing-the-published-layer-case-studies.md#18335-why-the-same-local-cup-has-the-same-brauer-coordinate)
+
 ### Chapter 19 §19.6.3, the convergent doubling identity
 
 - **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
