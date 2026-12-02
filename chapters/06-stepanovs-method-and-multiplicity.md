@@ -4199,7 +4199,7 @@ Two arithmetic inputs concern the action on $F$.
 - **Weight zero (Ax–Sen–Tate).** For every $a\in F$ with $\tau_g(a)=a$ for all $g\in G_K$, there exists $k\in K$ whose image in $F$ equals $a$. This is the direction supplied by `cLTate_invariants_finiteExtension_mem`. The other inclusion follows from the action on $\Omega$.
 - **Nonzero Tate twists.** For every $i\in\mathbb Z$ with $i\ne0$ and every $a\in F$, if $\tau_g(a)\bar c_g^{\,i}=a$ for all $g\in G_K$, then $a=0$. This is `eq_zero_of_tateTwist_invariant_finiteExtension` for the same $C,K$. The convention is that $F(i)$ has action $a\mapsto\tau_g(a)\bar c_g^{\,i}$.
 
-Both arithmetic theorems are named [Lean] inputs here. In particular the argument below uses their conclusions for all relevant weights. The classical statements appear in Brinon–Conrad, Proposition 2.1.2 and Theorem 2.2.7. [Precise versions and pages](../sources/SOURCES.md#bdr-fixed-field-source)
+The two residue statements are arithmetic inputs to the fixed-field argument. [§6.4.35](#nonzero-tate-twist-vanishing) proves the nonzero-weight statement under the Ax–Sen–Tate closure input. The classical statements appear in Brinon–Conrad, Proposition 2.1.2 and Theorem 2.2.7. [Precise versions and pages](../sources/SOURCES.md#bdr-fixed-field-source)
 
 #### Lemma 1. The period generates the same ideal and has cyclotomic weight
 
@@ -4256,6 +4256,110 @@ In this same $D$, $I(t)^n\ne0$ by injectivity of $I$ and domainhood of $D$, incl
 **The declaration and the consumer.** The actual statement `GlobalTheory.T.bdR_galois_invariants_eq_finExt` forwards to `GlobalTheory.MemLoc.InvDR.invariants_BdR` and gives the existence direction with `∀ g ∈ GK K`. The reverse inclusion and uniqueness above are readbacks from the same maps. In the existing `PdEx.exists_realPD`, that statement is the `invD` argument passed with the same $C,K$ and action. The `invdR` field of the already assembled datum calls it by passing the subgroup element $\langle g,h_g\rangle$, then packages $k$ with its membership proof as a scalar of type $K$. Thus `frac_dR` in [§6.4.30](#crystalline-ratio-descent) can apply `PD.invdR` to the fixed quotient $b'/b$ and recover $b'=I(o(k))b$ in the concrete model. The local-prime and period-data assembly is the existing input to the Chapter 12 comparison. [Declaration and consumer map](../sources/SOURCES.md#bdr-fixed-field-source) · [Chapter 12 comparison](12-galois-representations-and-local-langlands.md#1251-comparison-with-harristaylor-henniart-shin-and-caraiani)
 
 **Classical parallel and reading status.** Fontaine, *Le corps des périodes p-adiques* (1994), §§1.5.5 and 1.5.7, identifies the graded Tate twists and records the open-subgroup fixed-ring equality. Brinon–Conrad, *CMI Summer School Notes on p-adic Hodge Theory*, Theorem 4.4.13, proves the fixed-field equality using the injection into invariants of the associated graded. Here the two inductions and the final cancellation spell out A2's proof in terms of elementwise divisibility. The four proof bodies and their statement forwarding have local author-level source reading. Independent review, compiled `Main` reachability and Lean kernel replay remain open. [Sources and scope](../sources/SOURCES.md#bdr-fixed-field-source)
+
+<a id="nonzero-tate-twist-vanishing"></a>
+
+### 6.4.35 Why nonzero Tate twists of the completed residue field have no fixed vectors
+
+The residue of a weight-$r$ numerator in [§6.4.34](#bdr-fixed-field) satisfies the fixed equation in twist $-r$. The leading residue of a fixed element of order $r$ satisfies the fixed equation in twist $+r$. Both equations ask whether Galois can act on a scalar by a nontrivial power of the cyclotomic character. A2 answers this by bounding the constant coefficient of an algebraic approximation uniformly up the cyclotomic tower. The uniform bound makes it possible to pass to the completed field.
+
+#### Example 1. A relative cubic layer at three
+
+Let $z$ be a primitive ninth root, $w=z^3$, $E=\mathbb Q_3(w)$ and $L=\mathbb Q_3(z)$. The polynomials $\Phi_3(X+1)$ and $\Phi_9(X+1)$ are Eisenstein at $3$. Their degrees are $2$ and $6$, so $1,z,z^2$ is a basis over $E$. The automorphism $g:z\mapsto z^4=wz$ generates $\operatorname{Gal}(L/E)$, since $4^2\equiv7$ and $4^3\equiv1\pmod 9$. It acts on $z^j$ by the eigenvalue $w^j$. For $y=2+z-z^2$,
+$$
+\operatorname{Tr}_{L/E}(y)=6+(1+w+w^2)z-(1+w^2+w)z^2=6,
+\qquad \frac{1}{3}\operatorname{Tr}_{L/E}(y)=2.
+$$
+The average keeps the constant coefficient and kills both nonconstant basis vectors. Here $\lvert3\rvert_3\lvert2\rvert_3=1/3$. Also $\lvert y\rvert_3=1$, since both roots reduce to $1$ in the residue field and $y$ reduces to $2$.
+
+Choose an absolute lift fixing $E$ with cyclotomic value $4$. Use $z_\nu\mapsto z_\nu^4$ on the compatible $3^\nu$-th roots, then extend the resulting automorphism to the algebraic closure. Each layer admits this root permutation because its cyclotomic polynomial becomes Eisenstein after translation by $1$. Modulo $9$, the scalar characters in twists $+1$ and $-1$ on this lift are $4$ and $7$, since $4\cdot7\equiv1$. A constant $a\in\mathbb Z/9\mathbb Z$ inside $\mathcal O_L/9\mathcal O_L$ is fixed under this twisted lift when $3a=0$ or $6a=0$, respectively. Each equation has solutions $0,3,6$. These constants are fixed under all of $G_E$ in the corresponding truncated twist, since $\chi$ is congruent to $1$ modulo $3$ there. In the untwisted field layer, comparing coefficients under $g$ gives fixed field $E$.
+
+#### Example 2. A relative quartic layer at two
+
+Let $z$ be a primitive sixteenth root, $w=z^4$, $E=\mathbb Q_2(w)$ and $L=\mathbb Q_2(z)$. Now $\Phi_4(X+1)$ and $\Phi_{16}(X+1)$ are Eisenstein at $2$, so $1,z,z^2,z^3$ is a basis. The automorphism $g:z\mapsto z^5=wz$ generates the relative group. Its successive powers have exponents $5,9,13,1$ modulo $16$. For $y=3+2z-z^2+z^3$,
+$$
+\begin{aligned}
+\operatorname{Tr}_{L/E}(y)
+ &=12+2(1+w-1-w)z-(1-1+1-1)z^2\\
+ &\quad +(1-w-1+w)z^3=12,\\
+\frac{1}{4}\operatorname{Tr}_{L/E}(y)&=3.
+\end{aligned}
+$$
+The untwisted fixed field is $E$, since $w^j\ne1$ for $1\le j\le3$. The bound is $1/2\le\lvert y\rvert_2$, with $\lvert y\rvert_2=1$ since $y$ reduces to $1$.
+
+Choose an absolute lift with cyclotomic value $5$ by the compatible root construction over $\mathbb Q_2$. In $\mathcal O_L/16\mathcal O_L$ the action on $z^j$ in twists $+1,-1$ multiplies it by $5w^j,13w^j$, since $5\cdot13\equiv1\pmod{16}$. The constant equations $4a=0$ and $12a=0$ in $\mathbb Z/16\mathbb Z$ both cut out $0,4,8,12$. These constants are fixed under all of $G_E$ in the truncated twist, since the character on $G_E$ is congruent to $1$ modulo $4$. The trace was computed over $E$, where division by $4$ is available. The truncated rings in both examples instead exhibit torsion in the twisted fixed equations. The proof over the completed field will need a bound valid at arbitrarily high levels.
+
+#### Definitions and input
+
+Fix the same prime $\ell$, finite intermediate field $K\subset\Omega=\overline{\mathbb Q}_\ell$, and given $C:\mathrm{Core}(\ell)$ as in §6.4.34. Set $F=\mathbb C_\ell=\widehat{\Omega}$, $G=G_{\mathbb Q_\ell}$, and let $G_K$ fix $K$ pointwise. We view $\Omega$ and $\mathbb Q_\ell$ as subfields of $F$. Write $\tau_g$ for the action on $F$ and $\chi=\chi_C:G\to\mathbb Z_\ell^\times$ for the core's character. Each $\tau_g$ is isometric, restricts to $g$ on $\Omega$, and fixes $\mathbb Q_\ell$. Isometry gives continuity in the coefficient variable. In the Krull topology, the stabilizer of an algebraic approximant $y$ to $x$ is open, and for $g$ in it we have $\lvert\tau_g(x)-x\rvert\le 2\lvert x-y\rvert$. This gives continuity of the orbit map, by translation from the identity. The reductions of $\chi$ modulo each $\ell^n$ are locally constant by the action on the finite root group, hence $\chi$ is continuous. The scalar $\chi(g)^i$ has norm one for every integer $i$. The action on $F(i)$ is $x\mapsto\tau_g(x)\chi(g)^i$, so its fixed equation is $\tau_g(x)=\chi(g)^{-i}x$. A2 uses isometry and the action laws directly, with no Sen operator. [A2 definitions and action interfaces](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+Write $z_n=C.\zeta(n)$ and $E_n=\mathbb Q_\ell(z_n)$. The core gives $z_0=1$, $z_1\ne1$ and $z_{n+1}^\ell=z_n$. For $n>0$, the $\ell^n$-th and $\ell^{n-1}$-st powers of $z_n$ are $1$ and $z_1$, so $z_n$ is primitive of order $\ell^n$. The identity $z_{n+m}^{\ell^m}=z_n$ makes $E_\infty=\bigcup_n E_n$ an increasing union. Let $H$ fix $E_\infty$ pointwise. The character describes the action on $z_n$ by reduction modulo $\ell^n$. For $h\in H$, primitivity gives $\chi(h)\equiv1\pmod{\ell^n}$ for every $n$, hence $\chi(h)=1$.
+
+The Ax–Sen–Tate closure input applies in the same model. For a subgroup $J\subseteq G$, any $x\in F$ fixed by $J$ lies in the closure in $F$ of the image of $\Omega^J$. We use it for $J=H$, with $\Omega^H=E_\infty$ by algebraic Galois correspondence. This gives approximants within the cyclotomic tower. The subsequent estimate needs precisely this choice of algebraic approximants. The closure proof and its nearby-fixed-point estimate remain named inputs. [Closure declaration and reading boundary](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+#### Lemma 1. Uniform bound for the relative average
+
+For $n\ge1$, $m\ge0$ and $N=\ell^m$, put $z=z_{n+m}$, $w=z^N=z_n$ and $\lambda=\lvert\ell\rvert>0$. For any $a_j\in E_n$,
+$$
+\lambda\lvert a_0\rvert\le\left\lvert\sum_{j=0}^{N-1}a_j z^j\right\rvert .
+$$
+
+**Proof.** For a primitive $\ell^s$-th root $\eta$ with $s\ge1$, all primitive powers $\eta^u$ have the same distance to $1$. The geometric sum gives $\lvert\eta^u-1\rvert\le\lvert\eta-1\rvert$ by the ultrametric inequality and $\lvert\eta\rvert=1$. An inverse exponent modulo $\ell^s$ gives the reverse inequality. Evaluating the primitive-root factorization of $\Phi_{\ell^s}$ at $1$ gives $\ell$. Thus $\lvert\eta-1\rvert^e=\lambda$ with $e=\varphi(\ell^s)$.
+
+Let $P\in\mathbb Q_\ell[X]$ have degree less than $e$, put $\pi=\eta-1$ and write $Q(X)=P(X+1)=\sum_{k=0}^{e-1}q_kX^k$. With $v_\ell(\ell)=1$, nonzero terms in $Q(\pi)$ have valuations $v_\ell(q_k)+k/e$ with distinct fractional parts. By the ultrametric inequality with a unique maximal norm, $\lvert q_k\rvert\lvert\pi\rvert^k\le\lvert P(\eta)\rvert$ for every $k$. Because $k<e$, $\lvert\pi\rvert^k\ge\lambda$. The coefficients of $P(X)=Q(X-1)$ are sums of $q_k$ times signed integral binomial coefficients. Each coefficient has norm at most $\lambda^{-1}\lvert P(\eta)\rvert$.
+
+Represent each $a_j$ by $P_j(w)$ with $\deg P_j<\varphi(\ell^n)$, using polynomial evaluation in the simple algebraic extension and reducing modulo the monic cyclotomic polynomial. Set $P(X)=\sum_{j=0}^{N-1}X^jP_j(X^N)$. Its degree is less than $N\varphi(\ell^n)=\varphi(\ell^{n+m})$. The coefficients of $P$ at exponents $hN$ are those of $P_0$. Apply the coefficient estimate at $\eta=z$, then evaluate $P_0(w)$ using $\lvert w\rvert=1$. This proves the bound. [A2 coefficient proof of the trace estimate](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+The bound also proves the degree needed to interpret the average. The minimal polynomial of $z$ over $E_n$ has degree at most $N$ by $z^N=w$. If its degree were smaller, its nonzero constant coefficient and its value zero at $z$ would contradict the bound. So $1,z,\ldots,z^{N-1}$ is a basis and the minimal polynomial is $X^N-w$. The conjugates are $\omega z$ for $\omega\in\mu_N$, all in $E_{n+m}$. Their sums on the nonconstant basis powers vanish, and the sum on $1$ is $N$. Hence $a_0$ is the relative trace divided by $N$. The coefficient proof bounds the norm of this projection by $\lambda^{-1}$, uniformly in $m$, including $m=0$.
+
+#### Lemma 2. Estimates with one automorphism at a chosen level
+
+Let $n\ge1$, let $g$ fix $E_n$, and take $c\in\mathbb Q_\ell$, $y_0\in E_n$ and $y\in E_\infty$. There is $b\in E_n$ with
+$$
+\lambda\lvert b-y_0\rvert\le\lvert y-y_0\rvert,\qquad
+\lambda\lvert c-1\rvert\,\lvert b\rvert\le\lvert c\,g(y)-y\rvert .
+$$
+
+**Proof.** Choose a level $n+m$ containing $y$ and write $y=b+v$ in its relative basis with $v$ of constant coefficient zero. A2 uses the $E_n$-span of powers $z^k$ with $N\nmid k$. Writing $k=Nq+j$ identifies it with the span of $z^j$ for $1\le j<N$. If $g(z)=z^u$, then $u$ is prime to $\ell$, so $N\nmid uk$ whenever $N\nmid k$. Since $g$ fixes $E_n$, this span is stable. The constant coefficient of $y-y_0$ is $b-y_0$, and that of $c\,g(y)-y$ is $(c-1)b$ because $c\,g(v)-v$ belongs to the stable span. Apply Lemma 1 to both expressions. [A2 decomposition and defect estimate](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+At any chosen $n\ge1$ and for any nonzero integer $i$, there is such a $g$ with $\chi(g)^i\ne1$. Put $j=\lvert i\rvert$ and use $z_{n+j}$. By Lemma 1 and the degree argument there are $\ell^j$ distinct conjugates over $E_n$, each obtained by an absolute automorphism fixing $E_n$. If $\chi(g)^j=1$ for every such $g$, each conjugate would be obtained from the reduction of a root of $X^j-1$ in $\mathbb Z_\ell$. That polynomial has at most $j$ roots in this domain, while $\ell^j>j$. Choose $g$ giving $\chi(g)^j\ne1$. For $i=j$ this is the desired inequality. For $i=-j$, the inverse of a unit power different from $1$ is also different from $1$. In fact $\lvert\chi(g)^{-j}-1\rvert=\lvert\chi(g)^j-1\rvert$, by multiplication by the unit $-\chi(g)^{-j}$. [A2 degree and character choice](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+#### Lemma 3. Vanishing for the full absolute group
+
+Suppose $i\ne0$ and $\tau_g(x)\chi(g)^i=x$ for all $g\in G$. Then $x=0$ under the closure input.
+
+**Proof.** The equation restricts to ordinary fixedness on $H$. Thus $x\in\overline{E_\infty}$ by the closure input. Given $\varepsilon>0$, choose $y_0\in E_\infty$ with $\lvert x-y_0\rvert<\varepsilon$, and a level $n\ge1$ containing $y_0$. Choose $g$ fixing $E_n$ as above, put $c=\chi(g)^i$ and let $\delta=\lvert c-1\rvert>0$. Now choose $y\in E_\infty$ with
+$$
+\lvert x-y\rvert<\min(\varepsilon,\delta\varepsilon/2).
+$$
+The second precision depends on the actual automorphism. The norm of $c$ is one. Isometry and the twisted equation give
+$$
+\lvert c\,g(y)-y\rvert=\lvert c\,\tau_g(y-x)-(y-x)\rvert
+\le 2\lvert y-x\rvert\le\delta\varepsilon .
+$$
+Also $\lvert y-y_0\rvert\le2\varepsilon$. Lemma 2 gives $\lambda\lvert b-y_0\rvert\le2\varepsilon$ and $\lambda\delta\lvert b\rvert\le\delta\varepsilon$. Divide the latter by $\delta>0$. The triangle inequality through $y_0$ and $b$ gives $\lambda\lvert x\rvert\le(\lambda+3)\varepsilon$. Since this holds for every positive $\varepsilon$, $x=0$. Uniformity in the finite layer ensures the same bound when $y$ must be taken far above $E_n$. [A2 full-group limit](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+#### Theorem. Vanishing over the same finite extension
+
+**[Lean, read]** For every prime $\ell$, every given $C:\mathrm{Core}(\ell)$, every finite intermediate extension $K/\mathbb Q_\ell$ inside $\Omega$, every integer $i\ne0$ and every $x\in F$, under the closure input, the equations $\tau_g(x)\chi(g)^i=x$ for all $g\in G_K$ imply $x=0$. Equivalently $F(i)^{G_K}=0$.
+
+**Proof.** Let $d=[G:G_K]=[K:\mathbb Q_\ell]$, finite and positive, including when $K$ is non-Galois. Put $a(g)=\chi(g)^i$ and $f(g)=\tau_g(x)a(g)$. Because each $a(h)$ lies in $\mathbb Q_\ell$, the action law and multiplicativity of $\chi$ give $f(gh)=a(g)\tau_g(f(h))$. When $h\in G_K$, we have $f(h)=x$, so $f(gh)=f(g)$. Thus $f$ descends to the left cosets $gG_K$.
+
+Take the product $P=\prod_{q\in G/G_K}f(r_q)$ for representatives $r_q$. Left multiplication by $g\in G$ permutes the finite coset set even when $G_K$ is nonnormal. Consequently
+$$
+a(g)^d\tau_g(P)=\prod_q f(gr_q)=P .
+$$
+This is the full-group fixed equation in twist $id$, and $id\ne0$. Lemma 3 makes $P=0$. A factor vanishes in the field $F$. Each $a(r_q)$ is nonzero and each $\tau_{r_q}$ is injective, so $x=0$. A2 uses the multiplicative product here to preserve nonvanishing of every factor if $x\ne0$. [A2 theorem and statement forwarding](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+#### Remarks on the hypotheses and the two calls
+
+**Weight zero.** The class of $1$ is fixed at weight zero in both finite examples. Every element of the embedded $K$ is ordinarily fixed under $G_K$. For the opposite inclusion at weight zero, the separate result $F^{G_K}=K$ uses the closure input for $G_K$ and the algebraic identity $\Omega^{G_K}=K$. The finite-dimensional field $K$ is complete over $\mathbb Q_\ell$, so its isometric image in $F$ is closed. In Lemma 3, setting $i=0$ would give $c=1$ and $\delta=0$, so division by $\delta$ would fail. [Weight-zero declaration](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+**Finite index.** If the intermediate field is $E_\infty$ itself, with fixing subgroup $H$, then $\chi$ is trivial on $H$ and $1\in F(i)^H$ for every integer $i$. The relative degrees above are unbounded, so $E_\infty/\mathbb Q_\ell$ is infinite. Removing finiteness therefore breaks the conclusion with the same core, character and completion. The truncated examples show separately what can survive if the scalar equation is tested modulo a fixed power.
+
+**The two actual arguments.** In §6.4.34 the residue $\bar c_g=\theta(c_g)$ is exactly the image of $\chi_C(g)$ in this $F$. The source uses the equality `hθc` and passes the element $\langle g,h_g\rangle$ for $g\in G_K$ to adapt the forwarded theorem to the subgroup type. At positive order $r$, `eigen_eq` passes the residue satisfying $\tau_g(x)=\bar c_g^{\,r}x$ with exponent $-r$. At positive order $r$, `inv_ker_eq_zero` passes the residue satisfying $\tau_g(x)\bar c_g^{\,r}=x$ with exponent $+r$. This supplies their shared `tate` argument. See [§6.4.31](#bdr-field-production) for fieldhood, [§6.4.32](#fitted-local-period-core) for the fitted core, [§6.4.33](#integral-crystalline-logarithm) for the logarithm, and [§6.4.34](#bdr-fixed-field) for the two inductions and the outer `PD.invdR` assembly. [Exact calls](../sources/SOURCES.md#nonzero-tate-twist-source)
+
+**Classical result and reading scope.** Tate bounds normalized traces and states the classical twisted vanishing under the indicated cyclotomic tower hypotheses. Brinon–Conrad state both invariant-space results in Theorem 2.2.7 and give their Tate–Sen formalism in §14. The archive route here uses the cyclotomic coefficient estimate, the Ax–Sen–Tate closure input and the finite coset product. The production and forwarding bodies have local author-level source reading. The proof of the closure input, independent review, compiled `Main` reachability and Lean kernel replay remain open for this account. [Precise sources](../sources/SOURCES.md#nonzero-tate-twist-source)
 
 ---
 

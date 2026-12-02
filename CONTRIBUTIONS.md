@@ -3026,6 +3026,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad** give the classical precedents for the fixed-field result. **Mathlib contributors** supply the adic Hausdorff and principal-ideal interfaces used in A2. [Literature and pinned library](sources/SOURCES.md#bdr-fixed-field-source)
 - **Hongmin Li with Codex** contributed the local source reading, the conditional textbook argument with both signs of the weight, the two semilinear models and hypothesis tests, and the trace to the existing `PD.invdR` consumer. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#bdr-fixed-field)
 
+### Chapter 6 §6.4.35 Nonzero Tate twists
+
+- **Levent Alpöge with Claude** supply A2's uniform cyclotomic coefficient estimate, full-group vanishing and passage to the finite-index subgroup. **Mathlib contributors** supply the algebraic Galois correspondence, the fixing-subgroup index and the cyclotomic polynomial interfaces. [Pinned declarations](sources/SOURCES.md#nonzero-tate-twist-source)
+- **John Tate, Shankar Sen and James Ax** supply the classical antecedents for the trace and closure arguments. **Olivier Brinon and Brian Conrad** give the modern statements and Tate–Sen formalism. [Original sources](sources/SOURCES.md#nonzero-tate-twist-source)
+- **Hongmin Li with Codex** read the production bodies and wrote the conditional proof, two finite cyclotomic calculations and hypothesis tests, and the connection to the two signed residue arguments. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#nonzero-tate-twist-vanishing)
+
 ### Chapter 11 11.4.9.8 weighted deformation relations
 
 - **Levent Alpöge with Claude.** A2 supplies the fixed framed functor, the weighted relative presentation, and the obstruction and kernel-detection proof. [Declaration ledger](sources/SOURCES.md#chapter-11-weighted-deformation-relations-and-obstructions)
