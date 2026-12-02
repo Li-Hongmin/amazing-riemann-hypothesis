@@ -3189,6 +3189,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **The Stacks Project contributors.** The finite affine equalizer, local detection, and the structure sheaf give the literature comparisons. [Paper] [Versions and printed pages](sources/SOURCES.md#ch18-principal-open-gluing)
 - **This book.** Hongmin Li with OpenAI Codex presents the fraction calculations, the general proof in textbook order, the hypothesis controls, and the comparison on the same arithmetic fiber. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18338-how-compatible-local-fractions-give-one-global-element)
 
+### Chapter 18 §18.3.39 When every tuple of local elements comes from the ring
+
+- **Levent Alpöge with Claude.** A2 supplies the same local-integer specialization of the degree formula and its primitive-root consumers. [Lean, read] [Source record](sources/SOURCES.md#ch18-localization-product-classification)
+- **Mathlib contributors.** David Kurniadi Angdinata is credited on the localization-product file. Johan Commelin is credited on prime-spectrum topology and with Filippo A. E. Nuccio and Andrew Yang on prime-spectrum functoriality. The pinned register identifies their algebraic and topological production bodies and credits the prime-localization file contributors. [Lean, read] [Declarations](sources/SOURCES.md#ch18-localization-product-classification)
+- **The Stacks Project contributors.** The literature comparison uses localization, local detection, quasi-compactness and the Artinian case. [Paper] [Version and printed pages](sources/SOURCES.md#ch18-localization-product-classification)
+- **This book.** Hongmin Li with OpenAI Codex supplies the textbook proof, explicit inverses and counterexamples, and the comparison with the same arithmetic fiber. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18339-when-every-tuple-of-local-elements-comes-from-the-ring)
+
 ### Chapter 19 §19.6.3, the convergent doubling identity
 
 - **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)

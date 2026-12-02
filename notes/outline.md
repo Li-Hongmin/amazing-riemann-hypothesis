@@ -252,6 +252,8 @@ Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and
 
 **Chapter 18 §18.3.38 (P18).** [Lean, read] Prove existence and uniqueness for compatible fractions on an arbitrary principal-open cover. Identify the resulting discrete-spectrum product with the Chapter 17 CRT product on the same arithmetic fiber. [Subsection](../chapters/18-auditing-the-published-layer-case-studies.md#18338-how-compatible-local-fractions-give-one-global-element)
 
+**Chapter 18 §18.3.39 (P18).** [Lean, read] Classify surjectivity of the canonical prime-localization product by a finite discrete Zariski spectrum. Use singleton tuples to exclude strict prime containment and the finite-support ideal to exclude infinite spectra. [Subsection](../chapters/18-auditing-the-published-layer-case-studies.md#18339-when-every-tuple-of-local-elements-comes-from-the-ring)
+
 - **Chapter 12, P14, §12.4.4.** Teach the odd-rank seed’s finite étale holomorphic Lefschetz input using a permutation matrix, then prove the conditional formula by clopen trace gluing and the integral Čech assembly. Follow the actual Hecke specialization to `GeoOne`. [Chapter 12](../chapters/12-galois-representations-and-local-langlands.md#the-holomorphic-lefschetz-input-to-the-odd-rank-seed)
 
 - **P14, Chapter 12.** After the two-leg formula, compute the local weight in dimensions one and two, then prove the chart identity through the cochain lift, exterior trace, Koszul comparison and reduced-fibre trace. [Local Lefschetz weight](../chapters/12-galois-representations-and-local-langlands.md#from-a-finite-étale-chart-to-the-local-lefschetz-weight)
