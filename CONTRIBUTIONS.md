@@ -3057,3 +3057,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Borel and Tits** give the classical rational Bruhat decomposition. **Bernstein and Zelevinsky**, and then **Zelevinsky**, give the parabolic orbit setting and the block-size matrix description of the geometric-lemma pieces. [Sources](sources/SOURCES.md#chapter-7-74326--borel-elimination-and-parabolic-cell-coverage)
 - **Levent Alpöge with Claude** supply the A2 reduced-row induction, Borel witness construction and two-sided sorting call. **Mathlib contributors** supply the triangular matrix algebra, permutation-matrix and double-coset conventions, and sorting. [Declarations](chapters/07-chains-of-theta-lifts.md#borel-elimination-and-parabolic-cell-coverage)
 - **Hongmin Li with AI assistance** wrote the textbook proof, worked the two elimination examples and the convention checks, and followed the actual coverage witness into the existing filtration. [Subsection](chapters/07-chains-of-theta-lifts.md#74326-how-gaussian-elimination-produces-double-coset-representatives)
+
+### Chapter 5 §5.3.1.31 · The local different criterion
+
+- **Mathlib community.** Riccardo Brasca supplies the power-divisibility producer. Andrew Yang supplies the trace-witness proof, the two residue-separability directions and the assembled local criterion. [Declaration credits](sources/SOURCES.md#ch05-local-different)
+- **Levent Alpöge with Claude.** A2 uses the assembled criterion at the same upper prime in its restricted-ramification discriminant argument. [Consumer](sources/SOURCES.md#ch05-local-different)
+- **Andrew V. Sutherland and J. S. Milne.** The cited lecture gives the classical criterion under residue separability, and the cited notes supply the Eisenstein basis background. [Classical references](sources/SOURCES.md#ch05-local-different)
+- **This book.** Hongmin Li with Codex supplies the English proofs, the four DVR computations and the pinned declaration map. [§5.3.1.31](chapters/05-the-square-root-barrier-core-gm.md#53131-how-the-different-detects-ramification-and-residue-separability)
