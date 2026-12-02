@@ -558,7 +558,7 @@ the [global Čech comparison](#from-fixed-point-vanishing-to-a-global-čech-boun
 the [reduced-fibre trace](#from-the-finite-algebra-trace-to-the-reduced-fibre),
 and the [reduced auxiliary projection](#from-a-general-projection-to-a-reduced-origin-fibre)
 that supplies the reduced origin fibre, its [finite projective charts](#why-finite-projective-charts-are-integral-closures), the [jet forms](#forms-with-prescribed-jets-at-finitely-many-points)
-behind its first step, the [Sard step](#the-sard-step-translation-parameters-that-keep-the-jets) behind its second, and the [finiteness of the transversal zeros](#why-the-transversal-zeros-are-finite-nakayama-and-minimal-primes) behind its fifth. On the group side, the [marked fixed-point count reduction](#from-marked-fixed-point-counts-to-root-weights-on-definite-pairs) passes conditionally from eigenvalue-marked fixed points to root weights on definite pairs, and the [regular fixed-line subsection](#why-regular-fixed-line-counts-become-marked-pair-sums) proves its three named inputs. The orbital-support argument uses [finite fixed-polynomial fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes), whose good-place norm uses the [Henselian fixed-unit lifting theorem](#lifting-fixed-units-as-norms-in-henselian-rings). The [finite-algebra idempotent lift](#lifting-idempotents-in-finite-algebras) supplies the projection used in its root construction. The [universal coprime factorization ring](#the-universal-coprime-factorization-ring-and-its-residue-points) constructs the residue-preserving point used in that lift.
+behind its first step, the [Sard step](#the-sard-step-translation-parameters-that-keep-the-jets) behind its second, and the [finiteness of the transversal zeros](#why-the-transversal-zeros-are-finite-nakayama-and-minimal-primes) behind its fifth. On the group side, the [marked fixed-point count reduction](#from-marked-fixed-point-counts-to-root-weights-on-definite-pairs) passes conditionally from eigenvalue-marked fixed points to root weights on definite pairs, and the [regular fixed-line subsection](#why-regular-fixed-line-counts-become-marked-pair-sums) proves its three named inputs. The orbital-support argument uses [finite fixed-polynomial fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes), whose good-place norm uses the [Henselian fixed-unit lifting theorem](#lifting-fixed-units-as-norms-in-henselian-rings). The [finite-algebra idempotent lift](#lifting-idempotents-in-finite-algebras) supplies the projection used in its root construction. The [universal monic factorization ring](#why-the-universal-monic-factorization-ring-is-finite) is finite over its coefficient ring, and its [coprime localization](#the-universal-coprime-factorization-ring-and-its-residue-points) constructs the residue-preserving point used in that lift.
 
 #### The holomorphic Lefschetz input to the odd-rank seed
 
@@ -4366,9 +4366,96 @@ Lines 264–265 pass exactly $R$, $\pi$, its surjectivity, and `he₀` to the ex
 
 **Sources and scope.** Levent Alpöge with Claude supply the A2 proof under the pinned Mathlib input. The Stacks Project, version `ed88ff78` (14 July 2026), gives the classical comparisons in *Algebra*, Proposition 144.4 (p. 388) and Lemma 145.2 (pp. 392–393), and *More on Algebra*, Lemmas 10.2 (p. 27), 11.6 (pp. 30–32) and 11.8 (p. 32). The finite-algebra clause of Lemma 11.6 concerns reduction by the extended ideal from a Henselian pair. The A2 statements above use the displayed arbitrary surjection and record its Jacobson condition for uniqueness. The book supplies the coordinate calculations and deletion examples. This is author-level local R3 source reading. The deeper infrastructure and the independent-review and kernel-replay status are recorded with the pinned declarations. [Stacks, *Algebra*](https://stacks.math.columbia.edu/download/algebra.pdf) · [Stacks, *More on Algebra*](https://stacks.math.columbia.edu/download/more-algebra.pdf) · [Declaration ledger](../sources/SOURCES.md#chapter-12-idempotent-lifting-in-finite-algebras)
 
+#### Why the universal monic factorization ring is finite
+
+**Motivation.** Prescribe the degrees of two ordered monic factors of a polynomial $p$. Their coefficients satisfy the equations obtained by multiplying out and comparing with $p$. Those equations make the factorization ring a finitely generated algebra. To make it a finite module over the coefficient ring, we need a monic equation for each coefficient of each factor. The production proof obtains those equations with integer coefficients and free product coordinates, so one proof supplies equations after every coefficient substitution.
+
+**Example 1. The universal quadratic [Expository].** For $p=X^2+sX+t$ over $D=\mathbb Z[s,t]$, put $(X+u)(X+v)=p$. The equations $u+v=s$ and $uv=t$ yield $v=s-u$ and
+$$
+u^2-su+t=0,\qquad v^2-sv+t=0.
+$$
+Elimination gives $D[u,v]/(u+v-s,uv-t)\simeq D[u]/(u^2-su+t)$, with inverse induced by the two coefficient classes $u$ and $s-u$. Monic division gives the module basis $1,u$: each polynomial reduces to degree less than two, and a nonzero multiple of a monic quadratic has degree at least two. For the three primes $(5,s,t+1)$, $(5,s,t)$ and $(5,s,t-2)$ of $D$, the residue field is $\mathbb F_5$ and the fiber rings are, respectively,
+$$
+\mathbb F_5[u]/((u-1)(u+1))\simeq\mathbb F_5\times\mathbb F_5,\qquad
+\mathbb F_5[u]/(u^2),\qquad
+\mathbb F_5[u]/(u^2+2)\simeq\mathbb F_{25}.
+$$
+The first two linear ideals in the split fiber are comaximal since $2$ is a unit. Its points give the two orders of $X+1$ and $X-1$. In the middle fiber the only residue-field pair is $(X,X)$, and the class of $u$ is a nonzero square-zero element. In the last fiber $-2=3$ is absent from the square set $\{0,1,4\}$, so there is one point with quadratic residue field and no $\mathbb F_5$-valued factorization.
+
+**Example 2. A quadratic over a nonreduced base [Expository].** Take $R=\mathbb F_5[\epsilon]/(\epsilon^2)$ and $p=X^2+\epsilon$. The equations give $v=-u$ and $u^2+\epsilon=v^2+\epsilon=0$. Thus the ring is $A=R[u]/(u^2+\epsilon)$, free over $R$ on $1,u$ by monic division. As an $\mathbb F_5$-algebra,
+$$
+A\simeq\mathbb F_5[u]/(u^4),\qquad \epsilon\longmapsto -u^2.
+$$
+Indeed $u^4=\epsilon^2=0$ in $A$, and the substitution $\epsilon=-u^2$ gives the reverse map, with both composites fixing the indicated generators. The only prime of $R$ is $(\epsilon)$ and the fiber is $A/\epsilon A=\mathbb F_5[u]/(u^2)$. The unique residue-field pair is $(X,X)$. A factorization over $R$ itself would have $u=a+b\epsilon$, with $a,b\in\mathbb F_5$. Comparing constants in $u^2=-\epsilon$ gives $a=0$, and then $u^2=0$, which contradicts $\epsilon\ne 0$. The finite representing algebra can therefore have a residue point even when the corresponding factorization over the base ring is impossible.
+
+**Definitions.** Rings and maps are commutative and unital. A polynomial of prescribed monic degree $d$ has coefficient $1$ at $X^d$ and zero coefficients above $d$. This is Mathlib's <code>MonicDegreeEq</code> convention and includes the zero ring. An element $z$ is integral over a ring map $f:D\to B$ if some monic $H\in D[T]$ satisfies $H^f(z)=0$, where the superscript means applying $f$ to the coefficients. A map is integral if this holds for each element of $B$, of finite type if $B$ has finitely many algebra generators over $D$, and finite if $B$ has finitely many module generators over $D$.
+
+**Theorem [Lean, read].** Let $R$ be any commutative ring. Fix nonnegative integers $n,m,k$ with $n=m+k$ and a polynomial $p\in R[X]$ of prescribed monic degree $n$. Set
+$$
+\begin{aligned}
+D_R &= R[t_0,\ldots,t_{n-1}],\\
+B_R &= R[a_0,\ldots,a_{m-1}]\otimes_R R[b_0,\ldots,b_{k-1}],\\
+P_R &= X^n+\sum_{d<n}t_d X^d,\\
+U_R &= X^m+\sum_{i<m}(a_i\otimes 1)X^i,\qquad
+V_R = X^k+\sum_{j<k}(1\otimes b_j)X^j.
+\end{aligned}
+$$
+Write $\alpha_i=a_i\otimes 1$, $\beta_j=1\otimes b_j$ and define $f_R:D_R\to B_R$ by $t_d\mapsto [X^d](U_R V_R)$. Then $f_R$ is finite. With $e_p:D_R\to R$ given by $t_d\mapsto [X^d]p$, the algebra $A_p=R\otimes_{D_R} B_R$ is a finite $R$-module. Its images of $U_R,V_R$ are universal for the ordered monic factorizations of the image of $p$ into degrees $m,k$ over $R$-algebras. For any $R$-algebra $S$, $S\otimes_R A_p$ is the same construction for the image of $p$ in $S[X]$. In particular, at a prime $\mathfrak p$ of $R$ the fiber uses exactly the polynomial in $\kappa(\mathfrak p)[X]$ obtained by reducing $p$. Empty blocks give the degree-zero factor $1$.
+
+**Lemma. Finite sets of integral elements [Lean, read].** If $x_1,\ldots,x_r$ in a $D$-algebra satisfy monic equations of positive degrees $d_1,\ldots,d_r$, then $D[x_1,\ldots,x_r]$ is spanned over $D$ by
+$$
+x_1^{e_1}\cdots x_r^{e_r}\qquad (0\le e_i<d_i).
+$$
+In any commutative $D$-algebra, the integral elements contain the image of $D$ and are closed under sums, differences and products. An integral algebra of finite type is finite.
+
+**Proof.** For each $i$ the monic equation replaces $x_i^{d_i}$ by a $D$-linear combination of lower powers. In a mixed monomial with $e_i\ge d_i$, use that equation after extracting $x_i^{d_i}$. Each resulting term has strictly smaller total exponent. Induction expresses each monomial as a combination of the displayed finite set, which spans the entire generated algebra. For an empty list the generating set consists of $1$. If a monic equation of degree zero occurs, it forces the target ring to be zero, where one can use the equation $T=0$.
+
+To prove closure, take two integral elements $x,y$ and apply the spanning argument to the algebra they generate. Every element $z$ of that algebra is integral by the finite-module determinant argument. Choose module generators $v_1,\ldots,v_h$ for this algebra and write $zv_i=\sum_j c_{ij}v_j$ with $c_{ij}\in D$. The adjugate of $zI-C$ shows that $\det(zI-C)v_i=0$ for each $i$. Since $1$ is in their span, $\det(zI-C)=0$ in the algebra, an evaluation of the monic polynomial $\det(TI-C)\in D[T]$. In particular $x+y$, $x-y$ and $xy$ are integral. Every image of $c\in D$ satisfies $T-c$. Finally choose a finite list of algebra generators for an integral algebra of finite type and apply the first assertion to that list. [Finite generation and determinant argument](../sources/SOURCES.md#chapter-12-finiteness-of-the-universal-monic-factorization-ring)
+
+**Lemma. Coefficients of a monic divisor [Lean, read].** Let $D\to B$ be a commutative ring map. If $P\in D[X]$ and $Q\in B[X]$ are monic and $Q$ divides the image of $P$ in $B[X]$, then every coefficient of $Q$ is integral over $D$.
+
+**Proof.** For nonzero $B$, embed it into a finite free $B$-algebra in which $Q$ splits. To see the construction, for a positive-degree monic polynomial $H$ over the current ring adjoin a root by forming the quotient by $H$ in one variable. Monic division makes this quotient free on $1$ and the other powers below $\deg H$, hence the scalar map is injective. Divide $H$ by the linear factor from the adjoined root to obtain a monic polynomial of degree one less and repeat, ending with $1$. The successive free bases multiply to give a free basis over $B$, and each step preserves the preceding linear factors. If $B$ is zero the claimed integrality is immediate. In the splitting algebra each root of $Q$ annihilates the image of $P$, because the divisibility equation survives coefficient mapping. The same monic $P$ witnesses integrality of each root over $D$. The coefficients of the product of the linear factors are sums of products of the roots and $-1$, and hence integral. For any coefficient of $Q$, the equation found for its image already vanishes at the original coefficient by injectivity of $B$ into the splitting algebra. This argument uses the splitting step and equation reflection also used in [monic fraction-field factor descent](#why-monic-fraction-field-factors-descend-to-the-coefficient-ring). Here it returns an integral equation, while descent in that subsection also uses integrally closedness to recover a base-ring coefficient. [Pinned coefficient supplier and splitting algebra](../sources/SOURCES.md#chapter-12-finiteness-of-the-universal-monic-factorization-ring)
+
+**Proof of the theorem.** First use $R=\mathbb Z$. The target $B_{\mathbb Z}$ is the polynomial ring in the disjoint union of the two blocks, by identifying the polynomial variables with $\alpha_i,\beta_j$. It is an integral domain, as established explicitly at the start of <code>finite_universalFactorizationMap</code>. The coefficients of the universal product are polynomials with integer coefficients in the two blocks. Working over $\mathbb Z$ therefore gives one set of equations to transport to every $R$. The domain model permits the classical fraction-field argument. The pinned proof calls the divisor lemma above, whose statement already allows arbitrary commutative $D$ and $B$. The explicit domain check belongs to the production route, and the resulting theorem applies to every coefficient ring $R$.
+
+By the definition of $f_{\mathbb Z}$, the image of $P_{\mathbb Z}$ is $U_{\mathbb Z}V_{\mathbb Z}$. Apply the divisor lemma first with $Q=U_{\mathbb Z}$ and quotient $V_{\mathbb Z}$, then with $Q=V_{\mathbb Z}$ and quotient $U_{\mathbb Z}$ using commutativity. The coefficients below the leading terms are exactly $\alpha_i,\beta_j$. Obtain monic equations $H_i,K_j\in D_{\mathbb Z}[T]$ satisfying
+$$
+H_i^{f_{\mathbb Z}}(\alpha_i)=0,\qquad K_j^{f_{\mathbb Z}}(\beta_j)=0.
+$$
+The source calls these two families of integrality assertions <code>H₁</code> and <code>H₂</code> after transport to $R$.
+
+Let $\gamma:D_{\mathbb Z}\to D_R$ map coefficients along $\mathbb Z\to R$ and keep the $t_d$. The map $F:B_{\mathbb Z}\to B_R$ is the single map induced by the two coefficient maps on the factor polynomial rings, followed by their left and right inclusions. It sends $\alpha_i,\beta_j$ to their namesakes over $R$. The two composites from $D_{\mathbb Z}$ agree:
+$$
+f_R\circ\gamma=F\circ f_{\mathbb Z}.
+$$
+They agree on integer constants, and on $t_d$ both read the coefficient of $X^d$ in $U_R V_R$. Consequently, applying $F$ to a relation $H_i^{f_{\mathbb Z}}(\alpha_i)=0$ gives
+$$
+0= F\bigl(H_i^{f_{\mathbb Z}}(\alpha_i)\bigr)
+  = (H_i^\gamma)^{f_R}(\alpha_i).
+$$
+The equality follows term by term in the evaluated polynomial. The same computation with $K_j$ gives $(K_j^\gamma)^{f_R}(\beta_j)=0$. The mapped equations retain leading coefficient $1$, so the coefficient variables over $R$ are integral. This transport of equations uses no injectivity of $F$ or $\gamma$. For zero $R$ the conclusion also follows directly since $B_R=0$.
+
+Here is how integrality reaches an arbitrary element of the tensor product. In the left polynomial block constants map to images of constants of $D_R$, sums stay integral, and adjoining a variable to a monomial multiplies its image by an integral $\alpha_i$. The right block uses the same induction with $\beta_j$, and its constants agree with the left constants by tensor balancing over $R$. Every pure tensor is $(x\otimes 1)(1\otimes y)$ and hence is integral by multiplication. Every tensor is a finite sum of pure tensors, so addition gives integrality of $f_R$. This accounts separately for the two polynomial inductions and the tensor induction in the Lean body.
+
+The variables $\alpha_i,\beta_j$ generate $B_R$ as a $D_R$-algebra since it already receives every constant of $R$ from $D_R$. In Lean the coefficient presentation supplies finite presentation and therefore finite type. The finite-generation lemma gives an explicit module generating set: take all mixed monomials in those variables with exponents below the degrees of the respective transported monic equations. This proves the claim for $f_R$.
+
+Now keep the same $p$ and $n=m+k$, and base change along $e_p$. If $w_\lambda$ run through the preceding finite generating set and $b=\sum_\lambda f_R(d_\lambda)w_\lambda$, then
+$$
+r\otimes b=\sum_\lambda r\,e_p(d_\lambda)(1\otimes w_\lambda).
+$$
+Since pure tensors additively generate, the finitely many $1\otimes w_\lambda$ span $A_p$ over $R$. This is the base-change instance invoked by <code>Module.Finite R</code> for the actual <code>Polynomial.UniversalFactorizationRing</code>. It imposes exactly the relations $[X^d]p=[X^d](U_R V_R)$ for $d<n$, by tensor balancing. In fact for an $R$-algebra $S$, evaluating the two variable blocks gives the map from $B_R$ determined by any proposed ordered pair. It agrees with the scalar map from $R$ on $D_R$ precisely when the product has the coefficients of $p$ below degree $n$. The other coefficients agree by the prescribed degrees and $n=m+k$. The tensor product gives a unique map out of $A_p$. Conversely any map out of $A_p$ reads off this pair, and the two operations are inverse on the coefficient variables and on scalars. Tensoring over $R$ with $S$ gives $S\otimes_{D_R} B_R$, which imposes the same coefficient relations after the map $R\to S$. These relations present the factorization algebra for $p_S$ by the same argument. [The finite map, its specialization and the ordered factor maps](../sources/SOURCES.md#chapter-12-finiteness-of-the-universal-monic-factorization-ring)
+
+**Hypothesis checks [Expository].** If the input polynomial is allowed to be nonmonic, keep one divisor monic and allow its cofactor to carry the prescribed leading coefficient. For $2X^2+X=(X+u)(2X+v)$ over $\mathbb Z$, the equations are $v+2u=1$ and $uv=0$. The coefficient ring is $\mathbb Z[u]/(u(1-2u))$, which maps onto $\mathbb Z[1/2]$ by $u\mapsto 1/2$. The element $1/2$ is not integral over $\mathbb Z$: a monic equation of degree $d$ would, after multiplying by $2^d$, give $1$ plus an even integer equal to zero. Hence this coefficient ring is not finite over $\mathbb Z$, by the determinant argument and passage to its quotient. If both factors are required to remain monic, their product has leading coefficient $1$ in the target. Over $\mathbb Z[1/2]$ the same example gives a monic divisor $X+1/2$ of the nonmonic input and directly tests the omitted monicity of $P$ in the divisor lemma.
+
+For a field $K$, the $K$-algebra $K[x_1,x_2,\ldots]/(x_ix_j\mid i,j\ge 1)$ is integral: every element is $c+w$ with $w^2=0$, and satisfies $(T-c)^2$. Its $K$-basis is $1,x_1,x_2,\ldots$, by comparing constant and linear terms in the polynomial ring, so it is infinite as a module. Every finite list of algebra generators would lie in the span of $1$ and finitely many $x_i$, a subalgebra. This exhibits the role of finite type in the generation lemma.
+
+**The coprime localization and the actual consumer [Lean, read].** For the same $A_p$, the [coprime factorization subsection](#the-universal-coprime-factorization-ring-and-its-residue-points) inverts its coefficient Jacobian $\Delta$, a signed resultant of the same two factors, and proves étaleness and the prescribed same-residue-field point statement. Finiteness above concerns $A_p$. Even this specific localization can lose finiteness over $R$. For $p=X^2+2X$ over $\mathbb Z$, the ordinary ring is $\mathbb Z[u]/(u(u-2))$. The signed resultant is $\pm(2-2u)$, whose square is $4$ because $u^2=2u$. Inverting it is equivalent to inverting $2$. The localized ring surjects by $u=0$ onto $\mathbb Z[1/2]$, which cannot be finite over $\mathbb Z$ by the preceding argument.
+
+In the fixed code, <code>Module.Finite</code> consumes the finite map at the very tensor product defining $A_p$. In the separate residue-point application, <code>Etale/QuasiFinite.lean</code> uses $p=X\operatorname{minpoly}_R(s)$ for its chosen integral separator $s$ and the ordered residue pair $(X^{r+1},b)$ with $b(0)\ne0$. It uses the lifted pair $a',b'$ of this same $p$ over $A_p[1/\Delta]$, whose reductions at the specified point give $(X^{r+1},b)$. From $ca'+db'=1$ it builds the projector by evaluating $ca'$ at $1\otimes s$. A2 uses the inverse composite of the two residue-field identifications to obtain a Henselian lift $\sigma:R'\to R$, where $R'$ is the further localized étale base from fiber isolation. It sends the same projector to the original finite algebra by $a\otimes t\mapsto\sigma(a)t$. This downstream argument uses the étale wrapper and the earlier fiber-isolation proof. The direct finite-module consumer is the instance on $A_p$. [Fixed declarations and reading scope](../sources/SOURCES.md#chapter-12-finiteness-of-the-universal-monic-factorization-ring)
+
 #### The universal coprime factorization ring and its residue points
 
-**Motivation.** A monic polynomial over a ring $R$ may have two specified coprime monic factors after passage to the residue field at a prime $P$. To use the decomposition in a polynomial quotient over the base, we need actual polynomials whose product is the image of the original polynomial. We also need a point at which these particular factors give back the specified pair. In [idempotent lifting](#lifting-idempotents-in-finite-algebras), this point keeps the base residue field fixed while the factors give a Bézout projector. That projection is used in the simple-root construction behind [Henselian norms of fixed units](#lifting-fixed-units-as-norms-in-henselian-rings). [Pinned declarations](../sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)
+**Motivation.** A monic polynomial over a ring $R$ may have two specified coprime monic factors after passage to the residue field at a prime $P$. The preceding [finiteness theorem](#why-the-universal-monic-factorization-ring-is-finite) concerns the ring of all ordered monic factorizations. To use the decomposition in a polynomial quotient over the base, we need actual polynomials whose product is the image of the original polynomial. We also need a point at which these particular factors give back the specified pair. In [idempotent lifting](#lifting-idempotents-in-finite-algebras), this point keeps the base residue field fixed while the factors give a Bézout projector. That projection is used in the simple-root construction behind [Henselian norms of fixed units](#lifting-fixed-units-as-norms-in-henselian-rings). [Pinned declarations](../sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)
 
 **Example 1. Degrees one and two over the 5-adic integers [Expository].** Take $R=\mathbb Z_5$, $P=(5)$ and $f=X^3+13X^2+50X+48$. Its reduction is $(X+1)(X^2+2X+3)$ in $\mathbb F_5[X]$. Put $F=X+a$ and $G=X^2+bX+c$. The three coefficient equations are
 $$
@@ -4378,12 +4465,12 @@ To see the correction from the specified point, insert $a=1+5u$, $b=2+5v$ and $c
 $$
 G-(X+1)F=2,\qquad \tfrac12G-\tfrac12(X+1)F=1
 $$
-over $\mathbb Z_5$. With relation order $48-ac,\ 50-c-ab,\ 13-a-b$ and column order $a,b,c$, the Jacobian matrix and determinant are
+over $\mathbb Z_5$. With relation order $48-ac,\ 50-c-ab,\ 13-a-b$ and ascending-power column order $a,c,b$, the Jacobian matrix and determinant are
 $$
 \begin{pmatrix}
--c&0&-a\\
--b&-a&-1\\
--1&-1&0
+-c&-a&0\\
+-b&-1&-a\\
+-1&0&-1
 \end{pmatrix},
 \qquad \Delta=ab-a^2-c=-G(-a).
 $$
