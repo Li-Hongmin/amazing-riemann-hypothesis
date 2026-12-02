@@ -3146,6 +3146,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Michael Harris, Stephen S. Kudla and W. Jay Sweet.** The unramified factor in (6.16), used for the termwise comparison. [JAMS 9 (1996)](https://doi.org/10.1090/S0894-0347-96-00198-1)
 - **Hongmin Li with Codex.** The English conditional theorem and proof, the rank-two and rank-three calculations, the convergence and shift comparisons, and the production and consumer map. [§19.6.5](chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor)
 
+### Chapter 19 §19.6.8, compatible bases over a PID
+
+- **Anne Baanen and Mathlib contributors.** Pinned maximal-image argument, two-kernel step and basis constructions. [Mathlib PID source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FreeModule/PID.lean#L75-L302)
+- **Levent Alpöge with Claude.** A2 uses the square compatible-basis theorem to factor the same integral matrix through its image. [Source ledger](sources/SOURCES.md#chapter-19-compatible-bases-over-a-pid)
+- **Hongmin Li with Codex.** English textbook proof with explicit rank descent, two hand calculations, the principality counterexample and the connection to the already published Cartan factorization. Author-level local R3. [§19.6.8](chapters/19-published-layer-case-studies-ii.md#1968-why-a-submodule-and-its-ambient-module-have-compatible-bases)
+
 ### Chapter 19 §19.6.7, opposite Cartan exponents at inert places
 
 - **Levent Alpöge with Claude.** The fixed A2 general linear Cartan, dual-label and tail comparison bodies, the public forwarder and the local Cartan adapter. [Declarations](sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
