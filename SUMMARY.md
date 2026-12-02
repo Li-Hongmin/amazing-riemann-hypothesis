@@ -30,6 +30,7 @@
 
 <!-- Chapter 5 includes §5.3.1.30, How codifferents multiply in a tower (#53130-how-codifferents-multiply-in-a-tower). -->
 <!-- Chapter 5 includes §5.3.1.31, How the different detects ramification and residue separability (#53131-how-the-different-detects-ramification-and-residue-separability). -->
+<!-- Chapter 5 includes §5.3.1.32, Why the multiplication determinant is a product of embedding values (#53132-why-the-multiplication-determinant-is-a-product-of-embedding-values). -->
 - [6. Stepanov's method and multiplicity over the integers](chapters/06-stepanovs-method-and-multiplicity.md)
   - [Local period comparison, crystalline matrices, norms, fixed field, Tate twists and Ax approximation (§§6.4.24–36)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.25.1 (#determinant-norm-units) and §6.4.25.2 (#norm-selection-equivariance). -->

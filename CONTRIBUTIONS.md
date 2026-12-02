@@ -3132,3 +3132,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib contributors** supply the coset equivalences, finite normal cores and indices, totalized sum, and compact open-subgroup quotient facts used in the averaging code. [Pinned library sources](sources/SOURCES.md#ch07-compact-average)
 - **I. N. Bernstein and A. V. Zelevinsky** supply the algebraic representation convention and the classical localization and single-orbit integral in the cited 1977 paper. [Original publication](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0/)
 - **Hongmin Li with Codex** explain the finite averaging theorem and its two kernel uses, and give the worked matrix examples and failures upon dropping hypotheses. [Subsection](chapters/07-chains-of-theta-lifts.md#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space)
+
+### Chapter 5 §5.3.1.32 · Multiplication determinants and embedding products
+
+- Anne Baanen is credited in Mathlib's Norm/Defs and Norm/Basic. Junyan Xu is credited in Norm/Transitivity, which uses Silvester's block determinant identity. The embedding count consumes Mathlib's primitive-element supply, whose file credits Thomas Browning and Patrick Lutz. Riccardo Brasca is credited in Discriminant. [Source and declaration record](sources/SOURCES.md#ch05-embedding-norm)
+- Levent Alpöge with Claude supplied A2's splitting-target comparison, the fixed-unit norm comparison and the integral discriminant consumer. [A2](sources/SOURCES.md#a2) · [Source and declaration record](sources/SOURCES.md#ch05-embedding-norm)
+- Hongmin Li with OpenAI Codex supplied the English proof, the separation of root and embedding multiplicities, the cubic and finite-field calculations, and the deletion examples. [Subsection](chapters/05-the-square-root-barrier-core-gm.md#53132-why-the-multiplication-determinant-is-a-product-of-embedding-values)
