@@ -24,6 +24,8 @@ The answer differs sharply between the two groups. The two Galois propositions a
 mentioned by any proof term in the pinned archive. The four automorphic ones are produced in the
 literature layer and handed to the main assembly, but in one case the proposition handed over is
 a weakened variant of the one whose name appears in the published-theorem files.
+Within the Rallis case study, [§19.6.3](#1963-unfolding-the-doubling-basic-identity) proves the convergent doubling identity from the section and cusp-form inputs.
+
 
 ## 19.0 How the main path reaches the literature layer
 
@@ -3884,6 +3886,378 @@ $V$ when returning to Petersson measure. Li's §2.4, p. 6, also shows
 the character twist in the doubled Weil tensor product. These are
 [Paper] comparisons under their stated conventions.
 [Weil1965](https://doi.org/10.1007/BF02391774) · [Li2024](https://arxiv.org/pdf/2402.12159v2) · [GanQiuTakeda2014](https://arxiv.org/pdf/1207.4709v3)
+
+### 19.6.3 Unfolding the doubling basic identity
+
+**Motivation.** The seesaw calculation produces an Eisenstein period over two copies of the
+source quotient. The Rallis formula uses one integral over the source adelic group. In the
+convergent half-plane, a positive spherical Eisenstein series controls the sum of the absolute
+values of the period's terms. This bound permits splitting the sum by orbits and unfolding
+each orbit. Cuspidality then gives a zero integral on each orbit outside the open one.
+This is the identity used in [§19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range).
+
+**Example 1 (finite open and closed orbits).** Let $\Gamma=S_3$,
+$J=\{1,(12)\}$ and $G=\Gamma\times\mathbb Z/2\mathbb Z$. Embed $\Gamma$
+in the first factor and give $G$ counting Haar measure. A fundamental domain is
+$F=\{(1,0),(1,1)\}$ and the quotient has mass $2$. Take a finite set of
+coset labels with two orbits under the right action of $\Gamma\times\Gamma$. The open
+labels are $d\in\Gamma$ with action $d\cdot(a,b)=b^{-1}da$. The closed
+labels are the three cosets $Jd$ with $(Jd)\cdot(a,b)=Jda$. The open
+stabilizer at $1$ is the diagonal and its intersection with the first copy of $\Gamma$
+is trivial. The closed stabilizer at $J$ is $J\times\Gamma$ and its intersection with the
+first copy is $J$. Representatives $1,(13),(23)$ give the three closed labels, since the
+pairs of elements in their cosets are disjoint and exhaust $S_3$.
+
+Use the trivial character, $f_1(0)=1,\ f_1(1)=-1$, and
+$f_2(0)=2,\ f_2(1)=1$, viewed as functions on the quotient. For the quotient
+coordinates $t_1,t_2$, assign open weight $2$ when $t_1=t_2$ and $0$ otherwise, for each of
+the six labels, and closed weight $1$ for each of the three labels. The open period is
+$12(1\cdot 2+(-1)\cdot 1)=12$. After unfolding it is the sum over $g\in G$ of
+$k(g)\sum_{x\in F}\overline{f_1(xg)}f_2(x)$, with $k(g)=2$ when the second
+coordinate of $g$ is zero and zero otherwise. The six contributing $g$ each give
+$2(2-1)=2$.
+
+For a closed representative, a fundamental domain for $J$ acting on $G$ has
+three first coordinates and both second coordinates. The subgroup
+$N=J\times\mathbb Z/2\mathbb Z$ is normalized by $J$ and has $N\cap\Gamma=J$.
+On the quotient of $N$ by $N\cap\Gamma$, the $f_1$ sum at any translate is $1-1=0$.
+For each fixed $t_2$, the unfolded closed integral is $3f_2(t_2)(1-1)=0$.
+Replace only $f_1$ by $f_1+1=(2,0)$. Then the closed part is
+$3(2+0)(2+1)=18$, the open part is $12(2\cdot2)=48$, and the period
+is $66$. The finite sums still converge. Dropping the zero constant term leaves
+a nonzero closed contribution. [Expository]
+
+**Definitions.** Fix the archive datum $D:D7$ with CM extension $E/F_0$ and a Hermitian
+space $V$ of rank $n$. Let $G=U(V)(\mathbb A_{F_0})$, $\Gamma=U(V)(F_0)$,
+$G^\square=U(V\oplus(-V))(\mathbb A_{F_0})$, and $\Gamma^\square$ its rational
+points. Let $P$ stabilize the diagonal Lagrangian $L_0$ in the doubled space and
+let $P_0=P\cap\Gamma^\square$. Write $X$ for the countable set of cosets
+$P_0\gamma$ with $\gamma\in\Gamma^\square$, $\iota(g_1,g_2)$ for the block embedding,
+and $[G]$ for the left quotient of $G$ by $\Gamma$. If $m$ is Haar measure on $G$, use
+the quotient measure $\bar m$ obtained by restricting $m$ to a measurable fundamental
+domain $\mathcal F$ and mapping it to $[G]$. This is `autMeasure V m`, and
+its total mass is $m(\mathcal F)$. Rational translates use counting measure on $\Gamma$.
+
+Write $\epsilon(g)=\mu(\det g)$ for the circle-valued character induced by a
+continuous Hecke character $\mu$ of the archive's adelic unit group. In
+particular $\epsilon(\gamma)=1$ for $\gamma\in\Gamma$. For a majorant
+frame $M$ (`a` in Lean), let $K=\widehat K(V,M)$ and write $h$ for the
+positive inducing height `hgt V M`. A section $\Phi\in\mathrm{degPS}(V,M,\mu,s)$
+is continuous and $K$-finite and transforms by
+$$
+\Phi(py)=\mu(a_P(p))\,|a_P(p)|_{\mathbb A_E}^{s+n/2}\Phi(y)
+\qquad(p\in P).
+$$
+Here $a_P(p)$ is the determinant of the action on $L_0$, and the absolute value
+is the normalized idelic absolute value. The transformation is trivial on $P_0$
+by the Hecke and product formulas. On $\iota(x,x)$ the action on $L_0$ is $x$.
+The determinant times its CM conjugate is $1$. Their absolute values agree,
+so each has idelic absolute value $1$. Thus $\Phi(\iota(x,x)y)=\epsilon(x)\Phi(y)$.
+Use $E_\Phi(y)=\sum_{q\in X}\Phi(\gamma_qy)$ for the Eisenstein series,
+where $\gamma_q$ represents $q$. Its summands are independent of these representatives.
+
+For a function $E$ on $G^\square$, put
+$$
+B_E(g_1,g_2)=E(\iota(g_1,g_2))\overline{f_1(g_1)}f_2(g_2)\epsilon(g_2)^{-1}.
+$$
+Write $C_m(g)=\langle R(g)f_1,f_2\rangle_{\bar m}$ for `petCoef`, with
+$R(g)f_1(x)=f_1(xg)$ and the pairing linear in the first slot.
+$$
+C_m(g)=\int_{[G]}f_1(xg)\overline{f_2(x)}\,d\bar m(x).
+$$
+The matrix heights $H_G,H_\square$ control growth and decay. Write
+$Q(x)=\inf_{\gamma\in\Gamma}H_G(\gamma x)$ for the quotient height.
+`RapidDec` includes rational left invariance, continuity and decay
+at all powers of $Q$. The archive supplies $Q^N|f|\in L^1(\bar m)$ for
+such functions for every natural $N$. In particular, $f_1$ is bounded and $f_2$ is
+integrable on the quotient, so $C_m(g)$ converges absolutely for every $g$. The `IsCuspFun` condition says
+that the integral of $f(ux)$ on the rational quotient of each adelic
+unipotent radical of a nonzero rational isotropic flag is zero for
+every $x$, with quotient measure induced by Haar measure on the radical.
+[Lean, read]
+
+**Theorem 19.6.3 (convergent basic identity and its flat-section form).**
+Take $D,V,M,\mu,m$ as above with $M$ an `IsMaj` frame. Suppose
+$\sigma=\Re s>n/2$, $\Phi\in\mathrm{degPS}(V,M,\mu,s)$, and the spherical
+Eisenstein series for the real parameter $\sigma$ has moderate growth
+for $H_\square$. Let $f_1,f_2$ satisfy `RapidDec`, and let $f_1$ satisfy
+`IsCuspFun`. Then $B_{E_\Phi}$ is invariant under rational left translations
+in both variables. Both sides of the identity below are absolutely integrable.
+$$
+\int_{[G]\times[G]}B_{E_\Phi}(g_1,g_2)\,d\bar m(g_1)d\bar m(g_2)
+=
+\int_G \Phi(\iota(g,1))\overline{C_m(g)}\,dm(g).
+$$
+The left side also has an integrable absolute sum of section terms on
+$\mathcal F\times\mathcal F$.
+
+For the flat-section form, assume the named propositions
+`Published.SiegelEisensteinContinuation` and `Published.CuspRapidDecay`.
+Take $n>0$, assume `HasIwasawa` for $P,K$ on $G^\square$, and take
+$\varphi\in\mathrm{degPS}(V,M,\mu,s_1)$ at any complex **base point** $s_1$.
+Let $\theta$ satisfy `IsInfFam`, let $A$ be the archive's `CptF V` frame,
+and let both $f_j$ belong to $\mathrm{Cusp.A0}(\theta,V,A)$. For every
+**evaluation point** $s$ with $\Re s>n/2$, the same conclusion holds
+for $\Phi=\mathrm{flat}(V,M,\varphi,s_1,s)$. The invariance, integrability
+on both sides, and equality are the clauses of `Eis.BasicIdentity`.
+[Lean, read]
+
+**Proof.** We first use the section at its evaluation parameter.
+
+1. **Absolute convergence.** The general producer obtains $G^\square=PK$
+   from the doubled adelic Iwasawa theorem for the self-dual frame lattice
+   and the majorant. For $y=pk$ we have $h(y)=|a_P(p)|_{\mathbb A_E}$.
+   The maximum of $|\Phi|$ on compact $K$ gives $C\ge0$ with
+   $|\Phi(y)|\le C h(y)^{\sigma+n/2}$. Put $S_\sigma=E_{\mathrm{sph}_\sigma}$
+   for the spherical section $\mathrm{sph}_\sigma(y)=h(y)^{\sigma+n/2}$.
+   The spherical convergence supply gives a convergent sum at every $y$ when
+   $\sigma>n/2$, and the spherical family result gives continuity there.
+   Positivity of the spherical terms gives
+   $$
+   \sum_{q\in X}|\Phi(\gamma_q y)|
+   \le C\sum_{q\in X}h(\gamma_qy)^{\sigma+n/2}=C S_\sigma(y).
+   $$
+   The right side and $E_\Phi$ are invariant under rational left
+   translation on $G^\square$, by permutation of the cosets. The growth
+   hypothesis bounds $S_\sigma$ by $B H_\square^N$ with $B\ge0$. Choose rational
+   translates $g'_j$ with $H_G(g'_j)\le 2Q(g_j)$ and use
+   $H_\square(\iota(g'_1,g'_2))\le H_G(g'_1)H_G(g'_2)$. After multiplying
+   by $|f_1(g_1)f_2(g_2)|$, the resulting bound is
+   $$
+   CB\,4^N\bigl(Q(g_1)^N|f_1(g_1)|\bigr)\bigl(Q(g_2)^N|f_2(g_2)|\bigr).
+   $$
+   Its integral on the quotient product is finite by the weighted $L^1$
+   supplies. The inverse character has modulus one and conjugation
+   preserves modulus. With $T_q=B_{\Phi(\gamma_q\,\cdot)}$, Tonelli on
+   measurable absolute values now gives
+   $$
+   \sum_{q\in X}\int_{\mathcal F\times\mathcal F}|T_q|\,d(m\times m)
+   =\int_{\mathcal F\times\mathcal F}\sum_{q\in X}|T_q|\,d(m\times m)<\infty.
+   $$
+   This budget controls all subseries and all sums of integrated terms.
+   Countable sums are measurable as limits of finite sums. For almost
+   every second variable in $\mathcal F$, Fubini gives a finite
+   first-variable integral of the absolute sum. The complex integrals
+   and countable sums can therefore be interchanged and regrouped.
+   Rational invariance of $E_\Phi$, the two forms, and $\epsilon$ under
+   rational translation gives descent of the full period.
+
+2. **The open labels and descent of the split sum.** The right
+   $\Gamma\times\Gamma$ orbit of the identity coset consists of
+   $P_0\iota(\delta,1)$ for $\delta\in\Gamma$. Indeed,
+   $\iota(a,b)=\iota(b,b)\iota(b^{-1}a,1)$, and $\iota(b,b)\in P_0$.
+   If two labels coincide, $\iota(\delta'\delta^{-1},1)$ stabilizes
+   $L_0$, so $\delta'=\delta$. The test
+   $\gamma_q\iota(\delta,1)^{-1}\in P$ is equivalent to equality
+   of these rational left cosets, since the product is rational.
+   Thus the open subseries is
+   $E_o(y)=\sum_{\delta\in\Gamma}\Phi(\iota(\delta,1)y)$,
+   and the complementary subseries $E_c$ runs over all other labels.
+   A rational change $(a,b)$ in the variables reindexes the open sum
+   by $\delta\mapsto b^{-1}\delta a$, with the extra left factor
+   $\iota(b,b)$ acting trivially. Right multiplication also permutes
+   the complementary labels, and changing any representative inserts
+   a factor in $P_0$. With $\epsilon(b)=1$ and the rational invariance
+   of both forms, these give representative-independent integrands
+   $B_{E_o}$ and $B_{E_c}$ on $[G]^2$. Each is integrable by step 1,
+   so the period splits into their two integrals.
+
+   Geometrically the coset $P_0\gamma$ determines the Lagrangian
+   $L=\gamma^{-1}L_0$. The assignment is well defined and equality of
+   the Lagrangians implies equality of the cosets. If projection of
+   $L$ to the second copy of $V$ is invertible, $L$ is the graph of a
+   rational isometry $d$ from that copy to the first, by isotropy.
+   Then $L=\iota(d,1)L_0$, so $\gamma\iota(d,1)$ stabilizes $L_0$ and
+   the open label is $\delta=d^{-1}$. Conversely every open label
+   has this graph property. Transversality is the open condition.
+
+3. **Non-open terms and the constant term.** Fix $g_2\in\mathcal F$
+   with finite first-variable absolute budget and write $U_q(x)=T_q(x,g_2)$.
+   On complementary labels use the left action
+   $\delta\cdot q=q\,\iota(\delta^{-1},1)$. Then
+   $U_{\delta\cdot q}(\delta x)=U_q(x)$, by rational invariance of
+   $f_1$ and the representative rule. In each orbit choose $q=P_0\gamma$
+   and a lift $\delta_a$ with $\delta_a\cdot q=a$ for each label $a$.
+   The stabilizer is
+   $$
+   \Gamma_q=\{\delta\in\Gamma:\gamma\iota(\delta,1)\gamma^{-1}\in P\}.
+   $$
+   Two lifts give the same label exactly when they differ by
+   multiplication on the right by $\Gamma_q$. Thus the inverses of
+   the lifts give the cosets $\Gamma_q\delta_a^{-1}$, and the union
+   $\mathcal F_q$ of $\delta_a^{-1}\mathcal F$ is a fundamental domain
+   for $\Gamma_q$. Its $\Gamma_q$ translates are the $\Gamma$ translates
+   of $\mathcal F$, disjoint up to null sets. Left Haar invariance
+   and equivariance identify the integral of $U_q$ on
+   $\delta_a^{-1}\mathcal F$ with that of $U_a$ on $\mathcal F$.
+   The same holds for absolute values. Thus $U_q$ is integrable on
+   $\mathcal F_q$, and the orbit sum equals $\int_{\mathcal F_q}U_q\,dm$.
+
+   Since the second projection of $L$ is singular,
+   $W=\{w:(w,0)\in L\}$ is a nonzero isotropic subspace of $V$.
+   In the source the projections of $\gamma^{-1}(x,x)$ are
+   $P_1x,Q_2x$ and a basis of $\ker Q_2$ gives the frame of $W$ after
+   applying $P_1$. The stabilizer $\Gamma_q$ preserves $W$. Let $N$
+   be the adelic unipotent radical of the flag stabilizer of $W$ in $G$.
+   It fixes $W$ and acts trivially on $W^\perp/W$. For $(v,w)\in L$,
+   isotropy gives $v\in W^\perp$. Thus $(uv-v,0)\in W\oplus 0\subseteq L$
+   for $u\in N$, and $(\iota(u,1)-1)|_L$ has square zero. The induced action
+   on $L$ has determinant $1$. Hence $\gamma\iota(u,1)\gamma^{-1}\in P$
+   with $a_P=1$. In particular $\Gamma_q\cap N=\Gamma\cap N$, and
+   $\Gamma_q$ normalizes $N$ because it preserves the flag.
+   These are the conclusions of the non-open geometry supplier.
+
+   Factor $U_q(x)=K_q(x)F_1(x)$ with $F_1=\overline{f_1}$ and
+   $K_q(x)=\Phi(\gamma\iota(x,g_2)) f_2(g_2)\epsilon(g_2)^{-1}$.
+   The determinant-one property gives $K_q(ux)=K_q(x)$ for $u\in N$.
+   Both factors are left $\Gamma_q$-invariant. For Haar measure
+   $\kappa$ on $N$, take a fundamental domain $\mathcal N$ of
+   $\Gamma_q\cap N$ in $N$. Cocompactness gives
+   $0<v_N=\kappa(\mathcal N)<\infty$. By cuspidality and conjugation
+   under the integral, $\int_{\mathcal N}F_1(ux)\,d\kappa(u)=0$.
+
+   For the averaging argument of `unfold_zero_mean`, use pairs
+   $(ux,x)$ with measure transported from $d\kappa(u)dm(x)$. Right
+   translation on $N$ sends a lattice fundamental domain to another
+   for the same lattice. Conjugation by $\Gamma_q$ does so as well,
+   since it normalizes both $N$ and $\Gamma_q\cap N$. The common finite
+   positive volume forces their Haar scaling factors to be one.
+   Thus $\kappa$ is also right invariant and inversion preserves it.
+   The pair swap $(u,x)\mapsto(u^{-1},ux)$ preserves the product measure
+   by inversion invariance and left invariance of $m$.
+   The group of pairs $(\alpha,\beta)\in\Gamma_q^2$ with
+   $\alpha\beta^{-1}\in N$ also preserves the pair measure, since
+   it acts on the $N$ coordinate by
+   $u\mapsto(\alpha\beta^{-1})\beta u\beta^{-1}$.
+   The image of $\mathcal N\times\mathcal F_q$ is a fundamental
+   domain up to null sets. Reduce $x$ by $\beta$ using $(\beta,\beta)$,
+   then reduce the new $u$ by $\Gamma_q\cap N$ in the first component.
+   The same reductions prove uniqueness up to null sets. The swap
+   normalizes the pair group and sends this domain to another one.
+   Since $U_q$ on the first coordinate is group-invariant,
+   its integral there equals the integral of $U_q$ on the second
+   coordinate on the original domain. Apply the same argument to
+   $|U_q|$ to justify integrability. The second coordinate has absolute
+   integral $v_N\int_{\mathcal F_q}|U_q|\,dm$. In the original variables
+   the equality of integrals is
+   $$
+   v_N\int_{\mathcal F_q}U_q(x)\,dm(x)
+   =\int_{\mathcal F_q} K_q(x)\int_{\mathcal N}F_1(ux)\,d\kappa(u)\,dm(x)
+   =0.
+   $$
+   Division by $v_N$ gives zero for the orbit. Step 1 permits summing
+   over the orbits and integrating over $g_2$. The complementary
+   quotient integral is zero.
+
+4. **The open integral.** Put $H(g_1,x)=B_\Phi(g_1,x)$. The term for
+   $\delta$ at $(g_1,x)$ is $H(\delta g_1,x)$. The embedding is
+   multiplicative, $f_1(\delta g_1)=f_1(g_1)$, and all second-variable
+   factors stay fixed. Write the quotient integrals on $\mathcal F^2$.
+   By absolute convergence the integral of the sum is the sum of the
+   integrals. For almost every $x\in\mathcal F$, the $\delta\mathcal F$
+   tile $G$ up to null sets, so the first-variable integral becomes the
+   Haar integral of $H(g_1,x)$ over $G$. The same calculation for
+   absolute values gives $\int_{\mathcal F}\int_G |H(g_1,x)|\,dm(g_1)dm(x)<\infty$.
+   Set $g_1=xg$ using left invariance of $m$. The integrand becomes
+   $$
+   H(xg,x)=\epsilon(x)\Phi(\iota(g,1))\,\overline{f_1(xg)}f_2(x)\epsilon(x)^{-1}
+          =\Phi(\iota(g,1))\,\overline{f_1(xg)}f_2(x).
+   $$
+   Fubini makes $g$ the outer variable. The inner integral over
+   $\mathcal F$ is $\Phi(\iota(g,1))\overline{C_m(g)}$ using the
+   same quotient measure. Its modulus is bounded by the inner integral
+   of $|H(xg,x)|$. This proves absolute integrability of the single
+   integral and the asserted equality.
+
+5. **Specialize to the flat family.** The section is
+   $\mathrm{flat}(V,M,\varphi,s_1,s)(y)=\varphi(y)h(y)^{s-s_1}$.
+   Its restriction to $K$ is fixed, and the height covariance extends
+   the induction law at $s_1$ to the law at $s$. With the supplied
+   Iwasawa factorization, `flat_mem` supplies this membership,
+   including continuity and compact finiteness. The spherical real-point
+   growth supplier applies `Published.SiegelEisensteinContinuation`
+   to the spherical section with trivial character and restriction datum
+   $0$, using the holomorphic value at $\sigma$ in the convergence domain.
+   This gives the growth assumption of step 1. Membership in `Cusp.A0`
+   supplies smooth automorphy and cuspidality. `rapidDec_of_cuspForm`,
+   with `IsInfFam` and `Published.CuspRapidDecay`, supplies rapid decay
+   for each form. The zero average used in step 3 is the cuspidality
+   of the first form. Apply the general identity at $s$. $\square$
+
+**Example 2 (a countable sum with a nonreal character).** Take
+$G=\mathbb Z\times\mathbb Z/4\mathbb Z$ in additive notation, with rational
+subgroup $\Gamma=\mathbb Z\times\{0\}$, and Haar mass $c=2/3$ per point.
+The four quotient representatives $(0,t)$ each have mass $c$.
+Let $\epsilon(n,t)=i^t$ and let $k(n,1)=(1+i)2^{-|n|}$ with $k(n,t)=0$
+for $t\ne1$. On $G\times G$ take $\Phi(y,x)=\epsilon(x)k(y-x)$, so
+diagonal translation by $b$ multiplies $\Phi$ by $\epsilon(b)$.
+Use $f_1(2)=1+2i$ and $f_2(1)=2-i$, each zero at the other residues.
+
+Only $(t_1,t_2)=(2,1)$ contributes. The term with label $\delta\in\mathbb Z$
+has character $i$ times $i^{-1}$, and
+$\overline{f_1(2)}f_2(1)=-5i$. Thus it is $(5-5i)2^{-|\delta|}$.
+Since $\sum_{\delta\in\mathbb Z}2^{-|\delta|}=1+2=3$,
+integrating the absolute sum gives $c^2\,15\sqrt2=20\sqrt2/3$.
+Integrating before or after summing gives $c^2(15-15i)=20(1-i)/3$.
+
+On the single-integral side, for $g=(n,1)$ the only contributing
+coefficient term is $x=(0,1)$, so $C_m(g)=c(1+2i)(2+i)=10i/3$.
+Its conjugate is $-10i/3$. Integrating $k(g)\overline{C_m(g)}$
+multiplies by $c$ per point and gives $c(-10i/3)(1+i)\cdot3=20(1-i)/3$.
+Replacing the inverse character by $\epsilon$ in the original period
+introduces $i^2=-1$ and reverses the sign. Dropping the conjugate on
+the coefficient also reverses the sign. The quotient volume is $4c=8/3$.
+Dividing both quotient measures in the period by that volume gives
+$15(1-i)/16$. The same value follows on the right by scaling both the
+group Haar measure and its induced quotient measure. Averaging only the
+coefficient introduces just one factor $3/8$.
+
+For a failure of countable interchange, take counting coordinates
+$n,j\ge0$ and the array $b_{nj}=\mathbf 1_{n=j}-\mathbf 1_{n=j+1}$.
+Every column sums to zero. Row $0$ sums to $1$ and every later row sums to
+zero. Integrating the row sums gives $1$, whereas summing the column
+integrals gives $0$. The absolute double sum counts two units per
+column and diverges. Both iterated results exist. [Expository]
+
+**Remarks on measures, sources, and the consumer.** Scaling $m$ by $\lambda>0$
+scales $\bar m$ and $C_m$ by $\lambda$, so the two sides scale by
+$\lambda^2$. Both sides use raw measures, with the auxiliary $v_N$ canceled
+in step 3. At `innerProduct_convergent` the source rank is $a$, the target
+rank is $b=a+t$ with $a<t$, and $s_1=s=s_0=\mathrm{sZero}(A,B)=t/2>a/2$.
+The base section is the doubled Siegel–Weil section. `flatH_self` sets
+its flat multiplier to one. The consumer uses $\mu=\chi_B^{-1}$ and
+$f_j=\overline{u_j}$. On the quotient side,
+$\epsilon(g_2)^{-1}=\chi_B(\det g_2)$ and
+$\overline{f_1(g_1)}f_2(g_2)=u_1(g_1)\overline{u_2(g_2)}$.
+On the group side the section at $\iota(g,1)$ is the Weil coefficient
+$w(g)$ and $\overline{C_m(g)}=\langle R(g)u_1,u_2\rangle_{\bar m}=r(g)$.
+The consumer gets integrability of $w(g)r(g)$ and equality of its
+integral with the twisted period. The seesaw step uses
+$\chi_B(\det g_2)$ to undo the inverse character of the doubled theta
+kernel. It multiplies by the target volume $\mathrm{volQ}(B,m_H)$ once,
+converting the target quotient average into the integral in the
+Petersson pairing.
+$$
+\langle \mathrm{up}(\Phi_1,u_1),\mathrm{up}(\Phi_2,u_2)\rangle_{[U(B)]}
+=\mathrm{volQ}(B,m_H)\int_G w(g)r(g)\,dm(g).
+$$
+The target volume is real and remains the same when the orientation
+is conjugated as in §19.6.1. [§19.6.2](#1962-square-integrability-and-moderate-growth-of-theta-slices)
+
+Li v2, §2.4, pp. 5–6, and Gan–Qiu–Takeda v3, §§11.5–11.6, pp. 53–54,
+give the second-variable inverse character in the period and the matrix
+coefficient with the section restricted to $\iota(g,1)$ in the local
+zeta integrals. Their initial statements use $\Re s\gg0$. The explicit
+strict threshold and the pairing convention above come from the archive.
+Gan–Qiu–Takeda v3, §2.5, pp. 10–11, uses unitary Tamagawa volume $2$.
+In the theorem $m$ and $m_H$ are the specified Haar measures.
+[Paper] [Li v2](https://arxiv.org/pdf/2402.12159v2) · [Gan–Qiu–Takeda v3](https://arxiv.org/pdf/1207.4709v3)
+
+The new reading is author-level local R3. The independent review of
+§19.6.1 covers its consumer and normalization. The independent review of
+§19.4 covers its earlier unfolding summary. Independent review of the
+expanded proof and fresh Lean kernel replay are [Open].
+[Source record](../sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
 
 ## 19.7 Status of the open items
 

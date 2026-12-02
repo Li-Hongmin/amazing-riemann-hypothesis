@@ -2849,3 +2849,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude** supplied the archive proof of the two contragredient identifications, the adjoint transports and the local-field wrapper. [Archive announcement](https://alpo.ge/remark.pdf)
 - **John Tate and J. S. Milne** give the classical local cup duality and its class-formation context. **Mathlib contributors**, including Lawrence Wu on residue-ring linearity, provide the library operations used by the production. [Tate](https://math.stanford.edu/~conrad/BSDseminar/refs/TateICM.pdf) · [Milne](https://www.jmilne.org/math/Books/ADTnot.pdf#page=34) · [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/ZMod.lean#L74-L87)
 - **This book** tracks each class to the common trace, distinguishes transposition from cup exchange, and supplies two finite-module calculations and a finite-hypothesis test. [Textbook subdivision](chapters/18-auditing-the-published-layer-case-studies.md#18333-from-categorical-local-tate-duality-to-four-cochain-cup-bijections)
+
+### Chapter 19 §19.6.3, the convergent doubling identity
+
+- **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
+- **Levent Alpöge with Claude.** The A2 absolute convergence, open and complementary orbit proofs, flat specialization and consumer. [Declaration ledger](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
+- **Mathlib contributors.** Product and countable-sum integration and fundamental-domain measure theory at the pinned revision. [Library references](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
+- **Hongmin Li with Codex.** The English proof, the two exact worked models and premise deletions, and the declaration-level correspondence at author-level local R3. [§19.6.3](chapters/19-published-layer-case-studies-ii.md#1963-unfolding-the-doubling-basic-identity)
