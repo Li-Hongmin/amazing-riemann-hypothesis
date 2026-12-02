@@ -31,3 +31,5 @@ The chapter continues with [§7.4.3.17](07-chains-of-theta-lifts.md#74317-separa
 [§7.4.3.30](07-chains-of-theta-lifts.md#74330-how-local-compactness-and-total-disconnectedness-give-compact-open-subgroups) proves the compact open neighborhood and uniform right-multiplier lemmas that supply the initial compact open subgroup.
 
 [§7.4.3.31](07-chains-of-theta-lifts.md#74331-recovering-the-cell-modulus-from-integral-matrices-and-diagonal-powers) computes the five diagonal factors of the cell scalar, proves reduction from arbitrary cell matrices using the integral subgroup, and returns the equality to the coefficient intertwiner.
+
+[§7.4.3.32](07-chains-of-theta-lifts.md#74332-why-the-integral-matrix-units-are-compact) proves compactness of the integral matrix units used in that normalization. The two inverse equations give a closed relation, and both matrices range over the same compact entry box.

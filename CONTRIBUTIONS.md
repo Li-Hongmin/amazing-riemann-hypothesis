@@ -3466,3 +3466,8 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **María Inés de Frutos-Fernández, Filippo A. E. Nuccio, Kenny Lau and Mathlib contributors** supplied the chosen value generator, DVR and integer unit criterion. Anne Baanen's principal-ideal criterion uses the Oka argument formalized by Anthony Fernandes and Marc Robin. [Pinned declaration ledger](sources/SOURCES.md#discrete-valuation-ring-source)
 - **Levent Alpöge with Claude** supplied the A2 uses in the local coefficient rings and the original unitary norm construction. [A2 call sites](sources/SOURCES.md#discrete-valuation-ring-source)
 - **Hongmin Li with Codex** supplied the English reading of the pinned bodies, direct minimum-exponent proof, two worked local calculations and the premise tests. The reading is author-level local R3. [§6.4.40](chapters/06-stepanovs-method-and-multiplicity.md#discrete-valuation-ring-production)
+
+### Chapter 7 §7.4.3.32 — Compactness of the integral matrix units
+
+- **Levent Alpöge with Claude** supply the A2 integral matrix subgroup, its compact-open proof and its use in the coefficient normalization. **The Mathlib community** supplies the units topology, compact-submonoid result and product compactness. **Bernstein and Zelevinsky** give the classical integral subgroup and the normalized cell functor. [Pinned declarations and printed sources](sources/SOURCES.md#ch07-compact-units)
+- **Hongmin Li with Codex** explain the pair topology and closed relation, work out the two $3$-adic examples and deletion tests, and trace the subgroup through the existing modulus-one calls. [§7.4.3.32](chapters/07-chains-of-theta-lifts.md#74332-why-the-integral-matrix-units-are-compact)
