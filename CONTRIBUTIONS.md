@@ -2810,6 +2810,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **J. S. Milne and Mathlib contributors.** Milne records the classical coinduction comparison. Pinned Mathlib supplies quotient topology and formal-series renaming, with file credits in the source ledger. [Paper] [Lean] [Milne, printed p. 62](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=71) · [Source ledger](sources/SOURCES.md#chapter-11-conditional-model-existence)
 - **This book.** Hongmin Li with OpenAI Codex assistance traced the same normalized ring through the conditional proof, mapped all the model fields, and worked out the two finite-group and square-zero examples and the deletion checks. [Expository] [§11.4.9.3](chapters/11-the-window-bound-vwin.md#11493-how-finite-cohomology-supplies-a-graded-deformation-model)
 
+### Chapter 11 §11.4.9.4, local conjugacy stability and the nondegenerate tangent chart
+
+- **Levent Alpöge with Claude.** A2 supplies the conditional `Loc.locGood` proof, the universal strict conjugation preserving the selected prime, and the weighted completion and first-order comparison. [Lean, read] [Source ledger](sources/SOURCES.md#chapter-11-local-conjugacy-and-the-tangent-chart)
+- **Mark Kisin, the Stacks Project, and Mathlib contributors.** Kisin gives the potentially crystalline quotient in Corollary (2.7.7). The Stacks Project records the relative tangent interpretation. Pinned Mathlib supplies formal-series coefficient and fraction-ring lemmas, with file credits in the source ledger. [Kisin](https://doi.org/10.1090/S0894-0347-07-00576-0) · [Stacks](https://stacks.math.columbia.edu/tag/0B28) · [Source ledger](sources/SOURCES.md#chapter-11-local-conjugacy-and-the-tangent-chart)
+- **This book.** Hongmin Li with OpenAI Codex assistance wrote the proof exposition, traced the two consumers on the same local ideal, and worked out the trace and determinant examples and deletion checks. [Expository] [§11.4.9.4](chapters/11-the-window-bound-vwin.md#11494-local-conjugacy-stability-and-the-nondegenerate-tangent-chart)
+
 ### Chapter 11 §11.4.9.2, from square-zero deformations to unique derivations
 
 - **Levent Alpöge with Claude.** Archive A2 supplies the square-zero lift and extraction, entrywise uniqueness, normalized local-to-global derivation construction, and graded model interface. [Lean, read] [Source ledger](sources/SOURCES.md#chapter-11-square-zero-derivations)
