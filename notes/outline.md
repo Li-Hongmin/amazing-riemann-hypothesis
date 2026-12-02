@@ -735,6 +735,7 @@ They link to dominated convergence and §§2.3.2.7.4–6 at the $L^1$ conclusion
 | Chapter 16, §16.6.2 | [Chapter 16, §16.6.2](../chapters/16-open-problems-and-what-remains.md#1662-why-this-does-not-make-the-proof-invalid-expository) |
 | Chapter 16, §16.6.3 | [Chapter 16, §16.6.3](../chapters/16-open-problems-and-what-remains.md#1663-what-the-critique-does-establish-open) |
 | Chapter 16, §16.6.4 | [Chapter 16, §16.6.4](../chapters/16-open-problems-and-what-remains.md#1664-the-tautology-argument-of-the-final-version-paper-nielsen-89) |
+| Chapter 16, §16.6.10 | [Rational embedding and reference section](../chapters/16-open-problems-and-what-remains.md#16610-the-rational-embedding-range-and-reference-section-image-of-divstage) |
 | Chapter 17, §17.4.7 | [Chapter 17, §17.4.7](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#1747-from-the-von-mangoldt-sum-to-the-prime-count) |
 | Chapter 17, §17.4.8 | [Chapter 17, §17.4.8](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#1748-short-norm-primes-from-the-principal-ray-class) |
 | Chapter 17, §17.4.9 | [Chapter 17, §17.4.9](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#1749-the-finite-character-projection-onto-the-principal-ray) |
@@ -885,3 +886,7 @@ Chapter 16, [§16.6.8](../chapters/16-open-problems-and-what-remains.md#1668-sam
 **Chapter 5, §5.3.1.28.** The unit-ideal norm bound controls degree. The ordinary and narrow-rectangle supplies bound every conjugate of a primitive integer. Vieta's identities, finite integer coefficient tuples and polynomial quotients give Hermite finiteness in a fixed ambient field and up to isomorphism. [From a small primitive integer to Hermite finiteness](../chapters/05-the-square-root-barrier-core-gm.md#53128-from-a-small-primitive-integer-to-hermite-finiteness)
 
 **Chapter 19, [§19.6.4](../chapters/19-published-layer-case-studies-ii.md#1964-two-ranges-for-the-fock-siegelweil-formula).** After the doubling identity, explain how the Witt condition and the rank split give one theta-slice integral and the holomorphic value of the same flat family. Work out the two rank margins, the equality case, and the two normalization operations. [Source record](../sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
+
+### Chapter 16 divisor-stage embeddings and the reference section
+
+[§16.6.10](../chapters/16-open-problems-and-what-remains.md#16610-the-rational-embedding-range-and-reference-section-image-of-divstage) follows the rational carrier into the member lattice and the complex column space, illustrates the all-place norm identity, and explains the reference-row test for a fixed column. Two calculations exhibit the role of the readout kernel and the distinction between fixed-column and word-level nonvanishing. [Source ledger](../sources/SOURCES.md#chapter-16-divstage-embedding-and-reference-section)
