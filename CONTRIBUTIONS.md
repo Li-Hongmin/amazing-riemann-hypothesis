@@ -3200,6 +3200,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Michael Harris, Stephen S. Kudla and W. Jay Sweet.** The unramified factor in (6.16), used for the termwise comparison. [JAMS 9 (1996)](https://doi.org/10.1090/S0894-0347-96-00198-1)
 - **Hongmin Li with Codex.** The English conditional theorem and proof, the rank-two and rank-three calculations, the convergence and shift comparisons, and the production and consumer map. [§19.6.5](chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor)
 
+### Chapter 19 §19.6.9, integral unitary double cosets
+
+- **Levent Alpöge with Claude.** Fixed A2 monic-quotient norm, polynomial Gram factorization, integral frame, two-factor correction and the actual Cartan adapter. [Declarations](sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+- **Mathlib contributors.** Adic and Henselian ring interfaces, finite algebras and polynomial quotients, characteristic polynomials, Cayley–Hamilton and matrix units. [Pinned dependencies](sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+- **Hongmin Li with Codex.** The English proof, two nontrivial matrix calculations including characteristic two, single-premise counterexample and indexing corollary from the existing Cartan producers. Author-level local R3. [§19.6.9](chapters/19-published-layer-case-studies-ii.md#1969-why-integral-gl-equivalence-gives-integral-unitary-double-cosets)
+
 ### Chapter 19 §19.6.8, compatible bases over a PID
 
 - **Anne Baanen and Mathlib contributors.** Pinned maximal-image argument, two-kernel step and basis constructions. [Mathlib PID source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FreeModule/PID.lean#L75-L302)

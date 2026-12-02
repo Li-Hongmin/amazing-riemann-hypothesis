@@ -31,6 +31,7 @@ Within the Rallis case study, [§19.6.3](#1963-unfolding-the-doubling-basic-iden
 [§19.6.6](#1966-how-bounded-zonal-functions-constrain-satake-parameters) derives the Satake bound from boundedness and the inert local integral.
 [§19.6.7](#1967-why-unitary-cartan-exponents-come-in-opposite-pairs) proves the symmetry of the elementary divisors used by the inert Cartan adapter.
 [§19.6.8](#1968-why-a-submodule-and-its-ambient-module-have-compatible-bases) proves the compatible-basis theorem over a PID that supplies the diagonal for the Cartan calculation.
+[§19.6.9](#1969-why-integral-gl-equivalence-gives-integral-unitary-double-cosets) constructs two integral unitary factors from an integral GL equivalence between matrices preserving the same Hermitian form.
 
 ## 19.0 How the main path reaches the literature layer
 
@@ -4992,7 +4993,7 @@ $$
 \sigma(\varpi^{d_i})\,\varpi^{d_{i^{\mathrm{rev}}}}
 =\varpi^{d_i+d_{i^{\mathrm{rev}}}}=1.
 $$
-Both sides of $t^\dagger Jt=J$ vanish off the anti-diagonal. The third call, `GlobalTheory.T.unitaryDoubleCoset_of_GLintDoubleCoset`, takes the complete-field structure, the two unitary elements $t,g$, and their ordinary integral double-coset relation. This separate interface supplies new factors $k_1,k_2\in K$ with $g=k_1tk_2$. [`ExistsAntiJFrame.lean:150–154` · `FSatakeB.lean:87–114` · `HasSumUnramifiedZetaSumUnitaryInert.lean:27–34` · `UnitaryDoubleCosetOfGLintDoubleCosetStatement.lean:8–9`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
+Both sides of $t^\dagger Jt=J$ vanish off the anti-diagonal. The third call, `GlobalTheory.T.unitaryDoubleCoset_of_GLintDoubleCoset`, takes the complete-field structure, the two unitary elements $t,g$, and their ordinary integral double-coset relation. The proof in [§19.6.9](#1969-why-integral-gl-equivalence-gives-integral-unitary-double-cosets) supplies new factors $k_1,k_2\in K$ with $g=k_1tk_2$. [`ExistsAntiJFrame.lean:150–154` · `FSatakeB.lean:87–114` · `HasSumUnramifiedZetaSumUnitaryInert.lean:27–34` · `UnitaryDoubleCosetOfGLintDoubleCosetStatement.lean:8–9`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
 
 The graph-section formula evaluates the pullback on $k_1tk_2$ by $X^{\sum_i\max(d_i,0)}$. Multiplying on the right by $k\in K$ replaces $k_2$ by $k_2k$ and preserves this value. The two worked examples have degrees $2$ and $3$. In the integer-$t$ theorem `hasSum_zetaSum_inert`, `sph_eq` uses `cartan_complete` to identify the graph pullback with the given `KerU` weight $\phi$, and `kerU_biInv` uses it for invariance of the weight on each unitary double coset. These are the inputs at lines 155, 161–162 and 209–211 of the proof of the sum of $\phi(a.\mathrm{out})\ell(\rho(a.\mathrm{out})x)$ over $a\in G/K$. The arbitrary-complex-$s$ argument of §19.6.5 uses `DoublingSumU.hasSum_doubling_inert`, whose first step makes the same substitution $k_2k$. In §19.6.6, `ZonalBound.exists_deg` chooses the representatives and their exponents before varying $X$, giving the fixed grading in its two-sided bound. [`HasSumUnramifiedZetaSumUnitaryInert.lean:39–50,139–220` · `SphericalDoublingSectionGraphDiagonalEq.lean:182–208` · `HasSumDoublingInert.lean:21–27` · `SatakeTrivialBoundOfBoundedZonalSphericalUnitary.lean:134–164`](../sources/SOURCES.md#chapter-19-opposite-cartan-exponents-at-inert-places)
 
@@ -5084,6 +5085,165 @@ In particular the right factor is the coordinate map for the original $G$ throug
 
 The pinned library construction is [Lean, read] at author level for the stated production path. The two calculations, fraction-field presentation of rank descent, and deleted-hypothesis example are expository. The DVR calculation in [§10.4.7.2.1](10-congruence-modules-to-sha.md#104721-quotient-length-and-determinant-valuation-over-a-dvr) applies diagonalization to quotient length. [Source ledger](../sources/SOURCES.md#chapter-19-compatible-bases-over-a-pid)
 
+### 19.6.9 Why integral GL equivalence gives integral unitary double cosets
+
+**Motivation.** The elementary divisors in [§19.6.7](#1967-why-unitary-cartan-exponents-come-in-opposite-pairs) give an integral general linear factorization around a diagonal representative. To use that representative in the inert spherical sum, both factors must preserve the same Hermitian form as the two matrices being compared. The proof corrects the left factor by taking a polynomial norm of its Gram matrix. The equation relating the original matrices then transports that very polynomial to a second integral Gram matrix on the right.
+
+#### Two low-rank calculations [Expository]
+
+Write $J_n$ for the matrix with ones on the reverse diagonal, and write $x^\dagger$ for the conjugate transpose. In the following calculations use the $J_n$-adjoint $x^\sharp=J_n x^\dagger J_n$. If $h^\dagger h=J_n$, then $(hxh^{-1})^\dagger=h x^\sharp h^{-1}$. Thus one can compute the two Gram matrices and their polynomial evaluations in the original coordinates. The calculations give explicit admissible choices for the two polynomial norms used in the proof.
+
+**Rank two over $\mathbb Q_3(i)$.** Use $i^2=-1$, conjugation $i\mapsto-i$, and the complete ring of integers $\mathbb Z_3[i]$ from §19.6.7. Here $\varpi=3$ and $q=3$. An integral frame is
+$$
+h=E_+ +\lambda E_-,\qquad E_\pm=(I\pm J_2)/2,\qquad \lambda=r(1+i),
+$$
+where $r\in\mathbb Z_3$ satisfies $r^2=-1/2$ and $r\equiv1\bmod 3$. The equation has the simple root $1$ modulo $3$. The complementary idempotents $E_\pm$ are Hermitian and $\lambda\bar\lambda=2r^2=-1$, so $h^\dagger h=E_+-E_-=J_2$. The inverse is $E_++\lambda^{-1}E_-$, with integral entries. This is evaluation of a polynomial in $J_2$.
+
+Set
+$$
+g=\operatorname{diag}(3,1/3),\quad
+u=\begin{pmatrix}1&i\\0&1\end{pmatrix},\quad
+v=\begin{pmatrix}1&0\\i&1\end{pmatrix},\quad
+S=\operatorname{diag}(4,1).
+$$
+The matrices $u,v$ preserve $J_2$ because $i+\bar i=0$, and their inverses replace $i$ by $-i$. The diagonal $g$ preserves $J_2$ since its paired entries multiply to one. Take the original factors
+$$
+a=uS=\begin{pmatrix}4&i\\0&1\end{pmatrix},\qquad
+b=S^{-1}v=\begin{pmatrix}1/4&0\\i&1\end{pmatrix}.
+$$
+They are integral units. Their Gram matrices are $a^\sharp a=4I$ and $b^\sharp b=I/4$. Since $Sg=gS$,
+$$
+g'=agb=ugv=\begin{pmatrix}8/3&i/3\\i/3&1/3\end{pmatrix}
+$$
+is in the same unitary group as $g$. Also $(b^{-1})^\sharp b^{-1}=4I$. Both Gram matrices become $4I$ in the unit-form coordinates. Use $p(X)=2+(X-4)/4$, which takes the value $2$ at $4$ and satisfies the full characteristic-polynomial divisibility:
+$$
+p(X)^2-X=(X-4)^2/16.
+$$
+Its evaluation on either Gram matrix is $2I$. The corrected factors in the original coordinates are
+$$
+k_1=a/2=\begin{pmatrix}2&i/2\\0&1/2\end{pmatrix},\qquad
+k_2=2b=\begin{pmatrix}1/2&0\\2i&2\end{pmatrix}.
+$$
+Their inverses are $\begin{pmatrix}1/2&-i/2\\0&2\end{pmatrix}$ and $\begin{pmatrix}2&0\\-2i&1/2\end{pmatrix}$, respectively. The scalar corrections give $k_1^\sharp k_1=k_2^\sharp k_2=I$, and $k_1gk_2=agb=g'$. Both new factors have a nonzero off-diagonal entry.
+
+**Rank three in characteristic two.** Let $\omega^2+\omega+1=0$ in $\mathbb F_4$, take $L=\mathbb F_4((\pi))$ with its complete $\pi$-adic valuation, and let $\sigma$ fix $\pi$ and square every coefficient. Here $\mathcal O=\mathbb F_4[[\pi]]$, $\varpi=\pi$, $q=2$ and $\sigma(\omega)-\omega=1$. These data satisfy the seven conditions below. In coordinates $0,2$ use the frame
+$$
+W=\begin{pmatrix}1&\omega\\1&\omega+1\end{pmatrix}.
+$$
+Each column has norm zero for the unit form, their mutual pairing is $\omega+(\omega+1)=1$, and $\det W=1$. Extend $W$ by the identity in coordinate $1$ to get $h^\dagger h=J_3$. This gives an explicit integral frame for the calculation.
+
+Use $g=\operatorname{diag}(\pi,1,\pi^{-1})$, $u=I+E_{02}$ and $v=I+E_{20}$, where $E_{ij}$ is the matrix with a single one in position $(i,j)$. Here $u^\sharp=u=u^{-1}$ and $v^\sharp=v=v^{-1}$, since $1+1=0$. Put
+$$
+s=1+\pi\omega,\qquad t=\bar s s=1+\pi+\pi^2,\qquad S=\operatorname{diag}(t,1,1),\qquad
+a=uS,\qquad b=S^{-1}v.
+$$
+Both $s$ and $t$ have constant term $1$, so $a,b$ are integral units with inverses $S^{-1}u$ and $vS$. The matrix $g$ preserves $J_3$ and commutes with $S$. Thus
+$$
+g'=agb=ugv=\begin{pmatrix}\pi+\pi^{-1}&0&\pi^{-1}\\0&1&0\\\pi^{-1}&0&\pi^{-1}\end{pmatrix}
+$$
+also preserves $J_3$. The two Gram matrices in the original coordinates are both $D=\operatorname{diag}(t,1,t)$, since $a^\sharp a=(b^{-1})^\sharp b^{-1}=S^\sharp S$. In particular $a$ fails the unitary condition, and $b$ would be unitary only if $b^{-1}$ were.
+
+With $p(X)=1+\omega(X-1)/(1+\pi)$, one has $p(1)=1$ and $p(t)=s$. In fact
+$$
+p(X)\bar p(X)-X=\frac{(X-1)(X-t)}{(1+\pi)^2}.
+$$
+This is divisible by the minimal polynomial of $D$, so it gives the matrix identity directly. To obtain a polynomial with the exact characteristic-polynomial divisibility used in the proof, put $F=p\bar p-X$ and replace $p$ by $p_1=p(1+\omega F q_0)$, where $q_0=-t^{-1}$. Then $p_1$ has the same evaluations at $1,t$. Modulo $F^2$, its norm defect is $F(1+X q_0)$, which is divisible by $(X-1)(X-t)^2$ because $1+Xq_0$ vanishes at $t$. The omitted terms, multiples of $F^2$, are divisible by that characteristic polynomial as well.
+
+The evaluations in the unit-form coordinates are both $hTh^{-1}$ with $T=\operatorname{diag}(s,1,s)$. After returning to the reverse-diagonal form, the new factors are
+$$
+k_1=aT^{-1}=u\operatorname{diag}(\bar s,1,s^{-1}),\qquad
+k_2=Tb=\operatorname{diag}(\bar s^{-1},1,s)v.
+$$
+For the two displayed diagonal matrices the conjugate of each entry times its opposite entry is $1$. Their inverses have integral entries because $s,\bar s$ are units, and the same holds for $u,v$. Thus both products lie in the integral unitary subgroup. The diagonal matrices are mutual inverses and commute with $g$, so $k_1gk_2=ugv=g'$. This example has nontrivial corrections in both factors and uses a single nonconstant polynomial for the two Gram matrices.
+
+#### Definitions and hypotheses [Lean, read]
+
+Let $L$ be a complete field with multiplicative valuation $v\colon L\to\mathbb Z_{\mathrm{mult}}\cup\{0\}$, with the bottom element $0$ and with $\exp(j)$ denoting the value group element corresponding to the integer $j$. Put $\mathcal O=\{x:v(x)\le1\}$, the original integer subring `intL L`. For a unital ring map $\sigma\colon L\to L$, a choice of $\varpi\in L$ and $q\in\mathbb N$, the seven clauses of `IsUnramInv` are
+$$
+\begin{gathered}
+\sigma^2=\mathrm{id},\qquad v(\sigma x)=v(x)\quad(x\in L),\qquad \sigma(\varpi)=\varpi,\\
+v(\varpi)=\exp(-1),\qquad \exists\,\omega\in\mathcal O:\ v(\sigma\omega-\omega)=1,\qquad
+2\le q,\qquad \#(\mathcal O/\mathfrak m)=q^2,
+\end{gathered}
+$$
+where $\mathfrak m$ is the maximal ideal of the valuation ring. The same valuation ring is used for both matrices and all factors. For $n\ge0$, let $U_J(L)=\{x\in\mathrm{GL}_n(L):x^\dagger Jx=J\}$, and put $G=U_{J_n}(L)$, the archive's `GU σ n`. The image of $\mathrm{GL}_n(\mathcal O)$ under the inclusion on invertible matrices is `GLint`. Inside $G$, its preimage is $K$, the archive's `KU σ n`. An element of $\mathrm{GL}_n(L)$ belongs to `GLint` exactly when its matrix and its inverse both have entries in $\mathcal O$. The ring $\mathcal O$ is compact: its quotients by the powers of $\varpi$ are finite, and completeness identifies it with their inverse limit. The pairs $(x,x^{-1})$ of integral matrices form a closed subset of two copies of the compact space of integral matrices, by the two inverse equations. On that space $x^\dagger J_nx=J_n$ is a closed condition, since $\sigma$ preserves value and is continuous. Thus $K$ is compact. It is open in $G$ because requiring all entries of $x$ and $x^{-1}$ to lie in the open subring $\mathcal O$ is an open condition. [A2, `StatementF.lean:9–27` · `Cartan.lean:73–96` · `IsOpenIsCompactUnitaryIntegralPoints.lean:12–74`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+**Theorem 19.6.9 (integral unitary double-coset conversion).** Under these hypotheses, for every $n$ and every $g,g'\in G$, if $a,b\in\mathrm{GL}_n(\mathcal O)$ satisfy $g'=agb$ in $\mathrm{GL}_n(L)$, there are $k_1,k_2\in K$ with $g'=k_1gk_2$ in $G$. In particular the map from $K\backslash G/K$ to the double cosets for $\mathrm{GL}_n(\mathcal O)$ in $\mathrm{GL}_n(L)$ is injective. The proof uses the given $g,g',a,b$ throughout. [A2, `UnitaryDoubleCosetOfGLintDoubleCoset.lean:96–111`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+#### The norm input and the change of frame
+
+**Lemma 19.6.9a (norm modulo a monic polynomial).** Let $c$ be the restriction of $\sigma$ to $\mathcal O$. For $f\in\mathcal O[X]$ monic with $\bar f=f$ and $f(0)\in\mathcal O^\times$, there is $p\in\mathcal O[X]$ with $f\mid p\bar p-X$. The bar on polynomials applies $c$ to the coefficients.
+
+**Proof.** Value preservation gives $v(\sigma x)=v(x)\le1$ for $x\in\mathcal O$, so $c$ is a ring map to the same subring, and $c^2=\mathrm{id}$. It preserves $\mathfrak m$, equivalently it takes nonunits to nonunits since it is an involution. The witness $\omega$ gives $\omega-c(\omega)\in\mathcal O^\times$, since changing the sign of a difference leaves its value unchanged. The uniformizer makes the valuation nontrivial and the value group discrete of rank one. The valuation ring is a Noetherian DVR and $\mathfrak m$ is generated by $\varpi$. Completeness of $L$ gives $\mathfrak m$-adic completeness of $\mathcal O$: a compatible sequence has differences tending to zero in $L$, its limit has value at most one, and the closed balls for the powers of $\mathfrak m$ give the required congruences at the limit. The archive applies `NormIntegers.isAdicComplete_of_fg` for this step. Since $q^2>0$, the archive's `Nat.card` equality also supplies actual finiteness. [A2, `UnitaryDoubleCosetOfGLintDoubleCoset.lean:16–54`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+Now put $R=\mathcal O[X]/(f)$, write $\xi$ for the class of $X$, and put $I=\mathfrak m R$. Monicity gives a finite $\mathcal O$-module. The finite-algebra adic completeness supply makes $R$ complete along $I$, so $(R,I)$ is Henselian. Also $R/I$ is a finite module over the finite residue field, hence a finite ring. Since $\bar f=f$, coefficient conjugation descends to an involution of $R$ fixing $\xi$. It preserves $I$ and the image of $\omega-c(\omega)$ is a unit. Write $f=f(0)+XQ$. Then $\xi Q(\xi)=-f(0)$, so $\xi$ is a fixed unit. All the hypotheses of the [Chapter 12 fixed-unit norm theorem](12-galois-representations-and-local-langlands.md#lifting-fixed-units-as-norms-in-henselian-rings) now hold in $(R,I)$. That theorem gives $y\bar y=\xi$. Choosing a polynomial representative $p$ of $y$ gives $p\bar p-X\in(f)$. This applies also when $f=1$, in which case the divisibility is automatic. The finite-ring and Henselian correction in Chapter 12 works in residue characteristic two. Its separate odd-prime binary-norm application places no oddness restriction here. [A2, `ExistsNormEqXModMonicOfAdicCompleteInvolution.lean:9–73`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+**Lemma 19.6.9b (polynomial Gram factorization).** If $B\in\mathrm{GL}_n(\mathcal O)$ and $B^\dagger=B$, then there is $p\in\mathcal O[X]$ for which $P=p(B)\in\mathrm{GL}_n(\mathcal O)$ and $P^\dagger P=B$.
+
+**Proof.** Set $f=\det(XI-B)$. It is monic. Entrywise conjugation carries it to the characteristic polynomial of $\bar B$, and transposition preserves the characteristic polynomial. Since $\bar B^{\,t}=B$, it follows that $\bar f=f$. Its constant coefficient is $(-1)^n\det B$, a unit. Take the polynomial from Lemma 19.6.9a. Each power $B^j$ is Hermitian and scalars are central, so $p(B)^\dagger=\bar p(B)$. The evaluations of the two scalar polynomials commute. Cayley–Hamilton then gives
+$$
+P^\dagger P=(\bar p p)(B)=B.
+$$
+The determinant of this product is a unit in the commutative ring $\mathcal O$, so $\det P$ is a unit, hence $P$ is an invertible matrix over $\mathcal O$. [A2, `UnitaryMemIntegralUnitaryDoubleCosetOfGLnDoubleC.lean:78–120,171–174`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+Apply Lemma 19.6.9b to the reverse-diagonal matrix over $\mathcal O$. Its entries are fixed by $c$, it is symmetric, and $J_n^2=I$. For the resulting $h=p(J_n)$, the equation $h^\dagger h=J_n$ gives $(J_n h^\dagger)h=I$, exhibiting the integral inverse. Base change gives the same equation in $L$, and thus $(h^{-1})^\dagger J_n h^{-1}=I$. For $x\in G$,
+$$
+(hxh^{-1})^\dagger(hxh^{-1})
+=(h^{-1})^\dagger x^\dagger J_n xh^{-1}
+=(h^{-1})^\dagger J_n h^{-1}=I.
+$$
+This is the frame direction needed to reduce to the unit form. Conjugating by $h$ also preserves $\mathrm{GL}_n(\mathcal O)$, since $h$ and $h^{-1}$ belong to it. [A2, `UnitaryDoubleCosetOfGLintDoubleCoset.lean:56–78` · `InertPlaceHeckeDoubleCosetsInverseRepsLabel.lean:108–124`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+#### Correcting the two factors and returning to the same subgroup
+
+**Proof of Theorem 19.6.9.** Write $x=hgh^{-1}$, $y=hg'h^{-1}$, $A=hah^{-1}$ and $B=hbh^{-1}$. Then $x^\dagger x=y^\dagger y=I$, $A,B\in\mathrm{GL}_n(\mathcal O)$, and
+$$
+y=h(agb)h^{-1}=A x B.
+$$
+Set $H=A^\dagger A$ and $H_R=(B^{-1})^\dagger B^{-1}$. Both Gram matrices are Hermitian and are invertible over $\mathcal O$. Apply Lemma 19.6.9b to $H$ to obtain $P=p(H)$ with $P^\dagger P=H$. Put $u=A P^{-1}$. This is invertible over $\mathcal O$, with inverse $PA^{-1}$, and
+$$
+u^\dagger u=(P^{-1})^\dagger H P^{-1}
+=(P^{-1})^\dagger P^\dagger P P^{-1}=I.
+$$
+The second factor is forced once $u$ is chosen. Define $w=x^{-1}u^{-1}y$ in $\mathrm{GL}_n(L)$. All three terms are unitary for $I$, so $w^\dagger w=I$ and $y=uxw$. It remains to prove that $w$ and its inverse are integral. [A2, `UnitaryMemIntegralUnitaryDoubleCosetOfGLnDoubleC.lean:125–192`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+The original equation gives $Ax=yB^{-1}$ and $A=yB^{-1}x^{-1}$. Using $(x^{-1})^\dagger=x$ and $y^\dagger y=I$ we have
+$$
+H x=A^\dagger A x
+=(yB^{-1}x^{-1})^\dagger y B^{-1}
+=x (B^{-1})^\dagger y^\dagger y B^{-1}
+=x H_R.
+$$
+Thus $H^j x=xH_R^j$ for all $j\ge0$ by induction. Scalar coefficients commute with $x$, so $P x=x p(H_R)$ for the same polynomial $p$. The original factors cancel in the following order:
+$$
+w=x^{-1}PA^{-1}y=x^{-1}PA^{-1}(AxB)
+=x^{-1}P x B=p(H_R)B.
+$$
+The last expression has entries in $\mathcal O$. Its inverse is $w^\dagger$, which has integral entries by value preservation. Lifting the two matrices through the subring inclusion preserves both inverse equations by injectivity. Hence $w$ is the image of an invertible matrix over $\mathcal O$. This is the extra step in `doubleCoset_one` after `exists_unitary_factors` presents the integral matrix for the right factor. [A2, `UnitaryMemIntegralUnitaryDoubleCosetOfGLnDoubleC.lean:194–239` · `UnitaryDoubleCosetOfGLintDoubleCoset.lean:80–92` · `InvMemDoubleCosetAndComm.lean:358–374`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+Finally, put $k_1=h^{-1}uh$ and $k_2=h^{-1}wh$. For either $z\in\{u,w\}$, the product $h^{-1}zh$ and its inverse $h^{-1}z^{-1}h$ are integral. Its form calculation is
+$$
+(h^{-1}zh)^\dagger J_n(h^{-1}zh)
+=h^\dagger z^\dagger\big((h^{-1})^\dagger J_nh^{-1}\big) z h
+=h^\dagger I h=J_n.
+$$
+Thus both $k_1,k_2$ belong to the original $K$. The equality is
+$$
+g'=h^{-1}yh=h^{-1}uxwh
+=(h^{-1}uh)(h^{-1}xh)(h^{-1}wh)=k_1gk_2.
+$$
+This proves the equality inside $G$ by injectivity of its inclusion in $\mathrm{GL}_n(L)$. Conversely, factors in $K$ are integral general linear units, yielding the claimed injection on double cosets. [A2, `UnitaryDoubleCosetOfGLintDoubleCoset.lean:96–111`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+#### Remarks and the original Cartan consumer
+
+**Delete left integrality [Expository].** In the same $\mathbb Q_3(i)$ model take $g=I$, $g'=\operatorname{diag}(3,1/3)$, $b=\begin{pmatrix}1&0\\i&1\end{pmatrix}$, and $a=g'b^{-1}=\begin{pmatrix}3&0\\-i/3&1/3\end{pmatrix}$. Both $g,g'$ preserve $J_2$, and $b$ is an integral unit. The equation $g'=agb$ holds with $a\in\mathrm{GL}_2(L)$, but the bottom right entry of $a$ has order $-1$. If $g'=k_1 g k_2$ with $k_1,k_2\in K$, then $g'$ is a product of two invertible matrices over $\mathcal O$ and has integral entries. Its bottom right entry has order $-1$, a contradiction. This deletes only the membership of $a$ in `GLint`.
+
+**The integer labels index the double cosets [Lean, read].** In `ZetaSumU.cartan_complete` at original lines 27–34, the input is a single $g\in G$. Line 31 calls `UnitaryDiv.exists_good_div` from §19.6.7, giving the same integral factors $a,b$ and a decreasing list $d$ of length $n$ with $d_i=-d_{n-1-i}$ and $g=a D_\varpi(d)b$. Line 32 calls `InertThetaCompare.exists_diag`. The paired powers of the fixed uniformizer multiply to $1$, so it gives an element $t\in G$ whose underlying matrix is $D_\varpi(d)$. Line 33 calls `T.unitaryDoubleCoset_of_GLintDoubleCoset` with inputs $t,g,a,b$ in that order. The conversion above gives $g=k_1tk_2$. Line 34 returns $i\mapsto d.\mathrm{getD}(i,0)$, $t$, the diagonal equality and the two factors. The default is unused at these indices because $|d|=n$.
+
+Every decreasing symmetric integer list gives a unitary diagonal by the same diagonal lemma. If two such diagonals lie in the same $K$ double coset, the $K$ factors also give an integral GL equivalence. The uniqueness in §19.6.7 forces equality of the lists. Thus these lists give a bijection with $K\backslash G/K$, including the single empty label in rank zero. Equivalently, the first $\lfloor n/2\rfloor$ entries form a weakly decreasing list of nonnegative integers, and the other entries are recovered by reflection and negation, with a zero in the middle for odd $n$. The next two consumers, `kerU_biInv` and `sph_eq`, use the actual $K$ factors to absorb multiplication and evaluate on the same diagonal, respectively. [A2, `HasSumUnramifiedZetaSumUnitaryInert.lean:27–50`](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets)
+
+**Reading scope.** The production proofs above belong to Levent Alpöge with Claude. The [declaration ledger](../sources/SOURCES.md#chapter-19-integral-unitary-double-cosets) identifies the Mathlib interfaces and the retained finite-module precompleteness supply. The graph evaluation through `UGraph.exists_kappa`, zonal existence and the Satake laws, the coset-sum and Haar comparisons, and the inert local-factor and Rallis inputs keep the scope of [§19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) and [§19.6.6](#1966-how-bounded-zonal-functions-constrain-satake-parameters). The literature context for the local quotient is Gan–Qiu–Takeda, arXiv:1207.4709v3, §11.6, printed p. 54. Independent review and Lean kernel replay of this section's dependency cone are [Open]. [Gan–Qiu–Takeda](https://arxiv.org/pdf/1207.4709v3#page=54) · [Contributions](../CONTRIBUTIONS.md#chapter-19-1969-integral-unitary-double-cosets)
+
 ## 19.7 Status of the open items
 
 | Section | Earlier [Open] item | Status now |
@@ -5121,8 +5281,9 @@ The pinned library construction is [Lean, read] at author level for the stated p
 | [19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) | Both ranges of the Fock Siegel–Weil formula | Author-level local R3 [Lean, read] for the range assembly, with the three named Published hypotheses. Independent review and kernel replay [Open]. |
 | [19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) | Inert local zeta integral | [Lean, read] at author-level local R3 for the conditional far-right evaluation, including the spherical-domain bound, coset transport and the exact archive ratio. A scoped same-source preliminary review accepted the internal A2 steps. Distinct-source review, kernel replay and the Lapid–Rallis normalization bridge remain [Open]. |
 | [19.6.6](#1966-how-bounded-zonal-functions-constrain-satake-parameters) | Trivial Satake bound from boundedness | [Lean, read] at author-level local R3 under `UnramDoublingInert`, with the same nonsplit `ParamBoundOn` consumer. Review and replay [Open]. |
-| [19.6.7](#1967-why-unitary-cartan-exponents-come-in-opposite-pairs) | Symmetric elementary divisors at inert places | [Lean, read] at author-level local R3. The separate unitary double-coset conversion is a named interface. |
+| [19.6.7](#1967-why-unitary-cartan-exponents-come-in-opposite-pairs) | Symmetric elementary divisors at inert places | [Lean, read] at author-level local R3. The integral unitary conversion is proved in [§19.6.9](#1969-why-integral-gl-equivalence-gives-integral-unitary-double-cosets). |
 | [19.6.8](#1968-why-a-submodule-and-its-ambient-module-have-compatible-bases) | Compatible bases over a PID | [Lean, read] at author-level local R3 for the maximal image ideal, the paired kernel splittings and basis extension. Independent review and Lean kernel replay [Open]. |
+| [19.6.9](#1969-why-integral-gl-equivalence-gives-integral-unitary-double-cosets) | Integral unitary double-coset conversion and Cartan labels | [Lean, read] at author-level local R3 for the polynomial norm correction and the same two factors. Independent review and Lean kernel replay [Open]. |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in
 Sections 19.4 and 19.6 adds a case to the polarity table of Section 18.1.2: a literature slot
