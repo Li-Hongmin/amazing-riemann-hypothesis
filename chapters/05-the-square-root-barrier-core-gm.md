@@ -180,6 +180,8 @@ against a fixed archimedean degree cost $x$ plus a congruence/Selmer error from 
 
 [Strict Minkowski bounds at individual infinite places](#53127-strict-minkowski-bounds-at-individual-infinite-places)
 
+[From a small primitive integer to Hermite finiteness](#53128-from-a-small-primitive-integer-to-hermite-finiteness)
+
 [Finite-place completion and tensor norm transport](#53117-finite-place-completion-embeddings-and-tensor-norm-transport)
 
 [Real-place tensor norms in the Hermitian descent prerequisite](#53118-the-same-tensor-norm-witness-at-a-real-place)
@@ -3150,6 +3152,88 @@ forces $|a|_{w_0}\ge1$, since if $|a|_{w_0}<1$ the entire product is less than $
 | Mathlib's complex generator | `exists_ne_zero_mem_ideal_lt'` → `exists_ne_zero_mem_ringOfIntegers_lt'` → `exists_primitive_element_lt_of_isComplex`. There the other radii are $1$ and $f(w_0)=\sqrt B$, so the imaginary bound is $B$. The corollary gives a primitive integer, with all embedding moduli bounded by $\sqrt{1+B^2}$. `finite_of_discr_bdd_of_isComplex` calls this generator for its bounded-coefficient minimal polynomial argument. |
 
 The table records the local source route. The narrow rectangle enters the complex-generator branch, while the ordinary bodies supply the Dirichlet and A2 branches shown here. The proof bodies and inherited status boundaries are in the [declaration ledger](../sources/SOURCES.md#ch05-strict-minkowski-place-bounds). Lean kernel replay and compiled reachability from `Main` remain [Open].
+
+[§5.3.1.28](#53128-from-a-small-primitive-integer-to-hermite-finiteness) follows both primitive-integer branches through the full Hermite finiteness argument.
+
+### 5.3.1.28 From a small primitive integer to Hermite finiteness
+
+**Motivation.** A single generator presents a number field by its minimal polynomial. To obtain a finite list of presentations, we need a bounded number of integer coefficients and a bounded range for each coefficient. The norm estimate of [§17.4.18](17-behrends-sphere-lemma-and-host-geometry.md#17418-minkowski-volume-and-small-ordinary-class-representatives) supplies the degree bound through a discriminant inequality. The two primitive-integer estimates feeding out of [§5.3.1.27](#53127-strict-minkowski-bounds-at-individual-infinite-places) supply a simultaneous bound on the conjugates. Vieta's identities then put the coefficients in an integer box.
+
+**Example 1 (a real quadratic generator).** Put $s=\sqrt2$, $K=\mathbb Q(s)$, and $a=1+s$. The integral basis $(1,s)$ has trace matrix $\operatorname{diag}(2,4)$, so $\operatorname{disc}K=8$. The signature is $(2,0)$. The integer lattice has covolume $\sqrt8$ and strict volume threshold $4\sqrt8=8\sqrt2$. At the distinguished embedding $s\mapsto s$, use radius $B=3$, and at $s\mapsto-s$ use radius $1$. The open rectangle has area $12>8\sqrt2$, since $144>128$. The same integer $a$ has values $1+s$ and $1-s$. We have $0<1+s<3$ and $|1-s|=s-1<1$, using $1<s<2$. Since $s=a-1$, this integer generates $K$. The complete root product is
+$$
+(X-1-s)(X-1+s)=(X-1)^2-2=X^2-2X-1.
+$$
+With the common radius $R=3$, the two singleton products give $|c_1|\le 2R=6$ and the one pair product gives $|c_0|\le R^2=9$. The individual radii also give $|c_1|<3+1=4$ and $|c_0|<3\cdot1=3$. The uniform box from the coefficient lemma below has $C=3^2\binom{2}{1}=18$ at $D=2$. The exact root sum is $2$ and the product is $1-2=-1$, so $(c_0,c_1,c_2)=(-1,-2,1)$. [Milne, *Algebraic Number Theory*, v3.08, Example 2.41, p. 39, for the integral basis](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+**Example 2 (a complex place with two conjugate roots).** Put $t=\sqrt{-2}$ and $K=\mathbb Q(t)$, with $t\mapsto i\sqrt2$ at the chosen representative. The quadratic integral basis $(1,t)$ has trace matrix $\operatorname{diag}(2,-4)$, so $\operatorname{disc}K=-8$. Here $(r_1,r_2)=(0,1)$, the covolume is $\sqrt8/2=\sqrt2$, and the strict threshold is $4\sqrt2$. Use $B=3/2$ and the narrow rectangle of half-width $1$ and half-height $B$. Its area is $4B=6>4\sqrt2$, since $36>32$. The integer $a=t$ generates $K$ and has real part zero and absolute imaginary part $\sqrt2<3/2$. Its conjugate value is $-i\sqrt2$. Both roots have modulus $\sqrt2<R=\sqrt{1+B^2}=\sqrt{13}/2$. Multiplying both factors gives
+$$
+(X-i\sqrt2)(X+i\sqrt2)=X^2+2.
+$$
+The two singleton products give $|c_1|\le 2R=\sqrt{13}<4$, and the pair gives $|c_0|\le R^2=13/4<4$. Both coefficients therefore belong to $[-3,3]\cap\mathbb Z$. The uniform box has $C=\lceil(13/4)\binom{2}{1}\rceil=7$ at $D=2$. The exact sum is zero and the exact product is $(i\sqrt2)(-i\sqrt2)=2$, so $(c_0,c_1,c_2)=(2,0,1)$. This complex place supplies two roots for Vieta's identities. [Milne, v3.08, Example 2.41, p. 39](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+**Definitions.** For a number field $K$, put $d_K=\operatorname{disc}K$, $n=[K:\mathbb Q]$ and write $(r_1,r_2)$ for its signature. We use one place for each real embedding and one for each conjugate pair of nonreal embeddings, with ordinary absolute value or modulus. Thus $n=r_1+2r_2$. A primitive integer means $a\in\mathcal O_K$ with $\mathbb Q(a)=K$. Its monic minimal polynomial over $\mathbb Q$ is denoted by $p_a$. A fixed ambient field $A$ of characteristic zero contains its canonical copy of $\mathbb Q$.
+
+**Lemma (a degree bound from the discriminant). [Lean, read]** If $|d_K|\le N$ for a natural number $N$, then $N\ge1$ and
+$$
+n\le D,\qquad
+D=\max\left\{1,\left\lfloor\frac{\log(9N/4)}{\log(3\pi/4)}\right\rfloor\right\}.
+$$
+
+*Proof.* The trace pairing is nondegenerate by separability, so $d_K$ is a nonzero integer. Apply the small-element norm bound of §17.4.18 to the unit ideal. It supplies $0\ne u\in\mathcal O_K$ with
+$$
+1\le |N_{K/\mathbb Q}(u)|\le
+(4/\pi)^{r_2}\frac{n!}{n^n}\sqrt{|d_K|}.
+$$
+The left inequality uses integrality and nonvanishing of the norm. Divide by the positive factor of $\sqrt{|d_K|}$ and square to obtain
+$$
+|d_K|\ge \frac{n^{2n}}{(4/\pi)^{2r_2}(n!)^2}\ge
+L_n,\qquad L_n=\frac{n^{2n}}{(4/\pi)^n(n!)^2}.
+$$
+The second step uses $2r_2\le n$ and $4/\pi\ge1$. Put $b=3\pi/4>1$. For $n=2$, $L_2=\pi^2/4=(4/9)b^2$. For every $m\ge2$, the factorial and power ratios give
+$$
+\frac{L_{m+1}}{L_m}=\frac{\pi}{4}(1+1/m)^{2m}
+\ge\frac{\pi}{4}(1+2m/m)=b,
+$$
+by keeping the constant and linear terms of the binomial expansion. Induction gives $|d_K|\ge(4/9)b^n$ for $n\ge2$. Then $b^n\le9N/4$ gives the floor bound, and the maximum includes $n=1$. [Pinned norm and discriminant bounds](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean#L195-L271) · [Logarithm and floor](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean#L329-L367)
+
+**Lemma (one primitive integer with all conjugates bounded). [Lean, read]** Suppose $|d_K|\le N$ and $n\le D$, for integers $N,D\ge1$. Set $B=2^D\sqrt N+1$ and $R=\sqrt{1+B^2}$. There exists a primitive integer $a$ with $|\sigma(a)|<R$ for every embedding $\sigma:K\to\mathbb C$. If a real place is used, the tighter radius $B$ suffices.
+
+*Proof.* The covolume formula of [§17.4.18.1](17-behrends-sphere-lemma-and-host-geometry.md#174181-why-ideal-norm-is-a-covolume-ratio), with ideal norm one, gives
+$$
+M_{\mathcal O_K}=2^n2^{-r_2}\sqrt{|d_K|}\le 2^D\sqrt N<B.
+$$
+A real distinguished place $w_0$ with radius $B$ and all other radii $1$ gives volume $2^{r_1}\pi^{r_2}B$. The factor multiplying $B$ is at least $1$. Thus `exists_primitive_element_lt_of_isReal` gives a single primitive integer $a$ with $|a|_w<\max\{B,1\}=B$ at every place.
+
+A complex distinguished place instead uses parameter $\sqrt B$ there and $1$ elsewhere. Its volume is $2^{r_1+2}\pi^{r_2-1}B$, since the pair at $w_0$ contributes $(\sqrt B)^2=B$ to the radius product. The factor multiplying $B$ is again at least $1$. The inherited `exists_primitive_element_lt_of_isComplex` gives a single primitive integer with $|a|_w<R$ at every place. At $w_0$ the modulus bound combines $|\Re\sigma_{w_0}(a)|<1$ and $|\Im\sigma_{w_0}(a)|<B$. At all other places the bound is $1$.
+
+A number field has an embedding into $\mathbb C$, and hence at least one place. Apply a branch available for that field. Every embedding represents a place, and conjugate embeddings have equal modulus. Consequently the same $a$ in the selected branch satisfies all the embedding bounds. When both branches are available, either witness suffices. [Pinned threshold comparison](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean#L369-L384) · [Inherited generator proofs](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean#L529-L575)
+
+**Lemma (a finite box of generating polynomials). [Lean, read]** Suppose $a$ is a primitive integer in $K$, $n\le D$, and $|\sigma(a)|\le R$ for every complex embedding, where $R>0$. Then $p_a=\sum_{j=0}^n c_j X^j$ with integer coefficients and
+$$
+|c_j|\le\binom n j R^{n-j}\quad(0\le j\le n),\qquad
+|c_j|\le C=\left\lceil\max\{R,1\}^D\binom D{\lfloor D/2\rfloor}\right\rceil
+\quad(j\ge0),
+$$
+where $c_j=0$ above the degree.
+
+*Proof.* Since $a$ is integral, its monic rational minimal polynomial divides a monic integer polynomial annihilating $a$. By Gauss's lemma a monic rational factor of a monic integer polynomial is integral, so $p_a\in\mathbb Z[X]$. Evaluation has kernel $(p_a)$ and image $\mathbb Q[a]=\mathbb Q(a)=K$, since the quotient by the irreducible $p_a$ is a field. The power basis thus gives $\deg p_a=n$. Every complex root $z$ of $p_a$ defines an embedding by evaluating this quotient at $z$. Conversely, applying any embedding to $p_a(a)=0$ gives a root. The roots $z_1,\dots,z_n$ are distinct by separability, and
+$$
+p_a(X)=\prod_{\ell=1}^{n}(X-z_\ell).
+$$
+The coefficient $c_j$ is $(-1)^{n-j}$ times the sum of all products of $n-j$ distinct indexed roots. There are $\binom n{n-j}=\binom n j$ terms, each of modulus at most $R^{n-j}$. The triangle inequality gives the first bound, including the empty product for $j=n$. For the uniform estimate, use $n-j\le D$ and $\max\{R,1\}\ge1$. Inclusion of $j$-subsets gives $\binom n j\le\binom D j$. Consecutive binomial coefficients have ratio $(D-j)/(j+1)$, so the middle coefficient is a maximum. Taking the ceiling gives the common integer bound. [Pinned embedding and coefficient argument](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.lean#L74-L103) · [Pinned polynomial estimate](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Polynomial.lean#L169-L217)
+
+**Theorem (Hermite finiteness). [Lean, read]** Fix $N\in\mathbb Z_{\ge0}$. In any fixed characteristic-zero field $A$, only finitely many intermediate fields $K$ of $A/\mathbb Q$ are finite over $\mathbb Q$ with $|d_K|\le N$. There are also only finitely many $\mathbb Q$-isomorphism classes of abstract number fields with $|d_K|\le N$.
+
+*Proof.* If $N=0$, the family is empty by $d_K\ne0$. Otherwise take $D$ from the degree lemma, $B$ and $R$ from the primitive-integer lemma, and $C$ from the coefficient lemma. A polynomial of degree at most $D$ with integer coefficients in $[-C,C]$ is specified by its tuple $(c_0,\ldots,c_D)$, padded by zeros above its degree. There are at most $(2C+1)^{D+1}$ tuples. Take the finite family of nonzero polynomials they encode. Over $A$ the integer coefficient map is injective by characteristic zero, so each member stays nonzero and has at most its degree many roots. The union $T$ of these root sets in $A$ is finite. For every eligible $K\subseteq A$, its chosen $a$ is a root in $A$ of one of these polynomials, and $K=\mathbb Q(a)$. Thus the eligible intermediate fields lie in the image of $T$ under $z\mapsto\mathbb Q(z)$.
+
+For an abstract $K$, the same $p_a$ is irreducible over $\mathbb Q$ and evaluation gives $\mathbb Q[X]/(p_a)\simeq K$. The polynomials in the finite family that are irreducible over $\mathbb Q$ therefore give a finite list of field presentations. One may discard those outside the discriminant bound and identify isomorphic entries. Discriminant is invariant under $\mathbb Q$-isomorphism, since an isomorphism carries an integral basis and its trace matrix to one for the target. The resulting list counts isomorphism classes of fields. [Pinned finite root union](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Roots.lean#L595-L631) · [Pinned Hermite proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean#L397-L512)
+
+**Remarks.**
+
+- *Fixed degree and varying degree.* For fixed degree $n$, use $D=n$ directly in the last two lemmas. The finite-family argument then proves finiteness within that degree. The degree lemma is what lets an upper bound on $|d_K|$ alone control fields of all degrees.
+- *Deleting the all-embeddings condition.* In the fixed field $\mathbb Q(\sqrt2)$ put $\epsilon=1+\sqrt2>1$ and take $a_m=\epsilon^m$ for $m\ge1$. These are algebraic integers. At $\sqrt2\mapsto-\sqrt2$ one has $|a_m'|=(\sqrt2-1)^m=\epsilon^{-m}<1$, while at the positive embedding the value $\epsilon^m$ is unbounded. The values differ in modulus, so $a_m$ is nonrational and generates the quadratic field. Its polynomial is $X^2-(\epsilon^m+(1-\sqrt2)^m)X+(-1)^m$. The linear coefficient has absolute value at least $\epsilon^m-\epsilon^{-m}$, which tends to infinity. The absolute norm is always $1$ and the field discriminant stays $8$. Even with integrality, primitivity, fixed degree and this norm bound, a bound in a single embedding gives no uniform coefficient box.
+- *Two inputs from the preceding subsection.* The ordinary product-body integer supply feeds `exists_primitive_element_lt_of_isReal`, called at `Discriminant/Basic.lean:417`. The narrow-rectangle integer supply feeds `exists_primitive_element_lt_of_isComplex`, called at line 466. The ordinary Dirichlet and A2 approximation uses from §5.3.1.27 retain their stated scope. Both Hermite branches pass a bound for every place to `InfinitePlace.le_iff_le` and use `Embeddings.coeff_bdd_of_norm_le` at lines 422–423 and 471–472. Mathlib keeps the real branch's smaller box by taking $R=B$ there. The library uses an empty root set for the zero polynomial, and both branches use monic witnesses. `finite_of_finite_generating_set` chooses a generator for each eligible intermediate field and uses generation to show that the choice is injective. The final proof takes the union of the real-place and complex-place subfamilies, which can overlap, and uses the existence of an infinite place. [Pinned proof bodies and line map](../sources/SOURCES.md#ch05-hermite-finiteness)
+- *Classical proof and archive consumer.* Milne attributes the theorem to Hermite (1857), bounds the degree via Minkowski and uses a narrow rectangle in the totally imaginary case. The pinned Mathlib complex branch only needs a complex place. In A2, `finite_unramified_bounded_degree` calls `NumberField.finite_of_discr_bdd` in its fixed algebraic closure $\Omega$ and uses a single absolute discriminant bound from the ramification data and relative degree bound. The proof above and its source reading are at author level. The predecessor's extraction and Chapter 17's norm and covolume retain their recorded review scopes. The source ledger records the deeper library interfaces and the open status of independent review, kernel replay and compiled reachability. [Milne, v3.08, Theorem 8.43, pp. 151–152](https://www.jmilne.org/math/CourseNotes/ANT.pdf) · [Pinned Mathlib and A2 ledger](../sources/SOURCES.md#ch05-hermite-finiteness)
 
 ## 5.4 Lemmas and proofs
 

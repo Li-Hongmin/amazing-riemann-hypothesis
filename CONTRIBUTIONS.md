@@ -2891,3 +2891,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Spencer Bloch and Kazuya Kato.** The classical local finite condition and de Rham dimension identity. [Printed pp. 353 and 355](https://virtualmath1.stanford.edu/~conrad/BSDseminar/refs/BKTamagawa.pdf)
 - **Mathlib contributors.** The pinned finite-product rank and module-topology linear continuity lemmas. [Source ledger](sources/SOURCES.md#chapter-11-nine-adjoint-weights-and-finite-cocycles)
 - **This book.** Hongmin Li with Codex presents the conditional proof, the boundary and quotient columns, the two procyclic hand calculations and the continuity deletion. [Textbook section](chapters/11-the-window-bound-vwin.md#11495-how-nine-adjoint-weights-give-the-local-finite-cocycle-dimensions)
+
+### Chapter 5 §5.3.1.28 · Hermite finiteness
+
+- **Charles Hermite and Hermann Minkowski.** The finiteness theorem and geometry-of-numbers bounds are classical. J. S. Milne gives the degree reduction and the real and complex constructions in [Theorem 8.43, pp. 151–152](https://www.jmilne.org/math/CourseNotes/ANT.pdf).
+- **Mathlib community.** Xavier Roblot is credited in the discriminant and convex-body files. The embedding, coefficient and finite-root producers are credited by their file headers in the [declaration ledger](sources/SOURCES.md#ch05-hermite-finiteness).
+- **Levent Alpöge with Claude.** The fixed A2 proof uses the Mathlib theorem for the family of extensions of bounded relative degree that are unramified outside a finite set. [A2 call site](sources/SOURCES.md#ch05-hermite-finiteness)
+- **This book.** Hongmin Li with Codex gives the complete English proof, the real and complex hand computations, the single-embedding comparison and the local declaration map. [§5.3.1.28](chapters/05-the-square-root-barrier-core-gm.md#53128-from-a-small-primitive-integer-to-hermite-finiteness)
