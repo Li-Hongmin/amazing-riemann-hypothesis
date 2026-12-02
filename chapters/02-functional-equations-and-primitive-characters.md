@@ -3027,7 +3027,7 @@ $$
 $$
 In the proof of `setIntegral_mul_left_eq` the preimage is used with the function $u\mapsto h(vu)$, giving exactly the same equality. Inversion likewise preserves Haar measure on the abelian $J^1$ and takes the domain to another domain. The representative for $u$ in $D_1^{-1}$ uses the inverse of the diagonal multiplier for $u^{-1}$ in $D_1$. Hence the integral of $h(u^{-1})$ on $D_1$ equals that of $h(u)$. These are the changes of domain in `TateTheta.lean:59–131`.
 
-The character is integrable on $D_1$ by continuity, bounded modulus and finite mass. Its diagonal invariance gives $\chi(v)c_\chi=c_\chi$. Cancel the nonzero factor $\chi(v)-1$ to obtain $c_\chi=0$. The same $v$ satisfies $\chi(v)^{-1}\ne 1$ and works for the inverse character. If the restriction is trivial, integrate $1$ and use the quotient pushforward on the whole space. These are `setIntegral_char_eq_zero` and `setIntegral_char_eq_volume` (`TateTheta.lean:133–162)), consumed by the two `thetaConstant` lemmas in `TateMain.lean:248–256`. [Source ledger](../sources/SOURCES.md#ch02-tate-norm-one-residues-sources)
+The character is integrable on $D_1$ by continuity, bounded modulus and finite mass. Its diagonal invariance gives $\chi(v)c_\chi=c_\chi$. Cancel the nonzero factor $\chi(v)-1$ to obtain $c_\chi=0$. The same $v$ satisfies $\chi(v)^{-1}\ne 1$ and works for the inverse character. If the restriction is trivial, integrate $1$ and use the quotient pushforward on the whole space. These are `setIntegral_char_eq_zero` and `setIntegral_char_eq_volume` (`TateTheta.lean:133–162`), consumed by the two `thetaConstant` lemmas in `TateMain.lean:248–256`. [Source ledger](../sources/SOURCES.md#ch02-tate-norm-one-residues-sources)
 
 **Lemma 2 (the shifted Mellin transform of the same integral).** Put $\alpha=\operatorname{archExponent}(w,\chi)$, so $\chi(\sigma_w(t))=t^{i\alpha}$. For $\Re s>1$ the global Tate integral equals
 $$
@@ -3079,6 +3079,147 @@ For the norm character with $\tau=1$, replacing $s+i$ by $s-i$ would predict the
 The upper forwarding theorem has its own consumer in `HeckeTheorem.lean:83–98`, which uses the Fourier scaling identity at zero and multiplies by the completion factor at $1-i\tau$. The Dedekind production at `DedekindContinuation.lean:63–89` takes the reflected lower limit. The reflection starts with `tateZetaAt_one_sub`, where the dual of the pair is the pair for $(\widehat F,\chi^{-1})$. Double Fourier transformation reflects the argument of $F$. The theta sum absorbs this reflection by $\xi\mapsto-\xi$, and the zero value is fixed. The inverse character has exponent $-\alpha$, so $1-s+i\alpha=1-(s-i\alpha)$. These identifications let `WeakFEPair.functional_equation` give the reflection, and `HeckeTheoremFE.lean:53–84` uses the Fourier test-function comparison to introduce the root number. At the Dedekind call site $t=1-s$ sends the puncture at $1$ to the puncture at $0$, with $s-1=-t$. The later reciprocal Gamma cancellation and the real class-number identification of $V$ are the existing steps of §2.5.2.7. [Source ledger](../sources/SOURCES.md#ch02-tate-norm-one-residues-sources)
 
 **Reading boundary.** [Lean, read] refers here to the indicated local proof bodies in fixed A2 (joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`) and the stated interfaces in Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. [Lean] marks the deeper named inputs, including the compact covering, adelic Poisson engine and local bounds. [Paper] Tate's 1950 Princeton thesis proves the classical continuation with the exceptional norm characters and the two zero-frequency contributions in Main Theorem 4.4.1, original folio 4.16, and the integration and averaging proof on folios 4.16–4.18. The calculation here uses A2's separate additive and multiplicative normalizations. [Open] Transitive proof review, kernel replay, Main reachability and independent review of this subsection. [Tate thesis, PDF pp. 50–52](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=50) · [Source ledger](../sources/SOURCES.md#ch02-tate-norm-one-residues-sources)
+
+<a id="adelic-poisson"></a>
+
+#### 2.5.2.9 How scaling an adelic lattice sum gives the dual lattice sum
+
+The theta sum in §2.5.2.8 evaluates a Schwartz–Bruhat function on diagonal field elements after multiplication by an idele. Start with a single finite-adelic coset indicator. Its support cuts the diagonal down to a translate of a fractional ideal. At infinity that ideal is a lattice. The finite Fourier transform selects precisely its trace-dual frequencies and supplies the reciprocal of the lattice covolume.
+
+**Example 1. A shifted Gaussian over $\mathbb Q$.** Write $e(t)=\exp(2\pi it)$. Use Lebesgue measure and the kernel $e(-xy)$ on $\mathbb R$. On $\mathbb Q_p$ use the positive fractional-part character $e(\{x\}_p)$ and Haar measure giving $\mathbb Z_p$ mass one. Here $\{x\}_p$ represents $x\bmod\mathbb Z_p$ by an element of $\mathbb Z[1/p]\cap[0,1)$. Take
+$$
+F(x)=e^{-\pi x_\infty^2}\mathbf 1_{1+3\mathbb Z_3}(x_3)
+      \prod_{p\ne3}\mathbf 1_{\mathbb Z_p}(x_p).
+$$
+The finite subgroup comes from $I=3\mathbb Z$. The diagonal support is $1+3\mathbb Z$ and the trace dual is $I^\vee=\frac13\mathbb Z$. At $3$, the index $[\mathbb Z_3:3\mathbb Z_3]$ is $3$ and the annihilator is $3^{-1}\mathbb Z_3$. Translating by $1$ gives the Fourier factor $\frac13 e(\{y_3\}_3)\mathbf 1_{3^{-1}\mathbb Z_3}(y_3)$. At every other prime the factor is $\mathbf 1_{\mathbb Z_p}(y_p)$. Indeed, translation within each subgroup forces the character integral to vanish outside its annihilator, and the integral on the annihilator is the subgroup's mass. At infinity the Gaussian has transform $G(y)=e^{-\pi y^2}$. Differentiation under the integral and integration by parts give $G'(y)=-2\pi y G(y)$. Squaring the integral at zero and using polar coordinates gives $G(0)=1$. The unscaled formula is
+$$
+\sum_{n\in\mathbb Z}e^{-\pi(1+3n)^2}
+=\frac13\sum_{m\in\mathbb Z}e^{-\pi m^2/9}e(m/3).
+$$
+The left coefficient is $1$ and the right coefficient $1/3$ is both the finite mass and the reciprocal of the covolume of $3\mathbb Z$.
+
+Take the idele $a$ with $a_\infty=2$, $a_3=3$, and $a_p=1$ elsewhere. Its module is $2/3$. The conditions $3\xi\in1+3\mathbb Z_3$ and $\xi\in\mathbb Z_p$ elsewhere say that $\xi-\frac13$ is integral everywhere, hence $\xi\in\frac13+\mathbb Z$. On the right $y=a^{-1}\eta$ has $y_3=\eta/3$ and $y_p=\eta$ for $p\ne3$. The finite support requires $\eta\in\mathbb Z$. Its phase is $e(\eta/3)$ and the real Fourier factor is $e^{-\pi(\eta/2)^2}$. The scaled formula reads
+$$
+\sum_{n\in\mathbb Z}e^{-4\pi(n+1/3)^2}
+=\frac12\sum_{m\in\mathbb Z}e^{-\pi m^2/4}e(m/3),
+\qquad
+\frac12=\frac32\cdot\frac13.
+$$
+In real coordinates the lattice is $2\mathbb Z$ with shift $2/3$, dual $\frac12\mathbb Z$ and covolume $2$. Pairing the shift with $m/2$ gives $e(m/3)$. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Example 2. A ramified ideal of $\mathbb Q(i)$.** Use the embedding $i\mapsto i$ and put $R=\mathbb Z[i]$ and $\varpi=1+i$. The trace form is $B(z,w)=2\Re(zw)$ and the measure is $2\,d\Re z\,d\Im z$. The integral basis $(1,i)$ has trace matrix $\operatorname{diag}(2,-2)$, hence discriminant $-4$ and codifferent $(2i)^{-1}R=\frac12R$. The ideal $I=\varpi R$ has index $2$ because $R/(\varpi)=\mathbb F_2$. Since $\varpi^2=2i$, the different has order $2$ at the sole prime $\mathfrak p=(\varpi)$ over $2$ and order zero elsewhere. Testing $\eta\in K$ against $(\varpi,i\varpi)$ gives $2\Re(\varpi\eta),-2\Im(\varpi\eta)\in\mathbb Z$. Therefore
+$$
+I^\vee=(2i\varpi)^{-1}R=\varpi^{-3}R.
+$$
+The parallelogram of $I$ has ordinary area $|\varpi|^2=2$ and trace-measure area $4$.
+
+Let $F(z,x_f)=e^{-2\pi |z|^2}\mathbf 1_{H_I}(x_f)$, where $H_I$ has factor $\varpi\mathcal O_{\mathfrak p}$ at $\mathfrak p$ and $\mathcal O_v$ elsewhere. The local index at $\mathfrak p$ is $2$. The mass of $\mathcal O_{\mathfrak p}$ is $1/2$, as the global integral finite mass is $|-4|^{-1/2}=1/2$ and the local integral masses elsewhere are one. The mass of $\varpi\mathcal O_{\mathfrak p}$ is $1/4$. The finite Fourier factor at $\mathfrak p$ is $\frac14\mathbf 1_{\varpi^{-3}\mathcal O_{\mathfrak p}}$, and elsewhere it is $\mathbf 1_{\mathcal O_v}$. There is no translation phase. If $z=x+iy$ and $w=s+it$, the real Fourier frequencies are $(2s,-2t)$. The one-variable Gaussian formula with dilation by $\sqrt2$ gives $2^{-1/2}e^{-2\pi s^2}$ and $2^{-1/2}e^{-2\pi t^2}$ in the two integrals. The factor $2$ in the measure gives $\widehat\phi_\infty(w)=e^{-2\pi|w|^2}$. Substituting $\xi=\varpi(m+in)$ and $\eta=\varpi^{-3}(m+in)$ gives
+$$
+\sum_{m,n\in\mathbb Z}e^{-4\pi(m^2+n^2)}
+=\frac14\sum_{m,n\in\mathbb Z}e^{-\pi(m^2+n^2)/4}.
+$$
+Now take $a_\infty=2$, $a_{\mathfrak p}=\varpi$, and $a_v=1$ elsewhere at the finite places. The complex determinant is $4$ and the finite module is $1/2$, so $|a|_{\mathbb A}=2$. The scaled finite support on the left selects $R$. On the right $\eta/\varpi$ must lie in $\varpi^{-3}\mathcal O_{\mathfrak p}$ and $\eta$ must be integral elsewhere, so $\eta\in\varpi^{-2}R=\frac12 R$. The complex Fourier argument is $\eta/2\in\frac14R$, the trace dual of $2R$. The scaled equality is
+$$
+\sum_{m,n\in\mathbb Z}e^{-8\pi(m^2+n^2)}
+=\frac18\sum_{m,n\in\mathbb Z}e^{-\pi(m^2+n^2)/8}.
+$$
+The left coefficient is $1$. The right coefficient $1/8$ is $(1/2)(1/4)$ on the adelic side and the reciprocal of the trace-measure area of $2R$ on the lattice side. Both equalities can also be checked by applying the one-variable Gaussian summation to each integer coordinate. [Milne, Algebraic Number Theory v3.08, Example 2.41, p. 39](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=39) · [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Definitions.** Fix a number field $K$ with ring of integers $R$, absolute discriminant $\Delta=|\operatorname{disc}K|$, and $r_1$ real and $r_2$ complex places. Write $\iota$, $\iota_f$ and $\iota_\infty$ for the diagonal maps into $\mathbb A_K$, the finite adeles, and the mixed space $E=\mathbb R^{r_1}\times\mathbb C^{r_2}$. Choose one embedding for each complex place. The trace pairing and infinite Haar measure are
+$$
+B(x,y)=\sum_{w\text{ real}}x_wy_w+2\sum_{w\text{ complex}}\Re(x_wy_w),
+\qquad d\mu_\infty=2^{r_2}\,dx,
+$$
+where $dx$ is real coordinate Lebesgue measure. In particular $B(\iota_\infty\xi,\iota_\infty\eta)=\operatorname{Tr}_{K/\mathbb Q}(\xi\eta)$. The fixed additive Haar measure $d\mu$ is the product of this measure with finite Haar $\mu_f$, for which $\mu_f(\prod_{v<\infty}\mathcal O_v)=\Delta^{-1/2}$. Write $\psi$ for A2's <code>adelicChar</code> and $\psi_f$ for its finite restriction. Then $\psi(xy)=e(-B(x_\infty,y_\infty))\psi_f(x_fy_f)$, and $\psi$ is trivial on $\iota(K)$. For precision, A2 computes $\psi(x)$ by choosing $k\in K$ with $x_f-\iota_f(k)$ in the finite codifferent and taking $e(-B(x_\infty-\iota_\infty(k),1))$, where $1$ is the vector with every coordinate one. In the rational example this gives the stated positive local fractional-part character by taking $k$ to be the local fractional part with denominator a power of $p$.
+$$
+\widehat F(y)=\int_{\mathbb A_K}F(x)\psi(xy)\,d\mu(x).
+$$
+For $F=\phi\otimes g$ with $\phi$ Schwartz on $E$ and $g$ locally constant and compactly supported on the finite adeles, this integral factors as
+$$
+\widehat F(y)=\widehat\phi_\infty(y_\infty)\widehat g_f(y_f),\qquad
+\widehat\phi_\infty(q)=\int_E\phi(x)e(-B(x,q))\,d\mu_\infty(x),\qquad
+\widehat g_f(z)=\int_{\mathbb A_{K,f}}g(u)\psi_f(uz)\,d\mu_f(u).
+$$
+The Schwartz–Bruhat space here is the complex linear span of such tensors. The finite factors are bounded on compact support and Schwartz decay gives integrability at infinity. The factorization follows by the product integral on these same measures. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+For a nonzero fractional ideal $I$, write $I_v=\pi_v^{n_v}\mathcal O_v$, $H_I=\prod_{v<\infty}I_v$ inside the finite adeles, and $N(I)=\prod_{v<\infty}q_v^{n_v}$, where $q_v=|\mathcal O_v/\pi_v\mathcal O_v|$. Only finitely many $n_v$ are nonzero. Write $L_I=\iota_\infty(I)$ and $\mathfrak D_K$ for the different. The trace-dual and lattice identities of §17.4.18.1–2 give
+$$
+I^\vee=\{\eta\in K:\operatorname{Tr}_{K/\mathbb Q}(\eta I)\subseteq\mathbb Z\}
+      =\mathfrak D_K^{-1}I^{-1},\qquad
+\operatorname{covol}_{\mu_\infty}(L_I)=N(I)\sqrt{\Delta}.
+$$
+The dual of $L_I$ for $B$ is $L_{I^\vee}$. The field trace-dual basis embeds as the mixed trace-dual basis, so integral coordinates in that basis give all test vectors, including those initially sought in $E$. The covolume is the real-coordinate value $2^{-r_2}N(I)\sqrt{\Delta}$ multiplied by $2^{r_2}$. [Ideal norms and covolumes](17-behrends-sphere-lemma-and-host-geometry.md#174181-why-ideal-norm-is-a-covolume-ratio) · [Trace duals and the different](17-behrends-sphere-lemma-and-host-geometry.md#174182-integral-trace-duals-and-the-different) · [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Lemma 1 (finite support and its Fourier transform).** For $b\in\mathbb A_{K,f}$ there is $c\in K$ with $b-\iota_f(c)\in H_I$. The diagonal slice of $b+H_I$ is $c+I$. Moreover,
+$$
+\widehat{(\mathbf 1_{b+H_I})}_f(y_f)
+=\frac{\psi_f(by_f)}{N(I)\sqrt{\Delta}}\,\mathbf 1_{H_{I^\vee}}(y_f).
+$$
+
+*Proof.* A nonzero field element in $I$ satisfies the local valuation bounds by containment of its principal ideal in $I$. The zero element satisfies them as well. Conversely, if $\xi$ satisfies the bounds, then $\xi\zeta$ is integral at every finite prime for each $\zeta\in I^{-1}$. Invertibility of $I$ gives $\xi\in I$ from $\xi I^{-1}\subseteq R$. To find $c$, choose $d\in I$ with $d\ne0$ and apply integral finite-adelic approximation to $d^{-1}b$. The approximation chooses a nearby field element in each exceptional completion and invokes finite valuation approximation with integrality away from those places. It yields $k\in K$ with $d^{-1}b-\iota_f(k)\in H_R$. Thus $c=dk$ works by $dH_R\subseteq H_I$. Subtracting this representative gives exactly $\xi-c\in I$. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+At a finite place let $\delta_v$ be the order of the different. The annihilator of $\mathcal O_v$ for the local trace character is $\pi_v^{-\delta_v}\mathcal O_v$. This tests triviality on every integral multiple. In <code>forall_localAdelicChar_mul_eq_one_iff</code>, A2 approximates the local frequency by a field element integral at the other places. Testing the representative against global integers yields integral field traces. The inverse different test then applies to the representative, and the local integral approximation error belongs to the codifferent. Testing $H_I$ on adeles supported at a single place gives $\pi_v^{n_v}y_v\in\pi_v^{-\delta_v}\mathcal O_v$ for every $v$. Conversely these inclusions put each product $xy_f$, $x\in H_I$, in the finite codifferent, where $\psi_f=1$. Thus the annihilator is $H_{I^\vee}$. The index $[\mathcal O_v:\pi_v\mathcal O_v]=q_v$ gives the Haar factor $q_v^{-1}$ for a uniformizer and $q_v^{-n_v}$ for an integer power, including negative powers by inversion. The finite idele with coordinates $\pi_v^{n_v}$ sends $H_R$ to $H_I$, giving $\mu_f(H_I)=N(I)^{-1}\Delta^{-1/2}$. For separate local Haar factors one can give $\mathcal O_v$ mass $q_v^{-\delta_v/2}$. The product is $\Delta^{-1/2}$ since $N(\mathfrak D_K)=\Delta$, so Haar uniqueness identifies this product convention with the fixed measure. [Local conductor background](03-landau-window-criterion.md#trace-character-conductor) · [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+Integration over $H_I$ gives its mass at an annihilating frequency. At any other frequency choose $h\in H_I$ with $\psi_f(hy_f)\ne1$. Translation by $h$ preserves the subgroup and multiplies the integral by $\psi_f(hy_f)$, forcing it to be zero. Translation by $b$ inserts $\psi_f(by_f)$. At $y_f=\iota_f(\eta)$ with $\eta\in I^\vee$, the phase is $\psi_f(\iota_f(c\eta))$ because $b-\iota_f(c)$ lies in $H_I$. The global character is trivial on $K$ and has the negative sign at infinity, so $\psi_f(\iota_f(c\eta))=e(\operatorname{Tr}_{K/\mathbb Q}(c\eta))$. Replacing $c$ by $c+\xi$ for $\xi\in I$ changes the exponent by an integer. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Lemma 2 (the Archimedean sum).** For $d\in E$ and Schwartz $\phi$, both sums below converge absolutely and
+$$
+\sum_{\lambda\in L_I}\phi(\lambda+d)
+=\frac{1}{N(I)\sqrt{\Delta}}
+  \sum_{\nu\in L_{I^\vee}}\widehat\phi_\infty(\nu)e(B(\nu,d)).
+$$
+
+*Proof.* On the complex coordinates the maps $P$ and $Q$ given by $z\mapsto\sqrt2\,z$ and $z\mapsto\sqrt2\,\bar z$, respectively, extend by the identity on the real coordinates. Then $B(x,y)=\langle Px,Qy\rangle$ for the Euclidean scalar product, and $P$ sends $\mu_\infty$ to ordinary volume. Consequently the transform is the Euclidean Fourier transform of $\phi\circ P^{-1}$ evaluated at $Qy$. In particular it is Schwartz. The Euclidean dual of $P L_I$ is $Q L_{I^\vee}$ by the integral pairing test, and $P$ preserves the specified covolume. This gives the two reindexings in <code>idealLattice_poisson_summation</code>.
+
+A full lattice in dimension $n$ has $O((1+R)^n)$ points of norm at most $R$. A real lattice basis bounds its integer coordinates by a constant times $R$. A Schwartz estimate of order greater than $n$, summed on dyadic shells, bounds the series of norms, uniformly for shifts in each bounded set. A2 makes this estimate with a majorant proportional to $(1+\|\lambda\|)^{-(n+1)}$ and invokes inverse-power summability on the lattice. The dual sum has the same convergence for the transformed Schwartz function because the phase has modulus one.
+
+Periodize $h=\phi\circ P^{-1}$ over $M=P L_I$. The uniform estimate gives a continuous function on the torus $E/M$. For a Euclidean dual frequency $q$, integrate against $e(-\langle x,q\rangle)$ over a basis parallelepiped with probability measure. The translates tile $E$ and the character is unchanged under translation by $M$. The sum and integral interchange because the sum of the integrals of the norms in volume measure equals $\int_E |h(x)|\,dx$. Passing from volume to probability divides by the covolume, giving Fourier coefficient $\widehat h(q)/\operatorname{covol}(M)$. These coefficients are absolutely summable, so torus Fourier reconstruction evaluates the series at $Pd$. The positive phase is $e(\langle Q\nu,Pd\rangle)=e(B(\nu,d))$. Substitution of $\operatorname{covol}(M)=N(I)\sqrt{\Delta}$ gives the claim. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Theorem (scaled adelic Poisson summation).** For the same $K,\mu,\psi$ and any $F$ in the Schwartz–Bruhat space just defined, let $a\in\mathbb A_K^\times$ and put
+$$
+|a|_{\mathbb A}=
+ \prod_{w\text{ real}}|a_w|\prod_{w\text{ complex}}|a_w|^2
+ \prod_{v<\infty}q_v^{-\operatorname{ord}_v(a_v)}.
+$$
+Both series are absolutely summable, and
+$$
+\sum_{\xi\in K}F(a\iota(\xi))
+=|a|_{\mathbb A}^{-1}\sum_{\eta\in K}\widehat F(a^{-1}\iota(\eta)).
+$$
+The sums over $K$ include zero. The absolute summability and identity are <code>summable_norm_smul_algebraMap</code>, <code>summable_norm_adelicFourier_smul_algebraMap</code> and <code>tsum_smul_algebraMap_eq</code>. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+*Proof.* First set $a=1$ and take $F=\phi\otimes\mathbf 1_{b+H_I}$. Lemma 1 identifies the left sum with the left side of Lemma 2 at $d=\iota_\infty(c)$. Factorization of the Fourier integral identifies the right sum with the right side of Lemma 2, including the same phase and coefficient. In <code>AdelePoisson.lean:104–136</code> the reindexing maps $L_I$ injectively into $K$ by inverting the ideal embedding and adding $c$. Every term outside its image vanishes. The Fourier-side reindexing uses $I^\vee$ and zero shift in the index, with the original shift occurring in the phase. Both norm-summability assertions are transported along these reindexings. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+The groups $H_I$ are compact open since they are images of the compact open subgroup $H_R$ under multiplication by finite ideles. They form a neighborhood basis of zero. A basic restricted-product neighborhood contains a product of sufficiently small uniformizer balls at its finitely many specified places and the integral balls elsewhere. A finite test function is constant on some such translate about each point. Cover its compact support by finitely many of those translates and choose one $H_I$ contained in all the subgroups of the cover. On the support, the function is invariant under $H_I$. If a point and its translate are both outside the support, both values vanish. If only the translate belongs to the support, use the inverse translation there. The function therefore factors through the discrete quotient by $H_I$. The image of the compact support is finite, giving a finite linear combination of the corresponding coset indicators. Tensoring gives the generating family. For sums and scalar multiples, Fourier linearity on integrable functions, the triangle inequality and absolute convergence transport both summability assertions and the identity. This is the generator, zero, addition and scalar multiplication induction in <code>poisson_of_mem_span</code>. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+For an idele $a$, multiplication by $a_\infty$ is an invertible real-linear map of $E$ and preserves the Schwartz class under precomposition. Multiplication by $a_f$ is a homeomorphism and preserves local constancy and compact support under precomposition. Thus $F_a(x)=F(ax)$ stays in the same span. The local absolute determinant is $|a_w|$ at a real place and $|a_w|^2$ at a complex place. At finite places, the uniformizer index gives $q_v^{-1}$ and integral units preserve the mass of the integral subgroup. Splitting off the finitely many coordinates where $a_v$ is not an integral unit gives the finite scaling law by Haar uniqueness and multiplication of those factors. In total $\mu(aS)=|a|_{\mathbb A}\mu(S)$ for measurable $S$. Pushforward by $x\mapsto ax$ thus gives $|a|_{\mathbb A}^{-1}\mu$, since it measures $a^{-1}S$. With $z=ax$, commutativity gives $xy=z(a^{-1}y)$ and the pushforward yields
+$$
+\widehat{F_a}(y)=|a|_{\mathbb A}^{-1}\widehat F(a^{-1}y).
+$$
+Apply the unscaled result to $F_a$ and pull out the constant. It is positive and finite, so absolute summability for the Fourier sum of $F_a$ also gives it for the displayed dual sum. A2's separate dual summability lemma applies the primal summability lemma to $\widehat F$ at $a^{-1}$ using <code>adelicFourier_mem_schwartzBruhat</code>. That stability follows from tensor factorization, the compactly supported locally constant Fourier factors for the coset indicators, and linearity. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Remark on the lattice after scaling.** For one coset, let $J$ be the fractional ideal with $J_v=a_v^{-1}I_v$ and lift $a_f^{-1}b$ to $c_a\in K$ modulo $H_J$. The primal index set is $c_a+J$. The condition $a_f^{-1}\iota_f(\eta)\in H_{I^\vee}$ says exactly $\eta\in J^\vee$, since $(a_v^{-1}I_v)^\vee=a_v(I_v)^\vee$ for the local trace pairing. In $E$ the actual shifted lattice is $a_\infty\iota_\infty(c_a)+a_\infty L_J$, and the trace dual of its underlying lattice is $a_\infty^{-1}L_{J^\vee}$. The finite phase equals $e(\operatorname{Tr}_{K/\mathbb Q}(c_a\eta))$ by Lemma 1, also the infinite pairing of the scaled shift and scaled dual point. The two expressions for the coefficient agree because
+$$
+\begin{aligned}
+\operatorname{covol}_{\mu_\infty}(a_\infty L_J)
+&=\left(\prod_{w\text{ real}}|a_w|\prod_{w\text{ complex}}|a_w|^2\right)
+  N(J)\sqrt{\Delta}\\
+&=|a|_{\mathbb A}N(I)\sqrt{\Delta}.
+\end{aligned}
+$$
+Here $N(J)=N(I)\prod_v q_v^{-\operatorname{ord}_v(a_v)}$. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Failure checks.** In Example 1 the scale $a_3=3$ has local norm $1/3$ and the full scale has module $2/3$. Dropping $|a|_{\mathbb A}^{-1}$ multiplies the correct answer by $2/3$, and the left sum is strictly positive. In Example 2 the finite scale is a uniformizer. Replace $I^\vee$ by $I^{-1}$ while keeping the character, measures, and $a$. The frequencies $\eta$ shrink from $\frac12R$ to $R$. The true term at $\eta=1/2$ has scaled frequency $1/4$ at infinity. Its finite frequency $(2\varpi)^{-1}$ belongs to $\varpi^{-3}\mathcal O_{\mathfrak p}$ and lies outside $\varpi^{-1}\mathcal O_{\mathfrak p}$. Its contribution is $\frac18e^{-\pi/8}>0$. All contributions have positive sign in this centered example, so with the coefficient kept fixed the proposed expression is strictly smaller.
+
+Delete the idele hypothesis from the assertion of primal absolute summability. Keep the test function of Example 1 and take the adele with real coordinate zero and all finite coordinates one. For every $\xi\in1+3\mathbb Z$ the resulting summand is $\phi(0)=1$, and the sum of norms diverges. A local nonunit such as $3$ in $\mathbb Z_3$ is still invertible in $\mathbb Q_3$, so the earlier scaled example belongs to the original theorem. [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Return to the actual theta normalization.** <code>adelicTheta</code> in <code>TateTheta.lean:16–17</code> is exactly the left sum of the theorem. At <code>TateTheta.lean:19–22</code>, <code>adelicTheta_eq</code> calls <code>tsum_smul_algebraMap_eq a hF</code> directly. The right sum is <code>adelicTheta</code> of the same <code>adelicFourier K F</code> at the inverse idele, with the real inverse module coerced to $\mathbb C$. For $t>0$ the module section $\sigma_w$ of §2.5.2.8 satisfies $|\sigma_w(t)|_{\mathbb A}=t$. At $a=\sigma_w(t^{-1})u$ with $|u|_{\mathbb A}=1$, its module is $t^{-1}$ and its inverse is $\sigma_w(t)u^{-1}$. Thus
+$$
+\Theta_F(\sigma_w(t^{-1})u)=t\,\Theta_{\widehat F}(\sigma_w(t)u^{-1}).
+$$
+This is the substitution in <code>thetaIntegrand_inv</code> (<code>TateTheta.lean:207–223</code>). The norm-one domain integral and the weak Mellin pair then consume this identity in §2.5.2.8. [Tate residues](#tate-norm-one-residues) · [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
+
+**Reading boundary.** [Lean, read] covers the complete <code>AdelePoisson.lean</code> body and the cited direct finite, infinite and scaling arguments in A2, joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>, with Mathlib <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. For <code>adelicFourier</code> the read covers the definition and the particular tensor, linearity, stability and scaling bodies cited in the ledger. [Lean] The ledger names deeper inputs individually, including torus Fourier reconstruction, the Schwartz Fourier API, valuation approximation, adelic character construction, Fourier inversion, compact-uniform adelic estimates and theta decay. The historical call correction identifies <code>TateMain.lean:77</code> as a continuity rewrite. [Paper] Tate's Princeton thesis (1950), Lemma 4.2.4 and Theorem 4.2.1, original folio 4.08, contains adelic Poisson and the inverse-module formula. Tate uses Fourier series on the adelic quotient. The fixed Lean route above computes the finite Fourier factors and uses a Euclidean lattice torus. [Open] Independent review, transitive proof review, Lean kernel replay and compiled reachability from <code>Main</code>. [Tate thesis, PDF p. 42](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=42) · [Source ledger](../sources/SOURCES.md#ch02-adelic-poisson-sources)
 
 ### 2.5.3 Masullo's counterpart
 

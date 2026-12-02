@@ -2705,6 +2705,12 @@ Classical inputs are the complete DVR extension and norm comparison in Andrew V.
 - **Pinned formal sources.** Levent Alpöge with Claude supplies the A2 norm-one integration and the Tate-to-Hecke and Dedekind production. David Loeffler's Mathlib weak-pair development supplies the general Mellin results used here. [Sources](sources/SOURCES.md#ch02-tate-norm-one-residues-sources)
 - **Textbook contribution.** Hongmin Li with Codex gives the conditional proof on the fixed measures, works out two rational examples and the two hypothesis checks, and identifies which completed-function consumers use each limit. [§2.5.2.8](chapters/02-functional-equations-and-primitive-characters.md#tate-norm-one-residues)
 
+### Chapter 2 §2.5.2.9 · Scaled adelic Poisson summation
+
+- **Classical theorem.** John Tate gives the Poisson identity and the inverse-idelic-module formula in his 1950 Princeton thesis, Lemma 4.2.4 and Theorem 4.2.1, folio 4.08. [Original scan](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=42)
+- **Formal production.** Levent Alpöge with Claude supplies the A2 adelic proof, including the reduction to finite cosets, the trace-lattice comparison and the scaled theta call. Mathlib contributors supply the underlying lattice, Haar and torus Fourier APIs. [Fixed declaration sources](sources/SOURCES.md#ch02-adelic-poisson-sources)
+- **Textbook contribution.** Hongmin Li with Codex connects the exact finite and infinite constants, works out the two shifted or ramified lattice calculations and follows the result into the fixed theta normalization. [§2.5.2.9](chapters/02-functional-equations-and-primitive-characters.md#adelic-poisson)
+
 ### Chapter 3, §3.7.1 · The different and the trace-character conductor
 
 Levent Alpöge with Claude supply the pinned trace-conductor proofs, standard-character normalizations and local consumers. Mathlib contributors supply the integral trace-dual and different interfaces credited in Chapter 5, and the real additive phase. Bjorn Poonen gives the classical standard character and inverse square-root different mass. Hongmin Li with Codex presents the threshold proof, two exact trace-matrix calculations, and the hypothesis controls. [Textbook section](chapters/03-landau-window-criterion.md#trace-character-conductor) · [Source register](sources/SOURCES.md#chapter-3-trace-character-conductor)

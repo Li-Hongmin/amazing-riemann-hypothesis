@@ -16,6 +16,7 @@
 <!-- Chapter 2 includes §2.3.2.7.9 (#conditional-jensen) on closed convex constraints and conditional Jensen. -->
 <!-- Chapter 2 includes §2.3.2.7.10 (#l2-increasing-observations) on the L2 limit of increasing observations. -->
 <!-- Chapter 2 includes §2.5.2 (#dirichlet-grh-and-dedekind-zeta) on Dirichlet GRH and Dedekind zeta functions, and §2.5.2.7 (#dedekind-zeta-continuation) on the matched Tate continuation, followed by §2.5.2.8 (#tate-norm-one-residues) on the norm-one constants and Tate residues. -->
+<!-- Chapter 2 includes §2.5.2.9 (#adelic-poisson) on the scaled adelic lattice sum and its trace dual. -->
 - [3. Prime sums with a sign: the Landau-window criterion](chapters/03-landau-window-criterion.md)
 <!-- Chapter 3, §3.4.1 includes #from-compact-exhaustions-to-radon-inner-regularity. -->
 <!-- Chapter 3 includes §3.7.1, How the different determines the triviality ball of a trace character (#trace-character-conductor). -->
