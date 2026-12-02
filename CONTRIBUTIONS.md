@@ -2764,6 +2764,14 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Review record.** The independent review of the preceding subsection identified the reducible polynomial in its finite unitary example and requested the `MoveDefInv` clarification. That review covers the earlier subsection.
 - **This book.** Hongmin Li with OpenAI Codex wrote the [finite-support proof](chapters/12-galois-representations-and-local-langlands.md#why-regular-tests-have-finite-marked-orbital-support), worked out the two exact polynomial sets and the unbounded-denominator family, and clarified the `MoveDefInv` analogy. The production spine was read at local R3. The exact arithmetic checks cover the teaching models. [Source register](sources/SOURCES.md#chapter-12-finite-marked-orbital-support)
 
+### Chapter 12 §12.4.4, fixed-polynomial pair fibers
+
+- **Levent Alpöge with Claude.** A2 supplies the regular conjugacy and pair transport, the good-place scalar-norm reduction, the fixed-unit class argument and the quotient finiteness proof. [Declaration ledger](sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
+- **Classical sources and Mathlib.** Kottwitz gives the orbital-counting context. Milne gives the class-number finiteness and unit theorem references. Anne Baanen, Riccardo Brasca and Xavier Roblot are credited on the pinned class-number file, and Xavier Roblot on the Dirichlet unit theorem file. [Source register](sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
+- **Community verification.** The adjacent published record credits James Shore's archive verification at its documented scope. The finite-support same-source preliminary review and the independent earlier fixed-line review apply to their respective earlier arguments. [Earlier section](sources/SOURCES.md#chapter-12-regular-fixed-lines-and-marked-pair-sums)
+- **This book.** Hongmin Li with OpenAI Codex assistance traced the production proof through its ideal-class and unit-square argument, checked the hypothesis usage, and supplied two exact matrix models and hypothesis checks. The reading is local and author-level. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes)
+
+
 ### Chapter 12 §12.4.4, odd-rank polynomial move
 
 - **Levent Alpöge with Claude.** Archive A2 supplies `move_definite`, its public wrapper, `DMove` and `MoveMark` helpers, and the sign, eigenbasis and norm-transport suppliers. [Source register](sources/SOURCES.md#chapter-12-odd-rank-polynomial-move)
