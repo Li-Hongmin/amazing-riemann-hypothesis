@@ -178,6 +178,8 @@ against a fixed archimedean degree cost $x$ plus a congruence/Selmer error from 
 
 ## 5.3 Definitions
 
+[Strict Minkowski bounds at individual infinite places](#53127-strict-minkowski-bounds-at-individual-infinite-places)
+
 [Finite-place completion and tensor norm transport](#53117-finite-place-completion-embeddings-and-tensor-norm-transport)
 
 [Real-place tensor norms in the Hermitian descent prerequisite](#53118-the-same-tensor-norm-witness-at-a-real-place)
@@ -3057,6 +3059,8 @@ The norm identity $|N_{K/\mathbb Q}x|=\prod_w |x|_w^{m_w}$ places $\Lambda$ in $
 
 **Lemma 2 (a unit contracting all but one place).** For each $v\in W$ there is a unit $u_v$ such that $\log|u_v|_w<0$ for all $w\ne v$.
 
+[§5.3.1.27](#53127-strict-minkowski-bounds-at-individual-infinite-places) proves the strict product-body input for this construction, including its extension to a fixed fractional ideal.
+
 **Proof.** Use the canonical embedding of $\mathcal O_K$ as a full lattice in $\mathbb R^{r_1}\times\mathbb C^{r_2}$ and denote its covolume by $D$. We use the classical integral-basis lattice theorem (in ordinary real and complex Cartesian measure $D=2^{-r_2}\sqrt{|\operatorname{disc}K|}$) and Minkowski's convex body theorem. In the form needed here, a centrally symmetric open convex set of volume strictly greater than $2^{[K:\mathbb Q]}D$ contains a nonzero lattice point. The theorem applies to the product of intervals and disks with radii $R_w>0$, which has volume $2^{r_1}\pi^{r_2}\prod_w R_w^{m_w}$. Choose an integer $B\ge1$ with $2^{r_1}\pi^{r_2}B>2^{[K:\mathbb Q]}D$.
 
 Start with $x_0=1$. Given $x_j\ne0$, set $R_w=|x_j|_w/2$ for $w\ne v$ and set
@@ -3085,6 +3089,67 @@ In the cubic example, $1<\alpha<4/3$. A positive unit with real value $1<t<\alph
 
 **Reading scope.** The named production bodies and direct calls in the ledger carry local author-level R3 [Lean, read]. The convex body and other deeper inputs have the individually listed boundaries [Lean]. The classical and community precedents are recorded separately [Paper] [Community]. The fixed Mathlib `NumberField.Units.regulator` is the covolume in deleted coordinates. The regulator measure comparison and the worked example calculations are textbook material [Expository]. Kernel replay and compiled reachability from `Main` remain [Open]. [Declaration ledger](../sources/SOURCES.md#ch05-weighted-unit-lattice-sources)
 
+
+### 5.3.1.27 Strict Minkowski bounds at individual infinite places
+
+**Motivation.** In [§5.3.1.26](#53126-dirichlets-weighted-logarithmic-unit-lattice), the next integer in Dirichlet's sequence must be smaller at every place except one, where there is room to enlarge the radius. An upper bound on its field norm leaves those individual comparisons undetermined. A product of intervals and disks prescribes them all before the lattice point is chosen. The lattice can be the image of any fixed nonzero fractional ideal. If a complex place is distinguished, a rectangle with fixed real width can limit the real part while giving the imaginary part room to grow.
+
+**Example 1 (two unequal real radii).** Let $K=\mathbb Q(\sqrt2)$ and $A=(\sqrt2)$ in $\mathcal O_K=\mathbb Z[\sqrt2]$. Its basis $(\sqrt2,2)$ gives index $2$ since the rational coefficient of any element of $A$ is even and the coefficient of $\sqrt2$ is arbitrary in $\mathbb Z$. Under the two real embeddings, ordered by $\sqrt2\mapsto\sqrt2,-\sqrt2$, its columns are $(\sqrt2,-\sqrt2)$ and $(2,2)$. Their determinant and the covolume are $4\sqrt2$, also given by $2\sqrt 8$ since the trace matrix of $(1,\sqrt2)$ is diagonal with entries $2,4$ and determinant $8$. The radii $4,3/2$ give the open rectangle $(-4,4)\times(-3/2,3/2)$ of area $24$. This exceeds the required $2^2\cdot4\sqrt2=16\sqrt2$, since $24^2> (16\sqrt2)^2=512$. The element $a=2+\sqrt2=\sqrt2(1+\sqrt2)$ has first value $2+\sqrt2<4$ and second value $0<2-\sqrt2<3/2$. Its conjugate $2-\sqrt2$ has the same absolute norm $2$, belongs to the same ideal, and has second value $2+\sqrt2>3/2$. The quadratic integer basis used here and the one below follow from the quadratic integer-ring formula. [Milne, *Algebraic Number Theory*, Example 2.41, p. 39](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+**Example 2 (one complex place with two possible shapes).** In $K=\mathbb Q(i)$ choose the embedding sending $i$ to $i$. For $A=(1+i)\subset\mathbb Z[i]$, the basis $1+i,-1+i$ gives columns $(1,1),(-1,1)$ of determinant $2$. An element $u+iv$ of $\mathbb Z[i]$ lies in $A$ exactly when $u\equiv v\pmod2$, since its two basis coefficients are $(u+v)/2$ and $(v-u)/2$. Thus $N(A)=2$, and the covolume $2$ also equals $2^{-1}\sqrt{|-4|}\,N(A)$, since the trace matrix of $(1,i)$ is diagonal with entries $2,-2$. The strict threshold is $2^2\cdot2=8$. With parameter $f=2$, the disk has radius $2$ and area $4\pi>8$. It contains $1+i$, of modulus $\sqrt2$. The alternative rectangle has half-width $1$ and half-height $f^2=4$, hence area $16>8$. It contains $2i=(1+i)(1+i)$, with real part zero and imaginary part $2$. This element lies on the boundary of the disk with the same parameter. Within the rectangle, the parity criterion forces $u=0$ and $v$ even, so every nonzero point of $A$ there has nonzero imaginary part.
+
+**Definitions.** Let $K$ have signature $(r_1,r_2)$ and degree $n=r_1+2r_2$. Let $W_{\rm r},W_{\rm c}$ be its sets of real and complex places and put $W=W_{\rm r}\cup W_{\rm c}$. Choose one representative embedding $\sigma_w$ per place, and set $|a|_w=|\sigma_w(a)|$ with the ordinary modulus. In the mixed embedding $\iota:K\to E=\mathbb R^{r_1}\times\mathbb C^{r_2}$, use ordinary Lebesgue measure on each real coordinate and $d\Re z\,d\Im z$ on each complex plane. For a nonzero fractional ideal $A$, [§17.4.18.1](17-behrends-sphere-lemma-and-host-geometry.md#174181-why-ideal-norm-is-a-covolume-ratio) gives the full lattice $\Lambda_A=\iota(A)$ with covolume $c_A=2^{-r_2}\sqrt{|\operatorname{disc}K|}\,N(A)$. Write $M_A=2^n c_A$ for its Minkowski volume threshold.
+
+For $f:W\to\mathbb R_{\ge0}$, let $B(f)$ be the product of the sets $|x_w|<f(w)$ for $w\in W_{\rm r}$ and $|z_w|<f(w)$ for $w\in W_{\rm c}$. For $w_0\in W_{\rm c}$, define $B'(f,w_0)$ by replacing the factor at $w_0$ by
+$$
+(-1,1)\times(-f(w_0)^2,f(w_0)^2)
+$$
+in real and imaginary coordinates. Complex conjugation preserves each disk and this rectangle, so the inequalities are independent of which embedding represents a complex place. Write $m_w=1$ on $W_{\rm r}$, $m_w=2$ on $W_{\rm c}$, and $P(f)=\prod_{w\in W} f(w)^{m_w}$. The two bodies are `convexBodyLT` and `convexBodyLT'` in the fixed Mathlib source. [Definitions](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean#L54-L79) · [Rectangle](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean#L139-L192)
+
+**Lemma (geometry and volume). [Lean, read]** Both bodies are open, convex, and symmetric under $x\mapsto-x$. Their volumes are
+$$
+\operatorname{vol} B(f)=2^{r_1}\pi^{r_2}P(f),\qquad
+\operatorname{vol} B'(f,w_0)=2^{r_1+2}\pi^{r_2-1}P(f).
+$$
+
+*Proof.* The real intervals and complex disks are convex by the triangle inequality and symmetric by invariance of absolute value and modulus under negation. The rectangle is the intersection of four open real-linear half-spaces and its inequalities are invariant under negation. Products preserve all three properties. Each interval has length $2f(w)$ and each disk has area $\pi f(w)^2$ in the stated measure. At $w_0$ the Cartesian lengths are $2$ and $2f(w_0)^2$, giving area $4f(w_0)^2$. Multiplying the factor measures gives the formulas, with the empty product equal to $1$. If any parameter is zero, its factor is empty and the corresponding formula gives zero. The squared factor at a complex place comes from its **two real dimensions**. In the rectangle, the real width is fixed and the squared parameter is placed entirely in the imaginary height. [Pinned volume proofs](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean#L85-L116) · [Rectangle volume](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean#L198-L249)
+
+**Theorem (two supplies in the same fractional ideal). [Lean, read]** Fix $K,A,f$ as above.
+
+1. If $M_A < 2^{r_1}\pi^{r_2}P(f)$, there exists a single $a\in A\setminus\{0\}$ with $|a|_w<f(w)$ for every $w\in W$.
+2. Given $w_0\in W_{\rm c}$, if $M_A < 2^{r_1+2}\pi^{r_2-1}P(f)$, there exists a single $a\in A\setminus\{0\}$ with $|a|_w<f(w)$ for all $w\ne w_0$ and
+   $$
+   |\Re\sigma_{w_0}(a)|<1,\qquad |\Im\sigma_{w_0}(a)|<f(w_0)^2.
+   $$
+   At $w_0$ these bounds give $|\sigma_{w_0}(a)|<\sqrt{1+f(w_0)^4}$.
+
+In both parts, setting $A=\mathcal O_K$ gives the algebraic-integer version.
+
+*Proof.* Use the real basis of $E$ given by the mixed images of an integer basis of $A$. Its integer span is exactly $\Lambda_A$, because $\iota$ is additive and the chosen basis generates $A$ over $\mathbb Z$. The span is countable and its basis parallelepiped has volume $c_A$. Apply the strict-volume Minkowski theorem of [§17.4.18](17-behrends-sphere-lemma-and-host-geometry.md#17418-minkowski-volume-and-small-ordinary-class-representatives) to this lattice and the relevant body from the lemma. Its input is $2^{\dim_{\mathbb R}E}c_A<\operatorname{vol} B$, with $\dim_{\mathbb R}E=n$. It gives one nonzero $x$ in the integer span and in the body. By the span identity, $x=\iota(a)$ for some $a\in A$. The embedding is injective and sends $0$ to $0$, so this $a$ is unique for this $x$ and is nonzero. Decoding membership of that same $x$ gives every inequality simultaneously. The modulus estimate in part 2 follows by adding the squared bounds on the two Cartesian coordinates. In Mathlib, the ideal argument is a unit of the fractional-ideal monoid, which encodes a nonzero fractional ideal. The last lines of each proof rewrite span membership via `mem_span_fractionalIdealLatticeBasis`, substitute `mixedEmbedding K a`, and use the corresponding body membership equivalence. For the unit ideal, `FractionalIdeal.mem_one_iff` recovers the original integer-ring element, and `RingOfIntegers.coe_ne_zero_iff` carries nonvanishing across the coercion. [Fixed proof bodies and specializations](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean#L474-L527)
+
+**Corollary (when the narrow rectangle forces a nonreal value). [Lean, read]** Suppose $0\ne a\in\mathcal O_K$, $w_0$ is complex, $|a|_w<1$ for every $w\ne w_0$, and $|\Re\sigma_{w_0}(a)|<1$. Then $\sigma_{w_0}(a)$ is nonreal and $\mathbb Q(a)=K$. In particular, part 2 supplies such an element whenever its volume hypothesis holds with $A\subseteq\mathcal O_K$ and $f(w)\le1$ for all $w\ne w_0$.
+
+*Proof.* The norm of the nonzero algebraic integer is a nonzero rational integer. The identity
+$$
+1\le |N_{K/\mathbb Q}(a)|=\prod_{w\in W} |a|_w^{m_w}
+$$
+forces $|a|_{w_0}\ge1$, since if $|a|_{w_0}<1$ the entire product is less than $1$. If $\sigma_{w_0}(a)$ were real, its modulus would be its absolute real part and hence less than $1$. For primitivity, any embedding of $K$ into $\mathbb C$ that agrees with $\sigma_{w_0}$ on $a$ must belong to $w_0$, because at the other places the modulus is less than $1$. Its only possibilities are $\sigma_{w_0}$ and its conjugate. The conjugate takes a different value on $a$ by nonreality. Thus there is just one extension of $\sigma_{w_0}|_{\mathbb Q(a)}$ to $K$. In characteristic zero there are $[K:\mathbb Q(a)]$ extensions, by separability and algebraic closedness of $\mathbb C$. This proves the claim. [Fixed norm and primitive-element argument](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.lean#L368-L424)
+
+**Remarks.**
+
+- *The strict threshold and the zero boundary.* In Example 2 take $f(w_0)=\sqrt2$ in the rectangle. Its area is exactly $8$, but the open inequalities force $u=0$ and $|v|<2$ with $v$ even. The origin is its only lattice point. The closed rectangle includes $\pm2i$, consistent with the compact convex-body theorem. Taking $f(w_0)=0$ makes even the origin fail the strict imaginary bound. For the fractional Gaussian ideal $A=\tfrac12\mathbb Z[i]$, the disk of radius $1/2$ has area $\pi/4<1=M_A$ and contains only the origin of $A$. Counting the complex factor with exponent $1$ would give $\pi/2>1$ and incorrectly trigger the theorem.
+- *The arithmetic hypotheses in the corollary.* In $\tfrac12\mathbb Z[i]$ take $f(w_0)=\sqrt{3/8}$. The rectangle has area $3/2>1=M_A$, but $|\Im z|<3/8$ forces the imaginary coordinate of any lattice point to vanish. Its nonzero real point $1/2$ has norm $1/4$. For an integral counterexample when the other-place bounds are dropped, use $K=\mathbb Q(i,\sqrt2)$ and $a=1-\sqrt2$. At the complex place represented by $i\mapsto i,\sqrt2\mapsto+\sqrt2$, the value is real and its absolute real part is less than $1$. At the other complex place its modulus is $1+\sqrt2>1$. The two complex factors of the absolute norm are $(1-\sqrt2)^2$ and $(1+\sqrt2)^2$, with product $1$.
+- *Two different questions for the same lattice.* The compact body of [§17.4.18](17-behrends-sphere-lemma-and-host-geometry.md#17418-minkowski-volume-and-small-ordinary-class-representatives) bounds the weighted **sum** of the coordinate moduli, and arithmetic–geometric mean then bounds the field norm. Its volume and compact equality argument suffice for the small ordinary-class representative. The two open bodies here instead supply the prescribed strict bounds on the coordinates of one element. Example 1 shows why even a norm value together with ideal membership leaves the requested coordinate inequalities undetermined. [Milne, Theorem 4.19 and Propositions 4.26–4.27, pp. 77, 79–80](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+**Where the witnesses are used.** Each arrow below runs from an input to a consumer. The intervening Dirichlet and rounding arguments are proved in [§5.3.1.26](#53126-dirichlets-weighted-logarithmic-unit-lattice) and [§18.7](18-auditing-the-published-layer-case-studies.md#187-arithmetic-hilbertsamuel-through-small-sections).
+
+| Branch | Source-level consumption |
+| --- | --- |
+| Dirichlet and A2 unit approximation | `exists_ne_zero_mem_ideal_lt` → `exists_ne_zero_mem_ringOfIntegers_lt` → `seq_next`. There `adjust_f` keeps the radii $\lvert x\rvert_w/2$ away from $w_1$ and adjusts the radius at $w_1$ to hit the fixed product. The resulting integer supplies `seq`, then `exists_unit` and `unitLattice_span_eq_top`. The real-span property enters the lattice instance used to extend `basisUnitLattice` to a real basis. A2's `UnitApprox.proof` makes that extension at line 27, floors in it at lines 33–35, and lifts the lattice point to a unit at lines 36–38. `UnitApprox.full` forwards the proof. |
+| An A2 fractional-ideal call | `exists_ne_zero_mem_ideal_lt` → `GlobalTheory.AddApproxPlaces.exists_small_of_finitePlace`. For a fixed prime $p$, the consumer chooses $A=p^{-k}$ so that its covolume fits the given positive radii. It uses the same witness's strict infinite-place bounds and its membership in $p^{-k}$ to control valuations away from $p$. |
+| Mathlib's complex generator | `exists_ne_zero_mem_ideal_lt'` → `exists_ne_zero_mem_ringOfIntegers_lt'` → `exists_primitive_element_lt_of_isComplex`. There the other radii are $1$ and $f(w_0)=\sqrt B$, so the imaginary bound is $B$. The corollary gives a primitive integer, with all embedding moduli bounded by $\sqrt{1+B^2}$. `finite_of_discr_bdd_of_isComplex` calls this generator for its bounded-coefficient minimal polynomial argument. |
+
+The table records the local source route. The narrow rectangle enters the complex-generator branch, while the ordinary bodies supply the Dirichlet and A2 branches shown here. The proof bodies and inherited status boundaries are in the [declaration ledger](../sources/SOURCES.md#ch05-strict-minkowski-place-bounds). Lean kernel replay and compiled reachability from `Main` remain [Open].
 
 ## 5.4 Lemmas and proofs
 
