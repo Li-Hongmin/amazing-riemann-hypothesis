@@ -9532,6 +9532,17 @@ The examples and the Hadamard form of the Gram identity are [Expository]. Masull
 
 Author-level local production reading and four exact Gaussian-rational examples accompany the proof. Fresh fixed-version Lean replay and independent review of §9.4.38 remain [Open].
 
+### Chapter 9 the common-direction normal-form branch
+
+[§9.4.39](../chapters/09-heights-slopes-and-near-orthogonality.md#9439-normal-forms-when-the-isotropic-flags-meet) reads A2 (joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`). Paths are relative to `lean/src/Formalism/`.
+
+- **Signatures.** `FlagUnipotentLattices/MemOfOrthogonalAnisotropic.lean:11–76,91–92,101–120,141–176,223–237,295–300` supplies the flag and relevance definitions, local step and shape statements, and outer normal-form type. The seven-plane deletion retains the other premises of `NFCaseA` and `NormalForm` in the nonzero-intersection branch. The residue criterion used for its field is `HermitianLattices/StatementMass.lean:44–48`.
+- **[Lean, read] bodies.** In `FlagUnipotentLattices/MinkowskiFactorialBounds/ExistsHasLeadingCoeffOfMemSpanBelow.lean`, prefix facts are at :14–174, `wedgeMapInLieAlgebra` and the terminal exclusion at :215–289, the linear quotient separation and `normalFormStep` at :295–370, prefix ranks and spanning at :377–437, and scalar uniqueness, level recurrence, minimal-level assembly and `normalFormMeetNeBot` at :441–639. The proof uses Mathlib interfaces for dual separation, quotient, span and finite dimension.
+- **Call sites.** The same file at :1392–1419,1421–1431,1456–1457 shows `existsNormalForm` supplying `NFShape` and anisotropy to `nf_full`. `FlagUnipotentLattices/AutBoundOfMinkowskiBound.lean:20–23` and `SharpRestriction/CuspSpanNormBounds/KappaEndpoints.lean:265–283,622–633` forward the assembled result to the published alignment. Case B, the full-assembly producers and the diagonal and amplitude supplies retain their existing reading levels.
+- **Literature.** Gan, Gross and Prasad, *Astérisque* 346 (2012), §12, printed pp. 43–44 (PDF pp. 44–45), gives the Bessel flag and generic character. Retrieved 2026-12-02, PDF SHA-256 `bbabe7bf4a53eacc9123d63751e211dab6f000e7bed1009096ea4b2132beb022`. The two-flag trace identity is sourced to A2. [Published full text](https://www.numdam.org/item/AST_2012__346__1_0.pdf)
+
+The common-line quotient is [Expository]. Coordinate certificates verify the two Gaussian-rational calculations and the rank-seven deletion. Author-level local reading covers the A branch. Same-source preliminary review, different-source review and fresh Lean replay are [Open] for this subsection.
+
 ### Chapter 15 finite local extension norms and Haar
 
 [§15.4.3.15](../chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus) uses [A2](#a2), SHA-256

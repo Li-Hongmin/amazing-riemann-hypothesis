@@ -2574,6 +2574,14 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Independent §9.4.37 review.** The prior review identified the ambient rank and field obstructions to the old examples, tracked the fixed-word prime uses, and checked the literature at its stated scope. [Corrected source record](sources/SOURCES.md#chapter-9-the-degenerate-normal-form-branch)
 - **Hongmin Li with Codex assistance.** Reconstructed the local production proof, supplied four exact Gaussian-rational models, traced the consumer calls, and incorporated the three audit corrections into §9.4.37. [§9.4.38](chapters/09-heights-slopes-and-near-orthogonality.md#9438-why-the-degenerate-flag-branch-is-impossible)
 
+### Chapter 9 the common-direction normal-form branch (§9.4.39)
+
+- **Levent Alpöge with Claude.** A2 proves the wedge-map step and scalar uniqueness, then constructs the common levels and `NFShape` from the minimal level. [Archive locations](sources/SOURCES.md#chapter-9-the-common-direction-normal-form-branch)
+- **Mathlib contributors.** The pinned library supplies the quotient, dual separation, span and dimension tools invoked by A2. [Source record](sources/SOURCES.md#chapter-9-the-common-direction-normal-form-branch)
+- **Wee Teck Gan, Benedict H. Gross and Dipendra Prasad.** The published Bessel setup provides background for the generic character. [*Astérisque* §12, pp. 43–44](https://www.numdam.org/item/AST_2012__346__1_0.pdf)
+- **Hongmin Li with Codex assistance.** Reconstructed the A proof from the cited bodies and added the common-line quotient explanation, two Gaussian-rational examples, a scoped one-premise deletion and the consumer route. The preceding alignment audit is inherited within its published scope. [§9.4.39](chapters/09-heights-slopes-and-near-orthogonality.md#9439-normal-forms-when-the-isotropic-flags-meet)
+
+
 ### Chapter 15 finite local extension norms and Haar
 
 Classical inputs are the complete DVR extension and norm comparison in Andrew V. Sutherland’s Lecture 10, and the residue-normalized Haar convention described by J. S. Milne. The A2 archive supplies the order proof, residue cardinality, Haar scaling and quadratic wrappers with their Whittaker uses. Mathlib supplies the determinant norm and ideal theory. The book connects these proofs to the existing half-density comparison and extends the original quadratic examples with volume and wrong-exponent calculations. [Subsection](chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus) · [Declaration ledger](sources/SOURCES.md#chapter-15-finite-local-extension-norms-and-haar)
