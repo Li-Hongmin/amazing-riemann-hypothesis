@@ -122,6 +122,7 @@
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->
 <!-- Chapter 17 includes §17.4.18.3 (#174183-why-the-different-and-codifferent-quotients-have-the-same-index) on the different and codifferent quotient isomorphism. -->
 <!-- Chapter 17 includes §17.4.18.4 (#174184-how-one-element-controls-finitely-many-prime-places) on coprime ideal powers and finite Chinese remainders. -->
+<!-- Chapter 17 includes §17.4.18.5 (#174185-why-finitely-many-prime-powers-recover-an-ideal) on finite prime-ideal support and multiplicities. -->
 
 # Part IV. Comparison and assessment
 
