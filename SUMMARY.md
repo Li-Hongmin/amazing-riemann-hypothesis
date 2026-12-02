@@ -50,6 +50,8 @@
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->
 <!-- Chapter 11 includes §11.4.9 (#1149-katos-selmer-vanishing-and-one-integer-for-every-prime-katouse-propgk-corgk-and-onechar). -->
 <!-- Chapter 11 includes §11.4.9.1 (#11491-how-an-unramified-single-character-enters-the-rigidity-bound). -->
+<!-- Chapter 11 includes §11.4.9.3 (#11493-how-finite-cohomology-supplies-a-graded-deformation-model). -->
+
 <!-- Chapter 11 includes §11.4.9.2 (#11492-from-square-zero-deformations-to-unique-derivations). -->
 
 # Part III. Foundations built inside the archive

@@ -10484,6 +10484,24 @@ The quadratic class-field compatibility, finite-adele norm assembly and orbital 
 - **Retained `[Open]` boundaries:** `numberU3U_of_prints`, `katoTwoW_of_printsH`, `PfromAut` / `TaylorWilesObstructionBound`, deeper `LemmaK` cones, the three `KatoUse` $\leftrightarrow$ `[Kato2004]` identifications of §11.4.9, producer proofs of `AutomorphyUnramifiedCoefficients` and `LemmaM`/`LemmaM'`/`LemmaP`, independent review of the corrected Example 3, and local Lean kernel replay. [Review and correction](#chapter-11-square-zero-derivations)
 
 <a id="chapter-11-square-zero-derivations"></a>
+### Chapter 11 conditional model existence
+
+[§11.4.9.3](../chapters/11-the-window-bound-vwin.md#11493-how-finite-cohomology-supplies-a-graded-deformation-model) reads the proof bodies below in [archive A2](#a2), joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The `U3/` abbreviation stands for `Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/` under `lean/src/`.
+
+| Declaration | Source and evidence |
+|---|---|
+| `permR`, `permR_apply`, `sec_mem`, `phi_condition_of_finite_cohomology` | `U3/ModelEx.lean:16–29,31–81`, [Lean, read] |
+| `phi_surj`, `fin_above`, `phi_kill` | `U3/ModelEx.lean:83–92,94–101,103–154`, [Lean, read] |
+| `exists_model` | `U3/ModelEx.lean:156–178`, [Lean, read], consumer `U3/OneCharOf.lean:118` |
+| `mop_rename_mem`, `mop_homog`, `mop_cover` | `U3/ModelOfPres.lean:23–37,39–114`, [Lean, read] |
+| `mop_card`, `mop_nWt`, `mop_mat_mem`, `mop_nEq_mem`, `mop_der_coord` | `U3/ModelOfPres.lean:116–153`, [Lean, read] |
+| `mop_main`, `model_of_pres` | `U3/ModelOfPres.lean:155–318,320–329`, [Lean, read], `Model` fields in `U3/ConjStable.lean:54–85` |
+| Normalization quotient, based chart and point fields | `U3/ExistsSurjectionUnivNormCondKerSpanNEq.lean:85–142`, `U3/ExistsOriginAndChartOfIsLocPres.lean:108–163`, `U3/ExistsTorusTwistEqLocalPointOfWeightedPres.lean:95–137`, `U3/ExistsDualNumberPointOfPointDerivationVanishing.lean:136–225`, [Lean, read] |
+| Integral lifting and equation reindexing | `U3/ExistsBasePointDerivationOfWeightHomogeneous.lean:48–134`, `U3/ExistsEqnsOfWeightedGenerators.lean:4–36`, [Lean, read] |
+| Named inputs | `CohInp` in `U3/KatoUse.lean:19–24`, `LemmaP` in `CommutativeAlgebra/FramedTwoCoboundaries.lean:249–271`, `Loc.locGood` in `PadicHodgeTheory/LocGood.lean:93–94`, `exists_univ` in `U3/UnivEx.lean:342–347`, `exists_sRing` in `U3/UnivQuot.lean:96–103`, `exists_locPres` in `U3/LocPres.lean:98–100`, and `boxPres` in `U3/BoxPresOf.lean:149–152`. Statement level here. |
+
+Milne, *Class Field Theory*, v4.03, II §1, Proposition 1.11, printed p. 62, gives the comparison by coinduction. The archive uses explicit continuous cocycles. File credits at the Mathlib pin are Johannes Hölzl, Mario Carneiro, Patrick Massot and Yury Kudryashov for the quotient topology file, and Riccardo Brasca and Bingyu Xia for the renaming file. The two finite calculations are [Expository]. The proof-body evidence is author-level local R3, with independent review and Lean kernel replay [Open]. [Milne](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=71) · [Quotient topology](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Group/Quotient.lean#L115-L116) · [Series renaming](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/MvPowerSeries/Rename.lean#L121-L133)
+
 ### Chapter 11 square-zero derivations and the Example 3 erratum
 
 [§11.4.9.2](../chapters/11-the-window-bound-vwin.md#11492-from-square-zero-deformations-to-unique-derivations) reads the A2 proof bodies at author-level local R3. The joined archive SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The toolchain is Lean `v4.33.1` with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths below are relative to `src/Development/AutomorphicArithmetic/AutomorphicVarieties/`.
