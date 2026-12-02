@@ -340,8 +340,7 @@ traces each proposition from `src/Main.lean` downwards (Lemma 19.1). Findings at
   `LvTw_div_dv_split` and the body of `localZetaOn_split` (§19.5.1); at split places
   $d_v=\prod_{i=1}^n\zeta_v(2s+i)$, matching Li's restatement, while Harris–Kudla–Sweet `(6.16)`
   matches `LFun.dv` term by term at nonsplit places (including odd $b$). Checking
-  [LapidRallis2005, Remark 3, p. 334] for the odd-$b$ doubling-zeta denominator and comparing the
-  separate inert-place input remain [Open].
+  [LapidRallis2005, Remark 3, p. 334] for the odd-$b$ doubling-zeta denominator remains [Open]. The conditional archive comparison for inert places is now read in [§19.6.5](../chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor).
 
 **P18 (rational reduction, §19.3.2).** R3 [Lean, read] for `RedCov.cov_main`,
 `step` and `hasRed_all` at
@@ -1608,3 +1607,7 @@ Chapter 16, [§16.6.8](../chapters/16-open-problems-and-what-remains.md#1668-sam
 ### Chapter 11 the crystalline tangent criterion (§11.4.9.6)
 
 [§11.4.9.6](../chapters/11-the-window-bound-vwin.md#11496-when-the-same-dual-number-deformation-lies-on-the-local-crystalline-branch) reads `RtTangent` into `QcontDual` at author-level R3 [Lean, read]. `univEx` plus `ptCont` gives base continuity. `DualDef` gives exact reduction and the coordinate formula. `on_iff_inDcr` uses the saturated-ideal comparison and a denominator nonzero at the base. `dualCr` uses `deformCr` on the open sign-trivial subgroup and `z1fDesc` transports the period witness. The forward implication puts the actual `ChartCount` jets in the finite cocycle subspace before the inherited weighted bound. Saturation, the deeper period supplies, and the Kisin translation retain the interfaces listed in the source map. Independent review and kernel replay are [Open]. [Source ledger](../sources/SOURCES.md#chapter-11-the-local-crystalline-tangent-criterion)
+
+### Chapter 19 §19.6.5, the inert local zeta integral
+
+`domain_of_bound` uses both entries of each reciprocal pair. `localZetaOn_inert` pulls back the supplied spherical section, transports `hasSum_doubling_inert` through the stabilizer chart, then uses `LvTw_div_dv_inert_eq_stdL` to produce `LocalZetaOn`. The far-right Euler product uses this result with the split branch. The chart, geometric sum and bounded-zonal inputs are named in the source record. This is author-level local R3 [Lean, read]. The literature-denominator bridge, independent review and kernel replay remain [Open]. [Subsection](../chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) · [Declarations](../sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)

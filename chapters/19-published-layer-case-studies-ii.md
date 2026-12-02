@@ -27,7 +27,7 @@ a weakened variant of the one whose name appears in the published-theorem files.
 Within the Rallis case study, [§19.6.3](#1963-unfolding-the-doubling-basic-identity) proves the convergent doubling identity from the section and cusp-form inputs.
 
 
-[§19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) assembles the Fock Siegel–Weil formula over both rank ranges.
+[§19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) assembles the Fock Siegel–Weil formula over both rank ranges. [§19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) evaluates the inert local integral for the same adelic section and coefficient in the local far-right half-plane.
 
 ## 19.0 How the main path reaches the literature layer
 
@@ -3110,7 +3110,7 @@ so the HKS identity accounts for every unramified local factor in the global
 product. What remains [Open] is checking [LapidRallis2005, Remark 3, p. 334]
 (still closed access and unread) to confirm that, for odd $b$, the denominator
 of the unramified local doubling *zeta* integral equals HKS's $b_n(s,\chi)$;
-the archive's inert-place doubling input is separate and not compared here.
+[§19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) proves the archive's conditional inert-place identity and keeps this literature bridge open.
 [Paper] [Open] [HarrisKudlaSweet1996](../sources/SOURCES.md#chapter-19-split-place-dv)
 3. Export closure. We traversed the pinned five-root export (1,080,769,494 records) from the
 single root `riemannHypothesis`. The traversal reaches `UnramifiedDoublingGL`, its `hasSum`,
@@ -4619,6 +4619,115 @@ lemmas enter at their cited interfaces. Independent review of
 this section and Lean kernel replay are [Open].
 [Declaration and reading record](../sources/SOURCES.md#chapter-19-two-ranges-for-the-fock-siegelweil-formula)
 
+### 19.6.5 From the inert spherical sum to the standard local factor
+
+**Motivation.** The open orbit in §19.6.3 gives a doubling integral with a section and a matrix coefficient. At an unramified inert place, the local factor of that integral can be evaluated with the stabilizer of a self-dual lattice given volume one. The local calculation below applies in the archive's half-plane $\operatorname{Re}s>n$, where $n$ is the dimension of the Hermitian space being doubled. The global unfolding has its own convergence bound, and the critical point in the Siegel–Weil calculation has its own range. For example, $s_0=(b-n)/2>n/2$ allows $s_0\le n$, with $b$ the target dimension. Here the parameter $s$ stays in the local far-right half-plane.
+
+**Two local examples.** Take the unramified quadratic extension $\mathbb Q_3(i)/\mathbb Q_3$, with uniformizer $3$, residue sizes $q=3$ and $Q=9$. Indeed $T^2+1$ is irreducible and separable over $\mathbb F_3$. Conjugation fixes $3$ and $\sigma(i)-i=-2i$ is a unit, giving the residue involution condition in `IsUnramInv`. Use the Hermitian anti-identity model and its integral subgroup $K$. The constant zonal function $1$ has Satake coordinate $\alpha=3^{n-1}$ in the two ranks below. This is the archive's `isZonal_one` with a single coordinate. A local unramified character with sign $\epsilon$ is $a\mapsto \epsilon^{\operatorname{ord}(a)}$. We use the normalized section for this character. These are local models, with no global host or lift required. The identity and the coset calculations are proved or explained below. [Expository]
+
+- **Dimension two, even restriction exponent.** Put $n=2$, $b=2$, $s=3$, and $\epsilon=1$. Then $X=3^{-8}$ is the section's weight per unit of Cartan length, $Y=3^{-7}$ is the geometric-series variable, and the Satake multiset is $\{3,1/3\}$. The three domain moduli are $3^{-7},3^{-6},3^{-8}$. The closed spherical sum, for the constant zonal function, is
+  $$
+  \frac{(1-3^{-8})(1+3^{-7})}{(1-3^{-6})(1-3^{-8})}
+  =\frac{1+3^{-7}}{1-3^{-6}}.
+  $$
+  In the adelic notation put $z=s+1/2=7/2$. The upper-place norm gives $9^{-z}=3^{-7}$, so the two standard Euler factors are $(1-3^{-6})^{-1}$ and $(1-3^{-8})^{-1}$. The two factors of $d_v(2,2;s)$ are $(1-3^{-8})^{-1}$ and $(1+3^{-7})^{-1}$, at $2s+2$ and $2s+1$ respectively. Dividing gives the displayed sum. A constant coefficient $c(g)=2$ yields twice this value.
+
+- **Dimension three, odd restriction exponent.** Put $n=3$, $b=3$, $s=4$, and $\epsilon=-1$. Now $X=-3^{-11}$ and $Y=-3^{-9}$. The Satake multiset is $\{9,1/9,1\}$, with domain moduli $3^{-9},3^{-7},3^{-11}$. At this $X$ the three polynomial factors in the spherical sum are $1+3^{-11},1-3^{-10},1+3^{-9}$. The three geometric factors contribute the reciprocals of $1+3^{-7},1+3^{-11},1+3^{-9}$. Thus the sum is
+  $$
+  \frac{(1+3^{-11})(1-3^{-10})(1+3^{-9})}
+       {(1+3^{-7})(1+3^{-11})(1+3^{-9})}
+  =\frac{1-3^{-10}}{1+3^{-7}}.
+  $$
+  Here $z=9/2$ gives $\epsilon\,9^{-z}=-3^{-9}$, so the adelic numerator has exactly those three geometric factors. The base-place denominator $d_v(3,3;s)$ has signs $-,+,-$ in its Euler parameters and arguments $11,10,9$. Its reciprocal is exactly the three displayed polynomial factors. The central Satake entry $1$ contributes the factor $(1+3^{-9})^{-1}$ before division. A constant coefficient $c(g)=3$ yields three times the displayed value.
+
+One can also sum the cosets by length in these models. For a fixed $q$ take the trivial character and let real $s$ vary with $s>n$. The supplied length sum below then converges as a power series for positive $X=q^{-(2s+n)}$, hence absolutely on a disk about zero. The count at each length is finite since the sum is finite at some positive $X$. Its coefficients are determined by the closed form, using $Y=q^{n-1}X$. The signed $X$ in dimension three is inside the same geometric radius of convergence and uses the same length counts. At dimension two it becomes $(1+qX)/(1-q^2X)$ and at dimension three it becomes $(1+qX)/(1-q^4X)$. Expanding the geometric factor gives the length-zero coefficient $1$ and the length-$j$ coefficients $(q^2+q)q^{2(j-1)}$ and $(q^4+q)q^{4(j-1)}$, respectively, for $j\ge1$. These are coefficients of the A2 spherical sum. For example the length-one multiplicities are $12$ and $84$ at $q=3$. The two evaluations are also $1+12\cdot 3^{-8}\sum_{j\ge0}(3^{-6})^j$ and $1-84\cdot 3^{-11}\sum_{j\ge0}(-3^{-7})^j$. This expansion uses the archive's length generating function with zonal function $1$ and keeps the multiplicities of the individual cosets. [`UnramifiedDoublingIntegralInertPlace.lean`:109–139]
+
+**Definitions.** Fix a host $D$ with CM extension $E/F$, a Hermitian space $A$ of dimension $n$ and a self-dual lattice $\Lambda$ (A2's $L$). At a place $v$ of $F$ write $G_v=U(A)(F_v)$ and let $K_v$ be `stabLoc`. The test function on $G_v$ is
+$$
+f_v(g)=\phi(\operatorname{ioAt}(g))\,c(g),\qquad
+c(g)=\ell(\rho(g)x).
+$$
+Here $\operatorname{ioAt}$ is the graph embedding $g\mapsto(g,1)$ into the doubled local group. The section $\phi$ is in the normalized principal series for the finite-place character of $\chi^{-1}$ at $s$, right invariant under the doubled lattice stabilizer and equal to $1$ at the identity (`IsSphSecAt`). The coefficient certificate `IsSphCoef` includes boundedness, a common representation $\rho$, vector $x$ and linear functional $\ell$, a parameter certificate for every $w$ above $v$, and the relation $\ell(\rho(kg)x)=\ell(\rho(g)x)$ for $k\in K_v$. The parameter certificate implies $x$ is fixed by $K_v$. Here $b$ denotes the exponent in `ResEta`, equal to the target dimension in the Rallis application. The measure $\mu$ is Haar with $\mu(K_v)=1$.
+
+At the inert place let $w$ be the unique place of $E$ above $v$. Write $q=|\mathcal O_F/v|$, $Q=|\mathcal O_E/w|=q^2$, $M=E_w$, and $\sigma$ for the local involution in the parameter chart. The group isomorphism $e\colon G_v\to G'$ carries $K_v$ to $K'$. Here $G'$ is `GU` in the archive, the group preserving the Hermitian anti-identity form, and $K'$ is `KU`, its integral subgroup. Let $G^{\mathrm d},P^{\mathrm d},K^{\mathrm d}$ denote the standard doubled group, its Siegel parabolic and its integral compact subgroup. For the determinant $a(p)$ of the Siegel Levi on the diagonal, the local spherical section $\Phi$ satisfies
+$$
+\Phi(pk)=\xi(a(p))\,q^{-2\operatorname{ord}_w(a(p))(s+n/2)}
+\quad(p\in P^{\mathrm d},\ k\in K^{\mathrm d}),
+$$
+where $\xi=\operatorname{locChar}(\chi^{-1},w)$. This is `secVal` at $s+n/2$. Positive real bases in complex powers are evaluated using their real logarithm. Let $\varpi$ be the uniformizer from the same chart, $\epsilon=\xi(\varpi)$, and put
+$$
+X=\epsilon q^{-(2s+n)},\qquad Y=\epsilon q^{-(2s+1)}=q^{n-1}X.
+$$
+These are `varX` and `varY`. The base-change multiset $B_n(\alpha)$ consists of $\alpha_i,\alpha_i^{-1}$ for each $1\le i\le\lfloor n/2\rfloor$, and one $1$ if $n$ is odd. The indices in the archive are zero-based. The multiplicities are part of the multiset.
+
+Write $\mathcal E(B,u)=\prod_{\beta\in B}(1-\beta u)^{-1}$, so that
+$$
+\begin{aligned}
+\operatorname{stdL}(q,n,\alpha,\epsilon,z)&=\mathcal E(B_n(\alpha),\epsilon Q^{-z}),\\
+\operatorname{dFac}(q,n,b,s)&=\prod_{j=0}^{n-1}
+             (1-(-1)^{b+j}q^{-(2s+n-j)})^{-1}.
+\end{aligned}
+$$
+The spherical-domain condition is $|Y|<1$, $|Y\alpha_i|<1$ and $|Y/\alpha_i|<1$ for every $i$. It controls the geometric series in the closed form and rules out the corresponding zero Euler denominators.
+
+**Lemma 19.6.5a (the domain at the same parameters).** Suppose $q\ge2$, $|\epsilon|=1$ and $\operatorname{Re}s>n$. If $\max(|\alpha_i|,|\alpha_i^{-1}|)\le Q^{n/2}$ for all $i$, then `Domain` holds at $Y$ and $\alpha$.
+
+**Proof.** The modulus of $q^{-(2s+1)}$ is $q^{-(2\operatorname{Re}s+1)}$. Also $Q^{n/2}=(q^2)^{n/2}=q^n$. Hence
+$$
+|Y|\max(|\alpha_i|,|\alpha_i^{-1}|)
+\le q^{n-2\operatorname{Re}s-1}<1.
+$$
+The exponent is negative, including when $n=0$. The same estimate of $|Y|$ gives $|Y|<1$. This proves all clauses, with the paired clauses vacuous in dimensions zero and one. [`UnramifiedDoublingIntegralInertAdelic.lean`:21–47]
+
+**Theorem 19.6.5b (the adelic inert local integral).** Assume the archive's standard-model input `UnramDoublingInert` and `ParamBoundOn` for $D$ on the nonsplit set. For every $A,\Lambda$ as above, take any Hecke character $\chi$ satisfying `ResEta` with exponent $b\in\mathbb N$, and any nonsplit $v$ at which $\chi$ is unramified at every $w$ over $v$. Take any normalized local Haar measure $\mu$, any $s$ with $\operatorname{Re}s>n$, any `IsSphSecAt` section $\phi$ for $\chi^{-1}$ and any `IsSphCoef` certificate for $(\operatorname{par},c)$ as above. Then $f_v$ is $\mu$-integrable and
+$$
+\int_{G_v} f_v(g)\,d\mu(g)=
+\frac{\operatorname{LvTw}(\operatorname{par},\operatorname{val}\chi,v,s+1/2)}
+     {\operatorname{dv}(E,n,b,v,s)}\,c(1).
+$$
+Here `ParamBoundOn` asserts that at every such place and every certified coefficient with $c(1)\ne0$, the multiset $\operatorname{par}(w)$ has cardinality $n$ and each of its entries has modulus at most $|\mathcal O_E/w|^{n/2}$. The conclusion is the nonsplit instance of `LocalZetaOn`. [Lean, read]
+
+**Proof.**
+
+1. **Use the chart of the given coefficient.** Choose a place $w$ above $v$ by lying over and read the parameter certificate of $x$ there. Its split alternative contradicts the chosen nonsplit condition. The other alternative supplies inertness and the same $\sigma,\varpi,e,\alpha$ for which $\rho'=\rho\circ e^{-1}$ makes $x$ a spherical Hecke eigenvector and $\operatorname{par}(w)=B_n(\alpha)$. Inertness gives the single upper prime: extension of $v$ is itself the prime $w$, so any upper prime containing that extension equals $w$. Taking the norm of the extended ideal in degree two gives $Q=q^2$. The valuation of the chart uniformizer is the nonzero value for order one, so the element is nonzero and can be used as a field unit. Relative unramifiedness follows from this inert prime ideal equality. [`UnramifiedDoublingIntegralInertAdelic.lean`:55–74 · `ExistsUniqueIsConjAt.lean`:21–34]
+
+2. **Transport the section and character.** The doubled chart $f^{\mathrm d}$ appearing in `KerInert.exists_isSphSec` carries the doubled compact subgroup and the Siegel parabolic to their standard counterparts and intertwines both graph embeddings and the Levi determinants via the inert completion map. Set $\Phi=\phi\circ(f^{\mathrm d})^{-1}$. Right invariance and $\phi(1)=1$ reduce its value at $pk$ to the normalized inducing law. The absolute value of the transported Levi determinant is $q^{-2\operatorname{ord}_w(a(p))}$, since the residue size is $Q$. This gives the displayed `secVal` formula and
+   $$
+   \phi(\operatorname{ioAt}(g))=\Phi(\operatorname{io1}(e(g))).
+   $$
+   The quotient of two uniformizers has valuation one in multiplicative notation (order zero), so an unramified character has the same value on both. Thus $\xi(\varpi)=(\operatorname{val}\chi(w))^{-1}$. Restriction to the base ideles is the quadratic character to the $b$th power. At the inert place a base uniformizer has order one upstairs and the base quadratic character takes value $-1$ on it. It follows that $\epsilon=(-1)^b$, since the inverse of this sign equals itself. The local character has modulus one by its circle-valued construction. The equality of signs here still comes from the inverse character in the induced section. [`ExistsIsSphSec.lean`:24–66 · `NotIsSplitOfIsInertAt.lean`:352–393 · `RamificationIdxEqOneOfIsSquare.lean`:577–587]
+
+3. **Keep the vector and split on its identity coefficient.** Put $C(h)=\ell(\rho'(h)x)$. By the chart and the same functional, $C(e(g))=c(g)$, $C(1)=\ell x$, and $C$ is left $K'$-invariant. The fixed vector gives right $K'$-invariance. For each $h$ take the Hecke function $1_{K'hK'}$. The double coset contains a finite positive number $N_h$ of cosets of the form $aK'$, by commensuration. Applying $\ell$ to its action on $x$ gives
+   $$
+   N_h C(h)=\lambda_\alpha(1_{K'hK'})\,\ell x,
+   $$
+   where $\lambda_\alpha$ is the eigencharacter of $x$. More generally, applying $\ell$ to any spherical Hecke action gives the corresponding Hecke sum of $C$. If $\ell x=0$, the displayed equality gives $C(h)=0$ for every $h$. The branch is a zero matrix coefficient. The adelic parameter certificate itself requires $x\ne0$ through `IsSatVecU`, so here it describes a functional with $\ell x=0$ on the certified vector. The integrand and sum are zero, with no division by $\ell x$ and no use of the parameter bound. If $\ell x\ne0$, the same Hecke equations show that $W=C/(\ell x)$ is bi-invariant, normalized by $W(1)=1$, and has eigencharacter $\lambda_\alpha$. Since $c(1)=\ell x\ne0$, `ParamBoundOn` now applies. Both $\alpha_i$ and $\alpha_i^{-1}$ occur in $\operatorname{par}(w)$, so both satisfy the bound with $Q^{n/2}$. The lemma gives `Domain` for precisely the character and complex parameter of Step 2. [`InvariantSphericalCoefficientEqZeroOrZonal.lean`:19–59 · `UnramifiedDoublingIntegralInertAdelic.lean`:75–92]
+
+4. **Obtain the spherical `HasSum`.** The Cartan decomposition writes $h=k_1tk_2$ with $t=\operatorname{diag}(\varpi^{d_i})$. The graph-section formula gives $\Phi(\operatorname{io1}(h))=X^{\sum_i\max(d_i,0)}$. In particular multiplication on the right by $k\in K'$ leaves it unchanged. The local proof of `UnramDoublingInert` uses the equivalent matrix length formula, evaluates the spherical length sum with `hasSum_spherical`, and compares the eigenfunction in that sum with the given zonal function by their finite double-coset Hecke sums. A bi-invariant length weight is constant on each double coset. Its contribution is the weight times the sum over the individual cosets in that double coset. For a block $B=K'hK'$, the two weighted sums agree by the Hecke eigenvalue equation at the identity. Because the given zonal function and the weight are constant on $B$, the sum of the norms of those terms is the norm of the block sum. The same norm is bounded by the sum of the norms of the model eigenfunction terms on $B$. Summing this inequality over the blocks transfers absolute summability and then the value. This is `dosetSwap`, which retains the finite coset multiplicities. The length count, Iwasawa cells, Satake formula and Levi geometric summation enter here as named inputs. The result in `Domain` is integrability of $\Phi(\operatorname{io1}(h))W(h)$ and the value
+   $$
+   \prod_{j=0}^{n-1}(1-(-q)^j X)
+   \prod_i\frac{1}{(1-Y\alpha_i)(1-Y/\alpha_i)}
+   \begin{cases}
+   1 & n\text{ even},\\
+   (1-Y)^{-1} & n\text{ odd}.
+   \end{cases}
+   $$
+   For Haar measure on $G'$ with $K'$ of mass one, each open coset $hK'$ has mass one. Integrability and right invariance bound every finite sum of the norms of the coset terms by the integral of the norm. This gives the absolute coset sum. Its sum is the integral, by the coset integration argument in Step 5. Multiplying the sum by $\ell x$ restores the original coefficient. In the zero case the zero sum gives the same `HasSum` statement directly. [`HasSumDoublingInert.lean`:21–51 · `UnramifiedDoublingIntegralInertPlace.lean`:109–142]
+
+5. **Return to the original quotient and Haar measure.** Right invariance of both factors implies $f_v(gk)=f_v(g)$ for $k\in K_v$. The isomorphism $e$ takes the relation $a^{-1}b\in K_v$ to $(e a)^{-1}e b\in K'$ and induces a bijection $G_v/K_v\to G'/K'$. This means cosets $gK_v$ and $hK'$, with no normality required. Two choices of representative of the image coset differ by right multiplication by $K'$, hence give equal summands. The same map carries each block $K_v g K_v$ to its corresponding $K'e(g)K'$ and preserves the individual cosets in it. The finite-subset limits defining `HasSum` are transported by the quotient bijection. The sum therefore belongs to the original $f_v$ with its own normalized Haar measure $\mu$. For a right-invariant function with such a sum, the nonzero coset values have countable support and their norms are summable. On each open coset the function is constant and the mass is one by left invariance of Haar measure. Summing the integrals of the norms on these disjoint cosets gives integrability, using zero on the complement. Summing the complex integrals gives the original `HasSum` value. The same argument on $G'$ justified the integral-to-sum identification in Step 4. [`HasSumQuotientTransport.lean`:5–29 · `IntegralRightInvariantEqSumOpenSubgroupCosets.lean`:9–69 · `UnramifiedDoublingIntegralInertAdelic.lean`:93–115]
+
+6. **Identify the very same local quotient.** For $z=s+1/2$ the positive-base norm identity gives $\epsilon Q^{-z}=\epsilon q^{-(2s+1)}=Y$. The standard Euler polynomial pairs each $\alpha_i$ with its inverse. If $n$ is even, $n\bmod 2=0$ and the multiset ends with the empty multiset. If $n$ is odd, $n\bmod 2=1$ and the singleton $\{1\}$ contributes $(1-Y)^{-1}$. These are the two branches of `closedForm_eq`. Independently, for each $0\le j<n$,
+   $$
+   (-q)^jX=(-1)^{b+j}q^{-(2s+n-j)}.
+   $$
+   Consequently the first product in Step 4 is $1/\operatorname{dFac}(q,n,b,s)$. All its factors are nonzero here since $2\operatorname{Re}s+n-j>0$. In adelic notation `LvTw` twists by the inverse of the supplied value family. At the single $w$ its argument in $\mathcal E$ is $(\operatorname{val}\chi(w))^{-1}Q^{-z}$ and its multiset is $\operatorname{par}(w)$. It is exactly `stdL` with the parameters used in the sum. At the base place $v$, `dv` takes the $j$th local factor of the family $\eta^{b+j}$ at $2s+n-j$. Unramifiedness makes that family a singleton there, and $\eta_v(\varpi_v)=-1$. Thus its $j$th Euler factor is the $j$th factor of `dFac`, at $s$. These identities hold entry by entry for every dimension. The adelic proof rewrites the ratio by `LvTw_div_dv_inert_eq_stdL`, substitutes the uniformizer character value, and rewrites $\ell x=c(1)$. In the zero branch A2 still states the same product times zero, using its total complex inverse; an Euler factor at a possible pole in that branch has no analytic role in the zero integral. This finishes `LocalZetaOn`, including the specified integrability. [`UnramifiedDoublingIntegralInertPlace.lean`:84–107 · `LvTwDivDvInertEqStdL.lean`:18–36 · `UnramifiedDoublingIntegralInertAdelic.lean`:115–117]
+
+**What the hypotheses control.** In the dimension-two model keep $s=3$ and $Y=3^{-7}$ but test the algebraic parameter $\alpha=3^8$. Then $|Y\alpha|=3$ and $\sum_{j\ge0}(Y\alpha)^j$ fails the term test. Taking $\alpha=3^{-8}$ instead makes $|Y/\alpha|=3$. These are parameter tests of the implication to `Domain`. The tests leave open which parameters are realizable by an adelic coefficient satisfying the other hypotheses. They also explain why a pointwise rational expression alone gives no convergence evidence for the spherical series. For a shift test return to dimension three and keep $d_v(3,3;s)$ and the section fixed. Using $z=s=4$ would give $\epsilon Q^{-z}=-3^{-8}$. The three standard reciprocal factors would then have denominators $1+3^{-6},1+3^{-10},1+3^{-8}$. Each exceeds its counterpart at $z=9/2$ and gives a strictly smaller positive standard value. The same positive $d_v$ divides both, so the changed ratio differs strictly from the actual coset sum. [Expository]
+
+**Literature and scope.** Harris–Kudla–Sweet, *Theta dichotomy for unitary groups*, JAMS 9 (1996), pp. 941–1004, printed p. 970, (6.16), give $b_n(s,\xi)=\prod_{j=0}^{n-1}L(2s+n-j,\xi^\circ\eta_v^j)$, with $\xi^\circ$ the restriction to the base field and $\eta_v$ the quadratic character. Since $\xi^\circ=\eta_v^b$, the $j$th character at this unramified inert place has value $(-1)^{b+j}$ on a base uniformizer, at the same argument $2s+n-j$. This is the factor-by-factor match of HKS's $b_n$ with the archive's $d_v$, also for odd $b$. The identification of the unramified **doubling zeta integral's** denominator with that literature normalization via Lapid–Rallis, *On the local factors of representations of classical groups* (2005), Remark 3, p. 334, remains [Open]. Gan–Qiu–Takeda v3, §11.6, p. 54, cite that page. The internal identity proved above concerns the fixed A2 declarations. [HKS (6.16)](https://doi.org/10.1090/S0894-0347-96-00198-1) · [Lapid–Rallis](https://doi.org/10.1515/9783110892703.309) · [Gan–Qiu–Takeda v3](https://arxiv.org/pdf/1207.4709v3)
+
+The public forwarder is `GlobalTheory.T.unramified_doubling_integral_inert_adelic`. Its result is used beside the split formula in the far-right Euler product (whose interface asks for $\operatorname{Re}s>n+1$). The source ledger records the local `UnramDoublingInert` producer, the parameter-bound supplier and the direct consumers. The conditional argument here is an author-level source reading of fixed A2, with the local chart, length and spherical Hecke inputs at the indicated interfaces. Independent review of this subsection and fixed-version Lean kernel replay remain [Open]. [Source ledger](../sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)
+
 ## 19.7 Status of the open items
 
 | Section | Earlier [Open] item | Status now |
@@ -4649,11 +4758,12 @@ this section and Lean kernel replay are [Open].
 | [19.3.21](#19321-from-trivial-inertia-to-the-unit-relative-different) | Trivial inertia and the relative different | Local R3 [Lean, read] for `kc_not_dvd_different`, `kc_conj_eq`, `kc_unr` and the `discr_sq` consumer. The original host input `C.unramEF` is named [Lean]. |
 | [19.3.22](#19322-constructing-the-unramified-extension-of-the-raw-host-the-decomposition-type-i-producer) | Raw-host unramifiedness and decomposition type I | Local R3 [Lean, read] for the two decomposition assertions and the separate inertia exclusion. |
 | 19.4 | Does the RH proof consume the full `DoublingMethod`? How does the normalization compare? | Closed for the named full interface and `SiegelEisensteinSimplePole`: both are absent from the `riemannHypothesis` closure. Upstream `SiegelEisensteinContinuation`, the use of `DM` beyond the two bundle readers, and the $Z^*$ normalization remain [Open] |
-| [19.5.1](#1951-the-doubling-normalizing-factor-at-split-places) | Split-place comparison with the published normalization | Closed at split places: `LFun.dv` and `LvTw_div_dv_split` [Lean, read] give $\prod_{i=1}^n\zeta_v(2s+i)$, as in Li's restatement [Paper]. Harris–Kudla–Sweet (6.16) matches the local factor term by term, including odd $b$ [Paper]. The odd-$b$ doubling-zeta denominator comparison with [LapidRallis2005, Remark 3, p. 334] and the inert-place doubling statement remain [Open] |
+| [19.5.1](#1951-the-doubling-normalizing-factor-at-split-places) | Split-place comparison with the published normalization | Closed at split places: `LFun.dv` and `LvTw_div_dv_split` [Lean, read] give $\prod_{i=1}^n\zeta_v(2s+i)$, as in Li's restatement [Paper]. Harris–Kudla–Sweet (6.16) matches the local factor term by term, including odd $b$ [Paper]. The odd-$b$ doubling-zeta denominator comparison with [LapidRallis2005, Remark 3, p. 334] remains [Open]. |
 | [19.6](#from-a-pairing-of-theta-lifts-to-a-nonvanishing-test) | Second-term identity and Rallis field reader | Second-term identity stays [Open] (not stated by the inputs traced here). In §19.6, `seesaw_fubini`, `abstract_fubini_two_lifts`, `convergent_both_orientations` and `innerProductFormulaC_of_convergent` (consuming `SphericalVolumeLift.Convergent D` on $b=a+t>2a$) are [Lean, read] within the scope of the distinct-source review. Growth, height-integrability and adelic-integration suppliers remain [Lean], while the orientation and convergent analytic suppliers are read in [§19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range). Whole-bundle forwarding in the two Lemma 19.8 assembly bodies is [Lean, read]; global absence of a field reader in the export is an unverified author calculation and stays [Open] |
 | [19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range) | Orientation and convergent analytic supply for the low-weight consumer | `thetaKernelPair_flip_conjugate`, `exists_adelicMajorantFrame_for_cartanInvolutions`, `unitary_theta_innerProduct_formula_convergent_range` ($s_0=(b-a)/2=t/2>a/2$) and `convergentInnerProduct_conjugateOrientation_weil` are [Lean, read] at author-level local R3. Their deeper `*Statement.lean`, adjoint-law and Weil-existence suppliers remain [Lean] at interface level. The scoped distinct-source review is complete. Lean kernel replay remains [Open] |
 | [19.6.2](#1962-square-integrability-and-moderate-growth-of-theta-slices) | Target-slice $L^2$ and diagonal Petersson growth | Both production bodies are [Lean, read] at author-level local R3 with the two named analytic inputs. Independent review remains [Open] |
 | [19.6.4](#1964-two-ranges-for-the-fock-siegelweil-formula) | Both ranges of the Fock Siegel–Weil formula | Author-level local R3 [Lean, read] for the range assembly, with the three named Published hypotheses. Independent review and kernel replay [Open]. |
+| [19.6.5](#1965-from-the-inert-spherical-sum-to-the-standard-local-factor) | Inert local zeta integral | [Lean, read] at author-level local R3 for the conditional far-right evaluation, including the spherical-domain bound, coset transport and the exact archive ratio. Independent review, kernel replay and the Lapid–Rallis normalization bridge remain [Open]. |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in
 Sections 19.4 and 19.6 adds a case to the polarity table of Section 18.1.2: a literature slot

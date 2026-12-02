@@ -2973,3 +2973,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Mathlib community.** Andrew Yang supplies the different and ramification interfaces. Anne Baanen and Alex J. Best supply absolute ideal norms, with the other rank, trace and scalar norm credits recorded declaration by declaration. [Pinned Mathlib ledger](sources/SOURCES.md#ch05-ramification-discriminant)
 - **J. S. Milne.** The cited notes record the classical bounded-degree finiteness theorem via local fields, and the quadratic and cyclotomic arithmetic used in the calculations. [Algebraic Number Theory, v3.08](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 - **This book.** Hongmin Li with Codex gives the English proof of the explicit A2 bound, the prime-by-prime calculations, the degree deletion example and the ring and norm map. [§5.3.1.29](chapters/05-the-square-root-barrier-core-gm.md#53129-how-finite-ramification-bounds-the-discriminant)
+
+### Chapter 19 §19.6.5, the inert local zeta integral
+
+- **Levent Alpöge with Claude.** The pinned local and adelic producers, quotient and coset-measure arguments, and Euler-factor rewrites. **Mathlib contributors** supply the ideal norm, complex power, summation and Haar integration infrastructure. [Declaration ledger](sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)
+- **Michael Harris, Stephen S. Kudla and W. Jay Sweet.** The unramified factor in (6.16), used for the termwise comparison. [JAMS 9 (1996)](https://doi.org/10.1090/S0894-0347-96-00198-1)
+- **Hongmin Li with Codex.** The English conditional theorem and proof, the rank-two and rank-three calculations, the convergence and shift comparisons, and the production and consumer map. [§19.6.5](chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor)
