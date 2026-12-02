@@ -83,6 +83,7 @@
 <!-- Chapter 12, §12.4.4 includes Why regular fixed-line counts become marked pair sums (#why-regular-fixed-line-counts-become-marked-pair-sums). -->
 <!-- Chapter 12, §12.4.4 includes Why regular tests have finite marked orbital support (#why-regular-tests-have-finite-marked-orbital-support). -->
 <!-- Chapter 12, §12.4.4 includes the fixed-polynomial pair fibers (#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes). -->
+<!-- Chapter 12, §12.4.4 includes the cofinite integral matrix model (#why-one-fixed-polynomial-has-a-separable-integral-matrix-model-at-almost-every-place). -->
 <!-- Chapter 12, §12.4.4 includes From residue-field cyclic vectors to one integral intertwiner (#from-residue-field-cyclic-vectors-to-one-integral-intertwiner). -->
 <!-- Chapter 12, §12.4.4 includes Why local isometry preserves the Kottwitz orbital term (#why-local-isometry-preserves-the-kottwitz-orbital-term). -->
 <!-- Chapter 12, §12.4.4 includes Why a regular twisted norm determines a compatible twisted conjugacy class (#why-a-regular-twisted-norm-determines-a-compatible-twisted-conjugacy-class). -->

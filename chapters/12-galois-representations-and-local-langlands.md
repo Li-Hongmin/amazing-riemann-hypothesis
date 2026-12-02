@@ -3227,7 +3227,7 @@ $$
 kYk^{-1}=h_w,\qquad kY^{-1}k^{-1}=h_w^{-1},\qquad
 k\beta\,\mathrm{sh}_w(k)=\lambda,\quad \lambda=t_w/\nu_w.
 $$
-The good-place lattice input factors $k^{-1}=zm$ with $z$ centralizing $Y$ and $m,m^{-1}$ coordinate-integral. Its producer compares the conjugate with $Y$ in a semilocal split matrix model, obtains an integral conjugating unit $U$, and takes $m=U$ and $z=k^{-1}U^{-1}$. The signature takes integrality of the conjugate and inverse. The production proof reads only the conjugate's integrality at that call. [Semilocal integral conjugacy](#from-residue-field-cyclic-vectors-to-one-integral-intertwiner)
+The good-place lattice input factors $k^{-1}=zm$ with $z$ centralizing $Y$ and $m,m^{-1}$ coordinate-integral. Its producer compares the conjugate with $Y$ in a semilocal split matrix model, obtains an integral conjugating unit $U$, and takes $m=U$ and $z=k^{-1}U^{-1}$. The signature takes integrality of the conjugate and inverse. The production proof reads only the conjugate's integrality at that call. [Cofinite integral matrix model](#why-one-fixed-polynomial-has-a-separable-integral-matrix-model-at-almost-every-place) · [Semilocal integral conjugacy](#from-residue-field-cyclic-vectors-to-one-integral-intertwiner)
 
 Set $b=m\,\mathrm{sh}_w(m)\beta_1^{-1}$. Substitution gives $a=\lambda z b\,\tau_w(z)$, so $b=z^{-1}(a/\lambda)\tau_w(z^{-1})$ centralizes $Y$. Reversal of multiplication gives $\tau_w(b)=b$. The multiplication and involution preserve integral coordinates outside finitely many places, and $\beta_1,\beta_1^{-1}$ are integral there. Thus both $b$ and $b^{-1}=\beta_1\,\mathrm{sh}_w(m^{-1})m^{-1}$ are integral. The good-place norm input gives $b=v\tau_w(v)$ in the centralizer. Its producer passes to the fixed algebra. With a central anti-fixed $j$ from $F$, it writes $b=d_0^2-j^2d_1^2$ for fixed $d_0,d_1$ and takes $v=d_0+jd_1$. Its inverse is $(d_0-jd_1)b^{-1}$. For the binary norm step, the archive adjoins the integral elements $b,b^{-1},j^2,j^{-2}$ to the local integers to get a finite algebra. It applies the Henselian norm input to its quadratic algebra with generator of square $j^2$, at places of odd residue characteristic. The next subsection proves the [Henselian lifting and finite-quotient norm](#lifting-fixed-units-as-norms-in-henselian-rings) and identifies the local-base inputs. Now $a=\lambda(zv)\tau_w(zv)$. The two inputs and stability of the integral coordinates are cofinite for the fixed reference data. Combine their exceptional sets with the support exceptions and include $p$. Each remaining rational prime $\ell$ gives a completion identified with $\mathbb Q_\ell$. The scalar-extended commutator kernel is $\mathbb Q_\ell\otimes_{\mathbb Q}E$, and one lifts both a local centralizing unit and its inverse to that tensor product. [Local scalar-norm production and retained inputs](../sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
 
@@ -3276,6 +3276,125 @@ For the public statement, unfold a nonzero orbital term. Its zero branch is excl
 **Remarks on the interface.** The pair's own regularity is consumed in rational conjugacy, the étale centralizer and the two good-place inputs. The separate regularity condition on nonzero arguments of $f$ is forwarded by `finite_fixed` and discarded by `local_pair_scalar_norm`. The away-from-$p$ `IsTest` contributes its finite-double-coset cover, together with compactness of the level. The production signature also keeps $G.a=1$ and the local `IsTest` at $p$, both discarded at entry, and the mark predicate, which is never selected. Nonvanishing of the term supplies the away-from-$p$ evaluation. The signature of `classes_mod_rat_norms` retains an anti-fixed unit and its two hypotheses. The body discards all three, while the good-place norm producer uses an anti-fixed central element.
 
 The public `GlobalTheory.T.finite_kottwitz_classes_per_minpoly_a_eq_one` dispatches to `finite_classes_of_pol_a_one`. At line 286 of `FiniteMarkedPairClassesDegreeOneTermNeZero.lean`, `finite_cls_term_one_a_one` passes $G.a=1$, both tests and the pointwise regularity condition to this wrapper for each polynomial in the previously bounded list. The subset step uses the same `Quot.out`, mark and nonzero term. The signature count and the local test still have work in the preceding polynomial bound. The source register locates the production bodies through number-field finiteness and the deeper local and foundational inputs. [Finite marked orbital support](#why-regular-tests-have-finite-marked-orbital-support) · [Source register](../sources/SOURCES.md#chapter-12-fixed-polynomial-pair-fibers)
+
+#### Why one fixed polynomial has a separable integral matrix model at almost every place
+
+**Motivation.** The fixed-polynomial fiber argument compares a reference element with an ambient conjugate at a finite place. The integral conjugacy theorem needs a matrix ring over one semilocal coefficient ring and a separable characteristic polynomial over that ring. A rational splitting leaves two questions. Which matrices have the original integral coordinates, and where does the polynomial have a Bézout identity over the integral ring? The construction keeps the original polynomial and one pair of Bézout witnesses fixed while the place varies. At each good place it uses one set of matrix units for the coordinate test and the characteristic polynomial. [Fixed-polynomial fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes) · [Source register](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+
+**Example 1. Integral entries and separable reduction exclude different primes [Expository].** Use the split algebra $M_2(\mathbb Q)$ with its four standard matrix units as rational basis. In both examples the index set omits $p=7$. The two calculations use toy algebras. Take
+$$
+g=\begin{pmatrix}0&-1\\1&5/2\end{pmatrix},
+\qquad P=X^2-(5/2)X+1=(X-1/2)(X-2).
+$$
+Indeed $\det(XI-g)=X(X-5/2)+1$. Direct multiplication gives
+$$
+g^2=\begin{pmatrix}-1&-5/2\\5/2&21/4\end{pmatrix}
+=(5/2)g-I.
+$$
+If $uI+vg=0$, the lower left entry gives $v=0$ and the diagonal gives $u=0$. Hence $P$ is the minimal polynomial and has degree two. The coordinates of $g$ in the order $e_{11},e_{12},e_{21},e_{22}$ are $(0,-1,1,5/2)$. The usual units satisfy $e_{ij}e_{kl}=\delta_{jk}e_{il}$ and $e_{11}+e_{22}=I$. They have integral coordinates at every prime. With $\Phi$ the identity on matrices the integral center is $R_\ell=\mathbb Z_\ell$, since the coordinates of $zI$ are $(z,0,0,z)$. Its only maximal ideal is $\ell\mathbb Z_\ell$. Reconstruction is $\sum_{ij}x_{ij}e_{ij}=x$, and extraction is $\sum_c e_{ci}xe_{jc}=x_{ij}I$.
+
+Since $(2X-5/2)^2-4P=9/4$, choose
+$$
+a=-16/9,\qquad b=(8X-10)/9,\qquad aP+bP'=1.
+$$
+The joint bad set among primes away from $7$ is $\{2,3\}$. At $2$ the coefficient $-5/2$ and the last matrix coordinate fail integrality. At $3$ the polynomial and matrix are integral, but the witnesses have denominators divisible by $3$. The reduction is $X^2-X+1=(X+1)^2$ in $\mathbb F_3[X]$, so no integral Bézout identity exists there. At every other indexed prime the displayed $P,a,b$ lie in $R_\ell[X]$. The lift $Q$ uses the coefficients $(1,-5/2,1)$ in ascending degree, has the displayed Bézout identity over $R_\ell$, and maps to $\chi_g$.
+
+**Example 2. A center with two factors and a rescaled basis [Expository].** Use $M_2(\mathbb Q)\times M_2(\mathbb Q)$ with center $\mathbb Q\times\mathbb Q$. Use the standard matrix-unit basis in the first factor and $(e_{11},3e_{12},e_{21},e_{22})$ in the second. At $\ell$ the original coordinate test for $(x,y)$ is
+$$
+(x_{11},x_{12},x_{21},x_{22},y_{11},y_{12}/3,y_{21},y_{22})
+\in\mathbb Z_\ell^8 .
+$$
+These elements form a unital subring at every prime. In the second component the upper right entry of a product is the sum of two terms in $3\mathbb Z_\ell$. The scalar pair $(uI,vI)$ belongs to this subring exactly when $(u,v)\in R_\ell=\mathbb Z_\ell\times\mathbb Z_\ell$ inside $K_\ell=\mathbb Q_\ell\times\mathbb Q_\ell$. The maximal ideals of $R_\ell$ are $\ell\mathbb Z_\ell\times\mathbb Z_\ell$ and $\mathbb Z_\ell\times\ell\mathbb Z_\ell$. A maximal ideal contains one of the two coordinate idempotents because their product is zero. The quotient by either idempotent is $\mathbb Z_\ell$, giving precisely these two ideals.
+
+Put $S=\operatorname{diag}(1,3)$ and $E_{ij}=(e_{ij},Se_{ij}S^{-1})$. They satisfy the full matrix-unit identities in each factor. In the second factor the diagonal units are unchanged and the off-diagonal units are $e_{12}/3$ and $3e_{21}$. The coordinate of $e_{12}/3$ along $3e_{12}$ is $1/9$, so these units are all coordinate-integral exactly when $\ell\ne3$. Identify $M_2(K_\ell)$ with two matrices and set $\Phi(A,B)=(A,SBS^{-1})$. The scalar matrix of $(u,v)$ maps to $(uI,vI)$. The entries of $\Phi^{-1}(x,y)$, written as pairs, are
+$$
+\begin{pmatrix}
+(x_{11},y_{11}) & (x_{12},3y_{12})\\
+(x_{21},y_{21}/3) & (x_{22},y_{22})
+\end{pmatrix}.
+$$
+For extraction in the second factor put $Z=S^{-1}yS$. The matrix-unit sum is $S(\sum_c e_{ci}Ze_{jc})S^{-1}=S(Z_{ij}I)S^{-1}=Z_{ij}I$. For $\ell\ne3$, both $3$ and $1/3$ are units in $\mathbb Z_\ell$, so entrywise membership in $R_\ell$ is equivalent to the eight-coordinate test. At $3$ the original integral element $(0,e_{21})$ has inverse-model entry $(0,1/3)$ in position $(2,1)$.
+
+Take
+$$
+g=\left(\begin{pmatrix}1&0\\0&2\end{pmatrix},
+         \begin{pmatrix}1&1\\0&6\end{pmatrix}\right),
+\qquad
+\Phi^{-1}(g)=\begin{pmatrix}(1,1)&(0,3)\\(0,0)&(2,6)\end{pmatrix}.
+$$
+The original eight coordinates are $(1,0,0,2,1,1/3,0,6)$. In each factor a linear polynomial annihilating the matrix must vanish at its two distinct diagonal values, hence be zero. The quadratics $P_1=X^2-3X+2$ and $P_2=X^2-7X+6$ annihilate the respective matrices. In the second factor this follows from
+$$
+(g_2-I)(g_2-6I)=\begin{pmatrix}0&1\\0&5\end{pmatrix}
+\begin{pmatrix}-5&1\\0&0\end{pmatrix}=0.
+$$
+Both quadratics are also the characteristic polynomials by triangularity. The fixed monic degree-two polynomial over the center is
+$$
+P=(1,1)X^2+(-3,-7)X+(2,6).
+$$
+Use the two witnesses
+$$
+a=(-4,-4/25),\qquad b=(2X-3,(2X-7)/25).
+$$
+In the first factor $(2X-3)^2-4P_1=1$. In the second $(2X-7)^2-4P_2=25$. Thus $aP+bP'=1$ componentwise. The joint bad set away from $7$ is $\{3,5\}$ for the chosen basis, matrix units and witnesses. At $5$ the second residue polynomial is $(X-1)^2$, which blocks the identity. For $\ell\notin\{3,5,7\}$ the three displayed coefficients of $P$ give one $Q\in R_\ell[X]$. Its Bézout identity holds over this product ring and its image is the characteristic polynomial of the displayed matrix in $M_2(K_\ell)$.
+
+**Definitions.** Fix a prime $p$, an archive HTGroup $G$ at $p$, and $\gamma\in C=G.C$. Write $F=G.F$ for the center and $n=G.n$, so $\dim_F C=n^2$. The places $v$ in AwayP $p$ are the finite rational places other than $p$. Let $k_v=\mathbb Q_v$ be the completion and $\mathcal O_v$ its integer ring. Use
+$$
+K_v=k_v\otimes_{\mathbb Q}F,\qquad
+B_v=k_v\otimes_{\mathbb Q}C,\qquad
+\iota_v:K_v\longrightarrow B_v,\qquad
+\lambda_v:F\longrightarrow K_v,\quad x\longmapsto 1\otimes x.
+$$
+Here $\iota_v$ extends the center map. The predicate $\operatorname{IsIntV}(G,v,x)$ means that every coordinate of $x$ in the scalar extension of the fixed rational basis of $C$ lies in $\mathcal O_v$. Write $L_v$ for this set. Where $L_v$ is a unital subring, put $R_v=\iota_v^{-1}(L_v)\subseteq K_v$. This is the archive's integral local center. A property holds cofinitely when its exceptional set among the indexed places is finite. For a commutative ring $R$, separability of $Q\in R[X]$ means that there are $A,B\in R[X]$ with $AQ+BQ'=1$. Over a field the derivative detects repeated roots. [A2 and pinned Mathlib definitions](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models) · [Milne, *Fields and Galois Theory*, v5.10, Lemma 2.19, p. 32](https://www.jmilne.org/math/CourseNotes/FT.pdf#page=32)
+
+**Lemma. Finitely many polynomials have simultaneously integral coefficients [Lean, read].** Fix $p,G$ and a finite list of polynomials in $F[X]$. At all but finitely many indexed places, the image $\iota_v(\lambda_v(f_i))$ of every coefficient $f_i$ of each polynomial belongs to $L_v$.
+
+**Proof.** A fixed $c\in C$ has finitely many rational basis coordinates. The coordinates of $1\otimes c$ are their images in $k_v$, so each is integral away from the prime divisors of its denominator. Take $c$ to be each coefficient of each polynomial embedded into $C$. For a polynomial $f$ only the indices $0$ through its natural degree enter the finite intersection. Every later coefficient maps to zero, which is integral at every place. Intersect again over the finite list. In Lean the rational-coordinate step uses the restricted product condition on the diagonal rational adèle. [A2, FormalGroupActionRingHom.lean:8–31 and EventuallyCompletedTensorMatrixSplitSemilocal.lean:19–28](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+
+**Theorem. The integral model for a fixed $\gamma$ [Lean, read].** Assume $P=\min_F(\gamma)$ has degree $n$ and is separable. For all but finitely many indexed places there is an isomorphism $\Phi_v:M_n(K_v)\simeq B_v$ with $\Phi_v(zI)=\iota_v(z)$. The ring $R_v=\iota_v^{-1}(L_v)$ has finitely many maximal ideals, and for every $x\in B_v$,
+$$
+\operatorname{IsIntV}(G,v,x)
+\quad\Longleftrightarrow\quad
+(\Phi_v^{-1}x)_{ij}\in R_v\quad\text{for all }i,j .
+$$
+There is a separable $Q_v\in R_v[X]$ that maps to $P$ extended along $\lambda_v$ and to the characteristic polynomial of $\Phi_v^{-1}(1\otimes\gamma)$. The public signature exposes the characteristic-polynomial equality and the integral-coordinate comparison. The body makes the indicated choices of ring, map and polynomial. [A2 production and Statement forwarding](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+
+**Proof.** Choose $a,b\in F[X]$ with $aP+bP'=1$ before choosing the place. Intersect the three coefficient conditions for $P,a,b$ with the cofinite conditions making $L_v$ a unital subring and supplying integral matrix units $E_{ij}\in L_v$. There is one finite exceptional set for all five conditions. For the order condition, clear the rational coordinates of $1$ and of all products of pairs of basis elements. When these structure constants are integral, multiplying two integral coordinate vectors gives an integral coordinate vector. The order lemma also clears the coordinates of the images of the basis under the involution. This producer uses its unit and multiplication clauses.
+
+The matrix-unit supplier starts with a finite full $\mathbb Z$-order in $C$. The local-order splitting input gives a matrix-algebra isomorphism of local orders outside the prime divisors of a positive integer. The supplier makes every generator of the fixed order coordinate-integral on a cofinite set, hence also the algebra generated by the order over the local integers. It takes the inverse images of the standard matrix units and transports them to $B_v$. This gives integral $E_{ij}$ with $E_{ij}E_{kl}=\delta_{jk}E_{il}$ and $\sum_i E_{ii}=1$. [A2, order and matrix-unit producers](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+
+Fix a place in the intersection. Extension of scalars gives an injective central map $\iota_v$ and $\dim_{k_v}B_v=n^2\dim_{k_v}K_v$. Define
+$$
+\Phi_v(M)=\sum_{i,j}\iota_v(M_{ij})E_{ij}.
+$$
+Centrality and the matrix-unit relations give the multiplication law for matrices. The sum of diagonal units gives the identity. For each $M$ the same relations give
+$$
+E_{ci}\Phi_v(M)E_{jc}=\iota_v(M_{ij})E_{cc}.
+$$
+Summing over $c$ gives $\iota_v(M_{ij})$, hence injectivity. The dimension equality over $k_v$ yields surjectivity. Consequently
+$$
+\iota_v\big((\Phi_v^{-1}x)_{ij}\big)=\sum_c E_{ci}xE_{jc}.
+$$
+The defining sum sends $zI$ to $\iota_v(z)$ and the matrix with a single $1$ in position $(i,j)$ to $E_{ij}$. These are two consequences of the same normalization.
+
+If $x\in L_v$, every term of the extraction sum lies in $L_v$ by closure under multiplication, so each extracted coefficient is in $R_v$. Conversely, reconstruct $x$ by the defining sum. Each product of a central coefficient from $R_v$ and an integral $E_{ij}$ lies in $L_v$, and so does the sum.
+
+The coordinates of $\iota_v(z)$ embed $R_v$ linearly into $\mathcal O_v^{\dim_{\mathbb Q}C}$. The algebra structure over $\mathcal O_v$ comes from scalar multiplication on $1\in L_v$. Since $\mathcal O_v$ is Noetherian, the injection gives module finiteness. Every maximal ideal of this finite algebra contracts to the unique maximal ideal of $\mathcal O_v$ by integrality. Hence the maximal ideals come from the quotient by the extended maximal ideal. That quotient is finite-dimensional over the residue field, hence Artinian with finite maximal spectrum. [A2, matrix-unit isomorphism and finite maximal-ideal suppliers](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+
+By the three coefficient conditions, lift the images of $P,a,b$ in $K_v[X]$ coefficient by coefficient into $R_v[X]$. Write the lifts as $Q_v,A_v,B_v$. Under the inclusion $j:R_v\hookrightarrow K_v$ they satisfy the image of $aP+bP'=1$, because coefficient maps commute with the derivative. The induced polynomial map is injective, so
+$$
+A_vQ_v+B_vQ_v'=1\quad\text{in }R_v[X].
+$$
+This proves separability over $R_v$ and in each of its residue fields.
+
+Put $T=\Phi_v^{-1}(1\otimes\gamma)$ and let $P_K$ be the image of $P$ under $\lambda_v$. It is monic of degree $n$. Applying $\Phi_v$ to $P_K(T)$ gives $1\otimes P(\gamma)=0$ by scalar normalization and the minimal-polynomial identity. Thus $P_K(T)=0$.
+
+Over $F$, the degree hypothesis gives linear independence of $1,\gamma,\ldots,\gamma^{n-1}$. The resulting injection $F^n\to C$ remains injective after tensoring over $\mathbb Q$ with the field $k_v$. Tensoring the finite coordinate module identifies the source with $K_v^n$. The map on these coordinates is $c\mapsto\sum_{i<n}\iota_v(c_i)(1\otimes\gamma)^i$. Applying $\Phi_v^{-1}$ proves that $1,T,\ldots,T^{n-1}$ are linearly independent over $K_v$. The two monic degree-$n$ polynomials $\chi_T$ and $P_K$ annihilate $T$, the first by Cayley–Hamilton. Their difference has degree less than $n$ and annihilates $T$, so independence forces its coefficients to vanish. Therefore the image of $Q_v$ is $P_K=\chi_T$. The argument applies to the commutative coefficient ring $K_v$, including when it has several factors. [A2, split_eventually, the power injection and the characteristic-polynomial criterion](../sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+
+**Remarks on the hypotheses and the next call.** The cofinite set is chosen after $p,G,\gamma$ and the witnesses are fixed. The model and lift are indexed by $v$, and the same $P\in F[X]$ is transported throughout. The coordinate comparison holds for every element of $B_v$ at a good place, while the polynomial equality refers to the original $\gamma$. The lattice step obtains integrality of its reference element from a separate fixed-element input.
+
+For a deletion test of separability, take $g=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ in the standard split model of Example 1. Then $(g-I)^2=0$ and the upper right coordinate proves independence of $I,g$. The minimal and characteristic polynomials are both $(X-1)^2$, of degree two. Evaluating a proposed Bézout identity at $1$ gives $0=1$ in every nonzero local coefficient ring. For a deletion test of degree, take $g=I_2$. Its minimal polynomial is $X-1$, with derivative $1$, and its characteristic polynomial is $(X-1)^2$. A separable lift of the characteristic polynomial would remain separable after extension to the ambient field, where evaluation at $1$ again rules it out. Both controls retain the ring, matrix size and coordinate integrality.
+
+The good-place lattice call specializes the theorem at its fixed reference unit $Y$. It passes $R_v,\Phi_v,Q_v$ together with reference and conjugate integrality to the existing integral conjugacy result. The entrywise test and the descent of characteristic-polynomial equality there use this same $R_v$. The fixed-fiber local scalar-norm step consumes the resulting lattice factorization. [Semilocal integral conjugacy](#from-residue-field-cyclic-vectors-to-one-integral-intertwiner) · [Fixed-polynomial fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes)
 
 #### From residue-field cyclic vectors to one integral intertwiner
 
@@ -3397,7 +3516,7 @@ For $n=0$ there is a single empty matrix, the identity, with determinant and cha
 $$
 U(k\gamma_0k^{-1})=\gamma_0U.
 $$
-Both $U$ and $U^{-1}$ have entries in $R$ in the supplied model, because both are images of matrices over $R$. The original lattice producer takes $m=U$ and $z=k^{-1}U^{-1}$. The displayed equation gives $z\gamma_0=\gamma_0z$, and $zm=k^{-1}$. The supplied coordinate comparison gives the required integrality of $m$ and $m^{-1}$. At this call the signature also carries integrality of the inverse tested conjugate, which the body discards. The cofinite model and its coordinate comparison remain supplied by their named archive interfaces. [Good-place call and retained inputs](../sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy) · [Fixed-polynomial pair fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes)
+Both $U$ and $U^{-1}$ have entries in $R$ in the supplied model, because both are images of matrices over $R$. The original lattice producer takes $m=U$ and $z=k^{-1}U^{-1}$. The displayed equation gives $z\gamma_0=\gamma_0z$, and $zm=k^{-1}$. The supplied coordinate comparison gives the required integrality of $m$ and $m^{-1}$. At this call the signature also carries integrality of the inverse tested conjugate, which the body discards. The [cofinite integral model](#why-one-fixed-polynomial-has-a-separable-integral-matrix-model-at-almost-every-place) supplies this coordinate comparison and the lift $Q$. [Good-place call and retained inputs](../sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy) · [Fixed-polynomial pair fibers](#why-a-fixed-minimal-polynomial-gives-finitely-many-tested-pair-classes)
 
 #### Lifting fixed units as norms in Henselian rings
 

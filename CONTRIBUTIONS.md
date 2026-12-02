@@ -2829,6 +2829,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 
 
 
+### Chapter 12 §12.4.4, cofinite integral matrix models
+
+- **Levent Alpöge with Claude.** A2 supplies the cofinite matrix units, the single normalized coordinate model, and the descent of a fixed polynomial and its Bézout witnesses to the integral center. [Source register](sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+- **Mathlib and classical background.** Kenny Lau is credited on polynomial separability. Chris Hughes, Johannes Hölzl, Kim Morrison and Jens Wagemaker are credited on the derivative and coefficient-map files. Kim Morrison is credited on the characteristic-polynomial file, Johan Commelin, Jujian Zhang and Yongle Hu on flatness, and Anne Baanen and Yongle Hu on going-up and maximal contraction. J. S. Milne supplies the cited derivative criterion over a field. [Source register](sources/SOURCES.md#chapter-12-cofinite-integral-matrix-models)
+- **Open book.** Hongmin Li with OpenAI Codex assistance supplies the English derivation, the two complete split-algebra calculations, the deletion controls and the link to the published semilocal conjugacy and fixed-fiber results. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#why-one-fixed-polynomial-has-a-separable-integral-matrix-model-at-almost-every-place)
+
 ### Chapter 12 §12.4.4, semilocal integral conjugacy
 
 - **Levent Alpöge with Claude.** A2 supplies residue-field cyclicity, the finite maximal-spectrum lift, the common-companion construction, and the good-place integral unit call. [Declaration register](sources/SOURCES.md#chapter-12-semilocal-integral-conjugacy)
