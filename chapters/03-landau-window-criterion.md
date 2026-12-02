@@ -2510,6 +2510,109 @@ For this substitution the real estimate says that the error is bounded by $\vare
 
 **The integral used here.** Restriction gives the almost-everywhere class on each half-open interval. The bounded operator on $L^1$ supplies the Bochner integral of that class and its norm bound. Chapter 2 constructs it by [continuous linear extension](02-functional-equations-and-primitive-characters.md#banach-dense-extension) and uses it for dominated convergence. [Chapter 2, §2.3.2.7](02-functional-equations-and-primitive-characters.md#2327-dominated-convergence-through-the-l1-extension-the-filter-to-sequence-reduction-the-decreasing-tail-supremum-step-and-local-uniform-domination-of-the-complex-gamma-kernel)
 
+#### Strict differentiation with two moving endpoints
+
+**Motivation.** For an oriented integral $F(u,v)=\int_u^v f$, increasing the second argument adds a short integral and increasing the first subtracts one. Strict differentiation asks how well the same linear map predicts $F(Y)-F(X)$ when *both* $X$ and $Y$ move near $(a,b)$. Their distance may be much smaller than either point's distance from $(a,b)$. The proof needs estimates proportional to the lengths of the two short intervals between corresponding endpoints.
+
+**Example 1 (a function-space value and a reversed interval). [Expository]** Let $E=C([0,1],\mathbb R)$ with the supremum norm and let $f(t)(s)=t+t^2s$ for $0\le s\le1$. At $(a,b)=(1,-1)$ the endpoint values are $c_a(s)=1+s$ and $c_b(s)=-1+s$. Direct integration in the two-dimensional span of $1$ and $s$ gives
+$$
+ F(u,v)(s)=\frac{v^2-u^2}{2}+\frac{v^3-u^3}{3}s .
+$$
+Write $X=(1+h,-1+k)$ and $Y=(1+h',-1+k')$. For a base coordinate $e$ and offsets $x,x'$ the error after subtracting $(x'-x)f(e)$ is
+$$
+ (x'-x)B_e(x,x')(s),\qquad
+ B_e(x,x')(s)=\frac{x+x'}{2}
+     +s\left(e(x+x')+\frac{x^2+xx'+x'^2}{3}\right).
+$$
+This follows by factoring the differences of the squares and cubes in the primitive. The four-endpoint error is $(k'-k)B_{-1}(k,k')-(h'-h)B_1(h,h')$. When each offset has absolute value at most $\rho$, its norm is at most $(3\rho+\rho^2)(|k'-k|+|h'-h|)$.
+
+For $X=(3/4,-3/4)$ and $Y=(5/4,-1/2)$ the primitive gives $F(X)(s)=-9s/32$ and $F(Y)(s)=-21/32-133s/192$. Thus the increment is $-21/32-79s/192$. The linear prediction is $(1/4)c_b-(1/2)c_a=-3/4-s/4$, leaving $3/32-31s/192$. Its supremum norm is $3/32$, the larger absolute endpoint value of this affine function of $s$.
+
+**Example 2 (a null change at a common endpoint). [Expository]** In $E=\mathbb R^2$ with the sum norm, take $g(t)=(2+t,|t|)$, put $f(0)=(100,-7)$, and set $f=g$ elsewhere. At $a=b=0$ both a.e. limits are $(2,0)$, since $\|g(t)-(2,0)\|=2|t|$. The singleton has Lebesgue measure zero. An oriented primitive for the integral of either function is
+$$
+ G(t)=\left(2t+\frac{t^2}{2},\frac{t|t|}{2}\right),\qquad F(u,v)=G(v)-G(u).
+$$
+For any $X=(u,v)$ and $Y=(u',v')$, subtracting $(\Delta v-\Delta u)(2,0)$ from $F(Y)-F(X)$ gives
+$$
+ \frac12\bigl(v'^2-v^2-u'^2+u^2,\ v'|v'|-v|v|-u'|u'|+u|u|\bigr),
+ \qquad \Delta u=u'-u,\quad \Delta v=v'-v .
+$$
+On $[-\rho,\rho]$, the derivatives of $t^2/2$ and $t|t|/2$ have absolute value at most $\rho$. The sum norm of the error is therefore at most $2\rho(|\Delta u|+|\Delta v|)$. For $h>0$ set $X=(-h,2h)$ and $Y=(h,-2h)$. Their intervals overlap and have opposite orientations. The two integrals are $(6h+3h^2/2,5h^2/2)$ and $(-6h+3h^2/2,-5h^2/2)$, respectively. The increment is $(-12h,-5h^2)$ and the prediction is $(-12h,0)$. The error divided in norm by $|\Delta u|+|\Delta v|=6h$ is $5h/6$. Inserting the chosen value $f(0)$ instead of the a.e. limit would give the prediction $(-600h,42h)$ and an error whose first coordinate alone is $588h$.
+
+**Definitions.** Let $E$ be a real Banach space and $\mu$ a locally finite Borel measure on $\mathbb R$. Denote the signed integral of an integrand $g$ over $p..q$ by
+$$
+ I_\mu(g;p,q)=\int_{(p,q]}g\,d\mu-\int_{(q,p]}g\,d\mu,
+ \qquad K(p,q)=(\min(p,q),\max(p,q)] .
+$$
+A half-open interval $(p,q]$ is empty when $q\le p$. Interval integrability means Bochner integrability on $K(p,q)$. Write $F_\mu(u,v)=I_\mu(f;u,v)$ on integrable intervals. Put $\Delta u=u'-u$ and $\Delta v=v'-v$ for $X=(u,v)$ and $Y=(u',v')$. Local strong measurability at an endpoint $e$ means that on some open neighborhood of $e$ the restriction of $f$ has a strongly measurable representative up to $\mu$-null equality. The condition $f\to c_e$ along $\mathcal N(e)\wedge\operatorname{ae}(\mu)$, says that for every $\varepsilon>0$ some open neighborhood of $e$ satisfies $\|f(t)-c_e\|\le\varepsilon$ for $\mu$-almost all its $t$. The allowance of a weak inequality gives the same filter condition by applying it with $\varepsilon/2$. The neighborhood and exceptional set may depend on $\varepsilon$. [Local integrability](#from-a-finite-filter-to-an-integrable-endpoint-neighborhood)
+
+Put $M_\mu(p,q)=I_\mu(1;p,q)$. On finite-mass intervals this is the signed difference $\mu((p,q])-\mu((q,p])$, using the real values of the masses. Hence $|M_\mu(p,q)|=\mu(K(p,q))$ and $I_\mu(c;p,q)=M_\mu(p,q)c$ for each constant vector $c$.
+
+**Lemma (the two-endpoint estimate in signed mass). [Lean, read]** Assume $f$ is interval integrable on $a..b$, is locally strongly measurable at $a$ and at $b$, and tends to $c_a,c_b$ along the two respective neighborhood-meet-a.e. filters. Then $F_\mu$ is given by integrable intervals throughout a neighborhood of $(a,b)$. For every $\varepsilon>0$ there is a $\rho>0$ such that for all $X=(u,v)$ and $Y=(u',v')$ with
+$$
+ \max(|u-a|,|u'-a|,|v-b|,|v'-b|)<\rho
+$$
+one has
+$$
+ \|F_\mu(Y)-F_\mu(X)-M_\mu(v,v')c_b+M_\mu(u,u')c_a\|
+ \le \varepsilon\bigl(|M_\mu(u,u')|+|M_\mu(v,v')|\bigr).
+$$
+
+**Proof.** By the [finite-filter integrability lemma](#from-a-finite-filter-to-an-integrable-endpoint-neighborhood), take finite-mass open intervals $J_a,J_b$ about $a,b$ on which $f$ is integrable. These are members of the original neighborhood filters. For $u,u'\in J_a$ and $v,v'\in J_b$, the bounded measurable union $J_a\cup K(a,b)\cup J_b$ carries an integrable restriction of $f$, by restriction and finite union. Every interval in the estimate lies in this union: a route along $u..a$, $a..b$, $b..v$ covers $K(u,v)$ for any relative ordering, and the same holds for $u',v'$. To see the covering, at each $t$ telescope the differences of $1_{\{t\le z\}}$ as $z$ goes through the route. If the total difference is nonzero then some leg has nonzero difference. This argument preserves the half-open convention even at atoms.
+
+On the same union oriented additivity gives
+$$
+ F_\mu(Y)-F_\mu(X)=I_\mu(f;v,v')-I_\mu(f;u,u').
+$$
+Indeed the signed indicator for $p..q$ equals $1_{\{t\le q\}}-1_{\{t\le p\}}$. Subtract the two signed indicators and regroup before integration. The identity also covers coincident, crossing and reversed intervals. For a given $\varepsilon$, choose $\rho$ so the corresponding open intervals of radius $\rho$ lie inside $J_a,J_b$ and carry the a.e. bounds at tolerance $\varepsilon$. On the short leg $p..q$ about $e$, subtract the constant integral and use the Bochner norm bound:
+$$
+ \|I_\mu(f;p,q)-M_\mu(p,q)c_e\|
+ =\|I_\mu(f-c_e;p,q)\|
+ \le\int_{K(p,q)}\|f-c_e\|\,d\mu
+ \le\varepsilon|M_\mu(p,q)|.
+$$
+Add the bounds for the two legs. An empty leg contributes zero, and even a nonempty leg of zero mass contributes zero. This is a little-$o$ statement in the signed-mass scale, interpreted through the displayed inequalities at all increments. $\square$
+
+**Strict derivative.** At $P$, a continuous linear map $L$ is a strict Fréchet derivative if for every $\eta>0$ there is a neighborhood of $P$ on which every pair $X,Y$ satisfies $\|F(Y)-F(X)-L(Y-X)\|\le\eta\|Y-X\|$. This is the little-$o$ condition on the product neighborhood of $(P,P)$.
+
+**Theorem (two-endpoint strict FTC). [Lean, read]** Use real Lebesgue measure $\lambda$ in the lemma, with the same hypotheses, and put $F=F_\lambda$. At $(a,b)$, the strict Fréchet derivative of $F$ is the continuous real-linear map
+$$
+ L(du,dv)=dv\,c_b-du\,c_a .
+$$
+More explicitly, for every $\varepsilon>0$ some $\rho>0$ works for every pair $X,Y$ satisfying the preceding four inequalities at radius $\rho$, with
+$$
+ \|F(Y)-F(X)-L(Y-X)\|\le\varepsilon\bigl(|\Delta u|+|\Delta v|\bigr).
+$$
+The ordinary Fréchet derivative is $L$. The partial derivatives in the first and second arguments are $-c_a$ and $c_b$. If $f$ is continuous at both points, the same interval-integrability and local-measurability hypotheses give $c_a=f(a)$ and $c_b=f(b)$.
+
+**Proof.** [Lebesgue interval length](#where-interval-lengths-in-real-lebesgue-measure-come-from) gives $M_\lambda(p,q)=q-p$ in either ordering. Substituting into the lemma gives the claimed sum-norm estimate. Linearity is immediate from scalar multiplication and addition in $E$, and $\|L(du,dv)\|\le(\|c_a\|+\|c_b\|)\max(|du|,|dv|)$. In the product norm $\|(du,dv)\|_\infty=\max(|du|,|dv|)$, the sum of absolute values is at most twice the norm. Apply the estimate with tolerance $\eta/2$ to obtain the strict derivative condition with tolerance $\eta$ multiplying $\|Y-X\|_\infty$. The reverse norm comparison also holds, so the two choices give the same definition. At $Y=X$ both sides are zero. When $a=b$, both a.e. error bounds hold on a positive-length common neighborhood outside two null sets. The triangle inequality gives $\|c_a-c_b\|\le 2\varepsilon$ for every $\varepsilon>0$, so $c_a=c_b$.
+
+For the ordinary derivative, take $X=(a,b)$ and $Y=(a,b)+H$. For every $\eta>0$ the bound holds by $\eta\|H\|_\infty$ for all sufficiently small $H$, which is the ordinary Fréchet condition. For the partials use $H=(h,0)$ and $H=(0,h)$, respectively. Division of the vector differences by the signed $h\ne0$ leaves error at most $\eta$ in each quotient, for either sign of $h$. Their limits are $L(1,0)=-c_a$ and $L(0,1)=c_b$. Finally continuity at the point gives the neighborhood bound everywhere there with the corresponding point value, so it implies the a.e. bound on that neighborhood. $\square$
+
+**Deleting the first endpoint limit. [Expository]** Take $a=0$, $b=1$, $E=\mathbb R$ and $f=1_S$, where $S=\bigcup_{n\ge2}(2^{-n},2^{-n}+2^{-2n})$. The disjoint intervals and the gaps between them have positive length arbitrarily close to $0$. Thus $f$ has no a.e. neighborhood limit at $0$: with tolerance smaller than $1/2$, a single constant cannot be within tolerance of both $0$ and $1$ there. The bounded Borel function satisfies local measurability, base integrability and the right endpoint limit $c_b=0$.
+
+Set $P(h)=\int_0^h f\,dt$. For $0<h\le1/4$ choose $N\ge2$ with $2^{-N}\le h<2^{-N+1}$. Only intervals with $n\ge N$ can contribute, and
+$$
+ 0\le P(h)\le\sum_{n\ge N}2^{-2n}=\frac43\,2^{-2N}\le\frac43h^2.
+$$
+For $h\le0$ one has $P(h)=0$, and $P$ is constant near $1$. Consequently $F(h,1+k)-F(0,1)=-P(h)=O(h^2)$ for small $h,k$. The ordinary Fréchet derivative and both partials at $(0,1)$ are zero. But for $p_n=2^{-n}$ and $q_n=p_n+2^{-2n}$,
+$$
+ F(q_n,1)-F(p_n,1)=-2^{-2n}=-(q_n-p_n).
+$$
+For these two approaching points the error divided by their distance is exactly $1$ for the zero map. Every strict derivative gives the ordinary derivative by freezing one point. Its values on the two coordinate vectors would then be the zero partials, forcing the map to be zero. Thus no strict derivative exists. Ordinary Fréchet differentiability, even with both partials, cannot recover the uniform moving-pair estimate.
+
+**Notes on the measure and the actual call.**
+
+- The signed-mass result applies even to a measure with atoms. For example with $\mu=\delta_0$, $f=1$, and $(a,b)=(-1,0)$, its mass remainder is identically zero. Yet $F_\mu(-1,0)=1$ and $F_\mu(-1,-h)=0$ for $0<h<1$. This discontinuity shows why the signed-mass result alone gives no Euclidean Fréchet derivative. Lebesgue length is the input that changes the scale into endpoint increments.
+- Mathlib's measure theorem works with pairs of filters. Each outer filter controls the moving endpoints and each inner filter supplies the a.e. error bound and an integrable member. The two ordered half-open legs eventually lie inside every prescribed inner-filter member. The source takes the negative of the first endpoint error, adds the second, and uses eventual interval integrability to justify the subtraction identity. The full-neighborhood instances yield the lemma above. The Lebesgue little-$o$ theorem replaces all constant integrals by signed length. Its strict derivative wrapper takes the four coordinate projections on the pair of pairs and uses the product-norm bound. [Measure theorem][ch3-strict-measure] · [Lebesgue and strict wrappers][ch3-strict-volume]
+- With the *same* $f$, take $X=(a,v)$ and $Y=(a,v')$ in the theorem. This yields the earlier [fixed-first-endpoint estimate](#differentiating-an-oriented-interval-integral-at-its-right-endpoint). For the same $f$ with only the $b$-endpoint hypotheses and base integrability, the fixed-first-endpoint theorem still applies. In the pinned implementation, the measure estimate is specialized using the pair $(\operatorname{pure}a,\bot)$ and both first endpoint maps constant. The actual call in the complex wedge is to the ordinary right-endpoint theorem on $g(t)=f(t+i\,\operatorname{Im}z)$ with its first argument fixed at $\operatorname{Re}z$. The two-variable strict Fréchet wrappers are a separate branch. The fixed-endpoint call still shares the general measure estimate by freezing the first pair. [Frozen branch][ch3-strict-frozen] · [Wedge call][ch3-strict-wedge]
+- For the classical scalar comparison, OpenStax's FTC Part 1 gives the ordinary derivative of a fixed-first-endpoint accumulation function under continuity on a closed interval, at an interior point. Here the estimate concerns all sufficiently close pairs of moving endpoint pairs and permits a.e. endpoint data in a real Banach target. [OpenStax, §5.3, Theorem 5.4](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus) · [Declaration register](../sources/SOURCES.md#chapter-3-two-endpoint-strict-ftc)
+
+[ch3-strict-measure]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L392-L419
+[ch3-strict-volume]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L506-L611
+[ch3-strict-frozen]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L430-L438
+[ch3-strict-wedge]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/HasPrimitives.lean#L199-L217
+
 #### A normalized holomorphic logarithm on a zero-free disk
 
 **Motivation.** The Landau-window argument uses logarithmic derivatives to detect poles. Earlier in this chapter, a zero of order $m$ contributed $m/(z-w)$ at its location $w$. Once those factors have been accounted for, one still needs to control the logarithmic derivative of the zero-free factor $g$. An upper bound for $|g(z)/g(c)|$ is information about a modulus. To turn it into a real-part bound for a holomorphic function, we first need a logarithm of that ratio throughout the disk. [The Chapter 17 application](17-behrends-sphere-lemma-and-host-geometry.md#17412-producing-the-finite-local-zero-formula)

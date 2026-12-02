@@ -2048,6 +2048,12 @@ the exact uses of the representative in the Sylow and closed-subgroup arguments.
 
 - **Hongmin Li (with AI assistance)** — Textbook account of the Newton lift used by `adicInt_exists_norm`, the dependent local choices and the inertia polynomial consumer. The publication preserves the worked examples, corrects the three theta renderings and records the two source ranges and exact Kummer call. The underlying Lean archive is by Alpöge with Claude, and the general complete-ring lifting argument is from Mathlib. [§6.4.17.1](chapters/06-stepanovs-method-and-multiplicity.md#64171-from-adic-completeness-to-a-local-norm-solution) · [§6.4.23](chapters/06-stepanovs-method-and-multiplicity.md#local-record-inertia-polynomial)
 
+### Chapter 3 two-endpoint strict FTC
+
+**Community formalization.** The pinned Mathlib interval FTC and interval-integral files credit Yury Kudryashov, Patrick Massot and Sébastien Gouëzel. The Bochner FTC file credits Zhouhang Zhou and Yury Kudryashov. The Alpöge–Claude archive uses the fixed-endpoint theorem in the applications traced in the source register. [Pinned declarations and call sites](sources/SOURCES.md#chapter-3-two-endpoint-strict-ftc)
+
+**Our exposition.** Hongmin Li with AI assistance explains signed interval mass, simultaneous endpoint movement and the strict-to-ordinary derivative passage. The chapter adds the function-space and null-modification calculations and a thin-interval example that is ordinarily differentiable at the base point and fails strict differentiability there. [Chapter 3 subsection](chapters/03-landau-window-criterion.md#strict-differentiation-with-two-moving-endpoints)
+
 ### Chapter 3 local integrability, endpoint FTC and disk logarithms
 
 Hongmin Li with AI assistance presents the common measurable witness, the endpoint and null-representative examples, the wedge calculation and uniqueness on the disk. The chapter follows Alpöge and Claude's three archive applications in the winding and local logarithmic derivative arguments. [Chapter 3](chapters/03-landau-window-criterion.md#from-a-finite-filter-to-an-integrable-endpoint-neighborhood) · [Archive calls and classical references](sources/SOURCES.md#chapter-3-local-integrability-at-a-filter)
