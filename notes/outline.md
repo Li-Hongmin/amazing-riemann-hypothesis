@@ -815,6 +815,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 **Chapter 2, [§2.5.2](../chapters/02-functional-equations-and-primitive-characters.md#dirichlet-grh-and-dedekind-zeta).** For abelian $K/\mathbb Q$, the unramified Euler factors of $\zeta_K$ are those of a product of Dirichlet $L$-functions at level $N$. With finitely many factors that do not vanish on $\Re s>0$, this gives ERH for $\zeta_K$ from `EveryCharacter` and Theorem 2.6. $\mathbb Q(i)$ and $\mathbb Q(\sqrt5)$ are worked by hand. For $\mathbb Q(\sqrt[3]2)$ the factor $L(s,\rho)$ is not a product of Dirichlet $L$-functions (Chebotarev, plus a certificate for $N\le500$).
 
+**Chapter 2, [§2.5.2.6](../chapters/02-functional-equations-and-primitive-characters.md#artin-regular-dedekind-zeta).** Frobenius cycles on inertia orbits give the regular and fixed-field permutation Euler factors on $\Re s>1$. The regular identity feeds the already-read quadratic factorization.
+
 
 ### Chapter 3 reader's reference
 

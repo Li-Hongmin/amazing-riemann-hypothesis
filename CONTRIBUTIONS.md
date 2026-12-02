@@ -2599,6 +2599,13 @@ Classical inputs are the complete DVR extension and norm comparison in Andrew V.
 - **Mathlib community.** Xavier Roblot: `NumberField.dedekindZeta` and the analytic class number formula ([#17914](https://github.com/leanprover-community/mathlib4/pull/17914)), and the Galois theory of cyclotomic fields: `galEquivZMod` ([#34489](https://github.com/leanprover-community/mathlib4/pull/34489)), the Frobenius stabilizer ([#35762](https://github.com/leanprover-community/mathlib4/pull/35762)), and the subfield–character bijection with its cardinality ([#34571](https://github.com/leanprover-community/mathlib4/pull/34571), [#37267](https://github.com/leanprover-community/mathlib4/pull/37267)). Michael Stoll: Euler products of Dirichlet $L$-series and $L$-series coefficient uniqueness. Aaron Anderson and Michael Stoll: `LSeries`.
 - **Formal archive.** Levent Alpöge with Claude: `EveryCharacter` and the P1/P3 reductions, and outside them the Tate-thesis continuation `continuedDedekindZeta` and the quadratic factorization `continuedDedekindZeta_eq_mul`.
 - **Textbook contribution.** Hongmin Li with Claude: Corollary 2.5.2d, which matches only unramified factors; the examples $\mathbb Q(i)$, $\mathbb Q(\sqrt5)$ and $\mathbb Q(\sqrt[3]2)$ with exact-arithmetic certificates; Proposition 2.5.2e on where the abelian argument stops; and the correction of the non-abelian remark. [§2.5.2](chapters/02-functional-equations-and-primitive-characters.md#dirichlet-grh-and-dedekind-zeta)
+
+### Chapter 2 §2.5.2.6 — The regular Artin series and Dedekind zeta
+
+- **Classical sources.** Emil Artin for the $L$-series and induction formalism. The section uses the local-field and Frobenius accounts of J. S. Milne and Kiran Kedlaya. [Sources](sources/SOURCES.md#ch02-artin-regular-sources)
+- **Pinned formal sources.** Levent Alpöge with Claude supplies the archive's regular-character theorem, local induction, and the trivial Hecke Euler product. The pinned Mathlib community supplies the ideal-counting series and the total `LSeries` convention, with Dedekind zeta credit in the preceding entry. [Sources](sources/SOURCES.md#ch02-artin-regular-sources)
+- **Textbook contribution.** Hongmin Li with Codex gives the direct permutation-cycle proof, the comparison of the regular and cubic fixed-field factors at the ramified prime $2$, and the convergence and omitted-inertia checks. The earlier cases are credited in §2.5.2. The adjacent citation and sample-pair corrections follow its same-source preliminary audit. [§2.5.2.6](chapters/02-functional-equations-and-primitive-characters.md#artin-regular-dedekind-zeta)
+
 - [Open] Independent mathematical review of this increment.
 
 ### Chapter 3, §3.7 · Local Fourier inversion and Plancherel
