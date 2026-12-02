@@ -3170,7 +3170,7 @@ The two local factorizations at lines 336–353 feed `jacquetFixedMap_surjective
 
 #### 7.4.3.26 How Gaussian elimination produces double-coset representatives
 
-The geometric lemma uses pieces supported on $P\dot wQ$. Before ordering these pieces, we need to put an arbitrary matrix $g$ in one of them. Ordinary Gaussian elimination allows row swaps. Here a row swap generally changes the left coset under the upper triangular group, so we record the locations of the pivots in a permutation and do the clearing with triangular matrices. The calculation works over any field. For the geometric lemma, take that field to be the non-Archimedean local field of §7.4.3.4.
+The geometric lemma uses pieces supported on $P\dot wQ$. Before ordering these pieces, we need to put an arbitrary matrix $g$ in one of them. Ordinary Gaussian elimination allows row swaps. A row swap can change the orbit under left multiplication by upper triangular matrices. We record the pivot locations in a permutation and use triangular matrices to clear rows and columns. The calculation works over any field. For the geometric lemma, take that field to be the non-Archimedean local field of §7.4.3.4.
 
 **Example ($\mathrm{GL}_2$).** Work over $\mathbb Q$, which also gives matrices over $\mathbb Q_p$. Let $g=\begin{pmatrix}5&7\\2&3\end{pmatrix}$, of determinant $1$, and write $E_{ij}$ for the matrix with a $1$ at $(i,j)$ and zeros elsewhere. Start with the last row. Its first entry, $2$, is the pivot. Subtract $3/2$ times column $1$ from column $2$, then subtract $5/2$ times row $2$ from row $1$:
 
@@ -3278,7 +3278,7 @@ $$
 
 Each product on either right-hand union lies in $G$, since both outer factors and the permutation matrix are invertible. This proves the reverse inclusions.
 
-**The two sorts in the $\mathrm{GL}_3$ example.** Take $\beta=(1,0,1)$, $\gamma=(0,1,0)$, $s=(12)$ and $t=(23)$. These give $\beta\circ s=(0,1,1)$ and $\gamma\circ t=(0,0,1)$. For $\widetilde g=\dot s g\dot t^{-1}$ the sorted input is exactly the matrix $g$ in the example. The central permutation for $\widetilde g$ is $s(123)t^{-1}=1$. The two factors, expressed in the original coordinates, give
+**The two sorts in the $\mathrm{GL}_3$ example.** Take $\beta=(1,0,1)$, $\gamma=(0,1,0)$, $s=(12)$ and $t=(23)$. These give $\beta\circ s=(0,1,1)$ and $\gamma\circ t=(0,0,1)$. For $\widetilde g=\dot s g\dot t^{-1}$ the sorted input is exactly the matrix $g$ in the example. The middle permutation for $\widetilde g$ is $s(123)t^{-1}=1$. The two factors, expressed in the original coordinates, give
 
 $$
 \widetilde g
