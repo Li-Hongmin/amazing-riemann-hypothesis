@@ -57,6 +57,7 @@
 <!-- Chapter 12, §12.4.4 also includes How Krull's height theorem bounds local dimension (#how-krulls-height-theorem-bounds-local-dimension). -->
 <!-- Chapter 12, §12.4.4 includes Why finite-type fields over Jacobson rings are finite (#why-finite-type-fields-over-jacobson-rings-are-finite). -->
 <!-- Chapter 12, §12.4.4 includes From marked fixed-point counts to root weights on definite pairs (#from-marked-fixed-point-counts-to-root-weights-on-definite-pairs). -->
+<!-- Chapter 12, §12.4.4 includes Why regular fixed-line counts become marked pair sums (#why-regular-fixed-line-counts-become-marked-pair-sums). -->
 <!-- Chapter 13 includes the invariant-subspace counts for the Gram matrix in §13.4.6.1 (#13461-counting-invariant-subspaces-and-cyclic-vectors-for-the-gram-matrix). -->
 <!-- Chapter 13 includes §13.4.9.4 (#13494-block-test-matrices-torus-values-and-the-orbit-criterion-from-power-sums) on left-multiplication block test matrices, cuspVal_eq_torusValue, and the punctured-orbit power-sum criterion. -->
 - [13. Green's theorem and the literature layer](chapters/13-greens-theorem-and-the-literature-layer.md)
