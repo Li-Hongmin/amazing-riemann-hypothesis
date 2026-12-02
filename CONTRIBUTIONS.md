@@ -1837,6 +1837,14 @@ the exact uses of the representative in the Sylow and closed-subgroup arguments.
 - **Aapo Lipponen and the LUMI contributors.** The fixed guide outlines the first jet estimate, the class and its accumulation over the chain. Kedlaya's Tate algebra notes supply the classical Gauss norm background. [Source record](sources/SOURCES.md#ch08-frame-target-second-gauss-sources)
 - **This book.** The three English expositions and worked local models connect the two-frame calculation and the placewise estimate to their shared lattice consumer. The edition carries forward the original local source-reading and review scopes. [§8.4.7](chapters/08-divisibility-at-inert-primes.md#847-frame-changes-and-integral-normalization-in-local-interpolation) · [§8.4.8](chapters/08-divisibility-at-inert-primes.md#848-from-target-pairings-to-the-lattice-bound) · [§8.4.9](chapters/08-divisibility-at-inert-primes.md#849-the-second-gauss-bound-and-the-even-position-loss)
 
+### Chapter 8 §8.4.10.1 · Directional Hasse coefficients and minor capacity
+
+- **Levent Alpöge with Claude.** A2 supplies the directional pairing and finite-support induction, the product vanishing theorem, the three hit conditions for a minor and the wiring to the entry bounds. [Lean, read] [A2 declaration map](sources/SOURCES.md#ch08-hasse-minor-capacity-sources)
+- **Dvir, Kopparty, Saraf and Sudan.** Their paper records the coordinate Hasse derivative by translation. [Paper] [Definition 2 and equation (1), PDF p. 6](https://arxiv.org/pdf/0901.2529v2#page=6)
+- **Mathlib contributors.** The pinned polynomial and partial derivative files credit Johannes Hölzl, Johan Commelin, Mario Carneiro, Shing Tak Lam and Yury Kudryashov. The determinant file credits Kenny Lau, Chris Hughes and Anne Baanen. [Lean] [Pinned library links](sources/SOURCES.md#ch08-hasse-minor-capacity-sources)
+- **Community and earlier reviews.** Aapo Lipponen and the LUMI contributors provide the existing first-Gauss navigation. The book records the preliminary and distinct-source reviews of the earlier consumer arguments with their own scopes. [Community] [Consumer source and review record](sources/SOURCES.md#ch08-first-gauss-entrystar-sources)
+- **This book.** Hongmin Li with AI assistance supplies the English production walkthrough, the two coefficient tables, the characteristic-two calculation and the producer-to-consumer map. [Expository] [§8.4.10.1](chapters/08-divisibility-at-inert-primes.md#84101-from-directional-hasse-coefficients-to-minor-capacity)
+
 ### Chapter 8 §§8.4.10–13 · From the positive Hecke bound to normalized place tests
 
 - **Alpöge with Claude.** The weighted Gauss estimate, numerical bridge, finite jet transport and normalized local norm supply are the production proofs in A2. [Archive declarations and review record](sources/SOURCES.md#ch08-positive-hecke-jet-norm-sources)
