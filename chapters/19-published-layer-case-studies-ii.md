@@ -3078,7 +3078,7 @@ and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/HeckeFor
 unramified identity in the form used here. For $G=U(W)$ with $W$ of dimension $2n$ and $\chi$ with
 $\chi\vert_{\mathbb A^\times}=\eta^m$, the unramified local zeta integral is
 $L(s+1/2,\pi_v\times\chi_v)/b_{2n,v}(s)$, where $b_{k,v}(s)=\prod_{i=1}^{k}L(2s+i,\eta_v^{k-i})$
-“is a product of Hecke L-factors” [Li2025, §2.4, p. 6]. Li cites Harris–Kudla–Sweet,
+“is a product of Hecke L-factors” [Li2024, §2.4, p. 6]. Li cites Harris–Kudla–Sweet,
 Lapid–Rallis and Yamana for the doubling $L$-factor. With $a=k$ the archive's reindexed
 $d_v(a,b;s)=\prod_{j=1}^aL_v(2s+j,\eta^{a+b-j})$ has the same $L$-values and characters when $b$ is
 even. At a split place both are $\prod_{j=1}^{k}\zeta_v(2s+j)$, and this is what Lemma 19.5.1 and
@@ -3089,10 +3089,25 @@ the two examples check. Gan–Qiu–Takeda refer the same factor to [LapidRallis
 1. The split-place comparison asked for in Section 19.5 is closed. The archive's own `dv`, the
 algebra of Lemma 19.5.1, Li's restatement, and the $\mathrm{GL}_1$ and $\mathrm{GL}_2$ examples
 give the same $n$ factors $\zeta_v(2s+i)$. The comparison is with Li's restatement, not with Lapid–Rallis's own page. [Lean, read] [Paper]
-2. We still have not read [LapidRallis2005, p. 334]. The chapter is closed access
-(doi:10.1515/9783110892703.309). Whether Remark 3 there writes the unitary factor with
-$\eta^{k-i}$ or with a $\chi$-dependent shift, as the archive's $\eta^{a+b-i}$ does for odd $b$,
-is [Open]. The inert-place statement is a separate input and is not compared here. [Open]
+2. At a nonsplit place, Harris–Kudla–Sweet (6.16), p. 970, defines the local
+factor $b_n(s,\chi)=\prod_{r=0}^{n-1}L(2s+n-r,\chi^\circ\varepsilon_{E/F}^{\,r})$,
+where $\chi^\circ=\chi\vert_{F_v^\times}$ is the restriction to the base field. It is the
+denominator of the spherical intertwining scalar in (6.14), and (6.17)
+uses its reciprocal for an unramified Whittaker integral. With $n=a$,
+$\varepsilon_{E/F}=\eta_v$ and $\chi^\circ=\eta_v^b$, its terms match
+those of $d_v(a,b;s)=\prod_{i=0}^{a-1}L_v(2s+a-i,\eta^{b+i})$ term by term,
+including odd $b$ (whereas Li's $b_{k,v}(s)$ specializes to $\chi^\circ=\varepsilon_{E/F}^k$).
+At split places the archive, HKS and Li all reduce to the zeta factors
+$\prod_{i=1}^a\zeta_v(2s+i)$ of Lemma 19.5.1. Globally, the archive's
+partial normalizer `LFun.dSfun` in `EulerRight` / `HeckeForm` is the finite-away
+product $\prod_{v\notin S}d_v(a,b;s)$ of these local factors outside the finite
+set $S$ (with archimedean places handled separately in the local integrals),
+so the HKS identity accounts for every unramified local factor in the global
+product. What remains [Open] is checking [LapidRallis2005, Remark 3, p. 334]
+(still closed access and unread) to confirm that, for odd $b$, the denominator
+of the unramified local doubling *zeta* integral equals HKS's $b_n(s,\chi)$;
+the archive's inert-place doubling input is separate and not compared here.
+[Paper] [Open] [HarrisKudlaSweet1996](../sources/SOURCES.md#chapter-19-split-place-dv)
 3. Export closure. We traversed the pinned five-root export (1,080,769,494 records) from the
 single root `riemannHypothesis`. The traversal reaches `UnramifiedDoublingGL`, its `hasSum`,
 `LFun.dv`, `LocalZetaOn`, `LvTw_div_dv_split`, `zeta_sum_GL_complex` and `localZetaOn_split`. One
@@ -3365,10 +3380,263 @@ an inner-product identity at this step. [Lean, read]
 - The abstract proof and its bridge are in `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/IntegralKernelLiftsFubiniSigmaFinite.lean:10–153` and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/IntegralKernelLiftsFubiniSigmaFiniteStatement.lean:7–18`.
 - The quotient preparation and final substitution are in `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SeesawFubiniTwoLiftsModerateGrowthKernels.lean:21–134` and `src/Development/AutomorphicArithmetic/ThetaCorrespondence/FockModels/RallisDM.lean:24–110`. The holomorphic zeta-value supplier (`src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/DoublingZetaValueAtEisensteinHolomorphicPoint.lean:102`), the pointwise and diagonal kernel moderate-growth producers, and the weighted quotient-height integrability supplier are [Lean] here.
 - The export checks the field in `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/BernsteinUnitaryProductIrreducible.lean:6–19`. The distinct main-path use is in `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/FinitenessInputsRealData.lean:13–27,38–39` (via `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/TwistedThetaLiftInnerProductFormulaOfPublishedStatement.lean:26–27` and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/TwistedThetaLiftInnerProductFormulaOfHyp.lean:29–31`).
-- The consumed assertion and its orientation proof are in `src/Development/AbelianVarietyTheory/BlockTheory/TwistedDiscreteSeries/SphericalVolumeLift.lean:64–91` and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/RallisInnerProductConvergentOfWeilSiegelFormula.lean:23–32` (statement wrapper `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/RallisInnerProductConvergentOfWeilSiegelFormulaStatement.lean:20–22`). The analytic orientation supplier and the kernel conversion are [Lean] here.
+- The consumed assertion and its orientation proof are in `src/Development/AbelianVarietyTheory/BlockTheory/TwistedDiscreteSeries/SphericalVolumeLift.lean:64–91` and `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/RallisInnerProductConvergentOfWeilSiegelFormula.lean:23–32` (statement wrapper `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/RallisInnerProductConvergentOfWeilSiegelFormulaStatement.lean:20–22`). The analytic orientation supplier and the kernel conversion are read in [§19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range).
 - The definite consumer and its output are in `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ThetaInnerProductFormulaDefiniteOfRallisConverge.lean:41–116` (statement wrapper `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ThetaInnerProductFormulaDefiniteOfRallisConvergeStatement.lean:14–15`) and `src/Development/AbelianVarietyTheory/Definitions/TwistedInnerProducts/RealLowestKTypeCoeffSquareIntegrable.lean:91–96,105–121`. The Fock-data, level and adelic integration suppliers are [Lean] here.
 
-The read proof bodies above carry a same-source initial review (`[Source record](../sources/SOURCES.md#chapter-19-convergent-rallis-pairing)`). Distinct-source review, Lean kernel replay, independent verification of the global export-reader check, and the second-term identity remain [Open] in the comparison with the archive.
+The published §19.6 exposition has a distinct-source review of its five scoped claims. Lean kernel replay, independent verification of the global export-reader check, and the second-term identity remain [Open]. [Source record](../sources/SOURCES.md#chapter-19-convergent-rallis-pairing)
+
+### 19.6.1 Conjugate orientations in the absolutely convergent range
+
+**Motivation.** Section 19.6 exchanges the integrations in a pairing of
+theta lifts. For the low-weight consumer, the resulting pairing still has
+to be identified with a convergent doubling integral. There is also a
+choice of model. The analytic calculation starts with a Weil action on the
+ordered pair $(A,B)$, where $A$ is the source. The definite consumer uses a
+Weil action on $(B,A)$. The Boolean $o$ in
+`SphericalVolumeLift.Convergent` lets the same statement accept either
+description of $K_1,K_2,c$. Passing from the exchanged description to the
+source-first description requires transporting the Weil action, its Fock
+vectors and the measure used to form its coefficients.
+
+**Examples.** Write $a=\operatorname{rank} A$ and
+$b=\operatorname{rank} B=a+t$. Under $a<t$, the doubled source rank $2a$
+lies strictly below $b$, placing `SphericalZero.sZero`,
+$s_0=(b-a)/2=t/2$, inside the doubling half-plane
+$\operatorname{Re}s>a/2$ with positive margin
+$s_0-a/2=(b-2a)/2=(t-a)/2>0$. The smallest positive integer example is
+$(a,t,b)=(1,2,3)$, where $s_0=1>a/2=1/2$ and $s_0-a/2=1/2>0$. The rank
+inequality alone determines the window; for the analytic application one
+takes, for instance, a target of Witt index zero and imposes the data
+below. At $(a,t,b)=(1,1,2)$ the point sits on the boundary $s_0=a/2=1/2$
+($s_0-a/2=0$) and belongs to the bundle window $a<b\leq 2a$ of §19.6,
+which is disjoint from $b>2a$.
+
+For a finite model of the change of variables, put
+$X=\mathbb Z[i]/3\mathbb Z[i]$ and let $L=\{0,1,2\}$ be its real residue
+subgroup. The imaginary residues $F=\{0,i,2i\}$ give one representative per
+coset of $L$. Give each point of $X$ mass $1/3$, so that $F$ has mass one.
+Model the adjoint by $e(z)=(1+i)\overline z$, with inverse
+$e^{-1}(y)=\overline{y/(1+i)}=((1+i)/2)\overline y$ on $\mathbb Q(i)$. Both
+maps descend to bijections on $X$ since $(1+i)(2-2i)=4\equiv 1\pmod 3$.
+Then $e(L)$ is generated by $1+i$, and $e(F)=\{0,1-i,2-2i\}$ is generated
+by $1-i$; its mass for the pushforward measure $e_*\mu$ is again one.
+Choose $x$ and $\Phi$ on $F$ with $x(0)=1+i$, $x(i)=2-i$, $\Phi(0)=1$ and
+$\Phi(i)=i$, and both zero at $2i$, extended to $X$ along cosets. Their
+coefficient on $F$ is $((1+i)+(2-i)(-i))/3=-i/3$. Under the conjugate
+pullback $(Jf)(y)=\overline{f(e^{-1}y)}$, one has $(Jx)(0)=1-i$,
+$(Jx)(1-i)=2+i$, $(J\Phi)(0)=1$ and $(J\Phi)(1-i)=-i$, so the transformed
+coefficient on $e(F)$ is $((1-i)+(2+i)i)/3=i/3=\overline{-i/3}$, while
+conjugating $(Jx)(0)=1-i$ recovers the original kernel value $x(0)=1+i$.
+The finite calculation models the measure pushforward, covolume
+preservation and the two conjugations. [Expository]
+
+**Definitions.** Put $G=U(A)(\mathbb A)$, $H=U(B)(\mathbb A)$ and write
+$[G]$ and $[H]$ for their automorphic quotients. Let $m,m_H$ be Haar
+measures on the groups, with $m_{[G]},m_{[H]}$ the induced quotient
+measures and $V=\operatorname{vol}([H])$ their real target quotient volume
+(`volQ B`). Use Petersson pairings linear in the first argument. The lift
+`SphericalVolumeLift.lift` integrates $K(g,h)\overline{f(g)}$ on $[G]$. Its
+convergence certificate `LiftConv` requires source integrability for every
+$h$ and a lift in $L^2([H])$ with rational left invariance.
+
+The two witnesses for `IsKernelPair` have the following form. Write
+$\Theta_\omega(g,h;\Phi)$ for evaluation at zero of $\omega(g,h)\Phi$, with
+arguments in the order of the given Weil model, and let
+$\langle\ ,\ \rangle_F$ denote the coefficient integral on an additive
+fundamental domain $F$ of covolume one.
+
+| $o$ | Weil model and kernel | Weil coefficient |
+|---|---|---|
+| `true` | $(B,A)$ and $K_j(g,h)=\Theta_\omega(h,g;\Phi_j)$ | $\langle\omega(1,g)\Phi_1,\Phi_2\rangle_F=c(g)$ |
+| `false` | $(A,B)$ and $K_j(g,h)=\overline{\Theta_\omega(g,h;\Phi_j)}$ | $\langle\omega(g,1)\Phi_1,\Phi_2\rangle_F=\overline{c(g)}$ |
+
+The source-first calculation uses `up`, the integral of
+$\Theta_\omega(g,h;\Phi)u(g)$ on $[G]$. Its `UpConv` certificate has the
+corresponding pointwise and automorphic $L^2$ clauses. Write
+$w(g)=\langle\omega(g,1)\Phi_1,\Phi_2\rangle_F$ for `wcoef` and
+$r(g)=\langle R(g)u_1,u_2\rangle_{[G]}$ for `rcoef`, with $R(g)$ right
+translation. In `integrand` the factor multiplying $w(g)r(g)$ is the adelic
+height raised to $s-s_0$; at $s=s_0$ it simplifies to one
+(`integrand_sZero`). The `Pair` structure bundles `HidaSetting`, a majorant
+frame $a\in\operatorname{GL}_a(\mathbb A_E)$ and its Cartan normalization,
+the oriented Weil datum on $(A,B)$, and the covolume-one coefficient
+measure and domain. Here `HidaSetting` records $1\le a$, $1\le t$,
+$b=a+t$, the infinite place family, source signature and Cartan frame, and
+Cartan involutions on $A$ and $B$ compatible with the source frame.
+[Lean, read]
+
+**Lemma 19.6.1 (pairing in both orientations).** Assume `CuspRapidDecay`,
+`WeilSiegelFormulaUnitary` and `SiegelEisensteinContinuation`. Take
+`HidaSetting` as above with $a<t$ and either
+$\operatorname{wittIndex}(B)=0$ or $\operatorname{wittIndex}(B)<t$. Let
+$f_1,f_2$ belong to the archimedean compact-finite cusp space `A0` and take
+an `IsKernelPair` certificate in either orientation $o\in\{\mathrm{true},\mathrm{false}\}$,
+with the two extra vector predicates everywhere `True`. Then both lifts
+$T_j$ satisfy `LiftConv`, the function
+$g\mapsto c(g)\overline{\langle R(g)f_1,f_2\rangle_{[G]}}$ is integrable
+for $m$, and
+$\langle T_1,T_2\rangle_{[H]}=V\int_G c(g)\overline{\langle R(g)f_1,f_2\rangle_{[G]}}\,dm(g)$.
+This supplies `SphericalVolumeLift.Convergent D`. [Lean, read]
+
+**Proof.**
+
+1. **Transport the exchanged certificate.** In the `true` branch
+   (`ThetaKernelPairFlipConjugate.lean:29–143`), let $e$ (`adjO A B`) be
+   the Hermitian adjoint from the mixed model for $(B,A)$ to that for
+   $(A,B)$, with inverse $e^{-1}$ (`adjO B A`). For the standard additive
+   character, `hermitianAdjoint_laws_standardCharacter` makes $e$ an
+   additive homeomorphism carrying the rational lattice bijectively onto
+   its counterpart. Define $(J\Phi)(y)=\overline{\Phi(e^{-1}y)}$ (`dag`).
+   Calling `ExistsConjWeilDatumExchangedPair.lean:122` produces a
+   source-first Weil datum $\omega'$ on $(A,B)$ with characters
+   $(\chi_A,\chi_B)$ satisfying $\omega'(g,h)J\Phi=J(\omega(h,g)\Phi)$. For
+   Fock preservation (`fock_dag`), `FockVectorsConjAdjointPullbackBijection.lean:77–129`
+   transports directional derivatives through $J$ via `dRho_dag` and flips
+   the sign of the Cartan complex structure in `cdag_cplx` so that
+   $\overline i=-i$ cancels in `annih_dag`, moving a single annihilation
+   operator across $J$ along the transformed direction `cdag`. Every
+   intermediate vector remains a theta function (`annih_theta`,
+   `foldr_theta`), and list induction (`foldr_dag`) moves any word of
+   length $N$ across $J$ without changing its length, preserving the
+   annihilation bound on $J\Phi_j$.
+
+   Put $\mu'=e_*\mu$ and $F'=(e^{-1})^{-1}(F)=e(F)$ (`coef_dag`). Lattice
+   equivariance transports the additive fundamental-domain property,
+   pushforward preserves additive Haar measure, and
+   $\mu'(F')=\mu(F)=1$. Changing variables along $e$ yields
+   $\int_{F'} Jx\,\overline{J\Phi_2}\,d\mu'=\overline{\int_F x\,\overline{\Phi_2}\,d\mu}$,
+   giving $\overline{c(g)}$ for $x=\omega(1,g)\Phi_1$. Since
+   $e^{-1}(0)=0$, evaluating at zero gives
+   $\overline{\Theta_{\omega'}(g,h;J\Phi_j)}=\Theta_\omega(h,g;\Phi_j)=K_j(g,h)$.
+   Together these assemble the `false` certificate for the same
+   $K_1,K_2,c$; a supplied `false` certificate enters Step 2 directly
+   (`convergent_both_orientations`). [Lean, read]
+
+2. **Normalize the majorant and form the doubled section.** At each
+   infinite place $\tau$, let $G_\tau$ be the Gram matrix, $s_{A,\tau}$ the
+   Cartan involution and $M_\tau$ the component of the adelic majorant
+   frame $a$ (`ExistsAdelicMajorantFrameForCartanInvolutions.lean:24–36`).
+   Here `exists_isMaj_frameInv_eq` gives
+   $s_{A,\tau}=M_\tau M_\tau^{\mathrm H}G_\tau$, and `isMaj_iff` makes
+   $M_\tau^{\mathrm H}G_\tau M_\tau$ diagonal with entries $\pm1$, whence
+   $M_\tau^{\mathrm H}(G_\tau s_{A,\tau})M_\tau=(M_\tau^{\mathrm H}G_\tau M_\tau)^2=I$,
+   completing `Pair`.
+
+   Inside `UnitaryThetaInnerProductFormulaConvergentRange.lean:36–55`, the
+   unconditional supplier `weilRepresentationUnitaryPair`
+   (`ImportsBis.lean:8–11`) feeds `exists_weilDatum_hermitianSpaceDoubled`
+   to produce a doubled Weil datum on $(A\oplus(-A),B)$ with trivial source
+   character and target character $\chi_B$. Form the doubled vector
+   $\delta(x_L,x_R)=\Phi_1(x_L)\overline{\Phi_2(-x_R)}$. For the doubling
+   embedding $\iota$, `doublingMap_thetaIdentity_any_weilData` gives
+   $\Theta_{\mathrm{dbl}}(\iota(g_1,g_2),h;\delta)=\Theta_\omega(g_1,h;\Phi_1)\overline{\Theta_\omega(g_2,h;\Phi_2)}\chi_B(\det g_2)^{-1}$.
+   Averaging $\omega_{\mathrm{dbl}}(g,1)\delta$ along $(w,-w)$ over the
+   covolume-one domain defines the Siegel–Weil section $S_\delta$
+   (`swSec`), whose restriction $S_\delta(\iota(g,1))=w(g)$ is supplied by
+   `siegelWeilSection_doubling_eq_matrixCoefficient`. Compact finiteness of
+   $\delta$ (`doublingVector_fockPair_isCompactFinite`) and the majorant
+   frame place $S_\delta$ in the degenerate principal series at $s_0$ with
+   character $\chi_B^{-1}$
+   (`doublingSiegelWeilSection_mem_degeneratePrincipalSeries`), while
+   self-duality of `frameLat A` (`isSelfDualC_frameLat`) yields the adelic
+   Iwasawa decomposition (`adelicIwasawa_doubledGroup_selfDualLattice`).
+   [Lean, read]
+
+3. **Use the basic identity at the convergent point.** From $b=a+t$ and
+   $a<t$ (`UnitaryThetaInnerProductFormulaConvergentRange.lean:45–103`),
+   one has $2a<b$, $s_0=(b-a)/2=t/2>a/2$ (margin
+   $s_0-a/2=(b-2a)/2>0$), and either $\operatorname{wittIndex}(B)=0$ or
+   $a+\operatorname{wittIndex}(B)<b$. In this convergent Weil range,
+   `thetaIntegral_eq_siegelEisenstein_of_weilRange` applies
+   `WeilSiegelFormulaUnitary` to identify the target quotient average
+   (`thetaMean`) of the doubled theta kernel directly with the convergent
+   Eisenstein value $E(S_\delta)$ at $s_0$, with no second-term regularized
+   residue step.
+
+   Next, `doublingBasicIdentity_flatSection_cuspForms` applies
+   `SiegelEisensteinContinuation` and `CuspRapidDecay` at character
+   $\chi_B^{-1}$ (a Hecke character since $\chi_B$ is) to the conjugated
+   cusp forms $\overline{u_1},\overline{u_2}\in\mathrm{A0}$
+   (`cuspFormsArchimedeanKFinite_star_comp_mem`), with $s_0$ serving as
+   both the flat-section base point and the evaluation point in
+   $\operatorname{Re}s>a/2$. By `flatH_self`, the flat section at its own
+   base point is $S_\delta$. On $G$, the basic-identity integrand is
+   $S_\delta(\iota(g,1))$ times the conjugate of the translated Petersson
+   coefficient of $\overline{u_1},\overline{u_2}$; the first factor is
+   $w(g)$ and double conjugation turns the second into $r(g)$. Hence $wr$
+   is integrable on $G$ and the doubling integral of $E(S_\delta)$ equals
+   $\int_G w(g)r(g)\,dm(g)$. [Lean, read]
+
+4. **Insert the seesaw exchange.** In lines `105–155`, the Weil datum
+   supplies joint continuity and rational left source invariance of each
+   theta kernel, `thetaKernel_normSq_moderateGrowth_large` supplies slice
+   $L^2([H])$ membership and moderate growth of the diagonal slice norm
+   squared, and `theta_kernel_moderate_growth_both_variables` supplies
+   moderate growth in $g$ at each fixed $h$. Paired with rapid decay of
+   $u_j$ (`rapidDec_of_cuspForm`), `seesaw_fubini` yields both `UpConv`
+   certificates and rewrites $\langle\mathrm{up}_1,\mathrm{up}_2\rangle_{[H]}$
+   as the $[G]\times[G]$ integral of paired $[H]$-slices weighted by
+   $u_1(g_1)\overline{u_2(g_2)}$.
+
+   Multiplying the doubling theta identity by $\chi_B(\det g_2)$ and
+   converting the $[H]$-integral into $V$ times the quotient average
+   (`measure_smul_average`) equates each slice pairing to
+   $V\chi_B(\det g_2)\,\mathrm{thetaMean}(\iota(g_1,g_2);\delta)$. In
+   `dblInt` at $\chi_B^{-1}$, the character factor $(\chi_B^{-1}(\det g_2))^{-1}$
+   is $\chi_B(\det g_2)$ and the conjugated cusp inputs reproduce
+   $u_1(g_1)\overline{u_2(g_2)}$. Substituting $E(S_\delta)$ and Step 3
+   gives $\langle\mathrm{up}_1,\mathrm{up}_2\rangle_{[H]}=V\int_G w(g)r(g)\,dm(g)$.
+   [Lean, read]
+
+5. **Return to the lift in the statement.** Finally
+   (`ConvergentInnerProductConjugateOrientationWeil.lean:27–83`), set
+   $u_j=f_j$. Under the `false` certificate,
+   $K_j=\overline{\Theta_\omega}$ and $c=\overline w$, so
+   $T_j=\overline{\mathrm{up}_j}$ because $K_j\overline{f_j}=\overline{\Theta_\omega f_j}$.
+   Complex conjugation preserves pointwise source integrability and
+   $L^2([H])$ membership (`integrable_star_comp`, `memL2_conj_comp`), and
+   conjugates the Petersson pairing when applied to both entries
+   (`petersson_star_comp`). Since $V\in\mathbb R$ is unchanged and
+   $\overline{w(g)r(g)}=c(g)\overline{\langle R(g)f_1,f_2\rangle_{[G]}}$,
+   all four clauses of Lemma 19.6.1 follow for both orientations.
+   [Lean, read]
+
+**Notes.** This reading is author-level local R3 (`[Lean, read]`) for the
+four proof files `ThetaKernelPairFlipConjugate.lean:1–143`,
+`ExistsAdelicMajorantFrameForCartanInvolutions.lean:1–37`,
+`UnitaryThetaInnerProductFormulaConvergentRange.lean:1–157` and
+`ConvergentInnerProductConjugateOrientationWeil.lean:1–86`, together with
+the definitions and `integrand_sZero` in `IntegrandSZero.lean:1–192` and
+the Fock/Weil conjugation lemmas read in
+`ExistsConjWeilDatumExchangedPair.lean:122–196` and
+`FockVectorsConjAdjointPullbackBijection.lean:77–129`. The twelve
+`DecoratedLatticeProofs/*Statement.lean` suppliers (doubled Weil datum,
+doubling theta identity, section-to-coefficient restriction, compact
+finiteness, degenerate principal-series membership, self-dual adelic
+Iwasawa, cusp-space conjugation, two-variable and slice-norm-square kernel
+growth bounds, convergent theta-average–Eisenstein equality, flat-section
+basic identity, and the seesaw wrapper whose body was read in §19.6), as
+well as `weilRepresentationUnitaryPair` (`ImportsBis.lean:8–11`),
+`hermitianAdjoint_laws_standardCharacter`
+(`HermitianAdjointLawsStandardCharacterStatement.lean:10–11`),
+`exists_isMaj_frameInv_eq` / `isMaj_iff`, `isSelfDualC_frameLat` and
+`rapidDec_of_cuspForm`, are used at `[Lean]` interface level here.
+`CuspRapidDecay`, `WeilSiegelFormulaUnitary` and
+`SiegelEisensteinContinuation` enter as explicit `Published` premises.
+Independent review of §19.6.1, Lean kernel replay, and the second-term
+identity and global field-reader exclusion from §19.6 remain `[Open]`.
+[Pinned declarations and line ranges](../sources/SOURCES.md#chapter-19-conjugate-orientations-and-the-convergent-range)
+
+For the classical comparison, Li §2.4 (pp. 5–6) summarizes the same
+doubling seesaw, Weil-representation tensor product and matrix-coefficient
+specialization, and states the Rallis inner-product formula under Weil's
+convergence condition (Theorem 2.4.1). Gan–Qiu–Takeda §1.10 (p. 5) write
+the critical point $s_{m,n}=(m-n-\epsilon_0)/2$, which specializes in the
+unitary case $\epsilon_0=0$ with $(n,m)=(a,b)$ to $s_0=(b-a)/2$, while
+their Theorem 1.3 (pp. 6–7) treats the complementary window
+$(n+\epsilon_0)<m\leq 2(n+\epsilon_0)$ and notes that the convergent range
+was established earlier. These are `[Paper]` comparisons under their
+respective normalizations. [Li2024](https://arxiv.org/pdf/2402.12159v2) · [GanQiuTakeda2014](https://arxiv.org/pdf/1207.4709v3)
 
 ## 19.7 Status of the open items
 
@@ -3400,8 +3668,9 @@ The read proof bodies above carry a same-source initial review (`[Source record]
 | [19.3.21](#19321-from-trivial-inertia-to-the-unit-relative-different) | Trivial inertia and the relative different | Local R3 [Lean, read] for `kc_not_dvd_different`, `kc_conj_eq`, `kc_unr` and the `discr_sq` consumer. The original host input `C.unramEF` is named [Lean]. |
 | [19.3.22](#19322-constructing-the-unramified-extension-of-the-raw-host-the-decomposition-type-i-producer) | Raw-host unramifiedness and decomposition type I | Local R3 [Lean, read] for the two decomposition assertions and the separate inertia exclusion. |
 | 19.4 | Does the RH proof consume the full `DoublingMethod`? How does the normalization compare? | Closed for the named full interface and `SiegelEisensteinSimplePole`: both are absent from the `riemannHypothesis` closure. Upstream `SiegelEisensteinContinuation`, the use of `DM` beyond the two bundle readers, and the $Z^*$ normalization remain [Open] |
-| [19.5.1](#1951-the-doubling-normalizing-factor-at-split-places) | Split-place comparison with the published normalization | Closed at split places: `LFun.dv` and `LvTw_div_dv_split` [Lean, read] give $\prod_{i=1}^n\zeta_v(2s+i)$, as in Li's restatement [Paper]. The page [LapidRallis2005, p. 334] and the inert and odd-$b$ characters remain [Open] |
-| [19.6](#from-a-pairing-of-theta-lifts-to-a-nonvanishing-test) | Second-term identity and Rallis field reader | Second-term identity stays [Open] (not stated by the inputs traced here). In §19.6, `seesaw_fubini`, `abstract_fubini_two_lifts`, `convergent_both_orientations` and `innerProductFormulaC_of_convergent` (consuming `SphericalVolumeLift.Convergent D` on $b=a+t>2a$) are [Lean, read] (same-source initial review), with deeper growth, height-integrability, orientation and adelic-integration suppliers [Lean]. Whole-bundle forwarding in the two Lemma 19.8 assembly bodies is [Lean, read]; global absence of a field reader in the export is an unverified author calculation and stays [Open] |
+| [19.5.1](#1951-the-doubling-normalizing-factor-at-split-places) | Split-place comparison with the published normalization | Closed at split places: `LFun.dv` and `LvTw_div_dv_split` [Lean, read] give $\prod_{i=1}^n\zeta_v(2s+i)$, as in Li's restatement [Paper]. Harris–Kudla–Sweet (6.16) matches the local factor term by term, including odd $b$ [Paper]. The odd-$b$ doubling-zeta denominator comparison with [LapidRallis2005, Remark 3, p. 334] and the inert-place doubling statement remain [Open] |
+| [19.6](#from-a-pairing-of-theta-lifts-to-a-nonvanishing-test) | Second-term identity and Rallis field reader | Second-term identity stays [Open] (not stated by the inputs traced here). In §19.6, `seesaw_fubini`, `abstract_fubini_two_lifts`, `convergent_both_orientations` and `innerProductFormulaC_of_convergent` (consuming `SphericalVolumeLift.Convergent D` on $b=a+t>2a$) are [Lean, read] within the scope of the distinct-source review. Growth, height-integrability and adelic-integration suppliers remain [Lean], while the orientation and convergent analytic suppliers are read in [§19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range). Whole-bundle forwarding in the two Lemma 19.8 assembly bodies is [Lean, read]; global absence of a field reader in the export is an unverified author calculation and stays [Open] |
+| [19.6.1](#1961-conjugate-orientations-in-the-absolutely-convergent-range) | Orientation and convergent analytic supply for the low-weight consumer | `thetaKernelPair_flip_conjugate`, `exists_adelicMajorantFrame_for_cartanInvolutions`, `unitary_theta_innerProduct_formula_convergent_range` ($s_0=(b-a)/2=t/2>a/2$) and `convergentInnerProduct_conjugateOrientation_weil` are [Lean, read] at author-level local R3. Their deeper `*Statement.lean`, adjoint-law and Weil-existence suppliers remain [Lean] at interface level. Independent review and Lean kernel replay remain [Open] |
 
 The two Galois dependency questions and the full doubling dependency question are closed. The pattern in
 Sections 19.4 and 19.6 adds a case to the polarity table of Section 18.1.2: a literature slot
