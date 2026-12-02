@@ -963,6 +963,8 @@ Chapter 4 [§4.10.30](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p1
 
 [§4.10.34.1](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#normed-completion-analytic-transport) completes the normed target over the original scalar field, proves preservation of coefficients and zero germs, and explains the completeness used by the auxiliary identity theorem. [Pinned sources](../sources/SOURCES.md#ch04-normed-completion-sources)
 
+[§4.10.34.2](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#cauchy-filters-and-separated-uniform-completion) constructs the fixed uniform completion from proper Cauchy filters and the separation quotient. It compares the two models explicitly for pseudometric input and exhibits an uncountable product with a completion point that no sequence represents. [Pinned declarations](../sources/SOURCES.md#ch04-uniform-completion-sources)
+
 ### Chapter 16 scalar-domain correction
 
 §16.6.6 now separates all-natural-number scalar branches from active lattice rows; two scalar hand calculations and the active-index LamAre proof supplement the unchanged matrix models and conditional assembly. Existing §16.6 navigation applies; no chapter or numbered section is added.
