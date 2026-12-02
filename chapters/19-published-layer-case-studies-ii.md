@@ -5089,6 +5089,8 @@ The pinned library construction is [Lean, read] at author level for the stated p
 
 **Motivation.** The elementary divisors in [§19.6.7](#1967-why-unitary-cartan-exponents-come-in-opposite-pairs) give an integral general linear factorization around a diagonal representative. To use that representative in the inert spherical sum, both factors must preserve the same Hermitian form as the two matrices being compared. The proof corrects the left factor by taking a polynomial norm of its Gram matrix. The equation relating the original matrices then transports that very polynomial to a second integral Gram matrix on the right.
 
+The DVR and value-one unit tests on the original integer ring are proved in [§6.4.40](06-stepanovs-method-and-multiplicity.md#discrete-valuation-ring-production).
+
 #### Two low-rank calculations [Expository]
 
 Write $J_n$ for the matrix with ones on the reverse diagonal, and write $x^\dagger$ for the conjugate transpose. In the following calculations use the $J_n$-adjoint $x^\sharp=J_n x^\dagger J_n$. If $h^\dagger h=J_n$, then $(hxh^{-1})^\dagger=h x^\sharp h^{-1}$. Thus one can compute the two Gram matrices and their polynomial evaluations in the original coordinates. The calculations give explicit admissible choices for the two polynomial norms used in the proof.

@@ -3427,3 +3427,10 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude** supplied the A2 complete local algebra construction and its calls on the original weighted presentations. [A2 declarations](sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
 - **Riccardo Brasca, Anthony Fernandes, Marc Robin, Bingyu Xia, Wenrong Zou and the Mathlib community** supplied the pinned prime-ideal proof, Cohen criterion and finite-variable equivalences and induction. **I. S. Cohen** supplied the classical ideal criterion. **John J. Watkins** gives the prime-ideal comparison attributed to Kaplansky that the Mathlib file cites. [Source register](sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
 - **Hongmin Li with OpenAI Codex** supplied the textbook reading, residual calculations, deletion examples and references to the original consumers. [Expository] [§11.4.9.12](chapters/11-the-window-bound-vwin.md#formal-power-series-noetherian)
+
+### Chapter 6 §6.4.40 · Discrete valuations, uniformizers and units
+
+- **Jean-Pierre Serre, Andrew V. Sutherland and the Stacks Project contributors** supplied the classical DVR and valuation-ring framework and standard local-field examples. [Printed references](sources/SOURCES.md#discrete-valuation-ring-source)
+- **María Inés de Frutos-Fernández, Filippo A. E. Nuccio, Kenny Lau and Mathlib contributors** supplied the chosen value generator, DVR and integer unit criterion. Anne Baanen's principal-ideal criterion uses the Oka argument formalized by Anthony Fernandes and Marc Robin. [Pinned declaration ledger](sources/SOURCES.md#discrete-valuation-ring-source)
+- **Levent Alpöge with Claude** supplied the A2 uses in the local coefficient rings and the original unitary norm construction. [A2 call sites](sources/SOURCES.md#discrete-valuation-ring-source)
+- **Hongmin Li with Codex** supplied the English reading of the pinned bodies, direct minimum-exponent proof, two worked local calculations and the premise tests. The reading is author-level local R3. [§6.4.40](chapters/06-stepanovs-method-and-multiplicity.md#discrete-valuation-ring-production)
