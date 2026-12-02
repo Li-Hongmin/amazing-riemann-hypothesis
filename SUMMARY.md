@@ -18,6 +18,7 @@
 <!-- Chapter 2 includes §2.5.2 (#dirichlet-grh-and-dedekind-zeta) on Dirichlet GRH and Dedekind zeta functions, and §2.5.2.7 (#dedekind-zeta-continuation) on the matched Tate continuation, followed by §2.5.2.8 (#tate-norm-one-residues) on the norm-one constants and Tate residues. -->
 - [3. Prime sums with a sign: the Landau-window criterion](chapters/03-landau-window-criterion.md)
 <!-- Chapter 3, §3.4.1 includes #from-compact-exhaustions-to-radon-inner-regularity. -->
+<!-- Chapter 3 includes §3.7.1, How the different determines the triviality ball of a trace character (#trace-character-conductor). -->
 - [4. Auxiliary prime pairs and host fields](chapters/04-auxiliary-prime-pairs-and-host-fields.md)
 <!-- Chapter 4 includes §4.8.7.7 (#p13-twisted-von-mangoldt) and §4.10.28 (#p13-spaced-zero-density). -->
 - [5. The square-root barrier as bookkeeping: `core_gm`](chapters/05-the-square-root-barrier-core-gm.md)

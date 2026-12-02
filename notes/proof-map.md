@@ -1540,6 +1540,10 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 **P8, finite coset moments ([§8.4.35](../chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments)).** Local R3 [Lean, read] for MomentsCosetSum.lean:25–491 and the finite quotient, half-lattice, rational-translate and normalization bodies itemized in the [source ledger](../sources/SOURCES.md#ch08-coset-moment-sources). The all-order closure consumes PtMom on the original table and feeds type_p and JetMoments via RatIdx. Independent review remains open.
 
 
+### Chapter 3, §3.7.1 · The trace-character conductor
+
+[§3.7.1](../chapters/03-landau-window-criterion.md#trace-character-conductor) follows the pinned proof from the trace dual to the full ball criterion and the exact conductor. The local reading traces the direct standard-character, Haar and unramified Weil calls. Chapter 5 supplies the different. [Declarations and boundaries](../sources/SOURCES.md#chapter-3-trace-character-conductor)
+
 ### Chapter 3, §3.7 · Local Fourier and Plancherel
 
 Textbook background [Expository] from the conductor through finite Parseval, compact-open approximation and the additive local Hilbert extension. The pinned scalar reflection and product-box declarations carry the local reading scopes in the source map. Chapter 12 uses the ball cutoff and finite character orthogonality at the existing algebraic consumer sites. [Declarations and boundaries](../sources/SOURCES.md#chapter-3-local-fourier-and-plancherel).
