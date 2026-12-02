@@ -2471,6 +2471,8 @@ Lean.
 
 ### 2.4.1 Bad Euler factors and passage from primitive to all characters
 
+The right-half-plane product used in this reduction is proved in [§2.6.4](#natural-number-euler-product).
+
 **Lemma 2.1 (Non-vanishing of single Euler factors on $\Re s > 0$).** *Let $M \ge 1$, let
 $\psi$ be a Dirichlet character modulo $M$, let $p$ be a prime number, and let $s \in \mathbb C$
 satisfy $\Re s > 0$. Then*
@@ -3735,6 +3737,106 @@ Finally `HasSum.tsum_fiberwise` changes the grouping to the multiplication map. 
 The following formal inputs retain [Lean] at this reading boundary. `Summable.norm` supplies finite-dimensional absolute summability (see `Mathlib/Analysis/Normed/Module/FiniteDimension.lean:612–628`). `Summable.of_norm`, `Summable.of_norm_bounded` and `summable_iff_cauchySeq_finset` supply the completeness step. `NNReal.summable_sigma` and `ENNReal.tsum_sigma'` underlie the nonnegative row criterion. `Equiv.sigmaFiberEquiv`, `Equiv.hasSum_iff`, `Summable.subtype`, `closed_nhds_basis`, `tendsto_finset_preimage_atTop_atTop`, and `Finset.tsum_subtype'` supply the reindexing, topology and finite-subtype infrastructure. The textbook arguments establish the required complex specializations directly. They use completeness of $\mathbb C$. A measure-theoretic Tonelli theorem is unnecessary for this proof.
 
 For the general Banach-space finite-tail criterion used elsewhere in the book, see [Chapter 1, §1.2.2.9](01-statement-and-fidelity.md#1229-unordered-summation-finite-tail-cauchy-criteria-and-banach-completeness).
+
+<a id="natural-number-euler-product"></a>
+
+### 2.6.4 From an absolutely convergent series to its prime factors
+
+**Motivation.** Multiplicativity makes the coefficient at $60$ a product of three prime-power coefficients. To make an Euler product, we need the reverse operation for every positive integer at once. A finite set of primes already accounts for infinitely many integers. The absolute tail of the original series will control what is left out.
+
+**Examples at $s=2$.** At the primes $2,3,5$ the zeta factors are $4/3$, $9/8$, and $25/24$. Their product is $25/16$. For the character $\chi_4$ taking $0,1,0,-1$ on $0,1,2,3\bmod 4$, the corresponding factors are $1$, $9/10$, and $25/24$. Their product is $15/16$. The factor at $2$ still contains the term from exponent zero.
+
+**Definitions.** Let $R$ be a complete normed commutative ring. Take $f\colon\mathbb N\to R$ with $f(0)=0$, $f(1)=1$ and $f(mn)=f(m)f(n)$ when $m,n$ are coprime. For a finite set $S$ of natural numbers let $P(S)$ be its prime members and set
+$$
+D_S=\{n\ge1:\text{ every prime divisor of }n\text{ belongs to }S\}.
+$$
+This is `Nat.factoredNumbers S`, with $D_\varnothing=\{1\}$. For each prime write $A_p=\sum_{e\ge0}f(p^e)$ when the sum exists. The assertion `HasProd A L` means that for every $\varepsilon>0$ some finite prime set $S_0$ has the following property. For every finite prime set $S\supseteq S_0$, the norm of $\prod_{p\in S} A_p-L$ is less than $\varepsilon$. The value `tprod` of a convergent product is this unique limit.
+
+**Lemma 1 (finite prime support).** Suppose $\sum_{e\ge0}\|f(p^e)\|<\infty$ for every prime $p$ in $S$. Then the sum over $D_S$ is absolutely convergent and
+$$
+\sum_{n\in D_S} f(n)=\prod_{p\in P(S)} A_p .
+$$
+[Lean, read] [`SmoothNumbers.lean:139–232`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/SmoothNumbers.lean#L139-L232) · [`EulerProduct/Basic.lean:85–120`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/EulerProduct/Basic.lean#L85-L120)
+
+**Proof.** The empty set gives the single term $f(1)=1$. Inserting a nonprime leaves $D_S$ and the filtered product unchanged. If $p$ is a new prime, the map
+$$
+(e,m)\longmapsto p^e m,\qquad (e,m)\in\mathbb N\times D_S,
+$$
+is a bijection onto $D_{S\cup\{p\}}$. In the inverse, $e$ counts the copies of $p$ in the prime list of $n$. The remaining prime factors, with multiplicities, multiply to $m$ and belong to $S$. Conversely, since $p\nmid m$, the prime list of $p^e m$ has exactly $e$ copies of $p$ alongside the prime list of $m$. This also handles $n=1$, whose list is empty. The Lean inverse uses `n.factorization p` and the product of the prime list filtered by membership in $S$. Iterating gives the unique exponent vector indexed by $P(S)$. Over all primes the vector of each positive integer has finite support, even though each individual exponent can run through all of $\mathbb N$.
+
+Coprimality gives $f(p^e m)=f(p^e)f(m)$. For any finite collection of pairs, enclose it in the rectangle of its coordinate projections. The sum of the norms over the collection is bounded by the sum of $\|f(p^e)\|\|f(m)\|$ over the rectangle, hence by the product of the two full sums of norms. This proves absolute summability of the array. Its rectangle sums tend to $A_p\sum_{m\in D_S} f(m)$ by multiplication of the two limits. Rectangles are cofinal among finite sets of pairs, so this is the sum of the array. Transport through the bijection gives the induction step. When $f$ is globally norm-summable, the required prime-power summability comes by restriction along the injection $e\mapsto p^e$. $\square$
+
+**Lemma 2 (one tail bound for all sufficiently large prime sets).** If $\sum_{n\ge0}\|f(n)\|<\infty$, the factors $A_p$ have `HasProd` with value $\sum_{n\ge0} f(n)$. For any integer $B\ge1$ and any finite $S$ containing all primes at most $B$,
+$$
+\left\|\sum_{n\ge0} f(n)-\prod_{p\in P(S)}A_p\right\|
+\le \sum_{\substack{n\ge1\\n\notin D_S}}\|f(n)\|
+\le \sum_{n>B}\|f(n)\|.
+$$
+[Lean, read] [`EulerProduct/Basic.lean:126–136,175–200`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/EulerProduct/Basic.lean#L126-L200)
+
+**Proof.** Absolute summability gives the full sum and splits it over $D_S$ and its complement. Deleting $0$ from the complement leaves its sum unchanged since $f(0)=0$. Every remaining omitted integer has a prime divisor outside $S$. That divisor is $>B$ and $\le n$. The triangle inequality for finite subsums and passage to the limit give the estimate. Choose $B$ with the last tail $<\varepsilon$. The primes at most $B$ furnish the finite witness for `HasProd`, since the estimate holds for every finite superset of them. Lean uses `primesBelow N` with $N=B+1$, the arbitrary-subset tail criterion for a summable series, and an indicator assigning factor $1$ to nonprimes. Convergence also holds along the cutoffs $p<N$. $\square$
+
+**Lemma 3 (geometric factors).** If $R$ is a complete normed field and $f$ is a zero-preserving monoid homomorphism from the multiplicative naturals, the same absolute summability hypothesis gives
+$$
+\operatorname{HasProd}\left(p\longmapsto(1-f(p))^{-1},\ \sum_{n\ge0} f(n)\right).
+$$
+Every denominator $1-f(p)$ is nonzero. [Lean, read] [`EulerProduct/Basic.lean:285–292,346–378`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/EulerProduct/Basic.lean#L285-L378)
+
+**Proof.** Restrict the global norm sum to the powers $p^e$. Then $\sum_{e\ge0}\|f(p)^e\|$ is finite, so $\|f(p)\|^e\to0$ and $\|f(p)\|<1$. With $z=f(p)$ the finite identity $(1-z)\sum_{e=0}^k z^e=1-z^{k+1}$ gives $A_p=(1-z)^{-1}$ in the limit. The strict norm bound gives $z\ne1$, which permits the division. For $z=0$ the exponent-zero term is $1$ and all positive powers contribute zero. Substitute these identities into Lemma 2 to obtain `EulerProduct.eulerProduct_completely_multiplicative_hasProd`. Taking the unique limit gives its product-value version. $\square$
+
+**Theorem (the same Dirichlet series).** Let $\chi$ be a complex Dirichlet character of positive modulus $M$, evaluated on integers by reduction. For $\sigma=\Re s>1$,
+$$
+\operatorname{HasProd}\left(p\longmapsto(1-\chi(p)p^{-s})^{-1},\ L_{\mathrm{ser}}(\chi,s)\right),
+\qquad L_{\mathrm{ser}}(\chi,s)=\sum_{n\ge1}\frac{\chi(n)}{n^s}.
+$$
+The product value equals `LSeries` of this same character at $s$. For the unique character modulo one the series equals $\zeta(s)$ on this half-plane. [Lean, read] [`EulerProduct/DirichletLSeries.lean:33–132`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean#L33-L132)
+
+**Proof.** For $n>0$ set $f_s(n)=\chi(n)\exp(-s\log n)$ with the real logarithm of $n$. Set $f_s(0)=0$. Multiplicativity on positive arguments follows from the character law and the addition law for the real logarithm. At zero the assigned value gives the zero law. The bundled `dirichletSummandHom` writes $\chi(n)(n:\mathbb C)^{-s}$ also at zero and takes the explicit proof $s\ne0$ to get $0^{-s}=0$. This matters at modulus one, where the character takes value $1$ on the residue of $0$ and the convention is $0^0=1$. The explicit nonzero premise belongs to the bundled homomorphism. The piecewise series term has its own independent zero convention. The assumption $\Re s>1$ gives $s\ne0$. At $n=1$ both factors are $1$.
+
+On a unit residue the value of $\chi$ is a root of unity, by finite order and multiplicativity. On nonunits it is zero. Hence $\|f_s(n)\|\le n^{-\sigma}$ for $n\ge1$. On $2^j\le n<2^{j+1}$ the sum of these majorants is at most $2^{j(1-\sigma)}$. Their sum over $j\ge0$ is finite. Lemma 3 applies. For $n>0$, the identity $(n^s)^{-1}=n^{-s}$ identifies the bundled summand with `LSeries.term`. The latter sets its zeroth term to zero for every $s$. Thus both zeroth terms agree as well. `tsum_dirichletSummand` makes the termwise rewrite, `DirichletCharacter.LSeries_eulerProduct_hasProd` uses it on the target sum, and `DirichletCharacter.LSeries_eulerProduct_tprod` takes the product value. The zeta wrapper uses the same proof with the constant coefficient $1$ and matches the series indexed by $n+1$ after removing the zeroth term.
+
+For $p\mid M$, $\chi(p)=0$ and the inverse factor is $1$. For every prime, $|\chi(p)p^{-s}|\le p^{-\sigma}<1$ already holds for $\sigma>0$, the range of `Claim.factor_ne_zero`. The infinite product equality uses global summability. The pinned Dirichlet product wrappers have no `[NeZero M]` argument. For the formal case $M=0$ the source ring is $\mathbb Z$, where all positive integers $\ge2$ are nonunits. The series and all factors are then $1$. The level-change consumer below has its own `[NeZero N]` premise. $\square$
+
+**Hand calculation A (zeta at two).** The three local geometric ratios are $1/4,1/9,1/25$. Thus
+$$
+P_\zeta=\frac{1}{1-1/4}\frac{1}{1-1/9}\frac{1}{1-1/25}
+=\frac43\frac98\frac{25}{24}=\frac{25}{16}.
+$$
+The expansion contains each $2^a3^b5^c$ once. The exponents $(2,1,1)$, for instance, give the term $(1/4)^2(1/9)(1/25)=1/3600$ at $60$. The first missing positive integer is $7$ and every missing term is positive. For $n\ge7$, $n^{-2}<1/[n(n-1)]$, whose sum telescopes to $1/6$. Hence $0<\zeta(2)-25/16<1/6$.
+
+**Hand calculation B (the nonprincipal character modulo four at two).** The ratios at $2,3,5$ are $0,-1/9,1/25$. The first factor is $1$. At $3$ the terms are $1,-1/9,1/81,\ldots$ and at $5$ they are $1,1/25,1/625,\ldots$. Thus
+$$
+P_4=1\cdot\frac{1}{1+1/9}\frac{1}{1-1/25}
+=\frac9{10}\frac{25}{24}=\frac{15}{16}.
+$$
+Only $3^b5^c$ survive, with coefficients $(-1)^b$ and denominators $3^{2b}5^{2c}$. For example, $15$ contributes $-1/225$ and $9$ contributes $1/81$. The omitted terms with nonzero norm lie among the odd integers $7+2j$. Strict decrease of $x\mapsto(7+2x)^{-2}$ gives
+$$
+\left|L_{\mathrm{ser}}(\chi_4,2)-\frac{15}{16}\right|
+\le\sum_{j\ge0}(7+2j)^{-2}
+<\frac1{49}+\int_0^\infty(7+2x)^{-2}\,dx=\frac9{98}.
+$$
+The original series also alternates with strictly decreasing magnitudes. Its first four and first three nonzero terms give
+$$
+\frac{209}{225}-\frac1{49}<L_{\mathrm{ser}}(\chi_4,2)<\frac{209}{225}<\frac{15}{16}.
+$$
+This identifies the sign of the finite-prime error as well.
+
+**Remarks.**
+
+1. *Deleting global absolute convergence.* Put $f(0)=0$ and $f(n)=1/n$ for $n\ge1$. This preserves $0$, $1$ and multiplication. Every ratio is $1/p<1$, so the geometric formula and every finite-prime expansion still hold. The positive product over primes at most $B$ is at least $\sum_{1\le n\le B}1/n$ because all these integers occur in its expansion. This harmonic lower bound diverges by grouping dyadic blocks. The prime products have no finite limit. This is the zeta series at $s=1$ with all local denominators nonzero. For $\chi_4$ at $s=1$ the increasing-integer series converges by alternation, while its norms sum to the divergent odd harmonic series. The latter example concerns the series and its norms.
+
+2. *The same character in the Gauss comparison and in conductor descent.* In A2 `PI.EF.norm_L_one_sub_le`, fix the primitive $\chi\bmod N$ and $w$ of the original comparison. Its Fourier substitution produces scalar multiples of $\chi^{-1}$ with constants $g\chi^{-1}(-1)$ and $\chi(-1)g\chi^{-1}(-1)$, where $g=G(\chi,\mathrm{stdAddChar})$. It uses $L=\|LFunction(\chi^{-1},w)\|$ for both terms. When $1<\Re w\le5$, `LFunction_eq_LSeries` identifies this exact $L$ with the norm of the product of $\chi^{-1}$ at $w$. In the `L_nontriv_growth` call this is the same $w=1-s$ used by `L_right` on $\chi^{-1}$. For the worked character $\chi_4=\chi_4^{-1}$ at $w=2$, the inherited Gauss value $2i$ gives multipliers $-2i$ and $2i$, both using the very $L$-value bracketed above. The archived Gauss inequality is proved by Fourier estimates on its wider stated range. [A2 source record for `LGrowthFE.lean:18–28,49–93` and `LGrowthMain.lean:44–67`](../sources/SOURCES.md#ch02-natural-number-euler-product-sources)
+
+   An actual Euler-product rewrite occurs twice in `LSeries_changeLevel`. Take $M\mid N$ with $N>0$, a character $\psi\bmod M$ and $\widetilde\psi=\operatorname{changeLevel}_{M\mid N}\psi$. Apply the theorem to both characters at the same $s$ with $\Re s>1$. For $p\nmid N$ the factors agree by reduction on units. For $p\mid N$ the raised character has inverse factor $1$, and multiplying the original factor by $1-\psi(p)p^{-s}$ gives $1$ because the denominator is nonzero. The comparison holds on every finite prime set containing the prime divisors of $N$. Passing to the two limits yields
+   $$
+   L_{\mathrm{ser}}(\widetilde\psi,s)
+   =L_{\mathrm{ser}}(\psi,s)\prod_{p\mid N}(1-\psi(p)p^{-s}).
+   $$
+   At $M=4$, $N=12$, $\psi=\chi_4$ the calculation above has corrections $1$ at $2$ and $10/9$ at $3$ for $s=2$. The finite product changes from $15/16$ to $25/24$, the product of the induced character's three factors. In the original descent, take $\psi=\chi.\mathrm{primitiveCharacter}$ and $\widetilde\psi=\chi$ by `changeLevel_primitiveCharacter`. The equality just proved is the input near $2$ to `LFunction_changeLevel_aux` through `LFunction_eq_LSeries` for both characters. The continued finite-factor identity then feeds `UpperTheory.Top.imprimitive` and `Claim.prim_zero`. [Chapter 1, Theorem 3(3)](01-statement-and-fidelity.md#1323-conductor-descent-nonunit-gauss-vanishing-and-the-imprimitive-bridge) · [Chapter 2, §2.4.1](#241-bad-euler-factors-and-passage-from-primitive-to-all-characters) · [Fixed level-change call](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean#L171-L208)
+
+3. *Neighboring arguments.* The reciprocal in §2.6.3 supplies $L_{\mathrm{ser}}(\chi,s)\ne0$ by multiplying with the series for $\mu\chi$. In the actual A2 `hasProd_moebius_conv` call, the product witness for $c$ at $s$ and the nonzero value for that same $c,s$ are passed together to `hC.inv₀ hCne`. The witness for $c^2$ at $2s$ is a second call, with a separate real-part check. The twisted von Mangoldt series uses the reciprocal and differentiation to identify the negative logarithmic derivative. The ray-family argument exponentiates the integrated class convolution and indexes its local factors by prime ideals. Here the expansion is over natural numbers and rational primes. [Chapter 4, §4.8.7.7](04-auxiliary-prime-pairs-and-host-fields.md#p13-twisted-von-mangoldt) · [Chapter 17, §17.4.14](17-behrends-sphere-lemma-and-host-geometry.md#17414-euler-nonvanishing-and-the-center-of-the-local-disk) · [A2 source record](../sources/SOURCES.md#ch02-natural-number-euler-product-sources)
+
+4. *Reading and attribution.* The finite-support and convergence steps follow the pinned Mathlib proofs at author-level R3. The Gauss comparison supplies the original character and argument for the specialization above. Analytic uniqueness and the inherited ray, derivative and inverse theorems keep their own reading and review records. Montgomery and Vaughan give the finite-prime proof and its geometric specialization in Theorem 1.9, printed pp. 20–21, and the level-change identity on p. 282. [Declaration and literature record](../sources/SOURCES.md#ch02-natural-number-euler-product-sources)
 
 **Summary of the chapter.** Every Dirichlet $L$-function differs from its primitive $L$-function
 only by finitely many Euler factors $1 - \chi^*(p) p^{-s}$, none of which vanishes on $\Re s > 0$
