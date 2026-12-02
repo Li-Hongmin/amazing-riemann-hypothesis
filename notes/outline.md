@@ -931,6 +931,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 **Chapter 17, [§17.4.18.5](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#174185-why-finitely-many-prime-powers-recover-an-ideal).** From normalized factors in the ideal monoid, prove finite prime support, additive counts, and simultaneous recovery from the exponents of the localized ideals. Calculate the factors in two quadratic integer rings and return the support to the scalar choice of §17.4.18.3. [Source register](../sources/SOURCES.md#ch17-ideal-factor-multiplicity)
 
+**Chapter 17, [§17.4.18.6](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#noetherian-acc).** A nonempty directed union absorbs a finitely generated submodule at one stage. Prove ACC, reverse well-foundedness and maximal selection, and follow the distinct uses in ideal factorization and the original PID image pivot. [Source map](../sources/SOURCES.md#ch17-noetherian-acc)
+
 Chapter 16, §16.6.6: row conditions, active-row copied lattices, pointwise pairing/scalar/index transport and conditional DivInputs0R assembly; two integer models and deleted-integrality control. [Module](../chapters/16-open-problems-and-what-remains.md#1666-row-conditions-copied-lattices-and-the-divisor-input).
 
 **Chapter 13, [§13.4.15.1](../chapters/13-greens-theorem-and-the-literature-layer.md#134151-polynomial-labels-central-characters-and-their-projectors).** Typed labels and central projectors connect existing Examples 13.55–13.56 to the five LabelMap fields, central action, and the three-clause convention-rechoice consumer in Theorem 13.40(C)(2). The adjudicated signature, Serre symbols and eigenvalue path are corrected; inherited Green/U3 reading and kernel boundaries are unchanged.

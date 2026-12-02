@@ -2833,6 +2833,13 @@ Tate supplies the classical local Fourier setting. Bjorn Poonen's notes give the
 - **Levent Alpöge with Claude.** The archived finite ramification and Tate thesis arguments consume the absolute different norm and the fractional ideal exponents via Mathlib. [Archive calls](sources/SOURCES.md#ch17-ideal-factor-multiplicity)
 - **Classical and textbook contributions.** J. S. Milne supplies the classical Dedekind factorization and quadratic integral bases. Hongmin Li with Codex supplies the textbook proofs, the localization comparison, the Gaussian and nonprincipal prime examples, and the valuation-domain control. [§17.4.18.5](chapters/17-behrends-sphere-lemma-and-host-geometry.md#174185-why-finitely-many-prime-powers-recover-an-ideal)
 
+### Chapter 17 §17.4.18.6, finite generation and the ascending chain condition
+<a id="ch17-noetherian-acc-contributions"></a>
+
+- **Mathlib contributors.** Mario Carneiro, Kevin Buzzard, María Inés de Frutos-Fernández, Johan Commelin, Oliver Nash and Jeremy Avigad are credited on the Noetherian, finite-generation and order files used here. The source register credits the inherited PID development to Anne Baanen and links the Dedekind development. [Pinned sources](sources/SOURCES.md#ch17-noetherian-acc)
+- **Levent Alpöge with Claude.** The archived different-norm applications and Cartan argument consume the existing library results. [A2 calls](sources/SOURCES.md#ch17-noetherian-acc)
+- **Classical and textbook contributions.** J. S. Milne and the Stacks Project supply the cited classical references. Hongmin Li with Codex supplies the English exposition, the two calculations, bounded-dimension counterexamples and the comparison of the two uses. Local author-level R3. [§17.4.18.6](chapters/17-behrends-sphere-lemma-and-host-geometry.md#noetherian-acc)
+
 ### Chapter 16: row conditions and copied lattices
 
 Levent Alpöge with Claude supplies the archived row, copied-lattice, norm, Gram, index and fixed-scale constructions. Nielsen v16 §§8–9 motivates the copy question; Tong and DeDeo retain the earlier community provenance without a new kernel claim. Classical dual/Smith/index–determinant background is credited to Lewis and his Conway–Sloane reference. Hongmin Li with OpenAI GPT supplies the conditional assembly theorem, pointwise comparison, two integer models and deleted-integrality control; no new RH or nonvanishing result. [Source windows and hashes](sources/SOURCES.md#chapter-16-row-conditions-and-copied-lattices) · [§16.6.6](chapters/16-open-problems-and-what-remains.md#1666-row-conditions-copied-lattices-and-the-divisor-input)
