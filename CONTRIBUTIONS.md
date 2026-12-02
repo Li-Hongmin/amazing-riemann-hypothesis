@@ -2998,3 +2998,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude** supply the two divisibility inductions, the crystalline scalar comparison, the fixed-element theorem and its forwarding into the concrete period datum in A2. [Declaration map](sources/SOURCES.md#bdr-fixed-field-source)
 - **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad** give the classical precedents for the fixed-field result. **Mathlib contributors** supply the adic Hausdorff and principal-ideal interfaces used in A2. [Literature and pinned library](sources/SOURCES.md#bdr-fixed-field-source)
 - **Hongmin Li with Codex** contributed the local source reading, the conditional textbook argument with both signs of the weight, the two semilinear models and hypothesis tests, and the trace to the existing `PD.invdR` consumer. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#bdr-fixed-field)
+
+### Chapter 11 11.4.9.8 weighted deformation relations
+
+- **Levent Alpöge with Claude.** A2 supplies the fixed framed functor, the weighted relative presentation, and the obstruction and kernel-detection proof. [Declaration ledger](sources/SOURCES.md#chapter-11-weighted-deformation-relations-and-obstructions)
+- **Mathlib contributors and the Stacks Project.** The residue-field unit test is in a file credited to Kenny Lau, Chris Hughes and Mario Carneiro. Stacks records the classical Nakayama step. [Library and literature](sources/SOURCES.md#chapter-11-weighted-deformation-relations-and-obstructions)
+- **Hongmin Li with Codex.** The English proof, the two finite form-preserving examples and small-extension calculations, and the two premise deletions. [Chapter text](chapters/11-the-window-bound-vwin.md#11498-why-obstruction-dimensions-bound-weighted-deformation-relations)
