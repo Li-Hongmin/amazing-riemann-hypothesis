@@ -2986,3 +2986,9 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude.** The pinned local and adelic producers, quotient and coset-measure arguments, and Euler-factor rewrites. **Mathlib contributors** supply the ideal norm, complex power, summation and Haar integration infrastructure. [Declaration ledger](sources/SOURCES.md#chapter-19-the-unramified-inert-local-zeta-integral)
 - **Michael Harris, Stephen S. Kudla and W. Jay Sweet.** The unramified factor in (6.16), used for the termwise comparison. [JAMS 9 (1996)](https://doi.org/10.1090/S0894-0347-96-00198-1)
 - **Hongmin Li with Codex.** The English conditional theorem and proof, the rank-two and rank-three calculations, the convergence and shift comparisons, and the production and consumer map. [§19.6.5](chapters/19-published-layer-case-studies-ii.md#1965-from-the-inert-spherical-sum-to-the-standard-local-factor)
+
+### Chapter 6 §6.4.34 The de Rham fixed field
+
+- **Levent Alpöge with Claude** supply the two divisibility inductions, the crystalline scalar comparison, the fixed-element theorem and its forwarding into the concrete period datum in A2. [Declaration map](sources/SOURCES.md#bdr-fixed-field-source)
+- **Jean-Marc Fontaine, Olivier Brinon and Brian Conrad** give the classical precedents for the fixed-field result. **Mathlib contributors** supply the adic Hausdorff and principal-ideal interfaces used in A2. [Literature and pinned library](sources/SOURCES.md#bdr-fixed-field-source)
+- **Hongmin Li with Codex** contributed the local source reading, the conditional textbook argument with both signs of the weight, the two semilinear models and hypothesis tests, and the trace to the existing `PD.invdR` consumer. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#bdr-fixed-field)

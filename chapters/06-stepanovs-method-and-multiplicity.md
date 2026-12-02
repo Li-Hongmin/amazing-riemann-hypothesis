@@ -3747,7 +3747,7 @@ Finally $F(x)/F$ is finite because $x$ is algebraic. Its value group is $\mathbb
 
 **Classical context [Paper].** Fontaine's Exposé II presents the crystalline embedding in §4.1 and uses the fraction field in §4.3.1. Brinon and Conrad define regularity in §5.1, prove the fixed-space dimension bound in Theorem 5.2.1(1), and deduce $\operatorname{Frac}(B_{\mathrm{cris}})^{G_K}=K_0$ in §9.1. Their regularity definition includes the stable-line unit condition. They flag a gap in the printed argument for the scalar-extended embedding at ramification index greater than one. The proof above uses the tied maps and the norm criterion of the fixed archive. [Fontaine, Exposé II, pp. 83–84, 87](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad, pp. 66–68, 131](https://math.stanford.edu/~conrad/papers/notes.pdf)
 
-**Reading status.** The four direct files have local author-level R3 [Lean, read]. `BdRField.bdR_isField`, `FitsEx.exists_fits` and the production of `PD.invdR` are named inputs here. Independent review and Lean kernel replay remain open. [Source and declaration map](../sources/SOURCES.md#crystalline-ratio-descent-source)
+**Reading status.** The four direct files have local author-level R3 [Lean, read]. The inputs `BdRField.bdR_isField`, `FitsEx.exists_fits` and `PD.invdR` are treated in [§6.4.31](#bdr-field-production), [§6.4.32](#fitted-local-period-core) and [§6.4.34](#bdr-fixed-field), respectively. Independent review and Lean kernel replay remain open. [Source and declaration map](../sources/SOURCES.md#crystalline-ratio-descent-source)
 
 <a id="bdr-field-production"></a>
 
@@ -4145,6 +4145,119 @@ This is the second clause with witness $f(m)z$. The scalar tower identifies $f(m
 | `BcrisEqAcrisLocalizationPeriodT.lean`, `l_dvd` and `mu_dvd_pt` | `l_dvd` uses the factorization and the envelope equation to show $\ell\mid C.t^{\ell-1}$. `mu_dvd_pt` uses the logarithm witness and the unit factor along with the named eigenline and localization inputs. |
 
 **Classical sources and scope.** Fontaine treats the compatible-root logarithm in Exposé II, §1.5.4, p. 72, gives the completed divided-power description and the integral logarithm in §§2.3.3–2.3.4, pp. 78–79, and discusses the crystalline expansions in §4.1.2, p. 83. Brinon–Conrad, §9.1, Proposition 9.1.3, p. 130, prove crystalline integrality for the compatible-root period by rewriting the logarithm in the divided-power expansion and using the coefficients $(n-1)!$. The integer-coefficient construction, uniform cutoff and unit argument here follow the cited A2 production bodies. The underlying period-ring instances, the Mathlib construction of adic completion, and the downstream de Rham comparison retain the boundaries in the source register. The local R3 records reading of the listed proof bodies. Independent review of this subsection, compiled `Main` reachability and Lean kernel replay remain open. [Paper] [Fontaine](https://www.numdam.org/item/AST_1994__223__59_0/) · [Brinon–Conrad](https://math.stanford.edu/~conrad/papers/notes.pdf) · [Source register](../sources/SOURCES.md#integral-crystalline-logarithm-source)
+
+<a id="bdr-fixed-field"></a>
+
+### 6.4.34 From residue invariants and Tate-twist vanishing to the fixed field of B_dR
+
+#### Motivation
+
+The ratio argument of [§6.4.30](#crystalline-ratio-descent) divides two periods in $B_{\mathrm{dR}}$ and finds that the quotient is fixed by $G_K$. To turn that quotient into a scalar in $K$, we need information about the action on every filtration layer. The construction of the field in [§6.4.31](#bdr-field-production) supplies the domain, the injection of the plus ring, and power denominators. The cyclotomic period lets us use those denominators without losing track of the action: multiplying a fixed fraction by $t^n$ makes a plus-ring element of weight $n$.
+
+#### Two hand calculations
+
+**Example 1. Conjugating coefficients and scaling a parameter.** Let $F=\mathbb Q(\sqrt 2)$, $R=F[[T]]$, $D=F((T))$, and let $\theta$ take the constant term on $R$. Take $G=\mathbb Z\times\{1,\iota\}$, with the integer generator $s$ sending $T$ to $2T$ and fixing $F$, and $\iota$ conjugating $\sqrt 2$ and fixing $T$. These actions commute and extend to $D$ with inverses given by $T\mapsto T/2$ and conjugation, respectively. Use $t=T$, $\xi=T(1+T)$, and the constant inclusion $\mathbb Q\to R$. Both parameters generate $\ker\theta$ because $1+T$ is a unit. The $t$-adic filtration is separated since an element in every $(T^j)$ has every coefficient zero. The residue action of $s$ is the identity, so at any nonzero integer weight $i$ the equation $2^i a=a$ forces $a=0$. Weight zero imposes conjugation invariance, hence gives $\mathbb Q$.
+
+Suppose a fixed $b$ has a denominator cleared by $\xi^2$. This means $y_0=b\xi^2$ is a power series. Set $y=y_0/(1+T)^2=bT^2$, using an inverse of a power-series unit. Then $s(y)=4y$ and $\iota(y)=y$. On reducing the first equation, $\theta(y)=4\theta(y)$, so write $y=T v$. Cancelling $2T$ in $2T s(v)=4T v$ gives $s(v)=2v$, and cancelling $T$ in the conjugation equation shows $\iota(v)=v$. Reduction gives $\theta(v)=2\theta(v)$, so write $v=T w$. The same cancellations now give $s(w)=\iota(w)=w$. Write $\theta(w)=A+B\sqrt 2$. Conjugation implies $B=0$, so take $k=A$. If $z=w-k$ were nonzero, it would have a least nonzero coefficient $a_m$ in degree $m\ge 1$. The equation $s(z)=z$ gives $(2^m-1)a_m=0$, a contradiction. Thus $bT^2=kT^2$, and cancellation in $D$ yields $b=k$. For an exact numerator, $y_0=3T^2+6T^3+3T^4$ gives $y=3T^2$, $v=3T$, $w=3$, and $b=3$. The same calculation works for any denominator $\xi^n$: the scaling factors on successive quotients are $2^n,2^{n-1},\ldots,1$. Every Laurent series has some such denominator, so $D^G=\mathbb Q$.
+
+**Example 2. Translating the residue and changing coordinates nonlinearly.** Let $F=\mathbb Q(S)$, $R=F[[X]]$, $D=F((X))$, and $\theta(a)=a(0)$ in the $X$ variable. Let $G=\mathbb Z$ act with generator $g$, given by $g(S)=S+1$ and
+$$
+g(X)=\frac{3X}{1+2X}.
+$$
+The inverse translates by $-1$ on the coefficients and substitutes $X/(3-2X)$ for $X$. The group action on $D$ is defined because the substitution sends $X$ to $X$ times a unit. Use $\xi=X$, $t=X/(1-X)$ and $u=(1-X)^{-1}$, so $t=\xi u$ and $g(t)=3t$. The inverse coordinate $X=t/(1+t)$ gives the same power-series and Laurent-series rings in $t$. The $(t^j)$ are the $(X^j)$, so their intersection is zero.
+
+On the residue, if $a(S)\ne0$, the rational function $a(S+1)/a(S)$ has leading term $1$ at infinity. Indeed, translation preserves the degree and leading coefficient of both numerator and denominator. Thus $a(S+1)3^i=a(S)$ is impossible for every integer $i\ne0$. For weight zero, a periodic rational function has no finite pole, since a pole would generate an infinite orbit under translations by integers in characteristic zero. It is therefore a polynomial. For a polynomial of degree $d>0$ with leading coefficient $A$, the leading term of $a(S+1)-a(S)$ is $dA S^{d-1}$. The difference can vanish only for constants. The fixed residues are exactly $\mathbb Q$.
+
+Now take a fixed $b$ with $y_0=bX^3\in R$. Multiply $y_0$ by $u^3$ to obtain $y=bt^3$, so $g(y)=27y$. For the three successive inputs $y,y/t,y/t^2$, their residues $a$ satisfy $a(S+1)=27a(S),9a(S),3a(S)$, respectively. The residue calculation makes each of these zero. At each step, writing the input as $t v$ and using $g(t)=3t$ gives $g(v)$ equal to the previous scaling factor divided by $3$, times $v$. Thus each of the three divisions takes place in $R$. The quotient $w=y/t^3$ is fixed, and $k=\theta(w)$ lies in $\mathbb Q$. If $w-k=t^m v$ has a nonzero leading residue, with $m\ge1$, its fixedness gives $3^m g(v)=v$. The residue equation again forces $\theta(v)=0$, contradicting the choice of the leading coefficient. Separation ensures that a nonzero $w-k$ would have such a coefficient. Now $bt^3=kt^3$ in $D$. For example, $y_0=-5X^3/2$ yields the successive series $-5t^3/2,-5t^2/2,-5t/2,-5/2$. The residue is $-5/2$, and cancelling $t^3$ gives $b=-5/2$. Every Laurent series has a denominator $X^n$ for some $n\ge0$. The residue factor at each division is $3^r$ with $r$ decreasing from $n$ to $1$. This proves $D^G=\mathbb Q$.
+
+These are [Expository] models with formal power-series coefficients, explicit automorphism groups, and residue equations solved by elementary algebra. The actual residue field is $\mathbb C_\ell$, and the actual action is that of the absolute Galois group of a finite extension of $\mathbb Q_\ell$. The toy constant inclusions of all of $F$ are available because the models are built from power series. The archive uses a lift of the algebraic closure inside the residue field, and selects a constant in the finite field extension $K$.
+
+#### Definitions and inputs for the actual rings
+
+Fix a prime $\ell$, the algebraic closure $\Omega=\operatorname{Om}(\ell)$ of $\mathbb Q_\ell$, and a finite intermediate extension $K\subset\Omega$ (`FinExt l`). Its fixing subgroup $G_K$ consists of the automorphisms that fix every element of $K$ pointwise. Fix **one** $C:\mathrm{Core}(\ell)$ throughout. Use the following notation.
+
+| Symbol | Meaning in A2 |
+|---|---|
+| $R,\ D,\ F,\ I$ | $B_{\mathrm{dR}}^+$, $B_{\mathrm{dR}}$, $\mathbb C_\ell$, and the plus-to-field map $I:R\to D$ |
+| $\theta,\ \sigma_g,\ \tau_g,\ \rho_g$ | `Per.θD` on $R$, and the restricted actions of `Per.σDp`, `Per.σC`, `Per.σD` on $R,F,D$ |
+| $o,\ j$ | The core's residue section $o=C.o:\Omega\to R$ and its crystalline map $j=C.j:A_{\mathrm{cris}}\to R$ |
+| $t,\ \xi$ | $t=j(C.t)$ and the image $\xi=a_{\mathrm{dR}}(\xi_{\mathrm{inf}}(C.\varepsilon))\in R$, with $a_{\mathrm{dR}}=\text{aDp}$ and $\xi_{\mathrm{inf}}=\text{xi}$ in A2 |
+| $c_g,\ \bar c_g$ | $\chi_C(g)$ mapped from $\mathbb Z_\ell^\times$ through $\mathbb Q_\ell$ and $\Omega$ to $R$ by $o$, and its image under $\theta$ in $F$ |
+
+Here $\xi_{\mathrm{inf}}(C.\varepsilon)=\sum_{a=0}^{\ell-1}[\varphi^{-1}C.\varepsilon]^a$, and $a_{\mathrm{dR}}$ maps $A_{\inf}$ through $A_{\inf}[1/\ell]$ to $R$. The core's root conditions at indices $0,1$ give `core_isEps` for this very $C.\varepsilon$. The residue section satisfies $\theta(o(x))=x$ in $F$ and $o(gx)=\sigma_g o(x)$ for $x\in\Omega$. Also $\theta\sigma_g=\tau_g\theta$ and $I\sigma_g=\rho_g I$. In particular $\bar c_g$ is the nonzero image of the same cyclotomic scalar in $F$. The scalar, section and action laws use the original core of the existing local model. [A2 definitions and input declarations](../sources/SOURCES.md#bdr-fixed-field-source)
+
+The field theorem supplies domainhood of $R$, injectivity of $I$, fieldhood of $D$, and, for every $b\in D$, some $n\ge0$ and $y_0\in R$ such that $bI(\xi)^n=I(y_0)$. The map $\theta$ is surjective. The filtration and theta laws give
+$$
+\operatorname{Fil}^r R=\xi^r R\quad(r\ge0),\qquad
+\ker\theta=\operatorname{Fil}^1 R,\qquad
+\bigcap_{r\ge0}\xi^r R=0,
+$$
+and elements of nonzero residue are units. The archive obtains the intersection property from the Hausdorff part of adic completeness. The period theorem gives $t\in\operatorname{Fil}^1 R$ and $t\notin\operatorname{Fil}^2 R$. These are the input projections used below. [§6.4.31](#bdr-field-production) · [Declarations](../sources/SOURCES.md#bdr-fixed-field-source)
+
+Two arithmetic inputs concern the action on $F$.
+
+- **Weight zero (Ax–Sen–Tate).** For every $a\in F$ with $\tau_g(a)=a$ for all $g\in G_K$, there exists $k\in K$ whose image in $F$ equals $a$. This is the direction supplied by `cLTate_invariants_finiteExtension_mem`. The other inclusion follows from the action on $\Omega$.
+- **Nonzero Tate twists.** For every $i\in\mathbb Z$ with $i\ne0$ and every $a\in F$, if $\tau_g(a)\bar c_g^{\,i}=a$ for all $g\in G_K$, then $a=0$. This is `eq_zero_of_tateTwist_invariant_finiteExtension` for the same $C,K$. The convention is that $F(i)$ has action $a\mapsto\tau_g(a)\bar c_g^{\,i}$.
+
+Both arithmetic theorems are named [Lean] inputs here. In particular the argument below uses their conclusions for all relevant weights. The classical statements appear in Brinon–Conrad, Proposition 2.1.2 and Theorem 2.2.7. [Precise versions and pages](../sources/SOURCES.md#bdr-fixed-field-source)
+
+#### Lemma 1. The period generates the same ideal and has cyclotomic weight
+
+Write $t=\xi u$ by the degree-one filtration identity. If $\theta(u)=0$, then $u=\xi v$, giving $t=\xi^2v$, contrary to the degree-two exclusion. Hence $u$ is a unit and $t$ and $\xi$ each divide the other. Also $t\ne 0$, since $0$ belongs to the second layer. In particular $\ker\theta=tR$ and $\bigcap_{r\ge0}t^rR=0$. In the source, `hsep` uses $\xi\mid t$ to turn $t^r\mid z$ into membership in the $r$th power of the principal ideal $(\xi)$, then applies adic Hausdorffness.
+
+For the action identity we need the map comparison `j_alg`. If $a\in A_{\inf}$, its image in $A_{\mathrm{cris}}$ factors through $A_{\mathrm{cris},0}$ by `RingIface.tower`. On this intermediate ring `C.j_cris.on0` identifies $j$ with the map from $A_{\inf}[1/\ell]$ into $R$. Thus
+$$
+j\bigl(\operatorname{alg}_{A_{\inf},A_{\mathrm{cris}}}(a)\bigr)=a_{\mathrm{dR}}(a).
+$$
+The crystalline action sends $C.t$ to the image of the integral scalar $z_A(\chi_C(g))$ times $C.t$. Equivariance of $j$, the preceding comparison and the scalar law `C.o_sec.z` send this equation to $\sigma_g(t)=c_g t$. This uses the action on the given crystalline logarithm and its scalar comparison. The construction of the logarithm and the fit are supplied by the preceding sections. [A2 proof and action inputs](../sources/SOURCES.md#bdr-fixed-field-source) · [§6.4.32](#fitted-local-period-core) · [§6.4.33](#integral-crystalline-logarithm)
+
+#### Lemma 2. A weight-n element is a period power times a fixed element
+
+Suppose $n\ge0$, $y\in R$, and $\sigma_g(y)=c_g^n y$ for all $g\in G_K$. Then there is a fixed $w\in R$ with $y=t^n w$.
+
+**Proof.** At $n=0$ take $w=y$. At a positive weight $r$, use equivariance of $\theta$ to obtain $\tau_g(\theta(y))=\bar c_g^{\,r}\theta(y)$. Since $\bar c_g\ne0$, this is the fixed equation for $\theta(y)$ in twist $-r$. The nonzero-twist input makes $\theta(y)=0$, so write $y=t v$. The original action equation becomes
+$$
+(c_g t)\sigma_g(v)=(c_g t)c_g^{r-1}v.
+$$
+The domain $R$ permits cancellation since $t\ne0$ and $c_g\ne0$ (its residue is nonzero). Thus $v$ has weight $r-1$. Inducting gives $y=t^n w$ with weight-zero $w$. This is the full induction of `eigen_eq`. [A2, lines 49–71](../sources/SOURCES.md#bdr-fixed-field-source)
+
+#### Lemma 3. A fixed element with zero residue is zero
+
+Suppose $z\in R$ is fixed and $\theta(z)=0$. Then $z=0$.
+
+**Proof.** The kernel identity supplies $t\mid z$. Suppose $z=t^r w_r$ for some $r\ge1$. Fixedness gives
+$$
+t^r c_g^r\sigma_g(w_r)=t^r w_r.
+$$
+Cancel the nonzero $t^r$ in $R$ and reduce. This time $\tau_g(\theta(w_r))\bar c_g^{\,r}=\theta(w_r)$ is the equation in twist $+r$. The nonzero-twist input gives $\theta(w_r)=0$, so $t\mid w_r$ and $t^{r+1}\mid z$. Hence $z$ belongs to every $t^rR$, and separation gives $z=0$. This is `inv_ker_eq_zero`. In filtration language the quotient $t^r R/t^{r+1}R$ has the action of $F(r)$ through the residue of the coefficient of $t^r$. The induction eliminates every positive layer of a fixed zero-residue element. [A2, lines 24–47](../sources/SOURCES.md#bdr-fixed-field-source)
+
+#### Theorem. The fixed field in the same de Rham model
+
+**[Lean, read]** For every prime $\ell$, every $C:\mathrm{Core}(\ell)$ and every $K:\mathrm{FinExt}(\ell)$, under the stated field, filtration, action, section and arithmetic inputs, every $b\in B_{\mathrm{dR}}$ fixed by all $g\in G_K$ satisfies $I(o(k))=b$ for a unique $k\in K$. Conversely every $I(o(k))$ for $k\in K$ is fixed. In particular $B_{\mathrm{dR}}^{G_K}=(I\circ o)(K)$.
+
+**Proof.** Choose $n$ and $y_0$ as in the power-denominator assertion. With $t=\xi u$ from Lemma 1, set $y=y_0 u^n$ in $R$. Then
+$$
+b I(t)^n=I(y).
+$$
+Apply $\rho_g$ to this equation. By fixedness and the two action identities, $I(\sigma_g(y))=b I(c_g)^n I(t)^n=I(c_g^n y)$. Injectivity of $I$ yields the weight-$n$ equation inside $R$. Lemma 2 gives $y=t^n w$ with $w$ fixed.
+
+Now $\theta(w)$ is fixed in $F$ by theta equivariance. The weight-zero input selects $k\in K$ whose image in $F$ equals $\theta(w)$. Because $o$ is a section, $z=w-o(k)$ has zero residue. Because $G_K$ fixes $k$ pointwise and $o$ is equivariant, $z$ is fixed as well. Lemma 3 gives $w=o(k)$. We obtain
+$$
+bI(t)^n=I(y)=I(o(k))I(t)^n.
+$$
+In this same $D$, $I(t)^n\ne0$ by injectivity of $I$ and domainhood of $D$, including $n=0$. Cancel it to obtain $b=I(o(k))$. The reverse inclusion follows from equivariance of $o$ and $I$. The map $\theta o$ is the inclusion of $\Omega$ in $F$, so $o$ is injective. Together with injectivity of $I$ this gives uniqueness. [A2, lines 84–152](../sources/SOURCES.md#bdr-fixed-field-source)
+
+#### Remarks on the hypotheses and the existing consumer
+
+**If nonzero twists survive.** Take $\mathbb Q[[T]]\subset\mathbb Q((T))$ with the involution $T\mapsto -T$, residue at $T=0$, and $t=\xi=T$. The residue fixed field is $\mathbb Q$, the filtration is separated, and the fraction ring is a field. With the sign character the weight $2$ residue $1$ survives. The fixed fraction $T^{-2}$ has numerator $1$ after clearing $T^2$, and this numerator cannot be divided by $T$ in the plus ring. The fixed element $T^2$ has zero residue, and its leading residue survives in twist $+2$. The fixed Laurent series consist exactly of the even powers, so the fixed field is $\mathbb Q((T^2))$. This calculation isolates the arithmetic input independently of fieldhood.
+
+**If separation is dropped from the filtered-ring step.** Put $L=\mathbb Q((T))$ and $R=\mathbb Q[[T]]+X L[[X]]$ inside $L[[X]]$. Take $t=\xi=T$ and send an element to the constant term in $T$ of its $X^0$ coefficient. The kernel is $TR$: the $X^0$ coefficient must be a multiple of $T$, and every positive $X$ coefficient can be divided by $T$ in $L$. An element of nonzero residue is a unit, by inversion in $L[[X]]$, since its inverse has $X^0$ coefficient in $\mathbb Q[[T]]$. The infinite cyclic group scales $T$ by $2$ and fixes $X$, acting coefficientwise on $L[[X]]$ and preserving $R$. The residue action is trivial, so $2^i a=a$ kills every nonzero twist. Yet the fixed element $X$ has zero residue and is divisible by every $T^r$ in $R$, via $T^{-r}X$. The embedding $R\to R[1/T]=L[[X]]$ is injective, every target element has a power denominator (clear its $X^0$ coefficient), and $X$ remains fixed and nonzero there. This is a counterexample to Lemma 3 without separation and to the fixed-element implication with a domain as target. In the full field setting, separation also follows from the other conditions: if $z\ne0$ were divisible by every power, clearing a power denominator for $I(z)^{-1}$ would give $zv=t^n$ in $R$. Using $z=t^{n+1}w$ and cancelling $t^n$ would make $t$ a unit, contradicting $\theta(t)=0$. Accordingly, the nonseparated example uses a domain localization with the nonunit $X$.
+
+**The declaration and the consumer.** The actual statement `GlobalTheory.T.bdR_galois_invariants_eq_finExt` forwards to `GlobalTheory.MemLoc.InvDR.invariants_BdR` and gives the existence direction with `∀ g ∈ GK K`. The reverse inclusion and uniqueness above are readbacks from the same maps. In the existing `PdEx.exists_realPD`, that statement is the `invD` argument passed with the same $C,K$ and action. The `invdR` field of the already assembled datum calls it by passing the subgroup element $\langle g,h_g\rangle$, then packages $k$ with its membership proof as a scalar of type $K$. Thus `frac_dR` in [§6.4.30](#crystalline-ratio-descent) can apply `PD.invdR` to the fixed quotient $b'/b$ and recover $b'=I(o(k))b$ in the concrete model. The local-prime and period-data assembly is the existing input to the Chapter 12 comparison. [Declaration and consumer map](../sources/SOURCES.md#bdr-fixed-field-source) · [Chapter 12 comparison](12-galois-representations-and-local-langlands.md#1251-comparison-with-harristaylor-henniart-shin-and-caraiani)
+
+**Classical parallel and reading status.** Fontaine, *Le corps des périodes p-adiques* (1994), §§1.5.5 and 1.5.7, identifies the graded Tate twists and records the open-subgroup fixed-ring equality. Brinon–Conrad, *CMI Summer School Notes on p-adic Hodge Theory*, Theorem 4.4.13, proves the fixed-field equality using the injection into invariants of the associated graded. Here the two inductions and the final cancellation spell out A2's proof in terms of elementwise divisibility. The four proof bodies and their statement forwarding have local author-level source reading. Independent review, compiled `Main` reachability and Lean kernel replay remain open. [Sources and scope](../sources/SOURCES.md#bdr-fixed-field-source)
+
+---
 
 ## 6.5 Remarks and formalization notes
 
