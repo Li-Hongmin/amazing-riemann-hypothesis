@@ -610,6 +610,12 @@ Claude Code supplies the archive machine-check record [Community].
 
 ## Our contributions
 
+### Chapter 12 Hahn–Banach extension
+
+**Classical and community work.** Haïm Brezis and Richard B. Melrose supply the written classical references. The pinned Mathlib files credit Yury Kudryashov, Heather Macbeth, Yongxi Lin, Frédéric Dupuis and Ruben Van de Velde for the extension and recovery declarations. Levent Alpöge with Claude supply the A2 Schwarz and orbit consumers. [Source register](sources/SOURCES.md#ch12-hahn-banach-sources)
+
+**This book.** Hongmin Li with AI assistance supplies the complete real-to-complex derivation, its correspondence with the pinned cone proof, two worked calculations, failure examples and the links to the original consumers. [Textbook section](chapters/12-real-complex-hahn-banach.md)
+
 ### Chapter 12 higher-order Schwarz estimates
 
 **Classical and community work.** Lars V. Ahlfors records the classical scalar argument. Yury Kudryashov supplies Mathlib's general Schwarz and removable-singularity proofs. Kudryashov and Heather Macbeth supply the normed-space Hahn–Banach production. Sébastien Gouëzel and Floris van Doorn supply the finite-dimensional smoothness promotion, and Levent Alpöge with Claude supply A2's SCV consumers. [Credits and pinned declarations](sources/SOURCES.md#ch12-higher-order-schwarz-sources)
