@@ -4350,6 +4350,10 @@ The proofs in module notation and the calculations are [Expository]. The indicat
 
 [§9.4.49](09-maximal-localization-detection.md#ch09-maximal-localization-detection) proves that zero modules, injectivity, surjectivity and middle exactness are detected at every maximal ideal. It traces the local injectivity test for the original tensor map in the Dedekind Flat instance.
 
+### 9.4.50 Detecting the original maps on a principal-open cover
+
+[§9.4.50](09-principal-cover-exactness-detection.md#ch09-principal-cover-detection) reflects injectivity, surjectivity, bijectivity and middle exactness on a unit-ideal principal-open cover. Finite power coefficients give a single preimage for an original target element.
+
 ## 9.5 Remarks, formalization notes, and Masullo's counterpart
 
 ### 9.5.1 A reusable Mathlib-grade gem inside the archive: `LatticeSlopes/` and `HarderNarasimhan/`
