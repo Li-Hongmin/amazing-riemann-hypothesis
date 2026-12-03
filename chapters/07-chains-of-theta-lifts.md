@@ -3984,7 +3984,7 @@ Here is the supplier and its use in the descent. For an orbit $O=K_T(x+\Lambda)$
 3. For every such self-dual lattice, $a=gk$ for $g\in G_S$ and $k\in\mathrm{GL}_n(\mathcal O)$. Self-duality here means that $a^\dagger J_Sa$ and its inverse are integral.
 4. For every $z,y$ with the integral Gram and the pair conditions of item 2, if $\operatorname{latIdx}(y)=\operatorname{latIdx}(z)$ then $y+\Lambda=hz+\Lambda$ for some $h\in K_T$.
 
-The first item is the integral-Gram supplier, which combines the Cayley phase implication with the integral Gram criterion. [§7.4.3.34](#cayley-stabilizer-phase) derives the phase implication on the original lattice, and [§7.4.3.35](#integral-gram-recovery) constructs the integral shift. Apply item 1 to $x$, then form the extremal sum of item 2 at $z=x-\ell$. Item 4 will identify its terms of full height. The self-dual lattice factorization gives $a=gk$ with $g\in G_S$, $k\in\mathrm{GL}_n(\mathcal O)$, so $\Lambda a^{-1}=\Lambda g^{-1}$. Covariance sends any vacuum for this lattice back by $\omega(g^{-1},1)$ to an original vacuum, and the original vacuum space is $\mathbb C s$. Indeed the fixed integral translation characters just proved are trivial only on the zero class, whose line is $\mathbb C s$. Thus $v\in S_S$. The kernel inclusion $K_z\subseteq K_y$ gives $\operatorname{latIdx}(y)\le\operatorname{latIdx}(z)$ by the quotient surjection. In the equality case the integral-unitary Gram-class supplier gives $y+\Lambda=hz+\Lambda$ for some $h\in K_T$. Take $u$ to be the subsum of strictly lower height. Then $v-u\in W_O$, since $z+\Lambda=x+\Lambda$, and its $z$-component is $c_z e_z\ne0$. This supplies the witness for the lemma, which gives $M^{K_T}\subseteq S_S$.
+The first item is the integral-Gram supplier, which combines the Cayley phase implication with the integral Gram criterion. [§7.4.3.34](#cayley-stabilizer-phase) derives the phase implication on the original lattice, and [§7.4.3.35](#integral-gram-recovery) constructs the integral shift. Apply item 1 to $x$, then form the extremal sum of item 2 at $z=x-\ell$. [§7.4.3.36](#equal-height-gram-class-integral-unitary) proves item 4 using the named integral Witt theorem. The self-dual lattice factorization gives $a=gk$ with $g\in G_S$, $k\in\mathrm{GL}_n(\mathcal O)$, so $\Lambda a^{-1}=\Lambda g^{-1}$. Covariance sends any vacuum for this lattice back by $\omega(g^{-1},1)$ to an original vacuum, and the original vacuum space is $\mathbb C s$. Indeed the fixed integral translation characters just proved are trivial only on the zero class, whose line is $\mathbb C s$. Thus $v\in S_S$. The kernel inclusion $K_z\subseteq K_y$ gives $\operatorname{latIdx}(y)\le\operatorname{latIdx}(z)$ by the quotient surjection. In the equality case the integral-unitary Gram-class supplier gives $y+\Lambda=hz+\Lambda$ for some $h\in K_T$. Take $u$ to be the subsum of strictly lower height. Then $v-u\in W_O$, since $z+\Lambda=x+\Lambda$, and its $z$-component is $c_z e_z\ne0$. This supplies the witness for the lemma, which gives $M^{K_T}\subseteq S_S$.
 
 *Proof of the first clause.* Put $D'=\operatorname{Mat}_{n\times n'}(L)$ and
 $$
@@ -4480,6 +4480,191 @@ The $(2,2)$ entry of its Gram is $4(3/40)^2+(1/5)^2=1/16$ and every other entry 
 Levent Alpöge with Claude supplied the fixed Lean proof. Takeda's author preprint arXiv:1206.3589v2 gives the conductor convention on printed p. 3 and the surrounding lattice-model setting in §6, pp. 19–22, with its two general conjectures on p. 21. The Smith and square-completion proof here follows the fixed A2 declarations. The hand calculations and the weakened-conductor analysis are textbook additions. [Takeda preprint](https://arxiv.org/pdf/1206.3589v2) · [Journal edition](https://www.mathjournals.org/jrms/2014-029-003/2014-029-003-006.html)
 
 [Fixed declarations and reading scope](../sources/SOURCES.md#ch07-gram-recovery-sources)
+
+<a id="equal-height-gram-class-integral-unitary"></a>
+
+#### 7.4.3.36 Equal-height Gram classes and integral unitary orbits
+
+**Motivation.** The extremal sum in the vacuum argument is indexed by matrix classes. A height counts how many target classes a matrix produces from integral source vectors. Two such counts can agree even when the vectors sent to the zero class are different. The Gram-class hypotheses first identify those vectors, then compare the hermitian form on the columns in one common basis. The resulting unitary acts on all the columns at once.
+
+**Example.** Over the unramified quadratic extension of $\mathbb Q_5$, take a four-dimensional hyperbolic source and a two-dimensional hyperbolic target. In a suitable source basis one matrix sends its first two basis vectors to $5^{-1}f_1$ and $5^{-2}f_2$. The other sends them to $5^{-1}f_2+f_2$ and $5^{-2}f_1+f_2$. The target exchange $f_1\leftrightarrow f_2$ gives a single integral unitary modulo the matrix lattice. The two columns impose different congruence precisions, $5$ and $25$. The second calculation below gives the matrices in the original coordinates and checks the entire Gram-class condition.
+
+**Definitions.** Let $L$ be a complete field with the A2 multiplicative discrete valuation $v$ taking values in the integers written multiplicatively, with zero adjoined. Write $\mathcal O=\{t:v(t)\le1\}$. The original `IsUnramInv` hypotheses on $\varpi$, $\sigma$ and $q$ say that the ring endomorphism $\sigma$ squares to the identity, preserves $v$, and fixes $\varpi$. The value of $\varpi$ is the multiplicative value corresponding to $-1$, so $\varpi\ne0$ and the maximal ideal of $\mathcal O$ is $\varpi\mathcal O$. Some $t\in\mathcal O$ has $v(\sigma(t)-t)=1$, $q\ge2$, and the residue field has $q^2$ elements. Assume $q$ odd, hence odd residue characteristic. No characteristic-zero hypothesis occurs in this comparison theorem.
+
+Use $B^\dagger=(\sigma(B))^t$ for the conjugate transpose. Take hermitian forms $J_S\in\mathrm{GL}_n(\mathcal O)$ and $J_T\in\mathrm{GL}_{n'}(\mathcal O)$ with $n,n'\ge0$. Membership in these general linear groups requires integral entries for the matrix and its inverse. Put
+$$
+D=\operatorname{Mat}_{n'\times n}(L),\qquad
+\Lambda=\operatorname{Mat}_{n'\times n}(\mathcal O),\qquad
+K_T=\{h\in\mathrm{GL}_{n'}(\mathcal O):h^\dagger J_T h=J_T\}.
+$$
+Write $H_T(u,v)=u^\dagger J_Tv$ for the target pairing, conjugate linear in the first slot, and $x^{\mathrm{adj}}=J_S^{-1}x^\dagger J_T$. For $x\in D$, let
+$$
+P_x=\{b\in\mathcal O^n:xb\in\mathcal O^{n'}\},\qquad
+\lambda_x(b)=xb+\mathcal O^{n'},\qquad
+\operatorname{latIdx}(x)=\#\operatorname{im}(\lambda_x).
+$$
+Here $\lambda_x$ is defined on $\mathcal O^n$ with values in $L^{n'}/\mathcal O^{n'}$. The kernel is $P_x$. The image is finite by the first lemma below, so its cardinal agrees with A2's `Nat.card`.
+
+The original `HomA` predicate for $(x,y)$ consists of both
+$$
+P_x\subseteq P_y,\qquad yx^{\mathrm{adj}}\mathcal O^{n'}\subseteq\mathcal O^{n'}.
+\tag{1}
+$$
+The original `GramEq` says that for every $b,b'\in\mathcal O^n$ and every $c\in\mathcal O$ such that $x(cb),x(cb')\in\mathcal O^{n'}$, one has
+$$
+c\bigl(H_T(yb,yb')-H_T(xb,xb')\bigr)\in\mathcal O .
+\tag{2}
+$$
+The scalar in (2) need not be fixed by $\sigma$. In the proof we use the fixed scalar $\varpi^{\max(a_i,a_j)}$. The difference in (2) compares the **target** pairings of columns. The additional integrality condition on $xJ_S^{-1}x^\dagger$ is a **source**-form condition on the rows of $x$.
+
+**Lemma 1 (equality of integral preimage lattices).** If $P_x\subseteq P_y$, then $\operatorname{latIdx}(y)\le\operatorname{latIdx}(x)$. Equality implies $P_x=P_y$.
+
+*Proof.* For some $N\ge0$, all entries of $\varpi^Nx$ lie in $\mathcal O$, so $\varpi^N\mathcal O^n\subseteq P_x$. Each successive kernel of $\mathcal O/\varpi^{k+1}\mathcal O\to\mathcal O/\varpi^k\mathcal O$ is a copy of $\mathcal O/\varpi\mathcal O$, by multiplication by $\varpi^k$ and cancellation. Thus $\mathcal O/\varpi^N\mathcal O$ is finite, including $N=0$. The image of $\lambda_x$ is finite because $\lambda_x$ factors through its $n$-fold product. The same holds for $y$.
+
+The map $\operatorname{im}(\lambda_x)\to\operatorname{im}(\lambda_y)$ sending $\lambda_x(b)$ to $\lambda_y(b)$ is well defined. Indeed, equal $x$-classes mean $b-b'\in P_x$, hence $b-b'\in P_y$. The map is onto, since both images range over the same $\mathcal O^n$. Equal finite cardinalities make the map injective. Applying injectivity to the images of $b$ and $0$ for each $b\in P_y$ gives $b\in P_x$. In A2, `ker_le_of_latIdx_eq` constructs the map with a chosen representative on the range and proves injectivity there.
+
+**Lemma 2 (one source basis and its normalized columns).** There are $V\in\mathrm{GL}_n(\mathcal O)$ and integers $a_j\ge0$ such that, writing $b_j=Ve_j$ for the columns of $V$,
+$$
+Vd\in P_x\quad\Longleftrightarrow\quad d_j\in\varpi^{a_j}\mathcal O\ \text{for every }j,\qquad d\in\mathcal O^n .
+\tag{3}
+$$
+If $P_x=P_y$, equation (3) also holds for $P_y$ with exactly the same $V,a_j$. For $j$ in $I=\{j:a_j>0\}$ put $z_j^x=\varpi^{a_j}xb_j$ and $z_j^y=\varpi^{a_j}yb_j$. In the equal-lattice case these two families are integral, and each family is linearly independent after reduction modulo $\varpi$.
+
+*Proof.* Use the rectangular Smith approximation. With integral changes of basis $P,V$ having integral inverses, write $PxV=D_0+F$ where $F$ is integral and $D_0$ has diagonal pole entries $\varpi^{-a_j}$ at positive depths and zeros elsewhere. In the archive $V$ is the right-hand change of basis, packaged with its integral inverse. In the approximation, a pivot of least additive order has integral row and column ratios. Move a nonzero such pivot to the upper left. Subtract from each other row its first-entry ratio times the pivot row, then subtract from each other column its top-entry ratio times the pivot column. The pivot remains unchanged. Each clearing matrix has the form identity minus a square-zero matrix, so its inverse is identity plus that matrix over the same ring. Iterate on the remaining rectangle, with identity changes for a zero matrix or an empty dimension. A negative-order diagonal entry is then scaled by a unit to its uniformizer power. Integral diagonal entries are placed in $F$, and source coordinates with no corresponding target row have depth zero. Multiplication by $P$ and $P^{-1}$ preserves integrality and $Fd$ is integral. Consequently $xVd$ is integral precisely when $D_0d$ is integral. For positive $a_j$ its row condition is $\varpi^{-a_j}d_j\in\mathcal O$, equivalent to the divisibility in (3). For zero depth there is no further condition on the integral coordinate. This proves (3), with the same equivalence for $y$ by the equality of preimages.
+
+Now $\varpi^{a_j}e_j$ satisfies all the coordinate divisibilities in (3), so both types of normalized column are integral. For either $A=x$ or $A=y$, lift a proposed residue-field relation to coefficients $u_j\in\mathcal O$, $j\in I$, with $\sum_{j\in I}u_j z_j^A\in\varpi\mathcal O^{n'}$. Define an integral $d$ by $d_j=\varpi^{a_j-1}u_j$ on $I$ and $d_j=0$ elsewhere. Then
+$$
+\varpi AVd=\sum_{j\in I}u_j z_j^A .
+$$
+Coordinate by coordinate, cancel $\varpi\ne0$ to get $AVd\in\mathcal O^{n'}$. The common preimage criterion forces $\varpi^{a_j-1}u_j=\varpi^{a_j}v_j$ for $v_j\in\mathcal O$. Cancellation of $\varpi^{a_j-1}$ gives $u_j\in\varpi\mathcal O$. This is precisely the archive's `IndepMod` condition for an integral family. It includes the vacuous case $I=\varnothing$.
+
+**Lemma 3 (pairwise Gram congruence at the smaller depth).** With $P_x=P_y$ and (2), for $i,j\in I$ the columns of Lemma 2 satisfy
+$$
+H_T(z_i^y,z_j^y)-H_T(z_i^x,z_j^x)\in\varpi^{\min(a_i,a_j)}\mathcal O .
+\tag{4}
+$$
+
+*Proof.* Take $k=\max(a_i,a_j)$ and $c=\varpi^k$ in (2), with $b=b_i$ and $b'=b_j$. Their integrality follows from that of $V$. Both $cb_i$ and $cb_j$ belong to $P_x$ by (3), since $k\ge a_i,a_j$ and all their other coordinates in the $V$ basis are zero. Write $\Delta=H_T(yb_i,yb_j)-H_T(xb_i,xb_j)$. Equation (2) gives $\varpi^k\Delta\in\mathcal O$. The hermitian scaling rule $H_T(su,tv)=\sigma(s)tH_T(u,v)$ and $\sigma(\varpi)=\varpi$ give
+$$
+H_T(z_i^y,z_j^y)-H_T(z_i^x,z_j^x)
+=\varpi^{a_i+a_j}\Delta
+=\varpi^{\min(a_i,a_j)}(\varpi^k\Delta).
+$$
+The same proof gives the archive's congruence for all pairs of source indices if one extends the formula for $z_j^A$ to zero depth. The Witt call uses only $I$.
+
+**Theorem (equal-height Gram-class comparison) [Lean, read].** With the complete field, odd unramified involution and integral hermitian forms above, let $x,y\in D$ satisfy the original source-Gram integrality $xJ_S^{-1}x^\dagger\in\operatorname{Mat}_{n'}(\mathcal O)$, both clauses of (1), the full condition (2), and $\operatorname{latIdx}(y)=\operatorname{latIdx}(x)$. Then a single $h\in K_T$ satisfies
+$$
+y-hx\in\Lambda .
+\tag{5}
+$$
+Thus $x+\Lambda$ and $y+\Lambda$ lie in the same integral target-unitary orbit.
+
+*Proof.* Lemma 1 and the first clause of (1) give $P_x=P_y$. Choose $V,a_j$ once for $x$ and use (3) for both matrices. Lemmas 2 and 3 give two integral families, each independent modulo the uniformizer, with the required Gram congruences.
+
+Use the named A2 input `GlobalTheory.T.integralWittTheorem_mod_uniformizerPow`. For the given complete field, odd unramified data and integral hermitian $J_T$, it takes a finite index set, positive depths $a_j$, two integral families each independent modulo $\varpi$, and pairwise Gram differences in $\varpi^{\min(a_i,a_j)}\mathcal O$. It returns one $h\in K_T$ with
+$$
+hz_j^x-z_j^y\in\varpi^{a_j}\mathcal O^{n'}\qquad(j\in I).
+\tag{6}
+$$
+Use precisely $I$ and the two families above. In particular, the Witt statement includes an empty index set. Its production is retained as a named input.
+
+Set $M=y-hx$. If $a_j=0$, the vector $b_j$ belongs to both preimages, so $yb_j$ and $xb_j$ are integral. The entries of $h$ are integral, hence $Mb_j=yb_j-hxb_j$ is integral. If $a_j>0$, for each target coordinate $r$ there is an integral $w_{jr}$ with $(hz_j^x-z_j^y)_r=\varpi^{a_j}w_{jr}$ by (6). The definition of the normalized columns yields
+$$
+\varpi^{a_j}(Mb_j)_r=-(hz_j^x-z_j^y)_r=-\varpi^{a_j}w_{jr}.
+$$
+Cancel the nonzero power in $L$ to get $(Mb_j)_r=-w_{jr}\in\mathcal O$. In both cases $MV$ has integral entries. Finally $M=(MV)V^{-1}$, so each $M_{ir}=\sum_j(MV)_{ij}(V^{-1})_{jr}$ is integral by the integral inverse and closure under sums and products. This gives (5).
+
+**Which hypotheses the production uses.** In `ExistsIntUnitaryOfGramClass.lean:27` the source-Gram integrality is introduced as `_hG` and never referenced. The only use of `hA` is `hA.1` at line 54. The arguments giving $J_S$ integral and hermitian are also introduced and unused by this local comparison. The original statement retains all of them. The extremal caller needs the source-Gram integrality earlier, when it requests the finite Gram-class sum. Completeness, oddness and the integral hermitian $J_T$ are passed to integral Witt. The numerical height is used to reverse an existing kernel inclusion.
+
+**Two hand calculations [Expository].** In both calculations take $L=\mathbb Q_p(\eta)$ and $\eta^2=d$, with $(p,d)=(3,-1)$ or $(5,2)$. The polynomial $T^2-d$ is irreducible modulo $p$. In these examples $\mathcal O=\mathbb Z_p[\eta]$ and the order of $a+b\eta$ is the smaller of the $p$-adic orders of $a,b$, taking the order of zero as infinite. To see multiplicativity, extract the smaller power from each nonzero factor. Their normalized residues are nonzero in the field $\mathbb F_p[T]/(T^2-d)$ and so is their product. The resulting field is complete by completeness in the two coordinates. Conjugation $\eta\mapsto-\eta$ is an involution that preserves the order and fixes the uniformizer $p$. Its witness on $\eta$ is $-2\eta$, a unit. The residue field has size $p^2$, so $q=p$ is odd and all seven `IsUnramInv` clauses hold. In the matrices below the entries are in $\mathbb Q_p$, although the tested vectors and scalars range over $\mathcal O$.
+
+**Calculation 1, source rank two and target rank one.** Take $p=3$, $\alpha=p^{-1}$, and
+$$
+J_S=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+J_T=(1),\qquad x=(\alpha,0),\qquad y=(1-\alpha,p).
+$$
+The forms are hermitian and equal their inverses. Both matrices are nonintegral because $\alpha$ and $1-\alpha$ have order $-1$. The two row-form Grams are $xJ_S^{-1}x^\dagger=0$ and $yJ_S^{-1}y^\dagger=2(p-1)$. In fact $x^{\mathrm{adj}}=(0,\alpha)^t$, so $yx^{\mathrm{adj}}=p\alpha=1$. This verifies the second clause of `HomA`.
+
+For $(u,v)\in\mathcal O^2$, integrality of $\alpha u$ means $u\in p\mathcal O$. The output $(1-\alpha)u+pv$ is integral under the same condition, since $p-1$ is a unit and $pv$ is integral. Thus
+$$
+P_x=P_y=p\mathcal O\oplus\mathcal O,\qquad
+\operatorname{latIdx}(x)=\operatorname{latIdx}(y)=\#(\mathcal O/p\mathcal O)=9 .
+$$
+Use $V=V^{-1}=I_2$ and $(a_1,a_2)=(1,0)$. The target column Grams in this basis are
+$$
+x^\dagger J_Tx=\begin{pmatrix}\alpha^2&0\\0&0\end{pmatrix},\qquad
+y^\dagger J_Ty=\begin{pmatrix}(1-\alpha)^2&p-1\\p-1&p^2\end{pmatrix}.
+$$
+The difference has first diagonal entry $1-2\alpha$ and integral entries elsewhere. For every eligible $b=(u,v)$, $b'=(u',v')$ and $c$, we have $cu,cu'\in p\mathcal O$. The only possible nonintegral term in $c\,b^\dagger(y^\dagger J_Ty-x^\dagger J_Tx)b'$ is $c\,\sigma(u)(1-2\alpha)u'$, and it is integral by $cu'\in p\mathcal O$. This checks (2) for all tests, including non-fixed $c$.
+
+The positive index has $z_1^x=1$ and $z_1^y=p-1$, both units. Their target Gram difference is $(p-1)^2-1=p(p-2)$, with the required factor $p$. The integral unitary $h=-1$ has inverse $-1$ and gives $hz_1^x-z_1^y=-p$. The positive-depth residual after division is $1$. The zero-depth residual is $p$, coming from the integral second columns. Thus $y-hx=(1,p)$, already in the original coordinates.
+
+**Calculation 2, source rank four and target rank two with an exchange.** Take $p=5$, $\alpha=p^{-1}$ and $\beta=p^{-2}$. Use the hyperbolic forms
+$$
+J_S=\begin{pmatrix}0&I_2\\I_2&0\end{pmatrix},\qquad
+J_T=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+$$
+which are hermitian and self-inverse. Write $e_j$ for the source basis and $f_1,f_2$ for the target basis. In the original coordinates put
+$$
+x=\begin{pmatrix}\alpha&\alpha&0&0\\0&\beta&0&0\end{pmatrix},\qquad
+y=\begin{pmatrix}0&\beta&0&0\\1+\alpha&2+\alpha&0&0\end{pmatrix}.
+$$
+Both matrices have an entry of order $-2$. They vanish on the last two source vectors and $J_S$ exchanges the two source blocks. Hence $xJ_S^{-1}x^\dagger=yJ_S^{-1}y^\dagger=0$ and $yx^{\mathrm{adj}}=0$. In particular the source-Gram premise and the second clause of `HomA` hold.
+
+For $b=(u_1,u_2,u_3,u_4)^t$ in the source lattice, $xb=(\alpha(u_1+u_2),\beta u_2)^t$ and $yb=(\beta u_2,\alpha(u_1+u_2)+u_1+2u_2)^t$. Both preimages are defined by $u_1+u_2\in p\mathcal O$ and $u_2\in p^2\mathcal O$. The change of basis and its inverse are
+$$
+V=I_4-E_{12},\qquad V^{-1}=I_4+E_{12},\qquad
+V^{-1}b=(u_1+u_2,u_2,u_3,u_4)^t .
+$$
+Here $E_{12}$ is the source matrix unit, with square zero. In this basis $P_x=P_y=V(p\mathcal O\oplus p^2\mathcal O\oplus\mathcal O\oplus\mathcal O)$. Thus `HomA` holds, the depths are $(1,2,0,0)$, and each height is $p^2p^4=p^6=15625$.
+
+The original target column Grams have zero entries outside the first two rows and columns. Their corresponding $2\times2$ blocks are
+$$
+G_x=\begin{pmatrix}0&\alpha\beta\\\alpha\beta&2\alpha\beta\end{pmatrix},
+\qquad
+G_y=\begin{pmatrix}0&(1+\alpha)\beta\\(1+\alpha)\beta&2(2+\alpha)\beta\end{pmatrix}.
+$$
+In the $V$ basis the active columns of $xV$ are $\alpha f_1,\beta f_2$. Those of $yV$ are $(1+\alpha)f_2,\beta f_1+f_2$. Consequently the active blocks of the Grams in that basis are
+$$
+\begin{pmatrix}0&\alpha\beta\\\alpha\beta&0\end{pmatrix},\qquad
+\begin{pmatrix}0&(1+\alpha)\beta\\(1+\alpha)\beta&2\beta\end{pmatrix}.
+$$
+To check (2), set $r=V^{-1}b$ and $r'=V^{-1}b'$. Its premises imply $cr_1,cr'_1\in p\mathcal O$ and $cr_2,cr'_2\in p^2\mathcal O$. The Gram difference on $b,b'$ is
+$$
+\beta\,\sigma(r_1)r'_2+\beta\,\sigma(r_2)r'_1+2\beta\,\sigma(r_2)r'_2 .
+$$
+Multiplication by $c$ makes the first and third summands integral because $cr'_2\in p^2\mathcal O$. In the middle summand $c\sigma(r_2)\in p^2\mathcal O$ since the ideal is preserved by $\sigma$ and $c$ and $\sigma(c)$ have the same value. Thus `GramEq` holds for the full scalar and vector quantifiers.
+
+The normalized pairs are
+$$
+(z_1^x,z_2^x)=(f_1,f_2),\qquad
+(z_1^y,z_2^y)=((1+p)f_2,f_1+p^2 f_2).
+$$
+Modulo $p$ these are the ordered basis and its exchange. Their Grams and the difference are
+$$
+\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}0&1+p\\1+p&2p^2\end{pmatrix},\qquad
+\begin{pmatrix}0&p\\p&2p^2\end{pmatrix}.
+$$
+The mixed entry has order exactly $1=\min(1,2)$. It would fail a demand for the larger exponent $2$. The second diagonal entry has order $2$ and the first diagonal entry is zero. Take $h=J_T$, which is its own integral inverse and satisfies $h^\dagger J_T h=J_T$. Then $hz_1^x-z_1^y=-pf_2$ and $hz_2^x-z_2^y=-p^2f_2$. Division gives the two residual columns $f_2,f_2$ in the $V$ basis. The last two columns vanish for both matrices. Applying $V^{-1}$ gives
+$$
+(y-hx)V=\begin{pmatrix}0&0&0&0\\1&1&0&0\end{pmatrix},\qquad
+y-hx=\begin{pmatrix}0&0&0&0\\1&2&0&0\end{pmatrix}.
+$$
+
+**Failure without equality of heights.** Keep the field and forms of Calculation 2. Write matrices as ordered target columns. Let $x=(p^{-2}f_1,0,0,0)$ and $y=(p^{-1}f_1,0,0,0)$. Their source Grams and $yx^{\mathrm{adj}}$ vanish because they are supported on the first two source coordinates. Both target Grams vanish since $H_T(f_1,f_1)=0$. Thus (2) holds for all $b,b',c$. Here $P_x=p^2\mathcal O\oplus\mathcal O^3\subsetneq p\mathcal O\oplus\mathcal O^3=P_y$, so all of `HomA` holds. The heights are $p^4$ and $p^2$. If $y-hx$ were integral with $h\in K_T$, then $yb$ would be integral exactly when $xb$ is for every integral $b$, using both $h$ and $h^{-1}$. This contradicts the strict containment.
+
+**Failure without the preimage clause of `HomA`.** With the same field and forms take $x=(p^{-1}f_1,0,0,0)$ and $y=(0,p^{-1}f_1,0,0)$. Both source Grams, $yx^{\mathrm{adj}}$, and both target Grams vanish for the same block and isotropy reasons. The heights are both $p^2$ and (2) holds identically. However, the preimages are $p\mathcal O\oplus\mathcal O^3$ and $\mathcal O\oplus p\mathcal O\oplus\mathcal O^2$, with $e_2$ in the first and outside the second. The second column of $hx$ is zero for every $h$, so the second column of $y-hx$ has a pole. This isolates the failure at the first clause of `HomA` while keeping its second clause.
+
+**Use in the extremal sum.** In `RhoMemOfMkEq.lean:116–117`, the preceding integral Gram shift supplies one $l\in\Lambda$ and the integral source Gram of $x_0=x-l$. The extremal wrapper sends this same $x_0$ to `gramClass_orbit_mod_lower`. At `ExistsConjugateModelExtremalDualParameter.lean:28`, the named finite Gram-class sum produces a finite set of representatives $C$ containing $x_0$, with nonzero coefficients, pairwise distinct classes, and both predicates (1) and (2) for every pair $(x_0,y)$, $y\in C$. Its membership in the span of vacua for self-dual lattices is transported to the source-unitary vacuum span at lines 39–69.
+
+The kernel clause gives $\operatorname{latIdx}(y)\le\operatorname{latIdx}(x_0)$ for each $y\in C$. Lines 69–77 put the unequal-height terms into the strictly lower subsum $u$. For each remaining $y$, line 88 uses the original source-Gram field, both predicates and the equality of heights to get an $h_y\in K_T$ with $y-h_yx_0\in\Lambda$. A single $h_y$ works for all columns of its given $y$. Lines 80–93 use the lattice translation law at the chosen vacuum $s$ to write $\rho(y)s$ as a nonzero scalar times $\rho(h_yx_0)s$. The resulting top part $v-u$ lies in the orbit span and is nonzero: distinct classes give independent class lines, and the $x_0$ term has nonzero coefficient and nonzero translate of $s$ (lines 95–129).
+
+The integral shift preserves height since $x$ and $x_0$ give the same map to the target quotient. Moreover $h_yx-h_yx_0=h_yl$ is integral. Thus `RhoMemOfMkEq.lean:118–132` transfers the top orbit span back to the original class of $x$, using the same $h_y$. Lines 233–240 apply the finite height descent of the vacuum section. Lines 250–256 use the direct and adjoint-exchanged pairs for the two fixed-space statements. The finite Gram-class sum, the self-dual lattice factorization, and the Witt theorem retain their named input roles here.
+
+**Provenance.** The comparison and its lattice lemmas are from the fixed A2 proofs by Levent Alpöge with Claude, using the Mathlib valuation, quotient and matrix infrastructure. This section supplies the English derivation and the two examples and failure tests. Shuichiro Takeda's author preprint arXiv:1206.3589v2 (7 July 2012), printed pp. 2–3 and §6, pp. 19–22, gives the lattice-model motivation. Conjecture 6.6 on p. 21 is the analogous integral orbit question in his setting, formulated with equality of stabilizer characters and lattice conditions. The exact weighted Gram comparison and the named Witt interface used here are sourced to A2. [Takeda preprint](https://arxiv.org/pdf/1206.3589v2#page=21) · [Journal edition](https://www.mathjournals.org/jrms/2014-029-003/2014-029-003-006.html)
+
+[Fixed declarations and reading scope](../sources/SOURCES.md#ch07-equal-height-gram-class-sources)
 
 ## 7.5 Remarks and formalization notes
 
@@ -5136,7 +5321,8 @@ The full decomposition into ordinary and twisted parts uses the named `UAtom`, `
 - **Actual use [Lean, read], local R3.** `gen_of` in `src/Development/WeilBound/ThetaLifts/SphericalLattices/GenOf.lean:13–51` takes one `LocData`. Lines 30–40 carry the right orbit through the right group map. Lines 41–51 carry the left orbit through the left group map. Both paths use that model's vacuum.
 - **Cayley phase supply [Lean, read], local R3.** The integral inverse, the original stabilizer element and the integral trace error are derived in [§7.4.3.34](#cayley-stabilizer-phase). The output is the test family used by the separate Gram criterion. The 3 December same-source preliminary review accepted five selected Cayley conclusions within the stated hypotheses. Different-source final review is [Open]. [Fixed declarations](../sources/SOURCES.md#ch07-cayley-phase-sources)
 - **Integral Gram recovery [Lean, read], local R3.** The full Cayley family and the separate conductor witness give one integral shift in [§7.4.3.35](#integral-gram-recovery). Its shifted Gram is used at `RhoMemOfMkEq.lean:117`. [Fixed declarations](../sources/SOURCES.md#ch07-gram-recovery-sources)
-- **Named supplies [Lean], R2 in this reading.** The finite Gram-class sum, the self-dual lattice factorization and the equal-height integral-unitary comparison supply items 2–4 in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
+- **Equal-height Gram-class comparison [Lean, read], local R3.** [§7.4.3.36](#equal-height-gram-class-integral-unitary) gives one integral unitary for all columns using the common preimage lattice and the named integral Witt theorem. [Fixed declarations](../sources/SOURCES.md#ch07-equal-height-gram-class-sources)
+- **Named supplies [Lean], R2 in this reading.** The finite Gram-class sum and the self-dual lattice factorization supply items 2–3 in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
 - **Textbook contribution [Expository].** The finite-support proof, two rank-one calculations and cyclicity counterexamples follow the fixed A2 definitions. Author-level reading applies to the listed interface and production bodies. The 3 December same-source preliminary review accepted five selected conclusions of §7.4.3.33 under its named inputs. Different-source final review, Lean replay and reachability from Main are [Open].
 
 ### 7.6.2 Cross-chapter interfaces referenced in the Part II roadmap (nodes P8–P12, P15–P16, P18)

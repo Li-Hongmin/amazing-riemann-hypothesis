@@ -3647,3 +3647,7 @@ Levent Alpöge with Claude supplied the fixed A2 Smith approximation, phase tran
 ### Chapter 3 §3.4.1 — Vitali measure ratios
 
 Sébastien Gouëzel supplies the pinned general differentiation proof. Oliver Nash supplies the closed-ball wrapper used by Levent Alpöge with Claude in A2. Hunter gives the printed comparison for scalar differentiation and Lebesgue decomposition, and the Mathlib header cites Federer. Hongmin Li with OpenAI Codex supply the textbook proof correspondence, the two interval computations and the failure example without local finiteness. This subsection has author-level [Lean, read] status. [Chapter 3](chapters/03-landau-window-criterion.md#vitali-radon-nikodym-ratio) · [Declarations and literature](sources/SOURCES.md#ch03-vitali-radon-nikodym-ratio-sources)
+
+### Chapter 7 §7.4.3.36 — Equal-height Gram classes and integral unitary orbits
+
+Levent Alpöge with Claude supplied the A2 comparison, its lattice lemmas, and the extremal consumer. Mathlib contributors supplied the valuation, finite-cardinality and matrix infrastructure. Shuichiro Takeda supplies the lattice-model comparison. Hongmin Li with OpenAI Codex supplied the author-level reading, the English proof, the two exact calculations, and the two counterexamples isolating the height and preimage hypotheses. [Chapter section](chapters/07-chains-of-theta-lifts.md#equal-height-gram-class-integral-unitary) · [Fixed source record](sources/SOURCES.md#ch07-equal-height-gram-class-sources)
