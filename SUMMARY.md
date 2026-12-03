@@ -37,6 +37,7 @@
   - [Continuity of the principal argument on the slit plane](chapters/04-principal-argument-slit-plane.md)
   - [Inverse trigonometric derivatives and square-root endpoints](chapters/04-inverse-trigonometric-derivatives-and-endpoints.md)
   - [Differentiating the principal complex power](chapters/04-principal-complex-power-differentiation.md)
+  - [Phragmén–Lindelöf on a vertical strip](chapters/04-vertical-strip-phragmen-lindelof.md)
 <!-- Chapter 4 includes §4.10.34.3 (#p13-countable-punctures) on path-connected complements of countable sets. -->
 <!-- Chapter 4 includes §4.8.7.7 (#p13-twisted-von-mangoldt), §4.10.28 (#p13-spaced-zero-density), and §4.10.31 (#p13-zero-pair-kernel) on the two kernel estimates, followed by §4.10.32 (#p13-second-zero-count) on the second detector and count. -->
 

@@ -19275,3 +19275,90 @@ The companion gives the author's mathematical exposition [Expository] and source
 - [Lean, read] Anatole Dedecker’s separate uniform-space version obtains compactness using equality of the induced pointwise and uniform structures on equicontinuous families and compactness of the product of pointwise range bounds. The main statements for this comparison are `Equicontinuous.comap_uniformFun_eq` and `ArzelaAscoli.compactSpace_of_closed_inducing'`. [Pinned uniform-space development](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Ascoli.lean#L411-L492)
 - [Lean, read] Rémy Degenne and Sébastien Gouëzel’s `MeasureTheory.Lp.instCompleteSpace` is the geometric controlled-Cauchy proof, with manifest pin at `lean/lake-manifest.json:10,13`. Archive A2 SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its actual source-level consumer `convSpec` integrates into the complete $L^2$ codomain. [Fixed `Complete.lean`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Function/LpSpace/Complete.lean#L156-L189) · [A2 consumer record](#ch02-lp-completeness-sources)
 - [Expository] Scalar equivalence, the two primitive calculations, the sharp hypothesis tests and the source comparison are the book’s explanations. [Companion](../chapters/ARZELA_ASCOLI_AND_INDEFINITE_INTEGRAL_COMPACTNESS_TEXTBOOK_EN.md#arzela-ascoli-and-indefinite-integrals)
+
+<a id="ch04-vertical-strip-sources"></a>
+
+## Chapter 4 vertical-strip Phragmén–Lindelöf
+
+A2 is Levent Alpöge with Claude's published Lean archive. The joined archive SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, recomputed from the external read-only archive. Paths are relative to its `lean/` directory. `lean-toolchain` specifies `leanprover/lean4:v4.33.1`. `lake-manifest.json:10,13` fixes Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The manifest hash is `fee57ee9ed399d0a638ca955e5ad40a36eeb9b6dfd9f5964114fa7bbe4774`.
+
+### Pinned Mathlib declarations
+
+| Declaration | File and lines | Role and reading level |
+| --- | --- | --- |
+| `PhragmenLindelof.vertical_strip` | [PhragmenLindelof.lean:264–292][strip-pl-v] | R3 [Lean, read]. The declaration uses `DiffContOnCl` and eventual big-O on the open strip in both height directions. It composes with rotation by $-i$ and transports the absolute-height filter. |
+| `PhragmenLindelof.horizontal_strip` | [PhragmenLindelof.lean:113–220][strip-pl-h] | R3 [Lean, read]. Boundary clauses and positive-$C$ reduction (:118–127), recentering, rates and exponential multiplier (:128–165), boundary damping (:166–170), uniform decay and large rectangle (:171–198), frontier assembly (:199–220). |
+| `Complex.norm_exp_mul_exp_add_exp_neg_le_of_abs_im_le` | [Trigonometric/Basic.lean:1249–1265][strip-pl-trig] | R3 [Lean, read]. Expand the real part, use even cosine and the absolute-value exponential bound, then reverse the inequality under multiplication by a nonpositive scalar. The theorem's weak angular bound is strengthened to a strict one in the strip producer to obtain positive cosine. |
+| `DiffContOnCl`, `Differentiable.diffContOnCl`, `DiffContOnCl.comp`, `DiffContOnCl.mono`, `DiffContOnCl.smul` | [DiffContOnCl.lean:31–58][strip-pl-dc], :79–81, :107–110 | Definition and direct bodies at local R3 [Lean, read]. Restriction, composition and scalar multiplication transport the two regularity conditions. |
+| `Complex.norm_le_of_forall_mem_frontier_norm_le`, `Complex.exists_mem_frontier_isMaxOn_norm` | [AbsMax.lean:384–425][strip-pl-abs] | R3 [Lean, read] for these bodies. They transfer an attained norm maximum to the frontier, with a complex-line pullback in the general domain theorem. The textbook gives the finite-rectangle argument from scalar interior maximum modulus, using a norming functional for a vector target. Deeper maximum-modulus producers are outside this reading. |
+| `Asymptotics.isBigO_iff`, `Asymptotics.IsBigO.of_bound`, `Asymptotics.IsBigO.exists_pos` | [Asymptotics/Defs.lean:89–124][strip-pl-asy], :151–152, :251–256 | R3 for these short bodies. Convert between the uniform eventual majorant and its big-O formulation, and choose a positive outside multiplier. |
+| `eventually_inf_principal`, `eventually_comap`, `frontier_reProdIm`, `closure_reProdIm` and the real-exponential limit operations | Direct calls at [PhragmenLindelof.lean:176–220][strip-pl-h] and in A2 `pl_strip:58` | [Lean] call interfaces. The textbook expresses the eventual bound with a single height cutoff, computes the limiting exponent, and handles the edges and corners explicitly. No reading level is assigned to deeper filter, geometry or limit implementations. |
+| `Complex.HadamardThreeLines.norm_mul_invInterpStrip_le_one_of_mem_verticalClosedStrip`, `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'` | [Hadamard.lean:211–231][strip-pl-had], :608–619 | Mathlib has its own bounded-strip three-lines route. The normalized unit-strip step at :215 independently calls the same `vertical_strip`. Its positive-bound textbook analogue here allows (1). A2's `pl_strip` calls `vertical_strip` itself. |
+
+### A2 source edges
+
+In this table, **D** denotes `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/`.
+
+| Declaration | Original source | Role and reading level |
+| --- | --- | --- |
+| `GlobalTheory.HeckeLOneBound.pl_strip` | D + `NormCompletedHeckeLCMOneLePhragmenLindelof.lean:50–60` | R3 [Lean, read]. Entire, preliminary closed-strip bound, two equal upper bounds. Direct call at :54, witnesses $c=B=0$ at :55–60. |
+| `GlobalTheory.HeckeLOneBound.norm_heckeL_one_le` | Same file :99–179 | R3 [Lean, read]. `hB` chooses the completed witness and its own bound :115, `hbc` is specialized at :157, `pl_strip` is called at :159. Right and left boundary estimates are assembled at :130–155. Lines :161–179 pass from the completed value to the original value. |
+| `GlobalTheory.HeckeLOneBound.norm_factor`, `norm_archFactor_real`, `norm_archFactor_le`, `factor_three_halves_le`, `archFactor_three_halves_le` | Same file :14–48, :62–92 | Local R3 [Lean, read] for these original proof bodies. The Gamma comparison is consumed at :47. The archimedean ratio is used after the strip step at :169. |
+| `PI.EF.norm_Gamma_le` | `src/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LGrowthGamma.lean:9–19` | Inherited local R3 from Chapter 2 §2.3.2.3. It enters boundary production through `norm_archFactor_le`. |
+| `archFactor`, `IsCompletedL`, `BoundedInStrips`, `CompletedLBoundedInStrips`, `IsCompletedL.eq_mul` | `src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/CompletedLStripBounds.lean:12–24,39–42` | Definitions read, short identity body R3 [Lean, read]. The entire-function field is in `IsCompletedL`. The bound on every ordered closed strip is a distinct field of the existential witness. `eq_mul` supplies the completion identity on the right line. |
+| `GlobalTheory.HeckeStrip.completedLBoundedInStrips` | D + `CompletedHeckeLBoundedInVerticalStrips.lean:17–53` | R3 [Lean, read] for the assembly. It uses a finite completed partial-series sum. At :46–53 the bound is the sum of $\lvert c_j\rvert B_j^b\lvert C_j\rvert$, using $B_j\ge1$ and $\Re s\le b$. |
+| `GlobalTheory.T.completedHeckeL_bounded_in_vertical_strips` | D + `CompletedHeckeLBoundedInVerticalStripsStatement.lean:5–6` | R3 [Lean, read]. Forwards the preceding producer. |
+| `GlobalTheory.T.completed_heckePartialLSeries_entire_bounded_strips` | D + `CompletedHeckePartialLSeriesEntireBoundedStripsStatement.lean:8–9` | R3 for the forwarding wrapper. The named analytic producer `GlobalTheory.HeckeStrip.completed_pSeries_entire_bounded` (`CompletedHeckePartialLSeriesEntireBoundedStrips.lean:18`) is retained at R2 [Lean]. |
+| `GlobalTheory.Published.HeckeFunctionalEquationAbs` | `src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors₂/HeckeFunctionalEquationAbs.lean:10–15` | [Lean] definition read. Passed as a hypothesis in the caller. Its witness has norm-one root number, conductor power $1/2-s$ and reflection $1-s$. No proof of the arithmetic supplier is asserted here. |
+| `GlobalTheory.T.norm_heckeLFunction_le_zeta_three_halves_pow`, `GlobalTheory.T.isPrimitiveHeckeLFunction_inv_of_trivialOnMaxReal` | D + `NormHeckeLFunctionLeZetaThreeHalvesPowStatement.lean:7–8`, `IsPrimitiveHeckeLFunctionInvOfTrivialOnMaxRealStatement.lean:7–8` | [Lean] arithmetic interfaces. Uses at :118, :136 and :143 in the strip consumer. |
+| `GlobalTheory.T.norm_completedHeckeL_CM_one_le_phragmenLindelof` | D + `NormCompletedHeckeLCMOneLePhragmenLindelofStatement.lean:10–16` | R3 [Lean, read]. Exact forwarding of the original conditional bound. |
+| `GlobalTheory.T.heckeLValue_upperBound_permutedWeights_of_FE` | D + `HeckeLValueUpperBoundPermutedWeightsOfFEStatement.lean:8–9` | R3 [Lean, read] for the forwarding wrapper to `lBound_of`. |
+| `GlobalTheory.SqTop.lBound_of` | D + `HeckeLValueUpperBoundPermutedWeightsOfFE.lean:16–17,45–48` | R2 [Lean], with the listed source edge. Its $s=1$ branch passes `hFE` and `hS` to the preceding wrapper. The rest of the estimate is outside the R3 claim. |
+| `GlobalTheory.SqTop.square_top_term_joined_estimates`, `GlobalTheory.SqTop.join_claims` | `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/SquareTopTermJoinedEstimates.lean:13–21`; D + `SquareTopStatementsOfInputs.lean:44–52` | R2 [Lean], with the listed source edge. Both obtain `hS` from `completedHeckeL_bounded_in_vertical_strips` and pass it to the permuted-weight bound wrapper. |
+
+R3 describes full bodies for the rows explicitly marked R3. For the selected downstream declarations, R2 records their statements and proof openings, plus the specified source edges. The R1 existence-only or community-content grade is unnecessary for the identified direct strip calls because their bodies are available. No grade is inferred for the deeper dependency cone. [Community] External dependency and navigation reports have their existing project status. Compiled reachability for this exact path has its own [Open] entry.
+
+### Literature reads and confidence axes
+
+- [Paper] Alessandro Maria Masullo, *The Music of the Primes*, 940-page November 2026 draft, SHA-256 `e039d3f6cf0a4b14f03c7edb85097752dd65c0a2fe543c76fe992be234f97bf5`. Full text read at printed/PDF pp. 588–591, especially (B.1.1.1), Lemmas B.1.1.1 and B.1.1.2 and Proposition B.1.1.3. Lemma B.1.1.1 states uniform polynomial growth on the half-plane, and Lemma B.1.1.2 states fixed-strip bounds. The comparison records the hypotheses as printed. [Original PDF][strip-pl-mas]
+- [Paper] Edvard Phragmén and Ernst Lindelöf, *Acta Mathematica* **31** (1908), pp. 381–406. Bibliographic record verified online. E. C. Titchmarsh, *The Theory of Functions*, 2nd ed. (1939), Chapter V, §5.65, pp. 180–181, checked in the online scan at PDF pages 188–189. Henryk Iwaniec and Emmanuel Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004), Lemma 5.2, p. 97, as cited by Masullo. The AMS edition was checked bibliographically. [Original article][strip-pl-classic] · [Titchmarsh scan][strip-pl-titch] · [AMS edition][strip-pl-ik]
+- [Expository] The textbook proof, elementary normalization, equality, width rescaling and deletion counterexamples are established by the displayed derivations. [Lean, read] identifies agreement with specified formal bodies. Author-level mathematical checking, any independent mathematical review, Lean kernel replay, compiled declaration-level reachability from `Main`, and scholarly peer review are distinct. The last four are [Open] for this package.
+
+### Source fingerprints
+
+| File | SHA-256 |
+| --- | --- |
+| `Mathlib/Analysis/Complex/PhragmenLindelof.lean` | `bfc7d04dc63ca19ed4545a59fba533ea80883bea0414bc6411704f0a29463c78` |
+| `Mathlib/Analysis/Complex/AbsMax.lean` | `2cff3d160fdfc64073b6071b842772e8224a255c2aed0389d7971923cc00d4c8` |
+| `Mathlib/Analysis/Complex/Hadamard.lean` | `fa390c823cb1159cd4e5e03807246a033236c31132b9c68724ed0f16f79ce9cc` |
+| `Mathlib/Analysis/Calculus/DiffContOnCl.lean` | `f92c0e5d152effda40b933dfc7936160ea359a076aa54e628b1faeab5d930e90` |
+| `Mathlib/Analysis/Asymptotics/Defs.lean` | `9d9f03b59c6a8ca243954c72b150d79eaba2c2ffb5ca2f8d9ed55bdaebe8eb1b` |
+| `Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean` | `00f647ae54ddeef8ccb4bb194aa104bc92ae548714e80ec6de37e07cb7d7dd02` |
+| `NormCompletedHeckeLCMOneLePhragmenLindelof.lean` | `f87b55b77d1e2d98175a487b137c5b2414b5efee50c5ef19de18777c7ff52a09` |
+| `NormCompletedHeckeLCMOneLePhragmenLindelofStatement.lean` | `11447a28238bd56c808951952e7845f12106234542abd7c12b3fad9f7c446bdd` |
+| `CompletedHeckeLBoundedInVerticalStrips.lean` | `0815a9cac772c3337eb994633a1c8f64c5ef45e09db701cbaff5d87b5b1f6828` |
+| `CompletedHeckeLBoundedInVerticalStripsStatement.lean` | `2f20615c2cc2016de52ed067c8e981d432147b24246a46e5ed1fae121276c8be` |
+| `CompletedHeckePartialLSeriesEntireBoundedStripsStatement.lean` | `eaa5e3eab8d8ebf0be1a6d4adc8bef7e17238616eca783a69ed9d03f13df3e5c` |
+| `HeckeLValueUpperBoundPermutedWeightsOfFE.lean` | `7bac8b6e6f1d4b1ea266e49ced5c8601c94c06ec533daef26acccd12b9520059` |
+| `HeckeLValueUpperBoundPermutedWeightsOfFEStatement.lean` | `4a160a1f9c3e159ee1d8055247f4d248fa8954be9bbaecd6b6ae28d89e3c1dfe` |
+| `SquareTopStatementsOfInputs.lean` | `283bdb75fdd8218a5ee8481df97ba748391d7b974de1f48bed6152b849cc47d3` |
+| `NormHeckeLFunctionLeZetaThreeHalvesPowStatement.lean` | `5e5a8c3ddee612a1aa149c3e6e82c7d85ba29057438bd3a4f2c87edb08dbce45` |
+| `IsPrimitiveHeckeLFunctionInvOfTrivialOnMaxRealStatement.lean` | `130ae91dc33fd2e0bbfb41ca52480eef700217dcc8a50dd173431feb1d961050` |
+| `SquareTopTermJoinedEstimates.lean` | `9aaad7acb5780d4d4d81efea0d1a241f99a7c9fd154abe6ad8236e7201e33bf5` |
+| `HeckeFunctionalEquationAbs.lean` | `e052b768b07de3012b6faa83300f5798217fb697c3554addc2922473adf5694e` |
+| `CompletedLStripBounds.lean` | `0cfc7bdf9dcef3ac7ebe4a5373ee03f40161da0383ca612e67e59e9d2f52c139` |
+| `LGrowthGamma.lean` | `60778226a4026264304015ff915babcdc576f1be43e87341dec1a70615347d42` |
+| `masullo.pdf` | `e039d3f6cf0a4b14f03c7edb85097752dd65c0a2fe543c76fe992be234f97bf5` |
+| `titchmarsh.pdf` | `6cda7628f6f00f27387d6f28171a9d6b7bf220f17f1b9e6d16ae5c43e9820cea` |
+
+[strip-pl-v]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/PhragmenLindelof.lean#L264-L292
+[strip-pl-h]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/PhragmenLindelof.lean#L113-L220
+[strip-pl-trig]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean#L1249-L1265
+[strip-pl-dc]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Calculus/DiffContOnCl.lean#L31-L58
+[strip-pl-abs]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/AbsMax.lean#L384-L425
+[strip-pl-asy]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Asymptotics/Defs.lean#L89-L124
+[strip-pl-had]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L211-L231
+[strip-pl-mas]: https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=588
+[strip-pl-classic]: https://doi.org/10.1007/BF02415450
+[strip-pl-titch]: https://personal.math.ubc.ca/~gor/ModularForms/titchmarsh.pdf#page=188
+[strip-pl-ik]: https://doi.org/10.1090/coll/053

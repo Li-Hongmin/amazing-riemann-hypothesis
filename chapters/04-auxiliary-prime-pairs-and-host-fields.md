@@ -1123,6 +1123,11 @@ Every ingredient of `P13` is a standard theorem of twentieth-century multiplicat
 
 ### 4.5.4 Masullo's counterpart
 
+The [vertical-strip companion](04-vertical-strip-phragmen-lindelof.md) proves the bounded-domain
+argument behind the pinned `PhragmenLindelof.vertical_strip` and the growth threshold. Its
+[archive application](04-vertical-strip-phragmen-lindelof.md#where-the-archive-uses-the-theorem)
+follows A2's completed-Hecke witness through `GlobalTheory.HeckeLOneBound.pl_strip`.
+
 Masullo's draft *The Music of the Primes* never introduces auxiliary prime pairs $(q, d)$, CM host
 fields, character-family mean squares, zero-density estimates, or duality and large-sieve
 inequalities: because his strategy works directly
