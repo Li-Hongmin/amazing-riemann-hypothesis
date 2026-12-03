@@ -1151,6 +1151,8 @@ For the size $R(L_\epsilon(u,v))=|a|+|b|$, the sharper constant $1/\epsilon$ fol
 [chart-a2]: ../sources/SOURCES.md#chapter-19-quantitative-inverse-bounds-for-real-adelic-charts
 [chart-heil]: https://heil.math.gatech.edu/handouts/finitedim.pdf
 
+The compact unit sphere in this proof is a feature of the finite-dimensional parameter space. [§6.4.15.2](06-riesz-compactness-boundary.md#riesz-compactness-boundary) derives the reverse implication for real and complex normed spaces and explains the separation already visible in the basis example above.
+
 ### 19.3.7 Unit cells and the uniform weighted lattice count
 
 **Motivation.** After §§19.3.3–19.3.4 the torus majorant is a weighted sum over one fixed lattice. The rational stack $T$ sends each supported matrix injectively to $n(2r+m)$ entries in $(ML)^{-1}\mathcal O_E$, and each entry carries a width $t_i$, $t_i^{-1}$ or $1$. One counting statement remains. The weighted sum over a product of copies of one integer lattice must be at most a constant times $\prod_k\max(1,s_k)^{[E:\mathbb Q]}$, with the constant independent of the widths. §19.3.3 proved an estimate of this shape by dyadic shells. The archive takes a more explicit route. It bounds the weight of a point by a product of one-dimensional weights, factors the lattice sum coordinate by coordinate, and compares each one-dimensional sum with an integral over unit cells. This subsection follows that proof and records the exponent the archive chooses. It then traces how that exponent and the constant enter the stacking threshold of §19.3.3 and the Schwartz order of §19.3.5.

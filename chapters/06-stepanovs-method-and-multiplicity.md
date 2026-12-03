@@ -1847,6 +1847,8 @@ $$
 $$
 This contradicts the global minimum, so $p(z_0)=0$. The growth estimate and compactness give the minimum. The complex direction and the remainder bound force it to vanish. `Polynomial.exists_forall_norm_le` supplies the minimum in the library. `Complex.exists_root` uses the Liouville proof above. [Argand, pp. 204–207, and the minimum declaration](../sources/SOURCES.md#complex-polynomial-roots-source)
 
+**Compactness of the disk.** The search takes place in the one-dimensional complex space $\mathbb C$. [§6.4.15.2](06-riesz-compactness-boundary.md#riesz-compactness-boundary) proves that compactness of a positive-radius closed ball forces finite dimension in any real or complex normed space, and gives a continuous polynomial whose modulus fails to attain its infimum on an infinite-dimensional closed unit ball.
+
 **Corollary (the algebraically closed instance) [Lean, read].** The field $\mathbb C$ is algebraically closed.
 
 **Proof.** Every monic irreducible $m\in\mathbb C[X]$ has positive degree, since nonzero constants are units and zero is excluded by irreducibility. Thus the theorem gives $m(r)=0$ for some $r\in\mathbb C$. Division by $X-r$ has constant remainder $m(r)$, so $m=(X-r)q$. The linear factor is a nonunit. Irreducibility forces $q$ to be a nonzero constant, hence $m$ has degree one. Every irreducible is a nonzero constant multiple of a monic one by division by its leading coefficient. Every nonzero polynomial over a field factors into a unit and irreducibles. This follows by induction on degree, factoring a reducible nonunit into two factors of smaller positive degree. Hence every nonzero polynomial splits, including multiplicities. Together with the zero case this gives `IsAlgClosed`. The fixed instance calls `IsAlgClosed.of_exists_root` on the monic irreducibles, using `degree_pos_of_irreducible`. The constructor normalizes arbitrary irreducibles and assembles their linear factors using unique factorization. [Pinned instance and splitting criterion](../sources/SOURCES.md#complex-polynomial-roots-source)
@@ -1856,6 +1858,10 @@ This contradicts the global minimum, so $p(z_0)=0$. The growth estimate and comp
 **Failure over a real target.** In $\mathbb R[X]$, $X^2+1$ has positive degree and its value at every real $x$ is $x^2+1\ge1$. Its global modulus minimum is $1$, attained at $0$. This witnesses the failure of algebraic closedness over $\mathbb R$. For the same finite extension in Example 1, a unital extension $\mathbb Q(i)\to\mathbb R$ of the specified inclusion would give $\tau(i)^2=\tau(-1)=-1$, which contradicts nonnegativity of a real square. The classification of real finite field extensions used for the real tensor norm is supplied by [§5.3.1.18](05-the-square-root-barrier-core-gm.md#53118-the-same-tensor-norm-witness-at-a-real-place).
 
 **Reading scope.** The root and algebraic-closure production claims carry local author-level R3 at Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. A2 is identified by SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The closed-disk argument and hand calculations are expository. The Cauchy integral formula, properness of the complex plane, polynomial extensionality and the preceding embedding theorem are named supplies. Lean replay and independent review of this subsection are open. [Declaration and print references](../sources/SOURCES.md#complex-polynomial-roots-source)
+
+#### 6.4.15.2 Riesz’s lemma and the finite-dimensional compactness boundary
+
+[Read §6.4.15.2](06-riesz-compactness-boundary.md#riesz-compactness-boundary) for the reverse compactness theorem and its relation to the complex target and finite-dimensional chart.
 
 ### 6.4.16 Producing pure signatures from the host spaces
 

@@ -4054,3 +4054,13 @@ Mathlib contributors provide the fixed localization and polynomial lift declarat
 - **Mathlib contributors and Andrew Marks.** Mario Carneiro and Floris van Doorn are credited in the pinned pigeonhole file. The source register credits the cofinality, successor-regularity, arithmetic and rank suppliers and gives the pages of Marks's classical set theory notes. [Declarations and edition](sources/SOURCES.md#chapter-11-cofinality-and-infinite-pigeonhole)
 - **Levent Alpöge with Claude.** A2 supplies the inherited integer, residue and finite Hom call sites. [Original calls](sources/SOURCES.md#chapter-11-cofinality-and-infinite-pigeonhole)
 - **Hongmin Li with Codex.** The book gives the cofinality and fiber argument, the needed arithmetic and successor regularity, two colorings and the singular boundary, and follows each fiber through the original support comparison. [§11.4.3.29](chapters/11-cofinality-infinite-pigeonhole.md#cofinality-infinite-pigeonhole)
+
+
+<a id="riesz-compactness-boundary-contributions"></a>
+
+### Chapter 6 Riesz’s lemma and the compactness boundary
+
+- **Frigyes Riesz** supplies the classical separation lemma. **Christopher Heil** records the approximate-minimizer proof and the finite-dimensional compactness exercises in his lecture notes. [Classical source](sources/SOURCES.md#riesz-compactness-boundary-source)
+- **Jean Lo and Yury Kudryashov** are credited on Mathlib’s Riesz lemma file. **Sébastien Gouëzel** is credited on the normed finite-dimension file and **Sébastien Gouëzel and Anatole Dedecker** on the topological finite-dimension file. The Mathlib community supplies the supporting library and maintains these pinned proofs. [Mathlib declarations](sources/SOURCES.md#riesz-compactness-boundary-source)
+- **Levent Alpöge with Claude** supply the existing host embedding and Gram consumer and the real parameter bound. The community’s checks and the evaluation of the claimed RH proofs are recorded in their original entries. [Host and polynomial source](sources/SOURCES.md#complex-polynomial-roots-source) · [Real parameter source](sources/SOURCES.md#chapter-19-quantitative-inverse-bounds-for-real-adelic-charts)
+- **Hongmin Li with Codex** supply the textbook exposition, exact examples, the correspondence to the pinned proofs and the links between the existing chapter arguments. [Textbook](chapters/06-riesz-compactness-boundary.md#riesz-compactness-boundary)
