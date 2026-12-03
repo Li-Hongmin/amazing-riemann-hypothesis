@@ -50,7 +50,7 @@ The crystalline period module follows the fixed-ratio and stable-line inputs to 
 
 The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core) · [The integral crystalline logarithm (§6.4.33)](#integral-crystalline-logarithm) · [The Teichmüller lift (§6.4.38)](#perfection-teichmuller-limit) · [Exact root towers (§6.4.39)](#perfection-exact-root-towers)
 
-The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field)
+The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation)
 
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)
 
@@ -4774,6 +4774,86 @@ Even before discreteness, the elements of value less than one form a proper idea
 In [§19.6.9](19-published-layer-case-studies-ii.md#1969-why-integral-gl-equivalence-gives-integral-unitary-double-cosets), keep the original $L$, involution $\sigma$, uniformizer $\varpi$ and integral matrices. The hypothesis <code>IsUnramInv</code> gives $v(\varpi)=\mathrm{exp}(-1)$ and an $x\in\operatorname{intL}(L)$ with $v(\sigma x-x)=1$. In <code>exists_dvd_norm_sub_X</code>, the DVR instance is installed on <code>A := v.valuationSubring</code>, whose underlying subring is exactly <code>intL L</code>. The unit criterion is applied to $x-\sigma x$ in this same $A$. Swapping the subtraction preserves the value, so this is the unit witness for the norm congruence. For example, in the rank-two calculation over $\mathbb Q_3(i)$ take $x=i$, so $x-\sigma x=2i$ with inverse $-i/2$ in the same $\mathbb Z_3[i]$. The polynomial callback is used on the characteristic polynomial of the very same integral left Gram matrix in <code>exists_unitary_factors</code>, as well as on the frame matrix in <code>exists_antiJ_frame</code>. The matrix arguments are in [§§19.6.7–9](19-published-layer-case-studies-ii.md#1967-why-unitary-cartan-exponents-come-in-opposite-pairs), including the [PID lattice basis](19-published-layer-case-studies-ii.md#1968-why-a-submodule-and-its-ambient-module-have-compatible-bases). [Original call sites and reading status](../sources/SOURCES.md#discrete-valuation-ring-source)
 
 **Reading status.** Author-level local R3 for the two pinned production bodies and the direct algebraic steps in the source ledger. The minimum-exponent calculation and the two premise tests are textbook proofs. Independent adjudication and kernel replay of this reading are [Open]. [Source ledger and classical references](../sources/SOURCES.md#discrete-valuation-ring-source)
+
+<a id="closed-subgroup-coset-separation"></a>
+
+### 6.4.41 When left cosets can be separated
+
+The fixed field in §6.4.37 recovers the Krull closure of a subgroup. There is a parallel question about its cosets. Given two distinct points of the original left-coset space, can open sets tell them apart? The answer depends on whether their representatives still lie in distinct cosets after taking the closure of the subgroup. [Krull fixed-field recovery](#krull-closure-fixed-field) · [Sources and exact Lean declarations](../sources/SOURCES.md#closed-subgroup-coset-separation-source)
+
+#### Two real quotients
+
+**Integers.** Write $q_{\mathbb Z}(x)=x+\mathbb Z$. For distinct cosets $x+\mathbb Z$ and $y+\mathbb Z$, let $n=\lfloor y-x\rfloor$, $t=y-x-n$ and $\delta=\min(t,1-t)$. Then $0<t<1$ and $|y-x-k|\ge\delta$ for every integer $k$, since the closest candidates are $n$ and $n+1$. Set $r=\delta/3$. The images of $(x-r,x+r)$ and $(y-r,y+r)$ are open in the quotient, since their inverse images are unions of intervals translated by integers. The images are disjoint. If $a,b$ in the two intervals gave the same coset, then $k=b-a$ would be an integer with $|y-x-k|\le |y-b|+|a-x|<2r<\delta$. For the cosets of $0$ and $1/3$, the radius is $1/9$ and the two inverse images are $\bigcup_{k\in\mathbb Z}(k-1/9,k+1/9)$ and $\bigcup_{k\in\mathbb Z}(k+2/9,k+4/9)$.
+
+Every noninteger $u$ lies in $(\lfloor u\rfloor,\lfloor u\rfloor+1)$, which misses $\mathbb Z$, so $\overline{\mathbb Z}=\mathbb Z$. The indistinguishability classes are singletons by the separation just proved. The map to the closure-coset space is the identity. A continuous $f:\mathbb R/\mathbb Z\to Y$ into a Hausdorff space therefore factors uniquely by the same function. Equivalently a continuous $1$-periodic $F:\mathbb R\to Y$ descends by $x+\mathbb Z\mapsto F(x)$. The inverse image of an open $W\subseteq Y$ under the factor pulls back to the open set $F^{-1}(W)$, and surjectivity fixes every value of the factor. For example $F(x)=e^{2\pi i x}$ descends to the unit circle, with equality of values exactly at integer differences.
+
+**Rationals.** Write $q_{\mathbb Q}(x)=x+\mathbb Q$. If $a<b$, choose a positive integer $N$ with $N(b-a)>1$. Then $m=\lfloor Na\rfloor+1$ gives $a<m/N<b$, proving $\overline{\mathbb Q}=\mathbb R$. For any nonempty open $O$ in $\mathbb R/\mathbb Q$, its inverse image contains an interval $(a,b)$ and is invariant under addition of rationals. For each $y\in\mathbb R$, choose a rational $s\in(y-b,y-a)$. Then $y-s\in(a,b)$, hence $y\in q_{\mathbb Q}^{-1}(O)$. The entire topology is $\{\varnothing,\mathbb R/\mathbb Q\}$. The cosets of $0$ and $\sqrt{2}$ are distinct, since a reduced fraction $m/n$ with $m^2=2n^2$ would have even numerator and even denominator. Every pair of cosets has the same open neighbourhoods. Both the separation quotient and $\mathbb R/\overline{\mathbb Q}=\mathbb R/\mathbb R$ are the one-point space, and the comparison sends the unique class to $\mathbb R$. A continuous $f:\mathbb R/\mathbb Q\to Y$ with Hausdorff target is constant, since different values would give a nonempty proper open preimage of a separating neighbourhood. Its unique factor sends the unique point to $f(0+\mathbb Q)$ and is continuous because its domain is a one-point space. A continuous map on $\mathbb R$ invariant under rational translation descends by the open-preimage test and is therefore constant as well.
+
+#### The quotient topology and the two separation criteria
+
+Let $G$ be a group with a topology, and let $H\le G$. Write $G/H=\{xH:x\in G\}$ for the **space of left cosets**, where $xH=\{xh:h\in H\}$. The projection $q_H(x)=xH$ is onto, and $xH=yH$ exactly when $x^{-1}y\in H$. Give $G/H$ the quotient topology, in which $O$ is open exactly when $q_H^{-1}(O)$ is open. By complements the same test holds for closed sets. For $f:G/H\to Y$ into any space, applying the open-set test to $f^{-1}(W)$ for all open $W\subseteq Y$ gives continuity of $f$ exactly when $f\circ q_H$ is continuous. Recall that $T_1$ means every singleton is closed, and Hausdorff means every pair of distinct points has disjoint open neighbourhoods.
+
+**Lemma (open projection and the $T_1$ criterion).** Suppose multiplication in $G$ is separately continuous, as in `SeparatelyContinuousMul`. Then $q_H$ is a continuous open quotient map, and $G/H$ is $T_1$ if and only if $H$ is closed.
+
+**Proof.** Continuity follows from the topology's definition. Right translation by $h$ is a homeomorphism, with inverse right translation by $h^{-1}$. For an open set $U\subseteq G$, an element belongs to $q_H^{-1}(q_H(U))$ precisely when it has the form $uh$ with $u\in U$ and $h\in H$. This inverse image is $\bigcup_{h\in H}Uh$, which is open, so $q_H(U)$ is open.
+
+The transitive left action of $G$ on $G/H$ sends $xH$ to $(gx)H$ under $g$. For fixed $g$ its composite with $q_H$ is left translation by $g$ followed by $q_H$, so it is continuous by the quotient test. Its inverse is the action of $g^{-1}$. Thus every singleton is a homeomorphic translate of $\{H\}$. By the closed-set test $\{H\}$ is closed exactly when its inverse image $H$ is closed. This proves both directions. [Pinned quotient, openness and homogeneous-action bodies](../sources/SOURCES.md#closed-subgroup-coset-separation-source)
+
+**Theorem (Hausdorff criterion).** Suppose $G$ is a topological group, with jointly continuous multiplication and continuous inversion. Then $G/H$ is Hausdorff if and only if $H$ is closed.
+
+**Proof.** Every singleton in a Hausdorff space is closed, since each other point has an open neighbourhood avoiding it. The lemma then gives closedness of $H$. Conversely suppose $H$ is closed, and take distinct cosets $xH,yH$. The map $(u,v)\mapsto u^{-1}v$ is continuous and sends $(x,y)$ into the open set $G\setminus H$. There are open sets $U\ni x$ and $V\ni y$ with $u^{-1}v\notin H$ for all $(u,v)\in U\times V$. Thus $q_H(U)$ and $q_H(V)$ are disjoint, and the lemma makes them open. The proof allows an ambient group whose topology is itself non-Hausdorff.
+
+The topological group hypothesis matters. Give the infinite additive group $\mathbb Z$ the cofinite topology. Translations and inversion are homeomorphisms. For $H=\{0\}$ the coset projection is a homeomorphism, $H$ is closed and the space is $T_1$. Any two nonempty open sets meet because both have finite complement. Addition fails joint continuity at $(0,0)$ for the open target $\mathbb Z\setminus\{1\}$. Any two open neighbourhoods $U,V$ of $0$ satisfy $U\cap(1-V)\ne\varnothing$, hence $1\in U+V$.
+
+#### From indistinguishable points to the closure-coset space
+
+Two points of a space $X$ are **topologically indistinguishable** if they belong to exactly the same open subsets. Write $S(X)$ for their equivalence classes with the quotient topology and $s_X:X\to S(X)$ for the projection. Chapter 4 supplies the separation-quotient interface for a uniform space, where the intersection of entourages gives this same relation on points. [Chapter 4 separation quotient](04-auxiliary-prime-pairs-and-host-fields.md#cauchy-filters-and-separated-uniform-completion)
+
+**Theorem (closure-coset comparison and factorization).** Let $G$ be a topological group and $H\le G$. Put $C=\overline H$ in $G$ and $X=G/H$. Then $C$ is a closed subgroup and
+$$
+xH \text{ and } yH \text{ are indistinguishable}
+\quad\Longleftrightarrow\quad x^{-1}y\in C
+\quad\Longleftrightarrow\quad xC=yC.
+$$
+The map $p:X\to G/C$, $p(xH)=xC$, is continuous, open and onto. The maps $s_X(xH)\mapsto xC$ and $xC\mapsto s_X(xH)$ are inverse homeomorphisms. For every Hausdorff space $Y$ and every continuous $f:X\to Y$, there is a unique continuous $\bar f:G/C\to Y$ such that $f=\bar f\circ p$.
+
+**Proof.** For $a,b\in C$, any open neighbourhood of $a^{-1}b$ pulls back under the continuous difference map to a set containing a rectangle $U\times V$ about $(a,b)$. Both $U$ and $V$ meet $H$. For $h\in H\cap U$ and $k\in H\cap V$, the point $h^{-1}k\in H$ lies in the prescribed neighbourhood. Therefore $a^{-1}b\in C$. Along with $1\in C$ this proves the subgroup assertion, and $C$ is closed by definition.
+
+For any continuous open map $q$ and subset $A$ of its target, inverse image commutes with closure:
+$$
+q^{-1}(\overline A)=\overline{q^{-1}(A)}.
+$$
+Continuity puts the right side in the left side. If $z$ is in the left side and $U$ is an open neighbourhood of $z$, then $q(U)$ is an open neighbourhood of $q(z)$ and meets $A$. Some point of $U$ therefore belongs to $q^{-1}(A)$. Apply the identity to $q_H$ and $A=\{xH\}$. Since left translation is a homeomorphism,
+$$
+q_H^{-1}\bigl(\overline{\{xH\}}\bigr)=\overline{xH}=xC .
+$$
+Every open neighbourhood of $yH$ thus contains $xH$ precisely when $y\in xC$. Since $C$ is a subgroup, this condition is symmetric in the two representatives. This proves the indistinguishability criterion in both directions. The entire class of $xH$ is $q_H(xC)$.
+
+The inclusion $H\subseteq C$ makes $p$ well-defined. The identity $p\circ q_H=q_C$ gives continuity by the quotient test and surjectivity from $q_C$. If $O$ is open in $X$, then $p(O)=q_C(q_H^{-1}(O))$ is open by the lemma. In particular $p$ is a quotient map, since a subset with open inverse image is itself the open image of that inverse image. The class computation makes both displayed comparisons well-defined and inverse on every representative. The forward map composed with $s_X$ is $p$. The backward map composed with $q_C$ is $s_X\circ q_H$. Both projections are quotient maps, so both comparisons are continuous. The Hausdorff criterion applies to $G/C$.
+
+A continuous map to a Hausdorff space sends indistinguishable points to a single value, since an open set separating different values would pull back to an open set distinguishing the points. Thus $\bar f(xC)=f(xH)$ is well-defined. It is continuous by the quotient test for $p$, and surjectivity gives uniqueness. Equivalently, for any continuous $F:G\to Y$ with $F(xh)=F(x)$ for every $x\in G$, $h\in H$, first descend along $q_H$ and apply the theorem. This yields a unique continuous map out of $G/C$ with composite $F$. The comparison commutes with the left $G$-action by the formula on representatives.
+
+#### A finite check of the space and the group
+
+Give $S_3$ the discrete topology and compose permutations from right to left. For $H=\{1,(12)\}$ the three left cosets are
+$$
+H=\{1,(12)\},\qquad (13)H=\{(13),(123)\},\qquad
+(23)H=\{(23),(132)\}.
+$$
+They are disjoint and exhaust $S_3$. All eight subsets of the three-point coset space are open. Their inverse images are unions of the displayed pairs. Every pair of distinct points has disjoint singleton neighbourhoods. Here $C=H$, so the closure projection is the identity and every function to a Hausdorff space is continuous and factors uniquely through it. Conjugation by $(13)$ sends $(12)$ to $(23)$, which is outside $H$. The product rule $(aH)(bH)=(ab)H$ fails to descend. With $b=(13)$, the choice $a=1$ gives $(13)H$, while $a=(12)$ gives $(132)H=(23)H$, although both choices for $a$ lie in $H$. The left $S_3$-action on the cosets is well-defined. A quotient group with the projection as a homomorphism would require $H$ to be normal.
+
+#### The Krull consumer and the scope of the library proof
+
+In the pinned Mathlib, the coset type uses the orbit relation of the right action of $H$ on $G$ and the coinduced topology. Openness comes from saturating an open set by right translations. The $T_1$ proof uses the transitive left action on the cosets and the coinduced closed-set test at the identity coset. The Hausdorff instance in `Mathlib/Topology/Algebra/ProperAction/Basic.lean:206–208` applies the proper-action quotient theorem to the right action of the closed subgroup. The open-rectangle proof above gives the separation conclusion directly from the difference map. The comparison and its continuous-map property are textbook deductions [Expository]. [Declarations and direct supplies](../sources/SOURCES.md#closed-subgroup-coset-separation-source)
+
+Return to $G=\operatorname{Gal}(L/k)$ for the algebraic Galois extension of §6.4.37. With its Krull topology, $G$ is a topological group. For the same subgroup $H\le G$, fixed-field recovery identifies $C$ with $\operatorname{Gal}(L/L^H)$. Thus the Hausdorff space through which all continuous maps out of $G/H$ into Hausdorff spaces factor is
+$$
+G/\operatorname{Gal}(L/L^H),\qquad
+gH\longmapsto g\operatorname{Gal}(L/L^H).
+$$
+When $H=G_M$ is the pointwise fixer of an intermediate field $M$, its inherited closedness makes the original coset space Hausdorff. This includes the fixer of the cyclotomic union in `TateTwist.full` and the fixer of the finite intermediate field in `invariants_finExt`. The completion arguments in those calls use the established field-side identity and metric results. [Fixed-field recovery and consumer sites](../sources/SOURCES.md#krull-closure-fixed-field-source)
+
+For a finite intermediate extension $E/k$, `IntermediateField.fixingSubgroup_isClosed` packages the open fixer $G_E$ and calls `OpenSubgroup.isClosed`. That proof obtains discreteness from `QuotientGroup.discreteTopology` and gets closedness from `QuotientGroup.t1Space_iff`. In A2, `compact_GK` uses this finite-fixer closedness to give its subgroup the compact-space instance. The separate `openNormalToClosed` consumer packages the original open normal subgroup with the same closedness proof before using closed-subgroup recovery in `fixingSubgroup_fixedField_openNormalSubgroup`. The proofs of openness of the fixer, finite-index results and Galois correspondence enter at their existing interfaces. [Actual closure consumers](../sources/SOURCES.md#closed-subgroup-coset-separation-source) · [Compact averaging](07-chains-of-theta-lifts.md#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space) · [Compact open subgroups](07-chains-of-theta-lifts.md#74330-how-local-compactness-and-total-disconnectedness-give-compact-open-subgroups) · [Open kernels](03-landau-window-criterion.md#multiplicative-character-open-kernel)
 
 ## 6.5 Remarks and formalization notes
 

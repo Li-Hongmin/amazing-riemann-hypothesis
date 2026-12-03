@@ -18,6 +18,7 @@
 - [§6.4.35 Nonzero Tate twists of the completed residue field](06-stepanovs-method-and-multiplicity.md#nonzero-tate-twist-vanishing) bounds the normalized trace, uses Ax–Sen–Tate closure for two successive approximations, and passes to the given finite extension by a coset product.
 - [§6.4.36 How bounded orbits approximate the fixed field](06-stepanovs-method-and-multiplicity.md#ax-nearby-fixed-points) reduces the size of algebraic orbits using Hasse derivatives and uses the uniform bound to obtain the closure input.
 - [§6.4.37 What the fixed field remembers about a subgroup](06-stepanovs-method-and-multiplicity.md#krull-closure-fixed-field) proves recovery of the Krull closure by separating an automorphism at one finite Galois layer.
+- [§6.4.41 When left cosets can be separated](06-stepanovs-method-and-multiplicity.md#closed-subgroup-coset-separation) identifies the indistinguishability classes and the Hausdorff factor using that same closure.
 
 - [§6.4.38 The Teichmüller lift from arbitrary representatives](06-stepanovs-method-and-multiplicity.md#perfection-teichmuller-limit) proves the uniform adic bound and recovers the untilt of the same cyclotomic tail.
 - [§6.4.39 Recovering exact root towers from their residues](06-stepanovs-method-and-multiplicity.md#perfection-exact-root-towers) proves the multiplicative reduction equivalence and identifies what the fitted core reads from each recovered tail.

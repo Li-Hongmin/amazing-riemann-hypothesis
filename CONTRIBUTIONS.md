@@ -3594,3 +3594,10 @@ Levent Alpöge with Claude supplied the fixed Cayley proof and Gram consumer. Th
 - **Johan Commelin, Kenny Lau, Antoine Chambert-Loir, Yakov Pechersky and the Mathlib community** supplied the fixed inverse construction, the constant coefficient and local ring interfaces, and the right-cancellation lemmas. **Peter J. Cameron** gives the classical commutative recurrence in his counting notes. [Sources](sources/SOURCES.md#chapter-11-formal-series-unit-inverse)
 - **Levent Alpöge with Claude** supplied the A2 local, weighted and divided-difference applications. [A2 declaration map](sources/SOURCES.md#chapter-11-formal-series-unit-inverse)
 - **Hongmin Li with OpenAI Codex** supplied the coefficient-by-coefficient exposition, the all-degree examples and the routing to the original A2 consumers. [Expository] [§11.4.9.13](chapters/11-formal-series-unit-inverse.md#formal-series-unit-inverse)
+
+
+### Chapter 6 §6.4.41 Separation of left cosets
+
+- **Mathlib contributors** supply the pinned quotient topology, homogeneous-space separation and proper-action proof. The quotient file credits Johannes Hölzl, Mario Carneiro, Patrick Massot and Yury Kudryashov. The proper-action file credits Anatole Dedeker, Etienne Marion, Florestan Martin-Baillon and Vincent Guirardel. Sebastian Monnet is credited in the Krull topology file. [Pinned declarations](sources/SOURCES.md#closed-subgroup-coset-separation-source)
+- **Dikran Dikranjan** gives the normal-subgroup criterion and group reflection. **J. S. Milne** gives the Krull closure recovery. **Levent Alpöge with Claude** supply the A2 uses of fixer closedness and fixed-field recovery. [Versions, printed pages and calls](sources/SOURCES.md#closed-subgroup-coset-separation-source)
+- **Hongmin Li with Codex** read the pinned bodies and wrote the open-rectangle proof, closure-coset comparison, continuous-map factorization and hand calculations. Independent mathematical review and kernel replay are [Open]. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#closed-subgroup-coset-separation)
