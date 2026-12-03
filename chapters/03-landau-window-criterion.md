@@ -32,6 +32,8 @@ remarks, Masullo's counterpart, and the Lean concordance.
 
 **Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator. [§3.7.3 How a ramified shell integral becomes a finite Gauss sum](#ramified-gauss-sums) evaluates the ramified local epsilon factor on the unit quotient at the multiplicative conductor. [§3.7.4 Why a continuous multiplicative quasi-character has finite conductor](#multiplicative-character-open-kernel) proves the open-kernel and conductor assertions used in that calculation. [§3.7.5 Why the two local Tate products agree](#local-tate-product-symmetry) proves the analytic symmetry on the common strip and uses the existing nonzero test to recover the local functional equation.
 
+**Analysis reference.** [Almost-everywhere differentiation of an interval integral](#almost-everywhere-differentiation-of-an-interval-integral) in §3.4.1 proves the ordinary derivative formula for locally integrable functions, with one exceptional set for every base point.
+
 ## 3.1 Motivation
 
 Every analytic number theorist knows the equivalence between zero-free half-planes for $L(s,\chi)$
@@ -2612,6 +2614,108 @@ For these two approaching points the error divided by their distance is exactly 
 [ch3-strict-volume]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L506-L611
 [ch3-strict-frozen]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L430-L438
 [ch3-strict-wedge]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/HasPrimitives.lean#L199-L217
+
+#### Almost-everywhere differentiation of an interval integral
+
+**Motivation.** A primitive of a locally Bochner integrable function is defined by integration over every bounded interval. Its slope at $x$ is governed by the averages over the two intervals with endpoint $x$. The preceding strict FTC uses an essential endpoint limit, which controls the integrand throughout a neighborhood up to a null set. Here the integrand can keep jumping arbitrarily close to an endpoint. We will prove that the mean error tends to zero off one null set, with the base point of the integral still free.
+
+**Example 1 (a planar step function). [Expository]** Take $E=\mathbb R^2$ with the sum norm, and let $f=(1,2)$ on $(-\infty,0)$, $f=(-2,1)$ on $[0,2)$ and $f=(3,-1)$ on $[2,\infty)$. All compact restrictions are Bochner integrable. Integration from $0$ gives
+$$
+ P(t)=
+ \begin{cases}
+ (t,2t),&t\le 0,\\
+ (-2t,t),&0\le t\le 2,\\
+ (-4,2)+(t-2)(3,-1),&2\le t.
+ \end{cases}
+$$
+Thus the primitive from $c$ is $F_c(t)=P(t)-P(c)$. For $c=3$ and $x=1$, we have $P(3)=(-1,1)$, $F_3(1)=(-1,0)$ and $F_3(1+h)=(-1-2h,h)$ for $|h|<1$. The difference quotient is exactly $(-2,1)$ for $0<|h|<1$, although both integrals run backwards and cross a jump. In each open affine piece cancellation of $P(c)$ gives the displayed slope for every $c$. At $x=0$ the quotient is $(1,2)$ for $h<0$ and $(-2,1)$ for $0<h<2$. At $x=2$ it is $(-2,1)$ for $-2<h<0$ and $(3,-1)$ for $h>0$. The exact derivative failure set is $\{0,2\}$, independently of $c$. On $[0,3]$ a legal exceptional set for the interval assertion is $\{0,2,3\}$, with $3$ removed as an endpoint.
+
+**Example 2 (oscillation at the terminal point). [Expository]** Put $d_n=2^{-n}$ for $n=0,1,\ldots$. Let $f(t)=(-1)^n$ for $d_{n+1}<t\le d_n$ and $f(t)=0$ elsewhere. Then $\int_{\mathbb R}|f|=\sum_{n\ge0}2^{-n-1}=1$. In every right neighborhood of $0$ there are positive-length intervals with each sign. An essential limit there would have to be within $1/2$ of both signs, which is impossible.
+
+Writing $P(t)=\int_0^t f$, absolute summability gives
+$$
+ P(d_n)=\sum_{k=n}^{\infty}(-1)^k2^{-k-1}
+       =\frac{(-1)^n d_n}{3}.
+$$
+For $d_{n+1}\le t\le d_n$,
+$$
+ P(t)=P(d_{n+1})+(-1)^n(t-d_{n+1})
+      =(-1)^n\left(t-\frac{2d_n}{3}\right).
+$$
+For $t\le0$ we have $P(t)=0$, and for $t\ge1$ we have $P(t)=1/3$. For every $c$, $F_c=P-P(c)$. In particular, with $c=1$, $F_1(0)=-1/3$ and $F_1(d_n)=((-1)^n d_n-1)/3$. The positive difference quotients at $0$ along $h=d_n$ alternate between $1/3$ and $-1/3$, and the negative quotients are zero. For a regular point, take $x=3/8$ and $c=1$. On $1/4<x+h<1/2$, the formula gives $F_1(3/8+h)=-3/8-h$, so the quotient is $-1$ for $0<|h|<1/8$. At $d_n$ for $n\ge1$ the left and right slopes are $(-1)^n$ and $(-1)^{n-1}$, respectively. At $1$ they are $1$ and $0$. Every other point lies in an open affine piece and has derivative $f(x)$ for every $c$. The exact global exceptional set is $\{0\}\cup\{d_n:n\ge0\}$. This countable set is also legal on $[0,1]$, and at $0$ the quotient already fails to converge from inside that interval.
+
+**Definitions.** Write $m$ for Lebesgue measure and $m^{\mathrm{out}}$ for Lebesgue outer measure. Let $E$ be a real Banach space. A specified function $f:\mathbb R\to E$ is locally Bochner integrable if each compact restriction is a.e. strongly measurable with finite integral of its norm. Equivalently each point has an integrable neighborhood, by restriction and a finite subcover of each compact set. The oriented integral $\int_p^q f$ is the Bochner integral over $(p,q]$ for $p\le q$, and minus the integral over $(q,p]$ for $q<p$. Adding an excluded endpoint leaves the integral unchanged because singletons have measure zero. For a bounded closed interval $J$ of positive length $|J|=m(J)$ let
+$$
+ A_J f=\frac1{|J|}\int_J f(t)\,dt,
+ \qquad D_J f(x)=\frac1{|J|}\int_J \|f(t)-f(x)\|\,dt .
+$$
+Call $x$ a Lebesgue point of the specified representative when $D_J f(x)\to0$ as $|J|\to0$ over all such $J$ containing $x$, endpoints allowed. We use the existing Bochner construction and interval additivity. Linearity and the Bochner norm inequality give $\|A_J f-f(x)\|\le D_J f(x)$.
+
+**Lemma 1 (interval selection and a weak bound).** For $w\ge0$ in $L^1(\mathbb R)$ define $Mw(x)$ to be the supremum of its averages over bounded open intervals containing $x$. For $s>0$,
+$$
+ m\{x:Mw(x)>s\}\le\frac{3}{s}\int_{\mathbb R}w(t)\,dt .
+$$
+
+*Proof.* Let $3I$ denote the open interval with the same center as $I$ and three times its length. In a finite family, select a longest interval and delete all intervals meeting it. Repeat until the family is exhausted. The selections are disjoint. Each deleted interval $J$ met a chosen $I$ at least as long. For centers $c_J,c_I$ and radii $r_J,r_I$, we have $|c_J-c_I|<r_J+r_I$ and $r_J\le r_I$. Each $t\in J$ then satisfies $|t-c_I|<r_I+2r_J\le3r_I$, so $J\subset 3I$.
+
+The superlevel set of $Mw$ is open, since it is the union of all open intervals on which the average exceeds $s$. A compact subset $K$ has a finite subcover by such intervals. For disjoint selections $I_1,\ldots,I_N$ from that subcover,
+$$
+ m(K)\le 3\sum_{j=1}^N |I_j|
+ \le \frac{3}{s}\sum_{j=1}^N \int_{I_j}w
+ \le \frac{3}{s}\int_{\mathbb R}w .
+$$
+Inner regularity gives the bound for the open superlevel set, even when its measure is initially unknown to be finite. If $J$ is closed, has positive length and contains $x$, enlarge it to an open interval of length $|J|+2\eta$. Its average is at least $(|J|+2\eta)^{-1}\int_J w$, since $w\ge0$. Letting $\eta$ decrease to zero gives $|J|^{-1}\int_J w\le Mw(x)$, including when $x$ is an endpoint of $J$. $\square$
+
+**Lemma 2 (differentiation of averages on the line).** Every locally Bochner integrable $f:\mathbb R\to E$ has a Borel null set $N$ outside which every point is a Lebesgue point of the specified representative.
+
+*Proof.* First take $f$ globally Bochner integrable. Use [simple-function density](14-masullos-trace-formula-route.md#144231-finite-measure-simple-functions-in-lp) to approximate $f$ in $L^1$ by an integrable simple function $\sum_{j=1}^k v_j\mathbf 1_{B_j}$ with disjoint measurable fibers. Every fiber with $v_j\ne0$ has finite measure. By [Lebesgue regularity](#from-compact-exhaustions-to-radon-inner-regularity) choose for each such fiber a compact $K\subset B_j$ and an open $U\supset B_j$ with $m(U\setminus K)$ arbitrarily small. If $K$ is empty use the zero function. Otherwise intersect $U$ with a bounded open interval containing $K$ to give an open $W$ with $K\subset W\subset U$. For sufficiently small $r>0$ the closed $r$-neighborhood of $K$ is compact inside $W$. The continuous function $\phi(t)=\max\{0,1-\operatorname{dist}(t,K)/r\}$ equals one on $K$, vanishes off $W$ and takes values in $[0,1]$. Its $L^1$ error from the indicator is at most $m(U\setminus K)$. Multiplying by $v_j$ and summing bounds the total error by the sum of the fiber errors weighted by $\|v_j\|$. This yields a continuous compactly supported approximation $g$ with arbitrarily small $\|f-g\|_{L^1}$.
+
+Put $w(t)=\|f(t)-g(t)\|$, retaining its actual point values. For each $x\in J$ the triangle inequality and Lemma 1 give
+$$
+ D_J f(x)\le Mw(x)+w(x)+\sup_{t\in J}\|g(t)-g(x)\|.
+$$
+The last term tends to zero with $|J|$ by continuity at $x$. Define
+$$
+ Df(x)=\inf_{\delta>0}\ \sup_{\substack{x\in J\\0<|J|<\delta}}D_J f(x).
+$$
+For $\alpha>0$, the set $\{Df>\alpha\}$ is contained in $\{Mw>\alpha/2\}\cup\{w>\alpha/2\}$. The weak bound and $s\,m\{w>s\}\le\int w$ give
+$$
+ m^{\mathrm{out}}\{Df>\alpha\}\le\frac8{\alpha}\|f-g\|_{L^1}.
+$$
+The left side is independent of $g$ and the right side can be made arbitrarily small. Outer measure avoids a separate measurability argument for the supremum over intervals. The countable union over $\alpha=1/k$, $k\ge1$, still has outer measure zero. It is contained in a Borel null set, obtained by intersecting open covers with measures tending to zero.
+
+For local integrability take $f_n=\mathbf 1_{(-n,n)}f$, $n\ge1$, globally integrable by the compact restriction to $[-n,n]$. Let $N_n$ be the Borel null set for $f_n$ and put $N=\bigcup_{n\ge1}N_n$. For $x\notin N$ choose $n>|x|$. All sufficiently short intervals containing $x$ lie in $(-n,n)$. On each such interval $f_n$ agrees with $f$ pointwise, including at $x$, so $D_J f(x)=D_J f_n(x)\to0$. $\square$
+
+**Theorem (a common exceptional set for all primitives).** For a locally Bochner integrable $f:\mathbb R\to E$ there exists a Borel null set $N$ such that for every $x\in\mathbb R\setminus N$ and **every** $c\in\mathbb R$,
+$$
+ \frac{d}{dx}\int_c^x f(t),dt=f(x).
+$$
+If only interval integrability on $a..b$ is assumed, put $L=\min(a,b)$ and $R=\max(a,b)$. There is a Borel null set containing $\{L,R\}$ such that for every $x\in[L,R]$ outside that set and every $c\in[L,R]$ the same ordinary, two-sided derivative holds. Interval integrability here means Bochner integrability on $(L,R]$.
+
+*Proof.* Take $N$ from Lemma 2. Fix $x\notin N$ and then any $c$. All the intervals below are integrable by compact restriction. For $h\ne0$, oriented additivity gives
+$$
+ \frac{F_c(x+h)-F_c(x)}{h}
+ =\frac1h\int_x^{x+h}f(t)\,dt
+ =\begin{cases}
+ A_{[x,x+h]}f,&h>0,\\
+ A_{[x+h,x]}f,&h<0.
+ \end{cases}
+$$
+In the second case the sign of the oriented integral cancels the sign of $h$. For either sign the error from $f(x)$ is at most $D_J f(x)$ on an interval of length $|h|$. It tends to zero by the choice of $x$. The bound after cancellation is independent of $c$, so the same $N$ works for all real base points.
+
+For the interval assertion let $g=\mathbf 1_{(L,R]}f$, which is globally integrable. Use its global null set and adjoin $L$ and $R$. If $L=R$ there is no point left to check. Otherwise $L<x<R$ and $g(x)=f(x)$. For every $c\in[L,R]$ and $y\in(L,R)$ the half-open integration interval between $c$ and $y$ lies in $(L,R]$, so both oriented integrals agree. The original and extended primitives agree on an open neighborhood of $x$, even for a base point at an endpoint. This gives the ordinary derivative of the original primitive there, with no integrability hypothesis beyond the given interval. $\square$
+
+**Remarks on representatives and strictness. [Expository]** Let $f=0$ and $g=\mathbf 1_{\mathbb Q}$. Every oriented integral and difference quotient is zero for both functions and all base points. The quotient limit equals $g(x)$ precisely when $x$ is irrational. Indeed $D_J g(x)=1$ at rational $x$ and is zero at irrational $x$ for every positive-length $J$. Both functions have essential limit zero everywhere. A null change preserves the primitive and thus its derivatives wherever they exist. Equality of that derivative with the specified integrand is an a.e. assertion.
+
+A Lebesgue point controls intervals containing the point. Strict differentiation would control quotients also over intervals with both endpoints nearby that miss the point. In the preceding [strict FTC section](#strict-differentiation-with-two-moving-endpoints), the thin-spike example has nonnegative anchored averages tending to zero at $0$, yet every secant across a whole spike has slope one. The [Vitali–Carathéodory proof](02-functional-equations-and-primitive-characters.md#2325-the-vitalicarathéodory-majorant-lower-semicontinuous-upper-bounds-for-integrable-functions-and-what-the-one-sided-fundamental-theorem-takes-from-them) instead uses a semicontinuous majorant to advance an inequality about a derivative at each point.
+
+**Reading the pinned implementation. [Lean, read]** Mathlib's general route first differentiates measures along a Vitali family. For a nonnegative integrable density, the measure with that density identifies the numerator and its Radon–Nikodym derivative identifies the limit. The next body tests scalar distances to a countable dense set in the range of a strongly measurable representative, with constants cut off on finite-measure open sets. This gives the normalized integral of the norm difference. The a.e. representative is transferred back, and a countable integrable open cover localizes the conclusion. The measure-ratio assembly separates a singular part, whose ratio vanishes a.e., from the absolutely continuous part. The latter uses a measurable version of the ratio limit and identifies its density. The two average wrappers convert to real averages and squeeze the norm of the Bochner-average error. Lemmas 1 and 2 prove the needed norm-average convergence directly on the line. The deeper general measure-ratio and covering supplies retain their scope in the source map.
+
+In one dimension a positive-length closed interval with endpoint $x$ is a ball whose center is exactly one radius from $x$. This accounts for the parameter $1$ of the library Vitali family. The two one-sided interval lemmas combine membership in the family at $x$ with eventual containment in every closed ball about $x$. In `LebesgueDifferentiationThm.lean:38–61` the a.e. average limit is fixed at $x$ before introducing $c$. The slope lemma splits the goal into two one-sided limits. Lines 66–84 use zero extension, remove two singletons and transfer the derivative by agreement on the open interval. [Declaration and consumer map](../sources/SOURCES.md#ch03-ae-integral-derivative-sources)
+
+The two interval declarations are classical Mathlib comparisons. A2 does consume the separate general closed-ball norm-average wrapper in its proof of mollifier convergence, at `MollLeClosedBall.lean:25–57`. `RegBall.lean:20` uses the limit to identify a regular representative a.e. on the ball. The published disk-logarithm argument uses its own fixed-endpoint FTC supply. Compiled reachability from `Main` remains open for this reading.
+
+**Printed comparison. [Paper]** John K. Hunter's *Measure Theory*, UC Davis Chapter 6 course PDF (July 2011 listing), Lemma 6.1 on pp. 64–65 and Theorems 6.9–6.10 on pp. 67–70 give the scalar centered-ball argument by finite disjoint selection and a weak bound. The proof above uses intervals admitting the evaluation point on the boundary, constructs continuous Banach-valued approximants from simple functions and records the common exceptional set for all base points. [Hunter, Chapter 6](https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes_ch6.pdf)
 
 #### A normalized holomorphic logarithm on a zero-free disk
 

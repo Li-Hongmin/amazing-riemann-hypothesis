@@ -2081,6 +2081,12 @@ the exact uses of the representative in the Sylow and closed-subgroup arguments.
 
 **Our exposition.** Hongmin Li with AI assistance explains signed interval mass, simultaneous endpoint movement and the strict-to-ordinary derivative passage. The chapter adds the function-space and null-modification calculations and a thin-interval example that is ordinarily differentiable at the base point and fails strict differentiability there. [Chapter 3 subsection](chapters/03-landau-window-criterion.md#strict-differentiation-with-two-moving-endpoints)
 
+### Chapter 3 almost-everywhere interval differentiation
+
+**Community formalization.** Yizheng Zhu supplies the Mathlib interval derivatives, Sébastien Gouëzel the one-dimensional interval and general Vitali-family results, and Oliver Nash the uniformly locally doubling wrappers. The Alpöge–Claude archive uses the general closed-ball wrapper for mollification. [Source and call map](sources/SOURCES.md#ch03-ae-integral-derivative-sources)
+
+**Our exposition.** Hongmin Li with AI assistance gives the real Banach-valued proof by interval selection and $L^1$ approximation, the common exceptional set with every base point, the zero-extension argument, and the explicit difference-quotient and representative examples. Hunter supplies the scalar printed comparison. [Chapter 3](./chapters/03-landau-window-criterion.md#almost-everywhere-differentiation-of-an-interval-integral)
+
 ### Chapter 3 local integrability, endpoint FTC and disk logarithms
 
 Hongmin Li with AI assistance presents the common measurable witness, the endpoint and null-representative examples, the wedge calculation and uniqueness on the disk. The chapter follows Alpöge and Claude's three archive applications in the winding and local logarithmic derivative arguments. [Chapter 3](chapters/03-landau-window-criterion.md#from-a-finite-filter-to-an-integrable-endpoint-neighborhood) · [Archive calls and classical references](sources/SOURCES.md#chapter-3-local-integrability-at-a-filter)
