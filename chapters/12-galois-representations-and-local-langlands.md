@@ -59,6 +59,8 @@ organized.
 
 ---
 
+For the commutative-algebra supply within §12.4.4, see [exactness of module localization](#why-localization-preserves-short-exact-sequences).
+
 ## 12.1 Motivation
 
 ### 12.1.1 Where Part II actually used Galois representations and local Langlands
@@ -4682,6 +4684,91 @@ Let $A$ be a commutative ring, with $R$ and $B$ commutative $A$-algebras and wit
 For the specified ordered pair in the residue field $\kappa(P)$, the existing construction uses exactly this extension as $\varphi$ and takes $Q=\ker\varphi$. The wrapper passes the same factors and residue map to the quasi-finite fiber argument, whose idempotent feeds the A2 lifting consumer. In lying over, the existing localization square lifts the algebra map between the two quotient rings, with the image of the prime complement as target denominators. In Chapter 18, the ring map from the localization at a maximal ideal $M$ to the one at a prime $I\subseteq M$ is the lift along $R\setminus M\subseteq R\setminus I$. Both arrows have the fraction values just proved. [Coprime construction and its calls](../sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring) · [Lying-over localization square](#how-an-integral-map-lifts-a-prescribed-prime) · [Chapter 18 consumer](18-auditing-the-published-layer-case-studies.md#18339-when-every-tuple-of-local-elements-comes-from-the-ring)
 
 **Remarks on sources and scope.** The Stacks Project gives the fraction relation and ring operations in *Commutative Algebra*, §9, printed pp. 14–15, the universal property in Proposition 9.3 and the zero-ring criterion in Lemma 9.4, both on p. 15 of version <code>ed88ff78</code>, compiled 14 July 2026. The representative identities, model comparison, hand calculations and hypothesis tests above are the book's exposition. The pinned production has author-level local R3 [Lean, read]. Independent review of this section, kernel replay and compiled <code>Main</code> reachability remain [Open]. [Stacks §9](https://stacks.math.columbia.edu/tag/00CM) · [Declaration map](../sources/SOURCES.md#chapter-12-localization-fractions-and-the-extension-map)
+
+#### Why localization preserves short exact sequences
+
+**Motivation.** A middle fraction can belong to the localized kernel even when its numerator lies outside the original kernel. The fraction test supplies a multiplier in the denominator set. Apply that multiplier to the numerator before choosing an original preimage, and put the same multiplier in the denominator of the preimage. [Ring fractions and the extension map](#how-localization-fractions-determine-the-extension-map)
+
+##### Two short exact sequences by hand
+
+**Integers at the powers of two.** Put $S=\{2^k:k\geq0\}$ and $A=\mathbb Z[1/2]$. The original sequence is
+$$
+0\longrightarrow\mathbb Z\xrightarrow{\times 6}\mathbb Z
+ \xrightarrow{\bmod 6}\mathbb Z/6\mathbb Z\longrightarrow0.
+$$
+Multiplication by $6$ has zero kernel and image $6\mathbb Z$. Reduction is onto with kernel $6\mathbb Z$. Localizing either copy of $\mathbb Z$ gives $A$, since powers of $2$ act injectively on $\mathbb Z$ and the fraction relation gives ordinary equality of dyadic rationals.
+
+The map $\bar n/2^k\mapsto n\,2^{-k}\bmod 3$ identifies $S^{-1}(\mathbb Z/6\mathbb Z)$ with $\mathbb Z/3\mathbb Z$. Reduction modulo $3$ sends powers of $2$ to units, so the fraction equality descends. The map respects addition and scalar multiplication by the fraction laws, and every residue is represented with denominator $1$. A numerator mapping to zero is a multiple of $3$, so multiplication by $2$ kills its class modulo $6$. This proves injectivity of the map on fractions. The natural map from $\mathbb Z/6\mathbb Z$ has kernel $\{0,3\}$.
+
+The localized sequence is
+$$
+0\longrightarrow A\xrightarrow{\times 6} A
+ \xrightarrow{n/2^k\mapsto n\,2^{-k}\bmod 3}\mathbb Z/3\mathbb Z\longrightarrow0.
+$$
+Multiplication by $6$ is injective and $6A=3A$ because $2$ is a unit. The displayed residue map is onto and its kernel is $3A$. For the kernel fraction $3/1$, the original residue $\bar3$ modulo $6$ is nonzero and is killed by $u=2$. The original preimage of $2\cdot3=6$ is $1$, and the localized preimage of $3/1$ is $1/2$.
+
+**A zero-divisor denominator and a surviving kernel.** Let $R=\mathbb Z/12\mathbb Z$, $S=\{1,3,9\}$, the powers of $\bar3$. Use $I=6R=\{\bar0,\bar6\}$ with inclusion $g$, and use reduction $h$ to form
+$$
+0\longrightarrow I\xrightarrow{g}R\xrightarrow{h}\mathbb Z/6\mathbb Z
+ \longrightarrow0.
+$$
+The inclusion has zero kernel and image $I$, and reduction is onto with kernel $I$. Here $3\cdot4=0$ in $R$. Reduction modulo $4$ sends $3$ to the unit $-1$. The resulting fraction map is $\bar a/3^k\mapsto a(-1)^k\bmod4$, well defined by the fraction relation and onto by denominator $1$. It respects addition and multiplication by the fraction laws. If $a\equiv0\bmod4$, then $3\bar a=0$ in $R$, which proves injectivity on fractions. Thus $S^{-1}R=A=\mathbb Z/4\mathbb Z$, and the natural map $R\to A$ has nonzero kernel $4R=\{\bar0,\bar4,\bar8\}$. In particular $4/1=0/1$ has witness $3$, whereas the cross-products with multiplier $1$ are distinct.
+
+On $I$, multiplication by $3$ acts as the identity. The map $i/3^k\mapsto i$ is well defined by the equality test, with inverse $i\mapsto i/1$. Sending $\bar6$ to $\bar2$ modulo $4$ identifies this localized module with the ideal $2A$ by the localized inclusion, since $6(-1)^k\equiv 2\bmod4$. For the right term, the map $\bar a/3^k\mapsto a\bmod2$ respects fractions, addition and scalar multiplication, since every denominator has residue $1$ modulo $2$. It is onto, and an even numerator modulo $6$ is killed by multiplication by $3$. Its map on fractions is injective, and the original right term has natural-map kernel $\{\bar0,\bar2,\bar4\}$.
+
+Under these identifications the localized arrows are
+$$
+0\longrightarrow 2A\xrightarrow{\mathrm{inclusion}} A
+ \xrightarrow{\bmod 2}\mathbb Z/2\mathbb Z\longrightarrow0 .
+$$
+The first arrow has zero kernel and image $\{0,2\}$, and the second arrow has that kernel and image all of $\mathbb Z/2\mathbb Z$. For the middle fraction $\bar2/1$, $h(\bar2)$ is nonzero modulo $6$ and is killed by $3$. The original preimage of $3\bar2=\bar6$ is $\bar6\in I$. Its fraction $\bar6/3$ maps to $\bar2/1$ and represents the surviving element $2\in2A$.
+
+##### Definitions and fraction lemmas
+
+Let $R$ be a commutative ring with identity, let $S\subseteq R$ be a multiplicative submonoid, and let $M$ be any $R$-module. Write $M_S=S^{-1}M$, $A=S^{-1}R$, and $\iota_M(m)=m/1$. We use the module fraction relation and operations of the fixed library. Juxtaposition of a scalar and a module element denotes scalar action.
+$$
+\frac{m}{s}=\frac{n}{t}\quad\Longleftrightarrow\quad
+ \exists u\in S,\;u(tm)=u(sn),\qquad
+\frac{m}{s}+\frac{n}{t}=\frac{tm+sn}{st},\qquad
+\frac{a}{v}\cdot\frac{m}{s}=\frac{am}{vs}.
+$$
+The equality comes from the commutative form of the Ore quotient relation. One can also construct the module directly from these formulas. The relation on pairs is reflexive with witness $1$ and symmetric with the same witness. If $u(tm)=u(sn)$ and $v(wn)=v(tp)$, the product $uvt$ witnesses $(m,s)\sim(p,w)$ by multiplying the first equality by $vw$ and the second by $us$. Equivalent fractions become equal pairs after rewriting them with a common denominator. In fact, the two pairs with numerators $utm$ and $usn$ both have denominator $ust$. Rescaling either summand by a common factor rescales the numerator and denominator of their proposed sum by that factor. For the scalar action, rescaling either input by a common factor gives the same rescaling of the output. The ring fraction test gives an equal pair at a common denominator for any two representatives of the same scalar, so both formulas descend. At a common denominator, the sum is given by adding the numerators, and the additive inverse of $m/s$ is $(-m)/s$. The addition axioms follow by putting all summands over the product of their denominators. Scalar associativity on $a/v,b/w,m/s$ has common value $(ab)m/(vws)$. The two distributive laws reduce, after using a common denominator, to $(a+b)m=am+bm$ and $a(m+n)=am+an$ in $M$. The scalar identity and zero laws follow by using $1/1$ and $0/1$.
+
+Testing against $0/1$ gives $m/s=0$ if and only if $um=0$ for some $u\in S$. With witness $1$ the relation also gives $(um)/(us)=m/s$ for every $u\in S$. Thus the kernel of $\iota_M$ is precisely the set of elements annihilated by some element of $S$. [Module fraction laws](../sources/SOURCES.md#chapter-12-exactness-of-module-localization)
+
+For an $R$-linear map $f:M\to N$, put $f_S(m/s)=f(m)/s$. Applying $f$ to the equality of cross-products gives the same witness for the images, so the formula is well defined. The addition formula gives additivity, and $f(am)=af(m)$ gives $A$-linearity on each scalar fraction $a/v$. The formula respects identities and compositions by evaluation on fractions. Lean first uses `IsLocalizedModule.map` over $R$. The wrapper `LocalizedModule.map` gives the same function over $A$. In general, let $F:X\to Y$ be $R$-linear between $A$-modules with compatible $R$-actions. For $q=a/v\in A$ we have $vF(qx)=F(vqx)=F(ax)=aF(x)$. Multiplication by the image of $v$ in $Y$ is invertible, so $F(qx)=qF(x)$. This also upgrades an $R$-linear isomorphism and its inverse over $A$. Kernels and images have the same underlying sets under this change of scalars. [Fixed scalar transport and map formulas](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/Module.lean#L206-L324)
+
+##### Theorem and proof
+
+**Theorem [Lean, read].** For $R,S$ as above and any $R$-linear maps $L\xrightarrow{g}M\xrightarrow{h}N$, if $\operatorname{im}g=\ker h$ then $\operatorname{im}g_S=\ker h_S$ over $A$. Localization also preserves injectivity and surjectivity. In particular, every short exact sequence
+$$
+0\longrightarrow L\xrightarrow{g}M\xrightarrow{h}N\longrightarrow0
+$$
+gives a short exact sequence $0\to L_S\xrightarrow{g_S}M_S\xrightarrow{h_S}N_S\to0$. The conclusions hold for any models specified by `IsLocalizedModule`.
+
+**Middle exactness.** For $\ell/t\in L_S$ we have $h_Sg_S(\ell/t)=h(g(\ell))/t=0$, using the original image inclusion. Conversely, take $m/s$ in the localized kernel. The hypothesis $h(m)/s=0$ yields an actual $u\in S$ with $u h(m)=0$ in $N$. By linearity $h(um)=0$, so original exactness gives $\ell\in L$ with $g(\ell)=um$. The product $us$ belongs to $S$, and
+$$
+g_S\left(\frac{\ell}{us}\right)=\frac{g(\ell)}{us}=\frac{um}{us}=\frac{m}{s}.
+$$
+For the last equality the cross-products are $s(um)=(us)m$, with comparison witness $1$. The choice of $u$ is local to this numerator. [Concrete production proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/LocalizedModule/Exact.lean#L27-L53)
+
+**Endpoints.** If $g$ is injective and $g_S(\ell/s)=g_S(\ell'/t)$, choose $u\in S$ with $utg(\ell)=usg(\ell')$. These are the images of $ut\ell$ and $us\ell'$. Injectivity of $g$ gives their equality, and the same witness proves $\ell/s=\ell'/t$. If $h$ is surjective, for any $n/t\in N_S$ choose $m$ with $h(m)=n$. Then $m/t$ maps to $n/t$. The localization of the zero module is zero because all its fractions have zero numerator. [Endpoint production proofs](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/LocalizedModule/Basic.lean#L1257-L1274)
+
+**Arbitrary models.** For an $R$-linear map $j:M\to X$, `IsLocalizedModule S j` asks that every $s\in S$ act by an invertible $R$-linear endomorphism $D_s$ on $X$, that every $x\in X$ have a presentation $D_s x=j(m)$, and that equality $j(m)=j(n)$ imply $um=un$ for some $u\in S$. The last implication is reversible by applying $j$ and canceling $D_u$ in $X$. Define $E_M(m/s)=D_s^{-1}j(m)$. For two fractions, equality of the proposed images is equivalent, after applying $D_sD_t$, to $j(tm)=j(sn)$. The third axiom and its converse identify this with equality of fractions. Hence $E_M$ is well defined and injective. The presentation axiom gives its inverse $x\mapsto m/s$ for any presentation $D_s x=j(m)$. Multiplying the addition formula for $E_M$ by $D_sD_t$ reduces it to $j(tm+sn)=D_tj(m)+D_sj(n)$. For a scalar $a\in R$, multiplication by $D_s$ reduces compatibility with $a$ to $j(am)=aj(m)$. Thus $E_M$ is $R$-linear. It extends $j$ on denominator $1$. This extension is unique because an $R$-linear comparison extending $j$ must satisfy $D_s E_M(m/s)=j(m)$. In the canonical model multiplication by $s$ has inverse $m/t\mapsto m/(st)$ by common-factor cancellation, and the other two axioms follow from representatives and fraction equality. [Model comparison](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/LocalizedModule/Basic.lean#L806-L918)
+
+For models $j_M:M\to X_M$ and $j_N:N\to X_N$, the induced map sends $D_s^{-1}j_M(m)$ to $D_s^{-1}j_N(f(m))$, with each $D_s$ acting on its own module. It equals $E_N f_S E_M^{-1}$. These formulas give the two commutative squares for $g,h$. A model element $E_M(x)$ lies in the kernel precisely when $h_S(x)=0$, by injectivity of $E_N$. It lies in the image precisely when $x\in\operatorname{im}g_S$, by surjectivity of $E_L$ and injectivity of $E_M$. Conjugation by bijections also preserves both endpoint properties. Transport the $A$-action through each $E_M$. Any compatible $A$-action has $a/v$ act by $D_v^{-1}$ followed by scalar $a$, so it agrees with that transported action. The comparisons and model arrows are then $A$-linear. [Commuting square and model exactness](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/LocalizedModule/Exact.lean#L55-L59)
+
+##### Remarks on hypotheses and source use
+
+**Exactness and detection.** The map $M\to M_S$ is injective exactly when every element of $S$ acts injectively on $M$. Both examples exhibit a noninjective natural map, including a module over the domain $\mathbb Z$ with denominators regular in the ring. A single localization can also erase a failure of middle exactness. With $R=\mathbb Z$ and $S$ the powers of $2$, the complex $0\to\mathbb Z\xrightarrow{\times2}\mathbb Z\xrightarrow{0}0\to0$ fails exactness at the second $\mathbb Z$, where the image is $2\mathbb Z$ and the kernel is $\mathbb Z$. Its localization is short exact because multiplication by $2$ becomes an isomorphism and the map to $0$ is onto.
+
+**Range of the proof.** Every commutative ring and multiplicative submonoid is allowed, with arbitrary modules. The proof uses an equality after applying a multiplier and requires no regularity of the denominators, finite generation or Noetherianity. If $0\in S$, zero is an available multiplier for every numerator and all localized modules are zero. The fixed Lean bodies also work over `CommSemiring` with `AddCommMonoid` and `Module` instances. There `Function.Exact` means pointwise equality of the zero fiber and the image. The equality-of-cross-products formulation works in that generality.
+
+**Actual uses in A2.** In `length_loc_add`, an injection, a surjection and an exact pair are localized at a prime complement and all three facts enter `Module.length_eq_add_of_exact`. Its caller `length_loc_step` uses multiplication on a quotient and the ensuing quotient map. `LengthCutGlobal.length_localized_add` calls the arbitrary-model theorem with canonical maps and explicitly makes the arrows linear over the local ring for the length lemma. The away-fraction interface `awayMap_exact` also calls the arbitrary-model theorem. [A2 declaration map](../sources/SOURCES.md#chapter-12-exactness-of-module-localization)
+
+**Ring-localization comparisons.** Lying over uses ring fraction comparison and a commuting ring square. The coprime factorization uses the extension through the inverted Jacobian. The discrete-spectrum proof uses local-to-local ring lifts and the naturality of localization at a prime. These are comparison branches for the module calculation. The direct module-exactness calls above occur in the length and away-fraction arguments. [Lying over](#how-an-integral-map-lifts-a-prescribed-prime) · [Coprime factorization](#the-universal-coprime-factorization-ring-and-its-residue-points) · [Chapter 18 discrete spectrum](18-auditing-the-published-layer-case-studies.md#18339-when-every-tuple-of-local-elements-comes-from-the-ring)
+
+**Classical source and review status.** The Stacks Project, *Commutative Algebra*, version `ed88ff78` (14 July 2026), printed pp. 16–18, gives the module fractions and their universal property in Definition 9.6 and Lemma 9.7, then the exactness proof in Proposition 9.12 (p. 18). The English proof and hand calculations accompany the author-level local R3 [Lean, read] source reading. Independent review of this subsection, Lean kernel replay and compiled `Main` reachability are [Open]. [Stacks §9](https://stacks.math.columbia.edu/tag/00CM) · [Proposition 9.12](https://stacks.math.columbia.edu/tag/00CS) · [Pinned declaration map](../sources/SOURCES.md#chapter-12-exactness-of-module-localization)
 
 #### The universal coprime factorization ring and its residue points
 

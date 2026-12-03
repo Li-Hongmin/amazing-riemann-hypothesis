@@ -108,6 +108,7 @@
 <!-- Chapter 12, §12.4.4 includes Lifting idempotents in finite algebras (#lifting-idempotents-in-finite-algebras). -->
 <!-- Chapter 12, §12.4.4 includes why the universal monic factorization ring is finite (#why-the-universal-monic-factorization-ring-is-finite). -->
 <!-- Chapter 12, §12.4.4 includes How localization fractions determine the extension map (#how-localization-fractions-determine-the-extension-map). -->
+<!-- Chapter 12, §12.4.4 includes Why localization preserves short exact sequences (#why-localization-preserves-short-exact-sequences). -->
 <!-- Chapter 12, §12.4.4 includes the universal coprime factorization ring and its residue points (#the-universal-coprime-factorization-ring-and-its-residue-points). -->
 <!-- Chapter 12, §12.4.1 includes the three-input assembly of RecTExists with GL(1)/GL(2) examples and deletion tests (#1241-multisegment-assembly-of-partial-local-langlands-srcdevelopmentautomorphicarithmeticfoundationslocallanglandslocalcentralunitsrectexistslean). -->
 <!-- Chapter 12, §12.4.4 includes Why finite projective charts are integral closures (#why-finite-projective-charts-are-integral-closures). -->

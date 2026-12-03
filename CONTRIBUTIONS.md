@@ -3011,6 +3011,11 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston and Anne Baanen** are credited on the pinned Mathlib ring-localization files. The Stacks Project supplies the classical localization construction and universal property. Andrew Yang's factorization construction and the Alpöge–Claude A2 application retain their original credits. [Fixed declarations and print references](sources/SOURCES.md#chapter-12-localization-fractions-and-the-extension-map)
 - **Hongmin Li with OpenAI Codex** give the representative proof, comparison with any localization model, two complete zero-divisor calculations, and the evaluation of the original coprime extension on the inverse resultant. The source reading is author-level. [Textbook subsection](chapters/12-galois-representations-and-local-langlands.md#how-localization-fractions-determine-the-extension-map)
 
+### Chapter 12 §12.4.4, exactness of module localization
+
+- **Andrew Yang and Jujian Zhang** supply the fixed Mathlib module fraction and exactness bodies. **Junyan Xu and Anne Baanen** are credited on the scalar-transport file. The Stacks Project supplies the classical proof in print. **Levent Alpöge with Claude** supply the A2 calls traced here. [Declarations and print references](sources/SOURCES.md#chapter-12-exactness-of-module-localization)
+- **Hongmin Li with OpenAI Codex** supply the English proof, the model comparison, the two hand calculations, the counterexample to reflection of exactness and the original consumer trace. The reading level is author-level local R3. [Subsection](chapters/12-galois-representations-and-local-langlands.md#why-localization-preserves-short-exact-sequences)
+
 ### Chapter 12 §12.4.4, universal coprime factorization and residue points
 
 - **Levent Alpöge with Claude.** A2 uses the residue-preserving étale isolation and specializes its projector to the Henselian base. [Source register](sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)
