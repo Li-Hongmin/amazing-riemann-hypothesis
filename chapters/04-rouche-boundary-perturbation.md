@@ -97,6 +97,8 @@ are jointly continuous. The winding lemma gives $W(u_0)=W(u_1)$. Every $f_t$ is 
 
 ## Notes on the hypotheses
 
+For the centred family obtained by varying the value of one holomorphic map, the [local ramification companion](HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_TEXTBOOK_EN.md) describes a neighborhood pair where every nearby noncentral fibre has exactly as many distinct points as the central zero has multiplicity.
+
 **A boundary zero interrupts the count. [Expository]** On the unit disk take $h_r(z)=z-r$ for $r\in[1/2,3/2]$. Its only zero is the simple zero $r$. The counts are one for $r<1$ and zero for $r\ge1$ in the open disk. At $r=1$ the contour passes through the zero at $z=1$. The boundary loop hits the origin, and the logarithmic derivative $1/(z-1)$ has a pole on the contour. Both endpoint functions have nonzero boundary values, yet the path joining them loses the winding invariant at $r=1$. A comparison with a boundary zero of $f$ cannot satisfy the strict inequality at that point because its right side is zero.
 
 **The weak inequality may fail at the endpoint. [Expository]** Take $f(z)=z$ and $g(z)=z-1$ on the unit disk. Then $|g-f|=|f|=1$ on $C$. The straight-line family $f_t(z)=z-t$ has one simple interior zero for $0\le t<1$. At $t=1$ the zero lies on $C$, and the open-disk count drops from one to zero. More generally, under the weak inequality, separate nonvanishing of both endpoints on $C$ is sufficient. For $t<1$ we have $|f_t(z)|\ge (1-t)|f(z)|>0$, and for $t=1$ we use $g(z)\ne0$. Compactness then gives uniform clearance on the full cylinder and the same proof applies.

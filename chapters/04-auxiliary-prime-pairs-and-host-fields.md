@@ -24,6 +24,8 @@ The companion section [Inverse trigonometric derivatives and square-root endpoin
 
 The [Rouché companion](04-rouche-boundary-perturbation.md) follows the same local logarithm through a circuit and proves that boundary clearance preserves the multiplicity-weighted zero count of a disk.
 
+The [local ramification companion](HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_TEXTBOOK_EN.md) uses the isolated-zero factorization and a holomorphic inverse coordinate to identify the order of a centred equation with the number of sheets over a punctured target disk.
+
 [Section 4.4.5.1](#4451-why-coprime-twists-stay-primitive) proves the exact conductor formula for the coprime twists used in both sieve stages.
 
 [§4.8.7.7](#p13-twisted-von-mangoldt) proves the twisted von Mangoldt series identity used in the Perron numerator.
@@ -1949,6 +1951,8 @@ For integer $X\ge3$, the left side is at least $\int_3^{X+1}(\log x)/x\,dx$, sin
 **Classical context.** Montgomery and Vaughan give differentiation of convergent Dirichlet series in §1.2, equation (1.8), and the untwisted logarithmic derivative and divisor identity in §1.3, Corollary 1.11 and equation (1.22). The Dirichlet series and Euler product of an arbitrary Dirichlet character are in DLMF §25.15(i), equations (25.15.1)–(25.15.2), on $\Re s>1$. The proof here specializes the existing convolution and differentiation theorems to the coefficients of the fixed library and the A2 Perron call. [Montgomery and Vaughan, pp. 13, 23–24](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf) · [DLMF §25.15(i)](https://dlmf.nist.gov/25.15#i)
 
 ### 4.8.8 Local zeros and the logarithmic derivative in TailBox
+
+The [local ramification companion](HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_TEXTBOOK_EN.md) explains how the same notion of zero order becomes a covering degree for one holomorphic germ.
 
 For a disk count from the same local zero orders, see the [disk argument principle](04-rouche-boundary-perturbation.md#the-argument-principle-on-a-disk).
 
