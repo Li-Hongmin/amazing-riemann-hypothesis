@@ -4686,6 +4686,8 @@ For scalars, the archive's `DvdPow` at $m$ means membership in $\varpi^m\mathcal
 
 *Proof.* The production `IntWittBase.witt_mod_base` first uses the named residue pairing input `hermitian_integral_vectors_pairing`. It supplies one integral matrix $f_0$ with $f_0^\dagger J f_0-J$ divisible by $\varpi$ and $f_0z_i-z'_i$ divisible by $\varpi$ for all $i$. The named Newton step `unitaryGroup_newton_lift_step` produces integral matrices $f_{k+1}$ from $f_k$. The difference $f_{k+1}-f_k$ is divisible by $\varpi^{k+1}$, and the defect $f_{k+1}^\dagger Jf_{k+1}-J$ is divisible by $\varpi^{k+2}$. Thus the sequence has these properties by induction starting at $k=0$.
 
+[§7.4.3.37.1 proves the Newton step](07-unitary-newton-gram-defect.md#unitary-newton-gram-defect) and traces its three conclusions into this recursion.
+
 Use completeness entry by entry, via the named `exists_limit_dvdUniformizerPow_cauchy` input, to take $h_1$ with $h_1-f_k$ divisible by $\varpi^{k+1}$ for all $k$. It is integral by comparison with $f_0$. The exact defect identity is
 $$
 h_1^\dagger Jh_1-J

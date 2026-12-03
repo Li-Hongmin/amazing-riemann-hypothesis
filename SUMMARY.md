@@ -73,6 +73,7 @@
 <!-- Chapter 7 includes §7.4.3.32 (#74332-why-the-integral-matrix-units-are-compact), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.36 (#equal-height-gram-class-integral-unitary), linked from the vacuum-orbit section. -->
 - [7. Chains of theta lifts](chapters/07-chains-of-theta-lifts.md)
+  - [7.4.3.37.1. Quadratic cancellation of the Gram defect](chapters/07-unitary-newton-gram-defect.md)
   - [Normalized induction and Jacquet modules](chapters/07-normalized-induction-reading-guide.md)
   - [Finite character projection and the original Gram class](chapters/07-finite-character-projector.md)
   - [The self-dual lattice attached to an integral Gram matrix](chapters/07-integral-gram-self-dual-lattice.md)

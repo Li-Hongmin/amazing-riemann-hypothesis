@@ -1145,6 +1145,8 @@ Chapter 13 [§13.4.29](../chapters/13-primary-torsion-internal-direct-sum.md) re
 
 **Chapter 7, §7.4.3.37.** Start modulo the uniformizer and improve the columns whose prescribed depths exceed the current layer. The common correction preserves already attained congruences. Two examples with mixed Gram entries trace every layer before the return to the equal-height comparison. [Subsection](../chapters/07-chains-of-theta-lifts.md#weighted-integral-witt)
 
+**Chapter 7, §7.4.3.37.1.** Use the same Hermitian form and integral defect quotient to obtain the right Newton correction, then pass its three conclusions to the original modulo-uniformizer recursion. [Subsection](../chapters/07-unitary-newton-gram-defect.md#unitary-newton-gram-defect)
+
 **Chapter 7, §7.4.3.38.** Prove the finite character identity, the fixedness of the shifted representative sums, and the filtered Gram sum containing the original parameter. Two complete finite calculations illustrate the inverse weight and cancellation across labels. [Independent subsection](../chapters/07-finite-character-projector.md#gram-class-finite-character-projector)
 
 **Chapter 7, §7.4.3.39.** Construct the preimage-plus-adjoint lattice from the original integral Gram. Prove both dual inclusions and recover the four outputs on one basis. Two explicit calculations test a hyperbolic negative order and a rectangular map with nontrivial conjugation. [Independent subsection](../chapters/07-integral-gram-self-dual-lattice.md#integral-gram-self-dual-lattice)

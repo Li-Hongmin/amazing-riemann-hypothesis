@@ -3878,3 +3878,7 @@ Hongmin Li with OpenAI Codex supplied the textbook derivation of finite monic ex
 - **Chris Hughes, Junyan Xu, Yury Kudryashov and the Mathlib community** supply the fixed root and algebraic-closure declarations and their analytic and algebraic dependencies. **Levent Alpöge with Claude** supply the A2 host-embedding wrapper and its Gram consumer. [Pinned declarations](sources/SOURCES.md#complex-polynomial-roots-source)
 - **Jean-Robert Argand** gives the classical local modulus-decrease proof. **Jiří Lebl** and **J. S. Milne** give published accounts of the Liouville route. [Printed references](sources/SOURCES.md#complex-polynomial-roots-source)
 - **Hongmin Li with Codex** give the English reconstruction, explicit disk and remainder bounds, two hand calculations, real-target obstruction and original consumer trace. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#complex-polynomial-roots)
+
+### Chapter 7 §7.4.3.37.1 — Quadratic cancellation of the Gram defect
+
+Hongmin Li with OpenAI Codex wrote the English derivation of the right correction, the rank-one and rank-two calculations, the two premise boundaries and the correspondence with the original recursion. The matrix correction and its A2 proof are credited to Levent Alpöge with Claude in the source record. [Textbook](chapters/07-unitary-newton-gram-defect.md#unitary-newton-gram-defect) · [Source record](sources/SOURCES.md#ch07-unitary-newton-gram-defect-sources)
