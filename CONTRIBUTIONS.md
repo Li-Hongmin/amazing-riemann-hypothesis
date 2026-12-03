@@ -3656,3 +3656,11 @@ Levent Alpöge with Claude supplied the A2 comparison, its lattice lemmas, and t
 
 - **Archive and published mathematics.** Levent Alpöge with Claude supplies the A2 flip, cyclic bilinear form and list productions, with Mathlib supplying the PID structure theorem. J. A. Green gives the classical symmetry via dual modules. Taussky and Zassenhaus give the symmetric transpose conjugator. [Fixed sources and printed pages](sources/SOURCES.md#chapter-13-harishchandra-commutativity-by-the-flip)
 - **This book.** Hongmin Li with Codex explains the construction and the two inverse reindexings, follows the actual list consumer, and supplies the two worked calculations and their boundary checks. The reading is author-level local R3. The section's independent mathematical reviews, kernel replay and Main reachability remain [Open]. [§13.4.28](chapters/13-harish-chandra-product-commutativity.md)
+
+
+### Chapter 18 §18.3.43 Local rings on a localized spectrum
+
+- **Mathlib contributors.** The pinned localization tower, affine structure sheaf, maps on stalks and open immersion criterion. [Fixed declarations](sources/SOURCES.md#ch18-localization-stalk-sources)
+- **Levent Alpöge with Claude.** A2's use of the original DVR fraction-field localization and of the pullback principal open in restricting global functions. [A2 consumers](sources/SOURCES.md#ch18-localization-stalk-sources)
+- **The Stacks Project contributors.** The printed fraction, sheaf and scheme comparisons cited for this section. [Literature](sources/SOURCES.md#ch18-localization-stalk-sources)
+- **Hongmin Li with OpenAI Codex assistance.** The explicit inverse on representatives, the germ calculation with an annihilating witness, the proof using the restricted sheaf, and the modular and dual-number hand calculations. [Proof and examples](chapters/18-localization-stalk-isomorphism.md#ch18-localization-stalk-isomorphism)

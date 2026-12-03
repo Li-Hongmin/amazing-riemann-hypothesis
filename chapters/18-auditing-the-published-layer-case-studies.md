@@ -269,6 +269,7 @@ and passes to the required inclusion of ranges. This gives the $K$-algebra embed
 [§18.3.40](#18340-why-the-prime-spectrum-is-quasi-compact) proves quasi-compactness from the compact unit ideal and traces the finite witness used in gluing.
 [§18.3.41](#18341-generic-points-and-irreducible-components-of-a-prime-spectrum) identifies the unique generic point of each irreducible closed subset and the minimal primes that index its components.
 [§18.3.42](#18342-why-localization-gives-the-spectrum-of-a-principal-open) identifies localized spectra with the original subspaces, including the principal opens and their restrictions used in §§18.3.38–39.
+[§18.3.43](#18343-the-same-local-ring-on-a-localized-spectrum) identifies the induced maps of local rings and proves the principal-open immersion used by the original DVR pullback.
 
 ### 18.3.1 Motivation: where $p$-adic and cohomological edge hypotheses hide
 
@@ -4147,6 +4148,13 @@ In <code>toPiLocalization_surjective_of_discreteTopology</code>, each chosen sin
 A direct A2 use is the DVR generic open. With the uniformizer $\varpi$ inverted, <code>opensRange_frac</code> identifies the fraction-field image with $D(\varpi)$. The accompanying open immersion uses the open embedding and a separate stalk isomorphism. [Fixed consumers](../sources/SOURCES.md#ch18-localized-spectrum-principal-open)
 
 **Remark (the ring on an open).** Every prime contains every nilpotent, so contraction along a quotient by a nil ideal $N$ gives a homeomorphism $\operatorname{Spec}(B/N)\simeq V_B(N)=\operatorname{Spec}B$, by the quotient result in §18.3.41. The local ring still records which nilpotents have survived localization. In the modular example $R_{\bar 3}$ and its reduced quotient $\mathbb F_2$ have identical single-point topology, and $R_{\bar 3}$ retains $2\bmod 4$. The general test for an element $r/1$ to vanish is that some $s\in S$ annihilate $r$. This is the same fraction interface used by Chapter 12. [Fraction construction](12-galois-representations-and-local-langlands.md#how-localization-fractions-determine-the-extension-map) · [Source and reading scope](../sources/SOURCES.md#ch18-localized-spectrum-principal-open)
+
+### 18.3.43 The same local ring on a localized spectrum
+
+Let $A=S^{-1}R$ and let $\mathfrak q=\mathfrak pA$ correspond to $\mathfrak p$ disjoint from $S$. The map on structure-sheaf stalks over these two points is the canonical map $R_{\mathfrak p}\to A_{\mathfrak q}$. It takes $r/t$ to $(r/1)/(t/1)$ and has inverse $(a/s)/(b/v)\mapsto av/(sb)$. The denominator condition is $b\notin\mathfrak p$. The same formulas preserve constants from $R$ and identify the two maximal ideals. In particular, germs on the singleton opens used in §18.3.39 give the original prime-local coordinates.
+
+For $S$ the powers of $f$, §18.3.42 gives the open image $D_R(f)$. The isomorphisms on germs identify the sheaf maps on that open, giving the open immersion of schemes. In A2 this is the open immersion for the original DVR fraction-field map. Its pullback to $X$ is the principal open of the pulled-back uniformizer, which is the open used in the restriction of global functions. [Full proof and hand calculations](18-localization-stalk-isomorphism.md#ch18-localization-stalk-isomorphism) · [Fixed declarations](../sources/SOURCES.md#ch18-localization-stalk-sources)
+
 
 ## 18.4 Cluster III — Automorphic purity, unitary base change, Siegel–Weil, and $p$-adic Hodge theory
 
