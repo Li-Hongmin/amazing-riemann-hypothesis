@@ -101,6 +101,7 @@
   - [Recovering compatible ideals by intersection (§10.4.12.9)](chapters/10-adic-compatible-ideals-intersection.md)
   - [Detecting ideal sheaves on all adic reductions (§10.4.12.10)](chapters/10-proper-adic-reduction-detection.md)
   - [A uniform cutoff for the map–comap intersection (§10.4.12.11)](chapters/10-map-comap-torsion-uniform-cutoff.md)
+  - [Flat pullback of the same image ideal (§10.4.12.12)](chapters/10-flat-base-change-scheme-theoretic-image.md)
 <!-- Chapter 10 includes §10.4.7.14.1 (#1047141-from-finite-detectors-to-a-continuous-lattice-cocycle) on compatible finite detectors and lattice recovery, linked from §10.4.7.14. -->
 <!-- Chapter 10 includes §10.4.7.14.2 (#1047142-finite-cocycle-sets-and-nonboundary-lifts) on finite cocycle sets and nonboundary lifts. -->
 <!-- Chapter 10 includes §10.4.7.14.3 (#1047143-a-common-uniformizer-bound-for-a-divisible-cocycle) on the common uniformizer bound, linked from §10.4.7.14.2. -->

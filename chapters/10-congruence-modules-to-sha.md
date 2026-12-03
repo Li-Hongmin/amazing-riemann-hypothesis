@@ -5807,6 +5807,10 @@ The same matrix tests the same residues before and after extension. Any solution
 
 [The cutoff theorem](10-map-comap-torsion-uniform-cutoff.md#map-comap-torsion-uniform-cutoff) uses local torsion and Artin–Rees to produce one depth for the ideal comparison at every subsequent power.
 
+#### 10.4.12.12 Flat pullback of the same image ideal
+
+[The flat comparison](10-flat-base-change-scheme-theoretic-image.md#flat-base-change-scheme-theoretic-image) follows the same kernel ideal through the original image factor and the open restriction used in the cutoff.
+
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
 #### Motivation
