@@ -1173,6 +1173,8 @@ Chapter 17, §17.4.29 proves the real-zero input to §17.4.28 using the sign of 
 
 Chapter 17, §17.4.30 supplies that estimate at the original modulus, including the translation of the finite zero set and its analytic orders and the common constant for the two real-zero roles. [Subsection](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#p13-dirichlet-local-zero-sum)
 
+Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivative.md) supplies the original-modulus principal estimate by bounding the finite Euler correction by $\log q$ and using the same-height $\zeta$ zero sum. Height zero gives the original $C_1\log(2q)$ allowance in §17.4.29.
+
 **Chapter 7 §7.4.3.41.** [Local flat-module basis](../chapters/07-local-flat-module-basis.md#local-flat-module-basis) explains how the integral column-span proof produces a basis. It contrasts the finite-presentation relation-kernel argument with Mathlib’s finite-generation elimination and traces the basis to the fraction field.
 
 **Chapter 18 §18.3.45 (P18).** Choose compatible finite Sylow subgroups containing the images of a given subgroup, then use compactness in the ambient group to realize each chosen image exactly. Apply the resulting closed subgroup and its supernatural index to the two Sylow dimension arguments. [Subsection](../chapters/18-pro-sylow-existence.md#pro-sylow-existence-finite-quotients)

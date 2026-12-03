@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 17 Principal logarithmic derivative (2026-12-03)
+
+**Classical and community sources.** H. L. Montgomery and R. C. Vaughan give the printed principal Euler correction and the one-sided bound at height zero. Levent Alpöge with Claude supplied the formal estimate and its same-modulus real-zero call. David Loeffler and Michael Stoll are credited in Mathlib's continuation file, Chris Birkbeck in the logarithmic derivative file, and Stuart Presnell in the natural-number factorization file. [Sources](sources/SOURCES.md#p13-principal-log-derivative-sources)
+
+**Hongmin Li with OpenAI Codex.** Supplied the English proof correspondence, the two modulus calculations, the failure-boundary examples and the declaration map linking the same-height estimate to its original real-zero consumer. [§17.4.31](chapters/17-principal-character-logarithmic-derivative.md)
+
 ## Chapter 7 countable compact exhaustions (2026-12-03)
 
 **Classical and community sources.** Bruno Martelli and Jan-Hendrik Evertse supply the cited textbook treatments of compact exhaustions and compact open balls. Bernstein and Zelevinsky give the classical orbit-map precedent. Mathlib's compactness files credit Johannes Hölzl, Mario Carneiro and Yury Kudryashov, and its open mapping file credits Sébastien Gouëzel. The original double-coset reduction is Alpöge with Claude's A2. [Source ledger](sources/SOURCES.md#chapter-7-countable-compact-exhaustions-for-local-groups)
