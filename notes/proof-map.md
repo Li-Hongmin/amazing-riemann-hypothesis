@@ -1026,9 +1026,7 @@ with `haarMeasure_unique` (`Haar/Basic.lean:670–676`; earlier misattributed to
 and the inner-product convention (`InnerProductSpace/Defs.lean:53–54`, `InnerProductSpace/Basic.lean:903–915`,
 `Function/L2Space.lean:134–138`); this upgrades `haarScalarFactor`, `addHaarScalarFactor_smul_congr'`
 and `addHaarMeasure_unique` from statement level. Named at statement level there: the Haar-content
-construction (`Haar/Basic.lean:88–507`), Halmos's completion-regularity theorem
-(`Measure/EverywherePos.lean:280–288`),
-Urysohn's lemma, compactly supported Fubini, `pi_eq`, and the regularity and σ-finiteness instances.
+construction (`Haar/Basic.lean:88–507`), compactly supported Fubini, `pi_eq`, and the regularity and σ-finiteness instances.
 Statement level for §§15.4.3.1–15.4.3.2 otherwise: `LinearMap.det_smul`
 (`LinearAlgebra/Determinant.lean:256`), `MeasureTheory.Measure.haar` (`Haar/Basic.lean:584`), and
 `Measure.pi_eq` / `lintegral_eq_of_lmarginal_eq`. Named inputs / `[Expository]` packaging: the two-line
@@ -1041,6 +1039,8 @@ measure theory; the Chapter 14 `[Open]` items are unchanged.
 · [Pinned `EqHaar.lean`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean#L231-L306)
 
 **Chapter 15, §15.4.3.3a.** Author-level local R3 for `Haar/Unique.lean:720–831`. The earlier compact-closure comparison evaluates each piece of the countable partition, and local equality transports everywhere positivity in the uncountable branch. Outer regularity or the inherited second-countable uniqueness interface is used for the Borel-measure conclusion. [Textbook](../chapters/15-haar-open-set-uniqueness.md)
+
+**Chapter 15, §15.4.3.3b.** Author-level local R3 for the finite-mass theorem and its everywhere-positive, compact-closure, translation and exact-cutoff suppliers. The compact/closed adaptation uses the midpoint limit already read in §14.4.2.4. The original consumer at `Haar/Unique.lean:553–569` uses the same scaled measure, target and threshold. [Textbook](../chapters/15-haar-completion-regularity.md) · [Source ranges](../sources/SOURCES.md#chapter-15-15433b-haar-completion-regularity-on-finite-mass-sets)
 
 ### Chapter 14 classical circle uniform density
 

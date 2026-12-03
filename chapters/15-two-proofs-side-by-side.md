@@ -1550,11 +1550,11 @@ integral, "locally finite Borel measure on $K$" in Lemma 15.3b(2), and "dilation
 > `src/Main.lean`. Inherited without re-proof: §15.4.3.1 (values of the modulus, zero removal,
 > invariance of $\Delta_K^{-1}\nu$, Theorem 15.3) and §15.4.3.2 (Lemmas 15.5a–d, Theorem 15.6).
 > Kept at statement level and named where used: the construction of Haar measure from Haar
-> content, Urysohn's lemma, Halmos's theorem that a Haar measure is completion regular, Fubini for
-> compactly supported continuous functions, Tonelli and the box criterion for product measures,
+> content, Fubini for compactly supported continuous functions, Tonelli and the box criterion for product measures,
 > and the regularity and $\sigma$-finiteness instances listed in the source map. Masullo's diagonal
 > smoothing (pp. 15, 517) and the strip-trace and nuclearity steps (pp. 451, 514, 519, 521–522)
 > remain `[Paper]`/`[Open]`.
+> [§15.4.3.3b](15-haar-completion-regularity.md) proves the finite-mass completion regularity and the exact-level cutoff used below.
 
 **Motivation.** Subsections 15.4.3.1–15.4.3.2 use the uniqueness of Haar measure five times
 without reading its proof:
@@ -1815,9 +1815,8 @@ $\mathbf 1_{\operatorname{tsupport}f}$, and dominated convergence on both sides 
 Both sides are finite because $f^{-1}\{1\}$ is compact (`:485–538`). (2) Lower bound
 (`:553–569`): for $r<c\,m(E)$, Halmos's theorem gives a compact zero set $Z=f^{-1}\{1\}\subseteq E$
 with $r<c\,m(Z)$ (`innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_group`,
-`Measure/EverywherePos.lean:280–288`, under exactly the hypotheses on $m$ assumed here; statement
-level). Then $r<c\,m(Z)=m'(Z)\le m'(E)$ by (1). Upper bound (`:584–610`): Urysohn's lemma
-(`exists_continuous_one_zero_of_isCompact`, `UrysohnsLemma.lean:404–406`; statement level) gives a
+`Measure/EverywherePos.lean:280–288`, applied to the scaled measure in [§15.4.3.3b](15-haar-completion-regularity.md)). Then $r<c\,m(Z)=m'(Z)\le m'(E)$ by (1). Upper bound (`:584–610`): Urysohn's lemma
+(`exists_continuous_one_zero_of_isCompact`, `UrysohnsLemma.lean:404–421`; [§15.4.3.3b](15-haar-completion-regularity.md#producing-the-exact-level-set)) gives a
 continuous compactly supported $f$ equal to $1$ on $\overline E$, so $E\subseteq T:=f^{-1}\{1\}$, a
 compact zero set. The lower bound applied to $T\setminus E$ gives $c\,m(T\setminus E)\le m'(T\setminus E)$.
 With $m'(T)=c\,m(T)$ from (1) and all four quantities finite, subtraction gives
@@ -1829,8 +1828,8 @@ compact group every set has compact closure. $\square$
 
 This is the argument of Colin McQuillan's MathOverflow answer cited in the file header
 (`:52–54`, sketch at `:425–461`): integrals of continuous functions determine the measures of
-compact zero sets, and Halmos's completion-regularity theorem lets zero sets approximate every set
-of finite measure. The question it answered, asked by Gouëzel while formalizing this file, was
+compact zero sets, and Halmos's completion-regularity theorem gives compact zero-set approximations inside
+finite-mass Borel sets, using the compact inner regularity in (2). Gouëzel asked the question while formalizing this file. He asked
 whether two left-invariant Borel probability measures on a compact group must coincide; in the
 file this is `isHaarMeasure_eq_of_isProbabilityMeasure` (`:695–711`) [McQuillan2024].
 
@@ -2108,7 +2107,8 @@ paths under `Mathlib/`.
 | `MeasureTheory/Measure/Haar/DistribChar.lean:43–86` | `distribHaarChar`, `addHaarScalarFactor_smul_eq_distribHaarChar`, `distribHaarChar_mul` | Theorem 15.8(6) | inherited R3 (§15.4.3.1) |
 | `MeasureTheory/Group/Measure.lean:371–372, 496–503, 662–663, 758–781, 791–797, 804–827, 912–916` | inversion instances, `measure_univ_of_isMulLeftInvariant`, `IsAddHaarMeasure`, `IsHaarMeasure`, `IsHaarMeasure.smul`, `isHaarMeasure_of_isCompact_nonempty_interior`, `isHaarMeasure_map`, `IsHaarMeasure.sigmaFinite` | Definition 15.7(1), Lemma 15.7b, Examples 2(d), 3(d) | R3 for the definitions, statement level for the instances |
 | `MeasureTheory/Measure/Regular.lean:304–337, 481–486, 881–884, 1112–1123, 1176–1187` | `OuterRegular`, `Regular`, `InnerRegular`, `InnerRegularCompactLTTop`, `OuterRegular.ext_isOpen`, `measure_eq_iSup_isCompact(_of_ne_top)`, `Regular.domSMul`, `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` | Definition 15.7(4), Lemma 15.7d, Theorem 15.8(6) | definitions and `ext_isOpen` R3; `:1183–1187` local R3 in [Chapter 3](03-landau-window-criterion.md#from-compact-exhaustions-to-radon-inner-regularity); other listed instances retain statement level here |
-| `MeasureTheory/Measure/EverywherePos.lean:280–288` · `Topology/UrysohnsLemma.lean:404–406, 540–548` · `MeasureTheory/Integral/Prod.lean:600–606` · `MeasureTheory/Constructions/BorelSpace/Basic.lean:288–289, 543–544, 605–608` · `Topology/Algebra/Group/Pointwise.lean:419–423` | Halmos's completion-regularity theorem, `exists_continuous_one_zero_of_isCompact`, `exists_continuous_nonneg_pos`, `integral_integral_swap_of_hasCompactSupport`, `IsCompact.measure_closure`, `ContinuousInv.measurableInv`, `ContinuousMul.measurableMul₂`, `HasCompactSupport.eq_zero_or_locallyCompactSpace_of_group` | named inputs of Lemmas 15.7a–e | statement level (`exists_continuous_nonneg_pos` R3) |
+| `MeasureTheory/Measure/EverywherePos.lean:207–311` · `Topology/UrysohnsLemma.lean:349–476` | Finite-mass completion regularity and the compact/closed cutoffs | supplies the same level set to Lemma 15.7c | local R3 in [§15.4.3.3b](15-haar-completion-regularity.md) |
+| `Topology/UrysohnsLemma.lean:540–548` · `MeasureTheory/Integral/Prod.lean:600–606` · `MeasureTheory/Constructions/BorelSpace/Basic.lean:288–289, 543–544, 605–608` · `Topology/Algebra/Group/Pointwise.lean:419–423` | `exists_continuous_nonneg_pos`, `integral_integral_swap_of_hasCompactSupport`, `IsCompact.measure_closure`, `ContinuousInv.measurableInv`, `ContinuousMul.measurableMul₂`, `HasCompactSupport.eq_zero_or_locallyCompactSpace_of_group` | named inputs of Lemmas 15.7a–e | statement level (`exists_continuous_nonneg_pos` R3) |
 | `Analysis/InnerProductSpace/Defs.lean:53–54` · `Analysis/InnerProductSpace/Basic.lean:903–915` · `MeasureTheory/Function/L2Space.lean:134–138` | convention, `RCLike.innerProductSpace`, `RCLike.inner_apply`, `L2.inner_def` | Corollary 15.9(5), Examples 1(e), 2(e), Theorem 15.6(2) | R3 |
 
 **Reading levels.**
@@ -2117,10 +2117,10 @@ paths under `Mathlib/`.
 |---|---|
 | Read here (R3) | The test-function chain of `Haar/Unique.lean` (`:74–711`, `:821–924`, `:1042–1072`); the Halmos chain of `Group/Prod.lean:78–335`; `haarMeasure_unique` and its neighbours in `Haar/Basic.lean`; the product lemmas of `Constructions/Pi.lean`; `Basis.addHaar`; the inner-product convention |
 | Inherited | `distribHaarChar` and `isInvInvariant_of_regular` (§15.4.3.1); the determinant and `withDensity` lemmas, Lemmas 15.5a–d and Theorem 15.6 (§15.4.3.2) |
-| Statement level, named | The construction of Haar measure from Haar content; Halmos's completion-regularity theorem; Urysohn's lemma; Fubini for compactly supported functions; Tonelli and `pi_eq`; the remaining regularity and $\sigma$-finiteness instances (the [compact-exhaustion instance](03-landau-window-criterion.md#from-compact-exhaustions-to-radon-inner-regularity) is read in Chapter 3); measurability of multiplication under second countability; the archive's own call sites of these theorems |
+| Statement level, named | The construction of Haar measure from Haar content; Fubini for compactly supported functions; Tonelli and `pi_eq`; the remaining regularity and $\sigma$-finiteness instances (the [compact-exhaustion instance](03-landau-window-criterion.md#from-compact-exhaustions-to-radon-inner-regularity) is read in Chapter 3); measurability of multiplication under second countability; the archive's own call sites of these theorems |
 | Literature | Halmos, *Measure Theory* (1950), Ch. XI, §§59–60, as cited by `Group/Prod.lean` [Halmos1950; bibliographic record checked, text not consulted]; F. van Doorn, "Formalized Haar Measure", ITP 2021, §6 [vanDoorn2021]; C. McQuillan's answer to S. Gouëzel's MathOverflow question 456670 [McQuillan2024] |
 
-**Reading order.** [Haar comparison on open sets](15-haar-open-set-uniqueness.md) extends the compact-closure comparison on the same measures. [Finite covers and Haar existence](#15434-constructing-haar-measure-from-finite-covers) supply the comparison measure used above. [Finite-place products](#15435-finite-place-products-from-rectangles-and-marginals) recover the density and transport constants of Theorem 15.6. [Carathéodory restriction](#15436-from-outer-measure-to-a-countably-additive-measure) supplies both measure constructions. [Nonnegative integration against mixtures](#154314-integrating-nonnegative-functions-against-mixtures-of-measures) supplies the binary integral used in the block proof.
+**Reading order.** [Haar completion regularity](15-haar-completion-regularity.md) supplies the inner level set used in Lemma 15.7c. [Haar comparison on open sets](15-haar-open-set-uniqueness.md) extends the compact-closure comparison on the same measures. [Finite covers and Haar existence](#15434-constructing-haar-measure-from-finite-covers) supply the comparison measure used above. [Finite-place products](#15435-finite-place-products-from-rectangles-and-marginals) recover the density and transport constants of Theorem 15.6. [Carathéodory restriction](#15436-from-outer-measure-to-a-countably-additive-measure) supplies both measure constructions. [Nonnegative integration against mixtures](#154314-integrating-nonnegative-functions-against-mixtures-of-measures) supplies the binary integral used in the block proof.
 
 #### 15.4.3.4 Constructing Haar measure from finite covers
 

@@ -538,6 +538,8 @@ Chapter 7, [§7.4.3.1](../chapters/07-chains-of-theta-lifts.md#7431-spherical-tr
 
 **Chapter 15, §15.4.3.3a.** Reads the pinned open-set branch for Haar measures on locally compact groups. A maximal disjoint family either gives a countable partition into pieces with compact closure or forces infinite mass for both measures. The open-set normalization recovers the same scalar used in Corollary 15.9. [Textbook](../chapters/15-haar-open-set-uniqueness.md)
 
+**Chapter 15, §15.4.3.3b.** Proves finite-mass Borel approximation by a compact one-level set. The everywhere-positive part retains all the compact mass, the small-translate argument gives a countable intersection of opens, and the inherited Urysohn cutoff gives the exact level set for Lemma 15.7c. [Textbook](../chapters/15-haar-completion-regularity.md)
+
 **Chapter 13, §13.4.15 (P16).** Reads central-idempotent orthogonality (U4) and uses it with elliptic determination (U2) in `iso_of_label`. The corrected return to `cuspParam_all`, `PM.greenCuspidal`, and `PendTie.greenO` uses the inherited criterion in [§13.4.16](../chapters/13-greens-theorem-and-the-literature-layer.md#13416-cuspidality-from-unipotent-radical-sums) and distinguishes the polynomial fields from full label witnesses.
 
 **Chapter 13, [§13.4.16](../chapters/13-greens-theorem-and-the-literature-layer.md#13416-cuspidality-from-unipotent-radical-sums) (P16).** Standard maximal radical sums detect all proper parabolic coinvariants. The criterion supplies module cuspidality in polynomial-label realization and in character exhaustion.

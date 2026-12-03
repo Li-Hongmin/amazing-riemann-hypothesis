@@ -216,6 +216,7 @@
 <!-- Chapter 15 includes §15.4.3.17 (#abstract-reciprocity-sylow) after the quadratic norm image. -->
 - [15. Two proofs side by side](chapters/15-two-proofs-side-by-side.md)
   - [15.4.3.3a Haar uniqueness on open sets](chapters/15-haar-open-set-uniqueness.md)
+  - [15.4.3.3b Haar completion regularity on finite-mass sets](chapters/15-haar-completion-regularity.md)
   - [15.4.3.19 Why the abstract reciprocity map is multiplicative](chapters/15-abstract-reciprocity-multiplicativity.md)
   - [15.4.3.20 Dividing profinite integers and normalizing relative degree](chapters/15-profinite-integer-division.md)
   - [15.4.3.21 A common normal subgroup for a discrete action](chapters/15-discrete-action-common-normal-level.md)
