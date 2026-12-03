@@ -4028,3 +4028,9 @@ Mathlib contributors provide the fixed localization and polynomial lift declarat
 
 - **Formal sources.** Jireh Loreaux is credited in the pinned Mathlib spectrum, hemicontinuity and CFC continuity files. Heather Macbeth is credited in the units file and Frédéric Dupuis in the exponential and logarithm file. Levent Alpöge with Claude supply the original A2 polar logarithm and its use in the continuous polar decomposition. Gerald Teschl gives the classical operator resolvent estimates. [Source record](sources/SOURCES.md#chapter-9-spectrum-upper-hemicontinuity)
 - **This book.** Hongmin Li with Codex explains uniform invertibility on the compact complement, constructs the common compact spectral set and checks the passage to the real self-adjoint unit domain in the original consumer. The chapter includes direct matrix, multiplier and boundary calculations. [Textbook section](chapters/09-spectrum-upper-hemicontinuity.md)
+
+### Chapter 11 cofinality and infinite pigeonhole
+
+- **Mathlib contributors and Andrew Marks.** Mario Carneiro and Floris van Doorn are credited in the pinned pigeonhole file. The source register credits the cofinality, successor-regularity, arithmetic and rank suppliers and gives the pages of Marks's classical set theory notes. [Declarations and edition](sources/SOURCES.md#chapter-11-cofinality-and-infinite-pigeonhole)
+- **Levent Alpöge with Claude.** A2 supplies the inherited integer, residue and finite Hom call sites. [Original calls](sources/SOURCES.md#chapter-11-cofinality-and-infinite-pigeonhole)
+- **Hongmin Li with Codex.** The book gives the cofinality and fiber argument, the needed arithmetic and successor regularity, two colorings and the singular boundary, and follows each fiber through the original support comparison. [§11.4.3.29](chapters/11-cofinality-infinite-pigeonhole.md#cofinality-infinite-pigeonhole)

@@ -2010,3 +2010,7 @@ Local R3 [Lean, read] for `upperHemicontinuous_spectrum`, its sequential criteri
 ### Chapter 10 the affine-target correspondence (§10.4.12.15)
 
 [§10.4.12.15](../chapters/10-global-sections-spec-adjunction.md#global-sections-spec-adjunction) reads the pinned Mathlib unit, counit and triangle proofs in <code>GammaSpecAdjunction.lean:68–440</code> and the quotient lift in <code>AffineScheme.lean:1216–1237</code>, with the original A2 <code>MapComapFlat.lean:9–20</code> application. These proof bodies have author-level local R3 [Lean, read]. Same-source review, different-source review, kernel replay, compiled reachability from Main and peer review each remain [Open]. [Declaration-level sources](../sources/SOURCES.md#chapter-10-global-sections-spec-adjunction)
+
+### Chapter 11 cofinality and the infinite support comparisons (§11.4.3.29)
+
+[§11.4.3.29](../chapters/11-cofinality-infinite-pigeonhole.md#cofinality-infinite-pigeonhole) gives local author R3 [Lean, read] for the fixed cardinal cofinality, strict supremum, multiplication and pigeonhole bodies and the two support consumers. One uses the fiber of the finite-support map in the original independent-family indices. The other uses the fiber of the map from basis indices to chosen covering supports. The inherited A2 integer, residue and Chapter 13 Hom counts use finite rank. Kernel replay, compiled declaration reachability from Main, independent mathematical review and peer review are [Open]. [Source register](../sources/SOURCES.md#chapter-11-cofinality-and-infinite-pigeonhole)
