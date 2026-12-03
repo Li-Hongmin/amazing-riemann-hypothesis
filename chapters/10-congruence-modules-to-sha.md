@@ -5811,6 +5811,10 @@ The same matrix tests the same residues before and after extension. Any solution
 
 [The flat comparison](10-flat-base-change-scheme-theoretic-image.md#flat-base-change-scheme-theoretic-image) follows the same kernel ideal through the original image factor and the open restriction used in the cutoff.
 
+#### 10.4.12.13 Quasi-coherence of the original kernel
+
+[The kernel formula](10-quasi-compact-morphism-kernel-quasi-coherence.md#quasi-compact-morphism-kernel-quasi-coherence) obtains one power on a finite affine cover of the original inverse image and identifies the resulting ideal with the section kernel used by the image factor.
+
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
 #### Motivation
