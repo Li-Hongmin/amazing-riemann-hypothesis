@@ -4159,3 +4159,9 @@ Marcel Riesz supplied the classical convexity theorem and G. O. Thorin the compl
 ## Chapter 2 Lusin continuity on large compact sets
 
 Nikolai Lusin proved the classical interval result. D. H. Fremlin, Sheldon Axler, Richard F. Bass and Terence Tao give the cited expositions. David Loeffler and other Mathlib contributors supply the fixed Gamma and measure declarations, and Levent Alpöge with Claude supplied the A2 Hecke–Mellin and Tate consumers. Hongmin Li with Codex develops the complex dyadic-grid proof, explicit fibre compactification, two examples and the Chapter 2 reading links. [Textbook](chapters/LUSIN_LARGE_COMPACT_CONTINUITY_TEXTBOOK_EN.md) · [Sources](sources/SOURCES.md#ch02-lusin-large-compact-sources)
+
+## Chapter 14, Fredholm solvability on Banach spaces
+
+- **Classical and expository antecedents.** Ivar Fredholm's integral-equation alternative and Frigyes Riesz's compact-operator theory precede the Banach-space formulation. Terence Tao's 2011 exposition gives the Riesz-chain proof used by Mathlib. Richard B. Melrose's 2020 notes give the Hilbert-space case via finite-rank approximation. [References](sources/SOURCES.md#chapter-14-banach-fredholm-sources)
+- **Formal library and archive.** Bhavik Mehta contributed the spectral alternative to Mathlib. Thomas Browning uses it in the compact self-adjoint theory. Levent Alpöge with Claude supply the A2 trace-ideal and cut-convolution interfaces. [Mathlib contribution](https://github.com/leanprover-community/mathlib4/pull/35048) · [A2 source ledger](sources/SOURCES.md#chapter-14-banach-fredholm-sources)
+- **Book exposition.** Hongmin Li with Codex supplies the quotient estimate, the two chain proofs, the explicit rank correction, the dual solvability criterion and the hand calculations. [Companion](chapters/COMPACT_BANACH_FREDHOLM_ALTERNATIVE_TEXTBOOK_EN.md)

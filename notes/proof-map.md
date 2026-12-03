@@ -2108,3 +2108,7 @@ The scalar theorem is a classical paper proof. The fixed-source search found the
 | Ideal boundary | The two ideal definitions, the absolute trace diagonal and Hilbert–Schmidt compactness are inherited. The examples use the existing positive compact spectral decomposition for the diagonal eigenvalue sums. |
 
 Source reading, new kernel replay, compiled `Main` reachability, mathematical review and peer review are distinct. This entry records source reading and an author-level mathematical proof.
+
+### Chapter 14, the Banach-space Fredholm alternative
+
+[Expository] The [companion](../chapters/COMPACT_BANACH_FREDHOLM_ALTERNATIVE_TEXTBOOK_EN.md) proves finite kernel, the quotient lower bound and closed range, injectivity equivalent to surjectivity, finite codimension, zero index and the Banach transpose test. [Lean, read] Local R3 covers the limited pinned spectral alternative and its proof. The related A2 trace statements use Hilbert adjoints. See the declaration-level ledger for reachability and review status. [Sources](../sources/SOURCES.md#chapter-14-banach-fredholm-sources)
