@@ -1025,7 +1025,7 @@ and the inner-product convention (`InnerProductSpace/Defs.lean:53–54`, `InnerP
 `Function/L2Space.lean:134–138`); this upgrades `haarScalarFactor`, `addHaarScalarFactor_smul_congr'`
 and `addHaarMeasure_unique` from statement level. Named at statement level there: the Haar-content
 construction (`Haar/Basic.lean:88–507`), Halmos's completion-regularity theorem
-(`Measure/EverywherePos.lean:280–288`), the open-set case `measure_isHaarMeasure_eq_smul_of_isEverywherePos`,
+(`Measure/EverywherePos.lean:280–288`),
 Urysohn's lemma, compactly supported Fubini, `pi_eq`, and the regularity and σ-finiteness instances.
 Statement level for §§15.4.3.1–15.4.3.2 otherwise: `LinearMap.det_smul`
 (`LinearAlgebra/Determinant.lean:256`), `MeasureTheory.Measure.haar` (`Haar/Basic.lean:584`), and
@@ -1037,6 +1037,8 @@ shells normalized by hand); Masullo's diagonal smoothing (pp. 15, 517). All thre
 measure theory; the Chapter 14 `[Open]` items are unchanged.
 [Pinned `DistribChar.lean`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Haar/DistribChar.lean)
 · [Pinned `EqHaar.lean`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean#L231-L306)
+
+**Chapter 15, §15.4.3.3a.** Author-level local R3 for `Haar/Unique.lean:720–831`. The earlier compact-closure comparison evaluates each piece of the countable partition, and local equality transports everywhere positivity in the uncountable branch. Outer regularity or the inherited second-countable uniqueness interface is used for the Borel-measure conclusion. [Textbook](../chapters/15-haar-open-set-uniqueness.md)
 
 ### Chapter 14 classical circle uniform density
 
