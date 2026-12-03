@@ -3619,3 +3619,11 @@ Levent Alpöge with Claude supplied the fixed A2 Smith approximation, phase tran
 - **Levent Alpöge with Claude.** A2 supplies the choices, cuspidal support, Fourier uniqueness and entire-series identification under Green, with the original transport into the label weights. [Declaration register](sources/SOURCES.md#chapter-13-unique-polynomial-labels)
 - **Classical sources.** J. A. Green supplies the finite general linear classification and parabolic product. G. W. Mackey supplies the historical double-coset theory, and J.-P. Serre gives the finite-group formulation and norm criterion. [Green](https://doi.org/10.1090/S0002-9947-1955-0072878-2) · [Mackey](https://doi.org/10.2307/1969423) · [Serre](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
 - **This book.** Hongmin Li with OpenAI Codex assistance explains the precise dependencies, the two directions of the singleton theorem, and the transport into the original consumer, and works out the two principal series over the field of five elements. [§13.4.26](chapters/13-greens-theorem-and-the-literature-layer.md#13426-unique-polynomial-labels-and-squarefree-harishchandra-series)
+
+
+### Chapter 18 §18.3.42 Localized spectra and principal opens
+
+- **Mathlib contributors.** The pinned ideal-localization and spectrum topology proofs supply the extension–contraction laws and the general and principal-open embeddings. [Lean, read] [Declarations](sources/SOURCES.md#ch18-localized-spectrum-principal-open)
+- **Levent Alpöge with Claude.** A2 uses the same prime map on polynomial zero loci and the same range identification on the generic open of a discrete valuation ring. [Lean, read] [Archive consumers](sources/SOURCES.md#ch18-localized-spectrum-principal-open)
+- **The Stacks Project contributors.** The classical localization homeomorphism and principal-open restriction. [Paper] [Version and printed pages](sources/SOURCES.md#ch18-localized-spectrum-principal-open)
+- **Hongmin Li with OpenAI Codex.** The textbook proof by closed loci, the two hand calculations, the integer-to-rational counterexample and the overlap and discrete-spectrum connections. Independent review remains [Open]. [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18342-why-localization-gives-the-spectrum-of-a-principal-open)
