@@ -632,6 +632,12 @@ Claude Code supplies the archive machine-check record [Community].
 
 **Our exposition.** Hongmin Li with AI assistance supplies the summable representative construction, a self-contained reading of the existing isometry, the attained distance formula, the exact examples and the link to Chapter 2's projection theorem. [Textbook](chapters/12-closed-subspace-quotient-and-dual-distance.md)
 
+### Weak-star compactness of dual balls
+
+- **Stefan Banach and Leon Alaoglu.** Classical compactness theorem. **Haïm Brezis** gives the product proof and dense-test metrizability in the cited textbook. [Classical sources](sources/SOURCES.md#ch12-weak-star-compactness-sources)
+- **Mathlib community.** Kalle Kytölä, Yury Kudryashov and Michał Świętek are credited in the normed weak-dual file. Jan-David Salchow, Sébastien Gouëzel and Jean Lo are credited in the continuous-operator producer. Johannes Hölzl, Mario Carneiro and Yury Kudryashov are credited in the product compactness file. Frédéric Dupuis is credited in the character-space files. [Pinned source register](sources/SOURCES.md#ch12-weak-star-compactness-sources)
+- **Levent Alpöge with Claude.** Authored the A2 quotient and character-space consumers. **Hongmin Li with Codex** wrote the textbook reconstruction, worked examples and topology boundaries. [Textbook](chapters/12-weak-star-dual-ball-compactness.md)
+
 ### Chapter 12 Hahn–Banach extension
 
 **Classical and community work.** Haïm Brezis and Richard B. Melrose supply the written classical references. The pinned Mathlib files credit Yury Kudryashov, Heather Macbeth, Yongxi Lin, Frédéric Dupuis and Ruben Van de Velde for the extension and recovery declarations. Levent Alpöge with Claude supply the A2 Schwarz and orbit consumers. [Source register](sources/SOURCES.md#ch12-hahn-banach-sources)
