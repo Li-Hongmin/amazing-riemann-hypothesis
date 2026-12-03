@@ -22,6 +22,8 @@ statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bo
 
 The companion section [Inverse trigonometric derivatives and square-root endpoints](04-inverse-trigonometric-derivatives-and-endpoints.md) differentiates the real phase across the imaginary axis and traces the existing logarithm and power calls used below.
 
+The [Rouché companion](04-rouche-boundary-perturbation.md) follows the same local logarithm through a circuit and proves that boundary clearance preserves the multiplicity-weighted zero count of a disk.
+
 [Section 4.4.5.1](#4451-why-coprime-twists-stay-primitive) proves the exact conductor formula for the coprime twists used in both sieve stages.
 
 [§4.8.7.7](#p13-twisted-von-mangoldt) proves the twisted von Mangoldt series identity used in the Perron numerator.
@@ -1946,6 +1948,8 @@ For integer $X\ge3$, the left side is at least $\int_3^{X+1}(\log x)/x\,dx$, sin
 
 ### 4.8.8 Local zeros and the logarithmic derivative in TailBox
 
+For a disk count from the same local zero orders, see the [disk argument principle](04-rouche-boundary-perturbation.md#the-argument-principle-on-a-disk).
+
 #### 4.8.8.1 Motivation
 
 The numerator in the contour integral of §4.8 is $D(s)=-L'(s,\chi)/L(s,\chi)$. A bound for $L$ on a disc gives no lower bound for its values near a zero. Instead, the local Landau argument removes the poles of the logarithmic derivative and bounds the contribution of the remaining factor. An inverse bound normalizes the function at the disc center. The zero-free box then bounds the finite sum of pole terms by separating the contour from the selected zeros.
@@ -2999,6 +3003,8 @@ Archive A2 joined SHA-256 is 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc43
 The levels record the extent of source reading. See the [source ledger](../sources/SOURCES.md#chapter-4-4107-the-smoothed-explicit-residual).
 
 ### 4.10.8 The local expansion and the rectangle identity: `ex_local` and `ex_rect_Fchi`
+
+The [Rouché companion](04-rouche-boundary-perturbation.md) gives a disk model for the role of a zero-free contour and relates it to the exact rectangle consumer below.
 
 Section 4.10.7 takes two analytic statements of the archive as named inputs: the local expansion `ex_local` and the finite rectangle identity `ex_rect_Fchi`. This subsection proves both from their production proofs. It shows how a local principal part splits off the zero contribution with exact multiplicities. It also shows how one rectangle integral of $F_y$ produces $Ky$, the principal-character correction $y\log y-y$ and the multiplicity-weighted zero sum. These come with the orientation and the signs that the four residual budgets of §4.10.7 consume.
 

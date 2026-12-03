@@ -1209,6 +1209,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 **Chapter 4, principal complex power.** Local R3 at the A2 Mathlib pin for the strict derivative of the principal power, with the real-line restriction used by de-smoothing, the Dirichlet Abel difference and the zeta-growth integral. [Textbook section](../chapters/04-principal-complex-power-differentiation.md) · [Declaration register](../sources/SOURCES.md#ch04-principal-complex-power-sources)
 
+**Chapter 4, Rouché companion.** The disk argument principle turns the finite sum of Taylor orders into an integer winding. The straight-line perturbation preserves that winding through a uniform boundary gap. Two circles count the zeros of the quintic, and a translated triple zero illustrates multiplicity under splitting. The chapter links the local zero factoring and weighted rectangle application to the classical disk statement. [Textbook](../chapters/04-rouche-boundary-perturbation.md) · [Sources](../sources/SOURCES.md#ch04-rouche-sources)
+
 
 **Chapter 18 §18.3.47 (P18).** Use the exact sequence of each finite module, descend each cocycle to one finite stable coefficient, and shift degrees through the coinduced quotient. The primary quotient then recovers the bound for every discrete torsion coefficient. [Subsection](../chapters/18-simple-coefficient-criterion.md#simple-coefficient-criterion-for-p-dimension)
 
