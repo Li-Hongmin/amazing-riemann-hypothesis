@@ -110,6 +110,11 @@ Andrew Yang is credited for the pinned Mathlib image-factor and scheme-theoretic
 
 Andrew Yang supplied the pinned Mathlib kernel-ideal constructions and the compact-open uniform-power proof. The Stacks Project Authors supply the classical theorem and the affine module-sheaf comparison. Levent Alpöge with Claude supplied the original A2 image-factor and restriction calls. Hongmin Li with OpenAI Codex supplied the English proof following the uniform-power construction, two calculations, the original counterexample's kernel comparison and the declaration map. [Subsection](chapters/10-quasi-compact-morphism-kernel-quasi-coherence.md#quasi-compact-morphism-kernel-quasi-coherence) · [Declarations](sources/SOURCES.md#chapter-10-quasi-compact-morphism-kernel-quasi-coherence)
 
+## Chapter 10 Morphisms to an affine scheme from global sections (2026-12-03)
+
+- **Original and community sources.** Levent Alpöge with Claude supplied the A2 consumer. The pinned Mathlib adjunction file credits Junyan Xu, and the quotient lift and image construction are in Andrew Yang's files. The Stacks Project Authors give the classical correspondence and the projective-line calculation. [Source credits and fixed lines](sources/SOURCES.md#chapter-10-global-sections-spec-adjunction)
+- **Book contribution.** Hongmin Li with OpenAI Codex wrote the English point, sheaf and stalk proof, the two inverse identities and naturality, the worked examples and hypothesis checks, and the trace of the same quotient ring map into the A2 consumer. [Chapter 10, §10.4.12.15](chapters/10-global-sections-spec-adjunction.md#global-sections-spec-adjunction)
+
 ## Chapter 10 Gluing compatible affine ideals into a closed subscheme (2026-12-03)
 
 - **Original and community sources.** Levent Alpöge with Claude supplied the A2 image-factor, flat comparison and cutoff calls. Andrew Yang is credited for the pinned Mathlib ideal-sheaf gluing and quotient-cover production. The closed-immersion file credits Amelia Livingston, Christian Merten and Jonas van der Schaaf. The Stacks Project Authors give the classical localization, gluing and ideal correspondence results. [Sources](sources/SOURCES.md#chapter-10-compatible-affine-ideals-closed-subscheme-gluing)

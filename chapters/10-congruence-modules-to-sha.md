@@ -5815,6 +5815,10 @@ The same matrix tests the same residues before and after extension. Any solution
 
 [The kernel formula](10-quasi-compact-morphism-kernel-quasi-coherence.md#quasi-compact-morphism-kernel-quasi-coherence) obtains one power on a finite affine cover of the original inverse image and identifies the resulting ideal with the section kernel used by the image factor.
 
+#### 10.4.12.15 Morphisms to an affine scheme from global sections
+
+[The affine-target correspondence](10-global-sections-spec-adjunction.md#global-sections-spec-adjunction) constructs the map on points, sections and stalks for an arbitrary source and identifies the quotient lift used in the original image factor.
+
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
 #### Motivation

@@ -112,6 +112,7 @@
   - [Flat pullback of the same image ideal (§10.4.12.12)](chapters/10-flat-base-change-scheme-theoretic-image.md)
   - [Quasi-coherence of the original kernel (§10.4.12.13)](chapters/10-quasi-compact-morphism-kernel-quasi-coherence.md)
   - [Gluing compatible affine ideals into a closed subscheme (§10.4.12.14)](chapters/10-compatible-affine-ideals-closed-subscheme-gluing.md)
+  - [Morphisms to an affine scheme from global sections (§10.4.12.15)](chapters/10-global-sections-spec-adjunction.md)
 <!-- Chapter 10 includes §10.4.7.14.1 (#1047141-from-finite-detectors-to-a-continuous-lattice-cocycle) on compatible finite detectors and lattice recovery, linked from §10.4.7.14. -->
 <!-- Chapter 10 includes §10.4.7.14.2 (#1047142-finite-cocycle-sets-and-nonboundary-lifts) on finite cocycle sets and nonboundary lifts. -->
 <!-- Chapter 10 includes §10.4.7.14.3 (#1047143-a-common-uniformizer-bound-for-a-divisible-cocycle) on the common uniformizer bound, linked from §10.4.7.14.2. -->

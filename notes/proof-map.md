@@ -2006,3 +2006,7 @@ Local author R3 [Lean, read] covers A2 `IndefiniteUnitaryPreservesForm.lean:31�
 ## Chapter 9 upper hemicontinuity and common compact spectra
 
 Local R3 [Lean, read] for `upperHemicontinuous_spectrum`, its sequential criterion, the compact-neighborhood choice and pullback in `ContinuousOn.cfc_of_mem_nhdsSet`, and the A2 real Gram-log continuity call at `IndefiniteUnitaryPreservesForm.lean:271–285`. The book gives a finite-cover proof and uses the fixed compact-set CFC continuity theorem as an input. The existing Chapter 14 spectral proofs and Chapter 9 explicit positive interval retain their respective review scopes. Kernel replay, compiled `Main` reachability and independent mathematical review of this section are [Open]. [Section](../chapters/09-spectrum-upper-hemicontinuity.md) · [Source record](../sources/SOURCES.md#chapter-9-spectrum-upper-hemicontinuity)
+
+### Chapter 10 the affine-target correspondence (§10.4.12.15)
+
+[§10.4.12.15](../chapters/10-global-sections-spec-adjunction.md#global-sections-spec-adjunction) reads the pinned Mathlib unit, counit and triangle proofs in <code>GammaSpecAdjunction.lean:68–440</code> and the quotient lift in <code>AffineScheme.lean:1216–1237</code>, with the original A2 <code>MapComapFlat.lean:9–20</code> application. These proof bodies have author-level local R3 [Lean, read]. Same-source review, different-source review, kernel replay, compiled reachability from Main and peer review each remain [Open]. [Declaration-level sources](../sources/SOURCES.md#chapter-10-global-sections-spec-adjunction)
