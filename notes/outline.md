@@ -1126,4 +1126,6 @@ Chapter 13 [§13.4.29](../chapters/13-primary-torsion-internal-direct-sum.md) re
 
 **Chapter 7, §7.4.3.38.** Prove the finite character identity, the fixedness of the shifted representative sums, and the filtered Gram sum containing the original parameter. Two complete finite calculations illustrate the inverse weight and cancellation across labels. [Independent subsection](../chapters/07-finite-character-projector.md#gram-class-finite-character-projector)
 
+**Chapter 7, §7.4.3.39.** Construct the preimage-plus-adjoint lattice from the original integral Gram. Prove both dual inclusions and recover the four outputs on one basis. Two explicit calculations test a hyperbolic negative order and a rectangular map with nontrivial conjugation. [Independent subsection](../chapters/07-integral-gram-self-dual-lattice.md#integral-gram-self-dual-lattice)
+
 **Chapter 3, §3.4.1.** [The Lebesgue–Radon–Nikodym decomposition](../chapters/03-lebesgue-radon-nikodym-decomposition.md#lebesgue-radon-nikodym-decomposition) proves the finite maximal-density construction using unsigned Hahn comparison, patches finite reference restrictions and s-finite numerator summands, and proves the uniqueness used in the original Vitali ratio assembly. Two models and the failure examples track the different finite-mass hypotheses. Author-level local R3 [Lean, read].

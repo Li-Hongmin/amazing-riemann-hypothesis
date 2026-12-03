@@ -68,7 +68,7 @@ $$
 \forall b\in B,\ \chi_y(b)=\chi_x(b) \qquad(y\in Y).
 \tag{4}
 $$
-These are the original existence interfaces. Their construction of the self-dual lattice and of the finite character-indexed family is a named input here.
+The [integral-Gram lattice construction](07-integral-gram-self-dual-lattice.md#integral-gram-self-dual-lattice) now proves the first of these inputs on the original parameter. The finite character-indexed representative family uses the same chosen basis and remains a named input.
 
 *Proof.* First apply (2) to $s$ with $u\in\Lambda$. The left side is $e_y$, while the right side is $\psi(\beta(y,u))e_{y+u}$. Since $\psi(t)\psi(-t)=\psi(0)=1$, solve for the moved vector to get
 $$
