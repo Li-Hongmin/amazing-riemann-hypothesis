@@ -74,6 +74,8 @@ $$
 
 *Proof.* Extension preserves the quotient on passage from $R[X]$ to $K[X]$. For descent, write $s_K=u_K h$ and choose a nonzero $d\in R$ clearing the finitely many denominators of $h$. Let $H\in R[X]$ have image $C(d)h$. Injectivity gives $uH=C(d)s$. Taking content and using $c(u)=1$ gives $c(H)\sim d\,c(s)$, so $d\mid c(H)$. Thus $H=C(d)Q$ for a polynomial $Q\in R[X]$. Cancel $C(d)$ in $uH=C(d)s$ to obtain $s=uQ$. This works for $s=0$ with $Q=0$. The pinned fraction-field wrapper takes `[IsDomain R] [IsGCDMonoid R]`, a fraction field $K$ of $R$, and a primitive divisor. It chooses a coefficient normalization inside the content argument. [Mathlib, GaussLemma.lean:216–252, 299–312](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Polynomial/GaussLemma.lean#L236-L252)
 
+[§13.4.36](13-finite-common-denominator-polynomial-lift.md#ch13-common-denominator) supplies the same pair $d,H$ in the quotient argument and the pair $d,T$ obtained by clearing the field lcm below. It proves the image identity and preserves the support and degree of each field polynomial.
+
 ## The primitive least common multiple
 
 **Theorem.** For primitive $p,q\in R[X]$ there is a primitive $r\in R[X]$ such that for every $s\in R[X]$,

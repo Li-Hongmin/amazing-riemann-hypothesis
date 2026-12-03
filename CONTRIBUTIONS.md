@@ -4011,3 +4011,9 @@ Hongmin Li with OpenAI Codex wrote the English derivation of the right correctio
 **Sources.** The pinned files for measure restriction, measure equality and the finiteness classes credit Johannes Hölzl and Mario Carneiro. The set disjointification file credits Johannes Hölzl, Yaël Dillies and David Loeffler. The Lebesgue decomposition file credits Kexing Ying. Matthijs Vákár and Luke Ong give the printed comparison of the two finiteness conditions. [Source register](sources/SOURCES.md#chapter-3-sigma-finite-disjoint-restrictions-sources)
 
 **Exposition.** Hongmin Li with AI assistance gives the same-partition theorem with every measurable test, reads the fixed restriction and RN sum bodies, and works out the real-line and infinite-atom examples and the deleted-hypothesis tests. The direct reading is local R3. [Textbook section](chapters/03-sigma-finite-disjoint-restrictions.md#sigma-finite-disjoint-restrictions)
+
+<a id="ch13-common-denominator-credits"></a>
+
+### Chapter 13 §13.4.36 — One denominator for a polynomial and its coefficient lift
+
+Mathlib contributors provide the fixed localization and polynomial lift declarations. The Stacks Project documents the fraction construction. Hongmin Li with Codex prepared the textbook proofs, the integer and cusp ring examples, the declaration map and the handoffs to the primitive lcm and coefficient-prime sections. The book records local author-level source reading for the cited declarations. [Textbook](chapters/13-finite-common-denominator-polynomial-lift.md#ch13-common-denominator) · [Sources](sources/SOURCES.md#ch13-common-denominator-sources)

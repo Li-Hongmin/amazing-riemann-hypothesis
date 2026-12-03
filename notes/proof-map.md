@@ -1992,6 +1992,8 @@ Chapter 13 [§13.4.34](../chapters/13-principal-ideal-accp.md#ch13-principal-ide
 
 **Chapter 13 §13.4.35.** Local author-level R3 [Lean, read] for the constant prime test and the cited scalar, content and Gauss inputs. The textbook theorem recovers both sets of multiplicities and the exact unit of the original polynomial. The field specialization reads the same A2 multiset at `squarefree_series` line 187, product at line 219, absence of repetitions at line 225, and witness comparison at line 256. [Textbook section](../chapters/13-coefficient-primes-and-primitive-factors.md#ch13-coefficient-primes) · [Source register](../sources/SOURCES.md#ch13-coefficient-primes-sources)
 
+**Chapter 13, §13.4.36.** Author-level local R3 [Lean, read] for the localization multiple, the polynomial support lift and their pairing in `integerNormalization`. The textbook proof gives exact support and degree over a fraction field and identifies both consumer handoffs. [Textbook](../chapters/13-finite-common-denominator-polynomial-lift.md#ch13-common-denominator) · [Declarations](../sources/SOURCES.md#ch13-common-denominator-sources)
+
 
 ### Chapter 9 local reading — positive invertible matrix logarithm
 

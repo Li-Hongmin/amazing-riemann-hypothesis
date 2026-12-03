@@ -57,6 +57,8 @@ If $q$ is a positive-degree prime, it is irreducible. In $q=C(\operatorname{cont
 
 For every monic irreducible $P\in K[X]$, clear its finitely many denominators with a single nonzero $d\in R$. Take $b\in R[X]$ with $b_K=C(d)P$. The original content split of $b$ makes $q=\operatorname{primPart}(b)$ a primitive polynomial with $q_K=C(d/\operatorname{content}(b))P$. In particular $q$ has positive degree and gives the required prime class. If $q$ and $r$ are two primitive representatives of the same $P$, then $q_K$ and $r_K$ divide each other. Primitive-divisor descent in both directions gives $q\mid r$ and $r\mid q$. Multiplicative cancellation gives a unit relating them, which is a constant in $R^\times$. Conversely an $R[X]$-unit relating the two becomes a scalar in $K^\times$, and the two monic field associates then agree. Degree separates the two kinds of classes. $\square$
 
+[§13.4.36](13-finite-common-denominator-polynomial-lift.md#ch13-common-denominator) constructs the pair $d,b$ used above from the finite support of the original $P$. Its image equation determines $b$ for the chosen $d$, and $b$ has the same degree as $P$.
+
 ## Theorem — Both sets of exponents and the exact unit
 
 Fix one representative $\pi$ of every prime class of $R$ and one primitive representative $q_P$ of every monic irreducible $P$ of $K[X]$. For each nonzero $f=\sum_i f_i X^i\in R[X]$ define

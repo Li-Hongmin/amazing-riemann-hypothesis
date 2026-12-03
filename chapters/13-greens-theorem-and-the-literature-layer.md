@@ -5608,6 +5608,8 @@ The lower bound uses nontriviality of $\psi$ even when $\psi$ has a kernel, beca
 
 A Harish–Chandra induction can contain several distinct irreducibles. The label records the cuspidal factors with their multiplicities, so it can be shared by several irreducibles even though each irreducible has only one label. The two principal series below show how a repeated factor changes the self-pairing.
 
+For the coefficient-ring comparison used in the polynomial factorization background, [§13.4.36](13-finite-common-denominator-polynomial-lift.md#ch13-common-denominator) constructs the common denominator and support-preserving lift used by the primitive lcm and coefficient-prime sections.
+
 #### Two principal series over $\mathbb F_5$
 
 Fix the same label datum $L$ in both examples. Set $\gamma=L.\mathrm{gen}(1)$, a generator of $\mathbb F_5^\times$, and $\zeta=L.\mathrm{teich}(2)$, a primitive fourth root of unity by injectivity on nonzero elements. In rank one the character labelled by $X-a$, for $a\in\mathbb F_5^\times$, is $\lambda_a(\gamma^k)=L.\mathrm{teich}(a)^k$. Every invertible scalar has irreducible characteristic polynomial of degree one, so the label formula gives this equality at every group element. The characters for $X-1$ and $X-2$ are respectively $\mathbf 1$ and $\eta$, with $\eta(\gamma^k)=\zeta^k$. Both are cuspidal of degree $1$, the empty Green degree product.

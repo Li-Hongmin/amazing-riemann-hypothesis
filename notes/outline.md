@@ -1200,3 +1200,5 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 
 **Chapter 3, §3.4.1.** The companion on disjoint finite restrictions uses the measurable finite spanning sets and proves restriction to a countable disjoint union by extensionality on measurable tests. It identifies the original numerator at the terminal sum, distinguishes the two finiteness conditions, and gives real-line and infinite-atom calculations. Local R3 for the fixed restriction sum, finiteness instance and terminal RN body. [Textbook section](../chapters/03-sigma-finite-disjoint-restrictions.md#sigma-finite-disjoint-restrictions) · [Source register](../sources/SOURCES.md#chapter-3-sigma-finite-disjoint-restrictions-sources)
+
+**Chapter 13, §13.4.36.** Clear the finitely many coefficients of the same field polynomial with one nonzero multiplier. Lift on its support and return the pair to the primitive lcm and coefficient-prime constructions. [Textbook](../chapters/13-finite-common-denominator-polynomial-lift.md#ch13-common-denominator) · [Declarations](../sources/SOURCES.md#ch13-common-denominator-sources)
