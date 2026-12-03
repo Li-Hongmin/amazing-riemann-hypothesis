@@ -3677,3 +3677,7 @@ Levent Alpöge with Claude supplied the weighted induction, base case and family
 ### Chapter 7 §7.4.3.38 — Finite character projection
 
 Levent Alpöge with Claude supplied the A2 finite character sum, representative fixedness and extremal argument. Keith Conrad gives the finite orthogonality proof in his handout and Shuichiro Takeda gives lattice-model context. Hongmin Li with OpenAI Codex supplied the derivation, two finite hand calculations, hypothesis boundaries and declaration map. [Subsection](chapters/07-finite-character-projector.md#gram-class-finite-character-projector) · [Sources](sources/SOURCES.md#ch07-gram-class-finite-projector-sources)
+
+### Chapter 3 §3.4.1 — Lebesgue–Radon–Nikodym decomposition
+
+The pinned Mathlib file credits Kexing Ying for Lebesgue decomposition, and its unsigned Hahn supplier credits Johannes Hölzl and Loic Simon. Sébastien Gouëzel supplies the downstream measure-ratio proof used in the book. John K. Hunter supplies the July 2011 printed comparison for the classical finite argument and signed $\sigma$-finite theorem. Hongmin Li with OpenAI Codex supply the English source reading, the two hand calculations and the finite-mass failure examples. The source correspondence has author-level [Lean, read] status. [Textbook exposition](chapters/03-lebesgue-radon-nikodym-decomposition.md#lebesgue-radon-nikodym-decomposition) · [Declaration and consumer map](sources/SOURCES.md#ch03-lebesgue-radon-nikodym-sources)
