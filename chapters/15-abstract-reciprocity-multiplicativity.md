@@ -1,5 +1,7 @@
 # 15.4.3.19 Why the abstract reciprocity map is multiplicative {#abstract-reciprocity-multiplicativity}
 
+[§15.4.3.20](15-profinite-integer-division.md#profinite-integer-division-and-relative-degree) proves the compatible-coordinate division underlying the relative degree and positive-power cancellation used below.
+
 The Sylow isomorphism and the transfer square use the same group homomorphism from a finite quotient to a norm quotient. Its formula starts with a positive-degree Frobenius lift and a prime in an auxiliary fixed group. Two lifts and their product generally have three different auxiliary groups. To multiply their classes, one needs to identify the ratio of the three norms as a norm from the **original** lower group.
 
 For a first example, take the unramified cubic extension of $\mathbb F_3((z))$. Arithmetic Frobenius $F$ fixes $z$. For $F^2,F,F^3$, choose the auxiliary primes $z,-z,z$ in degrees $2,1,3$. Their norms to the base are $z^2,-z,z^3$. The ratio of the product of the first two to the third is $-1=N_{\mathbb F_{27}((z))/\mathbb F_3((z))}(-1)$. The norm classes multiply even though the chosen elements of the base field differ. We will construct the counterpart of this norm witness for arbitrary lifts, including when the quotient of the acting group is nonabelian.

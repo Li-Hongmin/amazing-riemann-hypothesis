@@ -1140,3 +1140,5 @@ Chapter 13 [§13.4.29](../chapters/13-primary-torsion-internal-direct-sum.md) re
 **Chapter 3 §3.4.1 companion.** [From a function on measurable sets to a measure](../chapters/03-measure-of-measurable.md#measure-of-measurable) covers construction on the original measurable space, the all-set trim formula and the residual call. It uses the Chapter 15 cut argument and the existing Chapter 3 length and completion examples as prerequisites.
 
 Chapter 13 [§13.4.30](../chapters/13-dedekind-fractional-ideal-inversion.md) develops the fractional ideal inverse preceding the primary-sum supply. It uses the existing Chapter 17 local proof and finite-module integrality step, and follows the fixed global proof through the inverse law, cancellation, and reverse divisibility.
+
+Chapter 15 continues the abstract reciprocity material in [§15.4.3.20](../chapters/15-profinite-integer-division.md#profinite-integer-division-and-relative-degree) with division in the original compatible residue coordinates, two hand calculations, the exact topological quotient, and normalization of degree and valuation by the same inertia index.
