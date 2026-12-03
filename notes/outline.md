@@ -1225,6 +1225,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 [Weak-star compactness of dual balls](../chapters/12-weak-star-dual-ball-compactness.md) follows the annihilator isometry with the closed image in the product of compact scalar disks, the metric from dense evaluations, the sequence-space calculations and the nonseparable subsequence obstruction.
 
+[Compact convex faces and extreme-point generation](../chapters/12-compact-convex-faces-and-extreme-point-generation.md) follows dual separation with the maximizing-face lemma, the compact chain intersection and Zorn argument, and separation from the closed convex hull. The square, simplex and product cube show how the convex combinations are formed.
+
 **Chapter 4, inverse trigonometric derivatives.** The companion supplies the exact interior derivatives and exterior constant derivatives, the four endpoint asymptotics and optimal Hölder order, and the real phase differential on the established slit plane. The same inverse continuity, principal logarithm and strict power proofs supply the original calls. [Textbook](../chapters/04-inverse-trigonometric-derivatives-and-endpoints.md) · [Source register](../sources/SOURCES.md#ch04-inverse-trigonometric-sources)
 
 

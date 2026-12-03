@@ -638,6 +638,13 @@ Claude Code supplies the archive machine-check record [Community].
 - **Mathlib community.** Kalle Kytölä, Yury Kudryashov and Michał Świętek are credited in the normed weak-dual file. Jan-David Salchow, Sébastien Gouëzel and Jean Lo are credited in the continuous-operator producer. Johannes Hölzl, Mario Carneiro and Yury Kudryashov are credited in the product compactness file. Frédéric Dupuis is credited in the character-space files. [Pinned source register](sources/SOURCES.md#ch12-weak-star-compactness-sources)
 - **Levent Alpöge with Claude.** Authored the A2 quotient and character-space consumers. **Hongmin Li with Codex** wrote the textbook reconstruction, worked examples and topology boundaries. [Textbook](chapters/12-weak-star-dual-ball-compactness.md)
 
+### Chapter 12 compact convex faces and extreme-point generation
+
+- **Mark Krein and David Milman.** The 1940 theorem and its original proof by transfinite maximization and separation. [Original paper](https://doi.org/10.4064/sm-9-1-133-138)
+- **Yaël Dillies and Mathlib contributors.** The pinned Zorn proof and closed-convex-hull argument, with the supporting extremality, separation and topology declarations credited in the source record. [Fixed sources](sources/SOURCES.md#ch12-krein-milman-sources)
+- **Levent Alpöge with Claude.** The A2 finite-dimensional vertex-selection and invariant-form consumers, and the original separation and norming-functional readers. [A2 call sites](sources/SOURCES.md#ch12-krein-milman-sources)
+- **Hongmin Li with AI assistance.** The book's closed-face proof, worked convex combinations and finite-coordinate approximation, and the explanation of how the original declarations use separation. [Textbook](chapters/12-compact-convex-faces-and-extreme-point-generation.md)
+
 ### Chapter 12 Hahn–Banach extension
 
 **Classical and community work.** Haïm Brezis and Richard B. Melrose supply the written classical references. The pinned Mathlib files credit Yury Kudryashov, Heather Macbeth, Yongxi Lin, Frédéric Dupuis and Ruben Van de Velde for the extension and recovery declarations. Levent Alpöge with Claude supply the A2 Schwarz and orbit consumers. [Source register](sources/SOURCES.md#ch12-hahn-banach-sources)

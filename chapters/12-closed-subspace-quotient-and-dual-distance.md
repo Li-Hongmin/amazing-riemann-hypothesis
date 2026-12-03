@@ -81,6 +81,8 @@ In particular $M=\bigcap_{L\in M^\perp}\ker L$. For $x\notin M$, the same functi
 
 **Reading on.** The bounded annihilator in the distance formula is weak-star compact. The companion proves that compactness and explains what it gives after the Hahn–Banach argument above has identified the distance and produced the signed witness. [Weak-star compactness of dual balls](12-weak-star-dual-ball-compactness.md#boundaries-and-reading-notes)
 
+The other use of separation is to recover a given compact convex set from its extreme points. [Compact convex faces and extreme-point generation](12-compact-convex-faces-and-extreme-point-generation.md) proves this via successive maximizing faces and a final separation from the closed convex hull.
+
 ## Remarks on the hypotheses and the original scalarization
 
 **If $M$ is nonclosed.** The quotient seminorm has kernel $\overline M/M$. The distance to $M$ equals the distance to $\overline M$: one inequality follows from inclusion and the other by approximating each point of $\overline M$ by points of $M$ and using continuity of the norm. The annihilators agree by continuity. Therefore the same maximum formula holds, and strict separation holds precisely for $x\notin\overline M$. For example, take $M=c_{00}$, the finitely supported sequences in $\ell^\infty$, and $x_n=1/n$. Truncation gives errors $1/(N+1)\to0$, while $x$ has infinite support. Every bounded $L$ that vanishes on $c_{00}$ vanishes on $x$, and the nonzero coset $[x]$ has zero seminorm. In this example $\overline{c_{00}}=c_0$ by truncation and closedness of $c_0$.
