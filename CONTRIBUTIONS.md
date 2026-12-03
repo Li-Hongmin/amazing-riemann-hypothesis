@@ -1978,6 +1978,11 @@ the exact uses of the representative in the Sylow and closed-subgroup arguments.
 - **Mathlib community and A2.** The pinned convergence-in-measure file credits Rémy Degenne and Kexing Ying. Markus Himmel and Yury Kudryashov are credited in the outer-measure Borel–Cantelli file. Sébastien Gouëzel supplies the completeness converse that consumes the extraction. Levent Alpöge with Claude supply the A2 tensor closure calls. [Source record](sources/SOURCES.md#ch02-convergence-in-measure-sources)
 - **Textbook exposition.** Terence Tao gives the scalar precedent and typewriter example. Hongmin Li with AI assistance explains the fixed extended-metric proof, derives the finite-coordinate common subsequence, and supplies the explicit indices, tail bounds and boundary examples. The new reading is author-level local R3. [Book](chapters/02-functional-equations-and-primitive-characters.md#convergence-in-measure-ae-subsequence) · [Literature](sources/SOURCES.md#ch02-convergence-in-measure-sources)
 
+### Chapter 2 §2.3.2.10 — Almost-everywhere convergence on a finite measure space
+
+- **Mathlib, literature and A2.** Kexing Ying is credited in the pinned Egorov file. The convergence-in-measure file credits Rémy Degenne and Kexing Ying. Terence Tao supplies the printed scalar comparison and the typewriter example. The A2 tensor use is by Levent Alpöge with Claude. [Sources](sources/SOURCES.md#ch02-finite-measure-converse-sources)
+- **Textbook exposition.** Hongmin Li with OpenAI Codex explains the tail unions, representative replacements and all-subsequence quantifiers, calculates the weighted-atom example, and gives the measurable-error and nonmeasurable-bad-set examples. [Section](chapters/02-functional-equations-and-primitive-characters.md#finite-measure-converse-and-subsequence-criterion)
+
 ### Chapter 2 §§2.3.2.7.4–6 — Hölder and Bochner products
 
 - **Frigyes Riesz** gives the historical finite-sum and conjugate integral comparisons, equations (1) and (5). The source record distinguishes the attribution of the finite-sum triangle inequality, equation (2), from the derivation of the integral triangle inequality, equation (6). [Source record](sources/SOURCES.md#chapter-2-hölder-and-bochner-products)
