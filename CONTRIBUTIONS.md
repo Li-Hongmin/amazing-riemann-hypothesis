@@ -3743,3 +3743,11 @@ Levent Alpöge with Claude supplied the archived construction. Mathlib contribut
 - **Classical source.** J. S. Milne supplies the cited prime-product containment lemma, fractional ideal group theorem and quadratic integer basis. [Printed references](sources/SOURCES.md#ch13-dedekind-fractional-ideal-inversion)
 - **Formal contributions.** Kenji Nakagawa, Anne Baanen and Filippo A. E. Nuccio are credited in the pinned inverse and Dedekind ideal files. The Mathlib community supplies the algebra and torsion infrastructure, and Levent Alpöge with Claude supplies the A2 matrix consumer. [Declaration map](sources/SOURCES.md#ch13-dedekind-fractional-ideal-inversion)
 - **Book exposition.** Hongmin Li with Codex assistance connects the fixed minimal-prime-product proof and the converse to the primary-sum source graph. The page reuses the proofs and examples of §§17.4.20–21 and evaluates both examples by the original inverse test. [§13.4.30](chapters/13-dedekind-fractional-ideal-inversion.md)
+
+<a id="group-filter-basis-to-krull-topology-contributions"></a>
+
+### Chapter 6 §6.4.42 Group filter bases and the Krull topology
+
+- **Patrick Massot and Mathlib contributors** supply the group filter basis construction and its filter and continuity inputs. **Sebastian Monnet** is credited for the Krull topology file. **Levent Alpöge with Claude** supply the A2 consumers for finite fixers and open stabilizers. [Pinned declarations and A2 calls](sources/SOURCES.md#group-filter-basis-to-krull-topology-source)
+- **Dikran Dikranjan and J. S. Milne** give the classical group topology criterion, integer and permutation illustrations, and finite-layer Galois topology precedents recorded in the source register. [Print references](sources/SOURCES.md#group-filter-basis-to-krull-topology-source)
+- **Hongmin Li with Codex** supplied the English derivation, both hand calculations, the deletion test and the declaration-by-declaration account of the pinned production and consumption. The scope is author-level local R3. Independent mathematical reviews, compiled reachability and kernel replay are [Open]. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#group-filter-basis-to-krull-topology)
