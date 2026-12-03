@@ -4566,7 +4566,7 @@ $$
 hz_j^x-z_j^y\in\varpi^{a_j}\mathcal O^{n'}\qquad(j\in I).
 \tag{6}
 $$
-Use precisely $I$ and the two families above. In particular, the Witt statement includes an empty index set. Its production is retained as a named input.
+Use precisely $I$ and the two families above. In particular, the Witt statement includes an empty index set. Its production is read in [§7.4.3.37](#weighted-integral-witt).
 
 Set $M=y-hx$. If $a_j=0$, the vector $b_j$ belongs to both preimages, so $yb_j$ and $xb_j$ are integral. The entries of $h$ are integral, hence $Mb_j=yb_j-hxb_j$ is integral. If $a_j>0$, for each target coordinate $r$ there is an integral $w_{jr}$ with $(hz_j^x-z_j^y)_r=\varpi^{a_j}w_{jr}$ by (6). The definition of the normalized columns yields
 $$
@@ -4665,6 +4665,139 @@ The integral shift preserves height since $x$ and $x_0$ give the same map to the
 **Provenance.** The comparison and its lattice lemmas are from the fixed A2 proofs by Levent Alpöge with Claude, using the Mathlib valuation, quotient and matrix infrastructure. This section supplies the English derivation and the two examples and failure tests. Shuichiro Takeda's author preprint arXiv:1206.3589v2 (7 July 2012), printed pp. 2–3 and §6, pp. 19–22, gives the lattice-model motivation. Conjecture 6.6 on p. 21 is the analogous integral orbit question in his setting, formulated with equality of stabilizer characters and lattice conditions. The exact weighted Gram comparison and the named Witt interface used here are sourced to A2. [Takeda preprint](https://arxiv.org/pdf/1206.3589v2#page=21) · [Journal edition](https://www.mathjournals.org/jrms/2014-029-003/2014-029-003-006.html)
 
 [Fixed declarations and reading scope](../sources/SOURCES.md#ch07-equal-height-gram-class-sources)
+
+<a id="weighted-integral-witt"></a>
+
+#### 7.4.3.37 Weighted integral Witt lifting
+
+**Motivation.** The equal-height Gram-class comparison uses an integral target unitary to remove the poles of two matrices in one source basis. A column with a pole of order three needs three powers of the uniformizer in its normalized error. A pole of order one needs just one. The mixed pairing of those columns contributes at the smaller depth. The lifting proof must therefore preserve the short column's congruence while it improves the long column.
+
+**Example.** In a hyperbolic plane over an unramified extension of $\mathbb Q_3$, take the standard basis and the target columns $16e_2$ and $e_1/13+27e_2$. The depths are $1$ and $3$. The source mixed pairing is $1$ and the target mixed pairing is $16/13$. Their difference $3/13$ has order one. The exchange of basis vectors achieves both first residues. Two integral corrections then improve the second column and keep the first congruence.
+
+**Definitions.** Let $L$ be a complete valued field with valuation $v$ in the multiplicative integers with zero adjoined. Put $\mathcal O=\{x:v(x)\le1\}$. The original hypothesis `IsUnramInv` on $\varpi$, a ring endomorphism $\sigma$ of $L$, and $q\in\mathbb N$ has seven clauses. The map $\sigma$ squares to the identity and preserves $v$. It fixes $\varpi$, whose value corresponds to the additive integer $-1$. There exists $t\in\mathcal O$ with $v(\sigma(t)-t)=1$. Finally $q\ge2$ and the residue field has $q^2$ elements. In particular $\varpi\ne0$, $\varpi\mathcal O$ is the maximal ideal, and $\sigma$ preserves all its powers. The theorem separately requires `Odd q`, so the residue characteristic is odd.
+
+Let $n'\ge0$, and let the hermitian matrix $J=J_T$ belong to $\mathrm{GL}_{n'}(\mathcal O)$, with both $J$ and $J^{-1}$ integral. The original hermitian condition is $\sigma(J_{ij})=J_{ji}$. For the conjugate transpose $B^\dagger=(\sigma(B))^t$ put
+$$
+H(u,v)=u^\dagger Jv,\qquad K_J=\{h\in\mathrm{GL}_{n'}(\mathcal O):h^\dagger Jh=J\}.
+$$
+For scalars, the archive's `DvdPow` at $m$ means membership in $\varpi^m\mathcal O$, with an integral quotient. For vectors and matrices this means membership entry by entry. A finite integral family $(u_i)_{i\in I}$ satisfies `IndepMod` if every relation $\sum_i d_i u_i\in\varpi\mathcal O^{n'}$ with $d_i\in\mathcal O$ forces each $d_i\in\varpi\mathcal O$. This is independence of its reductions.
+
+**Lemma 1 (starting modulo the uniformizer) [Lean, read].** Under the field and form hypotheses above, take finite integral families $z,z'$ with each family independent modulo $\varpi$. If $H(z'_i,z'_j)-H(z_i,z_j)\in\varpi\mathcal O$ for all pairs, there is one $h_1\in K_J$ with $h_1z_i-z'_i\in\varpi\mathcal O^{n'}$ for every $i$.
+
+*Proof.* The production `IntWittBase.witt_mod_base` first uses the named residue pairing input `hermitian_integral_vectors_pairing`. It supplies one integral matrix $f_0$ with $f_0^\dagger J f_0-J$ divisible by $\varpi$ and $f_0z_i-z'_i$ divisible by $\varpi$ for all $i$. The named Newton step `unitaryGroup_newton_lift_step` produces integral matrices $f_{k+1}$ from $f_k$. The difference $f_{k+1}-f_k$ is divisible by $\varpi^{k+1}$, and the defect $f_{k+1}^\dagger Jf_{k+1}-J$ is divisible by $\varpi^{k+2}$. Thus the sequence has these properties by induction starting at $k=0$.
+
+Use completeness entry by entry, via the named `exists_limit_dvdUniformizerPow_cauchy` input, to take $h_1$ with $h_1-f_k$ divisible by $\varpi^{k+1}$ for all $k$. It is integral by comparison with $f_0$. The exact defect identity is
+$$
+h_1^\dagger Jh_1-J
+=(h_1-f_k)^\dagger Jh_1+f_k^\dagger J(h_1-f_k)+(f_k^\dagger Jf_k-J).
+$$
+Each term lies in $\varpi^{k+1}\operatorname{Mat}_{n'}(\mathcal O)$, using preservation under $\sigma$. A nonzero entry has finite valuation order, so the defect vanishes. Now $J^{-1}h_1^\dagger J$ is an integral left inverse and hence the inverse of the square matrix over $L$. The first congruences hold because $h_1-f_0$ is divisible by $\varpi$ and all $z_i$ are integral.
+
+**Lemma 2 (one simultaneous Hensel step) [Lean, read].** Keep the valuation, involution, oddness and form hypotheses. For this step the field need not be complete. Take $k\ge1$ and finite integral families $u,v$ with $u$ independent modulo $\varpi$. Suppose $v_i-u_i\in\varpi^k\mathcal O^{n'}$ and $H(v_i,v_j)-H(u_i,u_j)\in\varpi^{k+1}\mathcal O$ for all $i,j$. Then one $g\in K_J$ satisfies both $g-I\in\varpi^k\operatorname{Mat}_{n'}(\mathcal O)$ and $gu_i-v_i\in\varpi^{k+1}\mathcal O^{n'}$ for all $i$.
+
+*Proof.* The production `IntWitt.hensel_step` takes the integral quotients $w_i=(v_i-u_i)/\varpi^k$. Using $\sigma(\varpi)=\varpi$ gives
+$$
+H(v_i,v_j)-H(u_i,u_j)
+=\varpi^k\bigl(H(u_i,w_j)+H(w_i,u_j)+\varpi^k H(w_i,w_j)\bigr).
+$$
+Cancel the nonzero $\varpi^k$. The bracket is divisible by $\varpi$, and the last term in it is divisible by $\varpi$ by integrality and $k\ge1$. Thus $H(u_i,w_j)+H(w_i,u_j)$ vanishes modulo $\varpi$. This is the compatibility condition used to prescribe a skew-hermitian correction on all the given columns.
+
+The named integral dual input `exists_integral_dual_of_independentModUniformizer` gives integral rows $a_i$ with $a_i u_j=\delta_{ij}$. The named skew lift `exists_integral_skew_hermitian_lift_mod_uniformizer` takes those rows and the compatibility just proved and returns a single integral $C$ with $C^\dagger=-C$ and $Cu_i-Jw_i\in\varpi\mathcal O^{n'}$ for all $i$. The named Cayley input `cayley_transform_integral_unitary_congruent_one` gives one $g\in K_J$ with $g-I\in\varpi^k\operatorname{Mat}_{n'}(\mathcal O)$ and
+$$
+g-I-\varpi^kJ^{-1}C\in\varpi^{k+1}\operatorname{Mat}_{n'}(\mathcal O).
+$$
+The full error is
+$$
+gu_i-v_i=(g-I-\varpi^kJ^{-1}C)u_i+\varpi^kJ^{-1}(Cu_i-Jw_i).
+$$
+Both summands are divisible by $\varpi^{k+1}$, using integrality of $J^{-1}$. This proves the family step at the stated depth.
+
+**Theorem (weighted integral Witt lifting) [Lean, read].** Under the hypotheses on $L,\varpi,\sigma,q$ and $J$ above, let $I$ be finite, and let $a_i\in\mathbb N$ with $a_i\ge1$ for all $i\in I$. Take $z,z'$ with every $z_i,z'_i\in\mathcal O^{n'}$, and suppose each family is independent modulo $\varpi$. If
+$$
+H(z'_i,z'_j)-H(z_i,z_j)\in\varpi^{\min(a_i,a_j)}\mathcal O\qquad(i,j\in I),
+$$
+then there exists **one** $h\in K_J$ such that
+$$
+hz_i-z'_i\in\varpi^{a_i}\mathcal O^{n'}\qquad(i\in I).
+$$
+
+*Proof.* For $k\ge1$ the invariant is a single $h_k\in K_J$ with $h_kz_i-z'_i\in\varpi^{\min(a_i,k)}\mathcal O^{n'}$ for every $i$. At $k=1$ all required pairwise Gram differences are divisible by $\varpi$ since $\min(a_i,a_j)\ge1$. Lemma 1 establishes the invariant.
+
+Given $h_k$, set $I_k=\{i\in I:k<a_i\}$. Apply Lemma 2 to $u_i=h_kz_i$ and $v_i=z'_i$ on $I_k$. The vectors are integral. The current source reductions remain independent since $h_k^{-1}$ is integral and transports any relation modulo $\varpi$ back to the original family. Restricting to $I_k$ preserves independence, by extending the relation coefficients by zero on its complement. The invariant gives $v_i-u_i\in\varpi^k\mathcal O^{n'}$ after negating the original error. Moreover,
+$$
+H(z'_i,z'_j)-H(h_kz_i,h_kz_j)=H(z'_i,z'_j)-H(z_i,z_j).
+$$
+This identity holds at every stage because $h_k$ is exactly unitary. On $I_k$, $\min(a_i,a_j)\ge k+1$, which supplies the full next Gram congruence for the step.
+
+Take the one output $g$ and set $h_{k+1}=gh_k$. The correction acts on the current column $h_kz_i$, which gives the multiplication order. The product belongs to $K_J$. For each active $i$ the new error is divisible by $\varpi^{k+1}$, the desired value of $\varpi^{\min(a_i,k+1)}$. For $i$ outside $I_k$, $a_i\le k$ and
+$$
+h_{k+1}z_i-z'_i=(g-I)h_kz_i+(h_kz_i-z'_i).
+$$
+The first term belongs to $\varpi^k\mathcal O^{n'}\subseteq\varpi^{a_i}\mathcal O^{n'}$, since $h_kz_i$ is integral. The second already has depth $a_i$. Thus those columns retain their attained congruences through every later correction.
+
+The archive stops at $K=1+\sum_{i\in I}a_i$. Each $a_i$ is at most the sum, so $\min(a_i,K)=a_i$. Any positive height at least all the $a_i$ suffices. For $I=\varnothing$, $K=1$ and the identity witnesses the vacuous conclusion. If $n'=0$, reduction gives the zero vector space. An index in a nonempty family would give a forbidden relation by taking coefficient $1$ on that index and $0$ elsewhere. Thus $I$ is empty and the unique rank-zero identity works.
+
+**Two hand calculations [Expository].** In each case take $L=\mathbb Q_p(\eta)$ with $\eta^2=d$, using $(p,d)=(3,-1)$ and $(5,2)$ respectively. The two polynomials are irreducible modulo $p$ since $-1$ is a nonsquare in $\mathbb F_3$ and $2$ is a nonsquare in $\mathbb F_5$. The valuation order of a nonzero $s+t\eta$ is the smaller of the two coefficient orders, with the order of zero taken as infinite. Indeed, after taking out each factor's smaller power of $p$, the two normalized residues are nonzero in the quadratic residue field and their product is nonzero. Completeness follows from completeness of the two $\mathbb Q_p$ coordinates. Thus $\mathcal O=\mathbb Z_p[\eta]$, $\varpi=p$ and the residue field has $p^2$ elements. Conjugation $\eta\mapsto-\eta$ preserves order and fixes $p$. The difference on $\eta$ is $-2\eta$, a unit. This gives every clause of the unramified hypothesis with $q=p$ odd.
+
+In the hyperbolic plane use $J=S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, whose inverse is itself, and $z_1=e_1$, $z_2=e_2$. For a unit $u\in\mathbb Z_p$ put $D(u)=\operatorname{diag}(u,u^{-1})$. Then $D(u)^\dagger JD(u)=J$ and $S^\dagger JS=J$. Both matrices and both inverses are integral. The layer $h_k=SD(u_k)$ has columns $(u_ke_2,u_k^{-1}e_1)$. Its next left factor is $g_k=D(u_k/u_{k+1})$ because $S$ interchanges the diagonal entries under conjugation. We take $u_k=1+p+\cdots+p^{k-1}$, so $h_1=S$. More explicitly,
+$$
+g_k-I=\operatorname{diag}(-p^k/u_{k+1},p^k/u_k).
+$$
+For depths $(a,b)$, put $U=u_b$, $z'_1=(U+p^a)e_2$, and $z'_2=U^{-1}e_1+p^be_2$. The target reductions are $(e_2,e_1)$, so both families are independent. Their Gram matrices, in source and target order, and their difference are
+$$
+\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}0&1+p^a/U\\1+p^a/U&2p^b/U\end{pmatrix},\qquad
+\begin{pmatrix}0&p^a/U\\p^a/U&2p^b/U\end{pmatrix}.
+$$
+The mixed entries of the target Gram are units, and each mixed difference has order exactly $a$. The diagonal differences have the required depths $a,b$ since the first is zero and $2/U$ is a unit. At each layer write the errors $h_kz_i-z'_i$ as $E_1e_2$ and $E_{21}e_1-p^be_2$. Then $E_1=u_k-U-p^a$ and $E_{21}=(U-u_k)/(u_kU)$. These formulas also give each integral quotient at the precision shown in the tables.
+
+**Calculation 1, residue characteristic three.** Take $(a,b)=(1,3)$, so $U=13$, $z'_1=16e_2$ and $z'_2=e_1/13+27e_2$. Both mixed differences are $3/13$, and the second diagonal difference is $54/13$.
+
+| Layer $k$ | $h_k$ | $E_1$ | $E_{21}$ | Verified precision for the two errors | Active at $k$ | Frozen at $k$ |
+|---|---|---:|---:|---|---|---|
+| 1 | $S$ | $-15$ | $12/13$ | $3,3$ | $2$ | $1$ |
+| 2 | $SD(4)$ | $-12$ | $9/52$ | $3,9$ | $2$ | $1$ |
+| 3 | $SD(13)$ | $-3$ | $0$ | $3,27$ | none | $1,2$ |
+
+At the first correction $g_1=D(1/4)$ the first error increases by $3e_2$. At the second, $g_2=D(4/13)$, it increases by $9e_2$. In both steps the first error stays in $3\mathcal O^2$ even though the vector in that column moves. The active second column has Gram difference $54/13$ at both steps, divisible by $9$ and $27$ respectively. Its last error is $-27e_2$. The one matrix $SD(13)$ attains the two requested precisions.
+
+**Calculation 2, residue characteristic five.** Take $(a,b)=(2,4)$, so $U=156$, $z'_1=181e_2$ and $z'_2=e_1/156+625e_2$. Both mixed differences are $25/156$, and the second diagonal difference is $1250/156$.
+
+| Layer $k$ | $h_k$ | $E_1$ | $E_{21}$ | Verified precision for the two errors | Active at $k$ | Frozen at $k$ |
+|---|---|---:|---:|---|---|---|
+| 1 | $S$ | $-180$ | $155/156$ | $5,5$ | $1,2$ | none |
+| 2 | $SD(6)$ | $-175$ | $150/936$ | $25,25$ | $2$ | $1$ |
+| 3 | $SD(31)$ | $-150$ | $125/4836$ | $25,125$ | $2$ | $1$ |
+| 4 | $SD(156)$ | $-25$ | $0$ | $25,625$ | none | $1,2$ |
+
+The factor $g_1=D(1/6)$ lifts both columns. The entire Gram difference is divisible by $25$ at this step. At the following corrections $g_2=D(6/31)$ and $g_3=D(31/156)$ the first column moves by $25e_2$ and $125e_2$, respectively, preserving its error modulo $25$. The second diagonal difference is divisible by $125$ and $625$, as required on the singleton active set. The terminal matrix $SD(156)$ has errors $-25e_2$ and $-625e_2$. In both examples the remaining steps up to the archive's larger stopping height may use the identity once the active set is empty.
+
+**Failure without independence of either family.** In the same hyperbolic plane take a single column with depth one and $z_1=e_1$, $z'_1=pe_1$. Both Gram entries are zero. The source reduction is nonzero and the target reduction is zero. Any integral unitary reduces to an invertible matrix and so cannot send one to the other. Exchanging the two families gives the counterexample with the target independence retained.
+
+**Failure with the mixed Gram condition deleted.** Take depths $(2,3)$ and $z=(e_1,e_2)$, $z'=((1+p)e_1,e_2)$. Both reductions are bases, the two individual norms still agree exactly, and all entries agree modulo $p$. The mixed difference is $p$. If an integral unitary had the two prescribed congruences, write $hz_i=z'_i+\delta_i$ with $\delta_i\in p^{a_i}\mathcal O^2$. Expanding $H(hz_1,hz_2)$ around the target gives errors in $p^2\mathcal O$, $p^3\mathcal O$, and $p^5\mathcal O$ from the two linear terms and the quadratic term. This gives $1=H(z_1,z_2)\equiv1+p\pmod{p^2}$, a contradiction. Each column by itself is attained even exactly, by $D(1+p)$ for the first and by $I$ for the second.
+
+**Return to the equal-height comparison.** The original `GramEq` tests all $m,m'\in\mathcal O^n$ and $c\in\mathcal O$ such that both $x(cm)$ and $x(cm')$ are integral. For each test it asserts
+$$
+c\bigl(H(ym,ym')-H(xm,xm')\bigr)\in\mathcal O .
+$$
+Use the common source basis $b_j=Ve_j$ from the equal-height comparison, with $V,V^{-1}$ integral and preimage criterion $V^{-1}b\in\prod_j\varpi^{a_j}\mathcal O$. The comparison supplies the two integral, residually independent normalized families $z_j^x=\varpi^{a_j}xb_j$ and $z_j^y=\varpi^{a_j}yb_j$ on $a_j>0$. The scalar $c=\varpi^{\max(a_i,a_j)}$ makes both $cb_i$ and $cb_j$ eligible in the common preimage lattice. The fixedness of $\varpi$ gives
+$$
+H(z_i^y,z_j^y)-H(z_i^x,z_j^x)
+=\varpi^{\min(a_i,a_j)}c\bigl(H(yb_i,yb_j)-H(xb_i,xb_j)\bigr).
+$$
+This is the paired precision consumed at `ExistsIntUnitaryOfGramClass.lean:73–74`. It comes from one permitted specialization of the original universally quantified test.
+
+The call returns one $h$ for all positive-depth columns. For any positive-depth $j$, write $hz_j^x-z_j^y=\varpi^{a_j}w_j$ with $w_j$ integral. Then
+$$
+\varpi^{a_j}(y-hx)b_j=-\varpi^{a_j}w_j,
+$$
+and cancellation gives $(y-hx)b_j=-w_j$. For depth zero, both $xb_j$ and $yb_j$ already belong to the target lattice and so does their difference after applying $h$ to the first. Thus $(y-hx)V$ is integral, and right multiplication by the integral $V^{-1}$ gives $y-hx$ integral in the original coordinates. In the extremal sum this is one $h$ per comparison pair, shared by all columns of that pair.
+
+**Reading scope.** The weighted induction, the mod-$\varpi$ initialization and the family step are local author-level readings of the A2 production bodies. The six named inputs in Lemmas 1 and 2 are used at their displayed interfaces. The equal-height comparison's actual same-source preliminary review accepted its five selected conclusions under the named inputs recorded there. That review retains its original scope. The new section's same-source preliminary review, actual different-source final review, Lean kernel replay and reachability from Main are [Open].
+
+Shuichiro Takeda's author preprint gives the lattice-model context. Conjecture 6.6 on printed p. 21 formulates the analogue of the integral orbit comparison using lattice and character conditions. The weighted lifting theorem here comes from A2. [Takeda, arXiv:1206.3589v2, 7 July 2012, §6, pp. 19–22](https://arxiv.org/pdf/1206.3589v2#page=21)
+
+[Fixed declarations and reading scope](../sources/SOURCES.md#ch07-weighted-integral-witt-sources)
 
 ## 7.5 Remarks and formalization notes
 
@@ -5324,6 +5457,8 @@ The full decomposition into ordinary and twisted parts uses the named `UAtom`, `
 - **Equal-height Gram-class comparison [Lean, read], local R3.** [§7.4.3.36](#equal-height-gram-class-integral-unitary) gives one integral unitary for all columns using the common preimage lattice and the named integral Witt theorem. [Fixed declarations](../sources/SOURCES.md#ch07-equal-height-gram-class-sources)
 - **Named supplies [Lean], R2 in this reading.** The finite Gram-class sum and the self-dual lattice factorization supply items 2–3 in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
 - **Textbook contribution [Expository].** The finite-support proof, two rank-one calculations and cyclicity counterexamples follow the fixed A2 definitions. Author-level reading applies to the listed interface and production bodies. The 3 December same-source preliminary review accepted five selected conclusions of §7.4.3.33 under its named inputs. Different-source final review, Lean replay and reachability from Main are [Open].
+- **Weighted integral Witt lifting [Lean, read], local R3.** [§7.4.3.37](#weighted-integral-witt) follows the modulo-uniformizer start and the family Hensel step into one integral unitary meeting every column depth. [Fixed declarations](../sources/SOURCES.md#ch07-weighted-integral-witt-sources)
+
 
 ### 7.6.2 Cross-chapter interfaces referenced in the Part II roadmap (nodes P8–P12, P15–P16, P18)
 

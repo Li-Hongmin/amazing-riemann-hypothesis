@@ -3664,3 +3664,7 @@ Levent Alpöge with Claude supplied the A2 comparison, its lattice lemmas, and t
 - **Levent Alpöge with Claude.** A2's use of the original DVR fraction-field localization and of the pullback principal open in restricting global functions. [A2 consumers](sources/SOURCES.md#ch18-localization-stalk-sources)
 - **The Stacks Project contributors.** The printed fraction, sheaf and scheme comparisons cited for this section. [Literature](sources/SOURCES.md#ch18-localization-stalk-sources)
 - **Hongmin Li with OpenAI Codex assistance.** The explicit inverse on representatives, the germ calculation with an annihilating witness, the proof using the restricted sheaf, and the modular and dual-number hand calculations. [Proof and examples](chapters/18-localization-stalk-isomorphism.md#ch18-localization-stalk-isomorphism)
+
+### Chapter 7 §7.4.3.37 — Weighted integral Witt lifting
+
+Levent Alpöge with Claude supplied the weighted induction, base case and family Hensel production in A2. Mathlib contributors supplied the underlying matrix and valuation interfaces. Shuichiro Takeda provides the lattice-model context. Hongmin Li with OpenAI Codex supplied the English derivation, the two layer-by-layer computations and the examples isolating the independence and Gram hypotheses. The scope is local author-level R3. [Textbook](chapters/07-chains-of-theta-lifts.md#weighted-integral-witt) · [Sources and review scope](sources/SOURCES.md#ch07-weighted-integral-witt-sources)
