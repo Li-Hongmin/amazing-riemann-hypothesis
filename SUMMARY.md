@@ -22,6 +22,7 @@
 - [3. Prime sums with a sign: the Landau-window criterion](chapters/03-landau-window-criterion.md)
   - [The Lebesgue–Radon–Nikodym decomposition](chapters/03-lebesgue-radon-nikodym-decomposition.md)
   - [From a function on measurable sets to a measure](chapters/03-measure-of-measurable.md)
+  - [Measurable supersets of least mass](chapters/03-measurable-mass-envelope.md)
 <!-- Chapter 3, §3.4.1 includes #almost-everywhere-differentiation-of-an-interval-integral, #vitali-disjoint-ae-covering, and #vitali-radon-nikodym-ratio. -->
 <!-- Chapter 3 includes §3.7.3, How a ramified shell integral becomes a finite Gauss sum (#ramified-gauss-sums). -->
 <!-- Chapter 3, §3.4.1 includes #from-compact-exhaustions-to-radon-inner-regularity. -->
