@@ -3964,3 +3964,11 @@ Hongmin Li with OpenAI Codex wrote the English derivation of the right correctio
 - **[Lean]** Levent Alpöge with Claude supplies the fixed A2 formalization and its calls in the closed-subgroup and pro-prime dimension arguments. [A2 record](sources/SOURCES.md#chapter-18-simple-coefficient-sources)
 - **[Community]** Mathlib contributors supply the pinned infrastructure, including the open-subgroup and locally constant range libraries. Andrew Sutherland with Claude Code reports separate archive-level machine checks. [Pinned sources](sources/SOURCES.md#chapter-18-simple-coefficient-sources) · [Community verification](https://math.mit.edu/~drew/grh/)
 - **[Expository]** Hongmin Li with OpenAI Codex assistance supplies the textbook reconstruction, finite coefficient descent, worked computations and failure examples. [Subsection](chapters/18-simple-coefficient-criterion.md#simple-coefficient-criterion-for-p-dimension)
+
+<a id="ch13-coefficient-primes-credits"></a>
+
+### Chapter 13 §13.4.35 — Coefficient primes and primitive polynomial factors
+
+**Community and original sources.** Mathlib contributors Kenny Lau and Aaron Anderson are credited in the pinned polynomial UFD, polynomial ring supplement, content and Gauss lemma files. The source register credits the accompanying normalization and factor-count files. The Stacks Project and J. S. Milne document the classical algebra. J. A. Green supplies the original finite-group literature, and Levent Alpöge with Claude supply the A2 label multiset and its consumers. [Sources](sources/SOURCES.md#ch13-coefficient-primes-sources)
+
+**Book exposition.** Hongmin Li with OpenAI Codex supplied the two power-divisibility recoveries on the same original polynomial, the unit formula with fixed representatives, two hand calculations, and the boundary example for a non-atomic GCD domain. [Textbook section](chapters/13-coefficient-primes-and-primitive-factors.md#ch13-coefficient-primes)
