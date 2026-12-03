@@ -3855,8 +3855,21 @@ The elementary slice integrability, countable exponential fibers, completeness m
 Compiled constant cone SHA-256 `79d1d8f55d3525be7224acf3486db8746f1d790f5f44b76e561c9b34f7bbc17f`. Project parent table SHA-256 `30fb816eb8f095cb280a525a470e477fa6b99e4aea6c6413dc44c7b80d79b41b`.
 
 ```text
-$(cat mathlib-sha256.txt a2-sha256.txt)
-$(shasum -a 256 driver-2003.pdf mactutor-morera.html)
+6cf381a10ed0a913dd7bec999e88ab183d2579fc4445c4e795994e16e4be874f  Mathlib/Analysis/Complex/HasPrimitives.lean
+7a2022a8a02dbef3b5466edd2ba9e4123a898f1e0b0dc5dc320104832405f14b  Mathlib/Analysis/Complex/CauchyIntegral.lean
+490172bf01117e29c87695714ab37333118560a458f2682456a3931846b1961e  Mathlib/Analysis/Complex/RemovableSingularity.lean
+b7c53c14ea891c62786102c2ab5836616762de23b9f30c094c08000569e897c6  Mathlib/MeasureTheory/Integral/CircleIntegral.lean
+7801deae1fa630bca3f1966f17b9005e0e9dfc86be62f7abd14e88bece1a26cc  Mathlib/MeasureTheory/Integral/DivergenceTheorem.lean
+db0a44702615c879abb084e3d950085f0f9b3fd71fddbf57105ad4d9cfea92e8  Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean
+db9f37f08bcce379c502549f604c0e98bf4a39b3a3440606861bbac847f2a1a9  Mathlib/NumberTheory/LSeries/RiemannZeta.lean
+9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc  ../lean.tar.gz
+fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774  lake-manifest.json
+017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939  src/Main.lean
+31607eeeb241b21f7b7c906f696ad2d8ab8e2b6ed1601ebf5758596e209d3924  src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivBound.lean
+09cecdc73b3b1e776559e50ecd14719a332ebf1acf87ba5e3f8a8dcf41ac635e  src/GroundTheory/GlobalFields/TateThesis/NonvanishingLandau.lean
+5b1552ac13442150f6900f37b9b44eff1491fad1bebe2ec07a959eecb9bcfe02  src/Formalism/GammaFactorNonvanishing/CritLine.lean
+6cbedf40e3c4336107ea87faeea8ce21cfe185b3b0ee45f6bb2753664a2b45f1  driver-2003.pdf
+95ef63fc4e8b95b805995d7389c3f533d50fb09de909115323e33d1cbfd9339e  mactutor-morera.html
 ```
 
 ### Chapter 1, §1.2.2.3 — Laurent constant at one
