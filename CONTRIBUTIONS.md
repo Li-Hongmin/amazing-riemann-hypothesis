@@ -4004,3 +4004,10 @@ Hongmin Li with OpenAI Codex wrote the English derivation of the right correctio
 - **Archive authors.** Levent Alpöge with Claude supplies the Hermitian exponential injection, Gram logarithm, polar factorization and its continuous component in A2. [Archive and locations](sources/SOURCES.md#chapter-9-positive-invertible-matrix-logarithm)
 - **Mathlib community.** Frédéric Dupuis is credited for the exponential and logarithm file, Jireh Loreaux for the continuity file, and Hans Parshall for the matrix operator-norm file. Nicholas J. Higham provides the classical principal-logarithm reference. [Pinned files and literature](sources/SOURCES.md#chapter-9-positive-invertible-matrix-logarithm)
 - **This book.** Hongmin Li with OpenAI Codex assistance supplies the finite-dimensional exposition, common spectral interval and polynomial norm estimate, worked examples, failure boundaries and mapping to the existing polar objects. [Chapter 9 textbook page](chapters/09-positive-invertible-matrix-logarithm.md)
+
+
+### Chapter 3 §3.4.1 companion · Disjoint finite restrictions
+
+**Sources.** The pinned files for measure restriction, measure equality and the finiteness classes credit Johannes Hölzl and Mario Carneiro. The set disjointification file credits Johannes Hölzl, Yaël Dillies and David Loeffler. The Lebesgue decomposition file credits Kexing Ying. Matthijs Vákár and Luke Ong give the printed comparison of the two finiteness conditions. [Source register](sources/SOURCES.md#chapter-3-sigma-finite-disjoint-restrictions-sources)
+
+**Exposition.** Hongmin Li with AI assistance gives the same-partition theorem with every measurable test, reads the fixed restriction and RN sum bodies, and works out the real-line and infinite-atom examples and the deleted-hypothesis tests. The direct reading is local R3. [Textbook section](chapters/03-sigma-finite-disjoint-restrictions.md#sigma-finite-disjoint-restrictions)

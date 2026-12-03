@@ -54,6 +54,8 @@ This is the same test as the source's sum of the bounds on $A\cap E$ and $A\setm
 
 ## Restoring the original measures
 
+[Disjoint finite restrictions and the Radon–Nikodym sum](03-sigma-finite-disjoint-restrictions.md#sigma-finite-disjoint-restrictions) gives the direct proof of the restriction identity and the precise finiteness requirements for its use here.
+
 The instance first reduces the s-finite numerator to finite summands using `HaveLebesgueDecomposition.sfinite_of_isFiniteMeasure`. In the finite-numerator branch, the reference is still the original $\sigma$-finite measure. We prove that branch and then apply the s-finite sum.
 
 **Finite numerator, $\sigma$-finite reference.** Let $W_n$ be the increasing measurable finite-mass spanning sets of $\mu$, and put $D_n=W_n\setminus\bigcup_{j<n}W_j$. These are measurable, pairwise disjoint and of finite $\mu$-mass, and they cover $X$ because each point has a first index of membership. Both measures are restricted on the same space $X$. The numerator $\rho_n=\rho|_{D_n}$ is finite because the numerator in this branch is finite. The reference $\mu_n=\mu|_{D_n}$ is finite by $\mu(D_n)<\infty$. Apply the finite theorem and choose its pair $s_n,g_n$ so that

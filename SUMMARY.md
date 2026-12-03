@@ -26,6 +26,7 @@
   - [From a function on measurable sets to a measure](chapters/03-measure-of-measurable.md)
   - [Real order completeness and interval compactness](chapters/03-real-order-interval-compactness.md)
   - [Measurable supersets of least mass](chapters/03-measurable-mass-envelope.md)
+  - [Disjoint finite restrictions and the Radon–Nikodym sum](chapters/03-sigma-finite-disjoint-restrictions.md)
 <!-- Chapter 3, §3.4.1 includes #almost-everywhere-differentiation-of-an-interval-integral, #vitali-disjoint-ae-covering, and #vitali-radon-nikodym-ratio. -->
 <!-- Chapter 3 includes §3.7.3, How a ramified shell integral becomes a finite Gauss sum (#ramified-gauss-sums). -->
 <!-- Chapter 3, §3.4.1 includes #from-compact-exhaustions-to-radon-inner-regularity. -->

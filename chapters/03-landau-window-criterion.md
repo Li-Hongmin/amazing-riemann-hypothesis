@@ -3054,6 +3054,8 @@ Extended nonnegative addition is continuous here. If $g(x)=\infty$, the absolute
 
 [From a function on measurable sets to a measure](03-measure-of-measurable.md#measure-of-measurable) constructs the measure used for the residual in the finite decomposition. [Measurable supersets of least mass](03-measurable-mass-envelope.md#measurable-mass-envelope) supplies the measurable finite spanning sets and the replacement of finite-mass test sets in the density comparison.
 
+[Disjoint finite restrictions and the Radon–Nikodym sum](03-sigma-finite-disjoint-restrictions.md#sigma-finite-disjoint-restrictions) proves that the same reference partition recovers every numerator on all measurable test sets. The infinite-atom example distinguishes s-finiteness from the existence of a finite-mass cover.
+
 For an s-finite numerator $\rho$ and a $\sigma$-finite reference $\mu$, the pinned decomposition instance gives $\rho=\rho_s+\mu.\mathrm{withDensity}(f)$ with $\rho_s\perp\mu$ and measurable $f$. The two measures are unique, and the density is unique $\mu$-almost everywhere. The proof first constructs a maximal density for two finite measures and uses Hahn comparison to show that the residual is singular. It then restores the original measures through disjoint reference pieces and a countable sum of finite numerators. [Proof and calculations](03-lebesgue-radon-nikodym-decomposition.md#lebesgue-radon-nikodym-decomposition) · [Declaration map](../sources/SOURCES.md#ch03-lebesgue-radon-nikodym-sources)
 
 #### A normalized holomorphic logarithm on a zero-free disk
