@@ -1115,6 +1115,8 @@ Chapter 13 [§13.4.27](../chapters/13-greens-theorem-and-the-literature-layer.md
 
 Chapter 13 [§13.4.28](../chapters/13-greens-theorem-and-the-literature-layer.md#13428-why-the-harishchandra-product-commutes) proves the two-block exchange by the anti-diagonal transpose, including the original parabolic normalization, zero cuts, and two hand calculations. It completes the named exchange used with the earlier associativity and label arguments.
 
+Chapter 13 [§13.4.29](../chapters/13-primary-torsion-internal-direct-sum.md) recovers the original torsion module from its prime-ideal blocks, assembles the finite PID cyclic coordinates, and identifies the polynomial action on the original matrix space. The examples compute both inverse maps over the integers and over the binary polynomial ring.
+
 **Chapter 7, §7.4.3.37.** Start modulo the uniformizer and improve the columns whose prescribed depths exceed the current layer. The common correction preserves already attained congruences. Two examples with mixed Gram entries trace every layer before the return to the equal-height comparison. [Subsection](../chapters/07-chains-of-theta-lifts.md#weighted-integral-witt)
 
 **Chapter 7, §7.4.3.38.** Prove the finite character identity, the fixedness of the shifted representative sums, and the filtered Gram sum containing the original parameter. Two complete finite calculations illustrate the inverse weight and cancellation across labels. [Independent subsection](../chapters/07-finite-character-projector.md#gram-class-finite-character-projector)

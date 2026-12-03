@@ -5829,6 +5829,10 @@ The A2 statements and implementations are due to Levent Alpöge with Claude, usi
 
 [Expository] [Lean, read]. Anti-diagonal transposition reverses matrix multiplication and exchanges the two upper parabolic cuts. Transpose similarity returns the flipped test element to its original conjugacy class. Two bijections of the ambient group then preserve the normalized sum and supply the head exchange in the series list. [Proof and two worked calculations](13-harish-chandra-product-commutativity.md) · [Fixed sources](../sources/SOURCES.md#chapter-13-harishchandra-commutativity-by-the-flip)
 
+### 13.4.29 Primary torsion as an internal direct sum
+
+[Expository] [Lean, read]. Factor the annihilator of each torsion element, use complementary ideal powers to project it, and separate every finite relation in the same module. Finite generation gives a common annihilator, so the one-prime cyclic decompositions assemble into the equivalence used by the original matrix action. [Proof and two worked calculations](13-primary-torsion-internal-direct-sum.md) · [Fixed sources](../sources/SOURCES.md#chapter-13-primary-torsion-as-an-internal-direct-sum)
+
 ## 13.5 Remarks, formalization notes, and Masullo's counterpart
 
 ### 13.5.1 Ongoing community pruning and dead-code removal
