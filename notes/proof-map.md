@@ -1486,6 +1486,10 @@ The deeper comparison and full model suppliers retain their named scopes. The in
 
 **P14, §12.4.4, Krull height supply.** Author-level local R3 [Lean, read] for the principal ideal proof, covered-prime induction, finite generating witness from height, and both quotient and maximal-ideal dimension bounds at Mathlib 0df444a. A2 lines 160–171 use both bounds before induction. JacChartB lines 215–226 use the maximal-ideal bound before the domain theorem. The later nonzerodivisor comparison retains its separate review. Kernel replay remains [Open]. [Subsection](../chapters/12-galois-representations-and-local-langlands.md#how-krulls-height-theorem-bounds-local-dimension) · [Declaration map](../sources/SOURCES.md#chapter-12-krull-height-and-dimension)
 
+## Chapter 14 norm-preserving Tietze extension
+
+The [textbook page](../chapters/14-norm-preserving-tietze-extension.md) uses the inherited Urysohn separation to give a one-third correction and a two-thirds residual. Local R3 [Lean, read] covers the pinned Tietze bodies, bounded-function completeness and contraction under precomposition, geometric estimates, and `cfc_apply`/`cfc_congr`. The spectral bridge is [Expository] and uses the existing intrinsic CFC. The [declaration register](../sources/SOURCES.md#chapter-14-norm-preserving-tietze-extension) records retained interfaces and A2 context. Independent review of this addition, kernel replay and compiled Main reachability are [Open].
+
 ## Chapter 14 convolution and representatives
 
 A2 archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its manifest pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The A2 short paths below start at `src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ScatteringLimits/` within the archive's `lean/` directory. The convolution theorems in A2 use `UpperTheory.V.Z.IntegralApplyAeEq`. [A2 archive](../sources/SOURCES.md#a2)

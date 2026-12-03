@@ -853,6 +853,7 @@ They link to dominated convergence and §§2.3.2.7.4–6 at the $L^1$ conclusion
 | Chapter 14, §14.4.2.2.1 | [Bernstein polynomials and interval Weierstrass approximation](../chapters/14-masullos-trace-formula-route.md#144221-bernstein-polynomials-and-interval-weierstrass-approximation) |
 | Chapter 14, §14.4.2.3.1 | [Chapter 14, §14.4.2.3.1](../chapters/14-masullos-trace-formula-route.md#144231-finite-measure-simple-functions-in-lp) |
 | Chapter 14, §14.4.2.4 | [Chapter 14, §14.4.2.4](../chapters/14-masullos-trace-formula-route.md#14424-urysohn-cutoffs-with-finite-measure) |
+| Chapter 14, companion to §14.4.2.4 and the continuous functional calculus | [Norm-preserving Tietze extension and spectral restriction](../chapters/14-norm-preserving-tietze-extension.md) |
 | Chapter 14, §14.4.2.5 | [Chapter 14, §14.4.2.5](../chapters/14-masullos-trace-formula-route.md#14425-compactly-supported-continuous-functions-are-dense-in-l2) |
 | Chapter 16, §16.6 | [Chapter 16, §16.6](../chapters/16-open-problems-and-what-remains.md#166-the-nielsen-vacuity-critique-what-a-true-predicate-does-and-does-not-show) |
 | Chapter 16, §16.6.1 | [Chapter 16, §16.6.1](../chapters/16-open-problems-and-what-remains.md#1661-what-the-archive-contains-lean-read) |

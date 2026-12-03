@@ -2199,6 +2199,12 @@ the exact uses of the representative in the Sylow and closed-subgroup arguments.
 - **Formal sources.** Alpöge with Claude supply the trace consumers. Jireh Loreaux supplies the Mathlib character-space construction, scalar restrictions and Hilbert-operator star order. [Sources](sources/SOURCES.md#chapter-14-continuous-functional-calculus)
 - **Book exposition.** Hongmin Li with AI assistance gives the polynomial-extension proof on arbitrary complex Hilbert spaces, the two full calculi and the comparison with the pinned source. [Chapter 14](chapters/14-masullos-trace-formula-route.md#continuous-functional-calculus-and-the-positive-square-root)
 
+### Chapter 14 norm-preserving Tietze extension
+
+- **Classical sources.** Heinrich Tietze gives the classical closed-set extension theorem. Pavel Urysohn supplies the separation principle used in the construction. The nLab community records the modern proof cited by Mathlib. [Sources](sources/SOURCES.md#chapter-14-norm-preserving-tietze-extension)
+- **Mathlib formalization.** Yury Kudryashov is credited on the Tietze and bounded Urysohn files. Sébastien Gouëzel, Mario Carneiro, Kudryashov and Heather Macbeth are credited on the bounded continuous functions files. Jireh Loreaux is credited on the unital calculus interface. [Declaration register](sources/SOURCES.md#chapter-14-norm-preserving-tietze-extension)
+- **Original A2 and textbook exposition.** The trace consumers are due to Alpöge with Claude. Hongmin Li with AI assistance gives the English geometric-tail proof, boundary examples and the comparison between ambient representatives and the existing spectral calculus. [Textbook page](chapters/14-norm-preserving-tietze-extension.md)
+
 ### Chapter 14 positive compact spectral decomposition
 
 - **Original proof and formal library.** Alpöge with Claude supply the A2 trace interfaces. Thomas Browning introduced the compact spectral declarations and the Rayleigh estimates. Heather Macbeth is the original author of the spectrum file. Bhavik Mehta contributes the Fredholm alternative. Richard B. Melrose supplies classical course-note precedent in the separable setting. [#36520](https://github.com/leanprover-community/mathlib4/pull/36520) · [#35173](https://github.com/leanprover-community/mathlib4/pull/35173) · [#35464](https://github.com/leanprover-community/mathlib4/pull/35464) · [#36246](https://github.com/leanprover-community/mathlib4/pull/36246)
