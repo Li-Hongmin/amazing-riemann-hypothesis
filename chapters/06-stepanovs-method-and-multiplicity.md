@@ -414,6 +414,9 @@ its exponential-sum corollaries over finite fields, and (B) the archive's algebr
 
 ### 6.4.1 Hasse–Schmidt derivations and the multiplicity criterion
 
+[§8.4.10.3](08-hasse-iteration-p-typical-generators-and-kernels.md) uses the iteration law below to recover all Hasse operators in characteristic $p$ from their prime-power orders and computes the corresponding common kernels.
+
+
 **Lemma 6.1 (Algebraic laws and multiplicity criterion for Hasse–Schmidt derivations).** *Let $K$ be
 any field (of characteristic $0$ or $p > 0$), and let $(D^{(k)})_{k \ge 0}$ be the Hasse–Schmidt
 derivations on $K[x]$ (or with respect to an étale local parameter $t$ in $\overline{K}[[t]]$ at a

@@ -995,6 +995,9 @@ LUMI previously outlined the jet estimate and reports reading the gain identific
 
 #### 8.4.5.2 From a finite jet expansion to `EntryStar`
 
+The factorial in the low-factor pairing is a multiplier. The [positive-characteristic supplement](08-hasse-iteration-p-typical-generators-and-kernels.md#boundaries-and-the-chapter-8-consumers) explains which vanishing statements it preserves and how translation coefficients retain information when ordinary iteration vanishes.
+
+
 **Motivation [Expository].** The first Gauss bound uses a norm estimate for a single entry. A reference series supplies powers of $p^{-1}$, while pairing with a differential operator supplies factorials. The two effects must be counted together. In a finite expansion the ultrametric inequality lets us choose a term with enough information to bound the entire entry. Its multiplicities also record how the term uses the top variables and how many Hasse shifts act on the residual minors.
 
 **Examples [Expository].** Work over $\mathbb Q_3$ with $|3|=1/3$. Take two cyclic sites ($\nu=1$), one row and one column, and write $x,y$ for the site-$0$ and site-$1$ variables. Use $u_0=1,u_1=0$, an empty top set, and four height-one minors with row coefficient $1$, three at site $0$ and one at site $1$. The operator is $Q=x^3y$, of degree $4$. The reference series $h$ has degree-$4$ truncation $x^3y$. Its $i$th power starts in degree $4i$. The degree-$4$ jet therefore only sees $i=0,1$ in the class expansion, and the factorial weight is $3!1!=6$.
@@ -1703,6 +1706,10 @@ The integrality hypotheses can each be tested separately. In Example 1, divide o
 The scalar named `cR` at line 457 is precisely $[X^n]H_\beta Q$. Line 477 applies `(h2 K Lw κ b β Q).1 hQ hb n` to bound its norm by one. Here $b$ is the original family on the low variables and the norm is the same one used for all the other factors of the term. This use takes the first field only. `TermBound_of` uses the original homogeneity of $Q$ and $|e|+d_Q=D$ at lines 503–510 to restrict the unshifted pairing to degree $D$. It forwards both Hasse supplies at line 539. In the next layer `Top.entryStar` passes `Top.hasseDegree`, the separate support theorem `hasseDerivSupport`. The call at `NormLeOfDvd.lean:375` recovers an original supported exponent $n_0$ with $n\le n_0$ and $|n|+|\beta|=|n_0|$. Line 390 uses its equality in the norm comparison. This supplies the sitewise information used in the existing entry argument. [Finite entry estimate](#8452-from-a-finite-jet-expansion-to-entrystar) · [Declaration ledger](../sources/SOURCES.md#ch08-hasse-integral-translation-sources)
 
 This is an author-level local R3 reading of A2's production bodies and their direct use sites. The pinned archive and Mathlib versions are recorded in the source register. The exact finite calculations check the examples. The existing pairing and capacity results keep their recorded review scopes. The deeper class supplies `theorem_s_uniform`, `restGc` and `first_kernel_law_global_small`, and the lattice comparison hypothesis `adm7`, retain the named boundaries of the earlier sections. Independent review of this exposition and declaration-level kernel evidence for this reading remain open. [Source register](../sources/SOURCES.md#ch08-hasse-integral-translation-sources)
+
+#### 8.4.10.3 Hasse iteration in characteristic $p$
+
+The [standalone section](08-hasse-iteration-p-typical-generators-and-kernels.md) uses the iteration law and Lucas digits to generate Hasse operators and compute their coordinate common kernel. It explains the loss of detection under the factorial pairing and the direction of the minor-capacity implication.
 
 ### 8.4.11 Partition multiplicities, residual capacities, and the numerical bridge `ea_brNum`
 

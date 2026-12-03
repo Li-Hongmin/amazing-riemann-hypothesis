@@ -92,6 +92,7 @@
 - [8. Divisibility at inert primes](chapters/08-divisibility-at-inert-primes.md)
 <!-- Chapter 8 includes §8.4.5.1 (#8451-from-the-gauss-point-to-the-unscaled-kernel-jet) and §8.4.5.2 (#8452-from-a-finite-jet-expansion-to-entrystar) on the first Gauss bound and its finite EntryStar_of supply. -->
 <!-- Chapter 8 §8.4.10.2 (#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation) reads the Hasse integrality and translation-degree production. -->
+  - [8.4.10.3 Hasse iteration, prime-power generators, and common kernels](chapters/08-hasse-iteration-p-typical-generators-and-kernels.md)
   - [8.4.12.1 Why restriction to one place preserves the same InClass witness](chapters/08-single-place-class-restriction.md)
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
   - [Norm continuity of the positive invertible matrix logarithm](chapters/09-positive-invertible-matrix-logarithm.md)
