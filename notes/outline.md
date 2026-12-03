@@ -261,6 +261,8 @@ Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and
 
 **Chapter 18 §18.3.40 (P18).** [Lean, read] Derive quasi-compactness of the prime spectrum from the compact unit ideal, coatomicity and finite extraction for closed families. Follow the original cover witness into gluing and the arithmetic fiber. [Subsection](../chapters/18-auditing-the-published-layer-case-studies.md#18340-why-the-prime-spectrum-is-quasi-compact)
 
+**Chapter 18 §18.3.41 (P18).** [Lean, read] Prove the radical criterion and unique generic points over any commutative ring. Use the quotient and the reversed closure order to match minimal primes with irreducible components. Compare the original arithmetic indices and the transversal-zero count. [Subsection](../chapters/18-auditing-the-published-layer-case-studies.md#18341-generic-points-and-irreducible-components-of-a-prime-spectrum)
+
 - **Chapter 12, P14, §12.4.4.** Teach the odd-rank seed’s finite étale holomorphic Lefschetz input using a permutation matrix, then prove the conditional formula by clopen trace gluing and the integral Čech assembly. Follow the actual Hecke specialization to `GeoOne`. [Chapter 12](../chapters/12-galois-representations-and-local-langlands.md#the-holomorphic-lefschetz-input-to-the-odd-rank-seed)
 
 - **P14, Chapter 12.** After the two-leg formula, compute the local weight in dimensions one and two, then prove the chart identity through the cochain lift, exterior trace, Koszul comparison and reduced-fibre trace. [Local Lefschetz weight](../chapters/12-galois-representations-and-local-langlands.md#from-a-finite-étale-chart-to-the-local-lefschetz-weight)

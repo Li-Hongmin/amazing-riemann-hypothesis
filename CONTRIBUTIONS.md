@@ -3278,6 +3278,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **The Stacks Project contributors.** Open-cover quasi-compactness, maximal ideals and zero loci, and the principal-open proof for spectra. [Paper] [Version and printed pages](sources/SOURCES.md#ch18-compact-spectrum)
 - **This book.** Hongmin Li with OpenAI Codex supplies the textbook derivation, the two hand calculations and lattice deletion examples, and the comparison of witnesses on the original principal cover and arithmetic fiber. [Expository] [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18340-why-the-prime-spectrum-is-quasi-compact)
 
+### Chapter 18 §18.3.41 Generic points and irreducible components
+
+- **Levent Alpöge with Claude.** A2 supplies the affine-spectrum consumer calls, the local-integer specialization and the transversal-zero count. [Lean, read] [Archive declarations](sources/SOURCES.md#ch18-generic-points-components)
+- **Mathlib contributors.** The pinned files credit Johan Commelin for prime-spectrum topology, Johan Commelin, Filippo A. E. Nuccio and Andrew Yang for the spectrum basics, Andrew Yang for sobriety, Johannes Hölzl, Mario Carneiro and Yury Kudryashov for irreducibility, and Thomas Browning for Noetherian minimal-prime finiteness. [Lean, read] [Source record](sources/SOURCES.md#ch18-generic-points-components)
+- **The Stacks Project contributors.** The classical proofs of the spectrum and quotient statements and the topology of generic points. [Paper] [Version and printed pages](sources/SOURCES.md#ch18-generic-points-components)
+- **This book.** Hongmin Li with OpenAI Codex supplies the textbook derivation, the crossing and dual-number calculations, the infinite-branch example, and the comparisons on the original fiber and transversal-zero ideal. Independent review remains [Open]. [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18341-generic-points-and-irreducible-components-of-a-prime-spectrum)
+
 ### Chapter 19 §19.6.3, the convergent doubling identity
 
 - **Ilya Piatetski-Shapiro and Stephen Rallis.** The classical doubling method. Li and Gan–Qiu–Takeda give the period and zeta-integral conventions used for comparison. [Source record](sources/SOURCES.md#chapter-19-unfolding-the-doubling-basic-identity)
