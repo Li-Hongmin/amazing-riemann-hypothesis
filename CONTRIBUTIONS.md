@@ -3731,3 +3731,9 @@ Levent Alpöge with Claude supplied the A2 production from the specified integra
 ### Chapter 7 §7.4.3.40 — Finite Gram-class representatives and separating characters
 
 Levent Alpöge with Claude supplied the archived construction. Mathlib contributors supplied the matrix, valuation, additive quotient and character infrastructure. Hongmin Li with OpenAI Codex reconstructed the proof, worked the two hyperbolic examples and traced the result to the vacuum-sum consumer. Takeda is credited for lattice-model context. The ruling on the older projector has its original conditional scope. [Subsection](chapters/07-finite-gram-class-representatives.md#finite-gram-class-representative-family) · [Declarations and provenance](sources/SOURCES.md#ch07-gram-class-representative-family-sources)
+
+### Chapter 3 §3.4.1 — From measurable values to a measure
+
+**Community and printed sources.** Johannes Hölzl and Mario Carneiro are credited in the pinned Mathlib constructor and outer-measure files. Martin Zinkevich is credited in the pinned measure subtraction file, and Kexing Ying in the downstream Lebesgue decomposition file. Halmos and Hunter provide the printed comparisons. [Source register](sources/SOURCES.md#chapter-3-measure-constructor-sources)
+
+**Our exposition.** Hongmin Li with AI assistance explains recovery of the original measurable values, the measurable-superset formula and fixed-space uniqueness, adds two hand calculations and a strict trim example, and traces the exact residual call. The cut and restriction proof is inherited from Chapter 15. [Textbook proof](chapters/03-measure-of-measurable.md#measure-of-measurable)

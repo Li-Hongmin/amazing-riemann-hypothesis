@@ -37,6 +37,8 @@ If $r,\mu$ are finite and $r$ is not singular with respect to $\mu$, there exist
 
 ### Proof for finite numerator and reference
 
+[From a function on measurable sets to a measure](03-measure-of-measurable.md#measure-of-measurable) proves the constructor used below for the density measure and the residual.
+
 Let $\rho,\mu$ be finite. The admissible family, called `LebesgueDecomposition.measurableLE` with the reference as its first argument, consists of all measurable $g:X\to[0,\infty]$ with $\int_A g\,d\mu\le\rho(A)$ for every measurable $A$. It contains zero. If $g,h$ are admissible, split any $A$ at the measurable set $\{g\le h\}$, integrate $h$ on that side and $g$ on the other, and add the bounds. Therefore $\max(g,h)$ is admissible.
 
 Let $m$ be the supremum of their integrals on $X$. It is finite since $m\le\rho(X)$. For each $n$ choose $g_n$ with integral greater than $m-2^{-n}$ in the finite real range. The Lean body invokes `exists_seq_tendsto_sSup` for the set of achievable integrals and chooses an admissible preimage for each term. The running maxima $h_n=\max_{k\le n}g_k$ are admissible, and $f=\sup_n h_n$ is measurable. Monotone convergence for every restriction $\mu|_A$ gives $\int_A f\,d\mu\le\rho(A)$. On $X$ the integrals of the $h_n$ are bounded by $m$ from above and by the integrals of the $g_n$ from below. Thus $\int_X f\,d\mu=m$. The measure $\tau=\mu.\mathrm{withDensity}(f)$ is dominated by $\rho$ and finite. [Lebesgue.lean:765–892](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Decomposition/Lebesgue.lean#L765-L892)

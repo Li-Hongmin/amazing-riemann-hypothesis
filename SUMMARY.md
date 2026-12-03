@@ -20,6 +20,7 @@
 <!-- Chapter 2 includes §2.5.2.11 (#norm-one-idele-class-compactness) on compactness of the norm-one idele class group. -->
 - [3. Prime sums with a sign: the Landau-window criterion](chapters/03-landau-window-criterion.md)
   - [The Lebesgue–Radon–Nikodym decomposition](chapters/03-lebesgue-radon-nikodym-decomposition.md)
+  - [From a function on measurable sets to a measure](chapters/03-measure-of-measurable.md)
 <!-- Chapter 3, §3.4.1 includes #almost-everywhere-differentiation-of-an-interval-integral, #vitali-disjoint-ae-covering, and #vitali-radon-nikodym-ratio. -->
 <!-- Chapter 3 includes §3.7.3, How a ramified shell integral becomes a finite Gauss sum (#ramified-gauss-sums). -->
 <!-- Chapter 3, §3.4.1 includes #from-compact-exhaustions-to-radon-inner-regularity. -->
