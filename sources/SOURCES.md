@@ -14889,7 +14889,7 @@ Here `LAD` denotes `GroundTheory/LocalFields/LocalAxiomDictionary.lean`.
 | `algebraMap_norm_eq_prod_embeddings_of_splits` | LAD:12–33 | The existing comparison from §5.3.1.32. Composition with the closure inclusion is injective and has equal finite cardinalities on the two embedding sets. |
 | `coe_norm_top` | LAD:251–268 | Hypotheses are finite-dimensional intermediate field and the stated finite index. Separability descends from the Galois host. The same minimal polynomial splits by transport to the host and `Normal.splits`. Apply the existing comparison, then `Fintype.prod_equiv` to the same factors with equality on representatives by `rfl`. |
 | `baseUnitsEquiv_norm` | LAD:270–275 | Extend both sides to the same ambient value by the previous equality. Cancel the injection of the base field after taking underlying unit values. |
-| `restrictEmbeddingRel_surjective`, `cosetEmbeddingEquivRel` | LAD:420–443 | Parallel use of the lift after passing normality up the base tower and bringing the lift into the designated fixing subgroup. The downstream relative norm is an interface here. |
+| `restrictEmbeddingRel_surjective`, `cosetEmbeddingEquivRel` | LAD:420–443 | Parallel use of the lift after passing normality up the base tower and bringing the lift into the designated fixing subgroup. The downstream comparison is read in [§5.3.1.34](#ch05-relative-fixed-units-field-norm). |
 
 #### Inherited and named dependencies
 
@@ -15455,3 +15455,77 @@ A2 is the read-only external archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b
 - Mœglin, Vignéras and Waldspurger, *Correspondances de Howe sur un corps p-adique*, LNM 1291 (1987), Chapter 5, p. 103 as cited in the verified Takeda preprint. Publisher metadata was checked. This page locator is second-hand and is not used as evidence for any A2 declaration. [Publisher](https://link.springer.com/book/10.1007/BFb0082712)
 
 The stated equalities, the conditional lattice proof, the exchange and the two examples and counterexamples are author-level textbook results. Lean read (R3) applies locally to the specified bodies and wrappers, with the R2 boundaries above. Exact finite arithmetic checks only the displayed calculations. The actual 1124 audit pertains to the older split-place result; this package has received neither a same-source preliminary review nor a different-source final review. Lean kernel replay and Main proof-term reachability remain pending. Online checks dated 2026-12-03.
+
+
+<a id="ch05-relative-fixed-units-field-norm"></a>
+
+### Chapter 5 §5.3.1.34 — The relative field and fixed-unit norm
+
+[A2](#a2) is Levent Alpöge with Claude's fixed archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its `lean/lake-manifest.json:6–13` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. A2 paths in the tables start at `lean/src/GroundTheory/LocalFields/`. The relative norm and the model construction below were read at local author-level R3 [Lean, read]. [Textbook proof](../chapters/05-the-square-root-barrier-core-gm.md#relative-fixed-units-field-norm)
+
+| A2 declaration | Fixed file and lines | Proof step and original consumer |
+|---|---|---|
+| `mem_iff_forall_fixingSubgroup` | `LocalAxiomDictionary.lean:83–86` | Fixed-field correspondence for a Galois host of arbitrary degree. Used by both relative membership tests and by `normal_extendScalars`. |
+| `mem_fixedModule_units_iff'` | Same file, 96–103 | Unit extensionality converts fixed units to fixed values, used on both maps of `unitsEquivOfForall`. |
+| `unitsEquivOfForall` | Same file, 105–122 | Take value and inverse with their field membership proofs, and use `Units.map` in reverse. Used in `galoisTateModel`, both norm comparisons and the norm-range consumer. |
+| `coe_unitsEquivOfForall` | Same file, 124–129 | The forward map preserves the value, used definitionally at 465 and 475. |
+| `coe_unitsEquivOfForall_symm` | Same file, 131–136 | Inverse value is unchanged, rewritten in the model action proof at 368. |
+| `normal_extendScalars` | Same file, 279–308 | With `(L'.subgroupOf K').Normal`, conjugate each fixer back along an $E$-automorphism. Stability implies normality. Used by `LocalAxiom.lean:135`. |
+| `isSeparable_extendScalars` | Same file, 310–312 | Pass separability up $K\subseteq E\subseteq\Omega$, then down $E\subseteq\widehat F\subseteq\Omega$. Used for the Galois instance at `LocalAxiom.lean:137–138` and embedding formula at 461. |
+| `finiteDimensional_extendScalars` | Same file, 314–319 | Finite over $K$ implies finite over $E$ on the same type. Used at 454 and `LocalAxiom.lean:136`. |
+| `mem_extendScalars_iff_forall` | Same file, 321–323 | Same ambient subset as $F$, with its designated fixing group $L'$. Used at 365, 451, 471 and `LocalReciprocityFinite.lean:217`. |
+| `restrictHom` | Same file, 325–330 | With `Normal E (extendScalars hEF)`, change the subgroup label, change host scalars and restrict the same map. Used as the homomorphism of `galoisTateModel` at 362. |
+| `coe_restrictHom_apply` | Same file, 332–335 | Inclusion composed with restriction evaluates as the original host map. Used in the kernel proof at 347,350 and action proof at 370. |
+| `ker_restrictHom` | Same file, 337–351 | Cancellation of the inclusion and extensionality identify exactly the pointwise fixers of $F$. Used at 364. |
+| `restrictHom_surjective` | Same file, 353–357 | Inherit host normality over $E$ and use normal restriction surjectivity after the two subgroup equivalences. Used at 363. |
+| `galoisTateModel` | Same file, 359–371 | Packages restriction, kernel, surjectivity, unit comparison and the action check on the same representative. Used by `LocalAxiom.lean:139–145` and `LocalReciprocityFinite.lean:225–228,251–257,329–345`. |
+| `coe_galoisTateModel_equiv` | Same file, 373–377 | Model unit equivalence keeps the ambient value definitionally. The action proof at 366–371 uses the same value on its inverse leg. |
+| `mem_iff_forall_of_fixingSubgroup_eq` | Same file, 388–390 | The label $K'$ names the fixers of $E$. Supplies the target unit identification at 469 and `LocalReciprocityFinite.lean:208,229`. |
+| `restrictEmbeddingRel` | Same file, 392–394 | Change host scalars, then precompose with the inclusion of $\widehat F$. Used by `cosetEmbeddingEquivRel`. |
+| `restrictEmbeddingRel_apply` | Same file, 396–400 | The defining value identity computes the representative at 465. |
+| `restrictEmbeddingRel_eq_iff` | Same file, 402–418 | The difference of two lifts is a fixer exactly when their embeddings agree. Used for descent and injectivity at 434,440. |
+| `restrictEmbeddingRel_surjective` | Same file, 420–429 | Supply relative host normality and algebraicity, lift, package the same function by bijectivity, and return to $K'$ by the inverse fixing-group equivalence. Used at 442. |
+| `cosetEmbeddingEquivRel` | Same file, 431–443 | Equivalence on the left coset set by quotient induction and the fibre identity, with the chosen lift for surjectivity. Reindexes the factors at 463–465. |
+| `coe_norm_eq_algebraMap_norm` | Same file, 445–465 | Finite dimensional over $K$ and finite relative index. Supply relative splitting and separability and compare each coset factor to its relative embedding value. Used by `unitsEquivOfForall_norm` at 474. |
+| `unitsEquivOfForall_norm` | Same file, 467–475 | Cancel the embedding of $E$ using equal unit values. Used in both directions at `LocalReciprocityFinite.lean:214,219`. |
+
+| Direct A2 supply or consumer | Fixed file and lines | Connection |
+|---|---|---|
+| `algebraMap_norm_eq_prod_embeddings_of_splits` | `LocalAxiomDictionary.lean:12–33` | The existing splitting-target formula of §5.3.1.32, consumed at 461. |
+| `baseUnitsEquiv`, `coe_norm_top`, `baseUnitsEquiv_norm` | Same file, 160–176,251–275 | Earlier comparison over $K$. It supplies the motivation and is consumed in `LocalReciprocityFinite.lean:98–117`. |
+| `fixedModule`, `mem_fixedModule` | `AbstractLocalReciprocity/ExistsOpenSubgroupMemFixedModule.lean:10–20` | Fixed units form the subgroup used by both unit identifications. |
+| `cosetSMul`, `cosetSMul_mk`, `smul_cosetSMul` | Same file, 69–81,92–97 | Representative evaluation descends because the right factor fixes the input. The left group action permutes the coset index. |
+| `normFun`, `normFun_mem_fixedModule`, `norm`, `coe_norm` | Same file, 110–138 | Finite orbit product, invariance and multiplicativity. The coercion formula is used at LAD:461. |
+| `normUnits`, `coe_normUnits` | `ExistsUnitFiltrationUnitsLeRangeNormUnits.lean:18–26` | Units mapped by the field norm. Value formula used at LAD:474. |
+| `TateModel`, `normal`, `equiv_smul`, `mem_fixedModule_iff`, `fixedModuleEquiv` | `LocalAxiomTransport.lean:14–24,32–67` | Kernel normality, representative action and the invariants identification for the given model. |
+| `TateModel.quotientEquiv`, `quotientEquiv_mk` | Same file, 69–77 | The product-preserving map $Q$ is the kernel quotient followed by the range isomorphism. The class of $\sigma$ maps to that very restriction. Used by relative reciprocity at 228, by field restriction at 257 and by the model's own norm reindexing at 103. |
+| `natCard_tate_of_isCyclic` | `LocalAxiom.lean:125–145` | Supplies algebraicity over $E$, then normality, finiteness and relative Galois; uses this model and its quotient map. |
+| `fixingOpenSubgroup` | `LocalAxiomDictionary.lean:39–49` | A finite intermediate field gives an open pointwise fixing subgroup with the same underlying group. |
+| `finiteDimensional_of_le'` | `LocalReciprocityFinite.lean:189–194` | The inclusion into the finite upper field is injective, giving finiteness over $K$ for $E$. Used at 235. |
+| `map_unitsEquivOfForall_range_norm` | Same file, 202–219 | Uses the forward norm identity and its same-witness inverse. Here open subgroups supply finite index. Consumed at 230. |
+| `transportReciprocity`, `transportReciprocity_symm_mk` | Same file, 14–39 | Transport the original abstract reciprocity by the abelianization of $Q$ and the fixed-unit quotient equivalence. The inverse representative equality cancels the latter equivalence on the same unit. |
+| `relReciprocityOfFixingSubgroups`, `relLocalReciprocity` | Same file, 221–236 | The group model and norm image supply the two inputs to the transport. The canonical version uses the named open fixing subgroups and reflexive equalities. |
+
+| Pinned Mathlib declaration or supply | Fixed path under `Mathlib/` | Use |
+|---|---|---|
+| `Subfield.extendScalars`, `IntermediateField.extendScalars`, `coe_extendScalars`, `mem_extendScalars`, `extendScalars_restrictScalars` | `FieldTheory/IntermediateField/Basic.lean:787–798,833–849` | Regard the original subset as containing the enlarged base. Membership and return to the old base are definitional. |
+| `IsGalois`, `isGalois_iff` | `FieldTheory/Galois/Basic.lean:54–68` | Normal and separable, used for the host and assembled for the relative field in the normal case. |
+| `mem_fixingSubgroup_iff`, `fixingSubgroup_antitone`, `fixingSubgroupEquiv` | Same file, 250–251,267–271,310–312 | Fixing equations, reversed subgroup inclusion, and the same function over the fixed field with inverse restriction of scalars. |
+| `InfiniteGalois.fixedField_fixingSubgroup`, `InfiniteGalois.isOpen_iff_finite` | `FieldTheory/Galois/Infinite.lean:85–105,241–248` | Identifies fixed fields for an arbitrary Galois host. The open/finite comparison belongs to the local consumer. |
+| `Normal.tower_top_of_normal`, `Normal.splits` | `FieldTheory/Normal/Defs.lean:28–53,61–74` | The host remains normal over $E$ and supplies all relative minimum-polynomial splittings. |
+| `IntermediateField.normal_iff_forall_map_le'` | `FieldTheory/Normal/Closure.lean:256–279` | Stability criterion in a normal host. Fed the conjugation calculation at LAD:291–308. |
+| `AlgHom.liftNormal`, `liftNormal_commutes`, `AlgEquiv.restrictNormalHom_surjective` | `FieldTheory/Normal/Basic.lean:182–205,224–235` | The inherited §5.3.1.33 extension and fibre inputs in LAD:353–357,420–429. The closure proof consumes §6.4.15. |
+| `AlgEquiv.restrictNormal_commutes`, `restrictNormalHom` | `FieldTheory/Normal/Defs.lean:171–200` | The scalar square and multiplication law for LAD:327–335. |
+| `Algebra.IsAlgebraic.tower_top`, `Algebra.IsAlgebraic.algHom_bijective` | `RingTheory/Algebraic/Basic.lean:470–471,491–499` | Supply algebraicity and bijectivity at LAD:423–425. The algebraic self-map result is inherited from §5.3.1.15. |
+| `Algebra.isSeparable_tower_top_of_isSeparable`, `Algebra.isSeparable_tower_bot_of_isSeparable` | `FieldTheory/Separable.lean:630–635,682–687` | Two tower directions at LAD:311–312. |
+| `Module.Finite.of_restrictScalars_finite` | `RingTheory/Finiteness/Basic.lean:301–308` | Keep the same spanning set at LAD:319. |
+| `minpoly.algebraMap_eq`, `AlgHom.natCard_of_splits` | `FieldTheory/Minpoly/Basic.lean:75–82` and `FieldTheory/PrimitiveElement.lean:343–362` | Move minimum polynomials through the inclusion and count the finite embeddings of the split separable source. |
+| `Subgroup.mem_subgroupOf`, `QuotientGroup.leftRel_apply`, `QuotientGroup.eq` | `Algebra/Group/Subgroup/Map.lean:315–316` and `GroupTheory/Coset/Defs.lean:60–82,198–201` | The coset relation and subgroup membership at LAD:341,407,434,440. |
+| `QuotientGroup.quotientKerEquivOfSurjective`, `quotientMulEquivOfEq` | `GroupTheory/QuotientGroup/Basic.lean:128–173` | First isomorphism and change along kernel equality for `TateModel.quotientEquiv`. |
+| `Subgroup.finite_quotient_of_finiteIndex`, `instFiniteIndex_subgroupOf` | `GroupTheory/Index.lean:712–725,769–771` | Finite index gives finite coset type. The second instance restricts finite index to the larger fixing subgroup. |
+| `finprod_eq_prod_of_fintype`, `Fintype.prod_equiv`, `Units.coe_prod` | `Algebra/BigOperators/Finprod.lean:439–440` and `Algebra/BigOperators/Group/Finset/Defs.lean:733–745,832–836` | Turn the abstract product into a finite product of field values and reindex by the embedding equivalence. |
+| `Algebra.norm`, `norm_eq_matrix_det` | `RingTheory/Norm/Defs.lean:59–84` | The determinant on the specified scalar structure, inherited from §5.3.1.32. |
+
+**Published mathematical sources.** The Stacks Project, *Fields*, version ed88ff78 compiled 14 July 2026, printed p. 26, Definition 20.1 and Lemmas 20.2–20.3, gives the determinant convention and minimal-polynomial formula. Printed p. 30, Theorem 21.7 and Lemma 21.8, gives the finite fixed-field comparison and exact restriction sequence. Printed pp. 33–34, Theorem 22.4, gives the infinite correspondence and the open subgroup clause. The lifting and restriction precursor is Lemma 15.7, printed pp. 21–22. Keith Conrad, *Trace and Norm*, undated online PDF retrieved 3 December 2026, §§2, 5, printed pp. 2–3 and 10–12, gives the matrix definition and product with the correct degree multiplicities, including Corollary 5.15. [Stacks Fields PDF](https://stacks.math.columbia.edu/download/fields.pdf) · [Finite Galois correspondence](https://stacks.math.columbia.edu/tag/09DW) · [Infinite Galois correspondence](https://stacks.math.columbia.edu/tag/0BML) · [Conrad PDF](https://kconrad.math.uconn.edu/blurbs/galoistheory/tracenorm.pdf#page=10)
+
+**Credit and reading level.** Alpöge with Claude supplies the A2 dictionary and consumers. Mathlib contributors supply the field and group constructions. The Stacks Project contributors and Keith Conrad supply classical references. Hongmin Li with OpenAI Codex supplies the synthesis, the two calculations and the controls. The general embedding-norm theorem, the base-field units comparison and the normal lifting and fibre theorems are used through their existing book readings. The abstract reciprocity equivalence enters at its existing interface. Independent review and kernel replay of this section are [Open].

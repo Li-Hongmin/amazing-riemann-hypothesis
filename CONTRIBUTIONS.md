@@ -3497,6 +3497,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Archive A2.** Levent Alpöge with Claude use the lift in the restriction-to-embeddings proof, the coset equivalence and the fixed-unit norm comparison. [A2](sources/SOURCES.md#a2) · [Declaration map](sources/SOURCES.md#ch05-normal-host-lifting)
 - **This book.** Hongmin Li with OpenAI Codex explains the return from the closure and the in-host Lean construction, computes the full restriction fibres, and gives the failure of lifting without normality and the example of a restriction map with no group section. [§5.3.1.33](chapters/05-the-square-root-barrier-core-gm.md#normal-host-lifting)
 
+
+### Chapter 5 §5.3.1.34 · The relative field and fixed-unit norm
+
+- **Levent Alpöge with Claude.** A2 supplies the relative field model, the unit and norm comparisons, and their original reciprocity consumers. [Declaration map](sources/SOURCES.md#ch05-relative-fixed-units-field-norm)
+- **Mathlib contributors, the Stacks Project contributors and Keith Conrad.** The pinned library supplies the field structures, extension and quotient theorems. The published notes give the classical Galois correspondence and determinant norm formulas. [Pinned and printed references](sources/SOURCES.md#ch05-relative-fixed-units-field-norm)
+- **Hongmin Li with OpenAI Codex.** The book shows how the same representative and unit pass through all three models, gives the two tower calculations and exact controls, and follows the original norm witnesses into reciprocity. [Textbook subsection](chapters/05-the-square-root-barrier-core-gm.md#relative-fixed-units-field-norm)
+
 ### Chapter 11 §11.4.9.11 Artinian kernels in small extensions
 
 - **Levent Alpöge with Claude** supplied A2's stabilization lemma and the two calls on the same small kernel. [Fixed declarations](sources/SOURCES.md#chapter-11-small-extension-artinian-kernel)
