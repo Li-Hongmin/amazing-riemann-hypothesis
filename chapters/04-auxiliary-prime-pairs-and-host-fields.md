@@ -36,6 +36,8 @@ statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bo
 
 [§4.10.34.2](#cauchy-filters-and-separated-uniform-completion) constructs the underlying separated uniform completion and compares its Cauchy filters with the preceding sequence model.
 
+[§4.10.34.3](#p13-countable-punctures) proves the path-connectedness of the countable complement used by the even completed functional equation.
+
 [Section 4.11](#411-from-separated-inertia-lines-to-residual-irreducibility) follows the bad-prime handoff to residual irreducibility. [Section 4.11.1](#4111-why-a-prime-cycle-forces-primitivity-in-small-degree) proves the small-degree primitivity input to its Jordan call. [Section 4.11.2](#4112-why-three-fixed-points-suffice-in-jordans-theorem) proves the alternating containment step.
 
 ---
@@ -6274,6 +6276,72 @@ For uniformity, a representative pair in $G_{\{d<\epsilon\}}$ maps under the inv
 For deletion of uniform continuity alone, keep Example 1 and the complete separated target $\mathbb R$. The function $g(q,b)=1/|q-a|$ is continuous at every $(q,b)$, since $|q-a|>0$ and it depends continuously on $q$ there. The Cauchy sequence $(q_n,0)$ has $g(q_n,0)>10^n$. Its image is not Cauchy, proving failure of uniform continuity, and $j(q_n,0)\to a$ shows there is no continuous extension at $a$. Even if one also wants a separated source in this test, the restriction to $\mathbb Q\times\{0\}$ has the same completion and the same obstruction. Example 2 rules out a sequence-only completion for arbitrary uniform spaces: any sequence that has a uniform limit in $P$ must vanish off the countable union of its supports, while the class of $\mathbf1$ is an explicit Cauchy-filter limit.
 
 [Fixed declarations and printed references](../sources/SOURCES.md#ch04-uniform-completion-sources)
+
+#### 4.10.34.3 Paths around countably many punctures {#p13-countable-punctures}
+
+**Motivation.** The even completed functional equation first gives agreement to the right of the line $\Re s=1$. The identity theorem in §4.10.34 carries this agreement to the whole comparison domain once we know that the domain is preconnected. The possible punctures at $0$ and $1$ come from the two exceptional terms of the completed functions. A single straight segment can run into both punctures. We will choose a common bend for two straight segments, using a construction that works for any countable set of punctures. [Fixed declarations and literature](../sources/SOURCES.md#ch04-countable-punctures-sources)
+
+**Example A [Expository].** In $\mathbb C\setminus\{0,1\}$ take endpoints $-1$ and $2$ and bend at $z=\tfrac12+i$. The direct real segment contains both punctures. For $0\le u\le1$ use
+$$
+\gamma(u)=
+\begin{cases}
+-1+3u+2ui, & 0\le u\le\tfrac12,\\
+3u-1+2(1-u)i, & \tfrac12\le u\le1.
+\end{cases}
+$$
+Both formulas give $z$ at $u=\tfrac12$, so the two continuous pieces paste to a continuous path. At $u=0$ and $u=1$ the values are $-1$ and $2$. At every $0<u<1$ the imaginary part is positive, so neither puncture occurs on the path. The bend belongs to the vertical line through the midpoint $\tfrac12$.
+
+**Definitions.** Let $E$ be a real vector space with a topology for which addition and scalar multiplication are jointly continuous, where $\mathbb R$ has its usual topology. Every real normed space has these properties. The dimension in the argument is the algebraic dimension over $\mathbb R$, so dimension greater than one means there are two linearly independent real vectors. Write $[p,z]=\{(1-u)p+uz:0\le u\le1\}$ for a closed real segment. For a subset $U$ with its subspace topology, a path from $a$ to $b$ is a continuous map $[0,1]\to U$ with these endpoint values. We call $U$ path connected if it is nonempty and any two points can be joined by such a path. We call $U$ preconnected if it admits no separation into two nonempty disjoint relatively open sets, and connected if it is also nonempty. [Topology interfaces](../sources/SOURCES.md#ch04-countable-punctures-sources)
+
+**Lemma (one blocked parameter per puncture and endpoint).** Suppose $x,y$ are independent over $\mathbb R$, fix $c\in E$, and put $z_t=c+ty$ for $t\in\mathbb R$. For either sign $\varepsilon\in\{-1,1\}$, distinct parameters $t,t'$ give
+$$
+[c+\varepsilon x,z_t]\cap[c+\varepsilon x,z_{t'}]=\{c+\varepsilon x\}.
+$$
+
+**Proof.** A point in the intersection has representations
+$$
+c+\varepsilon(1-u)x+ut y=c+\varepsilon(1-v)x+vt' y,\qquad
+u,v\in[0,1].
+$$
+The $x$ coefficients give $u=v$, and the $y$ coefficients then give $u(t-t')=0$. Thus $u=v=0$, which gives the common endpoint. The endpoint itself lies in both segments. In geometric terms, a puncture $p$ can block a bend from an endpoint $e\ne p$ only on the ray $e+\lambda(p-e)$ with $\lambda\ge1$. The bend line $c+\mathbb R y$ contains neither endpoint $c\pm x$, so even the full affine line through $e$ and $p$ meets it in at most one point. The coefficient comparison gives the segment intersection directly. [Segment intersection in Mathlib](../sources/SOURCES.md#ch04-countable-punctures-sources)
+
+**Theorem 4.10.34.3 [Lean, read].** In the real topological vector space above assume $\dim_{\mathbb R}E>1$. For every countable subset $S\subseteq E$, the complement $U=E\setminus S$ is path connected, hence connected. For every pair $a,b\in U$ with $a\ne b$ there is a point $z\in U$ such that $[a,z]\cup[z,b]\subseteq U$.
+
+**Proof.** First, $U$ is nonempty. For any $w\ne0$ in $E$, the map $t\mapsto tw$ is injective on the uncountable real line, and its image cannot be contained in $S$. In fact $U$ is dense. For any point $q$ of a nonempty open set $O$, the continuous map $t\mapsto q+tw$ takes some interval about $0$ into $O$. Its image there is uncountable and meets $U$.
+
+Take $a,b\in U$. If $a=b$ take the constant path. Otherwise put $c=(a+b)/2$ and $x=(b-a)/2$, so $x\ne0$, $a=c-x$ and $b=c+x$. The rank assumption gives $y\notin\mathbb R x$, hence $x,y$ are independent. Use the same candidate $z_t=c+ty$ for both endpoints. For $e\in\{a,b\}$ define
+$$
+B_e=\{t\in\mathbb R:[e,z_t]\cap S\ne\varnothing\}.
+$$
+By the lemma, the sets $[e,z_t]\cap S$ are pairwise disjoint as $t$ varies, since $e\notin S$. For each $t\in B_e$, choose the first member of $[e,z_t]\cap S$ in a fixed enumeration of $S$. The choices give an injection $B_e\to S$. If $S$ is empty then both parameter sets are empty. Thus $B_a\cup B_b$ is countable. Since $\mathbb R$ is uncountable there exists a $t$ outside this union, and every nonempty open interval contains such a $t$. This one parameter makes both segments avoid every puncture at once. In particular their common endpoint $z=z_t$ is in $U$.
+
+For $u\in[0,\tfrac12]$ use $(1-2u)a+2uz$, and for $u\in[\tfrac12,1]$ use $(2-2u)z+(2u-1)b$. Each piece is continuous by the vector space operations, and the two values at $u=\tfrac12$ agree. Pasting gives a continuous map into $E$ with image in $U$, and hence a path into $U$ with its subspace topology. If $U$ were separated into two nonempty relatively open subsets, join one point of each by a path. Their inverse images would separate the real interval $[0,1]$, which is connected. So $U$ is preconnected and, by the first step, connected. $\square$ [Path-connectedness and connectedness producers](../sources/SOURCES.md#ch04-countable-punctures-sources)
+
+**Reading the fixed proof.** Mathlib obtains a base point from `Set.Countable.dense_compl` and shows that every other point is joined to it. It obtains $y$ from the rank lemma for the nonzero vector $x$. The two applications of the segment lemma use $x$ and $-x$, respectively. The library's disjoint-family counting lemma chooses a member of each occupied intersection, and density of the complement of the union of the bad parameters supplies $t$. It constructs paths from $a$ and $b$ to $z$, then reverses the second and concatenates. The density interface over a complete nontrivially normed field is specialized to $\mathbb R$ in both calls. The short real-line argument above proves the density needed here. The fixed complement declarations assume continuous addition and continuous real scalar multiplication. Their hypotheses allow infinite-dimensional and incomplete normed spaces and impose no separation axiom. [Direct supplies in the fixed source](../sources/SOURCES.md#ch04-countable-punctures-sources)
+
+**Example B [Expository].** Use $a=-1+i\sqrt2$, $b=1+i\sqrt2$, $c=i\sqrt2$, $x=1$ and $y=i$. A candidate bend is $z_t=i(\sqrt2+t)$. From either endpoint toward the bend, with segment parameter $u\in[0,1]$, the real part is $-(1-u)$ or $1-u$ and the imaginary part is $\sqrt2+ut$.
+
+For the closed discrete set $S=\mathbb Z\subset\mathbb C$, take $t=-2\sqrt2$. The imaginary part vanishes exactly at $u=\tfrac12$. The two real parts there are $-\tfrac12$ and $\tfrac12$, neither of which is an integer. Thus both segments avoid $\mathbb Z$, even though both cross the real axis.
+
+For the countable dense set $S=\mathbb Q+i\mathbb Q$, fix a puncture $r+iq$ with $r,q\in\mathbb Q$. A hit from $a$ requires $u=1+r\in(0,1]$, and a hit from $b$ requires $u=1-r\in(0,1]$. In either case the only candidate parameter is $t=(q-\sqrt2)/u$. The union of these candidate values over the two endpoints and all rational pairs is countable. Here one can choose $t=\sqrt2$ explicitly. A rational real part forces $u$ rational, and then $\sqrt2(1+u)$ is irrational since $1+u$ is a positive rational number. This proves avoidance for every point on each segment. For arbitrary endpoints outside either deleted set, use $c=(a+b)/2$, $x=(b-a)/2$ and $y=ix$ when $a\ne b$. The theorem gives, for each such pair, a single $t$ that works for both segments and every puncture. For equal endpoints the constant path suffices. Every disk meets the rational grid, so its complement has empty interior despite being path connected.
+
+**Hypothesis tests [Expository].** In real dimension one, $S=\{0\}$ is countable and $\mathbb R\setminus S=(-\infty,0)\cup(0,\infty)$ is separated by its two nonempty relatively open rays. A path from $-1$ to $1$ would have to take the value zero. For the countability hypothesis, leave the real dimension equal to two and delete the real axis $S=\mathbb R\subset\mathbb C$, which is uncountable. The upper and lower half-planes separate its complement, and the imaginary part of any path from $-i$ to $i$ would have to vanish. Openness of the complement in the analytic application is a separate fact about the actual deleted set.
+
+**The original comparison domain [Lean, read].** Let $N$ be a positive integer and $\Phi$ an even function on $\mathbb Z/N\mathbb Z$ with complex values. Write $A=\sum_j\Phi(j)$, $B=\Phi(0)$, and $\Lambda_\Phi$ for the completed periodic $L$-function. In `ZMod.completedLFunction_one_sub_even`, the two functions are
+$$
+F(t)=\Lambda_\Phi(1-t),\qquad G(t)=N^{t-1}\Lambda_{\widehat\Phi}(t).
+$$
+The actual removed set `Uc` is $S_\Phi=S_0\cup S_1$, where $S_0=\{0\}$ if $A\ne0$ and is empty otherwise, and $S_1=\{1\}$ if $B\ne0$ and is empty otherwise. For each $t$,
+$$
+t\in U_\Phi=\mathbb C\setminus S_\Phi
+\quad\Longleftrightarrow\quad
+(t\ne0\ \text{or}\ A=0)\ \text{and}\ (t\ne1\ \text{or}\ B=0).
+$$
+The right side is the original `U`. Each deleted set is finite and closed. Thus $U_\Phi$ is open, and $2$ belongs to it in all four cases. Over $\mathbb R$, the vectors $1,i$ form a basis of $\mathbb C$, since $z=\Re z+i\Im z$ uniquely. The fixed call uses `rank_real_complex` to supply $1<2$ at line 486. Lines 474–486 identify the complement and take `.isPreconnected` of the connectedness result at line 481. [Exact call in ZMod.lean:459–504](../sources/SOURCES.md#ch04-countable-punctures-sources)
+
+For $F$, reflection exchanges the two exceptional locations: the guard at $1-t=0$ uses $B$, and the guard at $1-t=1$ uses $A$. For $G$, the Fourier value $\widehat\Phi(0)=A$ and the sum $\sum_j\widehat\Phi(j)=N B$ supply the corresponding guards at $t=0,1$. The latter sum is the double Fourier transform evaluated at zero. The factor $N^{t-1}$ is holomorphic for the positive modulus. The existing differentiable-on-an-open-set bridge supplies ambient analyticity of both functions at every point of this same $U_\Phi$. The right half-plane $\Re t>1$ is a neighbourhood of $2$ where the inherited even comparison gives $F=G$. At line 504 the analytic identity theorem of §4.10.34 uses this germ and the preconnectedness just proved, then evaluates at the original $s\in U_\Phi$ from the two guards. In the even primitive branch of `DirichletCharacter.IsPrimitive.completedLFunction_one_sub` with $N>1$, the call at line 302 supplies both cancellations, so the same comparison domain is all of $\mathbb C$. The Abel call in A2 `PNTDensLs.lean:59–72` uses the convex half-plane $\Re s>0$ for its own identity application. [Consumer declarations and A2 pin](../sources/SOURCES.md#ch04-countable-punctures-sources)
+
+**Classical reference [Paper].** The plane case appears as an exercise in James R. Munkres, *Topology*, second edition, §24, exercise 9, p. 158. The general statement and its two-segment proof here follow Sébastien Gouëzel's Mathlib development. [Munkres, printed p. 158](https://web.math.ucsb.edu/~bigelow/books/munkres1.pdf#page=168) · [Fixed Mathlib source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Normed/Module/Connected.lean#L37-L117)
 
 ## 4.11 From separated inertia lines to residual irreducibility
 
