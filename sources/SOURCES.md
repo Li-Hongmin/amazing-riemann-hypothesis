@@ -3872,6 +3872,88 @@ fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774  lake-manifest.
 95ef63fc4e8b95b805995d7389c3f533d50fb09de909115323e33d1cbfd9339e  mactutor-morera.html
 ```
 
+### Chapter 1 Schwarz–Pick contraction and rigidity
+
+The [Schwarz–Pick companion](../chapters/DISK_SCHWARZ_PICK_CONTRACTION_AND_RIGIDITY_TEXTBOOK_EN.md) follows the removable-point argument in §1.2.2.2. Its Chapter 4 application is the fixed-center step in [§4.8.8](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#488-local-zeros-and-the-logarithmic-derivative-in-tailbox).
+
+#### Classical sources and scope
+
+- **[Paper]** Hermann Amandus Schwarz is credited for the classical lemma at zero. Georg Pick is credited for the invariant disk formulation. Pick’s *Über eine Eigenschaft der konformen Abbildung kreisförmiger Bereiche*, *Mathematische Annalen* **77** (1915), pp. 1–6, DOI 10.1007/BF01456816, was verified through bibliographic metadata on 4 December 2026. The modern formulation below supplies the proof reference. [Crossref](https://api.crossref.org/works/10.1007/BF01456816) · [Publisher](https://doi.org/10.1007/BF01456816)
+- **[Paper]** Alan F. Beardon and David Minda, *The hyperbolic metric and geometric function theory*, IWQCMA05 proceedings text, revision of 19 October 2006, pp. 9–56. The disk automorphism formula appears in §2, the pseudohyperbolic expression and its relation to the hyperbolic distance in Theorem 2.2 and the discussion on pp. 13–15, and the Schwarz and Schwarz–Pick theorems in Theorems 3.1–3.2 on pp. 17–18. Both distances give the same contraction and equality statements because their change of variable is strictly increasing. The derivative form follows with the density $2/(1-|z|^2)$. Strict two-point contraction concerns distinct points. Full text checked online on 4 December 2026. [Version consulted, pp. 13–15](https://www.math.stonybrook.edu/~bishop/classes/math401.F09/Beardon-Minda.pdf#page=5) · [pp. 17–18](https://www.math.stonybrook.edu/~bishop/classes/math401.F09/Beardon-Minda.pdf#page=9)
+- **[Expository]** Hongmin Li with OpenAI Codex wrote the presentation, including the two-sided normalization, the reconstruction of the global equality map, the automorphism identities, exact squaring examples and assumption checks. The power series, maximum modulus and removable-point inputs come from the existing analytic reading route. [Cauchy power series](../chapters/03-landau-window-criterion.md#from-complex-differentiability-to-a-power-series) · [Morera companion](../chapters/MORERA_LOCAL_PRIMITIVES_AND_COUNTABLE_EXCEPTION_SUPPLY_TEXTBOOK_EN.md)
+
+#### Fixed Mathlib declaration map
+
+The A2 manifest at `lean/lake-manifest.json:6–13` pins Mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`. Paths in this table are relative to that Mathlib tree. R3 denotes reading the entire indicated body, R2 the type and opening of the body, and R1 the located declaration/type only. The source files credit Yury Kudryashov for Schwarz, maximum modulus, removable singularities, Cauchy integrals and estimates, and the unit disk file. Maksym Radziwill is credited for Borel–Carathéodory. [Pinned Schwarz.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Schwarz.lean) · [Pinned BorelCaratheodory.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/BorelCaratheodory.lean)
+
+| Declaration | Location | Reading and role |
+|---|---|---|
+| `Complex.schwarz_aux` (private) | `Analysis/Complex/Schwarz.lean:65–126` | R3 [Lean, read]. Shrink the disk, divide the centered function by the appropriate power, fill the center by the little-o removable theorem and bound the quotient by maximum modulus. |
+| `Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO` | Same file :146–183 | R3 [Lean, read]. A norm-one functional and affine complex line reduce the general normed-space statement to the scalar disk auxiliary. |
+| `Complex.dist_le_div_mul_dist_of_mapsTo_ball` | Same file :190–196 | R3 [Lean, read]. Take exponent parameter zero using continuity at the center. This is the actual Schwarz input in the A2 route below. |
+| `Complex.norm_fderiv_le_div_of_mapsTo_ball` and `Complex.norm_deriv_le_div_of_mapsTo_ball` | Same file :203–209,257–261 | R3 [Lean, read]. The centered distance estimate gives the derivative bound by a local Lipschitz estimate; the scalar-source result identifies the derivative norms. |
+| `Complex.norm_dslope_le_div_of_mapsTo_ball` | Same file :279–287 | R3 [Lean, read]. Split into the derivative at the center and the divided-difference bound away from the center. |
+| `Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div` and `Complex.affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div'` | Same file :298–331,345–352 | R3 [Lean, read]. In the completion, use maximum modulus for the divided difference and for its translate. Strict convexity of the target identifies the slope; the existence wrapper selects a witness. For scalar maps at zero this corresponds to the basic Schwarz equality step. |
+| `Complex.differentiableOn_dslope`, `Complex.differentiableOn_update_limUnder_of_isLittleO`, `Complex.differentiableOn_update_limUnder_insert_of_isLittleO` | `Analysis/Complex/RemovableSingularity.lean:60–65,70–96` | R3 [Lean, read]. Use differentiability away from the center and continuity with the derivative value at the center. The punctured-neighborhood wrapper supplies the actual invocation in `schwarz_aux`. The underlying singleton Cauchy supply is inherited from the Morera and removable-point reading. |
+| `Complex.norm_le_of_forall_mem_frontier_norm_le` and `Complex.eqOn_of_isPreconnected_of_isMaxOn_norm` | `Analysis/Complex/AbsMax.lean:405–424,283–289` | R3 [Lean, read] for these immediate bodies. The frontier bound restricts to a line and locates a boundary maximizer. The interior constancy statement uses norm constancy for the function and its translate, then strict convexity. |
+| `Complex.borelCaratheodory_zero` and private `Complex.schwarz_applied` | `Analysis/Complex/BorelCaratheodory.lean:66–76,86–106` | R3 [Lean, read]. For the holomorphic function normalized to vanish at zero, the half-plane transform maps to a closed unit ball centered at zero. The call at line 71 is the fixed-center distance theorem. The call at line 92 feeds the existing Borel–Carathéodory estimate. The inverse transform and its norm estimates are in lines 44–61. |
+| `Complex.norm_deriv_le_of_forall_mem_sphere_norm_le` | `Analysis/Complex/Liouville.lean:44–89` | R3 [Lean, read]. The order-one specialization of the Cauchy circle estimate, transported through completion, gives the derivative bound used separately by A2. |
+| `Complex.UnitDisc`, `Complex.UnitClosedDisc`, `Complex.UnitDisc.norm_lt_one`, `Complex.UnitDisc.instMulActionCircle` | `Analysis/Complex/UnitDisc/Basic.lean:29–35,73–74,159–160` | R3 [Lean, read] for the short definitions and bodies. The circle acts by multiplication on the open disk. This models rotations. [Disk definitions and action](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/UnitDisc/Basic.lean#L145-L174) |
+
+The pinned source search used Schwarz–Pick, Schwarz_Pick, pseudohyperbolic and disk/disc automorphism and Möbius variants across Mathlib’s Lean sources, followed by inspection of `Schwarz.lean` and `UnitDisc/Basic.lean`. The full two-point and derivative Schwarz–Pick statements with rigidity and a packaged disk automorphism `φ_a` were unlocated in this search. The disk classification appears as a TODO in `Schwarz.lean:49–51`. The nearby upper-half-plane Möbius action and A2's reflected-factor calculations are different declarations. The companion's arbitrary-anchor identities and equality proof carry classical provenance. [Schwarz TODO](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Schwarz.lean#L37-L52)
+
+#### Actual A2 use
+
+The A2 declarations are credited to Levent Alpöge with Claude. Paths below are relative to the archived `lean/src/Formalism/` tree.
+
+| Declaration | Location | Source call |
+|---|---|---|
+| `Formalism.ZF.LogDerivBound` | `ZeroFreeRegion/SmallHeightLogDeriv.lean:13–17` | R1 [Lean] for the interface. A differentiable, zero-free factor bounded relative to its value at the center on radius $R$ has logarithmic derivative bounded by $24\log M/R$ on radius $R/2$. |
+| `Formalism.ZF.zflb_exists_log` | `ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivBound.lean:12–40` | R3 [Lean, read]. The primitive of the logarithmic derivative is normalized at the center. The exponential representation follows by differentiating the product with the negative exponential. The disk primitive is the existing Morera companion’s separate exactness route. |
+| `Formalism.ZF.logDerivBoundOnBall` | Same file :42–120 | R3 [Lean, read]. Translate the normalized logarithm and use `Complex.borelCaratheodory_zero` at :82 to get the radius-$3R/4$ bound. Apply the Cauchy estimate at :108 on radius $R/4$, then take the upper real-part bound down to $\log M$. |
+| `Formalism.ZF.zeroFactorization` | `ZeroFreeRegion/ZetaLogDerivativeBounds/ZeroFactor.lean:120–167` | R3 [Lean, read] for the enclosing supplier. Isolated zeros in the compact smaller disk form a finite set. The cited producer supplies the analytic multiplicities and a factor nonvanishing on that disk. |
+| `Formalism.ZF.landauLocal_logDeriv_prod` | `ZeroFreeRegion/ZetaLogDerivativeBounds/LandauLocalOf.lean:44–50` | R3 [Lean, read]. Convert the logarithmic derivative of the product to the finite sum of simple fractions weighted by multiplicity. |
+| `Formalism.ZeroFreeDirichlet.exists_localZeroExpansion_of_bound` | `LandauZeroFreeBounds/ExceptionalZeroBounds/ExistsLocalZeroExpansionOfBound.lean:49–180` | R3 [Lean, read]. Calls `zeroFactorization` at :62, bounds the nonvanishing factor by maximum modulus, calls `logDerivBoundOnBall` on radius $r/3$ at :152–153 and splits off the finite sum at :169–180. The error bound is $72\log M/r$ on radius $r/6$ at nonzeros. |
+| `Formalism.ZeroFreeDirichlet.landau_local3` | `LandauZeroFreeBounds/ExceptionalZeroBounds/LandauLocal3.lean:8–9` | R3 [Lean, read]. Supplies the concrete producer through the `LandauLocal3` interface. |
+| `Formalism.ZeroFreeDirichlet.landau_lemma_lfunction_zeros` | `LandauZeroFreeBounds/ExceptionalZeroBounds/LandauLemmaLfunctionZeros.lean:9–91` | R3 [Lean, read] for this adapter. Instantiates its `hLL` argument at the L-function and radius $11/20$ at :73–74 and converts the growth parameter to a conductor bound. |
+| `Formalism.HermitianLattices.Ext.BoxTail.tail_box_negLD` | `GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/TailBox.lean:35–56` | R2 [Lean] for the enclosing theorem; the call at :56–57 was read. It passes `landau_local3` to `landau_lemma_lfunction_zeros`. The existing Chapter 4 section explains this use. |
+
+#### Verification
+
+- **Source reading.** Local R3 supports [Lean, read] for the indicated bodies. The A2 Schwarz dependency is through the fixed-center distance bound used by Borel–Carathéodory. The arbitrary-anchor theorem is a classical companion.
+- **Main declaration reachability [Community].** James Shore’s v0.2.1 data from Andrew Sutherland’s compiled export gives a project parent path from `logDerivBoundOnBall` via `exists_localZeroExpansion_of_bound`, `landau_local3` and `tail_box_negLD` to `LFunction_ne_zero_of_half_lt_re` at `src/Main.lean:8`. The aggregate constant cone contains `Complex.borelCaratheodory_zero`, both private Schwarz intermediates under their compiled names, and the fixed-center distance bound. The fixed-center equality declaration above is absent from that cone. Membership alone is aggregate across five exports. [Shore v0.2.1](https://github.com/james-shore/rh-proof-dependencies/releases/tag/v0.2.1)
+- **Local Lean kernel replay [Open].** This entry records source reading and an existing compiled dependency witness.
+- **Mathematical review [Open].** The new exposition has author-side checking. Independent mathematical audit and scholarly peer review are separately unverified.
+
+#### Fingerprints
+
+The A2 archive SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The compiled constant cone SHA-256 is `79d1d8f55d3525be7224acf3486db8746f1d790f5f44b76e561c9b34f7bbc17f`. The project parent table SHA-256 is `30fb816eb8f095cb280a525a470e477fa6b99e4aea6c6413dc44c7b80d79b41b`.
+
+```text
+fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774  lake-manifest.json
+017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939  src/Main.lean
+87179136a09e6f65d5cbf1b3c9cea5916df27cb16f66294411e6356f391be1e5  src/Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/ExistsLocalZeroExpansionOfBound.lean
+7c67995c87b75cd158ad27d00c8b568ddfe4eed6a5f667ec140c1805931e9034  src/Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/LandauLocal3.lean
+bf3c0d72be5c4f673a7c210f1a39d6874120a8275b996c7eefebd772fe86a4d6  src/Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/LandauLemmaLfunctionZeros.lean
+fb2e997f972ec6193f47b767cbadbd2f634894facdba6691b4fd8240dd218081  src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/TailBox.lean
+e7365d4e4f5d41c2112998a82038afb454e31454ffb65b75721a424488999cc1  src/Formalism/ZeroFreeRegion/SmallHeightLogDeriv.lean
+31607eeeb241b21f7b7c906f696ad2d8ab8e2b6ed1601ebf5758596e209d3924  src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivBound.lean
+69e193fea77869a85e01187503d43df9e3b1fef42512e2a5c33d3d82be26e36a  src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LandauLocalOf.lean
+9fca8780e5bfeef3bf3a851c95396a9608bc0a823b46d305b816988581ddf2e0  src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZeroFactor.lean
+5cefb3d64b2734e6c7fbfc66244aa3ad59b2d71e4d505aacf1812651758bf818  Mathlib/Analysis/Complex/Schwarz.lean
+2cff3d160fdfc64073b6071b842772e8224a255c2aed0389d7971923cc00d4c8  Mathlib/Analysis/Complex/AbsMax.lean
+8d73dfb64e1847e100be626a7dfb5e1078a0f22233562dcab43d074c2e19c7a4  Mathlib/Analysis/Complex/BorelCaratheodory.lean
+490172bf01117e29c87695714ab37333118560a458f2682456a3931846b1961e  Mathlib/Analysis/Complex/RemovableSingularity.lean
+9f4bd4ef66951f410189d2f27f1de049d588411d9b0c174c8d7c5e56da18be31  Mathlib/Analysis/Complex/Liouville.lean
+7a2022a8a02dbef3b5466edd2ba9e4123a898f1e0b0dc5dc320104832405f14b  Mathlib/Analysis/Complex/CauchyIntegral.lean
+6cf381a10ed0a913dd7bec999e88ab183d2579fc4445c4e795994e16e4be874f  Mathlib/Analysis/Complex/HasPrimitives.lean
+7a86db466f8195a8c1cdaf78aefa763fe7da7df43b975509cb7939b21962bd5f  Mathlib/Analysis/Complex/UnitDisc/Basic.lean
+c91c0d811bde87e91ade493b401a8060b09d70851b8279f04c169213c7a77e0b  Mathlib/Analysis/Normed/Module/HahnBanach.lean
+63616ef325bc9a87557fd1ae4768f10e5580af1ab0a8507259d0439af461cbfe  Beardon-Minda-online.pdf
+d8f94009f361b24f500594a21a77581af874b335f66eaf41a90023f6adce8da0  pick-crossref-online.json
+4906567b829fea7e354022c603aeebead7dd2f4ad1a39a91cc42ffae5de46326  mathlib-pin.tar.gz
+```
+
 ### Chapter 1, §1.2.2.3 — Laurent constant at one
 
 - Mathlib at the A2 manifest pin, `0df444a360eaa60ab8c11dca51a86af692955474`, files retrieved from that commit 2026-11-24 (SHA-256 of each in the run directory). David Loeffler's `EulerMascheroni.lean` defines $\gamma$ as the limit of `harmonic n - log (n+1)` and proves $1/2<\gamma<2/3$. The zeta asymptotics file by David Loeffler and Terence Tao evaluates the Euler-summation error sum at $s=1$ and $s>1$, proves its continuity, obtains the right-real limit $\gamma$ of $\zeta(s)-1/(s-1)$, transfers it to the punctured complex neighborhood, and identifies `riemannZeta 1`. The derivative of the Deligne factor at one is in `GammaDeriv.lean`. [EulerMascheroni.lean:48–172](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Harmonic/EulerMascheroni.lean#L48-L172) · [ZetaAsymp.lean:61–450](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean#L61-L450) · [GammaDeriv.lean:180–227](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Harmonic/GammaDeriv.lean#L180-L227) · [Fixed proof locations and reading boundary](../notes/proof-map.md#p1-chapter-1-laurent-constant-at-one)

@@ -544,6 +544,8 @@ counterexamples, and the reading of the consumer's `toNat` convention. [Subsecti
 
 ### Mathlib analytic continuation
 
+- Hermann Amandus Schwarz and Georg Pick receive classical credit for the fixed-origin and invariant disk theorems. Alan F. Beardon and David Minda supply the modern reference. Yury Kudryashov authored the cited Mathlib Schwarz and disk files. Maksym Radziwill authored the Borel–Carathéodory supplier called by the A2 local estimate of Levent Alpöge with Claude. James Shore’s dependency data comes from Andrew Sutherland’s compiled export. Hongmin Li with OpenAI Codex supplies the textbook proof presentation, worked examples, and source comparison. [Chapter 1 Schwarz–Pick sources](sources/SOURCES.md#chapter-1-schwarzpick-contraction-and-rigidity)
+
 - Ian Jauslin, Alex Kontorovich and Oliver Nash are credited in Mathlib’s rectangle primitive file. Yury Kudryashov authored the cited countable-exception Cauchy and removable-point files. Giacinto Morera receives historical credit for the classical theorem, with Bruce K. Driver cited for the modern triangle formulation. Hongmin Li with OpenAI Codex wrote the segment proof exposition, worked examples and cross-links to the two pinned routes. [Chapter 1 Morera sources](sources/SOURCES.md#chapter-1-morera-and-the-countable-exception-cauchy-supply)
 - Yury Kudryashov, David Loeffler, and Terence Tao contributed the Mathlib removable-singularity, Hurwitz/Gamma, and zeta-asymptotics formalizations cited in Chapter 1. The declaration-level attributions are in the [source ledger](sources/SOURCES.md#chapter-1-1222--removable-values-and-reciprocal-gamma).
 

@@ -798,6 +798,10 @@ The [Morera companion](../chapters/MORERA_LOCAL_PRIMITIVES_AND_COUNTABLE_EXCEPTI
 
 [The companion to §1.2.2.2](../chapters/MORERA_LOCAL_PRIMITIVES_AND_COUNTABLE_EXCEPTION_SUPPLY_TEXTBOOK_EN.md) gives a classical proof for solid triangles with a straight-segment primitive. Local R3 [Lean, read] covers the rectangle primitive and open-set characterization in `HasPrimitives.lean:92–292`, the countable-exception Cauchy formula and power series in `CauchyIntegral.lean:315–345,378–526,589–602`, and the underlying Cauchy-transform series in `CircleIntegral.lean:623–724`. The divergence proof is inherited from Chapter 3. The singleton specialization is the Mathlib path to the removable-point update. The direct source calls in A2 are separately identified in the [source ledger](../sources/SOURCES.md#chapter-1-morera-and-the-countable-exception-cauchy-supply).
 
+### P1 (Chapter 1 Schwarz–Pick)
+
+The [disk companion](../chapters/DISK_SCHWARZ_PICK_CONTRACTION_AND_RIGIDITY_TEXTBOOK_EN.md) proves the two inequalities and the equality classification as classical results. Local R3 [Lean, read] covers the fixed-center Schwarz distance producer and its divided-difference rigidity comparison. In Chapter 4 §4.8.8, `logDerivBoundOnBall` uses fixed-center Schwarz through `borelCaratheodory_zero` and then applies a Cauchy derivative estimate. The [declaration map](../sources/SOURCES.md#chapter-1-schwarzpick-contraction-and-rigidity) gives the exact calls and the existing [Community] Main reachability witness.
+
 ### P1 (Chapter 1 Laurent constant at one)
 
 Chapter 1 §1.2.2.3 follows the Mathlib production of the Laurent constant of $\zeta$ at one and of the stored value `riemannZeta 1`, continuing the boundary left by §1.2.2.2. The archive at `/Volumes/UGREEN-WD_BLACK4TB/Projects/Active/RH-lean-archive/lean.tar.gz` has SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`; its `lean/lake-manifest.json:6–13` pins Mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`. Paths are relative to that Mathlib checkout; the files were retrieved from that commit on 2026-11-24 (SHA-256 of each file in the run directory's `source-sha256.txt`).
