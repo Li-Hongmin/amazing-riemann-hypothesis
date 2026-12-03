@@ -597,6 +597,13 @@ Claude Code supplies the archive machine-check record [Community].
 
 ## Our contributions
 
+### Chapter 12 higher-order Schwarz estimates
+
+**Classical and community work.** Lars V. Ahlfors records the classical scalar argument. Yury Kudryashov supplies Mathlib's general Schwarz and removable-singularity proofs. Kudryashov and Heather Macbeth supply the normed-space Hahn–Banach production. Sébastien Gouëzel and Floris van Doorn supply the finite-dimensional smoothness promotion, and Levent Alpöge with Claude supply A2's SCV consumers. [Credits and pinned declarations](sources/SOURCES.md#ch12-higher-order-schwarz-sources)
+
+**Book work.** Hongmin Li with AI assistance writes out the normed-space proof, the original SCV constants and radii, the use of completeness and finite-dimensionality, and the two worked examples and failure cases. [Chapter 12 companion](chapters/12-higher-order-banach-schwarz-estimates.md#higher-order-schwarz-estimates-for-banach-valued-maps)
+
+
 - **Hongmin Li with OpenAI Codex** wrote the strict derivative exposition, the positive-interval and branch-cut calculations, and the call-by-call explanation of how the calculus is used by the archive of **Levent Alpöge with Claude**. [Chapter 4 companion section](chapters/04-principal-complex-power-differentiation.md)
 
 - **Hongmin Li with OpenAI Codex** supplied the proof exposition for Chapter 2 §2.3.2.11, including the complete-set detector, the default-zero preimage proof, two hand calculations, counterexamples and the same restricted-measure FTC connection. [Chapter 2, §2.3.2.11](chapters/02-functional-equations-and-primitive-characters.md#right-derivative-measurability)
