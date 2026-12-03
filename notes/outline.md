@@ -1192,3 +1192,6 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 **Chapter 18 §18.3.46 (P18).** Choose one open normal level for the original simple coefficient, split evaluation on the fixed coinduced module after restricting to the closed subgroup, and apply the open-overgroup representative to the resulting classes. Two computations follow the coefficient section on one-cocycles. [Subsection](../chapters/18-closed-subgroup-dimension.md#closed-subgroup-coinduced-summand-dimension)
 
 **Chapter 4, principal complex power.** Local R3 at the A2 Mathlib pin for the strict derivative of the principal power, with the real-line restriction used by de-smoothing, the Dirichlet Abel difference and the zeta-growth integral. [Textbook section](../chapters/04-principal-complex-power-differentiation.md) · [Declaration register](../sources/SOURCES.md#ch04-principal-complex-power-sources)
+
+
+**Chapter 18 §18.3.47 (P18).** Use the exact sequence of each finite module, descend each cocycle to one finite stable coefficient, and shift degrees through the coinduced quotient. The primary quotient then recovers the bound for every discrete torsion coefficient. [Subsection](../chapters/18-simple-coefficient-criterion.md#simple-coefficient-criterion-for-p-dimension)

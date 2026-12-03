@@ -3947,3 +3947,13 @@ Hongmin Li with OpenAI Codex wrote the English derivation of the right correctio
 **Community and classical sources.** The pinned Mathlib file headers credit Johannes Hölzl, Jens Wagemaker and Aaron Anderson for the generic factorization and principal-ideal bridge, Kenny Lau, Chris Hughes and Mario Carneiro for the strict singleton-span file, Aaron Anderson for the Noetherian wrapper, and Chris Hughes and Morenikeji Neri for the PID file. Levent Alpöge with Claude supplied the A2 block and Green-label uses. The Stacks Project Authors and J. S. Milne provide the classical references. [Source register](sources/SOURCES.md#ch13-principal-ideal-accp-sources)
 
 **Book exposition.** Hongmin Li with OpenAI Codex supplied the English proofs of the principal-ideal transfer and atomicity, the hand calculations and boundary examples, and the declaration-level connection to the existing consumers. [§13.4.34](chapters/13-principal-ideal-accp.md#ch13-principal-ideal-accp)
+
+
+### Chapter 18 simple-coefficient criterion (§18.3.47)
+
+<a id="chapter-18-simple-coefficient-criterion"></a>
+
+- **[Paper]** Jürgen Neukirch, Alexander Schmidt and Kay Wingberg give the classical dimension criterion and proof in *Cohomology of Number Fields*, (3.3.2), pp. 172–173. [Author edition](https://www.mathi.uni-heidelberg.de/~schmidt/NSW2e/NSW2.3.PDF#page=186)
+- **[Lean]** Levent Alpöge with Claude supplies the fixed A2 formalization and its calls in the closed-subgroup and pro-prime dimension arguments. [A2 record](sources/SOURCES.md#chapter-18-simple-coefficient-sources)
+- **[Community]** Mathlib contributors supply the pinned infrastructure, including the open-subgroup and locally constant range libraries. Andrew Sutherland with Claude Code reports separate archive-level machine checks. [Pinned sources](sources/SOURCES.md#chapter-18-simple-coefficient-sources) · [Community verification](https://math.mit.edu/~drew/grh/)
+- **[Expository]** Hongmin Li with OpenAI Codex assistance supplies the textbook reconstruction, finite coefficient descent, worked computations and failure examples. [Subsection](chapters/18-simple-coefficient-criterion.md#simple-coefficient-criterion-for-p-dimension)

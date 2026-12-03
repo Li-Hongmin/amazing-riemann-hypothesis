@@ -2,6 +2,8 @@
 
 <a id="closed-subgroup-coinduced-summand-dimension"></a>
 
+The simple-coefficient test used here is proved in [§18.3.47](18-simple-coefficient-criterion.md#simple-coefficient-criterion-for-p-dimension).
+
 **Motivation.** The Sylow argument compares a compact totally disconnected group $G$ with one of its closed subgroups $H$. We want to prove $\operatorname{cd}_p(H)\le \operatorname{cd}_p(G)$. The simple-coefficient test for $H$ starts with a discrete $H$-module $A$. To use the open-overgroup extension theorem, we need coefficients defined on all of $G$. The archive embeds the original $A$ as an $H$-equivariant direct summand of a particular discrete $G$-module restricted to $H$. A class can then travel through the larger coefficient and return to $A$. [Open-overgroup extension, §18.3.26](18-auditing-the-published-layer-case-studies.md#18326-extending-continuous-cohomology-from-a-closed-subgroup) · [Pro-Sylow existence, §18.3.45](18-pro-sylow-existence.md#pro-sylow-existence-finite-quotients)
 
 ## Examples

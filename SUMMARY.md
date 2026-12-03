@@ -216,6 +216,7 @@
   - [18.3.44 The fraction field of a DVR by inverting one element](chapters/18-dvr-fraction-field-away.md)
   - [18.3.45 Pro-Sylow subgroups from finite quotients](chapters/18-pro-sylow-existence.md)
   - [18.3.46 Closed subgroups and cohomological dimension](chapters/18-closed-subgroup-dimension.md)
+  - [18.3.47 Testing cohomological dimension on simple coefficients](chapters/18-simple-coefficient-criterion.md)
 <!-- Chapter 18 includes §18.3.18 (#18318-assembling-poitoutate-data-in-one-field-model) on the single-model Poitou–Tate assembly. -->
 <!-- Chapter 18 includes §18.3.29 (#18329-from-the-same-local-two-cocycle-to-the-normalized-invariant) on the normalized local invariant. -->
 <!-- Chapter 18 includes §18.3.30 (#18330-producing-the-normalized-local-trace-squares-and-the-ptfshyp-nineadd-ladder) on the single-field NineAdd ladder and local cup-trace squares. -->
