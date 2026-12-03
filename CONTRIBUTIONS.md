@@ -3553,3 +3553,7 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 ## Chapter 7 Fixed vectors and the opposite vacuum orbit (2026-12-03)
 
 Levent Alpöge with Claude supplied the A2 lattice-model proof, the adjoint exchange and the two local consumers. Shuichiro Takeda gives a classical lattice-model comparison, and Sug Woo Shin records Howe's unramified spherical consequences. Hongmin Li with OpenAI Codex supplied the conditional textbook proof, the two phase calculations, the cyclicity counterexamples and the declaration-level handoff. [Chapter section](chapters/07-chains-of-theta-lifts.md#fixed-vectors-opposite-vacuum-orbit) · [Source record](sources/SOURCES.md#ch07-vacuum-orbit-sources)
+
+## Chapter 7 Cayley transport of the stabilizer phase (2026-12-03)
+
+Levent Alpöge with Claude supplied the fixed Cayley proof and Gram consumer. The Mathlib community supplied valuation, residue field, matrix inverse, trace and additive-character interfaces. Shuichiro Takeda gives the lattice-model and even-residue-characteristic comparison. Hongmin Li with OpenAI Codex supplied the English derivation, the nondiagonal and rectangular calculations, the construction boundary tests and the declaration-level source reading. [Chapter section](chapters/07-chains-of-theta-lifts.md#cayley-stabilizer-phase) · [Source record](sources/SOURCES.md#ch07-cayley-phase-sources)

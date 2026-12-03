@@ -3984,7 +3984,7 @@ Here is the supplier and its use in the descent. For an orbit $O=K_T(x+\Lambda)$
 3. For every such self-dual lattice, $a=gk$ for $g\in G_S$ and $k\in\mathrm{GL}_n(\mathcal O)$. Self-duality here means that $a^\dagger J_Sa$ and its inverse are integral.
 4. For every $z,y$ with the integral Gram and the pair conditions of item 2, if $\operatorname{latIdx}(y)=\operatorname{latIdx}(z)$ then $y+\Lambda=hz+\Lambda$ for some $h\in K_T$.
 
-The first item is the integral-Gram supplier, which combines the Cayley phase implication with the integral Gram criterion. Apply item 1 to $x$, then form the extremal sum of item 2 at $z=x-\ell$. Item 4 will identify its terms of full height. The self-dual lattice factorization gives $a=gk$ with $g\in G_S$, $k\in\mathrm{GL}_n(\mathcal O)$, so $\Lambda a^{-1}=\Lambda g^{-1}$. Covariance sends any vacuum for this lattice back by $\omega(g^{-1},1)$ to an original vacuum, and the original vacuum space is $\mathbb C s$. Indeed the fixed integral translation characters just proved are trivial only on the zero class, whose line is $\mathbb C s$. Thus $v\in S_S$. The kernel inclusion $K_z\subseteq K_y$ gives $\operatorname{latIdx}(y)\le\operatorname{latIdx}(z)$ by the quotient surjection. In the equality case the integral-unitary Gram-class supplier gives $y+\Lambda=hz+\Lambda$ for some $h\in K_T$. Take $u$ to be the subsum of strictly lower height. Then $v-u\in W_O$, since $z+\Lambda=x+\Lambda$, and its $z$-component is $c_z e_z\ne0$. This supplies the witness for the lemma, which gives $M^{K_T}\subseteq S_S$.
+The first item is the integral-Gram supplier, which combines the Cayley phase implication with the integral Gram criterion. [§7.4.3.34](#cayley-stabilizer-phase) derives the phase implication on the original lattice. Apply item 1 to $x$, then form the extremal sum of item 2 at $z=x-\ell$. Item 4 will identify its terms of full height. The self-dual lattice factorization gives $a=gk$ with $g\in G_S$, $k\in\mathrm{GL}_n(\mathcal O)$, so $\Lambda a^{-1}=\Lambda g^{-1}$. Covariance sends any vacuum for this lattice back by $\omega(g^{-1},1)$ to an original vacuum, and the original vacuum space is $\mathbb C s$. Indeed the fixed integral translation characters just proved are trivial only on the zero class, whose line is $\mathbb C s$. Thus $v\in S_S$. The kernel inclusion $K_z\subseteq K_y$ gives $\operatorname{latIdx}(y)\le\operatorname{latIdx}(z)$ by the quotient surjection. In the equality case the integral-unitary Gram-class supplier gives $y+\Lambda=hz+\Lambda$ for some $h\in K_T$. Take $u$ to be the subsum of strictly lower height. Then $v-u\in W_O$, since $z+\Lambda=x+\Lambda$, and its $z$-component is $c_z e_z\ne0$. This supplies the witness for the lemma, which gives $M^{K_T}\subseteq S_S$.
 
 *Proof of the first clause.* Put $D'=\operatorname{Mat}_{n\times n'}(L)$ and
 $$
@@ -4040,6 +4040,202 @@ The same example gives a failure if one replaces algebraic cyclicity by dense cy
 **Use and provenance.** The assembly in `RhoMemOfMkEq.lean:250–256` puts the direct right-fixed proof in slot 2 and the exchanged proof in slot 1 of `HoweUnram.lean:8–19`. In `GenOf.lean:20–51`, one `LocData` supplies a single local pair, a nonzero cyclic vacuum, and maps $\iota_S,\iota_T$ into the two groups at the place. The action identity maps integrally fixed vectors to the hypotheses of the corresponding local slot. Inclusion of the Schwartz–Bruhat submodule into ambient functions sends each finite orbit sum to the corresponding sum on the same model vacuum. For slot 1 the generator maps by $\iota_T$, and for slot 2 it maps by $\iota_S$. The actual local chart, its vacuum and cyclicity, the action comparison and the local matching needed elsewhere remain explicit inputs. The details of the lattice suppliers and provenance are in [the §7.6.1 source entry](#vacuum-orbit-fixed-space-supply).
 
 The archive proof is by Alpöge with Claude. Takeda’s author preprint arXiv:1206.3589v2 (7 July 2012), pp. 2–3 and §6 (pp. 19–22), explains the relation of self-dual tensor lattices and fixed vectors to the two classical lattice-model lemmas, with an additional focus on even residue characteristic. Shin’s author preprint, p. 12, §5.2 and Theorem 5.4, records the unramified spherical consequences of Howe’s theorem at the level of irreducibles and Hecke actions. These comparisons motivate the setting. The conditional finite-sum proof, two calculations and counterchecks here follow the specific A2 interface. [Takeda preprint](https://arxiv.org/abs/1206.3589) · [Shin preprint, p. 12](https://math.berkeley.edu/~swshin/modpTheta.pdf#page=12)
+
+<a id="cayley-stabilizer-phase"></a>
+
+#### 7.4.3.34 Cayley transport of the stabilizer phase
+
+**Motivation.** A unitary element can fix a class $x+\Lambda$ and act on its translation line by a scalar. Triviality of these stabilizer scalars is the information available in the fixed-vector argument. The next lattice step takes a family of skew-hermitian trace tests. The Cayley argument gives a group element for each test and compares the two character arguments modulo fixed integral scalars.
+
+**Example.** In the first calculation below, $x=\operatorname{diag}(1/3,3)$ and $C$ has two off-diagonal entries $12i$, with $i^2=-1$. The linear term of the displacement turns the target $-24$ into $24$. The actual stabilizer phase has argument $24/19$, so the comparison must account for $-432/19$. The denominator $19$ is a $3$-adic unit, even though $x$ has a denominator divisible by $3$.
+
+**Definitions and hypotheses.** Let $L$ be a characteristic-zero field with the A2 multiplicative valuation $v$ valued in $\{0\}\cup\langle\gamma\rangle$, with $\gamma$ the specified generator below $1$. Let $\mathcal O=\{z:v(z)\le1\}$ and $\mathfrak m=\{z:v(z)<1\}$. Take $\varpi\in L$, a ring endomorphism $\sigma$ of $L$ and an odd natural number $q$. The hypothesis $\operatorname{IsUnramInv}(\varpi,\sigma,q)$ has the following seven clauses.
+$$
+\begin{gathered}
+\sigma^2=1,\qquad v(\sigma z)=v(z)\ \text{for all }z,\qquad
+\sigma\varpi=\varpi,\qquad v(\varpi)=\gamma,\\
+\exists z\in\mathcal O\ \ v(\sigma z-z)=1,\qquad
+2\le q,\qquad \#(\mathcal O/\mathfrak m)=q^2 .
+\end{gathered}
+$$
+Write $\bar z=\sigma z$, $B^\dagger=(\bar B)^t$, and $\operatorname{sym}(z)=(z+\bar z)/2$. For arbitrary nonnegative sizes $n,n'$ let $J_S\in\mathrm{GL}_n(\mathcal O)$ and $J_T\in\mathrm{GL}_{n'}(\mathcal O)$ be hermitian. These integral groups require integral inverses. Take $\delta$ with $v(\delta)=1$ and $\bar\delta=-\delta$, and an additive character $\psi:L\to\mathbb C^\times$ with $\psi(a)=1$ for every $a\in\mathcal O$ with $\bar a=a$. The original lattice, integral unitary group and scalar pairing are
+$$
+\begin{aligned}
+\Lambda&=\operatorname{Mat}_{n'\times n}(\mathcal O),\\
+K_T&=\{h\in \mathrm{GL}_{n'}(\mathcal O):h^\dagger J_T h=J_T\},\\
+H(x,e)&=\delta\operatorname{tr}_{n}(J_S^{-1}e^\dagger J_Tx).
+\end{aligned}
+$$
+Here $H$ is `locH`, including its order of arguments. A square matrix is called small when all entries belong to $\mathfrak m$.
+
+**Lemma (integral inverse).** If $Z$ is small, both $I-Z$ and $I+Z$ have determinants in $\mathcal O^\times$ and inverses over $\mathcal O$.
+
+*Proof.* In $\operatorname{Mat}_{n'}(\mathcal O)$ reduce every entry of $I-Z$ modulo $\mathfrak m$. The diagonal entries become one, and every off-diagonal entry becomes zero. The determinant of the reduction is one, and determinant commutes with reduction by its polynomial formula. Thus the original determinant is a unit of the local ring $\mathcal O$. The cofactor formula gives a two-sided inverse over $\mathcal O$, whose image over $L$ is the unique inverse there. The same argument applied to $-Z$ handles $I+Z$. For size zero the determinant is the empty product $1$ and the matrix identities hold with the empty identity. This is the residue and inverse-lifting proof in `inv_one_sub`, followed by `inv_one_add`.
+
+**Theorem (Cayley transport of the stabilizer phase) [Lean, read].** With the above data take any $x\in\operatorname{Mat}_{n'\times n}(L)$ and suppose
+$$
+\psi\bigl(\operatorname{sym}(H(x,hx-x))\bigr)=1
+\quad\text{for all }h\in K_T\text{ with }hx-x\in\Lambda .
+$$
+Then for every $C\in\operatorname{Mat}_{n'}(L)$ with $C^\dagger=-C$, $v(C_{ij})<1$ for all $i,j$ and $Cx\in\Lambda$, one has
+$$
+\psi\Bigl(\operatorname{sym}\Bigl(\delta\operatorname{tr}_{n'}\bigl(C x J_S^{-1}x^\dagger\bigr)\Bigr)\Bigr)=1 .
+$$
+This is `CayleyPhase.cayley_phase` and its statement wrapper, `cayleyTransform_trivial_phase_skewHermitian`.
+
+*Proof.* The residue field has positive odd cardinality $q^2$. If $2$ reduced to zero its characteristic would be two, and its additive group would be a finite vector space over $\mathbb F_2$ of positive dimension, of even order. Hence $2$ is a unit of $\mathcal O$, and $1/2$ is integral and fixed by $\sigma$. This makes the scalar integral in both divisions by two below. At the level of entries, a product of an integral matrix with a small matrix is small because every term in an entry sum belongs to the ideal $\mathfrak m$. A product of integral matrices is integral by the same argument with the subring $\mathcal O$. Adjoint preserves integral entries by valuation invariance.
+
+Put $Y=J_T^{-1}C$ and $Z=Y/2$. We have $J_TY=C$. Taking the adjoint of $J_TJ_T^{-1}=I$ gives $(J_T^{-1})^\dagger J_T=I$, so
+$$
+Y^\dagger J_T=C^\dagger (J_T^{-1})^\dagger J_T=-C,\qquad
+Z^\dagger J_T=-J_T Z,\qquad Z+Z=Y .
+$$
+Both $Y$ and $Z$ are small by the entrywise ideal calculation and the integrality of $J_T^{-1}$ and $1/2$.
+
+Write $A_-=I-Z$, $A_+=I+Z$, $P=A_-^{-1}$ and $Q=A_+^{-1}$. The lemma supplies both inverses and all four left and right inverse identities over $\mathcal O$. The original $k=P A_+$ has inverse $Q A_-$, since
+$$
+(PA_+)(QA_-)=P(A_+Q)A_-=I,\qquad
+(QA_-)(PA_+)=Q(A_-P)A_+=I .
+$$
+The two matrices are integral products and their inverse equations hold over $\mathcal O$, so they exhibit membership in the original `GLint`.
+
+To see the unitary identity, put $J=J_T$. We have $A_-^\dagger J=J A_+$ and $A_+^\dagger J=J A_-$. Furthermore $P^\dagger A_-^\dagger=I$ from $A_-P=I$. Consequently
+$$
+P^\dagger J=P^\dagger J A_+Q=P^\dagger A_-^\dagger JQ=JQ .
+$$
+The matrices $A_+$ and $A_-$ commute because they are polynomials in $Z$. Their commutation gives
+$Q A_-=Q A_- A_+ Q=Q A_+ A_- Q=A_- Q$.
+Preserving the order of the factors across $J$ gives
+$$
+k^\dagger J k=A_+^\dagger P^\dagger J P A_+
+=J A_- Q P A_+
+=J Q (A_-P) A_+
+=J .
+$$
+This places $k$ in the original subgroup $K_T$.
+
+Next $k-I=P(A_+-A_-)=P(2Z)$. Since $A_-$ commutes with $2Z$, we have $P(2Z)=P(2Z)A_-P=P A_-(2Z)P=(2Z)P$. Also $P-I=PZ$ by $PA_-=I$. With $u=P(Zx)$, the original displacement is therefore
+$$
+e=kx-x=Y P x=Y(I+PZ)x=Yx+Yu .
+$$
+The entries of $Yx=J_T^{-1}(Cx)$ are integral, and $Zx=(Yx)/2$ is integral. Then $u$ is integral by the inverse lemma and $Yu$ is integral by the product rule. Thus $e\in\Lambda$, and the original stabilizer hypothesis applies to this $k$ and $e$.
+
+For the trace calculation put $S=J_S^{-1}$ and $a=\delta\operatorname{tr}_{n'}(C x S x^\dagger)$. The ordered factor $Y^\dagger J_T=-C$ gives
+$$
+\begin{aligned}
+H(x,e)
+ &=\delta\operatorname{tr}_{n}\bigl(S(x^\dagger Y^\dagger+u^\dagger Y^\dagger)J_Tx\bigr)\\
+ &=-\delta\operatorname{tr}_{n}(Sx^\dagger Cx)
+    +\delta\operatorname{tr}_{n}(Su^\dagger(-Cx))\\
+ &=-a+b,\qquad b=\delta\operatorname{tr}_{n}(Su^\dagger(-Cx)).
+\end{aligned}
+$$
+For the last equality, take the $n\times n'$ matrix $Sx^\dagger$ and the $n'\times n$ matrix $Cx$. The trace of their product is $\sum_{i=1}^n\sum_{j=1}^{n'}(Sx^\dagger)_{ij}(Cx)_{ji}$. Switching the finite sums and commuting the scalar factors gives the trace in size $n'$ of $(Cx)Sx^\dagger$. This accounts for the full trace, including off-diagonal entries with unequal indices. The interchange uses scalar commutativity inside the sum and retains the displayed order of the matrix factors.
+
+More explicitly, the error is
+$$
+b=-\delta\sum_{i=1}^n\sum_{\ell=1}^n\sum_{j=1}^{n'}
+          S_{i\ell}\overline{u_{j\ell}}(Cx)_{ji}.
+$$
+Each entry factor lies in $\mathcal O$, and $v(\delta)=1$. Hence $b\in\mathcal O$, even if $x$ has nonintegral entries. Valuation invariance gives $\bar b\in\mathcal O$. The sum $b+\bar b$ is fixed by $\sigma^2=1$, and multiplication by $1/2$ keeps it fixed and integral. Thus $\psi(\operatorname{sym}(b))=1$ by the exact character hypothesis on fixed integral scalars. By additivity of $\operatorname{sym}$ the stabilizer relation now reads
+$$
+1=\psi(\operatorname{sym}(H(x,e)))
+ =\psi(-\operatorname{sym}(a))\psi(\operatorname{sym}(b))
+ =\psi(-\operatorname{sym}(a)).
+$$
+Finally $\psi(\operatorname{sym}(a))\psi(-\operatorname{sym}(a))=\psi(0)=1$, so $\psi(\operatorname{sym}(a))=1$, as asserted.
+
+**Remarks.** Hermitian $J_S$ and skew $\delta$ are part of the statement used by the archive. In fact $(xJ_S^{-1}x^\dagger)^\dagger=xJ_S^{-1}x^\dagger$, so conjugating its trace product with $C$ changes the sign of the trace by adjoint reversal and cyclicity. Conjugating the factor $\delta$ changes the sign again, and $a$ is fixed. The original conclusion still uses $\operatorname{sym}(a)$. The corresponding error $b$ may have a nonzero skew part, as in the second calculation. Completeness and a nontrivial conductor test occur in the surrounding lattice model or Gram step.
+
+##### Hand calculations
+
+For both calculations take $L=\mathbb Q_p(s)$ with $s^2=d$, where $d$ is a unit whose residue is nonsquare, and put $\mathcal O=\mathbb Z_p[s]$, $\varpi=p$, $q=p$, $\sigma(s)=-s$ and $\delta=s$. To check the valuation description, scale any nonzero $a+bs$ by a power of $p$ so its two coefficients are integral and at least one is a unit. Its norm then reduces to a nonzero value in $\mathbb F_p$ by nonsquareness of $d$. The scaled element has its inverse in $\mathbb Z_p[s]$ by the norm formula. This gives uniformizer $p$, residue field $\mathbb F_p[t]/(t^2-d)$ and a valuation preserved by $\sigma$. The difference $\sigma(s)-s=-2s$ is a unit. Thus all seven unramified clauses hold. In both cases take
+$$
+\psi(z)=\chi_p\bigl((z+\sigma(z))/2\bigr),
+$$
+where $\chi_p(a)$ exponentiates $2\pi i_{\mathbb C}$ times the finite negative-power part of the $p$-adic expansion of $a$. This part represents $a$ modulo $\mathbb Z_p$ and is additive modulo $\mathbb Z$. In particular $\psi$ kills fixed integral scalars and $\psi(1/p)=\exp(2\pi i_{\mathbb C}/p)$. The lattice is the standard matrix lattice $\Lambda$ over $\mathcal O$ in each indicated size.
+
+In both examples the original phase condition holds for **every** element of the original stabilizer. Set $G=xJ_S^{-1}x^\dagger$. For $h\in K_T$ we have
+$$
+H(x,(h-I)x)=\delta\operatorname{tr}\bigl((h-I)^\dagger J_TG\bigr).
+$$
+This follows by taking the adjoint of $(h-I)x$ and interchanging the rectangular factors under the trace. The displayed $G$ in each example is integral. Thus the right-hand side is integral and its symmetric half is fixed integral, yielding character value one.
+
+**First calculation, a nondiagonal test over $\mathbb Q_3$.** Take $s=i$ with $i^2=-1$, $n=n'=2$ and
+$$
+J_S=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+J_T=\begin{pmatrix}1&0\\0&2\end{pmatrix},\qquad
+x=\begin{pmatrix}1/3&0\\0&3\end{pmatrix},\qquad
+C=\begin{pmatrix}0&12i\\12i&0\end{pmatrix}.
+$$
+The two forms and their inverses are integral hermitian. We have $G=J_S$ and $C^\dagger=-C$. Both off-diagonal entries of $C$ lie in $3\mathcal O$, and
+$$
+Cx=\begin{pmatrix}0&36i\\4i&0\end{pmatrix},\qquad
+Y=\begin{pmatrix}0&12i\\6i&0\end{pmatrix},\qquad
+Z=\begin{pmatrix}0&6i\\3i&0\end{pmatrix}.
+$$
+Here $J_T Z$ has both off-diagonal entries $6i$, whereas $Z J_T$ has off-diagonal entries $12i$ and $3i$. We have $Z^2=-18 I$, so $\det(I\pm Z)=19$, $P=(I+Z)/19$ and $Q=(I-Z)/19$. In the stipulated order the resulting matrix and its inverse are
+$$
+k=\frac1{19}\begin{pmatrix}-17&12i\\6i&-17\end{pmatrix},
+\qquad
+k^{-1}=\frac1{19}\begin{pmatrix}-17&-12i\\-6i&-17\end{pmatrix}.
+$$
+Indeed $Z^\dagger J_T=-J_T Z$ gives $k^\dagger J_T=J_T(-17I-2Z)/19$, and $(-17I-2Z)(-17I+2Z)=361I$. Thus $k^\dagger J_T k=J_T$ and both matrices are integral. Direct multiplication gives
+$$
+e=kx-x=\frac1{19}\begin{pmatrix}-12&36i\\2i&-108\end{pmatrix},
+\qquad
+u=PZx=\frac e2.
+$$
+The lower-left displacement has no denominator divisible by $3$, although the first column of $x$ does. Multiplication by $G$ moves the two off-diagonal entries of $C$ onto the diagonal, giving $CG=12iI$ and trace $24i$. For the stabilizer phase,
+$$
+J_S^{-1}e^\dagger J_T x
+=\frac1{19}\begin{pmatrix}-12i&-648\\-4&-12i\end{pmatrix}.
+$$
+Consequently $a=i\operatorname{tr}(CG)=-24$ and $H(x,e)=24/19$. In the error product $-J_S^{-1}u^\dagger(Cx)$ both diagonal entries are $216i/19$, so $b=-432/19$. The scalars are fixed by $\sigma$ and $H(x,e)=-a+b$. Their symmetric halves are their original values, giving stabilizer phase $\chi_3(24/19)=1$, error phase $\chi_3(-432/19)=1$ and target phase $\chi_3(-24)=1$.
+
+**Second calculation, a rectangular parameter over $\mathbb Q_5$.** Take $s=j$ with $j^2=2$, $n=2$, $n'=1$, and
+$$
+J_S=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+J_T=3,\qquad x=(1/5,\ 5),\qquad C=30j .
+$$
+Again the two forms and their inverses are integral hermitian. Here $G=2$, $C^\dagger=-C$, $C\in5\mathcal O$ and $Cx=(6j,150j)$. We obtain $Y=10j$, $Z=5j$ and
+$$
+P=-\frac{1+5j}{49},\qquad Q=-\frac{1-5j}{49},
+\qquad
+k=-\frac{51+10j}{49},\qquad k^{-1}=-\frac{51-10j}{49}.
+$$
+The inverses $P,Q$ follow from $1-Z^2=-49$. The norm of $k$ is $(51^2-2\cdot10^2)/49^2=1$, so it preserves $J_T=3$, and $k,k^{-1}$ are integral. Since $k-1=-(100+10j)/49$, multiplication gives
+$$
+e=kx-x=-\frac1{49}(20+2j,\ 500+50j),
+\qquad
+u=-\frac1{49}(10+j,\ 250+25j).
+$$
+Both lie in the original row lattice. Each diagonal term of $J_S^{-1}e^\dagger J_T x$ equals $3(\sigma(k)-1)$, so
+$$
+a=j(30j)\cdot2=120,\qquad
+H(x,e)=6j(\sigma(k)-1)=\frac{120-600j}{49}.
+$$
+For the error, $(Cx)J_S^{-1}u^\dagger=-(3000j-600)/49$, hence $b=-j(Cx)J_S^{-1}u^\dagger=(6000-600j)/49$. The raw error has a nonzero $j$-part. Its symmetric half is $6000/49$, and the symmetric halves of $H(x,e)$ and $a$ are $120/49$ and $120$. The exact phase relation is $120/49=-120+6000/49$, which gives $\chi_5(120/49)=\chi_5(6000/49)=\chi_5(120)=1$.
+
+##### Boundary calculations
+
+Use the standard lattice of two-by-two matrices and set
+$$
+J_S=I,\qquad J_T=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+x=I,\qquad D=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+C=2J_T D=\begin{pmatrix}0&-2\\2&0\end{pmatrix}.
+$$
+Then $C^\dagger=-C$, $Cx=C$ is integral and $G=I$ for either field below.
+
+*Without strict smallness.* Take the same odd $3$-adic field, $\sigma,\delta,\psi$ as above. The stabilizer condition holds by the integral $G$ calculation. The entries $\pm2$ are units, and the constructed $Z=J_T^{-1}C/2=D$. Now $I-Z=\operatorname{diag}(0,2)$ and $I+Z=\operatorname{diag}(2,0)$, both singular. Reduction to the identity and the determinant-unit step fail. The target phase for this $C$ still equals one, since $\operatorname{tr}(C)=0$.
+
+*With residue characteristic two.* Use $L=\mathbb Q_2(\omega)$ with $\omega^2+\omega+1=0$, $\mathcal O=\mathbb Z_2[\omega]$, $\varpi=2$, $q=2$, $\sigma(\omega)=-1-\omega$ and $\delta=1+2\omega$. The polynomial is irreducible modulo $2$. The norm of any integral element with nonzero residue in $\mathbb F_4$ is a unit, so the same scaling and inversion argument gives the stated valuation ring and valuation invariance. The difference $\sigma(\omega)-\omega=-\delta$ is a unit, and $\sigma(\delta)=-\delta$. Take $\psi(z)=\chi_2(z+\sigma(z))$, which kills the fixed integral scalars. The integral $G$ calculation gives integral $H=H(I,h-I)$ for every $h\in K_T$. Hence $\psi((H+\sigma(H))/2)=\chi_2(H+\sigma(H))=1$. Both nonzero entries of $C$ lie in $2\mathcal O$. But $Y=2D$ and $Z=D$ because $v(1/2)>1$. The same two singular matrices result, and $\operatorname{tr}(C)=0$ still. These two failures concern the prescribed construction.
+
+**Use and provenance.** In `ExistsIntGramOfFixed.lean:23–34`, the stabilizer fixes a nonzero vector $\rho(x)s$, and the translation product with $hx-x\in\Lambda$ allows cancellation of that vector to yield the original phase condition. At lines 35–36 the wrapper `cayleyTransform_trivial_phase_skewHermitian` supplies the full family of tests for the same $x$ to `exists_integral_gram_of_phase_conditions` in `ExistsIntegralGramOfPhaseConditionsStatement.lean:7–18`. The latter uses its own additional conductor witness $\psi(\varpi^{-1}a)\ne1$ on some fixed integral $a$ and returns one $l\in\Lambda$ with integral $(x-l)J_S^{-1}(x-l)^\dagger$. Its Gram recovery remains a named supply. The fixed-vector wrapper returns that same witness to `RhoMemOfMkEq.lean:116`. The two vacuum-orbit spans use this chain through their existing direct and adjoint-transposed applications.
+
+Levent Alpöge with Claude supplied the A2 proof. Takeda's author preprint arXiv:1206.3589v2, printed pp. 2–3 and §6, pp. 19–22, gives the lattice-model context for the two key local lemmas. Its printed p. 3 discusses the even-residue-characteristic issue and p. 21 states Conjectures 6.5 and 6.6. This comparison concerns the surrounding lattice model. The precise Cayley phase implication here follows the fixed A2 declarations. [Takeda preprint](https://arxiv.org/pdf/1206.3589v2) · [Journal edition](https://www.mathjournals.org/jrms/2014-029-003/2014-029-003-006.html)
+
+[Fixed declarations and reading scope](../sources/SOURCES.md#ch07-cayley-phase-sources)
 
 ## 7.5 Remarks and formalization notes
 
@@ -4694,8 +4890,9 @@ The full decomposition into ordinary and twisted parts uses the named `UAtom`, `
 - **Local data and statement [Lean, read].** `LocPair`, `locH` and `LocVac` are at `src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/NormalFam.lean:163–187`. `HoweUnram` in `src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisGeometry₂/HoweUnram.lean:8–19` requires the same nonzero cyclic vacuum in both slots.
 - **Production [Lean, read], local R3.** In `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/RhoMemOfMkEq.lean:107–132,145–240,250–256`, `step` builds the highest-orbit witness, `fixed_mem_span` applies finite height descent, and `howeUnram_holds` fills slot 2 directly and slot 1 after the hermitian-adjoint exchange. The exchange body is in `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/UnramifiedLocalDualPairSwapHermitianAdjoint.lean:137–194`.
 - **Actual use [Lean, read], local R3.** `gen_of` in `src/Development/WeilBound/ThetaLifts/SphericalLattices/GenOf.lean:13–51` takes one `LocData`. Lines 30–40 carry the right orbit through the right group map. Lines 41–51 carry the left orbit through the left group map. Both paths use that model's vacuum.
-- **Named supplies [Lean], R2 in this reading.** The Cayley phase test and integral Gram criterion, the finite Gram-class sum, the self-dual lattice factorization and the equal-height integral-unitary comparison supply the four inputs in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
-- **Textbook contribution [Expository].** The finite-support proof, two rank-one calculations and cyclicity counterexamples follow the fixed A2 definitions. Author-level reading applies to the listed interface and production bodies. Same-source preliminary review, different-source final review, Lean replay and reachability from Main remain pending.
+- **Cayley phase supply [Lean, read], local R3.** The integral inverse, the original stabilizer element and the integral trace error are derived in [§7.4.3.34](#cayley-stabilizer-phase). The output is the test family used by the separate Gram criterion. [Fixed declarations](../sources/SOURCES.md#ch07-cayley-phase-sources)
+- **Named supplies [Lean], R2 in this reading.** The integral Gram criterion, the finite Gram-class sum, the self-dual lattice factorization and the equal-height integral-unitary comparison supply the four inputs in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
+- **Textbook contribution [Expository].** The finite-support proof, two rank-one calculations and cyclicity counterexamples follow the fixed A2 definitions. Author-level reading applies to the listed interface and production bodies. The 3 December same-source preliminary review accepted five selected conclusions of §7.4.3.33 under its named inputs. Different-source final review, Lean replay and reachability from Main are [Open].
 
 ### 7.6.2 Cross-chapter interfaces referenced in the Part II roadmap (nodes P8–P12, P15–P16, P18)
 

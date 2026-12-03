@@ -15482,8 +15482,6 @@ The direct general-uniformity proof reading and comparison are recorded in [§4.
 
 **Printed reference [Paper].** Erwin Kreyszig, *Introductory Functional Analysis with Applications*, John Wiley & Sons, 1978, consulted printing ISBN 0-471-50731-8. Theorem 2.3-2 on printed pp. 69–70 constructs the normed completion from the metric completion with termwise operations. Theorem 2.7-11 on printed pp. 100–101 gives bounded linear extension with equal norm. These are the classical real and complex results. The general normed-field reading, seminorm example and analytic transport follow the pinned Mathlib statements and the arguments in this subsection. Pages checked online on 2026-12-03. [Completion](https://faculty.ksu.edu.sa/sites/default/files/kreyszig_introductoryffunctionalanalysiswithapplications.pdf#page=84) · [Extension](https://faculty.ksu.edu.sa/sites/default/files/kreyszig_introductoryffunctionalanalysiswithapplications.pdf#page=115)
 
-<a id="ch07-vacuum-orbit-sources"></a>
-
 ## Chapter 4 §4.10.34.2 · Cauchy filters and separated uniform completion {#ch04-uniform-completion-sources}
 
 A2 SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The archive member `lean/lake-manifest.json:6–15` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The table records local author-level reading [Lean, read] for the cited construction and its immediate suppliers. [A2 archive](https://alpo.ge/) · [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
@@ -15544,6 +15542,8 @@ A2 SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. T
 
 **Scope and review.** The printed minimal-filter comparison, the pinned community implementation and the book's proof using the actual representatives have their own provenance. The two examples, the explicit tail-filter and small-diameter inverse, and the hypothesis tests are textbook arguments. The predecessor's normed completion, linear isometry, equal-operator-norm extension and coefficient transport retain their previous scope. The actual 07:11 same-source preliminary report accepts those predecessor results and leaves the general construction at its named interface. Local R3 here records source reading by the author team. Independent review, kernel replay and compiled `Main` reachability are [Open].
 
+<a id="ch07-vacuum-orbit-sources"></a>
+
 ### Chapter 7 §7.4.3.33 — The two vacuum-orbit fixed spaces
 
 A2 is the read-only external archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. All A2 paths are under `lean/src/`. In the tables, `A` expands to `Development/AbelianVarietyTheory/`, `P` to `Development/AbelianVarietyTheory/Proofs/SatakeParameters/`, and `W` to `Development/WeilBound/ThetaLifts/SphericalLattices/`. R3 is author-level reading of the listed source bodies. R2 means the claim is retained as an input here, with its call and statement identified.
@@ -15580,7 +15580,7 @@ A2 is the read-only external archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b
 
 | R2 input | Fixed file and lines | What it supplies |
 |---|---|---|
-| `cayleyTransform_trivial_phase_skewHermitian`, `cayley_phase` | `P/CayleyTransformTrivialPhaseSkewHermitianStatement.lean:7–19`; `P/CayleyTransformTrivialPhaseSkewHermitian.lean:160ff` | Under stabilizer phase triviality it gives a trivial symmetrized trace character on every conjugate-skew test matrix whose entries lie in the maximal ideal and whose product with the parameter is integral. |
+| `cayleyTransform_trivial_phase_skewHermitian`, `cayley_phase` | `P/CayleyTransformTrivialPhaseSkewHermitianStatement.lean:7–19`; `P/CayleyTransformTrivialPhaseSkewHermitian.lean:160–276` | Under stabilizer phase triviality it gives a trivial symmetrized trace character on every conjugate-skew test matrix whose entries lie in the maximal ideal and whose product with the parameter is integral. [Expanded production body](#ch07-cayley-phase-sources) |
 | `exists_integral_gram_of_phase_conditions`, `exists_int_gram_of_phases` | `P/ExistsIntegralGramOfPhaseConditionsStatement.lean:7–18`; `P/ExistsIntegralGramOfPhaseConditions.lean:90ff` | That family of phase tests supplies one integral shift for the Gram. Consumed on the original and swapped model. |
 | `gram_class_translate_sum_mem_span_selfDual_lattice_vacua`, `gramClass_sum_mem_span_selfDual_vac` | `P/GramClassTranslateSumMemSpanSelfDualLatticeVacuaStatement.lean:8–18`; `P/GramClassTranslateSumMemSpanSelfDualLatticeVacua.lean:58ff` | A finite sum of the exact classes and coefficients of item 2, including the input class with nonzero coefficient, in the span of self-dual-lattice vacua. |
 | `selfDual_lattice_eq_unitary_mul_integralGL`, `selfDual_eq_unitary_mul_int` | `P/SelfDualLatticeEqUnitaryMulIntegralGLStatement.lean:8–14`; `P/SelfDualLatticeEqUnitaryMulIntegralGL.lean:28ff` | Factor a self-dual lattice matrix as a unitary element times an integrally invertible basis change. |
@@ -15595,8 +15595,55 @@ A2 is the read-only external archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b
 - Sug Woo Shin, *Geometric reductive dual pairs and a mod p theta correspondence*, author-hosted preprint, printed p. 12, §5.2, Theorem 5.4. This is a comparison at the level of spherical irreducibles and Hecke action. Shin attributes it to Howe’s *Theta-series and invariant theory*, Proc. Sympos. Pure Math. 33(1), 1979, pp. 275–285, Theorem 7.1. [Author preprint, p. 12](https://math.berkeley.edu/~swshin/modpTheta.pdf#page=12)
 - Mœglin, Vignéras and Waldspurger, *Correspondances de Howe sur un corps p-adique*, LNM 1291 (1987), Chapter 5, p. 103 as cited in the verified Takeda preprint. Publisher metadata was checked. This page locator is second-hand and is not used as evidence for any A2 declaration. [Publisher](https://link.springer.com/book/10.1007/BFb0082712)
 
-The stated equalities, the conditional lattice proof, the exchange and the two examples and counterexamples are author-level textbook results. Lean read (R3) applies locally to the specified bodies and wrappers, with the R2 boundaries above. Exact finite arithmetic checks only the displayed calculations. The actual 1124 audit pertains to the older split-place result; this package has received neither a same-source preliminary review nor a different-source final review. Lean kernel replay and Main proof-term reachability remain pending. Online checks dated 2026-12-03.
+The stated equalities, the conditional lattice proof, the exchange and the two examples and counterexamples are author-level textbook results. Lean read (R3) applies locally to the specified bodies and wrappers, with the R2 boundaries above. Exact finite arithmetic checks only the displayed calculations. The 3 December same-source preliminary review accepted five selected conclusions of this section under its named inputs. The Cayley and Gram production bodies were outside that review. The earlier 1124 audit pertains to the split-place result. Different-source final review is [Open]. Lean kernel replay and Main proof-term reachability remain pending. Online checks dated 2026-12-03.
 
+
+<a id="ch07-cayley-phase-sources"></a>
+
+### Chapter 7 §7.4.3.34 · Cayley transport of the stabilizer phase
+
+A2 SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The archive's `lean/lake-manifest.json:6–15` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The A2 paths below begin at `lean/src/`. In this table `P` means `Development/AbelianVarietyTheory/Proofs/SatakeParameters/` and `Cayley` is the file `P/CayleyTransformTrivialPhaseSkewHermitian.lean`. Its declarations are in `GlobalTheory.Hk3.CayleyPhase`. [A2 source](https://alpo.ge/) · [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+
+| Declaration | Fixed file and lines | Actual use |
+|---|---|---|
+| `intL` and `IsUnramInv` | `Formalism/SatakeDualWeyl/StatementF.lean:11–19` | Original valuation subring and seven-clause local package. Cayley 162,173–178 uses parity, the involution and valuation invariance with the unit condition on the skew scalar. |
+| `cT`, `cT_mul`, `cT_one`, `UJ`, `bc`, `GLint` | `Formalism/SatakeDualWeyl/Statement.lean:13,19–25,27–46,48–49,197–198` | Conjugate transpose and reversal, original unitary equation, and integral points as the base-change range. Cayley 92–103,187–193,213–233 use these on the same matrix and its inverse. |
+| `locH` and numerical fields of `LocPair` | `Development/AbelianVarietyTheory/Definitions/GaloisGeometry/NormalFam.lean:163–176` | Cayley 247–262 opens the pairing in the original order. `ExistsIntGramOfFixed.lean:35–36` passes the numerical fields and its original phase condition. |
+| `IsIntM`, `IsSmallM`, `mem_int` | Cayley 15–19 | Entrywise integral and strict valuation conditions. Cayley 267 uses the valuation characterization on the conjugate of the error. |
+| `isIntM_mul`, `isIntM_add`, `isIntM_neg`, `isIntM_smul`, `isIntM_of_small` | Cayley 21–33 | Integral products from entry sums, additive and scalar closure. Applications at 222–246 to the two factors, their inverse products and the displacement, and at 265–266 to the error. |
+| `lt_one_mul`, `int_mul_small`, `small_smul` | Cayley 35–47 | The scalar bound feeds both ideal estimates. At 203–204 multiplication by the integral inverse form and by the integral half gives smallness of the same test variable. |
+| `isIntM_cT`, `trace_mem` | Cayley 49–55 | At 266, integral adjoint and integral trace give integrality of the full error from integral product factors. |
+| `Inh.v_two` | `P/MulSelfEqOneIffOfLinearOrderedCommGroupWithZero.lean:16–36` | Odd residue cardinality rules out a zero residue for two. Actual call at Cayley 173, with integral and fixed inverse of two at 176–177. |
+| `HoweDuality.entry_mem_of_mem_GLint` | `P/MatrixLatticeIndexIntegralTranslationInvariance.lean:19–22` | Unpacks the range to give actual integral entries. Cayley 182–183 applies it to the inverses of the two forms. |
+| `inv_one_sub`, `inv_one_add` | Cayley 57–85,87–90 | Form the matrix in the valuation subring, reduce to the identity, obtain a determinant unit and transport the inverse. The second applies the first to the negative test variable. Both called at 205–206. |
+| `mem_GLint_of_int` | Cayley 92–103 | Use entrywise lifts of the element and its inverse, then injectivity to transport both product identities. Actual call at 232–233. |
+| `cayley_ring` | Cayley 105–117 | Commute the inverse with twice the test variable by inserting both inverse equations. At 234–244 this gives the displacement and its specified integral intermediate. |
+| `cayley_unitary_ring` | Cayley 119–138 | Moves the adjoint inverse across the form into the other inverse and uses the correct ordered cancellations. Applied at 221. |
+| `cT_add`, `cT_sub`, `cT_smul`, `cT_herm`, `cT_skew` | Cayley 143–156 | Additivity, subtraction and scalar conjugation, and matrix versions of the entrywise form identities. Used at 185–186,202,214,220,256. |
+| `CayleyPhase.cayley_phase` | Cayley 160–171 (statement),172–204 (scalars and small variable),205–233 (integral unitary matrix),234–250 (integral displacement and stabilizer call),251–276 (ordered trace, error and character) | Original stabilizer phase is applied at 247 to the explicitly constructed element. The conclusion is the symmetric half of the original trace test. Sole forwarding wrapper below. |
+| `GlobalTheory.T.cayleyTransform_trivial_phase_skewHermitian` | `P/CayleyTransformTrivialPhaseSkewHermitianStatement.lean:7–19` | Directly forwards the preceding body at 19. Called by `P/ExistsIntGramOfFixed.lean:36` at the original parameter. |
+| `heisenbergTranslate_fixed_integralUnitary` | `P/HeisenbergTranslateFixedIntegralUnitaryStatement.lean:8–20` | At `ExistsIntGramOfFixed.lean:23`, supplies the nonzero translation vector and its stabilizer fixation. The earlier vacuum-orbit section covers this interface. |
+| `exists_int_gram_of_fixed`, `exists_int_gram_of_fixed_alt` | `P/ExistsIntGramOfFixed.lean:11–36` and `P/ExistsIntGramOfFixedStatement.lean:7–18` | Lines 24–34 use the translation law and the nonzero vector to extract the original phase. Lines 35–36 feed the Cayley output to the Gram wrapper and return that witness. The forwarding wrapper is called in `P/RhoMemOfMkEq.lean:116`. |
+| `exists_integral_gram_of_phase_conditions`, `exists_int_gram_of_phases`, `Square.gen` | `P/ExistsIntegralGramOfPhaseConditionsStatement.lean:7–18` and `P/ExistsIntegralGramOfPhaseConditions.lean:90–127,30–86` | The first passes the same entire test family to the second. The second calls the third at 127 using the inverse hermitian form and adds the separate conductor condition. Treated as a named Gram supplier here. |
+| `smith_normal_form_integral_matrix`, `phaseCondition_integral_basisChange`, `phaseCondition_sub_integral_matrix`, `completeSquare_diagonalNegPowUniformizer` | `P/SmithNormalFormIntegralMatrixStatement.lean:7`, `P/PhaseConditionIntegralBasisChangeStatement.lean:7`, `P/PhaseConditionSubIntegralMatrixStatement.lean:7`, `P/CompleteSquareDiagonalNegPowUniformizerStatement.lean:7` | Actual deeper Gram calls at `P/ExistsIntegralGramOfPhaseConditions.lean:43,67,68,70`, respectively. These are named inputs to Gram recovery. |
+| `step`, `howeUnram_holds` | `P/RhoMemOfMkEq.lean:107–132,250–256` | The integral Gram witness is used at 117 with the same shifted parameter. The two established vacuum-orbit branches run directly and on the adjoint-transposed pair. |
+
+#### Pinned Mathlib calls
+
+| Declaration | Fixed Mathlib file and lines | Actual A2 call |
+|---|---|---|
+| `Valuation.map_sum_lt` | `RingTheory/Valuation/Basic.lean:182–189` | Cayley 44 passes the strict bound through the finite entry sum. |
+| `Valuation.mem_maximalIdeal_iff` | `RingTheory/Valuation/ValuationSubring.lean:882–884` | Cayley 70 and `Inh.v_two` at 27–28 translate the strict valuation inequality. |
+| `IsLocalRing.residue_eq_zero_iff`, `IsLocalRing.residue_ne_zero_iff_isUnit` | `RingTheory/LocalRing/ResidueField/Basic.lean:38–42` | Cayley 70,75 reduces entries and detects the determinant unit. |
+| `RingHom.map_det` | `LinearAlgebra/Matrix/Determinant/Basic.lean:318–320` | Cayley 75,78 maps the determinant to the residue field and from the valuation ring into the field. |
+| `Matrix.mul_nonsing_inv`, `Matrix.nonsing_inv_mul`, `Matrix.inv_eq_right_inv` | `LinearAlgebra/Matrix/NonsingularInverse.lean:211–219,464–465` | Cayley 81–82 identifies the lifted inverse, and 209–212 uses the four inverse equations. |
+| `Matrix.trace_mul_comm` | `LinearAlgebra/Matrix/Trace.lean:158–160` | Cayley 260 rotates the two rectangular factors. |
+| `AddChar.map_add_eq_mul`, `AddChar.map_zero_eq_one` | `Algebra/Group/AddChar.lean:110–113` | Cayley 274–276 eliminates the fixed integral error and the sign in the phase. |
+
+#### Literature and reading status
+
+- Shuichiro Takeda, *On the lattice model of the Weil representation and the Howe duality conjecture*, author preprint arXiv:1206.3589v2, 7 July 2012, printed pp. 2–3 and §6, pp. 19–22. The even-residue-characteristic discussion is on p. 3 and the two general conjectures are on p. 21. The publisher records *Journal of the Ramanujan Mathematical Society* 29(3), September 2014, pp. 321–378. The preprint is the edition used for the page-specific mathematical comparison. Both records were checked online on 2026-12-03. [Preprint](https://arxiv.org/pdf/1206.3589v2) · [Journal](https://www.mathjournals.org/jrms/2014-029-003/2014-029-003-006.html)
+- Local author-level R3 [Lean, read] covers the Cayley proof, its direct A2 suppliers and the consumer calls. Pinned Mathlib entries above record direct uses. Gram recovery remains a named R2 input. The two hand calculations and the construction failures are original textbook examples [Expository]. Exact arithmetic checks the displayed data. Same-source preliminary review and different-source final review of this increment are [Open], as are kernel replay and Main reachability for this reading. The previous section's actual same-source review covers its selected results with the Cayley test and Gram recovery treated as inputs.
 
 <a id="ch05-relative-fixed-units-field-norm"></a>
 
