@@ -544,6 +544,7 @@ counterexamples, and the reading of the consumer's `toNat` convention. [Subsecti
 
 ### Mathlib analytic continuation
 
+- Ian Jauslin, Alex Kontorovich and Oliver Nash are credited in Mathlib’s rectangle primitive file. Yury Kudryashov authored the cited countable-exception Cauchy and removable-point files. Giacinto Morera receives historical credit for the classical theorem, with Bruce K. Driver cited for the modern triangle formulation. Hongmin Li with OpenAI Codex wrote the segment proof exposition, worked examples and cross-links to the two pinned routes. [Chapter 1 Morera sources](sources/SOURCES.md#chapter-1-morera-and-the-countable-exception-cauchy-supply)
 - Yury Kudryashov, David Loeffler, and Terence Tao contributed the Mathlib removable-singularity, Hurwitz/Gamma, and zeta-asymptotics formalizations cited in Chapter 1. The declaration-level attributions are in the [source ledger](sources/SOURCES.md#chapter-1-1222--removable-values-and-reciprocal-gamma).
 
 - **David Loeffler** — Mathlib's Gamma construction, Euler quotient, reflection and nonvanishing,
@@ -2361,6 +2362,7 @@ editorial corrections. The rational checks cover the worked examples and finite 
 
 - [1.2.2.1 How the theta integral produces the even Hurwitz pole](chapters/01-statement-and-fidelity.md#1221-how-the-theta-integral-produces-the-even-hurwitz-pole)
 - [1.2.2.2 Removing the Gamma factor at zero and at one](chapters/01-statement-and-fidelity.md#1222-removing-the-gamma-factor-at-zero-and-at-one)
+  - [Morera’s theorem, local primitives, and countable exceptions](chapters/MORERA_LOCAL_PRIMITIVES_AND_COUNTABLE_EXCEPTION_SUPPLY_TEXTBOOK_EN.md)
 - [1.2.2.3 The Laurent constant at one: harmonic sums, the integral error and the stored value](chapters/01-statement-and-fidelity.md#1223-the-laurent-constant-at-one-harmonic-sums-the-integral-error-and-the-stored-value)
 - [1.2.2.4 The derivative of Gamma at one half: duplication, log-convexity and the Deligne factor](chapters/01-statement-and-fidelity.md#1224-the-derivative-of-gamma-at-one-half-duplication-log-convexity-and-the-deligne-factor)
 - [1.3.2 From the finite Hurwitz sum to the classical Dirichlet L-function](chapters/01-statement-and-fidelity.md#132-from-the-finite-hurwitz-sum-to-the-classical-dirichlet-l-function)
