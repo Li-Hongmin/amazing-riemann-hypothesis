@@ -1679,7 +1679,7 @@ and $8/\rho=80/7\le12$. $\square$
 
 4. *Dependence on conductor and height.* The constant $C$ is absolute. The conductor $B$ and the height $t$ enter only through $M/|f(0)|\le X^7$, with $X=B(|t|+2)$, which is where $\ell(t)$ comes from. The lower bound $|f(0)|\ge1/100$ is uniform because the center has real part $5/4$, where the Euler input gives a product lower bound independent of $\chi$. For the principal character the removed pole contributes the factor $|z_t-1|\ge1/4$ rather than a singularity.
 
-5. *Classical shape.* Montgomery and Vaughan, *Multiplicative Number Theory I*, Lemma 6.3 (p. 170), is the same statement with an unspecified constant depending on $r$ and $R$, proved from Jensen's inequality (Lemma 6.1, p. 168) and the Borel–Carathéodory lemma (Lemma 6.2, p. 169). The archive replaces Jensen by the reflected-factor maximum modulus argument of Lemma 2 and uses the Mathlib Borel–Carathéodory estimate. Their application to $\zeta$ uses $R=5/6$ and $r=2/3$, which are the radii the archive passes to the same `main` for its Riemann zeta and Dirichlet local zero sums. The disk theorem of Chapter 4, Lemma 4.11.1, is a different production for the `TailBox` component, with fixed ratios $r/3$ and $r/6$ and a Schwarz-lemma proof; it is not used here.
+5. *Classical shape.* Montgomery and Vaughan, *Multiplicative Number Theory I*, Lemma 6.3 (p. 170), is the same statement with an unspecified constant depending on $r$ and $R$, proved from Jensen's inequality (Lemma 6.1, p. 168) and the Borel–Carathéodory lemma (Lemma 6.2, p. 169). The archive spells out the Jensen-type reflected-factor count in Lemma 2 and uses the Mathlib Borel–Carathéodory estimate. The proof of Lemma 6.1 on pp. 168–169 also uses reflected factors and maximum modulus. Their application to $\zeta$ uses $R=5/6$ and $r=2/3$, which are the radii the archive passes to the same `main` for its Riemann zeta and Dirichlet local zero sums. The disk theorem of Chapter 4, Lemma 4.11.1, is a different production for the `TailBox` component, with fixed ratios $r/3$ and $r/6$ and a Schwarz-lemma proof; it is not used here.
 
 6. *Return to §§17.4.10–17.4.11.* Theorem 2 is the declaration consumed in Lemma 1 of §17.4.10 and in the subtracted logarithmic derivative of §17.4.11. With $C$ read as $12C_0$, the constant of `logDeriv_sub_exceptional_le` is $C_1+4C_1/c_0+10+K_1+3$ with $C_1=12C_0$, and the uniform constants $K_2$, $C_7$ of the endpoint formula follow as written there. Nothing in this subsection changes those derivations.
 
@@ -3252,7 +3252,7 @@ Two analytic estimates supply positive constants independent of $q$.
      -\sum_{w\in Z}\frac{m_\eta(w)}{s-w}\right|
       \le C_2\log\bigl(q(|t|+2)\bigr).
    $$
-   This is `GlobalTheory.T.logDeriv_dirichletLFunction_local_zero_sum`. Each point is listed once and its multiplicity is in the numerator.
+   This is `GlobalTheory.T.logDeriv_dirichletLFunction_local_zero_sum`. Each point is listed once and its multiplicity is in the numerator. [Proof in §17.4.30](#p13-dirichlet-local-zero-sum)
 
 #### Lemma (positivity for the four factors) [Lean, read]
 
@@ -3343,7 +3343,96 @@ The same quantities are strictly positive. Taking reciprocals yields $R\ge16\ell
 
 The preceding [§17.4.28](#p13-exceptional-pair-uniform-region) uses this theorem with its witness denoted $c_u$. In `ExceptionalDirichletZeroUniqueZeroFreeRegion.lean:71–87` a given exceptional pair is first transported from its inducing character to its original character at modulus $M$. The principal region excludes the principal case, and the cutoff comparison puts the real zero in the $c_u/\log(2M)$ window with $\beta<1$. At lines 89–94 the theorem is called on two such original pairs, and the two equalities are retained. At lines 95–102 the theorem is called on the same pair twice. The resulting derivative statement, together with analyticity and vanishing of the original function, supplies its order-one field. Lines 103–114 obtain the gap from the separately named low-height input. The full transport, remaining zero-region branches and progression-prime application are in §17.4.28.
 
-**Sources and reading scope.** In Montgomery and Vaughan, *Multiplicative Number Theory I. Classical Theory*, Cambridge 2007 print edition, Lemma 11.6 (p. 367) gives Landau's four-factor positivity with $\zeta$ as the principal factor. Theorem 11.7 (pp. 367–368) compares two quadratic characters using the product-modulus scale, and Corollary 11.8 (p. 368) gives the fixed-modulus product result. The common-modulus principal factor, finite-disk estimate with multiplicities and explicit witness above follow A2. The direct A2 bodies and the pinned Mathlib series interfaces were read at author level. The local zero formula and principal estimate stay named, and the earlier section retains its own review. [Original-edition chapter](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf) · [Declaration map and archive pin](../sources/SOURCES.md#p13-real-exceptional-zero-sources)
+**Sources and reading scope.** In Montgomery and Vaughan, *Multiplicative Number Theory I. Classical Theory*, Cambridge 2007 print edition, Lemma 11.6 (p. 367) gives Landau's four-factor positivity with $\zeta$ as the principal factor. Theorem 11.7 (pp. 367–368) compares two quadratic characters using the product-modulus scale, and Corollary 11.8 (p. 368) gives the fixed-modulus product result. The common-modulus principal factor, finite-disk estimate with multiplicities and explicit witness above follow A2. The direct A2 bodies and the pinned Mathlib series interfaces were read at author level. The local zero formula is produced in [§17.4.30](#p13-dirichlet-local-zero-sum). The principal estimate and line-$1$ nonvanishing retain their named scope. [Original-edition chapter](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf) · [Declaration map and archive pin](../sources/SOURCES.md#p13-real-exceptional-zero-sources)
+
+### 17.4.30 The local zero sum for an original Dirichlet character {#p13-dirichlet-local-zero-sum}
+
+The real-zero argument evaluates two Dirichlet functions at the same real point to the right of $1$. Each nearby zero contributes its order divided by its distance from that point. To use one constant for both characters, the disk estimate must hold uniformly at their common modulus. The unit-disk theorem of §17.4.12 supplies the analytic estimate. The work here is to supply its two size bounds for the original $L$-function and to translate its conclusion. [Unit-disk theorem in §17.4.12](#17412-producing-the-finite-local-zero-formula) · [Real-zero consumer in §17.4.29](#p13-real-exceptional-zero-uniqueness)
+
+#### Two worked examples [Expository]
+
+**A model with multiplicity and a boundary zero.** Take $c=3/2+i$ and use the entire function $F(c+z)=e^z(z+1/2)^2(z-5/6)(z-11/12)$ as a teaching model. The original coordinates give a double zero at $c-1/2$, a simple zero at $c+5/6$ on the outer boundary, and a simple zero at $c+11/12$ outside the zero-sum disk. At the center $F(c)=55/288$. On $|z|\le1$, the triangle inequality gives $|F(c+z)|\le e(3/2)^2(11/6)(23/12)=253e/32$. At the inner boundary point $s=c+2/3$ the function is nonzero. Direct logarithmic differentiation in this model gives
+$$
+\frac{F'(s)}{F(s)}=1+\frac{12}{7}-6-4=-\frac{51}{7},
+\qquad
+\sum_{|w-c|\le5/6,\ F(w)=0}\frac{m_F(w)}{s-w}=\frac{12}{7}-6=-\frac{30}{7}.
+$$
+The remainder is $-3$, including the contribution of the zero at $c+11/12$. The term $-6$ belongs to the sum because the outer disk is closed. Replacing the double order by $1$ would leave an extra pole $1/(s-(c-1/2))$, unbounded as admissible $s$ approaches $c-1/2$ inside the inner disk. At that zero itself the quotient is excluded.
+
+**A genuine imprimitive character.** Let $\psi$ be the character modulo $3$ with $\psi(1)=1$ and $\psi(2)=-1$ on the units. Modulo $6$, take $\chi(1)=1$, $\chi(5)=-1$ on the units and extend by zero. This is the lift of $\psi$ to modulus $6$, so $\chi$ is nonprincipal and imprimitive. Its original function has the factor $1+2^{-u}$ in $L(u,\chi)=(1+2^{-u})L(u,\psi)$. The extra prime $2$ has $\psi(2)=-1$, while the prime $3$ has $\psi(3)=0$. This identity also follows by removing the even terms of the series on $\Re u>1$ and continuing. At height $t=1$ we have $c=3/2+i$, $X=18$ and $M=42$. Throughout the unit disk, $\Re(c+z)\ge1/2$ and $|c+z|\le7/2$, so the growth inequality below gives $|L(c+z,\chi)|\le6(7/2)/(1/2)=42$. The center lower bound is $|L(c,\chi)|\ge1/3$. At $s=13/6+i$ we have $|s-c|=2/3$ and $|L(s,\chi)|\ge7/13>0$ by the lower bound below. The theorem therefore gives a remainder bounded by $C\log18$ for the finite zero sum of $L(\cdot,\chi)$. The extra factor is nonzero throughout the outer disk, since $\Re u\ge2/3$ there and $|2^{-u}|<1$. At the chosen evaluation point, this factor contributes the term $-(\log 2)2^{-s}/(1+2^{-s})$ to $L'(s,\chi)/L(s,\chi)$. The estimate applies directly to the original quotient at modulus $6$. The calculation uses no numerical zero locations. [Level-change formula at the pinned Mathlib revision](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L145-L162)
+
+#### Definitions and direct analytic inputs
+
+For $q\in\mathbb N$ with $q>0$, let $\chi$ be a character of $(\mathbb Z/q\mathbb Z)^\times$, extended by zero on nonunits. Write $\chi_0$ for the principal character and $L_\chi(u)$ for the analytic continuation of $\sum_{n\ge1}\chi(n)n^{-u}$ from $\Re u>1$. The subscript denotes the original character at modulus $q$. For $\chi\ne\chi_0$, the Mathlib continuation is complex differentiable everywhere, hence entire. The direct continuation wrapper uses the zero sum of $\chi$ over a complete residue system to license differentiability even at $1$. This matters because the unit disk about $3/2+it$ can contain $1$. We use $m_g(w)$ for the least Taylor degree with nonzero coefficient at $w$ of a holomorphic function $g$ with a nonzero germ there. This is the natural-valued order `analyticOrderNatAt`. The proofs below guarantee finite orders. [Continuation wrapper and series agreement](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L75-L100) · [Analytic order](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/Order.lean#L54-L73)
+
+**Lemma 1 (lower bound in the half-plane of absolute convergence). [Lean, read]** For every original character at positive modulus and every $u$ with $a=\Re u>1$, one has $|L_\chi(u)|\ge(a-1)/a$.
+
+*Proof.* The Dirichlet series with coefficients $\chi(n)\mu(n)$ is the multiplicative inverse of the series for $\chi$ on this half-plane, by the pinned identity `DirichletCharacter.LSeries.mul_mu_eq_one`. Its modulus is at most $\sum_{n\ge1}n^{-a}$ since $|\chi(n)|\le1$, $|\mu(n)|\le1$ and $|n^{-u}|=n^{-a}$. For $n\ge2$, the decreasing function $x^{-a}$ bounds $n^{-a}$ from above on $[n-1,n]$. The sum is at most $1+\int_1^\infty x^{-a}\,dx=a/(a-1)$. Since the product of the two absolute values equals $1$, division gives the asserted bound. This is `LLower.norm_LFunction_ge`, using `tsum_one_div_rpow_le` and `norm_LSeries_le` in `TsumOneDivRpowLe.lean:6–90`. [Pinned inverse-series identity](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/Dirichlet.lean#L215-L222) · [A2 declarations](../sources/SOURCES.md#p13-dirichlet-local-zero-sources)
+
+**Lemma 2 (growth for a nonprincipal character). [Lean, read]** For every original nonprincipal character at positive modulus and all $u$ with $a=\Re u>0$, one has $|L_\chi(u)|\le q|u|/a$.
+
+*Proof.* The sum on a complete block of $q$ residues is zero. Multiplication by a unit on which $\chi$ differs from $1$ permutes the residues and multiplies the sum by a scalar different from $1$. The remaining incomplete block in $A(x)=\sum_{1\le n\le x}\chi(n)$ has at most $q$ terms of modulus at most $1$, so $|A(x)|\le q$. The function $A$ is a measurable step function with $A(x)=0$ for $x<1$. Use the pinned Mellin differentiability criterion for a bounded summatory function vanishing near $0$. It makes $\int_1^\infty A(x)x^{-u-1}\,dx$ holomorphic for $\Re u>0$. On $\Re u>1$, summation by parts in the form `LSeries_eq_mul_integral` identifies $u$ times this integral with the series of the original $\chi$. Both sides are analytic on the connected half-plane $\Re u>0$, so the identity theorem gives
+$$
+L_\chi(u)=u\int_1^\infty A(x)x^{-u-1}\,dx
+\qquad(\Re u>0).
+$$
+Taking absolute values gives $|L_\chi(u)|\le |u|q\int_1^\infty x^{-a-1}\,dx=q|u|/a$. The direct bodies in `DifferentiableAtMellinSummatory.lean:8–134` implement the period bound, Mellin differentiability and norm, then extend the identity from a neighborhood of $2$ to the half-plane. [A2 declarations and named Mathlib inputs](../sources/SOURCES.md#p13-dirichlet-local-zero-sources)
+
+#### The local estimate
+
+**Theorem (Dirichlet local zero sum). [Lean, read]** There exists an absolute $C>0$ with the following property. For every positive natural modulus $q$, every nonprincipal character $\chi$ modulo $q$, and every $t\in\mathbb R$, put
+$$
+c=\frac32+it,\qquad
+Z_{\chi,t}=\{w\in\mathbb C:\ |w-c|\le5/6,\ L_\chi(w)=0\}.
+$$
+The set $Z_{\chi,t}$ is finite. For every $s\in\mathbb C$ with $|s-c|\le2/3$ and $L_\chi(s)\ne0$,
+$$
+\left|\frac{L_\chi'(s)}{L_\chi(s)}
+-\sum_{w\in Z_{\chi,t}}\frac{m_{L_\chi}(w)}{s-w}\right|
+\le C\log\!\bigl(q(|t|+2)\bigr).
+$$
+The sum includes each zero once with its original analytic order as the numerator. This is `GlobalTheory.LLocal.logDeriv_LFunction_local`, forwarded directly as `GlobalTheory.T.logDeriv_dirichletLFunction_local_zero_sum`. The formal statement returns finiteness together with the bound at an admissible $s$. Such an $s$ always exists, since $s=c$ is admissible by Lemma 1. [Declaration map](../sources/SOURCES.md#p13-dirichlet-local-zero-sources)
+
+*Proof.* Use Theorem 1 of §17.4.12, `LogDerivZeros.main`, with fixed radii $r=2/3$ and $R=5/6$. Let $B>0$ be its constant, chosen for these radii before any character or height. Its remainder bound for a function $f$ on the closed unit disk is $B(1+\log(M/|f(0)|))$ when the disk supremum is at most $M$ and $f(0)\ne0$. Finiteness of the zero set in the closed disk of radius $R$ is part of that theorem. [Unit-disk theorem](#17412-producing-the-finite-local-zero-formula)
+
+**The function and its size.** Take $f(z)=L_\chi(c+z)$. Entirety of the same $L_\chi$ gives analyticity on a neighborhood of the closed unit disk. Lemma 1 at real part $3/2$ gives $|f(0)|=|L_\chi(c)|\ge1/3$. For $|z|\le1$ the real part of $c+z$ is at least $3/2-|z|\ge1/2$ and the norm is at most $3/2+|t|+|z|\le|t|+5/2$. Hence Lemma 2 gives
+$$
+|f(z)|\le q(2|t|+5)=M.
+$$
+Put $X=q(|t|+2)$, so $X\ge2$ since $q\ge1$. By the center bound and $3(2|t|+5)\le8(|t|+2)$,
+$$
+\frac{M}{|L_\chi(c)|}\le3q(2|t|+5)\le8X.
+$$
+Also $\log2>1/2$, by integration of $1/x$ on $[1,2]$. Thus
+$$
+1+\log\!\frac{M}{|L_\chi(c)|}
+\le1+3\log2+\log X
+\le5\log2+\log X
+\le6\log X.
+$$
+
+**Translation and orders.** Let $U=\{z\in\mathbb C:|z|\le5/6,\ f(z)=0\}$, the finite set supplied by the disk theorem. The map $z\mapsto w=c+z$ takes $U$ into $Z_{\chi,t}$ by $|w-c|=|z|$ and $L_\chi(w)=f(z)$. Conversely a $w\in Z_{\chi,t}$ gives $z=w-c\in U$, and these maps are inverses. The center value shows that the entire functions $f$ and $L_\chi$ are nonzero somewhere. The identity theorem then excludes infinite order at every point. At corresponding points $w=c+z$, for all small increments $h$ we have $f(z+h)=L_\chi(w+h)$. The two Taylor series in $h$ agree, so $m_f(z)=m_{L_\chi}(w)$. In Lean, `analyticOrderNatAt_comp_const_add` uses the analytic-order composition theorem for the analytic map $z\mapsto c+z$ with derivative $1$, then takes the natural-valued order. [Pinned order transport](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/Order.lean#L572-L580)
+
+For an evaluation point $s$ satisfying the hypotheses, set $v=s-c$. Then $|v|\le2/3$, $f(v)=L_\chi(s)\ne0$, and $f'(v)=L_\chi'(s)$ by the chain rule. Each summand has $v-z=s-(c+z)=s-w$ and the same numerator under the bijection. Applying the disk estimate at $v$ therefore gives the asserted inequality with $C=6B$. Every denominator in the sum is nonzero because each $w$ is a zero and $L_\chi(s)\ne0$. $\square$
+
+#### Return to the real-zero argument
+
+In `RealZeroNearOne.exists_bound`, the modulus is still $q$, the height is $t=0$, and the evaluation point is $s=\sigma$ with $1<\sigma\le2$. Thus $c=3/2$, $|\sigma-c|\le1/2\le2/3$, and the separate nonvanishing input on $\Re s\ge1$ gives $L_\eta(\sigma)\ne0$ for each nonprincipal role $\eta$. This uses the same center, disks and $\log(2q)$ for $\chi$ and $\psi$. Any real zero $\beta$ selected for that role has $2/3\le\beta<1$ and hence $|\beta-c|\le5/6$, with equality allowed. For every disk zero $w$, the same nonvanishing input gives $\Re w<1$, so $\Re(1/(\sigma-w))=(\sigma-\Re w)/|\sigma-w|^2>0$. Taking minus the real part of the theorem and keeping the selected finite subset $T$ gives the bound used there:
+$$
+-\Re\frac{L_\eta'(\sigma)}{L_\eta(\sigma)}
+\le C\log(2q)-\sum_{\beta\in T}\frac{m_{L_\eta}(\beta)}{\sigma-\beta}.
+$$
+This sign uses the nonnegativity of the omitted real parts, including those from nonreal zeros. [Consumer proof in §17.4.29](#p13-real-exceptional-zero-uniqueness)
+
+| Roles in `RealZeroNearOne.main` | How the bound is used |
+|---|---|
+| Distinct $\chi,\psi$ | Use $T=\{\beta\}$ for $\chi$ and $T=\{\beta'\}$ for $\psi$. The nonprincipal product $\chi\psi$ also uses the same bound with $T=\varnothing$. Each call costs at most the same $C\log(2q)$. |
+| Equal characters, distinct real points | Use $T=\{\beta,\beta'\}$ for the common function, with one term for each distinct point. The two occurrences of this factor use the same estimate. |
+| Equal characters, equal point | Use the singleton $T=\{\beta\}$. In the vanishing-derivative branch its numerator is at least $2$ by the order lemma. The two copies of the common function again use the same estimate. |
+
+The principal role uses its own pole bound with constant $C_1$. The constant $C$ here is $C_2$ in §17.4.29, so $C_1+3C_2$ covers the three nonprincipal terms in the distinct-character case. In the equal-character branches, the two principal and two nonprincipal estimates are combined and divided by two, and the same budget covers the result. The existing real-zero theorem passes the pair and diagonal results on to §17.4.28. [Exact call sites](../sources/SOURCES.md#p13-dirichlet-local-zero-sources) · [Exceptional-pair assembly](#p13-exceptional-pair-uniform-region)
+
+**Printed precedent and reading scope.** Montgomery and Vaughan, *Multiplicative Number Theory I. Classical Theory* (Cambridge, 2007 print edition), Lemma 6.3, pp. 170–171, gives the generic formula. Lemma 11.1, p. 359, uses the same center and radii for the nonprincipal Dirichlet case, writing the estimate on the horizontal interval $5/6\le\Re s\le2$. It also treats the principal role separately within its formula. A2 gives the nonprincipal bound on the whole indicated inner disk, with the explicit nonzero premise and the quantitative inputs above. The generic proof is the existing §17.4.12 argument, whose reflected-factor count is of the same Jensen type as the proof on pp. 168–169. The direct A2 specialization, forwarding statement and the two size suppliers have local author-level R3 readings. The underlying Mathlib Mellin differentiability, summation by parts and continuation inputs are consumed at the scope in the declaration map. The real-zero consumer still uses its separate principal estimate and nonvanishing on $\Re s\ge1$. Source reading, Lean compilation and independent mathematical review are separate records. [Original Chapter 6](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/10.0_pp_168_198_The_Prime_Number_Theorem.pdf) · [Original Chapter 11](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf) · [Pinned source and reading record](../sources/SOURCES.md#p13-dirichlet-local-zero-sources)
 
 ## 17.5 Remarks, formalization notes, and Masullo's counterpart
 

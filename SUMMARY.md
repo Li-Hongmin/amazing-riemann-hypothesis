@@ -174,6 +174,7 @@
 <!-- Chapter 17 includes §17.4.18.6 (#noetherian-acc) on finite generation, ACC and maximal selection. -->
 <!-- Chapter 17 includes §17.4.28 (#p13-exceptional-pair-uniform-region) on the exceptional pair and the uniform zero-free region. -->
 <!-- Chapter 17 includes §17.4.29 (#p13-real-exceptional-zero-uniqueness) on same-modulus real-zero uniqueness and simplicity. -->
+<!-- Chapter 17 includes §17.4.30 (#p13-dirichlet-local-zero-sum) on the local zero sum for the original Dirichlet character. -->
 
 # Part IV. Comparison and assessment
 
