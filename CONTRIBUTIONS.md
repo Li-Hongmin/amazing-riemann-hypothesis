@@ -3904,6 +3904,10 @@ Levent Alpöge with Claude supplied the A2 finite character sum, representative 
 The pinned Mathlib file credits Kexing Ying for Lebesgue decomposition, and its unsigned Hahn supplier credits Johannes Hölzl and Loic Simon. Sébastien Gouëzel supplies the downstream measure-ratio proof used in the book. John K. Hunter supplies the July 2011 printed comparison for the classical finite argument and signed $\sigma$-finite theorem. Hongmin Li with OpenAI Codex supply the English source reading, the two hand calculations and the finite-mass failure examples. The source correspondence has author-level [Lean, read] status. [Textbook exposition](chapters/03-lebesgue-radon-nikodym-decomposition.md#lebesgue-radon-nikodym-decomposition) · [Declaration and consumer map](sources/SOURCES.md#ch03-lebesgue-radon-nikodym-sources)
 
 
+### Chapter 3 §3.4.1 — Finite signed measures
+
+Kexing Ying supplied the pinned Mathlib signed Hahn and Jordan proofs. Oliver Butterley and Yoh Tanimoto supplied the partition-variation construction and its comparison with Jordan variation. The classical comparison is John K. Hunter’s UC Davis Chapter 6. Levent Alpöge with Claude supplied the A2 Tate, prime-window and positive-measure mollification context. Hongmin Li with OpenAI Codex supplied the English derivation, the explicit common sign test and the two cancellation calculations. [Declaration and evidence register](sources/SOURCES.md#ch03-finite-signed-measures-sources)
+
 ### Chapter 18 fraction-field localization (§18.3.44)
 
 <a id="ch18-dvr-fraction-field-away-contributions"></a>
