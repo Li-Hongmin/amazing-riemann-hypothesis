@@ -347,6 +347,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Weak-star compactness of dual balls](12-weak-star-dual-ball-compactness.md) continues that reading with the topology on the bounded annihilator, the Banach–Alaoglu proof and the separable subsequence theorem.
 
+Continuous evaluation also describes convergence of probability measures acting on continuous tests by integration. The [Portmanteau companion](12-compact-metric-portmanteau.md) explains what this gives for open, closed and boundary-null events.
+
 [Compact convex faces and extreme-point generation](12-compact-convex-faces-and-extreme-point-generation.md) follows Hahn–Banach separation through closed faces and extreme points to the Krein–Milman theorem for a given compact convex set.
 
 ### 12.4.1 Multisegment assembly of partial local Langlands (`src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean`)

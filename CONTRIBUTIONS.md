@@ -640,6 +640,12 @@ Claude Code supplies the archive machine-check record [Community].
 
 **Our exposition.** Hongmin Li with AI assistance supplies the summable representative construction, a self-contained reading of the existing isometry, the attained distance formula, the exact examples and the link to Chapter 2's projection theorem. [Textbook](chapters/12-closed-subspace-quotient-and-dual-distance.md)
 
+### The Portmanteau theorem on a compact metric space
+
+- **Patrick Billingsley and Adam B. Kashlak.** Classical textbook reference and course-note account, with version and page references in the source register. [Classical references](sources/SOURCES.md#ch12-compact-metric-portmanteau-sources)
+- **Kalle Kytölä and the Mathlib community.** Fixed production of the measure topology, Portmanteau implications, distance cutoffs and layer-set comparison. **Frédéric Dupuis and Jireh Loreaux** are credited in the separate character-space and Gelfand sources. [Pinned Mathlib sources](sources/SOURCES.md#ch12-compact-metric-portmanteau-sources)
+- **Levent Alpöge with Claude.** Original A2 character-space and spectral-measure consumers. **Hongmin Li with Codex.** Compact metric exposition, hand calculations, fixed-measure limit argument and the lower semicontinuous extension. [Textbook](chapters/12-compact-metric-portmanteau.md)
+
 ### Weak-star compactness of dual balls
 
 - **Stefan Banach and Leon Alaoglu.** Classical compactness theorem. **Haïm Brezis** gives the product proof and dense-test metrizability in the cited textbook. [Classical sources](sources/SOURCES.md#ch12-weak-star-compactness-sources)
