@@ -19,6 +19,7 @@
 <!-- Chapter 2 includes §2.3.2.10 (#finite-measure-converse-and-subsequence-criterion) on finite measure and the subsequence criterion. -->
 <!-- Chapter 2 includes §2.3.2.11 (#right-derivative-measurability) on Borel measurability of right derivatives. -->
   - [Strong measurability of vector-valued right derivatives](chapters/02-vector-right-derivative-strong-measurability.md)
+  - [Arzelà–Ascoli and compactness of indefinite integrals](chapters/ARZELA_ASCOLI_AND_INDEFINITE_INTEGRAL_COMPACTNESS_TEXTBOOK_EN.md)
 <!-- Chapter 2 includes §2.5.2 (#dirichlet-grh-and-dedekind-zeta) on Dirichlet GRH and Dedekind zeta functions, and §2.5.2.7 (#dedekind-zeta-continuation) on the matched Tate continuation, followed by §2.5.2.8 (#tate-norm-one-residues) on the norm-one constants and Tate residues. -->
 <!-- Chapter 2 includes §2.5.2.9 (#adelic-poisson) on the scaled adelic lattice sum and its trace dual. -->
 <!-- Chapter 2 includes §2.5.2.11 (#norm-one-idele-class-compactness) on compactness of the norm-one idele class group. -->
