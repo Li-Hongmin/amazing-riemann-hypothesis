@@ -4811,6 +4811,12 @@ The [independent subsection](07-finite-character-projector.md#gram-class-finite-
 
 The [independent subsection](07-integral-gram-self-dual-lattice.md#integral-gram-self-dual-lattice) constructs the first existence input of the finite Gram-class projection. The same basis gives both integral Gram matrices, the comparison with every parameter, the intersection with the original lattice and the sum with that lattice. Two examples compute the specified preimage and adjoint image.
 
+<a id="finite-gram-class-representative-family-entry"></a>
+
+#### 7.4.3.40 Finite Gram-class representatives and separating characters
+
+The [second existence supply](07-finite-gram-class-representatives.md#finite-gram-class-representative-family) takes the same given self-dual basis and its four fields. It constructs the finite group and the representatives containing the original matrix, proves coverage after each integral correction, and recovers the full Gram comparison from equality of all character values.
+
 ## 7.5 Remarks and formalization notes
 
 ### 7.5.1 Honest audit of formalization scope in P17: `structure` bundles, `UnusedSlot72`, and unread cones

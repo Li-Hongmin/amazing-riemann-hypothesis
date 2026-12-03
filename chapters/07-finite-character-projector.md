@@ -165,3 +165,5 @@ The two distinct labels $x,y$ have the same nontrivial character. Specialize the
 **Coefficient field and arithmetic scope.** The positive integer $|B|$ is invertible here because the coefficient field is $\mathbb C$. Over a field whose characteristic divides $|B|$, even the average of a single label with trivial character has an undefined normalization. The arithmetic equivalence (4), self-dual lattices and the full local models require their own archived inputs. The projection proves the finite-sum supply for a given `LocPair`. Existence of the local chart and selection of a nonzero cyclic vacuum remain separate inputs.
 
 **Source note.** Local R3 [Lean, read] for the finite sum and its fixedness supplier. [Pinned declarations, publication references and reading scope](../sources/SOURCES.md#ch07-gram-class-finite-projector-sources)
+
+The [representative-family construction](07-finite-gram-class-representatives.md#finite-gram-class-representative-family) supplies the second existence input used here. It proves that the correction phases detect the original Gram test.
