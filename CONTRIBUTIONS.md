@@ -3870,3 +3870,11 @@ Levent Alpöge with Claude supplied the archived construction. Mathlib contribut
 Mathlib’s polynomial unique-factorization file credits Kenny Lau. The single monic irreducible-divisor lemma is credited to Junyan Xu, with the file split by Ruben Van de Velde. The polynomial field-division and monicity files credit Chris Hughes, Johannes Hölzl, Kim Morrison and Jens Wagemaker. The normalized-factor file credits Johannes Hölzl, Jens Wagemaker and Aaron Anderson. Levent Alpöge with Claude supplied the A2 Green-label calls, and J. S. Milne records the classical Euclidean-domain facts used by the exposition.
 
 Hongmin Li with OpenAI Codex supplied the textbook derivation of finite monic exponents, their power-divisibility certificate, the two hand calculations, the boundary examples and the connection to the original list and squarefree consumers. [§13.4.32](chapters/13-monic-polynomial-factorization.md#13432-monic-irreducible-factorization-over-a-field) · [Sources](sources/SOURCES.md#ch13-monic-polynomial-factorization)
+
+<a id="complex-polynomial-roots-contributions"></a>
+
+### Chapter 6 §6.4.15.1 — Complex polynomial roots
+
+- **Chris Hughes, Junyan Xu, Yury Kudryashov and the Mathlib community** supply the fixed root and algebraic-closure declarations and their analytic and algebraic dependencies. **Levent Alpöge with Claude** supply the A2 host-embedding wrapper and its Gram consumer. [Pinned declarations](sources/SOURCES.md#complex-polynomial-roots-source)
+- **Jean-Robert Argand** gives the classical local modulus-decrease proof. **Jiří Lebl** and **J. S. Milne** give published accounts of the Liouville route. [Printed references](sources/SOURCES.md#complex-polynomial-roots-source)
+- **Hongmin Li with Codex** give the English reconstruction, explicit disk and remainder bounds, two hand calculations, real-target obstruction and original consumer trace. [Chapter text](chapters/06-stepanovs-method-and-multiplicity.md#complex-polynomial-roots)

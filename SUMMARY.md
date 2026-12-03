@@ -47,6 +47,8 @@
 <!-- Chapter 5 includes §5.3.1.31, How the different detects ramification and residue separability (#53131-how-the-different-detects-ramification-and-residue-separability). -->
 <!-- Chapter 5 includes §5.3.1.32, Why the multiplication determinant is a product of embedding values (#53132-why-the-multiplication-determinant-is-a-product-of-embedding-values). -->
 - [6. Stepanov's method and multiplicity over the integers](chapters/06-stepanovs-method-and-multiplicity.md)
+
+<!-- Chapter 6 includes §6.4.15.1 (#complex-polynomial-roots), linked from the host-embedding subsection. -->
   - [Local period comparison, crystalline matrices, norms, fixed field, Tate twists, Ax approximation, Teichmüller lifts and exact root towers and the Krull topology (§§6.4.24–43)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.41 on left cosets and the Hausdorff factor (#closed-subgroup-coset-separation), linked from the local period comparison reading guide. -->
 <!-- Chapter 6 includes §6.4.42 on producing the Krull topology (#group-filter-basis-to-krull-topology), linked from the local period comparison reading guide. -->
