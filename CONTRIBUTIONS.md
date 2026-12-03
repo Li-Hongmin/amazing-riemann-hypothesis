@@ -3576,3 +3576,9 @@ Levent Alpöge with Claude supplied the A2 lattice-model proof, the adjoint exch
 ## Chapter 7 Cayley transport of the stabilizer phase (2026-12-03)
 
 Levent Alpöge with Claude supplied the fixed Cayley proof and Gram consumer. The Mathlib community supplied valuation, residue field, matrix inverse, trace and additive-character interfaces. Shuichiro Takeda gives the lattice-model and even-residue-characteristic comparison. Hongmin Li with OpenAI Codex supplied the English derivation, the nondiagonal and rectangular calculations, the construction boundary tests and the declaration-level source reading. [Chapter section](chapters/07-chains-of-theta-lifts.md#cayley-stabilizer-phase) · [Source record](sources/SOURCES.md#ch07-cayley-phase-sources)
+
+### Chapter 11 units in formal power series
+
+- **Johan Commelin, Kenny Lau, Antoine Chambert-Loir, Yakov Pechersky and the Mathlib community** supplied the fixed inverse construction, the constant coefficient and local ring interfaces, and the right-cancellation lemmas. **Peter J. Cameron** gives the classical commutative recurrence in his counting notes. [Sources](sources/SOURCES.md#chapter-11-formal-series-unit-inverse)
+- **Levent Alpöge with Claude** supplied the A2 local, weighted and divided-difference applications. [A2 declaration map](sources/SOURCES.md#chapter-11-formal-series-unit-inverse)
+- **Hongmin Li with OpenAI Codex** supplied the coefficient-by-coefficient exposition, the all-degree examples and the routing to the original A2 consumers. [Expository] [§11.4.9.13](chapters/11-formal-series-unit-inverse.md#formal-series-unit-inverse)
