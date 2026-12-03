@@ -3673,3 +3673,7 @@ Levent Alpöge with Claude supplied the A2 comparison, its lattice lemmas, and t
 ### Chapter 7 §7.4.3.37 — Weighted integral Witt lifting
 
 Levent Alpöge with Claude supplied the weighted induction, base case and family Hensel production in A2. Mathlib contributors supplied the underlying matrix and valuation interfaces. Shuichiro Takeda provides the lattice-model context. Hongmin Li with OpenAI Codex supplied the English derivation, the two layer-by-layer computations and the examples isolating the independence and Gram hypotheses. The scope is local author-level R3. [Textbook](chapters/07-chains-of-theta-lifts.md#weighted-integral-witt) · [Sources and review scope](sources/SOURCES.md#ch07-weighted-integral-witt-sources)
+
+### Chapter 7 §7.4.3.38 — Finite character projection
+
+Levent Alpöge with Claude supplied the A2 finite character sum, representative fixedness and extremal argument. Keith Conrad gives the finite orthogonality proof in his handout and Shuichiro Takeda gives lattice-model context. Hongmin Li with OpenAI Codex supplied the derivation, two finite hand calculations, hypothesis boundaries and declaration map. [Subsection](chapters/07-finite-character-projector.md#gram-class-finite-character-projector) · [Sources](sources/SOURCES.md#ch07-gram-class-finite-projector-sources)

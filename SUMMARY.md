@@ -62,6 +62,7 @@
 <!-- Chapter 7 includes §7.4.3.36 (#equal-height-gram-class-integral-unitary), linked from the vacuum-orbit section. -->
 - [7. Chains of theta lifts](chapters/07-chains-of-theta-lifts.md)
   - [Normalized induction and Jacquet modules](chapters/07-normalized-induction-reading-guide.md)
+  - [Finite character projection and the original Gram class](chapters/07-finite-character-projector.md)
 - [8. Divisibility at inert primes](chapters/08-divisibility-at-inert-primes.md)
 <!-- Chapter 8 includes §8.4.5.1 (#8451-from-the-gauss-point-to-the-unscaled-kernel-jet) and §8.4.5.2 (#8452-from-a-finite-jet-expansion-to-entrystar) on the first Gauss bound and its finite EntryStar_of supply. -->
 <!-- Chapter 8 §8.4.10.2 (#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation) reads the Hasse integrality and translation-degree production. -->

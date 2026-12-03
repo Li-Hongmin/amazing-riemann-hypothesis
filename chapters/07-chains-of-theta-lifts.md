@@ -4799,6 +4799,12 @@ Shuichiro Takeda's author preprint gives the lattice-model context. Conjecture 6
 
 [Fixed declarations and reading scope](../sources/SOURCES.md#ch07-weighted-integral-witt-sources)
 
+<a id="gram-class-finite-projector-entry"></a>
+
+#### 7.4.3.38 Finite character projection and the original Gram class
+
+The [independent subsection](07-finite-character-projector.md#gram-class-finite-character-projector) proves the finite representative sum used in item 2 above. It derives the inverse shift phase, proves fixedness of each complete representative sum, and filters to the same Gram class. The extremal argument retains the original label through the height filter and uses class independence to prove nonvanishing.
+
 ## 7.5 Remarks and formalization notes
 
 ### 7.5.1 Honest audit of formalization scope in P17: `structure` bundles, `UnusedSlot72`, and unread cones
@@ -5455,7 +5461,8 @@ The full decomposition into ordinary and twisted parts uses the named `UAtom`, `
 - **Cayley phase supply [Lean, read], local R3.** The integral inverse, the original stabilizer element and the integral trace error are derived in [§7.4.3.34](#cayley-stabilizer-phase). The output is the test family used by the separate Gram criterion. The 3 December same-source preliminary review accepted five selected Cayley conclusions within the stated hypotheses. Different-source final review is [Open]. [Fixed declarations](../sources/SOURCES.md#ch07-cayley-phase-sources)
 - **Integral Gram recovery [Lean, read], local R3.** The full Cayley family and the separate conductor witness give one integral shift in [§7.4.3.35](#integral-gram-recovery). Its shifted Gram is used at `RhoMemOfMkEq.lean:117`. [Fixed declarations](../sources/SOURCES.md#ch07-gram-recovery-sources)
 - **Equal-height Gram-class comparison [Lean, read], local R3.** [§7.4.3.36](#equal-height-gram-class-integral-unitary) gives one integral unitary for all columns using the common preimage lattice and the named integral Witt theorem. [Fixed declarations](../sources/SOURCES.md#ch07-equal-height-gram-class-sources)
-- **Named supplies [Lean], R2 in this reading.** The finite Gram-class sum and the self-dual lattice factorization supply items 2–3 in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
+- **Finite Gram-class sum [Lean, read], local R3.** [§7.4.3.38](07-finite-character-projector.md#gram-class-finite-character-projector) supplies item 2 in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). Its two existence inputs enter at their named interfaces.
+- **Named supply [Lean], R2 in this reading.** The self-dual lattice factorization supplies item 3 in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
 - **Textbook contribution [Expository].** The finite-support proof, two rank-one calculations and cyclicity counterexamples follow the fixed A2 definitions. Author-level reading applies to the listed interface and production bodies. The 3 December same-source preliminary review accepted five selected conclusions of §7.4.3.33 under its named inputs. Different-source final review, Lean replay and reachability from Main are [Open].
 - **Weighted integral Witt lifting [Lean, read], local R3.** [§7.4.3.37](#weighted-integral-witt) follows the modulo-uniformizer start and the family Hensel step into one integral unitary meeting every column depth. [Fixed declarations](../sources/SOURCES.md#ch07-weighted-integral-witt-sources)
 
