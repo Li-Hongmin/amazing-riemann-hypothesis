@@ -5837,6 +5837,10 @@ The A2 statements and implementations are due to Levent Alpöge with Claude, usi
 
 [Lean, read] [Expository]. The original product test defines the inverse candidate in the same fraction field. A minimal prime product and integral closedness give the unit equation, which supplies cancellation and reverse divisibility for the annihilator factorization. [Proof and calculations](13-dedekind-fractional-ideal-inversion.md) · [Fixed sources](../sources/SOURCES.md#ch13-dedekind-fractional-ideal-inversion)
 
+### 13.4.31 From a local Dedekind domain to a discrete valuation ring
+
+[Lean, read] A fraction from the preceding power of the maximal ideal forces a single generator. Well-founded divisibility gives the unit-power form, the ideal powers and the valuation on the same fraction field. [Proof and two worked calculations](13-local-dedekind-dvr-classification.md#ch13-local-dedekind-dvr-classification) · [Fixed declarations](../sources/SOURCES.md#ch13-local-dedekind-dvr-classification)
+
 ## 13.5 Remarks, formalization notes, and Masullo's counterpart
 
 ### 13.5.1 Ongoing community pruning and dead-code removal
