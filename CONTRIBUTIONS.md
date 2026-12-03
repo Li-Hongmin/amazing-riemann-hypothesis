@@ -4175,3 +4175,7 @@ Nikolai Lusin proved the classical interval result. D. H. Fremlin, Sheldon Axler
 ### Chapter 5 · Finite abelian Fourier support and equality
 
 The classical finite cyclic result is due to Donoho and Stark in the cited 1989 paper. Matusiak, Özaydın and Przebinda give the cited general finite-abelian theorem and full equality classification, with earlier attributions recorded in their introduction. Hongmin Li with Codex supplies the explanation of simultaneous equality, the two worked examples and the comparison with Alpöge and Claude’s P6 source. The Mathlib character and duality declarations retain their own library attribution. [Lesson](chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) · [Source ledger](sources/SOURCES.md#finite-abelian-fourier-support-sources)
+
+## Chapter 4 scalar Montel normality and Hurwitz
+
+Paul Montel supplies the classical normal-family theorem and Adolf Hurwitz the zero-free limit theorem. Dragos Oprea gives the cited modern proofs, and the book uses its preceding disk comparison credited to Eugène Rouché. Mathlib contributors supply the pinned Cauchy, Ascoli and limit declarations, with file-header names in the source register. Levent Alpöge with Claude supplied the A2 Abel-sum production and its analytic consumers. Hongmin Li with OpenAI Codex prepared the scalar proof, shared tail quantifiers, explicit calculations and source reading. [Companion](chapters/SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md) · [Sources and authors](sources/SOURCES.md#ch04-scalar-montel-sources)

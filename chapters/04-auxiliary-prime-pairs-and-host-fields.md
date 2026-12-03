@@ -32,7 +32,7 @@ The [Rouché companion](04-rouche-boundary-perturbation.md) follows the same loc
 
 [§4.10.30](#p13-eta-tail) produces the alternating continuation and uniform tail used by the two-cutoff detector. [§4.10.31](#p13-zero-pair-kernel) proves the two finite pair-kernel estimates used in the Gram row.
 
-[§4.10.32](#p13-second-zero-count) derives the second detector and the nonprincipal count at the original modulus. [§4.10.33](#p13-derivative-limit) explains why the locally uniform derivative limit differentiates the original Abel sum.
+[§4.10.32](#p13-second-zero-count) derives the second detector and the nonprincipal count at the original modulus. [§4.10.33](#p13-derivative-limit) explains why the locally uniform derivative limit differentiates the original Abel sum. The [scalar Montel companion](SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md) uses Cauchy estimates and Arzelà–Ascoli to extract one locally uniform subsequence, then applies the disk Rouché theorem to zero-free limits.
 
 [§4.10.34](#p13-analytic-identity) proves analytic uniqueness and traces its use in the same Abel equality and in the even completed functional equation.
 
@@ -6097,6 +6097,8 @@ The final summand uses the operator-norm inequality at $h$. The remainder at $y=
 For `G_differentiableOn` keep $G_f=\sum_n d_n$ from [§4.10.30](#p13-eta-tail), with the same Abel summands and bounded partial sums. At $s_0$ with $\Re s_0>0$, its call to `Complex.differentiableOn_tsum_of_summable_norm` uses $B(s_0,1)\cap\{\Re w>\Re s_0/2\}$ and the summable majorant $B(|s_0|+1)n^{-1-\Re s_0/2}$ for $n\ge1$, with the zero summand handled separately. The finite subsets of natural indices, ordered by inclusion, give the `atTop` filter. Their sums are holomorphic and converge uniformly on this neighbourhood by the majorant. The preceding Cauchy comparison and derivative-limit step give the holomorphy used by the same `G_differentiableOn`. In `LFunction_eq_G` this supplies `analyticOnNhd` on the connected right half-plane. The existing agreement with the same periodic $L$-function on a neighbourhood of $2$ supplies the identity theorem. The original `eta_partial_sums` then uses that equality with $G_\epsilon$. The Count1 argument uses the inherited nonprincipal continuation input in [§4.10.32](#p13-second-zero-count). [Pinned A2 consumers](../sources/SOURCES.md#ch04-derivative-limit-sources)
 
 **Reading scope.** The scalar wrapper, normalized-increment and Fréchet limit proofs, segment estimate and displayed calls have author-level R3 reading. The Cauchy formula and finite-subset summation retain the scope credited in Chapter 17. The periodic and Hurwitz continuation and analytic uniqueness supplies retain their Chapter 4 status. Independent mathematical review of this subsection, Lean kernel replay and declaration-level reachability from Main remain [Open]. [Source and review record](../sources/SOURCES.md#ch04-derivative-limit-sources)
+
+The [scalar Montel companion](SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md) supplies the preceding convergence assumption from local boundedness after a single subsequence selection. Its compactness argument is a classical use of these limit tools. The two A2 Abel arguments obtain convergence directly from summable bounds.
 
 ### 4.10.34 From local power series to analytic uniqueness {#p13-analytic-identity}
 

@@ -42,6 +42,7 @@
   - [Inverse trigonometric derivatives and square-root endpoints](chapters/04-inverse-trigonometric-derivatives-and-endpoints.md)
   - [Differentiating the principal complex power](chapters/04-principal-complex-power-differentiation.md)
   - [Rouché’s theorem and zero counts under boundary perturbations](chapters/04-rouche-boundary-perturbation.md)
+  - [Montel’s theorem for scalar holomorphic functions](chapters/SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md)
   - [Phragmén–Lindelöf on a vertical strip](chapters/04-vertical-strip-phragmen-lindelof.md)
   - [Finite-matrix Riesz–Thorin interpolation](chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md)
 <!-- Chapter 4 includes §4.10.34.3 (#p13-countable-punctures) on path-connected complements of countable sets. -->
