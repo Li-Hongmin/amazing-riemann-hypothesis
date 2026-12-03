@@ -63,6 +63,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.27](#13427-harishchandra-associativity-counts-the-same-flags) proves the normalization used to regroup the label lists by counting the same three-block flag in both bracketings [Lean, read].
 
+[§13.4.28](#13428-why-the-harishchandra-product-commutes) proves the exchange of two adjacent Harish–Chandra factors by anti-diagonal transposition and transpose similarity [Lean, read].
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
@@ -5822,6 +5824,10 @@ In `Proofs/InertiaEigenvalues/HarishChandraInductionExteriorProductAssocComm.lea
 This is the first-component call at `ExistsCuspidalListHarishChandraPairingNeZero.lean:121–122` in `SuppCusp.hcL_append`, used at :173 with the support lists on the original two ranks. The series producer calls that support theorem at `HarishChandraSeriesLabelExistsUniqueGLn.lean:144`. The other `hcL_append`, in `HarishChandraSeriesLabelMulOfConstituent.lean:77–100`, reassociates at :99 and is used at :123 after concatenating the original labelled lists. The character projection of a concatenation is the concatenation of the projected lists, and the polynomial projection has product $f_1f_2$ by the ordinary list product at :122. In `HarishChandraProductListIsCharacterAndPermInvari.lean:51–67`, the two calls at :64–65 reassociate the first two entries against the same tail. The adjacent swap uses the independent commutativity call at :66. The resulting permutation interface is used at `HarishChandraSeriesLabelExistsUniqueGLn.lean:260–262`.
 
 The A2 statements and implementations are due to Levent Alpöge with Claude, using Mathlib. The flag bijections, explicit denominator comparisons, and examples are the book's exposition. The source reading is author-level local R3. Same-source preliminary review, distinct-source final review, kernel replay, and reachability from `Main.lean` are [Open] for this section. [Declaration map](../sources/SOURCES.md#chapter-13-three-block-harishchandra-associativity)
+
+### 13.4.28 Why the Harish–Chandra product commutes
+
+[Expository] [Lean, read]. Anti-diagonal transposition reverses matrix multiplication and exchanges the two upper parabolic cuts. Transpose similarity returns the flipped test element to its original conjugacy class. Two bijections of the ambient group then preserve the normalized sum and supply the head exchange in the series list. [Proof and two worked calculations](13-harish-chandra-product-commutativity.md) · [Fixed sources](../sources/SOURCES.md#chapter-13-harishchandra-commutativity-by-the-flip)
 
 ## 13.5 Remarks, formalization notes, and Masullo's counterpart
 

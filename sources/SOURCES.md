@@ -16542,3 +16542,70 @@ A2 is the read-only external archive, SHA-256 `9631b4f020199e580ba86178cb56c6e9b
 **Literature.** Shuichiro Takeda, *On the lattice model of the Weil representation and the Howe duality conjecture*, arXiv:1206.3589v2, 7 July 2012, printed pp. 2–3 and §6, pp. 19–22. Conjecture 6.6, on printed p. 21, asks for an integral group element relating two lattice cosets from lattice and character conditions. This is a thematic antecedent for the local orbit comparison. The exact `HomA`, `GramEq` and weighted Witt interface come from A2. The journal edition is *J. Ramanujan Math. Soc.* 29(3), September 2014, pp. 321–378. [Version record](https://arxiv.org/abs/1206.3589v2) · [Preprint, printed p. 21](https://arxiv.org/pdf/1206.3589v2#page=21) · [Journal record](https://www.mathjournals.org/jrms/2014-029-003/2014-029-003-006.html)
 
 **Reading and review.** Levent Alpöge with Claude supplies the formal proofs and their packaging, with Mathlib infrastructure. Hongmin Li with OpenAI Codex supplies the English proof and examples. Local author-level R3 [Lean, read] covers the comparison, its direct lattice suppliers and the listed consumer steps. The calculations are author proofs [Expository] with a separate exact arithmetic check. The predecessor vacuum-span same-source review accepted five selected conclusions with its named inputs. The predecessor Gram-recovery same-source review accepted the main theorem and found a missing integrality premise in a standalone transport lemma there. Both verdicts keep their original scope. The current section's same-source preliminary review, actual different-source final review, local Lean kernel replay and Main dependency-closure reachability are [Open].
+
+### Chapter 13 Harish–Chandra commutativity by the flip
+
+[A2](https://li-hongmin.github.io/amazing-riemann-hypothesis/sources/SOURCES.html#a2) is the external Lean archive with joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The pin at `lean/lake-manifest.json:10` is Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. A2 paths below start at `lean/src/Development/AbelianVarietyTheory/` except where written in full. F, I and D stand for `Proofs/FlagMeasures/`, `Proofs/InertiaEigenvalues/` and `Proofs/DivisorProofs/` respectively.
+
+#### Original definitions and parabolic order
+
+| Declaration | Fixed source | Actual use |
+| --- | --- | --- |
+| `entN` | `lean/src/Formalism/SharpRestriction/LevelLetterCocycles/ArithmeticCylinders.lean:292–293` | Valid index branch used by the two private entry lemmas in `FlipSimilar.lean:126–129,142–145`. |
+| `GLq.Gn`, `Mt`, `IsClass`, `IsChar` | `Definitions/NonGaloisDescent/LabelDatum.lean:11,13,15,17` | Matrix units and full-group class condition used by `HCComm.main`, with genuine characters supplying the swap hypotheses. |
+| `GLq.tl`, `br`, `InPar`, `toG` | Same file :32,34,36,38 | Top-left slice, offset bottom-right slice, lower-left zero test, and unit/default conversion. Used in the slice, guard and weight calculations in `FlipSimilar.lean:86–156,181–189`. |
+| `GLq.hcT`, `hc` | Same file :40–45 | The normalizing cardinality is the filter in line 41 and the original conjugation is `y⁻¹ * x * y`. The product unfolds at `FlipSimilar.lean:220`. |
+| `GLq.Pc`, `degL`, `hcL`, `hcL_nil`, `hcL_cons` | Same file :51,53,55–57,59,61–62 | Rank-dependent entries and the original fold, used at `HarishChandraProductListIsCharacterAndPermInvari.lean:23–34,42–77`. |
+| `GLm.InMir`, `IsMirClass` | `Definitions/SemilocalFrames/IsMirClass.lean:13–16` | File imported at `FlipSimilar.lean:2`, with `LabelDatum` imported at its line 2. The mirabolic predicate has no application in the flip body. |
+| `ParBasic.tl_apply`, `br_apply`, `blkM`, `ur`, `tl_blkM`, `br_blkM`, `ur_blkM`, `inPar_iff`, `inPar_blkM`, `blkM_eq` | F/`BlockParabolicUnitriangularSubgroupsGLnPrimeFiel.lean:11–56` | The slices identify the free rectangle. `card_fibre` uses the weight's same true-branch matrix at :109–119. |
+| `ParBasic.det_blkM`, `isUnit_blkM`, `blkM_mul`, `isUnit_blocks`, `blocks_mul` | Same file :58–81 | Determinant, invertible slices, product closure, arbitrary upper-right lifts. Used at :115,135 and in `par_basic`. |
+| `ParBasic.exists_subgroup`, `inPar_one`, `card_fibre`, `toG_val`, `card_par` | Same file :83–136 | Group field and order of the exact filter. The proof of `card_par` at :127–136 counts the fibers after confirming the actual diagonal units. |
+| `GLm.ParBasic.par_basic` and `GlobalTheory.T.blockParabolic_unitriangular_subgroups_GLnPrimeField` | Same file :157–162 and F/`BlockParabolicUnitriangularSubgroupsGLnPrimeFielStatement.lean:7–8` | Consumed for the subgroup and denominator interpretation. `HCComm.main` proves equality of the two orders via its own filter bijection at :190–205. The previous associativity body uses the exported order in F/`BlockParabolicProductExtendedByZeroAssoc.lean:131–135`. |
+
+#### Transpose-similarity supply
+
+| Declaration | Fixed source | Actual use |
+| --- | --- | --- |
+| `SimilarTranspose.exists_form` | I/`ExistsBilinCyclic.lean:9–46` | Monic normalization, coefficient of the monic remainder, degree-shifting test. Called by the true quotient branch at :108, and by the sibling branch at :51. |
+| `exists_nondegenerate_X_symmetric_form_quotient` | Same file :105–161 | Product of representatives at :118, quotient descent :119–128, bilinearity :129–147, X-balance and zero left radical :148–161. Called at :172. |
+| `exists_nondegenerate_X_symmetric_form_torsion` | Same file :164–198 | Uses the finite direct sum at :170, sums the quotient forms at :176–186 and tests on a single supported component at :187–198. Called by `SimilarTranspose.main` at :206. |
+| `SimilarTranspose.main` | Same file :202–231 | Finite-dimensional evaluation module :205–208, transported balance :209–212, matrix of the form :213–216, invertibility via row injectivity :217–228, and `QA = A.transpose * Q` via symmetric placement of the two operators :229–231. Called by `HCComm.flip_similar` at :41. A separate arbitrary-field caller is D/`HarishChandraInductionGLComm.lean:32`. |
+| `SimilarTranspose.exists_bilin_cyclic`, `exists_bilin` | Same file :48–67,69–102 | Side branch in the same file. `exists_bilin` consumes `exists_bilin_cyclic` at :76. The path at :206 uses the private left-radical construction. |
+| `Module.equiv_directSum_of_isTorsion` | Mathlib `Mathlib/Algebra/Module/PID.lean:234–251` | Named structure theorem used at :170 and also at :75 in the sibling branch. Its deeper proof remains a library input. |
+| `Module.AEval'.X_smul_of` | Mathlib `Mathlib/Algebra/Polynomial/Module/AEval.lean:204–205` | Used twice at :212 to identify X-action with the original matrix operator. |
+| `Module.AEval.isTorsion_of_finiteDimensional`, `Matrix.vecMul_injective_iff_isUnit`, `LinearMap.toMatrix₂'_compl₁₂` | Mathlib `Mathlib/Algebra/Polynomial/Module/FiniteDimensional.lean:43–48`, `Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean:353–359`, `Mathlib/LinearAlgebra/Matrix/SesquilinearForm.lean:258–261` | Calls at A2 I/`ExistsBilinCyclic.lean:205,217,230` supply torsion, row-action invertibility and matrix transport. The textbook gives the finite-dimensional arguments. |
+
+#### Exact flip production and the head exchange
+
+The declarations marked `HCComm` are in F/`FlipSimilar.lean`.
+
+| Declaration | Fixed lines | Actual consumer |
+| --- | --- | --- |
+| `flip`, `flip_apply` | :14,16 | Entry description used at :28,49,119–124,135–156. |
+| `flip_mul`, `flip_one`, `flip_flip` | :18–20,22–24,26–28 | Anti-multiplication and identity at :59–60,66. The double flip is used at :74,107,201. |
+| `one_submatrix_rev_mul_apply`, `mul_one_submatrix_rev_apply` | :30–32,34–37 | Two matrix multiplication formulas with `J`, used at :44,49. |
+| `flip_similar` | :39–54 | Takes the transpose witness at :41 and left-multiplies by `J` at :51. It supplies `flipG_conj` at :79. |
+| `flipG`, `flipG_coe`, `flipG_mul` | :56–60,62,64–66 | Unit lift arranged with reversed multiplication. Matrix coercion used at :84,98,106,188,195,199. Multiplication is used at :167. |
+| `flipG_inv`, `flipG_flipG`, `flipE` | :68–70,72–74,76 | The first two give the inverse-variable calculation at :161–167 and guard-count inverses at :203,205. `flipE` packages the involution as an equivalence. The main cardinality proof uses `flipG` directly. |
+| `flipG_conj`, `toG_coe`, `class_flip` | :78–84,86–89,91–111 | At :99–101 conjugacy transports the input class function. Lines 102–111 handle both singular defaults. The main proof uses `class_flip` at :188 and ambient `flipG_conj` at :206. |
+| `inPar_flip` | :113–124 | Both ways of the support test appear in the term equality :188 and two-way filtered count :195,200–201. |
+| `entN_of_lt`, `tl_flip` | :126–129,131–140 | Bounded entry lookup and top-left flipped slice, used at :188. |
+| `entN_eq_apply_of_lt_of_lt`, `br_flip` | :142–145,147–156 | Second bounded lookup and bottom-right flipped slice, used at :188. |
+| `sum_flipG_conj_eq_sum_conj_flipG` | :158–167 | Changes `y` to `(flipG y)⁻¹` with explicit inverse `v ↦ flipG v⁻¹`, called at :216. |
+| `sum_conj_conj_eq_sum_conj` | :169–173 | Left translation by the inverse of the conjugator, called at :219. |
+| `GlobalTheory.HCComm.main` | :175–222 | Exact all-rank prime-field equality. Term equality :181–189, filtered cardinality :190–205, ambient changes of variable :210–219, normalized result :220–222. Consumed at I/`HarishChandraInductionExteriorProductAssocComm.lean:65`. |
+| `GLq.HcRing.hc_one_left`, `hc_one_right`, `main` | I/`HarishChandraInductionExteriorProductAssocComm.lean:43–57,59–66` | Unit proof uses class average :37–41. Main first field consumes `GLm.HcAssoc.hc_assoc`, second consumes `HCComm.main`, unit fields follow. |
+| `GlobalTheory.T.harishChandraInductionExteriorProduct_assoc_comm` | I/`HarishChandraInductionExteriorProductAssocCommStatement.lean:8–9` | Forwards the exact product. First field at list swap :64–65, second field via `.2.1` at :66. |
+| `GlobalTheory.T.harishChandra_induction_character_restriction_decomp` | I/`HarishChandraInductionCharacterRestrictionDecompStatement.lean:8–9` | Genuine-character field used at :29 of the list file. The named supply is `GLq.HCChar.hc_isChar_and_res_decomp`. |
+| `GLqPerm.isChar_one`, `isClass_of_isChar`, `isChar_hcL` | I/`HarishChandraProductListIsCharacterAndPermInvari.lean:11–14,16–19,23–30` | The genuine tail and both head characters yield the three class hypotheses at :53–56. |
+| `GLqPerm.degL_perm`, `hc_congr_mid`, `hc_congr_left`, `hcL_perm` | Same file :32–34,36–37,39–40,42–70 | Equal rank sum transports middle and left inputs. Adjacent case :51–67, with both reassociations before the second field and final transport by `Nat.add_comm`. |
+| `GlobalTheory.gl_list_product_perm_char`, `GlobalTheory.T.harishChandraProductList_isCharacter_and_perm_invariant` | Same file :74–77 and I/`HarishChandraProductListIsCharacterAndPermInvariStatement.lean:8–9` | The second projection is applied to `hperm2` at I/`HarishChandraSeriesLabelExistsUniqueGLn.lean:260–261` and rewrites `hip'` at :262. The first projection at :133–134,235 supplies genuine characters. |
+
+#### Printed sources and review scope
+
+- J. A. Green, “The characters of the finite general linear groups,” Transactions of the AMS 80 (1955), pp. 402–447. §2, Theorem 2, p. 410 gives the stable-submodule sum. Lemma 2.5, p. 411, compares opposite orders by dual modules and transposition. Online DOI metadata checked, printed pages read from the original scan preserved by the label predecessor. [Green](https://doi.org/10.1090/S0002-9947-1955-0072878-2)
+- J.-P. Serre, *Linear Representations of Finite Groups*, English translation by Leonard L. Scott, Springer GTM 42 (1977). §3.3, Theorem 12, printed pp. 30–31, gives the coset and normalized group sums. §7.2, printed pp. 55–56, defines induction on class functions and compares with induction of characters. The scan was retrieved online and these pages were read. [Serre](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
+- Olga Taussky and Hans Zassenhaus, “On the similarity transformation between a matrix and its transpose,” Pacific J. Math. 9 (1959), pp. 893–896. Theorem 1 and the displayed intertwiner system on p. 893 give a symmetric invertible witness and the orientation. The publisher's PDF was retrieved and read. [Taussky and Zassenhaus](https://doi.org/10.2140/pjm.1959.9.893)
+- Author-level [Expository] and local R3 [Lean, read] for this section. The two named upstream inputs are the PID structure theorem and genuine-character induction. §13.4.26 and §13.4.27 are consumed at their actual inherited review levels. Their 12030941 and 12031023 reviews were same-source preliminary. Same-source preliminary review and distinct-source final review of the present section, kernel replay, and Main reachability are [Open].
+
+[§13.4.28](../chapters/13-harish-chandra-product-commutativity.md)
