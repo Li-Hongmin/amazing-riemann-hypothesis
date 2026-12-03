@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 7 countable compact exhaustions (2026-12-03)
+
+**Classical and community sources.** Bruno Martelli and Jan-Hendrik Evertse supply the cited textbook treatments of compact exhaustions and compact open balls. Bernstein and Zelevinsky give the classical orbit-map precedent. Mathlib's compactness files credit Johannes Hölzl, Mario Carneiro and Yury Kudryashov, and its open mapping file credits Sébastien Gouëzel. The original double-coset reduction is Alpöge with Claude's A2. [Source ledger](sources/SOURCES.md#chapter-7-countable-compact-exhaustions-for-local-groups)
+
+**Hongmin Li with AI assistance.** Wrote the proof and examples for an exhaustion on the original carrier, including eventual compact containment, closed-subspace inheritance and the missing-hypothesis examples. Traced the instance arguments at the original open-map call and linked the existing unitary topology, countable-cover and double-coset proofs. [Textbook page](chapters/07-countable-compact-exhaustions.md)
+
 ## Chapter 7 local flat-module basis (2026-12-03)
 
 Andrew Yang is credited in Mathlib's local-module file, and the Mathlib contributors supply the tensor, finite presentation, Nakayama and valuation interfaces. The Stacks Project records the finite-flat local freeness argument. Levent Alpöge with Claude supplied the A2 lattice and its column-span calls. Hongmin Li with OpenAI Codex supplied the finite-relation-kernel exposition, comparison with the pinned elimination proof, two hand calculations and declaration map. [§7.4.3.41](chapters/07-local-flat-module-basis.md#local-flat-module-basis) · [Fixed sources](sources/SOURCES.md#ch07-local-flat-module-basis-sources)
