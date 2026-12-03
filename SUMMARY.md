@@ -165,6 +165,7 @@
 <!-- Chapter 17 includes §17.4.18.5 (#174185-why-finitely-many-prime-powers-recover-an-ideal) on finite prime-ideal support and multiplicities. -->
 <!-- Chapter 17 includes §17.4.18.6 (#noetherian-acc) on finite generation, ACC and maximal selection. -->
 <!-- Chapter 17 includes §17.4.28 (#p13-exceptional-pair-uniform-region) on the exceptional pair and the uniform zero-free region. -->
+<!-- Chapter 17 includes §17.4.29 (#p13-real-exceptional-zero-uniqueness) on same-modulus real-zero uniqueness and simplicity. -->
 
 # Part IV. Comparison and assessment
 

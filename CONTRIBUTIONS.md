@@ -1,5 +1,9 @@
 # Contributions
 
+## Chapter 17 Real exceptional-zero uniqueness and simplicity (2026-12-03)
+
+Levent Alpöge with Claude supplied the formal real-zero argument, the four-factor positivity proof and the diagonal simplicity call. Michael Stoll authored the pinned Mathlib twisted-series, convolution and derivative files. David Loeffler and Michael Stoll are credited in the continuation file, and Vincent Beffara and Stefan Kebekus in the analytic-order file. Montgomery and Vaughan present Landau's classical four-factor argument. Hongmin Li with OpenAI Codex supplied the English proof correspondence, the modulus-4 and modulus-8 tables, the hypothesis checks and the declaration map. [§17.4.29](chapters/17-behrends-sphere-lemma-and-host-geometry.md#p13-real-exceptional-zero-uniqueness) · [Pinned sources](sources/SOURCES.md#p13-real-exceptional-zero-sources)
+
 ## Chapter 17 Dirichlet exceptional pair and uniform region
 
 Levent Alpöge with Claude supplied the A2 assembly and its progression-count consumers. The Mathlib community supplied the Dirichlet level-change and analytic-order interfaces. Montgomery and Vaughan record the classical region, Landau product uniqueness and real-gap precedents. Hongmin Li with OpenAI Codex supplied the English proof correspondence, the two model calculations and the source trace into the existing host progression count. [§17.4.28](chapters/17-behrends-sphere-lemma-and-host-geometry.md#p13-exceptional-pair-uniform-region) · [Declaration map](sources/SOURCES.md#p13-exceptional-pair-sources)
