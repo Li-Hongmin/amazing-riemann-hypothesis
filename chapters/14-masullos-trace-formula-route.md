@@ -3401,7 +3401,7 @@ $$
 $$
 The equality holds also for infinite values. Applied to $Y_k$ it proves both the Hilbert–Schmidt assertion and the square formula in every basis. The finite basis of $V$ can be chosen freely, because for $A,B$ the pointwise pairing equals the basis-independent sum in the output frame just computed. [Lean, read] `ContAdj.lean:71–102,141–148`. The archive obtains the final square by specializing the mixed trace and comparing the two diagonal sums.
 
-**Mixed trace and the exchange of sum and integral.** The trace ideal inputs are the product theorem for two Hilbert–Schmidt operators, the trace diagonal formula in any Hilbert basis for a trace-class operator, and cyclicity of the trace for the two Hilbert–Schmidt factors. These are applied to $Y_k$ and $Y_{k'}^\dagger$, both bounded and Hilbert–Schmidt by the preceding argument. Both products are trace class. The [trace-ideal references](../sources/SOURCES.md#chapter-14-truncated-integral-operators) identify the three interfaces used here. Cyclicity gives the output-basis diagonal
+**Mixed trace and the exchange of sum and integral.** The trace ideal inputs are the product theorem for two Hilbert–Schmidt operators, the trace diagonal formula in any Hilbert basis for a trace-class operator, and cyclicity of the trace for the two Hilbert–Schmidt factors. These are applied to $Y_k$ and $Y_{k'}^\dagger$, both bounded and Hilbert–Schmidt by the preceding argument. Both products are trace class. [§14.4.2.10.2](#hilbert-schmidt-products-and-cyclic-traces) proves the product estimate, the basis-independent diagonal formula, and absolute cyclicity. [Trace-ideal references](../sources/SOURCES.md#chapter-14-truncated-integral-operators) Cyclicity gives the output-basis diagonal
 $$
  \operatorname{tr}(Y_{k'}^\dagger Y_k)
  =\operatorname{tr}(Y_kY_{k'}^\dagger)
@@ -3573,6 +3573,102 @@ In scalar input with column coefficients $a_m(y)=\langle c_m,k(y)1\rangle$ and $
 **What fails without summable norm integrals.** On $\mathbb R$ with Lebesgue measure let $g_n=\mathbf1_{[n,n+1)}$ for $n\ge0$ and $f_n=g_n-g_{n+1}$. Each $f_n$ is integrable, $\int f_n=0$, and $\int |f_n|=2$ by disjointness of the two intervals. At each $x$ at most two $f_n(x)$ are nonzero. The sum is $g_0$, by telescoping or by inspecting each interval, and it is integrable. Yet $\sum_n\int f_n=0$ while $\int\sum_n f_n=1$. The initial sum is $g_0-g_N$, whose difference from $g_0$ has $L^1$ norm one. The translated negative term escapes to infinity. Both unordered sums exist in this example, so the discrepancy persists without any convention for divergent sums. [Expository]
 
 **Why completeness enters the pointwise assertion.** On a one-point space of mass one use $E=c_{00}$ with the $\ell^1$ norm and take the constant simple functions with values $2^{-n}e_n$, where $e_n$ is the sequence unit at index $n$. The integrated norms sum to $2$. The partial sums are Cauchy, but continuity of each coordinate forces their limit to have every coordinate $2^{-n}$, which lies outside $c_{00}$. The incomplete Lean branch owes its conclusion to the totalized integral convention described above. [Expository]
+
+<a id="hilbert-schmidt-products-and-cyclic-traces"></a>
+
+#### 14.4.2.10.2 Hilbert–Schmidt products and cyclic traces
+
+**Motivation.** The [mixed trace on a finite cut](#144210-hilbertschmidt-norms-and-mixed-traces-of-truncated-integral-operators) needs a trace on each of two products. The abstract cyclic identity also applies when the two products act on different spaces. The squared column lengths of the factors supply two finite sums. Polar decomposition turns the trace norm of the product into a diagonal whose terms are controlled by those lengths. A second application of the same square control makes the matrix-coefficient sum absolutely convergent.
+
+**Example 1 (a rectangular pair).** Let $A:\mathbb C\to\mathbb C^2$ have column $(1,i)^t$ and let $B:\mathbb C^2\to\mathbb C$ have row $(2,1)$. Then
+$$
+ AB=\begin{pmatrix}2&1\\2i&i\end{pmatrix},
+ \qquad BA=(2+i),
+ \qquad (AB)^\dagger AB=\begin{pmatrix}8&4\\4&2\end{pmatrix}.
+$$
+The last matrix kills $(1,-2)^t$ and acts by $10$ on $(2,1)^t$. In the resulting orthonormal eigenbasis its positive square root has diagonal $(\sqrt{10},0)$. Thus $\|AB\|_1=\sqrt{10}$ and $\|BA\|_1=\sqrt5$. The squared column sums of $A$ and $B$ are $2$ and $5$, so the product estimate for $AB$ is attained. The unscaled twice-norm estimate reads $2\sqrt{10}\le7$, as $40\le49$. Balancing the squares uses $t=(5/2)^{1/4}$ and gives $2\sqrt{10}$ on the right. The two traces are $2+i$. Their agreement concerns the operators' diagonals, while the two trace norms come from their positive moduli. [Expository]
+
+**Example 2 (an infinite diagonal pair).** On $\ell^2(\mathbb N_{\ge1})$ take $Ae_n=2^{-n}e_n$ and $Be_n=i(-1)^{n-1}2^{-n}e_n$. Both are bounded with norm $1/2$ by the coordinate norm formula and evaluation at $e_1$. Both Hilbert–Schmidt squares are $\sum_{n\ge1}4^{-n}=1/3$. The two products agree and have diagonal $i(-1)^{n-1}4^{-n}$. Their modulus is diagonal with entries $4^{-n}$, since that positive diagonal squares to the adjoint times the product. Hence the trace norm is $1/3=\|A\|_2\|B\|_2$. The finite sums through $N$ are $(1-4^{-N})/3$ for the absolute diagonal and $i(1-(-1/4)^N)/5$ for the complex diagonal. The tails tend to zero, giving absolute convergence and trace $i/5$. More generally for $a,b\in\ell^2$ the product diagonal $a_nb_n$ is absolutely summable by Cauchy–Schwarz, and its trace and trace norm are the sums of $a_nb_n$ and $|a_nb_n|$. [Expository]
+
+**Definitions and theorem.** All spaces below are complex Hilbert spaces, including the zero space, and the inner product is conjugate-linear in the first slot. For a bounded map $S:E\to F$ let $s_2(S)=\sum_i\|Se_i\|^2$, with $(e_i)$ a Hilbert basis of $E$. A sum of nonnegative terms on any index set means the supremum of finite partial sums. The Hilbert–Schmidt condition is $s_2(S)<\infty$, and then $\|S\|_2=\sqrt{s_2(S)}$. For bounded $T:E\to G$, let
+$$
+ |T|=(T^\dagger T)^{1/2},\qquad
+ s_1(T)=\sum_i\langle e_i,|T|e_i\rangle .
+$$
+The square roots here are the positive roots supplied by the [continuous functional calculus](#positive-square-root-production). The summands are real and nonnegative. Trace class means $s_1(T)<\infty$, and then $\|T\|_1=s_1(T)$. Since $\langle e_i,|T|e_i\rangle=\||T|^{1/2}e_i\|^2$, we have $s_1(T)=s_2(|T|^{1/2})$. Basis independence follows from the Hilbert–Schmidt Parseval identity below. For a trace-class endomorphism the trace is the sum of its diagonal in any Hilbert basis, with absolute convergence as proved below.
+
+For every triple $E,F,G$ and bounded Hilbert–Schmidt maps $B:E\to F$ and $A:F\to G$, the map $AB:E\to G$ is trace class and $\|AB\|_1\le\|A\|_2\|B\|_2$. If $G=E$, both compositions are trace class and
+$$
+ \operatorname{tr}_E(AB)=\operatorname{tr}_F(BA).
+$$
+For a general rectangular product $E\to G$, the modulus acts on $E$ and supplies the trace norm. A scalar trace is defined here for a trace-class endomorphism. The A2 declarations for the trace norm and product estimates are for endomorphisms. The rectangular statement below is a direct-sum consequence. The double-sum lemma used for cyclicity already allows two different spaces. [Lean, read] for the production proof of the endomorphism statements. [Expository] for the direct-sum extension. [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
+
+**Lemma 1 (square sums and contractions).** For a bounded $S:E\to F$ and Hilbert bases $(e_i),(f_j)$, Parseval gives
+$$
+ \sum_i\|Se_i\|^2=\sum_{i,j}|\langle f_j,Se_i\rangle|^2
+ =\sum_j\|S^\dagger f_j\|^2.
+$$
+For the nonnegative array, each finite set of pairs is contained in a finite rectangle, so both iterated sums equal the supremum over the finite rectangles. With the output basis held fixed this proves input-basis independence, and it also proves $s_2(S^\dagger)=s_2(S)$. For a bounded composable $C$, $s_2(CS)\le\|C\|^2 s_2(S)$ by the pointwise operator norm bound. Taking adjoints and using $\|C^\dagger\|=\|C\|$ gives $s_2(SC)\le\|C\|^2s_2(S)$. Scalar multiplication gives $s_2(cS)=|c|^2s_2(S)$. A zero square sum forces $S$ to kill each basis vector and hence its dense linear span, so $S=0$. These are the square-sum supplies in A2. Its zero test instead uses the bound $\|Sx\|^2\le s_2(S)\|x\|^2$, obtained by applying Parseval to $Sx$ and Cauchy–Schwarz to each $\langle S^\dagger f_j,x\rangle$. [Lean, read] for the supplied identities and bound. [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
+
+**Lemma 2 (polar contraction).** For $T:E\to E$ put $R=|T|$. The identity $R^2=T^\dagger T$ gives $\|Rx\|=\|Tx\|$. Thus $Rx\mapsto Tx$ is linear, well-defined and isometric on $\operatorname{ran}R$. It extends uniquely by limits to an isometry $W$ on $M=\overline{\operatorname{ran}R}$: any sequence in the range approaching a vector in $M$ maps to a Cauchy sequence, and the norm identity gives independence of the sequence. Set $V=WP_M$ with $P_M$ the orthogonal projection. This map has norm at most $1$, and $VR=T$ because $Rx\in M$. Also, for every $x,y$,
+$$
+ \langle y,V^\dagger Tx\rangle
+ =\langle WP_M y,W Rx\rangle
+ =\langle P_M y,Rx\rangle=\langle y,Rx\rangle .
+$$
+So $V^\dagger T=R$. This is the construction of the contraction in A2, using the complete closed subspace and extension from its dense range. [Lean, read] [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
+
+**Proof of the product estimate.** First take $A,B:E\to E$ and use Lemma 2 for $T=AB$. In a Hilbert basis $(e_i)$,
+$$
+ \langle e_i,|AB|e_i\rangle=\langle A^\dagger V e_i,B e_i\rangle .
+$$
+This scalar is real and nonnegative. Twice its magnitude is bounded by $\|A^\dagger V e_i\|^2+\|Be_i\|^2$, by the inner-product inequality and $(u-v)^2\ge0$ for the two norms. Summing and using Lemma 1 gives
+$$
+ 2s_1(AB)\le s_2(A^\dagger V)+s_2(B)\le s_2(A)+s_2(B).
+$$
+The inequality holds in the extended nonnegative reals for all bounded endomorphisms. For Hilbert–Schmidt factors the right side is finite, so $AB$ is trace class. This finiteness precedes the real-valued norm estimate.
+
+Write $a=\|A\|_2$, $b=\|B\|_2$. A vanishing norm makes its factor zero. For $a,b>0$ and $t>0$, apply the previous bound to $tA,t^{-1}B$. The product is unchanged and
+$$
+ 2\|AB\|_1\le t^2a^2+t^{-2}b^2 .
+$$
+Choose $t=\sqrt{b/a}$. Each term is now $ab$, and division by $2$ gives the claim. A2 performs the scalar substitution in extended nonnegative reals and passes to real numbers with the finiteness of the scaled right side. [Lean, read] [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
+
+For the rectangular version put $D=E\oplus F\oplus G$. Define $\widehat B(x,y,z)=(0,Bx,0)$ and $\widehat A(x,y,z)=(0,0,Ay)$, with separate summands even when some spaces coincide. The union of the three embedded bases is a Hilbert basis of $D$. The squared column sums of $\widehat A,\widehat B$ equal those of $A,B$. With respect to these blocks, $(\widehat A\widehat B)^\dagger(\widehat A\widehat B)$ is $B^\dagger A^\dagger AB$ on $E$ and zero elsewhere. Its positive square root is $|AB|\oplus0\oplus0$ by positivity and uniqueness of the root. Thus $s_1(\widehat A\widehat B)=s_1(AB)$, and the preceding proof transfers. [Expository]
+
+**Lemma 3 (absolute cyclicity and the basis of the trace).** Let $A:F\to E$ and $B:E\to F$ be Hilbert–Schmidt, and let $(e_i),(f_j)$ be any Hilbert bases of $E,F$. Expand the diagonal using
+$$
+ m_{ij}=\langle B^\dagger f_j,e_i\rangle\langle e_i,A f_j\rangle .
+$$
+By Cauchy–Schwarz on each finite set of pairs and Parseval,
+$$
+ \sum_{i,j}|m_{ij}|\le
+ \left(\sum_{i,j}|\langle B^\dagger f_j,e_i\rangle|^2\right)^{1/2}
+ \left(\sum_{i,j}|\langle e_i,A f_j\rangle|^2\right)^{1/2}
+ =\|B\|_2\|A\|_2 .
+$$
+The archive uses the weaker pointwise bound by the sum of the two squares to establish the same finiteness. A finite absolute sum has at most countable support: the sets where $|m_{ij}|\ge1/n$ are finite for all $n\ge1$ and cover the nonzero terms. For every $\epsilon>0$ a finite set of pairs captures the absolute sum up to $\epsilon$. Grouping by either coordinate gives a convergent sum, with the contributions outside this finite set bounded by $\epsilon$. Hence both iterated sums agree and both grouped diagonal families are absolutely summable. In the row sum use $\langle B^\dagger f_j,e_i\rangle=\langle f_j,Be_i\rangle$ and $\langle e_i,A f_j\rangle=\langle A^\dagger e_i,f_j\rangle$. Mixed Parseval gives $\sum_j m_{ij}=\langle A^\dagger e_i,Be_i\rangle=\langle e_i,ABe_i\rangle$. In the column sum it gives $\sum_i m_{ij}=\langle B^\dagger f_j,A f_j\rangle=\langle f_j,BA f_j\rangle$. This proves the cyclic diagonal identity for arbitrary bases. [Lean, read] [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
+
+For every trace-class endomorphism $T$, let $S=|T|^{1/2}$ and use the polar contraction $V$. Then $S$ is Hilbert–Schmidt by the trace-norm identity, $VS$ is Hilbert–Schmidt by Lemma 1, and $T=(VS)S$. For any basis, the diagonal sum of $(VS)S$ equals the sum of $S(VS)$ in a fixed reference basis, by the preceding lemma. It is therefore basis independent and absolute. One also has $\sum_i|\langle e_i,Te_i\rangle|\le\|T\|_1$: write the entry as $\langle SV^\dagger e_i,Se_i\rangle$, use Cauchy–Schwarz on finite partial sums, and use $s_2(SV^\dagger)\le s_2(S)=\|T\|_1$. The archive proves the diagonal bound using the same square control with two arbitrary contractions in the slots. The traces of the two products in the theorem now agree by the diagonal identity. [Lean, read] [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
+
+**Finite-rank approximation and the direction of use.** For a Hilbert basis $(e_i)$, let $P_U$ be projection onto the span of $(e_i)_{i\in U}$ for finite $U$. It is given by $P_Ux=\sum_{i\in U}\langle e_i,x\rangle e_i$. The operator $TP_U$ has range in the span of finitely many $Te_i$, and
+$$
+ s_2(T-TP_U)=\sum_{i\notin U}\|Te_i\|^2.
+$$
+If $T$ is Hilbert–Schmidt, choose $U_0$ so that the sum over $U_0$ is within $\epsilon^2$ of the total. For each $U\supset U_0$ the remainder is at most $\epsilon^2$. The net of truncations converges in Hilbert–Schmidt norm, hence in operator norm by Lemma 1. This is the finite-rank approximation mechanism in the archive's compactness proof. For a trace-class endomorphism $T=AB$ factored as above, the product bound also gives $\|T-TP_U\|_1\le\|A\|_2\|B-BP_U\|_2\to0$.
+
+The archive's strong-limit consumer also allows maps $P_\alpha$ with $P_\alpha x\to x$ along a filter and $\|(1-P_\alpha)x\|\le\|x\|$ for all $x,\alpha$. Put $Q_\alpha=1-P_\alpha$. For $T=AB$, trace linearity and cyclicity with a bounded factor give $\operatorname{tr}T-\operatorname{tr}(TP_\alpha)=\operatorname{tr}((Q_\alpha A)B)$. The bounded-factor identity follows by cycling the Hilbert–Schmidt pairs $(QA,B)$ and $(BQ,A)$, for any bounded $Q$, using Lemma 1 for $QA,BQ$. Trace linearity here follows by adding absolutely convergent diagonals, since each of $T,TP_\alpha,TQ_\alpha$ is a product of two Hilbert–Schmidt maps. Each $\|Q_\alpha A e_i\|^2$ tends to zero and is bounded by $\|A e_i\|^2$. A finite set controls the tail uniformly, and convergence on that finite set then gives $\|Q_\alpha A\|_2\to0$. The trace difference has magnitude at most $\|Q_\alpha A\|_2\|B\|_2$. Thus the product bound supplies convergence in this downstream argument. The product proof itself uses polar decomposition and square sums. [Lean, read] for the compactness and strong-limit arguments. [Expository] for the displayed trace-norm truncation bound. [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
+
+**Scope and a failed hypothesis.** All endomorphism declarations used here assume a complete complex inner-product space, with arbitrary Hilbert-basis indices. The rectangular Hilbert–Schmidt declarations and the cyclic diagonal lemma use complete spaces over an RCLike field. The trace-norm result stated here is complex, as in A2. Finite-subset sums and their nets handle nonseparable spaces directly. For example, on $\ell^2(I)$ with $I$ uncountable, a projection onto a single basis vector is a Hilbert–Schmidt endomorphism of norm $1$, with square and trace both equal to itself and $1$, respectively. By contrast, two bounded identity maps on $\ell^2(\mathbb N)$ have product the identity, whose positive modulus is itself and whose diagonal sum is $\sum_n1=\infty$. Even one Hilbert–Schmidt factor alone gives no general guarantee: multiply the diagonal $(1/n)$ by the identity. The squares are summable, while the modulus diagonal is harmonic. [Expository]
+
+**Contract with the integral calculation.** In [§14.4.2.10](#144210-hilbertschmidt-norms-and-mixed-traces-of-truncated-integral-operators) take $A=Y_k$ and $B=Y_{k'}^\dagger$ on the space $H$ transported by $J$. The inherited square estimate gives each Hilbert–Schmidt hypothesis, including that of $B$ through adjoint invariance. The trace-class and arbitrary-basis trace declarations can therefore be applied to $Y_kY_{k'}^\dagger$ after cyclicity moves the starting product $Y_{k'}^\dagger Y_k$ into that order. The diagonal is $\langle Y_k^\dagger c_m,Y_{k'}^\dagger c_m\rangle$. The absolute summability proved here concerns that scalar diagonal and the matrix-coefficient array in the cyclicity proof. The sum-integral exchange uses the countable basis and integrated absolute kernel pairing bound in [§14.4.2.10.1](#countable-bochner-exchange). For the finite cut and the same hypotheses as there, the additional norm conclusion is
+$$
+ \|Y_{k'}^\dagger Y_k\|_1
+ \le \left(\int_I D_{k'}\right)^{1/2}\left(\int_I D_k\right)^{1/2}.
+$$
+The displayed bound combines the independently supplied squared norms with the product estimate. At `ContAdj.lean:114`, `trEq` applies `isTraceClass_comp` and `hasSum_trace` in the output basis. Line 128 applies Hilbert–Schmidt cyclicity to the starting trace. Line 141 applies the trace-class and basis interfaces to the square in `kp`. The displayed norm bound is a textbook corollary. The direct use of `traceNorm_comp_le` is in `TraceStrongLimit.lean:127`. [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
+
+The five main results of the source manuscript passed same-source preliminary review under the stated hypotheses and named inputs. The independent review of the [cut trace](#144210-hilbertschmidt-norms-and-mixed-traces-of-truncated-integral-operators) and the independent review of the positive square root concern those respective results. An independent review of this section, Lean kernel replay, and reachability from `Main` are pending. The carrying, averaging, and strip inputs retain their stated scope, and Masullo’s positive-width strip trace class and strip independence remain [Open]. [Sources](../sources/SOURCES.md#chapter-14-products-of-hilbertschmidt-operators)
 
 #### Absolute Cauchy products in a Banach algebra
 
