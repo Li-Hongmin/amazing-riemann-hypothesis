@@ -3972,3 +3972,10 @@ Hongmin Li with OpenAI Codex wrote the English derivation of the right correctio
 **Community and original sources.** Mathlib contributors Kenny Lau and Aaron Anderson are credited in the pinned polynomial UFD, polynomial ring supplement, content and Gauss lemma files. The source register credits the accompanying normalization and factor-count files. The Stacks Project and J. S. Milne document the classical algebra. J. A. Green supplies the original finite-group literature, and Levent Alpöge with Claude supply the A2 label multiset and its consumers. [Sources](sources/SOURCES.md#ch13-coefficient-primes-sources)
 
 **Book exposition.** Hongmin Li with OpenAI Codex supplied the two power-divisibility recoveries on the same original polynomial, the unit formula with fixed representatives, two hand calculations, and the boundary example for a non-atomic GCD domain. [Textbook section](chapters/13-coefficient-primes-and-primitive-factors.md#ch13-coefficient-primes)
+
+
+### Positive invertible matrix logarithm credits
+
+- **Archive authors.** Levent Alpöge with Claude supplies the Hermitian exponential injection, Gram logarithm, polar factorization and its continuous component in A2. [Archive and locations](sources/SOURCES.md#chapter-9-positive-invertible-matrix-logarithm)
+- **Mathlib community.** Frédéric Dupuis is credited for the exponential and logarithm file, Jireh Loreaux for the continuity file, and Hans Parshall for the matrix operator-norm file. Nicholas J. Higham provides the classical principal-logarithm reference. [Pinned files and literature](sources/SOURCES.md#chapter-9-positive-invertible-matrix-logarithm)
+- **This book.** Hongmin Li with OpenAI Codex assistance supplies the finite-dimensional exposition, common spectral interval and polynomial norm estimate, worked examples, failure boundaries and mapping to the existing polar objects. [Chapter 9 textbook page](chapters/09-positive-invertible-matrix-logarithm.md)

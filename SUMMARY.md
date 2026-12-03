@@ -87,6 +87,7 @@
 <!-- Chapter 8 §8.4.10.2 (#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation) reads the Hasse integrality and translation-degree production. -->
   - [8.4.12.1 Why restriction to one place preserves the same InClass witness](chapters/08-single-place-class-restriction.md)
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
+  - [Norm continuity of the positive invertible matrix logarithm](chapters/09-positive-invertible-matrix-logarithm.md)
   - [9.4.49 Detecting the original map at maximal ideals](chapters/09-maximal-localization-detection.md)
   - [9.4.50 Detecting the original maps on a principal-open cover](chapters/09-principal-cover-exactness-detection.md)
 <!-- Chapter 9 includes §9.4.43 (#9443-how-two-residue-characteristics-force-a-root-of-unity-to-be-one) on the two-prime scalar identity. -->
