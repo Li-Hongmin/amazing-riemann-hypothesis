@@ -116,6 +116,7 @@
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
   - [Ramification indices and residue degrees in towers (§11.4.3.25)](chapters/11-ramification-residue-tower.md)
   - [From finite generators to a basis of the same integer module (§11.4.3.26)](chapters/11-finite-torsion-free-pid-basis.md)
+  - [Maximal independent families and fraction-field rank (§11.4.3.27)](chapters/11-maximal-independent-module-families.md)
   - [Units in formal power series (§11.4.9.13)](chapters/11-formal-series-unit-inverse.md)
 <!-- Chapter 11 includes §11.4.3.19 (#114319-cyclic-cup-products-and-the-norm-criterion). -->
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->

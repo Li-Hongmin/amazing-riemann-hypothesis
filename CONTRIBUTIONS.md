@@ -2706,6 +2706,12 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Formalization and verification.** Levent Alpöge with Claude supplied the A2 declarations and ambiguity-bound assembly. The ledger credits the pinned Mathlib files and the inertia section by Andrew Yang and Thomas Browning. Andrew Sutherland supplied the kernel export and James Shore published the dependency data used for the name matches. [Source ledger](sources/SOURCES.md#chapter-11-finite-characters-with-fixed-ramification-support) · [Dependency release](https://github.com/james-shore/rh-proof-dependencies/releases/tag/v0.2.1)
 - **Textbook work.** Hongmin Li with Codex assistance supplied the English proof, the root-choice argument, the consumer correspondence, the two worked calculations and the hypothesis comparisons. [§11.4.3.24](chapters/11-the-window-bound-vwin.md#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support)
 
+### Chapter 11 maximal independent module families and fraction-field rank
+
+- **Mathlib contributors and the Stacks Project Authors.** The pinned independence and localization files supply the original indexed maximality and scalar comparison. The finite torsion annihilator supplies the uniform multiplier. The Stacks Project gives the classical fraction, quotient and tensor comparisons. The source register lists the file credits and printed references. [Pinned sources and literature](sources/SOURCES.md#chapter-11-maximal-independent-module-families)
+- **Levent Alpöge with Claude.** A2 supplies finite generation and invokes the free instance on the original integer rings. The archive consumes that freeness in the ramification and unramified residue arguments. [Original calls](sources/SOURCES.md#chapter-11-maximal-independent-module-families)
+- **Hongmin Li with Codex.** The book assembles the comparison on the same maximal family, explains the two multiplier quantifiers and proves the rational and single-prime examples with their torsion boundaries. [§11.4.3.27](chapters/11-maximal-independent-module-families.md#maximal-independent-module-families)
+
 ### Chapter 11 finite torsion-free PID basis
 
 - **Anne Baanen and Mathlib contributors.** The pinned library constructs the basis by a finite product, a submodule recursion and transport by the inverse to the multiplication map onto its range. [Fixed Mathlib source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FreeModule/PID.lean#L280-L390)
