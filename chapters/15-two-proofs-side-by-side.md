@@ -530,7 +530,7 @@ For a finite extension of a local factor, see [§15.4.3.15](#154315-finite-local
 
 For the two cosets of the quadratic field norm and their Weil sign character, see [§15.4.3.16](#quadratic-local-norm-image).
 
-The finite reciprocity isomorphism used in the norm-index step is proved from its Sylow stages in [§15.4.3.17](#abstract-reciprocity-sylow). [§15.4.3.18](#reciprocity-transfer-naturality) proves the transfer square used there.
+The finite reciprocity isomorphism used in the norm-index step is proved from its Sylow stages in [§15.4.3.17](#abstract-reciprocity-sylow). [§15.4.3.18](#reciprocity-transfer-naturality) proves the transfer square used there. [§15.4.3.19](#abstract-reciprocity-multiplicativity) proves the multiplication and descent that supply both sections with the same reciprocity homomorphism.
 
 #### 15.4.3.1 Half-densities: the modulus, the multiplicative Haar measure and the diagonal weight
 
@@ -3700,7 +3700,7 @@ Here $\langle\sigma\rangle$ uses all integer powers. Normality of $L$ in $K$ mak
 $$
 r_{K,L}(g)=[N_{K,S}(\pi)].
 $$
-This uses `exists_prime` and `reciprocity_mk_eq_norm`. The prime is an element of the multiplicative coefficient group with valuation one. Its norm is independent of the prime in the Tate quotient: the ratio of two possible primes has valuation zero, and `norm_mem_range_of_mem_units` puts its norm in $N_{K,L}(A^L)$ since $S\cap I\le L$. For different Frobenius lifts of the same class, `recFrob_eq_of_mem` gives the same quotient value. These are the existing inputs used to construct $r_{K,L}$. In particular, `liftOf` chooses a representative, and the multiplication proof of `recHom` compares the lift of a product with the product of the lifts **modulo $L$**. Even the identity class is represented by a lift of positive degree. We use the homomorphism on quotient classes.
+This uses `exists_prime` and `reciprocity_mk_eq_norm`. The prime is an element of the multiplicative coefficient group with valuation one. Its norm is independent of the prime in the Tate quotient: the ratio of two possible primes has valuation zero, and `norm_mem_range_of_mem_units` puts its norm in $N_{K,L}(A^L)$ since $S\cap I\le L$. For different Frobenius lifts of the same class, `recFrob_eq_of_mem` gives the same quotient value. These are the existing inputs used to construct $r_{K,L}$. In particular, `liftOf` chooses a representative, and the multiplication proof of `recHom` compares the lift of a product with the product of the lifts **modulo $L$**. Even the identity class is represented by a lift of positive degree. We use the homomorphism on quotient classes. [§15.4.3.19](#abstract-reciprocity-multiplicativity) gives the proof of multiplicativity used in this construction.
 
 **Lemma (the norm of one return).** Fix $x\in K$. Suppose $f>0$ and, for all $k\in\mathbb Z$, $x^{-1}\sigma^k x\in K'$ exactly when $f\mid k$. Define
 $$
@@ -3815,6 +3815,13 @@ In this example the target is already abelian. To see precisely what fails if ra
 [Paper] Milne’s *Class Field Theory*, v4.03 (6 August 2020), III Lemma 3.2, printed p. 107, states the local transfer and field inclusion square in the Artin direction. A2 proves the displayed equality for its abstract group-to-Tate reciprocity maps before using their bijectivity. Milne’s V Proposition 3.18, printed p. 162, gives the group transfer and its independence of the transversal. [Printed p. 107](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=116) · [Printed p. 162](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=171)
 
 [Open] Independent mathematical review of this section and pinned Lean kernel replay.
+
+<a id="abstract-reciprocity-multiplicativity"></a>
+
+#### 15.4.3.19 Why the abstract reciprocity map is multiplicative
+
+[Read the full section](15-abstract-reciprocity-multiplicativity.md#abstract-reciprocity-multiplicativity). Three auxiliary primes give a ratio of norms. A common Frobenius power and the two cyclic Tate axioms produce a preimage of that ratio under the original norm. Right induction and quotient descent then give the homomorphism used in §§15.4.3.17–18. [Hand calculations](15-abstract-reciprocity-multiplicativity.md#reciprocity-multiplicativity-hand-calculations) · [Declaration map](../sources/SOURCES.md#chapter-15-abstract-reciprocity-multiplicativity)
+
 
 ### 15.4.4 Axis IV: Arithmetic geometry versus nuclear functional analysis — and the opposite fate of $\mathbb F_q(X)$
 

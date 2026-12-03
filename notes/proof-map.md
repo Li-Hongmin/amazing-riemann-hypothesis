@@ -1665,6 +1665,8 @@ Local R3 covers the short-vector supplier, the scaled-Gram denominator and finit
 
 ### Chapter 15 abstract reciprocity by Sylow subgroups
 
+[§15.4.3.19](../chapters/15-abstract-reciprocity-multiplicativity.md) opens the earlier supply of the homomorphism. ALR/Multiplicative.lean:107–309 identifies the three-prime ratio as an inertia norm, and ALR/KeyLemma.lean:229–418 gives its original norm witness through the two cyclic Tate axioms. ALR/Multiplicative.lean:317–356 peels the second lift on the right and ALR/ReciprocityMap.lean:46–171 assembles and recovers the homomorphism on the original quotient. The published transfer and Sylow arguments consume that same map. [Fixed declarations](../sources/SOURCES.md#chapter-15-abstract-reciprocity-multiplicativity)
+
 [§15.4.3.17](../chapters/15-two-proofs-side-by-side.md#abstract-reciprocity-sylow) reads `AbstractLocalReciprocity/Isomorphism.lean:11–169,177–199,216–229` at author-level local R3. `IsoPGroup.lean:297–346` supplies surjectivity and the kernel bound on the inverse image of each Sylow subgroup. Norm after fixed-element inclusion gives the index power in the image quotient. Transfer followed by the abelianized inclusion gives the index power in the source abelianization. Both use an index prime to the selected prime divisor of the element order. The resulting `reciprocityAbEquiv` enters the same `LocalReciprocityFinite.lean:14–24,115–117` base transport and the norm index of §15.4.3.16. Cyclic arithmetic and the local class-field inputs are named in the ledger. [Source ledger](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
 
 ### Chapter 15 transfer and inclusion on Tate zero
