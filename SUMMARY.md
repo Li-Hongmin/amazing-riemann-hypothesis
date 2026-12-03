@@ -77,6 +77,7 @@
 <!-- Chapter 8 §8.4.10.2 (#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation) reads the Hasse integrality and translation-degree production. -->
   - [8.4.12.1 Why restriction to one place preserves the same InClass witness](chapters/08-single-place-class-restriction.md)
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
+  - [9.4.49 Detecting the original map at maximal ideals](chapters/09-maximal-localization-detection.md)
 <!-- Chapter 9 includes §9.4.43 (#9443-how-two-residue-characteristics-force-a-root-of-unity-to-be-one) on the two-prime scalar identity. -->
 <!-- Chapter 9 includes §9.4.44 (#9444-lifting-a-unitriangular-flag-change-in-the-same-hermitian-lattice) on the integral flag lift. -->
 <!-- Chapter 9 includes §9.4.45 (#9445-saturation-and-integral-projection-over-a-dedekind-domain) on the saturated lattice quotient and integral projection. -->

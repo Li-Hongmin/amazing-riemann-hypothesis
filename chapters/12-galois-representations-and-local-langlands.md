@@ -5169,6 +5169,8 @@ For the specified ordered pair in the residue field $\kappa(P)$, the existing co
 
 #### Why localization preserves short exact sequences
 
+The reflection direction, using all maximal ideals to recover properties of the original map, is proved in [§9.4.49](09-maximal-localization-detection.md#ch09-maximal-localization-detection).
+
 **Motivation.** A middle fraction can belong to the localized kernel even when its numerator lies outside the original kernel. The fraction test supplies a multiplier in the denominator set. Apply that multiplier to the numerator before choosing an original preimage, and put the same multiplier in the denominator of the preimage. [Ring fractions and the extension map](#how-localization-fractions-determine-the-extension-map)
 
 ##### Two short exact sequences by hand
@@ -5253,6 +5255,8 @@ For models $j_M:M\to X_M$ and $j_N:N\to X_N$, the induced map sends $D_s^{-1}j_M
 **Classical source and review status.** The Stacks Project, *Commutative Algebra*, version `ed88ff78` (14 July 2026), printed pp. 16–18, gives the module fractions and their universal property in Definition 9.6 and Lemma 9.7, then the exactness proof in Proposition 9.12 (p. 18). The English proof and hand calculations accompany the author-level local R3 [Lean, read] source reading. Independent review of this subsection, Lean kernel replay and compiled `Main` reachability are [Open]. [Stacks §9](https://stacks.math.columbia.edu/tag/00CM) · [Proposition 9.12](https://stacks.math.columbia.edu/tag/00CS) · [Pinned declaration map](../sources/SOURCES.md#chapter-12-exactness-of-module-localization)
 
 #### Localization of modules is tensor base change
+
+The use of this comparison to test the original tensor map in the Dedekind Flat instance is in [§9.4.49](09-maximal-localization-detection.md#ch09-maximal-localization-detection).
 
 **Motivation.** The preceding exactness theorem follows a numerator through a sequence of localized modules. In a calculation with base change, the same localized element appears as a scalar times a tensor generator. The comparison must identify the structural maps and the arrows of the sequence. This lets one use a calculation in either presentation. [Exactness of module localization](#why-localization-preserves-short-exact-sequences)
 

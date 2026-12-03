@@ -2840,6 +2840,11 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Levent Alpöge with Claude.** A2 supplies the original arithmetic quotient, projection and flag-lift applications. [A2](sources/SOURCES.md#a2)
 - **Hongmin Li with Codex assistance.** Reconstructed the finite representatives and later-stage equality, worked out the infinite-variable and dual-number witnesses, and traced the primed and unprimed tests to their actual calls. [§9.4.48](chapters/09-heights-slopes-and-near-orthogonality.md#finite-subideal-tensor-tests)
 
+### Chapter 9 maximal-ideal detection of the original module map
+
+- **The Stacks Project Authors** give the classical detection theorem for modules, maps and complexes. **Sihan Su, Yongle Hu and Yi Song** are credited in the Mathlib exactness file, and **Andrew Yang and David Swinarski** in the submodule detection file. [Sources](sources/SOURCES.md#ch09-maximal-localization-detection-sources)
+- **Levent Alpöge with Claude** use the inferred Dedekind Flat instance on the original saturated lattice quotient. **Hongmin Li with Codex assistance** give the textbook exposition, worked examples and trace of the same tensor map into that use. [A2](sources/SOURCES.md#a2) · [§9.4.49](chapters/09-maximal-localization-detection.md#ch09-maximal-localization-detection)
+
 ### Chapter 15 finite local extension norms and Haar
 
 Classical inputs are the complete DVR extension and norm comparison in Andrew V. Sutherland’s Lecture 10, and the residue-normalized Haar convention described by J. S. Milne. The A2 archive supplies the order proof, residue cardinality, Haar scaling and quadratic wrappers with their Whittaker uses. Mathlib supplies the determinant norm and ideal theory. The book connects these proofs to the existing half-density comparison and extends the original quadratic examples with volume and wrong-exponent calculations. [Subsection](chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus) · [Declaration ledger](sources/SOURCES.md#chapter-15-finite-local-extension-norms-and-haar)
