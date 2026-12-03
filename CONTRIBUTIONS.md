@@ -220,6 +220,8 @@ Kinds: `proof` · `formalization` · `compilation/kernel check` · `review` · `
 
 ## Exposition and teaching material
 
+- **Jeremy Orloff** teaches the principal argument and complex powers in his MIT notes. **R. Roy and F. W. J. Olver** give the classical principal-power and differentiation formulas in DLMF Chapter 4. [Literature register](sources/SOURCES.md#ch04-principal-complex-power-sources)
+
 - **Aapo Lipponen and the LUMI project** — [Community] Traced the local Bloch–Kato interfaces in the auxiliary-twist route of Frontier K §§1.3–1.8. [Pinned community report](https://raw.githubusercontent.com/aapolipponen/rh-lean-check-lumi/905943b8950179296a1ab29db5ebf03495e709f1/docs/reports/frontier-k-twist-and-frame.md)
 
 - **Terence Tao** — Lecture notes giving a contour-selection proof for the truncated zeta explicit formula (Theorem 21) and a smoothing exercise (Exercise 22), discussed in §4.10.7. [Original notes](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/#vnmef)
@@ -330,6 +332,8 @@ Kinds: `proof` · `formalization` · `compilation/kernel check` · `review` · `
 - **Oliver Braun and Renaud Coulangeon** record the classical two-trace comparison over an imaginary quadratic field. **Andrew V. Sutherland** supplies the classical trace-pairing, trace-integrality and integral-basis references. [Braun and Coulangeon](https://arxiv.org/pdf/1304.0559v1#page=12) · [Sutherland](https://math.mit.edu/classes/18.785/2021fa/LectureNotes5.pdf#page=6)
 
 ## Mathlib
+
+- **Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo, Calle Sönne, Sébastien Gouëzel, Rémy Degenne and David Loeffler** are the pinned power files’ authors. The principal-log files credit **Hughes, Sudhir, Lo, Sönne and Benjamin Davidson**. The exponential derivative file credits **Hughes, Sudhir, Lo and Sönne**, and the complex power integral file credits **Davidson**. [Chapter 4 declaration register](sources/SOURCES.md#ch04-principal-complex-power-sources)
 
 - For Chapter 3's endpoint-to-logarithm chain, the pinned headers credit **Zhouhang Zhou and Yury Kudryashov** for filter integrability and the Bochner FTC, **Yury Kudryashov, Patrick Massot and Sébastien Gouëzel** for interval integration and its FTC, **Ian Jauslin, Alex Kontorovich and Oliver Nash** for primitives on complex disks, and **Yury Kudryashov** for the Cauchy integral file. [Source record](sources/SOURCES.md#chapter-3-local-integrability-at-a-filter)
 
@@ -576,6 +580,8 @@ Claude Code supplies the archive machine-check record [Community].
 - **Archive application.** Levent Alpöge with Claude use the lemma on the real-linear archimedean coordinate map in A2 and transport the estimate to `realSize`. [Consumer record](sources/SOURCES.md#chapter-19-quantitative-inverse-bounds-for-real-adelic-charts)
 
 ## Our contributions
+
+- **Hongmin Li with OpenAI Codex** wrote the strict derivative exposition, the positive-interval and branch-cut calculations, and the call-by-call explanation of how the calculus is used by the archive of **Levent Alpöge with Claude**. [Chapter 4 companion section](chapters/04-principal-complex-power-differentiation.md)
 
 - **Hongmin Li with OpenAI Codex** supplied the proof exposition for Chapter 2 §2.3.2.11, including the complete-set detector, the default-zero preimage proof, two hand calculations, counterexamples and the same restricted-measure FTC connection. [Chapter 2, §2.3.2.11](chapters/02-functional-equations-and-primitive-characters.md#right-derivative-measurability)
 
