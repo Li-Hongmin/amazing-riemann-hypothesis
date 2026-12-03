@@ -65,6 +65,8 @@ For the first-order bridge used by finite jets and Sard, see [the cotangent basi
 
 To construct the differential basis on that principal open, see [the unit Jacobian minor and its complementary differentials](#from-a-unit-jacobian-minor-to-a-basis-of-differentials).
 
+For the comparison that brings the open differential basis back to the original evaluation fibre, see [Kähler differentials under formally étale base change](#formally-etale-differential-base-change).
+
 ## 12.1 Motivation
 
 ### 12.1.1 Where Part II actually used Galois representations and local Langlands
@@ -1997,6 +1999,8 @@ $$
 $$
 Here $E_1$ is induced by $B\otimes_A\Omega_{A/\mathbb C}\simeq\Omega_{B/\mathbb C}$, since localization is formally étale, and $E_2$ cancels the intermediate base change. The [localization–tensor subsection](#localization-of-modules-is-tensor-base-change) develops the general comparison. On $1\otimes d(\ell(a))$ the first arrow gives $1\otimes(1\otimes da)$ and the second gives $1\otimes da$. The compatibility $e_t\ell=e$ fixes the scalar action throughout. Denote the resulting basis of $V_e$ by $b_j$.
 
+The [formally étale differential comparison](#formally-etale-differential-base-change) proves the bijectivity of the map underlying $E_1$ and gives its inverse on fraction differentials.
+
 Now use $\Theta_e$ for the **original** $A,e$. For each $j$ take $g_j$ representing $\Theta_e^{-1}(b_j)$ in $\mathfrak m$. These are the same lifts in both assertions. For $a\in\mathfrak m$, write $\Theta_e([a])=\sum_j c_jb_j$ by the basis expansion. The difference $a-\sum_j c_jg_j$ belongs to $\mathfrak m$ and maps to zero, so it belongs to $\mathfrak m^2$. Conversely, if a combination lies in $\mathfrak m^2$, its image is $\sum_j c_jb_j=0$ and every $c_j=0$. This is the generation and independence argument in <code>CotDim.exists_basis_mod_sq</code>, where the coefficient function is <code>b.repr</code>. $\square$
 
 ##### Hand calculations
@@ -2228,6 +2232,185 @@ $$
 Indeed, the inverse of the differential comparison before specialization sends $d(a/t^\ell)$ to $t^{-\ell}\otimes da-\ell(a/t^{\ell+1})\otimes dt$ by the generator rule for $d(a/1)$ and the denominator rule. The outer tensor and $E_2$ evaluate its coefficients via $e_t$. This is the same fibre of the same $A,e$ as at lines 99–104. The published split-evaluation map and the jet and Sard applications consume that fibre basis. [Cotangent basis at a smooth complex point](#a-cotangent-basis-at-a-smooth-complex-point) · [Localization of modules is tensor base change](#localization-of-modules-is-tensor-base-change)
 
 **Remarks on scope.** The proof uses units in the chart ring. A nonzero determinant over a ring with zero divisors can be a nonunit. The selected coordinates are eliminated in the linear equations for derivations and differentials. The curve example still has a quadratic equation over its free coordinate. The textbook calculation is an explicit account of the cited local production. General scheme locality, the generic tensor comparison and the formalization's deeper differential-quotient and tensor routines enter at their named interfaces. The new source reading is at author level. A separate preliminary review, a different-source final review, kernel replay and Main reachability for this addition remain [Open]. A2 is fixed at SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code> and Mathlib at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. [Detailed sources](../sources/SOURCES.md#chapter-12-1244-a-unit-jacobian-minor-and-the-differential-basis)
+
+#### Kähler differentials under formally étale base change
+
+<a id="formally-etale-differential-base-change"></a>
+
+At a smooth complex point, the cotangent-basis proof finds a differential basis on a principal open. To bring it back to the original evaluation fibre, it needs a comparison before evaluating at the point. Changing the coefficient ring from $S$ to $T$ gives the module $T\otimes_S\Omega_{S/R}$. Taking differentials after the change gives $\Omega_{T/R}$. The comparison sends the old differential of $s$ to the differential of its image in $T$. The key questions are whether these images generate and whether the change has introduced any further relations among them.
+
+For example, when $x$ becomes invertible, the newly available differential $d(x^{-1})$ is forced by $xx^{-1}=1$. A finite field extension can exhibit the same mechanism without being a localization. If $u=v^3+v$, then $du=(3v^2+1)\,dv$, so the new differential is again determined whenever the coefficient is a unit. The two calculations below check these mechanisms on the original modules, including a localization at a zero divisor.
+
+##### Definitions and statement
+
+All rings are commutative with identity and all ring maps preserve identity. Fix a tower $R\to S\xrightarrow{\ell}T$, with the composite as the $R$-algebra structure on $T$. An $R$-derivation into a module is additive, kills the image of $R$ and obeys the Leibniz rule for the specified scalar action. The universal derivation $d_{S/R}:S\to\Omega_{S/R}$ represents derivations into all $S$-modules, and its values generate $\Omega_{S/R}$. We write $d_S$, $d_T$ and $d_{T/S}$ for the three differentials in this tower.
+
+An $S$-algebra $T$ is **formally étale** if, for every $S$-algebra $B$ and every ideal $N\subset B$ with $N^2=0$, each $S$-algebra map $T\to B/N$ has exactly one $S$-algebra lift to $B$. Finite presentation is an additional hypothesis in the definition of étale. The theorem allows infinite presentations, arbitrary compatible scalar maps and arbitrary target modules. [Stacks, formal étaleness, Tag 00UQ](https://stacks.math.columbia.edu/tag/00UQ)
+
+**Theorem [Lean, read].** If $T$ is formally étale over $S$, the canonical $T$-linear map
+$$
+ F:T\otimes_S\Omega_{S/R}\longrightarrow\Omega_{T/R},
+ \qquad b\otimes d_Ss\longmapsto b\,d_T(\ell(s))
+$$
+is bijective. Its inverse sends $d_T(\ell(s))$ to $1\otimes d_Ss$, and its values on all $d_Tt$ are specified below. For every $T$-module $M$ and every $R$-derivation $D:S\to M$ using the $S$-action via $\ell$, there is a unique $R$-derivation $\widetilde D:T\to M$ with $\widetilde D\ell=D$. It is induced by $F^{-1}$ and the map $b\otimes d_Ss\mapsto bD(s)$.
+
+In the fixed Mathlib source $F$ is <code>KaehlerDifferential.mapBaseChange</code>. Indeed $d_T\ell$ is an $R$-derivation, its universal linear map is $S$-linear via $\ell$, and extension of scalars gives precisely the displayed tensor rule. In <code>Etale/Kaehler.lean:38–45</code>, <code>LinearEquiv.ofBijective</code> retains this very forward map. The inverse rule at lines 47–51 follows by applying the forward map to $1\otimes d_Ss$. [Pinned comparison](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Etale/Kaehler.lean#L34-L51)
+
+##### The connecting map and the whole kernel
+
+Choose polynomial surjections $P=R[X]\twoheadrightarrow S$ and $Q=S[Y]\twoheadrightarrow T$, with kernels $I,K$. Sets of variables may be arbitrarily large. The canonical choices have one variable for each element of the respective target. Write $W=R[X,Y]$ and $J=\ker(W\to T)$. The map $W\to Q$ has kernel $IW$, takes $J$ onto $K$ and takes $J^2$ onto $K^2$. All evaluated coefficients in what follows use the maps to $T$ in this diagram.
+
+The conormal maps are given by the evaluated gradients. Write $V_X=\bigoplus_X T\,dx$ and $V_Y=\bigoplus_Y T\,dy$ and order the middle ambient space as $V_Y\oplus V_X$. The rows from left to right are
+$$
+\begin{aligned}
+ T\otimes_S(I/I^2)&\longrightarrow J/J^2\longrightarrow K/K^2\longrightarrow0,\\
+ 0\longrightarrow V_X&\xrightarrow{z\mapsto(0,z)}V_Y\oplus V_X
+              \xrightarrow{\mathrm{pr}_Y}V_Y\longrightarrow0.
+\end{aligned}
+$$
+Its left conormal map sends $b\otimes[i]$ to $b[i]$, using the inclusion $P\to W$. This descends because $I^2$ maps into $J^2$ and the coefficient actions agree through $T$. The first row is exact at $J/J^2$. If $g\in J$ has image in $K^2$, subtract a lift from $J^2$. The remaining representative lies in $IW$, and a finite expression in the generators from $I$ gives its preimage in $T\otimes_S(I/I^2)$ by evaluating the coefficients. Conversely, $I$ maps to zero in $Q$. The second row is split by the coordinate projections. The vertical maps commute with these rows by differentiating the coefficients of $P$ and the variables of $Q$, respectively. The cokernel of the first vertical map is $N_0=T\otimes_S\Omega_{S/R}$ by right exactness of tensor applied to the conormal presentation. The middle and right cokernels are $\Omega_{T/R}$ and $\Omega_{T/S}$. The conormal presentation uses the quotient universal property. Arbitrary values on the polynomial variables extend by the monomial product rule. They descend to the quotient precisely when the derivation kills every evaluated relation gradient. This identifies the indicated cokernels by their maps on generators. [Stacks, conormal sequence, Tag 00RU](https://stacks.math.columbia.edu/tag/00RU) · [Pinned presentation diagram](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Kaehler/JacobiZariski.lean#L326-L366)
+
+Put $\alpha:K/K^2\to V_Y$, $[f]\mapsto (\partial_Y f)(y)$, where $y_j$ is the value of $Y_j$ in $T$. The module $H_1(T/S)$ here is Mathlib's <code>Algebra.H1Cotangent S T</code>, the kernel of this map for the canonical polynomial presentation. Other polynomial presentations compute the same module. To see the comparison, lift the variables of each presentation to the other. These maps carry relations to relations and commute with the conormal differentials. Any two lifts $h_1,h_2:Q\to Q'$ over $T$ have difference modulo $(K')^2$ valued in $K'/(K')^2$. The expression $h_1(fg)-h_2(fg)$ satisfies Leibniz there with the common action via $T$ because the product of the differences vanishes. Thus the difference factors through the evaluated $Y$-gradient. On a conormal cycle it vanishes, so the maps on kernels are independent of the lifts. The two compositions agree with the respective identity on cycles. [Pinned polynomial-presentation comparison](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Extension/Cotangent/Basic.lean#L546-L561)
+
+For a cycle $[f]\in\ker\alpha$, choose $g\in J$ over $f$. Its middle gradient is $(0,z)$ for some $z\in V_X$. The connecting map sends $[f]$ to the class of $z$ in $N_0$. If the conormal lift changes, the difference in $J/J^2$ comes from the left conormal term by exactness of the first row, and its gradient changes $z$ by a vector killed in $N_0$. Thus the rule uses the actual conormal class. More explicitly, for a polynomial $f=\sum_\nu s_\nu Y^\nu$ in $K$ define its coefficient differential by
+$$
+ c(f)=\sum_\nu y^\nu\otimes d_Ss_\nu\ \in N_0 .
+$$
+Then the connecting map is
+$$
+ \delta([f])=c(f)\qquad(\alpha[f]=0).
+$$
+Indeed, choose lifts $p_\nu(X)$ of $s_\nu$ and set $g=\sum_\nu p_\nu(X)Y^\nu$. The $X$-component of the evaluated gradient maps to the displayed sum by the chain rule on each $p_\nu$. This gives the positive sign in <code>δ_eq_δAux</code>. Directly, $c$ on $Q$ is an $R$-derivation for the $Q\to T$ action, taking every $Y_j$ to zero and every $s$ to $1\otimes d_Ss$. The product rule follows by multiplying monomials and differentiating the product of their coefficients. It follows that $c$ kills $K^2$ and $c(hf)=\bar h\,c(f)$ for $f\in K$, where $\bar h$ denotes the image in $T$. Hence $c$ descends $T$-linearly on the conormal module. Changing the lifts of $Y_j$ into a different presentation adds, by the same polynomial product rule, the evaluated $Y$-partials times the coefficient differentials of the new lifts. This correction vanishes on cycles. The canonical <code>Algebra.H1Cotangent.δ</code> specializes the diagram to the two canonical polynomial presentations. [Pinned coefficient rule, sign and independence](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Kaehler/JacobiZariski.lean#L225-L317) · [Pinned comparison on representatives](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Kaehler/JacobiZariski.lean#L386-L456)
+
+We can now exhibit a preimage for **every** element of $\ker F$. Given $w\in N_0$ with $F(w)=0$, lift $w$ to $z\in V_X$. This is possible because the old variable differentials span and tensor preserves the conormal cokernel. In the middle ambient space, $(0,z)$ maps to zero in $\Omega_{T/R}$. The conormal presentation of $W\to T$ gives $g\in J$ with evaluated gradient $(0,z)$. Its image $f$ in $Q$ lies in $K$, and the $Y$-gradient of $f$ is zero by compatibility with $\mathrm{pr}_Y$. Hence $[f]\in H_1(T/S)$ and $\delta([f])=w$. Conversely, for any cycle use the lift $g$ above. Its gradient is an actual relation for $\Omega_{T/R}$, so $F\delta([f])=0$. These are the two inclusions of <code>H1Cotangent.exact_δ_mapBaseChange</code>. The calculation is the lift, apply the middle differential and project to the left cokernel in <code>SnakeLemma.δ'</code>. [Pinned kernel exactness](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Kaehler/JacobiZariski.lean#L344-L393)
+
+For the other exactness, divide $\Omega_{T/R}$ by the $T$-span of $d_T(\ell(s))$ for all $s\in S$. The resulting universal derivation kills $S$. Its unique map from $\Omega_{T/S}$ is inverse to the map induced by $d_Tt\mapsto d_{T/S}t$, since both compositions fix all differential generators. The span is the image of $F$. Thus the kernel of the latter map is precisely that image, and the latter map is surjective. In <code>Kaehler/Basic.lean:729–758</code> the same calculation is made with generators for the derivation relations. The additive and Leibniz relations already hold in $\Omega_{T/R}$, and the added constant relation at $s$ lifts to $1\otimes d_Ss$. [Pinned right exactness](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Kaehler/Basic.lean#L713-L758)
+
+##### The two relative vanishings and bijectivity
+
+Mathlib packages the hypothesis as the two fields $\Omega_{T/S}=0$ and $H_1(T/S)=0$. Here is why they are precisely the two supplies furnished by square-zero lifting.
+
+For any $T$-module $M$, the ring $T\oplus M$ has multiplication $(t,m)(t',m')=(tt',tm'+t'm)$, unit $(1,0)$ and square-zero ideal $0\oplus M$. Give it the $S$-algebra structure $s\mapsto(\ell(s),0)$. Sections of its projection to $T$ over $S$ have the form $t\mapsto(t,D(t))$ for $S$-derivations $D:T\to M$. Uniqueness makes all of them zero. In particular the universal $S$-derivation is zero and its images generate $\Omega_{T/S}$, proving the first vanishing.
+
+For the other vanishing, the square-zero projection $Q/K^2\to T$ has kernel $K/K^2$. Existence gives an $S$-algebra section $\sigma$. The difference $q\bmod K^2-\sigma(\bar q)$ lies in $K/K^2$ and obeys Leibniz with the action via $T$. Indeed the product of two such differences is zero, and multiplication by $\sigma(\bar q)$ on the kernel equals multiplication by any lift of $\bar q$. The difference therefore induces a $T$-linear map $V_Y\to K/K^2$. On the evaluated differential of $f\in K$ it gives $[f]$, so this map is a left inverse of $\alpha$. This proves $H_1(T/S)=0$.
+
+For completeness, the two vanishings give the lifting condition back. By the conormal cokernel and kernel, $\alpha$ is an isomorphism. Define an $S$-algebra section of $Q/K^2\to T$ by descending
+$$
+ q\longmapsto q\bmod K^2-\alpha^{-1}\bigl((\partial_Y q)(y)\bigr).
+$$
+The correction is in the square-zero ideal and is a derivation with the action via $T$, so the formula is unital and multiplicative. It kills $K$ and reduces to the original map $Q\to T$. For any $T\to B/N$ as in the definition, choose lifts in $B$ of the images of the polynomial variables $Y_j$. The resulting $S$-algebra map $Q\to B$ takes $K$ into $N$, so it kills $K^2$. Compose $Q/K^2\to B$ with the section to lift the given map. Two lifts differ by an $S$-derivation into $N$ with the $T$-action via $T\to B/N$, since $N^2=0$. The vanishing of $\Omega_{T/S}$ makes the difference zero. This is the retraction-and-section mechanism of <code>FormallySmooth.comp_surjective</code> in the case where the conormal map is already an isomorphism. <code>FormallyUnramified.comp_injective</code> uses the same difference-of-lifts argument. [Pinned formal étale fields and lifting equivalence](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Etale/Basic.lean#L43-L94) · [Pinned existence proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Smooth/Basic.lean#L77-L109) · [Pinned uniqueness proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Unramified/Basic.lean#L73-L81)
+
+Now every differential class is in $\operatorname{im}F$ by right exactness and $\Omega_{T/S}=0$. If $F(w)=0$, the actual preimage just constructed is a cycle in $H_1(T/S)=0$. It is zero, so $w=\delta(0)=0$. Applied to the difference of any two inputs with the same image, this gives injectivity. These are the two arguments at <code>Etale/Kaehler.lean:40–45</code>. No flatness assumption is used in either exactness calculation.
+
+##### Inverse on generators and extension into any module
+
+Write $G=F^{-1}$. The two generator rules are
+$$
+ F(b\otimes d_Ss)=b\,d_T\ell(s),\qquad G(d_T\ell(s))=1\otimes d_Ss.
+$$
+There is also a rule for any $t\in T$. In the canonical $Q$, choose the variable $Y_t$ mapping to $t$. Since $\alpha$ is an isomorphism, choose $f_t\in K$ representing $\alpha^{-1}(dy_t)$. Lift $f_t$ to $g_t\in J$ and differentiate in $W$. Its $Y$-component is $dy_t$, and its $X$-component maps to $c(f_t)$. The relation in $\Omega_{T/R}$ is $d_Tt+F(c(f_t))=0$, giving
+$$
+ G(d_Tt)=-c(f_t).
+$$
+The class of $f_t$ is unique and $c$ kills $K^2$. The rule with an arbitrary polynomial representative $h\in Q$ of $t$ is equally explicit. Choose $f\in K$ with $\alpha[f]=(\partial_Y h)(y)$. Then $G(d_Tt)=c(h)-c(f)$ by differentiating $h-f$, whose $Y$-gradient vanishes. Changing $h$ by $k\in K$ changes $[f]$ by $[k]$, so the formula is unchanged. With a constant polynomial $h=s$ take $f=0$, which recovers the pinned inverse rule. On the generators $b\otimes d_Ss$ the composite $GF$ returns $b\otimes d_Ss$. On the generators $d_Tt$ the relation for $g_t$ gives $FG(d_Tt)=d_Tt$. Linearity gives both recoveries on the original modules.
+
+For a separate construction with an arbitrary $T$-module $M$, give $T\oplus M$ the $S$-algebra map $s\mapsto(\ell(s),D(s))$ associated to the input $R$-derivation $D:S\to M$. Its composite with the projection is $\ell$. The identity on the quotient $T$ has a unique $S$-algebra lift. Its second coordinate $\widetilde D$ obeys Leibniz by the product in $T\oplus M$, kills $R$ because $D$ kills $R$, and has $\widetilde D\ell=D$ by $S$-linearity of the algebra map. Conversely every such extension gives a lift. If $L_D:N_0\to M$ sends $b\otimes d_Ss$ to $bD(s)$ and $L_{\widetilde D}:\Omega_{T/R}\to M$ represents $\widetilde D$, then
+$$
+ (L_{\widetilde D}F)(b\otimes d_Ss)=b\widetilde D(\ell(s))=bD(s).
+$$
+Consequently $L_{\widetilde D}=L_DG$. In particular for $M=N_0$ and $D(s)=1\otimes d_Ss$ the lift's second coordinate is $Gd_T$. This identifies the arbitrary-target lift with the inverse of the same comparison, including its values on all new differential generators.
+
+##### Localization and the original cotangent fibre
+
+Let $U$ be a multiplicative subset of $S$ and $T=U^{-1}S$. For an $S$-algebra $B$ with $N^2=0$, a map $T\to B/N$ makes each denominator a unit modulo $N$. If $b,c\in B$ satisfy $bc=1+n$ with $n\in N$, then $bc(1-n)=1$. Thus each denominator is already a unit in $B$. The localization property gives a lift and forces uniqueness because the value on a fraction is the value on its numerator times the inverse of the value on its denominator. This verifies the hypothesis for all $U$, with zero divisors allowed, and includes the zero localization. In the pinned source <code>FormallyEtale.of_isLocalization</code> combines the unit-lifting proof of formal smoothness and uniqueness from localization. [Pinned localization instance](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Etale/Basic.lean#L179-L181)
+
+Write $s^{-1}$ for $\ell(s)^{-1}$ in $T$ for $s\in U$. Differentiating $\ell(s)s^{-1}=1$ gives $d_T(s^{-1})=-s^{-2}d_T\ell(s)$, so the fraction rule and its inverse image are
+$$
+\begin{aligned}
+ d_T(a/s)&=s^{-1}d_T\ell(a)-\ell(a)s^{-2}d_T\ell(s),\\
+ G(d_T(a/s))&=s^{-1}\otimes d_Sa-\ell(a)s^{-2}\otimes d_Ss .
+\end{aligned}
+$$
+These expressions apply to any representative, since they are values of $d_T$ and $Gd_T$ on the localization itself. Equivalently the inverse of $(\ell(s),1\otimes d_Ss)$ in $T\oplus N_0$ has second coordinate $-s^{-2}\otimes d_Ss$, yielding the same formula via the unique lift.
+
+For the A2 consumer, write $A$ for the original affine ring, $e:A\to\mathbb C$ for the evaluation fixing the complex constants, $t\in A$ for the selected element with $e(t)\ne0$, and $B=A_t$ with localization map $\ell$. The extended evaluation is $e_t(a/t^m)=e(a)e(t)^{-m}$ and $e_t\ell=e$. The scalar actions on every tensor below are the ones fixed by this equality. <code>ExistsCotangentBasis.lean:89–90</code> supplies the formally étale instance for $A\to B$. Lines 91–98 obtain a rank-$d$ basis $b_0$ on $B$ and its base change $b_1=(1\otimes b_{0,j})_j$. Lines 99–104 compose the following arrows.
+$$
+ \mathbb C\otimes_B\Omega_{B/\mathbb C}
+ \xrightarrow[\ c\otimes\eta\mapsto c\otimes G(\eta)\ ]{E_1^{-1}}
+ \mathbb C\otimes_B(B\otimes_A\Omega_{A/\mathbb C})
+ \xrightarrow[\ c\otimes(b\otimes\omega)\mapsto c\,e_t(b)\otimes\omega\ ]{E_2}
+ \mathbb C\otimes_A\Omega_{A/\mathbb C}.
+$$
+The first arrow uses the inverse of the newly justified isomorphism and the second is the existing cancellation map. On $1\otimes d_B(\ell(a))$ these yield $1\otimes(1\otimes d_Aa)$ and then $1\otimes d_Aa$. On $1\otimes d_B(a/t^m)$ the first arrow gives
+$$
+ 1\otimes\bigl(\ell(t)^{-m}\otimes d_Aa-m(a/t^{m+1})\otimes d_At\bigr),
+$$
+where $d(\ell(t)^{-m})=-m\ell(t)^{-m-1}d\ell(t)$ follows from the inverse rule and the product rule. The second arrow gives
+$$
+ e(t)^{-m}(1\otimes d_Aa)-m\,e(a)e(t)^{-m-1}(1\otimes d_At).
+$$
+For an arbitrary finite sum $b_{0,j}=\sum_i b_i d_Bv_i$, linearity applies these formulas termwise with coefficients $e_t(b_i)$. In the other direction one first inserts $1$ in the intermediate tensor by $E_2^{-1}$ and then applies $E_1=\mathrm{id}\otimes F$. This recovers every $1\otimes b_{0,j}$ and all its coefficients, so the two arrows preserve spanning and independence without a flatness assumption on $e_t$. It gives exactly <code>(b1.map E1.symm).map E2</code>. At line 139, <code>exists_basis_mod_sq</code> consumes that basis for the original $A,e$ by the previously proved split-evaluation isomorphism. [Pinned tensor cancellation](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/TensorProduct/Tower.lean#L436-L449)
+
+
+##### Hand calculations
+
+###### Localization at a zero divisor with surviving torsion
+
+Take $R=\mathbb Z$, $S=\mathbb Z[x,y,z]/(2y,xz)$, and $T=S[x^{-1}]$. The images of both $x$ and $z$ are nonzero. Setting $y=z=0$ detects $x$ in $\mathbb Z[x]$, and setting $x=y=0$ detects $z$ in $\mathbb Z[z]$. The product $xz=0$ makes $x$ a zero divisor. The image of $y$ is nonzero and killed by $2$, as witnessed by the map to $\mathbb F_2[y]$ setting $x=z=0$. In $T$, multiplication by $x^{-1}$ forces $z=0$, and $T=\mathbb Z[x,x^{-1},y]/(2y)$ by the two maps on generators. Here $y$ is still nonzero, detected by the map to $\mathbb F_2[y]$ with $x=1$.
+
+Use $Q=S[W]$ and $f=xW-1$ for the $S$-presentation of $T$. Multiplication by $f$ is injective in $Q$. If $(xW-1)\sum_j a_jW^j=0$, the constant term gives $a_0=0$, and successively the coefficient of $W^j$ gives $a_j=xa_{j-1}=0$. Thus $K/K^2=T\cdot[f]$: if $af\in(f^2)$ then cancellation of $f$ gives $a\in(f)$, and every class is generated by $[f]$. The relative conormal map sends $[f]$ to $x\,dW$, an isomorphism since $x$ is a unit in $T$. Both relative modules vanish.
+
+The two absolute modules can be calculated independently. Over $S$ the relations are $2\,d_Sy=0$ and $z\,d_Sx+x\,d_Sz=0$, obtained from the two defining equations. In $N_0=T\otimes_S\Omega_{S/\mathbb Z}$ write $X=1\otimes d_Sx$, $Y=1\otimes d_Sy$, $Z=1\otimes d_Sz$. Tensor preserves the presentation cokernel, so the relations become $2Y=0$ and $xZ=0$. Thus $N_0=TX\oplus (T/2T)Y$ and $Z=0$. In the absolute presentation of $T$ with generators $x,y,z,W$ and the extra relation $xW-1$, the evaluated differential relations are
+$$
+ 2\,d_Ty=0,\qquad x\,d_Tz=0,\qquad x\,d_TW+x^{-1}d_Tx=0.
+$$
+They eliminate $d_Tz$ and $d_TW$ with unit coefficient $x$. The result is $T\,d_Tx\oplus(T/2T)\,d_Ty$. To verify independence explicitly, send $d_Tx,d_Ty,d_Tz,d_TW$ to $(1,0),(0,1),(0,0),(-x^{-2},0)$ in $T\oplus T/2T$. All three relations go to zero, and the inverse sends the two coordinate generators back to $d_Tx,d_Ty$. The quotient map $T\to\mathbb F_2[y]$ above gives $T/2T\ne0$, so there is surviving differential torsion.
+
+The comparison takes $X,Y$ to $d_Tx,d_Ty$, and the inverse takes these back to $X,Y$ and $d_TW$ to $-x^{-2}X$. The latter also comes from the coefficient rule. $\alpha(x^{-1}[f])=dW$ and $c(f)=x^{-1}X$, so the inverse image is $-x^{-2}X$. For every integer $n\ge0$,
+$$
+ G(d_T(y/x^n))=x^{-n}Y-nyx^{-n-1}X,\qquad
+ G(d_T(z/x^n))=x^{-n}Z-nzx^{-n-1}X=0 .
+$$
+The first value is obtained independently by differentiating the product $yW^n$ in the four-generator presentation. In particular at $n=1$ both sides give a nonzero torsion coordinate $x^{-1}Y$. The second value agrees with $z/x^n=0$ in $T$. Multiplying numerator and denominator by $x$ yields the same value: expanding $d_S(xa)=x\,d_Sa+a\,d_Sx$ combines the two coefficients of $X$ into $-nax^{-n-1}$. For an arbitrary $T$-module $M$, a derivation of $S$ into $M$ can assign precisely $m,n_0,0$ to $x,y,z$ with $m\in M$ arbitrary and $2n_0=0$. Its extension sends $W$ to $-x^{-2}m$. The presented relations prove existence and force all these values, including for torsion targets.
+
+###### A separable extension of degree three with nonzero absolute differentials
+
+Take $R=\mathbb Q$, $S=\mathbb Q(u)$ with $u$ transcendental, and $T=S[V]/(V^3+V-u)$. Write $v$ for the image of $V$. Eliminating $u$ in $\mathbb Q[u,V]/(V^3+V-u)$ gives the polynomial ring $\mathbb Q[V]$. Every nonzero polynomial in $u$ maps to a nonzero polynomial in $V$ by its leading term, so localization at those polynomials shows $T$ is a domain. Monic division gives the $S$-basis $1,v,v^2$. Multiplication by a nonzero element is injective on this finite-dimensional $S$-space and hence surjective, so $T$ is a field. Thus $[T:S]=3$ and $T=\mathbb Q(v)$ with $v$ transcendental. Write $a=3v^2+1$, a nonzero field element. In the $S$-presentation the relation is the monic polynomial $f=V^3+V-u$. Multiplication by it is injective, so $K/K^2=T\cdot[f]$ by cancellation. The conormal map sends $[f]$ to $a\,dV$, hence is an isomorphism. The polynomial is separable because it is irreducible and its derivative is nonzero of degree two.
+
+A square-zero lift can also be computed directly. For any $S$-algebra $B$, square-zero ideal $N$ and root $\bar b\in B/N$ specifying a map from $T$, choose a representative $b\in B$. Its derivative $f'(b)$ is a unit, since the image of $a$ is a unit modulo $N$ and units lift. Then $b'=b-f(b)/f'(b)$ is a root in $B$. The expansion $f(b+n)=f(b)+f'(b)n$ for $n\in N$ proves this and forces this unique root over $\bar b$.
+
+The absolute modules are $\Omega_{S/\mathbb Q}=S\,du$ and $\Omega_{T/\mathbb Q}=T\,dv$. Indeed for a polynomial the value of a derivation is its formal derivative times the chosen value on the generator, and for a rational function the quotient rule forces the extension. The quotient rule is well defined by differentiating a cross-multiplied equality of polynomials, and gives a derivation for every assigned module value. In particular the usual rational derivative with value $1$ on the generator proves independence. On these free modules
+$$
+ F(1\otimes du)=a\,dv,\qquad G(dv)=a^{-1}\otimes du .
+$$
+The coefficient rule recovers the same inverse since $c(f)=-1\otimes du$ and $\alpha(a^{-1}[f])=dV$. Both compositions return the chosen generator. For any $T$-module $M$, given $D(u)=m$, the extension on $\mathbb Q(v)$ assigns $m/a$ to $v$. More explicitly, for $A,B,C\in\mathbb Q(u)$, all elements have the unique form $A+Bv+Cv^2$ and
+$$
+ \widetilde D(A+Bv+Cv^2)
+ =\bigl(A'+B'v+C'v^2+(B+2Cv)/a\bigr)m ,
+$$
+with primes denoting rational differentiation in $u$. The extension evaluated on $u=v^3+v$ returns $m$. The formula gives the same value by differentiating after replacing $u$ by $v^3+v$ in $\mathbb Q(v)$ and multiplying the result by $m/a$. For example,
+$$
+ G\left(d_T\frac{v^2}{v+1}\right)
+ =\frac{v(v+2)}{a(v+1)^2}\otimes du,
+ \qquad
+ F\left(\frac{v(v+2)}{a(v+1)^2}\otimes du\right)
+ =\frac{v(v+2)}{(v+1)^2}\,dv .
+$$
+The latter is the direct quotient derivative. These computations exhibit the extension even when the right-hand differential module is nonzero and the field map has degree greater than one.
+
+##### Hypothesis tests
+
+**Purely inseparable extension.** Let $p$ be prime, $R=\mathbb F_p$, $S=R(u)$ and $T=S[V]/(V^p-u)=R(v)$ with $v^p=u$. Eliminating $u$ first gives $R[V]$, and substituting $u=V^p$ sends every nonzero polynomial in $u$ to a nonzero polynomial in $V$. After localization the quotient is a domain, and monic division gives dimension $p$ over $S$. It is a field by injectivity and surjectivity of multiplication by each nonzero element. Every $p$th power in $R(v)$ belongs to $R(v^p)=S$, so the extension is purely inseparable. The presentations of the two absolute differential modules are the same one-generator rational-function computations as above, now in characteristic $p$. The comparison sends $1\otimes du$ to $p v^{p-1}dv=0$, with $1\otimes du\ne0$ and $dv\ne0$. Here $K/K^2$ has basis $[V^p-u]$ by cancellation in $S[V]$, and $\alpha=0$. Hence $H_1(T/S)=T\cdot[V^p-u]$ as a conormal module and $\Omega_{T/S}=T\,d_{T/S}v$. The connecting rule gives $\delta([V^p-u])=-1\otimes du$, which generates the entire kernel of $F$. Lifting the identity to $S[V]/((V^p-u)^2)$ would require a root lifting $v$. Every candidate is $V+n$ with $n$ in the square-zero ideal. In characteristic $p$, $(V+n)^p-u=V^p-u$ in that quotient, a nonzero class. Thus the existence part fails there. The nonzero derivation with value $1$ on $v$ over $S$ also gives distinct lifts to the split square-zero extension $T\oplus T$.
+
+**Vanishing of relative differentials alone.** Take a field $k$, $R=k$, $S=k[u]$ and $T=k$ via $u\mapsto0$. Using the polynomial presentation with no variables over $S$, the conormal map is $(u)/(u^2)\to0$. Thus $\Omega_{T/S}=0$ but $H_1(T/S)=k\cdot[u\bmod u^2]$ as a one-dimensional space. The comparison $k\,du\to0$ is surjective with nonzero kernel, and $\delta([u])=1\otimes du$. In the square-zero projection $S/(u^2)\to T$, an $S$-algebra section would force the nonzero image of $u$ in $S/(u^2)$ to equal the image of $0$ from $T$. Therefore existence fails even though uniqueness holds whenever a lift exists. Relative $\Omega$ controls the right cokernel, while the connecting image from relative $H_1$ controls the left kernel.
+
+
+
+##### Remarks and sources
+
+The Stacks Project proves the comparison via powers of the diagonal ideal. Its *Commutative Algebra* chapter, version ed88ff78 (compiled July 14, 2026), gives the conormal and right exact sequences on printed p. 331, the naïve cotangent models and Jacobi–Zariski sequence on pp. 343–346, and square-zero lifting and the differential comparison on pp. 402–403. The proof above follows the fixed Mathlib connecting map down to coefficients and applies it to A2's actual $E_1$. [Chapter PDF](https://stacks.math.columbia.edu/download/algebra.pdf) · [Jacobi–Zariski](https://stacks.math.columbia.edu/tag/00S2) · [Differential comparison](https://stacks.math.columbia.edu/tag/0H93)
+
+The reading is author-level [Lean, read] for the local comparison and its direct suppliers. The calculations and counterexamples are textbook proofs. A2 is the external archive with SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>, and Mathlib is at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. The reading window concerns the right-hand Jacobi–Zariski segment and the relative vanishing criterion. The general comparison <code>Algebra.tensorH1CotangentOfIsLocalization</code>, Lean kernel replay and compiled Main reachability are outside this window. Separate same-source and different-source reviews of this subsection remain [Open]. [Declaration register](../sources/SOURCES.md#ch12-formally-etale-differential-comparison-sources)
 
 #### Holomorphic local sections of étale families
 
