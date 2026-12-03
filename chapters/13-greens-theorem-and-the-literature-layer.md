@@ -61,6 +61,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.26](#13426-unique-polynomial-labels-and-squarefree-harishchandra-series) proves the unique polynomial label theorem under the original Green hypothesis and identifies the sole constituent for a squarefree label [Lean, read].
 
+[§13.4.27](#13427-harishchandra-associativity-counts-the-same-flags) proves the normalization used to regroup the label lists by counting the same three-block flag in both bracketings [Lean, read].
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
@@ -5708,6 +5710,118 @@ Line 267 uses this equality to compare the weights. This consumer requires no sq
 [Paper] Green's 1955 classification is finer than the support label, with a partition at each simplex in Theorem 14, pp. 443–444. Lemma 2.7, p. 413, computes the parabolic induction degree. The finite double-coset calculation uses Serre, GTM 42 (1977), §§7.3–7.4, pp. 58–59, Propositions 22–23. [Green](https://doi.org/10.1090/S0002-9947-1955-0072878-2) · [Serre](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
 
 The common-constituent argument and the Mackey theorem are used at their existing readings. Whittaker genericity and the general degree formula belong to [§13.4.18](#13418-whittaker-averages-and-the-degree-of-a-green-series). This section retains the original Green hypothesis. Named [Lean] supplies at the consumer boundary include `exists_blocks_of_cuspidal_character_list`, `isCuspidalCharacter_iff_isCuspidal_GLnFiniteField`, `trace_harishChandra_induced_eq_product_characters`, and `isConstituent_harishChandraRep_iff_pairing_ne_zero`. [Open] Independent review of this section, kernel replay, and declaration reachability from `Main.lean`.
+
+### 13.4.27 Harish–Chandra associativity counts the same flags
+
+[Expository] [Lean, read]. The binary products in [§13.4.26](#13426-unique-polynomial-labels-and-squarefree-harishchandra-series) can be grouped into larger lists. With three blocks, one bracketing chooses the larger subspace first and then a subspace inside it. The other chooses the smaller subspace first and then a subspace of its quotient. The normalization must give each final flag one copy of its weight. For example, the three one-dimensional blocks over the field with two elements give 21 flags, of which five are fixed by a transvection. Both bracketings have value five at that element.
+
+#### Definitions and theorem
+
+Let $k$ be a finite field of size $q$ and $G_d=\mathrm{GL}_d(k)$, with $G_0=\{1\}$. In $k^n$ let $E_i$ be the span of the first $i$ standard vectors. For $r+s=n$ put $P_{r,s}=\operatorname{Stab}_{G_n}(E_r)$. For $z\in P_{r,s}$ let $z_1,z_2$ be the matrices on $E_r$ and $k^n/E_r$ in the standard bases. Define the extension by zero and the normalized product by
+$$
+ B_{r,s}(f,h)(z)=
+ \begin{cases} f(z_1)h(z_2),&z\in P_{r,s},\\ 0,&z\notin P_{r,s},\end{cases}
+ \qquad
+ (f\star h)(x)=\frac{1}{|P_{r,s}|}\sum_{y\in G_n}B_{r,s}(f,h)(y^{-1}xy).
+$$
+For class functions this is the finite-group induction formula applied to the product on the Levi. For characters it gives the character of induction from the inflated exterior tensor product. [Serre, *Linear Representations of Finite Groups*, GTM 42, English edition (1977), §3.3, Theorem 12, pp. 30–31, and §7.2, pp. 55–56](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf).
+
+**Theorem.** For every $a,b,c\ge 0$ with $n=a+b+c$, complex class functions $\alpha,\beta,\gamma$ on $G_a,G_b,G_c$, and $x\in G_n$,
+$$
+ ((\alpha\star\beta)\star\gamma)(x)
+ =(\alpha\star(\beta\star\gamma))(x)
+ =\sum_{\substack{U\subseteq W\subseteq k^n,\ \dim U=a,\ \dim W=a+b\\
+                  xU=U,\ xW=W}}
+   \alpha(x|_U)\,\beta(x|_{W/U})\,\gamma(x|_{k^n/W}).
+$$
+The arguments are matrices of the indicated actions in any bases. Equal adjacent spaces are allowed. A factor in rank zero contributes its value at $1$, and the constant $1$ on $G_0$ is a two-sided unit. The equality between the first two expressions also holds for arbitrary complex functions under the whole-group formula.
+
+#### The two cuts and three diagonal projections
+
+Write $m=a+b$, $\ell=b+c$ and $Q=\operatorname{Stab}_{G_n}(E_a,E_m)$. A matrix at a two-block cut has the form
+$$
+ z=\begin{pmatrix} A&T\\0&D\end{pmatrix},\qquad A\in G_r,\quad D\in G_s.
+$$
+The lower left block vanishes precisely when $zE_r=E_r$. The determinant is $\det(A)\det(D)$, so both diagonal blocks are invertible. The inverse has upper right block $-A^{-1}TD^{-1}$ and diagonal blocks $A^{-1},D^{-1}$. The product with a second such matrix has diagonal blocks $AA',DD'$ and upper right block $AT'+TD'$. Thus the two-block projection to $(A,D)$ is a homomorphism with section $\operatorname{diag}(A,D)$. For fixed $(A,D)$ its fiber consists of the $q^{rs}$ choices of $T$, giving $|P_{r,s}|=|G_r||G_s|q^{rs}$. Applying the triangular determinant formula to $XI-z$ also gives the characteristic-polynomial factorization in the archive's two-block projection statement.
+
+Preserving $E_m$ kills the lower blocks $(3,1),(3,2)$, and preserving $E_a$ inside $E_m$ kills $(2,1)$. Preserving $E_a$ first kills $(2,1),(3,1)$, and preserving $E_m/E_a$ in the quotient kills $(3,2)$. Thus the two nested tests are equivalent and their common support is $Q$. A matrix on that support is
+$$
+ z=\begin{pmatrix} A&T_{12}&T_{13}\\0&B&T_{23}\\0&0&C\end{pmatrix}.
+$$
+The cut through $m$ gives the leading $m$-block and $C$. Cutting the leading block gives $A,B$. The cut through $a$ gives $A$ and the trailing $\ell$-block. Cutting the trailing block gives $B,C$. In zero-based indices the entry offsets on both routes are $0,a,a+b$, with the final route using $a+(b+i)=(a+b)+i$ in each index. Thus both iterated Levi projections give the same matrices of the actions on $E_a,E_m/E_a,k^n/E_m$. All conditions on empty rectangles are vacuous. The two nested extensions by zero agree termwise. Write $B_Q$ for this common function, equal to $\alpha(A)\beta(B)\gamma(C)$ on $Q$ and zero elsewhere.
+
+#### The two sums and their denominators
+
+For $z=y^{-1}xy\in P_{m,c}$ denote its diagonal blocks by $(u,v)$. Expanding gives
+$$
+ ((\alpha\star\beta)\star\gamma)(x)=
+ \frac{1}{|P_{m,c}|\,|P_{a,b}|}
+ \sum_{\substack{y\in G_n\\y^{-1}xy\in P_{m,c}}}
+ \sum_{t\in G_m} B_{a,b}(\alpha,\beta)(t^{-1}ut)\,\gamma(v).
+$$
+For each fixed $t$ let $s_L(t)=\operatorname{diag}(t,I_c)$ and $w=ys_L(t)$. Conjugation by $s_L(t)$ preserves the outer test in both directions and changes the projected pair to $(t^{-1}ut,v)$. The remaining inner test is precisely $w^{-1}xw\in Q$. For each $w$ satisfying this test and each $t\in G_m$, the inverse is $(y,t)=(ws_L(t)^{-1},t)$. Thus every such $w$ has $|G_m|$ pairs above it, each with weight $B_Q(w^{-1}xw)$. Writing $S=\sum_{w\in G_n}B_Q(w^{-1}xw)$, the left expression is $|G_m|S/(|P_{m,c}||P_{a,b}|)$.
+
+On the other route let $(u',v')$ be the blocks of $y^{-1}xy\in P_{a,\ell}$. Then
+$$
+ (\alpha\star(\beta\star\gamma))(x)=
+ \frac{1}{|P_{a,\ell}|\,|P_{b,c}|}
+ \sum_{\substack{y\in G_n\\y^{-1}xy\in P_{a,\ell}}}
+ \sum_{t\in G_\ell}\alpha(u')\,B_{b,c}(\beta,\gamma)(t^{-1}v't).
+$$
+Put $s_R(t)=\operatorname{diag}(I_a,t)$ and $w=ys_R(t)$. This preserves the outer test and produces $(u',t^{-1}v't)$. The inner test again gives $w^{-1}xw\in Q$. Each such $w$ has one preimage $(ws_R(t)^{-1},t)$ for each $t\in G_\ell$, with the same weight $B_Q(w^{-1}xw)$. Thus the right expression is $|G_\ell|S/(|P_{a,\ell}||P_{b,c}|)$. This reindexing uses the domains of the functions and works without class invariance.
+
+In the left outer Levi, $Q$ is the inverse image of $P_{a,b}\times G_c$, with $q^{mc}$ lifts of each Levi pair given by the free blocks $T_{13},T_{23}$. In the right outer Levi, $Q$ is the inverse image of $G_a\times P_{b,c}$, with $q^{a\ell}$ lifts given by $T_{12},T_{13}$. For a fixed triple $(A,B,C)$ the three free rectangles give $q^{ab+ac+bc}$ lifts. Hence
+$$
+ \begin{aligned}
+ \frac{|P_{m,c}|\,|P_{a,b}|}{|G_m|}
+   &=q^{mc}|G_c|\cdot |G_a||G_b|q^{ab}
+     =|G_a||G_b||G_c|q^{ab+ac+bc}=|Q|,\\
+ \frac{|P_{a,\ell}|\,|P_{b,c}|}{|G_\ell|}
+   &=q^{a\ell}|G_a|\cdot |G_b||G_c|q^{bc}
+     =|G_a||G_b||G_c|q^{ab+ac+bc}=|Q|.
+ \end{aligned}
+$$
+All these cardinalities are positive, including $|G_0|=1$. The archive's arbitrary finite field proof uses the same two inverse images without expanding powers of $q$. For a surjective homomorphism $\pi:P\to L$ and subgroup $M\subseteq L$, every fiber has size $|\ker\pi|$, so $|\pi^{-1}(M)||L|=|M||P|$. Using the left and right inverse images and cancelling $|G_c|$ and $|G_a|$, respectively, gives $|Q||G_m|=|P_{a,b}||P_{m,c}|$ and $|Q||G_\ell|=|P_{b,c}||P_{a,\ell}|$. Both expansions are now $S/|Q|$.
+
+#### From cosets to the same flags
+
+An adapted basis gives $w$ carrying $(E_a,E_m)$ to any flag $(U,W)$ of the stated dimensions. Two representatives $w,w'$ give the same flag exactly when $w^{-1}w'\in Q$, so $wQ$ represents that flag with fiber size $|Q|$. The same basis argument gives the two-block correspondence $yP_{r,s}\leftrightarrow yE_r$, with $|P_{r,s}|$ representatives. On the left the outer coset specifies $W=yE_m$ and, for the chosen $y$, the inner coset specifies $U=y(tE_a)$. On the right the outer coset specifies $U=yE_a$ and the inner coset specifies $W/U$ by transporting $tE_b$ along the quotient isomorphism supplied by $y$. Its inverse image is $W$. Changing the representative $y$ induces a change by the first outer Levi component on the left and by the second on the right. Changing the inner subspace coordinates by the inverse component recovers the identical flag. The stability conditions are exactly the two tests in each expansion.
+
+For each stable flag the raw representative pairs therefore have fiber sizes $|P_{m,c}||P_{a,b}|$ and $|P_{a,\ell}||P_{b,c}|$. These are also $|Q||G_m|$ and $|Q||G_\ell|$, respectively. To pass from $S/|Q|$ to the flag sum, replacing $w$ by $wp$ for $p\in Q$ conjugates each projected block by the respective component of $p$, using the Levi homomorphism. For class functions all $|Q|$ terms for an $x$-stable flag have the same value. Unstable flags contribute zero. A cut through $0$ or $n$ has parabolic $G_n$ and only one subspace. This proves the unit formula, including the case of three zero blocks.
+
+#### Hand calculations
+
+**Three one-dimensional blocks over $\mathbb F_2$.** Take $(a,b,c)=(1,1,1)$ and all three block characters trivial. Denote the line through a nonzero $v$ by the bit string for $v$ and the plane $\ker(\nu)$ by the bit string for its nonzero normal $\nu$. The second column lists all 21 flags.
+
+| Plane normal | Lines in the plane | Lines giving flags fixed by $I+E_{12}$ |
+| --- | --- | --- |
+| $100$ | $010,001,011$ | none |
+| $010$ | $100,001,101$ | $100,001,101$ |
+| $001$ | $100,010,110$ | $100$ |
+| $110$ | $001,110,111$ | none |
+| $101$ | $010,101,111$ | none |
+| $011$ | $100,011,111$ | $100$ |
+| $111$ | $110,101,011$ | none |
+
+The transvection $x=I+E_{12}$ sends $(v_1,v_2,v_3)$ to $(v_1+v_2,v_2,v_3)$. A line is stable exactly when $v_2=0$. A plane is stable exactly when $\nu_1=0$, since then $\nu x=\nu$ and every nonzero normal is unique for its plane. By choosing independent columns, $|G_3|=7\cdot6\cdot4=168$ and $|G_2|=3\cdot2=6$. Both outer parabolics have order $6\cdot2^2=24$. Both inner parabolics have order $2$, and $|Q|=2^3=8$. At $1$, the flattened numerator is $21\cdot8=168$. At $x$, the flattened numerator is $5\cdot8=40$. The raw nested numerators in either order are $6\cdot168=1008$ and $6\cdot40=240$, respectively. Division by $24\cdot2=48$ gives $21$ and $5$, also obtained by dividing the flattened numerators by $8$.
+
+**A zero block and a sign character over $\mathbb F_3$.** Take $(a,b,c)=(2,0,1)$ and $(\alpha,\beta,\gamma)=(1_{G_2},1_{G_0},\eta)$ with $\eta(1)=1$ and $\eta(-1)=-1$. The two inner stages are the right unit on $G_2$ and the left unit on $G_1$. Their denominators are $48=(9-1)(9-3)$ and $2$, respectively. The left inner numerator is $48$ at every $u\in G_2$. The right inner numerator at $v=1,-1$ is $2,-2$, respectively. Dividing recovers the original functions at every input. The common flag has $U=W$, a plane. Both outer parabolics and $Q$ have order $48\cdot2\cdot9=864$. The two factors of $3$ come from the two entries of the $2$-by-$1$ rectangle. There are $|G_3|=(27-1)(27-3)(27-9)=11232$ invertible matrices. At the identity, the $(27-1)/2=13$ planes, counted by nonzero normals up to sign, all contribute one.
+
+At $x=\operatorname{diag}(-1,1,1)$ write $D=\langle e_1\rangle$ for the negative eigenspace and $H=\langle e_2,e_3\rangle$ for the positive one. A stable plane splits into its intersections with $D,H$, because the projectors $(1-x)/2$ and $(1+x)/2$ preserve it. The plane $H$ has quotient action $-1$. The other stable planes are $D+L$ for the four lines $L=\langle e_2\rangle,\langle e_3\rangle,\langle e_2+e_3\rangle,\langle e_2-e_3\rangle$ in $H$. Their quotient action is $1$. The flag sum is $-1+4=3$. The flattened numerators at $1$ and $x$ are $13\cdot864=11232$ and $(-1+4)\cdot864=2592$. The left expansion multiplies them by $48$ and divides by $864\cdot48=41472$. The right expansion multiplies them by $2$ and divides by $864\cdot2=1728$. Both yield $13$ and $3$. If one individual order-three root group factor is omitted from the outer denominator, it becomes $288$ and the unchanged flattened numerators give $39$ and $9$. Using the smaller denominator only on the left gives $9$ against the right value $3$ at $x$.
+
+#### Notes on the archive and the label lists
+
+Two A2 bodies implement the calculation. In `Proofs/DivisorProofs/HarishChandraInductionGLAssoc.lean:76–84`, `Shin.HcAssoc.hc_eq` untwists `hcTw` by the identity field map. `stage_left` and `stage_right` at :112–144 absorb the inner conjugation using the surjective Levi projection. `par_parG` and `parabolicDiagonalBlocksProduct_assoc` at :193–251 identify the supports and the three diagonal slices. `card_left`, `card_right` and `const_eq` at :261–348 use the two inverse images to cancel the positive orders. The final `hc_assoc` at :350–365 forwards through `HarishChandraInductionGLAssocStatement.lean:7–8` to `ListProd.J_append` and `J_perm` in `HarishChandraProductCuspidalGLListProperties.lean:74–75,100–102`. The subgroup and its surjective projection come from `ExistsBlockParabolicSubgroupLeviProjection.lean:100–155` and its Statement :7–8.
+
+The label-list consumer fixes a prime $g$ and uses $k=\mathbb Z/g\mathbb Z$. Its actual producer is `GLm.HcAssoc.hc_assoc` in `Proofs/FlagMeasures/BlockParabolicProductExtendedByZeroAssoc.lean:275–295`. Here `hcT` already includes the outer reciprocal. The stage identities at :137–177 retain it while extracting the middle group order. The equality of zero extensions is at :250–273. The denominator at :131–135 uses `ParBasic.card_fibre` and `card_par` in `BlockParabolicUnitriangularSubgroupsGLnPrimeFiel.lean:101–136`. The total exponents agree by $ab+(a+b)c=bc+a(b+c)$. Both final proof bodies discard the class-function hypotheses for the equality of whole-group sums.
+
+Class invariance gives each flag a basis-independent weight and recovers the original function in the unit law. For a boundary example take $f$ on $\mathrm{GL}_2(\mathbb F_3)$ to be the indicator of the single matrix $x=\operatorname{diag}(1,-1)$ and use ranks $(2,0,0)$ with the other functions constant $1$. The proposed single flag weight is $1$ in the standard basis and $0$ in the swapped basis. The whole-group sum averages the indicator over choices of basis and gives $1/12$ at $x$: the matrices $y$ with $y^{-1}xy=x$ preserve both eigenlines and form a subgroup of order $2\cdot2=4$ in the group of order $48$. In particular the rank-zero unit formula fails on this arbitrary input, even though both bracketings still agree.
+
+In `Proofs/InertiaEigenvalues/HarishChandraInductionExteriorProductAssocComm.lean:43–66`, `HcRing.main` calls the prime-field producer in its first component. Its unit components use the mean of a class function. Its commutativity component uses `HCComm.main`. Write $H(L)=\mathrm{hcL}(L,\deg L)$ for the right-folded induction of a list at its total rank. On lists of genuine characters $H([])=1_{G_0}$ and $H(p::L)=\rho\star H(L)$ for a head $p=(d,\rho)$. Induct on the first list $L$ to get $H(L\mathbin{+\!\!+}M)=H(L)\star H(M)$, where $\mathbin{+\!\!+}$ denotes concatenation. Rank adds under concatenation. The empty-list step uses the left unit. In the head step the inductive expression is $\rho\star(H(L')\star H(M))$, which becomes $(\rho\star H(L'))\star H(M)$. Genuine list induction supplies class invariance of the tails.
+
+This is the first-component call at `ExistsCuspidalListHarishChandraPairingNeZero.lean:121–122` in `SuppCusp.hcL_append`, used at :173 with the support lists on the original two ranks. The series producer calls that support theorem at `HarishChandraSeriesLabelExistsUniqueGLn.lean:144`. The other `hcL_append`, in `HarishChandraSeriesLabelMulOfConstituent.lean:77–100`, reassociates at :99 and is used at :123 after concatenating the original labelled lists. The character projection of a concatenation is the concatenation of the projected lists, and the polynomial projection has product $f_1f_2$ by the ordinary list product at :122. In `HarishChandraProductListIsCharacterAndPermInvari.lean:51–67`, the two calls at :64–65 reassociate the first two entries against the same tail. The adjacent swap uses the independent commutativity call at :66. The resulting permutation interface is used at `HarishChandraSeriesLabelExistsUniqueGLn.lean:260–262`.
+
+The A2 statements and implementations are due to Levent Alpöge with Claude, using Mathlib. The flag bijections, explicit denominator comparisons, and examples are the book's exposition. The source reading is author-level local R3. Same-source preliminary review, distinct-source final review, kernel replay, and reachability from `Main.lean` are [Open] for this section. [Declaration map](../sources/SOURCES.md#chapter-13-three-block-harishchandra-associativity)
 
 ## 13.5 Remarks, formalization notes, and Masullo's counterpart
 

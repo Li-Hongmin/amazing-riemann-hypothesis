@@ -3637,3 +3637,9 @@ Levent Alpöge with Claude supplied the fixed A2 Smith approximation, phase tran
 - **Levent Alpöge with Claude.** A2 uses the same prime map on polynomial zero loci and the same range identification on the generic open of a discrete valuation ring. [Lean, read] [Archive consumers](sources/SOURCES.md#ch18-localized-spectrum-principal-open)
 - **The Stacks Project contributors.** The classical localization homeomorphism and principal-open restriction. [Paper] [Version and printed pages](sources/SOURCES.md#ch18-localized-spectrum-principal-open)
 - **Hongmin Li with OpenAI Codex.** The textbook proof by closed loci, the two hand calculations, the integer-to-rational counterexample and the overlap and discrete-spectrum connections. Independent review remains [Open]. [Subsection](chapters/18-auditing-the-published-layer-case-studies.md#18342-why-localization-gives-the-spectrum-of-a-principal-open)
+
+
+### Chapter 13 §13.4.27 — Three-block Harish–Chandra associativity
+
+- **Jean-Pierre Serre, Levent Alpöge with Claude, and Mathlib contributors.** Serre gives the classical induced-character normalization. A2 supplies the two independent finite general linear group implementations and their consumers, using Mathlib's finite group and matrix infrastructure. [Declaration register](sources/SOURCES.md#chapter-13-three-block-harishchandra-associativity)
+- **This book.** Hongmin Li with OpenAI Codex assistance gives the proof via the same flag, explicit fiber counts and denominator cancellations, and two worked examples with failure tests. [§13.4.27](chapters/13-greens-theorem-and-the-literature-layer.md#13427-harishchandra-associativity-counts-the-same-flags)

@@ -16246,7 +16246,7 @@ A2 is the read-only external archive `RH-lean-archive/lean.tar.gz`, SHA-256 `963
 | `GLqPerm.isChar_one`, `isClass_of_isChar`, `isChar_hcL` | `I/HarishChandraProductListIsCharacterAndPermInvari.lean:11–30` | Local R3. Head-tail induction calls genuine two-block induction. Class invariance feeds swap at :53–56. |
 | `degL_perm`, `hc_congr_mid`, `hc_congr_left`, `hcL_perm`, `gl_list_product_perm_char` | Same file :32–77 and `I/HarishChandraProductListIsCharacterAndPermInvariStatement.lean:8–9` | Local R3. Core :133–134,235 uses genuine induction, and :260–262 uses the permutation output. |
 | `hc_isChar_and_res_decomp` | `I/HarishChandraInductionCharacterRestrictionDecomp.lean:33–134` and its Statement :8–9 | Direct body read. Inflation and induction :91–107 at list characterization :29. Fiber-mean restriction :108–134 at support :155. Named deeper `GLm.ParBasic.par_basic`, `GLm.IndChar.isChar_induced`, `GLm.isChar_fibre_mean`, `T.exists_irr_pairs_char_prod_eq_sum`. |
-| `hc_one_left`, `hc_one_right`, `HcRing.main` | `I/HarishChandraInductionExteriorProductAssocComm.lean:43–66` and its Statement :8–9 | Direct body read. Unit at support :111,146, associativity at :121 and list swaps at :64–66. Named upstream `GLm.HcAssoc.hc_assoc` and `HCComm.main`. |
+| `hc_one_left`, `hc_one_right`, `HcRing.main` | `I/HarishChandraInductionExteriorProductAssocComm.lean:43–66` and its Statement :8–9 | Direct body read. Unit at support :111,146, associativity at :121 and list swaps at :64–66. The associativity body is read in [§13.4.27](#chapter-13-three-block-harishchandra-associativity). The `HCComm.main` interface supplies the head swap. |
 | `hcT_adjoint` / `harishChandra_frobenius_reciprocity` | `I/HarishChandraFrobeniusReciprocity.lean:50–129` and its Statement :8–9 | Standard parabolic reciprocity, support :178. Pairing expanded by subgroup change of variables and by block fiber summation. |
 | `ip_ne_zero_of_common` | `I/HarishChandraSeriesLabelExistsUniqueGLn.lean:16–71` | Inherited local R3 from generic-count §13.4.8, used at :135. No second proof here. |
 | `ip_hcL_cusp` and Mackey wrapper | `I/CharacterPairingHarishChandraCuspidalMackey.lean:178–263` and its Statement :8–9 | Inherited local R3 §13.4.17. Vanishing at core :138, distinct-entry norm at :236. |
@@ -16352,3 +16352,75 @@ Contraction along the fixed localization map identifies the Zariski subspace of 
 | <code>uniquePrimesOver / ramificationIndex_mul_residueDegree</code> | <code>GroundTheory/LocalFields/Integers.lean:110–128</code> | Inherited §18.3.37 consumer. The original integer rings have one upper prime over the maximal ideal. Line 126 uses the degree sum on that same fiber and line 127 evaluates the single summand. |
 
 **Attribution and reading scope.** Johan Commelin is credited in the Mathlib topology file. Johan Commelin, Filippo A. E. Nuccio and Andrew Yang are credited for the spectra and ring-homomorphism files. Kenny Lau is credited for the ideal maps, and Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston and Anne Baanen for the named localization ideal and fraction files. The original A2 uses are by Levent Alpöge with Claude. The classical results are documented by the Stacks Project contributors. The book adds the closed-set proof, the direct computation of the two overlap contractions, the examples and the connection to the original consumers. The predecessors' actual reviews retain their scope. Independent review of §18.3.42, full Lean kernel replay and compiled reachability from <code>Main</code> are [Open]. The stalk isomorphism and stalk-surjectivity proofs, the A2 <code>Bl.general_b_fact_further.goal1</code> producer and the deeper arithmetic fiber chain are supplied at their stated interfaces.
+
+### Chapter 13 three-block Harish–Chandra associativity
+
+[A2](#a2) is the fixed external archive with SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its `lean/lake-manifest.json:10` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. All A2 paths below start at `lean/src/Development/AbelianVarietyTheory/`. D, F and I expand to `Proofs/DivisorProofs/`, `Proofs/FlagMeasures/` and `Proofs/InertiaEigenvalues/`. An unqualified line range in a source column refers to that table's named file.
+
+**Arbitrary finite field.** The input algebra is in `Definitions/Divisors/OrthSubrepresentation.lean`. The two-block supplier and the associativity production have separate Statement wrappers.
+
+| Declaration | Fixed source | Actual use |
+| --- | --- | --- |
+| `IsCl` | `OrthSubrepresentation.lean:148` | Conjugacy invariance in the general associativity Statement and `ListProd.isCl_cusp`. |
+| `ent`, `tl`, `br`, `InPar` | Same file :156–165 | Entry selection and support in `BlockPar.tl_eq`, `br_eq`, `inPar_iff`, and `HcAssoc.ent_tl`, `ent_br`, `par_par`. |
+| `toG`, `tlG`, `brG` | Same file :167–171 | `BlockPar.block_par`:116–130 and `HcAssoc.coe_tlG`, `coe_brG` and the three equalities at :231–242. The unit branch applies on a valid cut. |
+| `gal`, `hcTw`, `hc` | Same file :173–182 | `HcAssoc.gal_id` and `hc_eq`:79 specialize the twist to the identity and realize the finite whole-group normalization. |
+| `BlockPar.sm`, `tl_eq`, `br_eq`, `inPar_iff`, `sm_eq`, `sm_mul` | D/`ExistsBlockParabolicSubgroupLeviProjection.lean:11–50` | Reindex into a sum type, identify slices and the lower-left zero, assemble the blocks and transport multiplication. Used in :52–74, :110–115, :136–146. |
+| `BlockPar.mul_blocks`, `det_eq`, `charpoly_eq` | Same file :52–74 | The first gives subgroup closure and multiplicativity at :111,122. The determinant gives units at :83 and the diagonal lift at :142. The characteristic-polynomial field is supplied at :155. |
+| `BlockPar.toG_val`, `units_of_par`, `inPar_inv` | Same file :76–98 | Supply valid diagonal units and inverse closure to `block_par`:112,118. |
+| `GlobalTheory.Shin.BlockPar.block_par` | Same file :100–155 | Forms the actual subgroup and the homomorphism at :103–130, lifts via a block diagonal at :132–153, and supplies the characteristic-polynomial field at :154–155. |
+| `GlobalTheory.T.exists_blockParabolic_subgroup_levi_projection` | D/`ExistsBlockParabolicSubgroupLeviProjectionStatement.lean:7–8` | Consumed in D/`HarishChandraInductionGLAssoc.lean`:34,41 for the projected matrices, :50 for conjugation lifts, and :264–265,290–291 for both nested inverse images. |
+| `HcAssoc.InParM`, `inPar_eq`, `gal_id`, `inPar_one` | D/`HarishChandraInductionGLAssoc.lean:14–30` | Connects matrices to group elements at :193–207, untwists at :79, and ensures positivity at :330–333. |
+| `HcAssoc.coe_tlG`, `coe_brG`, `conj_blocks` | Same file :32–67 | The first two identify actual matrix blocks at :197–206 and :234–242. The third lifts any Levi pair and feeds the right-translation reindexing at :89–96. |
+| `HcAssoc.hcT`, `blk0`, `hc_eq`, `hc_eq'` | Same file :69–84 | Unnormalized sum and two-block zero extension. The outer normalizations and inner expansions are opened at :356–358. |
+| `HcAssoc.hcT_conj`, `hcT_sum`, `hcT_smul` | Same file :86–110 | Right multiplication by a lift, interchange of finite sums and scalar extraction at :121–126,138–143. |
+| `HcAssoc.stage_left`, `stage_right` | Same file :112–144 | Used respectively at :357 and :358 to extract the order of the inner group. |
+| `HcAssoc.ent_tl`, `ent_br`, `inParM_iff`, `par_par`, `par_parG` | Same file :146–207 | Slices, entrywise tests, and their exact equivalence. Consumed in the pointwise comparison at :213–225 and the subtype-cardinality comparison at :322. |
+| `HcAssoc.parabolicDiagonalBlocksProduct_assoc` | Same file :209–251 | Equal guard and equal three slices on the guard, including both zero branches. Used for equality of raw sums at :363. |
+| `HcAssoc.card_comap`, `card_left`, `card_right`, `const_eq` | Same file :253–348 | `card_comap` at :266,292 uses a surjective Levi. The next two count the two inverse images. `const_eq` at :365 identifies their coefficients after positivity and cancellation. |
+| `GlobalTheory.Shin.HcAssoc.hc_assoc` | Same file :350–365 | Combines the two stages, their pointwise zero extensions and the denominator equality. The class-function arguments at :353 are unused by this body. |
+| `GlobalTheory.T.harishChandraInductionGL_assoc` | D/`HarishChandraInductionGLAssocStatement.lean:7–8` | D/`HarishChandraProductCuspidalGLListProperties.lean`:74–75 for `ListProd.J_append` and :100–102 for `J_perm`. These are a different consumer from the prime-field label list. |
+
+**Prime-field calculation used by the labels.**
+
+| Declaration | Fixed source | Actual use |
+| --- | --- | --- |
+| `GLq.Gn`, `Mt`, `IsClass`, `IsChar` | `Definitions/NonGaloisDescent/LabelDatum.lean:11–17` | Prime-field objects and the hypotheses of the list and ring interfaces. |
+| `GLq.tl`, `br`, `InPar`, `toG`, `hcT`, `hc` | Same file :32–45 | Same block tests and weight. `hcT` here is already normalized, used by F/`BlockParabolicProductExtendedByZeroAssoc.lean`:95–129,153–156,174–177. |
+| `GLq.Pc`, `degL`, `hcL`, `hcL_nil`, `hcL_cons` | Same file :51–62 | Rank-indexed list, total rank and head-tail fold, used in `GLqPerm.isChar_hcL`, `hcL_perm` and both `hcL_append` producers. |
+| `ParBasic.tl_apply`, `br_apply`, `blkM`, `ur`, `tl_blkM`, `br_blkM`, `ur_blkM`, `inPar_iff`, `inPar_blkM`, `blkM_eq` | F/`BlockParabolicUnitriangularSubgroupsGLnPrimeFiel.lean:11–56` | Matrix decomposition for `card_fibre`:109–119 and block diagonal conjugation in the associativity file :33–60. |
+| `ParBasic.det_blkM`, `isUnit_blkM`, `blkM_mul`, `isUnit_blocks`, `blocks_mul` | Same file :58–81 | Supplies invertible diagonal blocks, group products and the arbitrary off-diagonal lifts at :115. Block diagonal conjugation consumes `isUnit_blkM` and `blkM_mul`. |
+| `ParBasic.exists_subgroup`, `inPar_one`, `isUniUp_one`, `isUniUp_mul` | Same file :83–99,138–155 | Builds the two subgroup fields of `par_basic`:160–161 by finite-order inverse closure. The full unitriangular subgroup field is outside the associativity call. |
+| `ParBasic.card_fibre`, `toG_val`, `card_par` | Same file :101–136 | Rectangular block bijection, conversion from the valid diagonal matrices to units, and summation over the two diagonal groups. |
+| `GlobalTheory.GLm.ParBasic.par_basic` and `GlobalTheory.T.blockParabolic_unitriangular_subgroups_GLnPrimeField` | Same file :157–162 and F/`BlockParabolicUnitriangularSubgroupsGLnPrimeFielStatement.lean:7–8` | Associativity file consumes invertibility at :76,253–254 and the parabolic order at :135. |
+| `GLm.HcAssoc.toG_coe`, `coe_toG`, `toG_mul`, `sum_conj` | F/`BlockParabolicProductExtendedByZeroAssoc.lean:14–31` | Valid blocks and reindexing. Used at :53–60,79–81,100–109,258–272. |
+| `GLm.HcAssoc.blkM_one_zero_one`, `conj_lemma_2`, `exists_blockDiagonal_unit_with_inv`, `conj_indicator_inPar_eq` | Same file :33–93 | Diagonal representative and inverse, then agreement of support and transported weight for the reindexing at :99–105. |
+| `GLm.HcAssoc.hcT_conj`, `hcT_sum` | Same file :95–120 | Retain the outer denominator while reindexing and commuting the inner finite sum at :145–155,166–176. |
+| `GLm.HcAssoc.ext0`, `cP`, `hc_eq`, `indicatorIdempotent_eq_add_sum` | Same file :122–135 | Exact zero extension and normalized group sum at :280–284. The last declaration expands all four parabolic denominators at :286–287. |
+| `GLm.HcAssoc.stage_left`, `stage_right` | Same file :137–177 | Applied at :280–283 to extract the intermediate group order from each nesting. |
+| `GLm.HcAssoc.entN_tl`, `entN_br`, `inPar_iff`, `par_par` | Same file :179–225 | Identifies the same three lower-left constraints, used at :255. |
+| `GLm.HcAssoc.tl_tl_of_le`, `br_tl_eq_tl_br`, `br_add_eq_br_br` | Same file :227–248 | Same three coordinate offsets, consumed at :261–262. |
+| `GLm.HcAssoc.blockParabolicProductExtendedByZero_assoc` | Same file :250–273 | Matches the nested weights on the guard and proves zero on its complement, used at :285. |
+| `GlobalTheory.GLm.HcAssoc.hc_assoc` | Same file :275–295 | Drops the input class invariance at :278 and cancels the displayed denominators after :286. Directly called by I/`HarishChandraInductionExteriorProductAssocComm.lean:65`. |
+
+**Return to the original lists.**
+
+| Declaration | Fixed source | Actual use |
+| --- | --- | --- |
+| `HcRing.toG_val`, `br_zero`, `tl_self`, `inPar_zero`, `inPar_self`, `class_conj`, `mean_class` | I/`HarishChandraInductionExteriorProductAssocComm.lean:16–41` | Valid quotient slices at a zero cut and the mean on the full group for :43–57. |
+| `HcRing.hc_one_left`, `hc_one_right`, `HcRing.main` | Same file :43–66 | Packages the two units, actual prime-field associativity and the named commutativity input. |
+| `GlobalTheory.T.harishChandraInductionExteriorProduct_assoc_comm` | I/`HarishChandraInductionExteriorProductAssocCommStatement.lean:8–9` | First component used at the two append steps and both sides of the adjacent swap. The second component used only for the head exchange in that swap. |
+| `GLqPerm.isChar_one`, `isClass_of_isChar`, `isChar_hcL` | I/`HarishChandraProductListIsCharacterAndPermInvari.lean:11–30` | Genuine two-block induction is consumed at :29. Supplies three class invariance witnesses to the swap at :53–56. |
+| `GLqPerm.degL_perm`, `hc_congr_mid`, `hc_congr_left`, `hcL_perm` | Same file :32–70 | Permutation and rank transport. Two reassociations :64–65 and separate commutativity :66. |
+| `GlobalTheory.gl_list_product_perm_char` and `GlobalTheory.T.harishChandraProductList_isCharacter_and_perm_invariant` | Same file :74–77 and I/`HarishChandraProductListIsCharacterAndPermInvariStatement.lean:8–9` | Returns genuine character and transport under permutation, used at I/`HarishChandraSeriesLabelExistsUniqueGLn.lean`:133–134,235,260–262. |
+| `SuppCusp.degL_append`, `class_hcL`, `char_hcL`, `hcL_append` | I/`ExistsCuspidalListHarishChandraPairingNeZero.lean:94–122` | Empty list uses unit :111–112. The head step reassociates at :121–122. The support proof combines the two lists at :169–178 and the series core calls it at :144. |
+| `LabelMul.degL_append`, `hcL_append`, `hasLabel_mul` | I/`HarishChandraSeriesLabelMulOfConstituent.lean:73–125` | Unit :87 and associativity :99. The labelled witness at :116 projects to the two appended lists at :121–123. At :123 the original induction pairing is regrouped. |
+| `GlobalTheory.T.harishChandraSeriesLabel_mul_of_constituent` | I/`HarishChandraSeriesLabelMulOfConstituentStatement.lean:9–10` | I/`IntertwinerUnipotentInvariant.lean:315` and I/`SeriesOfIsSubquotient.lean:119` use the label product on the original constituents. |
+
+The pinned Mathlib index lemmas `Subgroup.index_comap_of_surjective` and `Subgroup.card_mul_index` supply the equal-index proof of `card_comap`:255–259. The book proves the required finite-order identity by counting the same fibers. Other matrix and finite sum infrastructure is used through the displayed A2 proofs. [Pinned index file, lines 66–71](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/Index.lean#L66-L71) · [Lines 289–293](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/Index.lean#L289-L293)
+
+Serre, *Linear Representations of Finite Groups*, Springer GTM 42, English translation by Leonard L. Scott (1977), §3.3 Theorem 12, printed pp. 30–31, proves the coset and normalized character formulas. Section 7.2, printed pp. 55–56, gives the extension to class functions. These pages were checked against the online scan. [Serre](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
+
+**Attribution and review.** Levent Alpöge with Claude supplies both A2 implementations. Mathlib contributors supply their library infrastructure. Hongmin Li with Codex supplies the English flag proof, the direct comparison of the two production paths, the hand calculations and the normalization and class-invariance controls [Expository]. The new source reading is author-level local R3 [Lean, read]. The existing `GlobalTheory.HCComm.main` (F/`FlipSimilar.lean:175`) and the genuine-character input `GlobalTheory.T.harishChandra_induction_character_restriction_decomp` (I/`HarishChandraInductionCharacterRestrictionDecompStatement.lean:8–9`) are used at their interfaces. The earlier label and Mackey mathematics retains its recorded scope. Same-source preliminary review, distinct-source final review, Lean kernel replay and `Main.lean` reachability for the new section remain [Open].
+
+[§13.4.27](../chapters/13-greens-theorem-and-the-literature-layer.md#13427-harishchandra-associativity-counts-the-same-flags)
