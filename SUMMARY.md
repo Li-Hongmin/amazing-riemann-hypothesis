@@ -99,6 +99,7 @@
   - [Upper hemicontinuity of the spectrum and common compact spectral sets](chapters/09-spectrum-upper-hemicontinuity.md)
   - [9.4.49 Detecting the original map at maximal ideals](chapters/09-maximal-localization-detection.md)
   - [9.4.50 Detecting the original maps on a principal-open cover](chapters/09-principal-cover-exactness-detection.md)
+  - [Banach open mapping and the closed graph of a Schur coefficient map](chapters/09-banach-open-mapping-and-closed-graph.md)
 <!-- Chapter 9 includes §9.4.43 (#9443-how-two-residue-characteristics-force-a-root-of-unity-to-be-one) on the two-prime scalar identity. -->
 <!-- Chapter 9 includes §9.4.44 (#9444-lifting-a-unitriangular-flag-change-in-the-same-hermitian-lattice) on the integral flag lift. -->
 <!-- Chapter 9 includes §9.4.45 (#9445-saturation-and-integral-projection-over-a-dedekind-domain) on the saturated lattice quotient and integral projection. -->

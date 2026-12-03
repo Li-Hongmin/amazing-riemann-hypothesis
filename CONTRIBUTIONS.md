@@ -4069,3 +4069,11 @@ Mathlib contributors provide the fixed localization and polynomial lift declarat
 
 - **Levent Alpöge with Claude** supplied the A2 directional pairing, coefficient and capacity producers. **Johan Commelin** authored the pinned univariate Mathlib Hasse file, and **Gareth Ma** authored its Lucas file. **Zeev Dvir, Swastik Kopparty, Shubhangi Saraf and Madhu Sudan** give the published precedent cited for coordinate translation and iteration. LUMI contributors document the earlier Gauss route. [Sources and attribution](sources/SOURCES.md#ch08-hasse-iteration-sources)
 - **Hongmin Li with AI assistance** wrote the [textbook supplement](chapters/08-hasse-iteration-p-typical-generators-and-kernels.md), including the digit-factor proof, the one- and several-coordinate common kernels, and the two hand calculations. The new exposition has author-level review.
+
+
+### Chapter 9 Banach open mapping and closed graph
+
+- **Levent Alpöge with Claude** supplied the original coefficient graph identification, the `Tlin_cont` call, and the adjoint use of the resulting continuous coefficient map.
+- **Stefan Banach** is credited for the classical open mapping and closed graph theorems in Haïm Brezis's Springer textbook, which provides the published comparison for the geometric correction and graph-norm proof. [Brezis, §2.3](https://www.math.toronto.edu/almut/Brezis.pdf#page=50)
+- **Mathlib contributors** supplied the formal results at the pin. The core files credit Sébastien Gouëzel for the Banach theorem and closed-cover lemmas, Sébastien Gouëzel and Yury Kudryashov for complete-metric Baire, and Etienne Marion for complete pseudometrizability. Community reports elsewhere in this book retain their recorded scope. [Source credits](sources/SOURCES.md#chapter-9-banach-open-mapping-and-closed-graph)
+- **Hongmin Li with Codex** wrote the companion, its estimates and examples, and traced the fixed producer to the original application. The source correspondence is author-level local R3. [Chapter 9 companion](chapters/09-banach-open-mapping-and-closed-graph.md)

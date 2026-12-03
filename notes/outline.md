@@ -1219,3 +1219,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 [Closed subspaces, quotient norms, and dual distance](../chapters/12-closed-subspace-quotient-and-dual-distance.md) follows the Schwarz and Hahn–Banach companions. It proves the norm topology on the quotient, completeness by summable lifts, the annihilator isometry and exact pointwise distance attainment. Its examples include the maximum norm, null sequences in bounded sequences, and an unattained nearest-point infimum for a closed hyperplane. Chapter 2 supplies the earlier Hilbert projection comparison.
 
 **Chapter 4, inverse trigonometric derivatives.** The companion supplies the exact interior derivatives and exterior constant derivatives, the four endpoint asymptotics and optimal Hölder order, and the real phase differential on the established slit plane. The same inverse continuity, principal logarithm and strict power proofs supply the original calls. [Textbook](../chapters/04-inverse-trigonometric-derivatives-and-endpoints.md) · [Source register](../sources/SOURCES.md#ch04-inverse-trigonometric-sources)
+
+
+### Chapter 9 Banach open mapping and closed graph
+
+[Banach open mapping and the closed graph of a Schur coefficient map](../chapters/09-banach-open-mapping-and-closed-graph.md) supplies the functional analysis used by the Schur coefficient argument in §9.4.8 and cited in §9.4.36. Follow the complete-metric closed cover to half-error lifts, sum the geometric corrections, then invert the first coordinate projection on the complete graph. Two finite-dimensional calculations and sequence-space counterexamples test the constants and hypotheses. The original coefficient identification and the Chapter 2 completeness theorem enter at their existing interfaces.

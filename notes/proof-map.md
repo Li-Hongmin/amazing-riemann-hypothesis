@@ -2032,3 +2032,8 @@ Local R3 [Lean, read] for `upperHemicontinuous_spectrum`, its sequential criteri
 ### P8 Hasse iteration and common kernels (§8.4.10.3)
 
 [The supplement](../chapters/08-hasse-iteration-p-typical-generators-and-kernels.md) reads pinned Mathlib `factorial_smul_hasseDeriv` and `hasseDeriv_comp` at author-level local R3 [Lean, read]. The prime-power decomposition and coordinate kernel are [Expository] consequences of the classical iteration law and Lucas congruence. The A2 route still runs through `e_one_identity_of` and `e_one_integral_of` to `TermBound_of`, and separately through the two minor-capacity wrappers. [Sources and scope](../sources/SOURCES.md#ch08-hasse-iteration-sources)
+
+
+### Chapter 9 Banach open mapping and closed graph
+
+**P10, Schur coefficient continuity.** [Lean, read] Local author-level R3 for the Mathlib chain from the complete-metric Baire instance and the countable closed cover through `exists_approx_preimage_norm_le`, `exists_preimage_norm_le`, `ContinuousLinearMap.isOpenMap`, `LinearEquiv.continuous_symm` and the graph and sequential-graph declarations. In the A2 source `BridgeCSchur.lean:187–229,287–292` supplies the complex Hilbert domain, the existing coefficient identification, the complete `Lp ℂ 2 μ` target, and the same `Tlin` in `Tcl` and `Aop`. The general closed graph theorem enters directly at line 208, with open mapping and Baire upstream in Mathlib. Local source reading and this explanatory proof have separate records from kernel replay, compiled Main reachability, independent mathematical assessment and peer review [Open]. [Chapter 9 companion](../chapters/09-banach-open-mapping-and-closed-graph.md) · [Source ledger](../sources/SOURCES.md#chapter-9-banach-open-mapping-and-closed-graph)
