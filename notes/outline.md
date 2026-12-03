@@ -1224,3 +1224,5 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 ### Chapter 9 Banach open mapping and closed graph
 
 [Banach open mapping and the closed graph of a Schur coefficient map](../chapters/09-banach-open-mapping-and-closed-graph.md) supplies the functional analysis used by the Schur coefficient argument in §9.4.8 and cited in §9.4.36. Follow the complete-metric closed cover to half-error lifts, sum the geometric corrections, then invert the first coordinate projection on the complete graph. Two finite-dimensional calculations and sequence-space counterexamples test the constants and hypotheses. The original coefficient identification and the Chapter 2 completeness theorem enter at their existing interfaces.
+
+**Chapter 15, §15.4.3.22.** Average the already continuous translation orbit on a second-countable abelian Haar group. The finite-measure Bochner exchange identifies the class and the integral. Truncation and a common mollification scale recover the simultaneous $L^1$ and $L^2$ approximation used by the forward and inverse integral comparisons in §14.4.2.6. [Section](../chapters/15-haar-approximate-identities.md)

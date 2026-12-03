@@ -2516,13 +2516,14 @@ two such sequences proves independence of approximation. This defines the
 unique continuous extension. The inverse extends by the same argument.
 Both compositions equal the identity on dense subspaces, hence everywhere.
 
-For the integral identification, approximate the logarithmic function in
-both $L^1$ and $L^2$ by smooth compactly supported functions. One can first
-truncate in a finite interval and then convolve with a smooth compactly
-supported approximate identity, using translation continuity in both norms.
-The integral transforms converge uniformly by the $L^1$ bound. The $L^2$
-transforms converge in norm, hence along a subsequence almost everywhere.
-The two limits agree. The same argument applies to the inverse for
+For the integral identification, take the single smooth compactly supported
+sequence constructed in §15.4.3.22 for the logarithmic input. One cutoff
+and one mollification scale at each step give convergence in both $L^1$
+and $L^2$. The integral transforms converge uniformly by the $L^1$ bound.
+The $L^2$ transforms converge in norm, hence along a subsequence almost
+everywhere. The two limits agree. [Construction and proof](15-haar-approximate-identities.md#same-sequence-mellin)
+
+The same argument applies to the inverse for
 $L^1\cap L^2$ data. In particular each truncated transform is in that
 intersection by Cauchy–Schwarz on a finite interval. The inverse integral
 therefore represents the inverse at each truncation, and the tails tend
