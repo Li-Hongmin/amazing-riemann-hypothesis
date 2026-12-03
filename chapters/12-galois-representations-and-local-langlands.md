@@ -343,6 +343,8 @@ and then map out the 66,167-module internal Shimura-variety / congruence / theta
 
 Compact-open fixed spaces and the duality used by NuPair are developed in [§12.4.5](#1245-compact-open-fixed-spaces-and-the-smooth-contragredient).
 
+The functional-analysis companion [Closed subspaces, quotient norms, and dual distance](12-closed-subspace-quotient-and-dual-distance.md) proves the quotient norm, completeness, the annihilator isometry and the attained distance formula. It follows the [pointwise norming theorem](12-real-complex-hahn-banach.md#one-functional-for-a-specified-vector).
+
 ### 12.4.1 Multisegment assembly of partial local Langlands (`src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean`)
 
 This section reads the production body of `UpperTheory.Zero.LLC.recTExists` line by line. It has three inputs: a local Artin map, a parameter for each supercuspidal representation, and an extension rule along Langlands multisegments. We state the exact quantifiers of each input, follow the wiring in the top file, compute $\mathrm{GL}_1$ and $\mathrm{GL}_2$ cases by hand, and delete each input in turn to see which clause of `LawsT` fails. Nothing here is new mathematics. The section explains an existing archive proof.

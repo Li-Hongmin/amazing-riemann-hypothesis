@@ -1206,3 +1206,7 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 **Chapter 13, §13.4.36.** Clear the finitely many coefficients of the same field polynomial with one nonzero multiplier. Lift on its support and return the pair to the primitive lcm and coefficient-prime constructions. [Textbook](../chapters/13-finite-common-denominator-polynomial-lift.md#ch13-common-denominator) · [Declarations](../sources/SOURCES.md#ch13-common-denominator-sources)
 
 **Chapter 11, [§11.4.3.29](../chapters/11-cofinality-infinite-pigeonhole.md#cofinality-infinite-pigeonhole).** Prove that a map on an infinite cardinal has a full-size fiber when the color set is smaller than its cofinality. Use strict supremum and product bounds, then pass to an infinite threshold and recover the original finite-support calls. The examples compute finite and countable colorings and the singular-cardinal boundary. §11.4.3.28 supplies the arbitrary-basis and fraction-rank comparisons.
+
+### Chapter 12 quotient norms and dual distance
+
+[Closed subspaces, quotient norms, and dual distance](../chapters/12-closed-subspace-quotient-and-dual-distance.md) follows the Schwarz and Hahn–Banach companions. It proves the norm topology on the quotient, completeness by summable lifts, the annihilator isometry and exact pointwise distance attainment. Its examples include the maximum norm, null sequences in bounded sequences, and an unattained nearest-point infimum for a closed hyperplane. Chapter 2 supplies the earlier Hilbert projection comparison.

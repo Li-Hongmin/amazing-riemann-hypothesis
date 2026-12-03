@@ -150,6 +150,7 @@
   - [From complex differentiability to a power series on a polydisc (§12.4.4)](chapters/12-polydisc-cauchy-analyticity.md)
   - [Higher-order Schwarz estimates for Banach-valued maps (§12.4.4)](chapters/12-higher-order-banach-schwarz-estimates.md)
   - [Real and complex Hahn–Banach extension (§12.4.4)](chapters/12-real-complex-hahn-banach.md)
+  - [Closed subspaces, quotient norms, and dual distance](chapters/12-closed-subspace-quotient-and-dual-distance.md)
   - [Localizing first cotangent homology (§12.4.4)](chapters/12-h1-cotangent-localization.md)
 <!-- Chapter 12, §12.4.4 includes Why monic fraction-field factors descend to the coefficient ring (#why-monic-fraction-field-factors-descend-to-the-coefficient-ring). -->
 <!-- Chapter 12, §12.4.4 includes How a finite set of coefficients makes integrality transitive (#how-a-finite-set-of-coefficients-makes-integrality-transitive). -->

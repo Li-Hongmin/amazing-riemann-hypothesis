@@ -615,6 +615,12 @@ Claude Code supplies the archive machine-check record [Community].
 
 ## Our contributions
 
+### Chapter 12 quotient norms and dual distance
+
+**Classical and community work.** Richard B. Melrose records the quotient norm and completeness theorem, and Haïm Brezis records the real annihilator closure theorem. Mathlib contributors Patrick Massot, Riccardo Brasca, Johannes Hölzl, Anatole Dedecker, Sharvil Kesarwani, Moritz Doll and Kalle Kytölä are credited for the quotient, completeness, continuous descent and polar bodies. Levent Alpöge with Claude authored the A2 quotient-dual isometry and the line-quotient determinant argument. [Source register](sources/SOURCES.md#ch12-quotient-dual-distance-sources)
+
+**Our exposition.** Hongmin Li with AI assistance supplies the summable representative construction, a self-contained reading of the existing isometry, the attained distance formula, the exact examples and the link to Chapter 2's projection theorem. [Textbook](chapters/12-closed-subspace-quotient-and-dual-distance.md)
+
 ### Chapter 12 Hahn–Banach extension
 
 **Classical and community work.** Haïm Brezis and Richard B. Melrose supply the written classical references. The pinned Mathlib files credit Yury Kudryashov, Heather Macbeth, Yongxi Lin, Frédéric Dupuis and Ruben Van de Velde for the extension and recovery declarations. Levent Alpöge with Claude supply the A2 Schwarz and orbit consumers. [Source register](sources/SOURCES.md#ch12-hahn-banach-sources)
