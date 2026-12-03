@@ -1993,7 +1993,7 @@ $$
  \mathbb C\otimes_B(B\otimes_A\Omega_{A/\mathbb C})
  \xrightarrow{\ E_2\ } V_e .
 $$
-Here $E_1$ is induced by $B\otimes_A\Omega_{A/\mathbb C}\simeq\Omega_{B/\mathbb C}$, since localization is formally étale, and $E_2$ cancels the intermediate base change. On $1\otimes d(\ell(a))$ the first arrow gives $1\otimes(1\otimes da)$ and the second gives $1\otimes da$. The compatibility $e_t\ell=e$ fixes the scalar action throughout. Denote the resulting basis of $V_e$ by $b_j$.
+Here $E_1$ is induced by $B\otimes_A\Omega_{A/\mathbb C}\simeq\Omega_{B/\mathbb C}$, since localization is formally étale, and $E_2$ cancels the intermediate base change. The [localization–tensor subsection](#localization-of-modules-is-tensor-base-change) develops the general comparison. On $1\otimes d(\ell(a))$ the first arrow gives $1\otimes(1\otimes da)$ and the second gives $1\otimes da$. The compatibility $e_t\ell=e$ fixes the scalar action throughout. Denote the resulting basis of $V_e$ by $b_j$.
 
 Now use $\Theta_e$ for the **original** $A,e$. For each $j$ take $g_j$ representing $\Theta_e^{-1}(b_j)$ in $\mathfrak m$. These are the same lifts in both assertions. For $a\in\mathfrak m$, write $\Theta_e([a])=\sum_j c_jb_j$ by the basis expansion. The difference $a-\sum_j c_jg_j$ belongs to $\mathfrak m$ and maps to zero, so it belongs to $\mathfrak m^2$. Conversely, if a combination lies in $\mathfrak m^2$, its image is $\sum_j c_jb_j=0$ and every $c_j=0$. This is the generation and independence argument in <code>CotDim.exists_basis_mod_sq</code>, where the coefficient function is <code>b.repr</code>. $\square$
 
