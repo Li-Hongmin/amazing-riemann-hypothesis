@@ -16002,3 +16002,76 @@ Peter J. Cameron, *Notes on counting*, author-hosted PDF with creation metadata 
 J. S. Milne, *Fields and Galois Theory*, v5.10, September 2022, printed pp. 95–98, Propositions 7.6–7.7 and 7.12 and Theorem 7.13, gives the Krull topology, recovery of the closure and the open-subgroup degree formula used at the earlier interface. PDF SHA-256 `5c43ea0bf4ec190b819727fe720414a80e09f9e762533d08bad5b8a0b6de7273`. Both editions were retrieved online on 2026-12-03. [Author's edition](https://www.jmilne.org/math/CourseNotes/FT.pdf)
 
 **Reading and proof scope.** [Lean, read] applies to the pinned quotient, action, separation and closure-consumer bodies recorded above. [Expository] The rectangle proof, the explicit mutual comparison and the continuous factorization into Hausdorff spaces are the textbook argument. Previously proved inputs include the compact-open subgroup supply and compact finite coset space (Chapter 7), the open-kernel application (Chapter 3), the general uniform separation-quotient interface (Chapter 4), and fixed-field recovery and the completion results (Chapter 6). The A2 calls above record the closedness path and the original fixed-field and metric interfaces. The general Hausdorff instance is a located Mathlib supply. Proper-map foundations, the group-filter topology construction below the recorded Krull interface, and the field-side correspondence keep their inherited scopes. Independent review of this section, fixed Lean kernel replay and compiled `Main` reachability are [Open].
+
+### Chapter 13 unique polynomial labels
+
+A2 is the read-only external archive `RH-lean-archive/lean.tar.gz`, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Mathlib is pinned by `lean/lake-manifest.json:10` at `0df444a360eaa60ab8c11dca51a86af692955474`. All paths below are under `lean/src/Development/AbelianVarietyTheory/`. `I` denotes `Proofs/InertiaEigenvalues/`, `F` denotes `Proofs/FlagMeasures/`, `G` denotes `Proofs/GlobalInterpolation/`, `W` denotes `Proofs/IwasawaDecomposition/`, and `T` denotes `Proofs/TwistedOperators/`. In the first table, every bare line range is in `I/HarishChandraSeriesLabelExistsUniqueGLn.lean`.
+
+**Local production**
+
+| Declaration | Fixed source | Actual use |
+| --- | --- | --- |
+| `Gn`, `IsChar`, `IsIrr`, `ip` | `Definitions/NonGaloisDescent/LabelDatum.lean:11–23` | Characterhood, irreducibility and the pairing in every part of `label_main`. |
+| `hcT`, `hc`, `res`, `Pc`, `degL`, `hcL`, `hcL_nil`, `hcL_cons`, `IsCusp` | `Definitions/NonGaloisDescent/LabelDatum.lean:40–65` | Definitions for two-block formation and strong induction in `exists_cusp_list`. |
+| `LabelDatum`, `thetaOf`, `IsPrimeLab`, `IsCuspOf`, `HasLabel`, `eSerC`, `Green` | `Definitions/NonGaloisDescent/LabelDatum.lean:81–112` | `lab_eq`, `label_exists`, `exists_section`, the theorem and `eSer_eq`. |
+| `lab` | 75–76 | `lab_eq` unfolds positive branch at 81–83. `label_exists` uses it at 155–162. |
+| `lab_eq` | 78–83 | `map_fst_eq` at 88 and injectivity on the factor list at 231–233. |
+| `map_fst_eq` | 85–88 | `label_unique` at 139 to identify both projected factor lists. |
+| `cusp_snd` | 90–94 | `char_snd` at 99, permutation vanishing at 138, self-pairing at 234–236. |
+| `char_snd` | 96–99 | `label_unique` at 133–134 and `squarefree_series` at 235, 261. |
+| `prod_props` | 101–114 | `squarefree_series` at 215–221 and the second clause of `label_main` at 276–278. |
+| `factors_prod` | 116–127 | `squarefree_series` at 254–256, preserving the full polynomial multiset. |
+| `label_unique` | 129–140 | `label_main` at 275. The common-constituent result at 135 leads to permutation by Mackey at 138. |
+| `label_exists` | 142–166 | `label_main` at 274. The signature takes `hg`, while the body uses Green exhaustion and labelled realization, together with the support supplier. |
+| `exists_section` | 168–176 | `squarefree_series` at 185. Green's first clause supplies both the character formula and dimension, and the section has zero default in rank zero. |
+| `squarefree_series` | 178–269 | `label_main` at 273. Lines 187–221 construct the same paired list, 222–237 prove irreducibility, and 239–269 prove both inclusions. |
+| `label_main` | 271–278 | The root Statement below passes the three clauses. |
+| `GlobalTheory.T.harishChandraSeriesLabel_exists_unique_GLn` | `I/HarishChandraSeriesLabelExistsUniqueGLnStatement.lean:8–9` | Actual external consumers listed below. |
+
+**Direct suppliers**
+
+| Declaration | Fixed source | Actual use and status |
+| --- | --- | --- |
+| `LabelUnique.pow_mod_eq`, `chr`, `ne_zero_of_pow`, `exists_eq_of_sum_eq` | `I/CuspidalCharacterLabelUniqueGLn.lean:14–109` | Local R3. The Fourier comparison at :249 supplies the common root of the lifted orbits. |
+| `aeval_eq_zero_of_mem`, `minpoly_eq_of_mem`, `ne_zero_of_mem`, `exists_mem`, `pow_sub_one_eq_one`, `aeval_pow_eq_zero`, `thetaOf_gen_pow` | Same file :117–172 | Local R3. At :183–186 choose roots, :246 evaluates the generator powers, and :252–257 recovers the minimal polynomial. |
+| `LabelUnique.label_eq`, `isCuspOf_label_unique` | Same file :174–257,263–273 and `I/CuspidalCharacterLabelUniqueGLnStatement.lean:8–9` | Local R3. Polynomial uniqueness at core :83 and Green-dependent character uniqueness at core :248. This is the actual prime-bound producer. The all-primes Newton route in §13.4.12 is a separate declaration. |
+| `norm_unitsChar_apply`, `sum_unitsChar_mul_inv`, `card_le_card_mul_card_support` | `F/CardLeCardMulCardSupport.lean:8–79` | Local R3. Called by the Fourier comparison at :74. |
+| `sum_bound`, `five_mul_le`, `num_bound`, `natDegree_dvd_iff`, `card_proper_subfield_elements_lt` | `F/CardProperSubfieldElementsLt.lean:8–102` | Local R3. The strict bound is spent at cuspidal uniqueness :199 and the Frobenius degree equivalence at :148. |
+| `exists_irreducible_charpoly_mem_rootsBar` | `F/ExistsIrreducibleCharpolyMemRootsBar.lean:8–30` | Local R3. Multiplication matrix used at cuspidal uniqueness :235–238. |
+| `SuppCusp.ip_add_left`, `ip_add_right`, `irr_char`, `char_class`, `ip_irr_char_nat` | `I/ExistsCuspidalListHarishChandraPairingNeZero.lean:21–43` | Local R3. Multiplicity positivity feeds :78–85 and characterhood feeds :130,155,162–165. |
+| `ip_prod_single`, `ip_prod_list`, `sum_nat_ne_zero` | Same file :50–87 | Local R3. Strong induction uses the product pairing and positive summand at :179–181. |
+| `degL_append`, `class_hcL`, `char_hcL`, `hcL_append` | Same file :94–122 | Local R3. Concatenation, total rank and genuine tail characters at :169–178. |
+| `exists_cusp_list` | Same file :126–181 and `I/ExistsCuspidalListHarishChandraPairingNeZeroStatement.lean:8–9` | Local R3. Rank zero, cuspidal singleton, and proper-cut induction feed core :144. Separate consumer `I/SeriesOfIsSubquotient.lean:25`. |
+| `GLqPerm.isChar_one`, `isClass_of_isChar`, `isChar_hcL` | `I/HarishChandraProductListIsCharacterAndPermInvari.lean:11–30` | Local R3. Head-tail induction calls genuine two-block induction. Class invariance feeds swap at :53–56. |
+| `degL_perm`, `hc_congr_mid`, `hc_congr_left`, `hcL_perm`, `gl_list_product_perm_char` | Same file :32–77 and `I/HarishChandraProductListIsCharacterAndPermInvariStatement.lean:8–9` | Local R3. Core :133–134,235 uses genuine induction, and :260–262 uses the permutation output. |
+| `hc_isChar_and_res_decomp` | `I/HarishChandraInductionCharacterRestrictionDecomp.lean:33–134` and its Statement :8–9 | Direct body read. Inflation and induction :91–107 at list characterization :29. Fiber-mean restriction :108–134 at support :155. Named deeper `GLm.ParBasic.par_basic`, `GLm.IndChar.isChar_induced`, `GLm.isChar_fibre_mean`, `T.exists_irr_pairs_char_prod_eq_sum`. |
+| `hc_one_left`, `hc_one_right`, `HcRing.main` | `I/HarishChandraInductionExteriorProductAssocComm.lean:43–66` and its Statement :8–9 | Direct body read. Unit at support :111,146, associativity at :121 and list swaps at :64–66. Named upstream `GLm.HcAssoc.hc_assoc` and `HCComm.main`. |
+| `hcT_adjoint` / `harishChandra_frobenius_reciprocity` | `I/HarishChandraFrobeniusReciprocity.lean:50–129` and its Statement :8–9 | Standard parabolic reciprocity, support :178. Pairing expanded by subgroup change of variables and by block fiber summation. |
+| `ip_ne_zero_of_common` | `I/HarishChandraSeriesLabelExistsUniqueGLn.lean:16–71` | Inherited local R3 from generic-count §13.4.8, used at :135. No second proof here. |
+| `ip_hcL_cusp` and Mackey wrapper | `I/CharacterPairingHarishChandraCuspidalMackey.lean:178–263` and its Statement :8–9 | Inherited local R3 §13.4.17. Vanishing at core :138, distinct-entry norm at :236. |
+| `char_norm_one`, `charDec` | `I/CharacterDecompositionAndClassFunctionExpansion.lean:197–256` and its Statement :8–9 | Genuine norm-one criterion at core :237. The character-decomposition input also feeds `SuppCusp.ip_irr_char_nat` :35. |
+| `ip_simple`, `zorth` | `I/CentralIdempotentOfIrrCharacterOrthogonalCentral.lean:15–52` and its Statement :8–9 | Irreducible orthogonality at core :264 and support :41,131. |
+| `normalize_normalized_factor`, `normalizedFactors_prod_eq`, `prod_normalizedFactors`, `squarefree_iff_nodup_normalizedFactors` | [NormalizedFactors.lean:47–78,179–187](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/UniqueFactorizationDomain/NormalizedFactors.lean#L47), [Squarefree/Basic.lean:269–281](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Squarefree/Basic.lean#L269) | Core :125, :192, :217–219, and :225. The exposition uses monic normalization and unique factorization with multiplicity. |
+
+**Consumers**
+
+| Consumer | Fixed source and use |
+| --- | --- |
+| `Top.Lq.ext`, `ext_back`, `hasLabel_of` | `G/AdmissibleLabelWeightsOfGreenCuspidalParametrisa.lean:116–160,170–207`. Factorwise transport and inversion. `hasLabel_of` supplies the easy direction at :237 and the second concrete witness at :239. |
+| `Top.Lq.exists_labelO` | Same file :210–231. Reconstructs the blocks at :214, converts cuspidality at :220, uses constituent equivalence at :227 and the trace comparison at :228–230. Called at :238. |
+| `Top.Lq.eSer_eq` | Same file :233–249. At :239 uses clause 1 uniqueness, :240 uses inverse extension, :242–249 compares the two sums, and :267 uses this equality for weights. |
+| `eSerC_laws` | `I/HarishChandraSeriesCentralIdempotentLaws.lean:34–37` uses clauses 1 and 2. |
+| `wtC_eJ_le` | `I/HarishChandraSeriesWeightLeSquarefree.lean:88–101` uses clause 3 at :92. |
+| `exists_series` | `T/ExistsGenericSeriesSquarefreeLabels.lean:105–127` uses clauses 1 and 3 at :107, then uses the per-entry degrees at :124–127. |
+| `ser_vanish` | `I/IntertwinerUnipotentInvariant.lean:292–315` uses clause 1 uniqueness at :314. |
+
+The original consumer boundaries remain [Lean] for `W/ExistsBlocksOfCuspidalCharacterListStatement.lean:10–11`, `W/IsCuspidalCharacterIffIsCuspidalGLnFiniteFieldStatement.lean:10–11`, `W/TraceHarishChandraInducedEqProductCharactersStatement.lean:10–11`, and `W/IsConstituentHarishChandraRepIffPairingNeZeroStatement.lean:10–11`. The sum conversion at consumer :243 is `finsum_centralIdempotentOfIrrCharacter_eq_simple` (`W/FinsumCentralIdempotentOfIrrCharacterEqSimpleStatement.lean:10–11`). The Green realization, elliptic-determination, and module-exhaustion supplies remain at the scopes of §§13.4.12–16. The Whittaker and degree path (`ProdFactorsOfMonic.lean:21–187,243–351` and `WhittakerDimensionCuspidalGreenDegreeEqOne.lean:42–79`) is the separate §13.4.18; no branch of this label theorem invokes Whittaker.
+
+**References and reading level**
+
+- Green, *Trans. Amer. Math. Soc.* **80** (1955), 402–447, Theorem 2 and Lemma 2.5 pp. 410–411, Lemma 2.7 p. 413, Theorem 14 and first remark pp. 443–444. Crossref checked online. Page-level text checked against the preserved Green journal scan from generic-count when the AMS PDF endpoint returned HTTP 403. [Journal DOI](https://doi.org/10.1090/S0002-9947-1955-0072878-2)
+- Serre, *Linear Representations of Finite Groups*, GTM **42**, Springer (1977), §§2.3–2.4 pp. 15–17, and §§7.3–7.4 pp. 58–59. Checked in the university-hosted scan fetched for this task. [Scan](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
+- Mackey, *Induced Representations of Locally Compact Groups I*, *Annals of Mathematics* **55** (1952), 101–139, historical attribution already recorded by §13.4.17. DOI metadata checked online. [Journal DOI](https://doi.org/10.2307/1969423)
+- Author-level proof and source read for §13.4.26. The finite certificate checks the two examples only. The earlier generic-count and Mackey reviews are same-source initial reviews. The §13.4.18 ruling is an inherited independent review. The later independent U3 reconnection review supported the standalone reconnection and found chapter errata, recorded as corrected in the subsequent FRONTIER. No review of those predecessors confers a verdict on §13.4.26. [Open] Same-source initial review and independent review of this section, kernel replay, and active reachability from `Main.lean`.
+
+[§13.4.26](../chapters/13-greens-theorem-and-the-literature-layer.md#13426-unique-polynomial-labels-and-squarefree-harishchandra-series)
