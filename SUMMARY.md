@@ -19,6 +19,7 @@
 <!-- Chapter 2 includes §2.3.2.7.10 (#l2-increasing-observations) on the L2 limit of increasing observations. -->
 <!-- Chapter 2 includes §2.3.2.10 (#finite-measure-converse-and-subsequence-criterion) on finite measure and the subsequence criterion. -->
 <!-- Chapter 2 includes §2.3.2.11 (#right-derivative-measurability) on Borel measurability of right derivatives. -->
+  - [Lusin’s theorem on large compact sets](chapters/LUSIN_LARGE_COMPACT_CONTINUITY_TEXTBOOK_EN.md)
   - [Strong measurability of vector-valued right derivatives](chapters/02-vector-right-derivative-strong-measurability.md)
   - [Arzelà–Ascoli and compactness of indefinite integrals](chapters/ARZELA_ASCOLI_AND_INDEFINITE_INTEGRAL_COMPACTNESS_TEXTBOOK_EN.md)
   - [Weak limits, tail convex combinations, and Hilbert-space Cesàro averages](chapters/WEAK_LIMITS_TAIL_CONVEX_AVERAGES_AND_HILBERT_CESARO_TEXTBOOK_EN.md)

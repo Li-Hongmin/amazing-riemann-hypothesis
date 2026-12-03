@@ -4155,3 +4155,7 @@ Marcel Riesz supplied the classical convexity theorem and G. O. Thorin the compl
 - **Mathlib contributors.** The pinned files supply nonnegative product integration, Hölder's inequality, the section-integral and quotient interfaces, and continuous linear extension. File-header authors and source fingerprints accompany each declaration. [Fixed source ledger](sources/SOURCES.md#chapter-14-weighted-schur-test)
 - **Levent Alpöge with Claude.** The A2 authors supply the separate reflected kernel-vector, cut Bochner, Hilbert–Schmidt and trace-ideal developments. [A2 source ledger](sources/SOURCES.md#chapter-14-kernel-vectors-and-truncated-convolution)
 - **Hongmin Li with OpenAI Codex.** Prepared the general weighted integral-kernel textbook proof, representative and truncation details, sharp hand calculations and ideal-boundary examples. [Textbook](chapters/WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md)
+
+## Chapter 2 Lusin continuity on large compact sets
+
+Nikolai Lusin proved the classical interval result. D. H. Fremlin, Sheldon Axler, Richard F. Bass and Terence Tao give the cited expositions. David Loeffler and other Mathlib contributors supply the fixed Gamma and measure declarations, and Levent Alpöge with Claude supplied the A2 Hecke–Mellin and Tate consumers. Hongmin Li with Codex develops the complex dyadic-grid proof, explicit fibre compactification, two examples and the Chapter 2 reading links. [Textbook](chapters/LUSIN_LARGE_COMPACT_CONTINUITY_TEXTBOOK_EN.md) · [Sources](sources/SOURCES.md#ch02-lusin-large-compact-sources)

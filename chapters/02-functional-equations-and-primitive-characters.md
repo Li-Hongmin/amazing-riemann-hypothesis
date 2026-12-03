@@ -24,6 +24,7 @@ declaration-by-declaration Lean concordance.
 
 [§2.3.2.9](#convergence-in-measure-ae-subsequence) proves the almost-everywhere subsequence theorem used in the $L^p$ completeness converse and the tensor closure.
 [§2.3.2.10](#finite-measure-converse-and-subsequence-criterion) proves the finite-measure converse and the test using every subsequence.
+[Lusin’s theorem on large compact sets](LUSIN_LARGE_COMPACT_CONTINUITY_TEXTBOOK_EN.md) continues this measure reading sequence with continuity of a single measurable function on a compact set of almost full measure.
 [§2.3.2.11](#right-derivative-measurability) proves Borel measurability of the right derivative with the default zero and returns it to the original FTC call.
 [§2.3.2.12](02-vector-right-derivative-strong-measurability.md#vector-right-derivative-strong-measurability) produces a global strongly measurable right-derivative representative in arbitrary real Banach targets.
 
@@ -2396,6 +2397,8 @@ Conversely, if convergence in measure fails, at some positive threshold $\vareps
 - **General index filters. [Lean, read]** For a proper countably generated filter $\mathcal U$ on an index set $I$, if $F_i\to f$ in measure along $\mathcal U$, the pinned declarations at lines 324–335 first select a map $a:\mathbb N\to I$ tending to $\mathcal U$. They compose with a strict natural-number extraction to get a map still tending to $\mathcal U$ that gives a.e. convergence to $f$. The selected map into $I$ is specified by filter convergence. The equivalence at 339–356 uses natural indices and strict position maps. Separately, the Egorov supplier works for an $\mathrm{atTop}$ index type that is a nonempty countable join-semilattice, on a measurable set of finite measure. [Pinned filter and Egorov statements](../sources/SOURCES.md#ch02-finite-measure-converse-sources)
 
 <a id="right-derivative-measurability"></a>
+
+[Lusin’s theorem on large compact sets](LUSIN_LARGE_COMPACT_CONTINUITY_TEXTBOOK_EN.md) develops the neighboring approximation theorem and compares it with the Egorov step above.
 
 #### 2.3.2.11 Borel measurability of right derivatives
 
