@@ -236,6 +236,8 @@ Kinds: `proof` · `formalization` · `compilation/kernel check` · `review` · `
 
 ## Exposition and teaching material
 
+- **Chapter 4, principal argument.** Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo, Calle Sönne and Benjamin Davidson are credited in the Mathlib argument and inverse-trigonometry files. Levent Alpöge with Claude supplied the A2 consumer proofs. Jeremy Orloff and DLMF authors R. Roy and F. W. J. Olver supply the classical branch conventions. Hongmin Li with OpenAI Codex supplied the textbook derivation, worked examples, boundary proofs and declaration map. [Source register](sources/SOURCES.md#ch04-principal-argument-sources)
+
 - **Jeremy Orloff** teaches the principal argument and complex powers in his MIT notes. **R. Roy and F. W. J. Olver** give the classical principal-power and differentiation formulas in DLMF Chapter 4. [Literature register](sources/SOURCES.md#ch04-principal-complex-power-sources)
 
 - **Aapo Lipponen and the LUMI project** — [Community] Traced the local Bloch–Kato interfaces in the auxiliary-twist route of Frontier K §§1.3–1.8. [Pinned community report](https://raw.githubusercontent.com/aapolipponen/rh-lean-check-lumi/905943b8950179296a1ab29db5ebf03495e709f1/docs/reports/frontier-k-twist-and-frame.md)
