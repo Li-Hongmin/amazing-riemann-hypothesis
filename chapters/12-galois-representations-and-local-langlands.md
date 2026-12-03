@@ -2419,6 +2419,8 @@ The Stacks Project proves the comparison via powers of the diagonal ideal. Its *
 
 The reading is author-level [Lean, read] for the local comparison and its direct suppliers. The calculations and counterexamples are textbook proofs. A2 is the external archive with SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>, and Mathlib is at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. The reading window concerns the right-hand Jacobi–Zariski segment and the relative vanishing criterion. The general comparison <code>Algebra.tensorH1CotangentOfIsLocalization</code>, Lean kernel replay and compiled Main reachability are outside this window. Separate same-source and different-source reviews of this subsection remain [Open]. [Declaration register](../sources/SOURCES.md#ch12-formally-etale-differential-comparison-sources)
 
+The companion section follows the original conormal relation classes through localization and proves the comparison on first cotangent homology. [Localizing first cotangent homology](12-h1-cotangent-localization.md#localizing-first-cotangent-homology)
+
 #### Holomorphic local sections of étale families
 
 **Motivation.** The [Sard step](#the-sard-step-translation-parameters-that-keep-the-jets) needs a coordinate neighborhood of each complex point of a smooth scheme of fixed relative dimension. Its coordinates are values of regular functions, and every other regular function must become holomorphic in these coordinates. An algebraic presentation supplies equations in auxiliary variables. The analytic task is to solve those equations on a neighborhood of a specified solution, with the coefficients and coordinates allowed to vary.
