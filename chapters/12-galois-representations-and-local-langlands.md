@@ -61,6 +61,8 @@ organized.
 
 For the commutative-algebra supply within §12.4.4, see [exactness of module localization](#why-localization-preserves-short-exact-sequences) and [localization as tensor base change](#localization-of-modules-is-tensor-base-change).
 
+For the first-order bridge used by finite jets and Sard, see [the cotangent basis at a smooth complex point](#a-cotangent-basis-at-a-smooth-complex-point).
+
 ## 12.1 Motivation
 
 ### 12.1.1 Where Part II actually used Galois representations and local Langlands
@@ -1680,7 +1682,7 @@ The multiplication by $w$ is the archive's bridge between the point $y$ and the 
 
 **Lemma 4 (the jet map at a point of $S$ is onto the cotangent space) [Lean, read].** Let $a$ be a form of degree $k$ with $D(a)$ affine, let $y\in S\cap D(a)$, and suppose that every $u\in\mathfrak m_y\subset\Gamma(X,D(a))$ is congruent modulo $\mathfrak m_y^2$ to $g/a$ for some $g\in V_S(k)$. Then the range of $J_y:V_S(k)\to\Gamma(X,D(a))/\mathfrak m_y^2$ is exactly the image of $\mathfrak m_y$, a space of dimension $d$.
 
-*Proof.* This is <code>jet_range</code>. The range is contained in the image of $\mathfrak m_y$ since forms in $V_S(k)$ vanish at $y$, and the hypothesis says it contains that image. Smoothness supplies a cotangent basis (<code>CotDim.exists_cotangent_basis</code>, used at its statement): sections $b_1,\ldots,b_d\in\mathfrak m_y$ such that every element of $\mathfrak m_y$ is congruent to a combination of them modulo $\mathfrak m_y^2$, and a combination lies in $\mathfrak m_y^2$ only when its coefficients vanish. So the range is the span of the classes of the $b_j$, which are linearly independent (<code>finrank_span_eq_card</code>). $\square$
+*Proof.* This is <code>jet_range</code>. The range is contained in the image of $\mathfrak m_y$ since forms in $V_S(k)$ vanish at $y$, and the hypothesis says it contains that image. Smoothness supplies a cotangent basis (<code>CotDim.exists_cotangent_basis</code>, proved in the [cotangent-basis subsection](#a-cotangent-basis-at-a-smooth-complex-point)): sections $b_1,\ldots,b_d\in\mathfrak m_y$ such that every element of $\mathfrak m_y$ is congruent to a combination of them modulo $\mathfrak m_y^2$, and a combination lies in $\mathfrak m_y^2$ only when its coefficients vanish. So the range is the span of the classes of the $b_j$, which are linearly independent (<code>finrank_span_eq_card</code>). $\square$
 
 Classically, $\dim\mathfrak m_y/\mathfrak m_y^2=d$ at a smooth point is Lemma 10.140.1 together with Lemma 10.140.3 of the Stacks Project ([00TR](https://stacks.math.columbia.edu/tag/00TR), [00TT](https://stacks.math.columbia.edu/tag/00TT)).
 
@@ -1737,7 +1739,7 @@ The last item is why the quantifier order in clause 4 matters. The consumer choo
 
 - The theorem does not say that $g_1,\ldots,g_d$ have no common zero outside $S$; that is false for $d$ forms on a $d$-fold. It says that the $d+1$ forms $h,g_1,\ldots,g_d$ have none, and it says nothing about transversality at points outside $S$. Transversality there comes from the Sard translation of the previous subsection.
 - The construction is explicit up to the choices "outside finitely many proper subspaces". Nothing is said about general members of a linear system; the forms are special along $S$.
-- The following are used at their statements and not read here: the cotangent basis <code>CotDim.exists_cotangent_basis</code>, the coheight bound <code>AffineCover.coheight_le_of_smooth</code>, the algebra lemma <code>exists_linear_mod_sq</code>, and the linearity of ratios <code>fRatio_linear</code>. The finite projection keeps the level recorded in the previous subsection; the Sard step is read in the [Sard step](#the-sard-step-translation-parameters-that-keep-the-jets).
+- The following are used at their statements and not read here: the coheight bound <code>AffineCover.coheight_le_of_smooth</code>, the algebra lemma <code>exists_linear_mod_sq</code>, and the linearity of ratios <code>fRatio_linear</code>. The finite projection keeps the level recorded in the previous subsection; the Sard step is read in the [Sard step](#the-sard-step-translation-parameters-that-keep-the-jets).
 
 **Reading the formal proof.** Paths are relative to the root of archive A2 (Lean 4.33.1, joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>, Mathlib pinned at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>).
 
@@ -1753,7 +1755,7 @@ The last item is why the quantifier order in clause 4 matters. The consumer choo
 | <code>Generic.lin</code>, <code>lin_mem</code>, <code>exists_X_notMem</code>, <code>exists_finite_gen</code>, <code>coheight_step</code>, <code>ev₀</code>, <code>fr</code>, <code>vv</code>, <code>Lm</code>, <code>ev₀_algebraMap</code>, <code>mkQ_eq_mkQ</code>, <code>Lm_apply'</code>, <code>Lm_apply</code> | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/ExistsGenericForms.lean:21–121</code> | Component generic points, the coheight step, and the cotangent bookkeeping. R3 [Lean, read]; <code>fRatio_linear</code> at statement level. |
 | <code>fOpen</code>, <code>fRatio</code>, <code>fRatio_self</code>, <code>mem_fOpen</code> | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/FRatioSelf.lean:16–29</code> | Definitions. Read. |
 | <code>CxPts</code>, <code>ptsIn</code>, <code>ev</code>, <code>mem_ptsIn</code>, <code>evHom</code>, <code>ev_eq</code>, <code>mem_ptsIn_basicOpen</code> | <code>src/Development/AbelianVarietyTheory/Definitions/Divisors/DetJacMatCoordsEqTransitionJacobianDet.lean:22,41–43,57,71–73,100–102</code> | Complex points and evaluation. Definitions read. |
-| <code>CotDim.exists_cotangent_basis</code> | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/ExistsCotangentBasis.lean:108–112</code> | Cotangent basis at a complex point of an affine open. Statement level [Lean]. |
+| <code>CotDim.exists_cotangent_basis</code> | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/ExistsCotangentBasis.lean:108–139</code> | The [cotangent-basis subsection](#a-cotangent-basis-at-a-smooth-complex-point) reads the production body [Lean, read]. |
 | <code>AffineCover.coheight_le_of_smooth</code> | <code>src/Development/AbelianVarietyTheory/Proofs/AbelianSchemeLawProofs/RingKrullDimLeOfQuasiFinite.lean:157–158</code> | Coheight at most $d$. Statement level [Lean]. |
 | <code>EtProj.exists_form_genericPoint_cxPts</code> | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/ExistsProjFormNonvanishingGenericPointComplexPoi.lean:32–34</code> | Form avoiding the generic point and $S$. R3 [Lean, read] in the [denominator and open-cover proof](#choosing-the-denominator-and-detecting-the-open-cover). |
 | <code>EtProj.span_ratio_of_span_ratio</code> | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/RatioSpanCotangentChangeDenominator.lean:47–138</code> | Change of denominator in the spanning clause. See the [change of denominator](#changing-the-denominator-in-cotangent-generation), scoped R3 [Lean, read]. |
@@ -1863,7 +1865,7 @@ a-\sum_j\lambda_j\varphi'_j=\Bigl(a-\sum_k\beta_k\theta_k\Bigr)-\sum_j\lambda_j\
 $$
 so $a\in(\varphi'_1,\ldots,\varphi'_d)+\mathfrak m^2$.
 
-(b) is <code>ker_le_span_jac</code>. Take $A=\Gamma(X,U)$, $\chi=\mathrm{ev}_z$, and let $\delta_b(f)$ be the $b$-th partial derivative of $f\circ e^{-1}$ at $e(z)$. It is additive (<code>fderiv_add</code>). It satisfies the Leibniz rule at $z$ (<code>fderiv_mul</code>, together with $e^{-1}(e(z))=z$). It kills constants, because a constant section is locally constant near $e(z)$ on the open set that $e^{-1}$ sends into $U(\mathbb C)$ (<code>isOpen_over</code>, <code>mem_over</code>, <code>ev_algX</code>). The matrix $\bigl(\delta_b(\varphi_a)\bigr)$ is $J_\varphi(z)$ by definition. Smoothness supplies $\theta_1,\ldots,\theta_d\in\mathfrak m_z$ spanning $\mathfrak m_z$ modulo $\mathfrak m_z^2$ (<code>CotDim.exists_cotangent_basis</code>, used at its statement). Now apply (a). $\square$
+(b) is <code>ker_le_span_jac</code>. Take $A=\Gamma(X,U)$, $\chi=\mathrm{ev}_z$, and let $\delta_b(f)$ be the $b$-th partial derivative of $f\circ e^{-1}$ at $e(z)$. It is additive (<code>fderiv_add</code>). It satisfies the Leibniz rule at $z$ (<code>fderiv_mul</code>, together with $e^{-1}(e(z))=z$). It kills constants, because a constant section is locally constant near $e(z)$ on the open set that $e^{-1}$ sends into $U(\mathbb C)$ (<code>isOpen_over</code>, <code>mem_over</code>, <code>ev_algX</code>). The matrix $\bigl(\delta_b(\varphi_a)\bigr)$ is $J_\varphi(z)$ by definition. Smoothness supplies $\theta_1,\ldots,\theta_d\in\mathfrak m_z$ spanning $\mathfrak m_z$ modulo $\mathfrak m_z^2$ (<code>CotDim.exists_cotangent_basis</code>, proved in the [cotangent-basis subsection](#a-cotangent-basis-at-a-smooth-complex-point)). Now apply (a). $\square$
 
 Only the spanning property of the $\theta_k$ is used. Their independence is not needed, because the invertibility of $J_\varphi(z)$ already forces $\det C\ne0$. Classically, (b) says that $d$ functions whose differentials at $z$ are linearly independent have classes forming a basis of the cotangent space $\mathfrak m_z/\mathfrak m_z^2$, which has dimension $d$ at a smooth point ([Stacks Project, Lemma 10.140.1](https://stacks.math.columbia.edu/tag/00TR) and [Lemma 10.140.3](https://stacks.math.columbia.edu/tag/00TT)).
 
@@ -1916,7 +1918,7 @@ The failure is exactly inseparability. A morphism of smooth curves has nonzero d
 
 - The theorem is the equal-dimension case of Sard's theorem, which needs only first derivatives. Sard proved that for a $C^q$ map from a region of $\mathbb R^m$ to $\mathbb R^n$ with $q\ge1$ and $m\le n$, the critical values have $m$-dimensional measure zero ([Sard 1942, p. 883](https://doi.org/10.1090/S0002-9904-1942-07811-6)); here $m=n=2d$. Mathlib's lemma assumes less, namely differentiability at the points of the set, following Fremlin's treatment of the change of variables.
 - Nothing is said about the structure of the bad set or about transversality outside $D(h)$. At $S$ transversality comes from the jets, and every other common zero of the $F_j$ lies in $D(h)$ by clause 3 of the jet theorem.
-- The following are used at their statements and not read here: the cotangent basis <code>CotDim.exists_cotangent_basis</code>, the basic value lemmas of the point topology (<code>valR_add</code>, <code>valR_mul</code> and their companions), and the Mathlib lemmas listed below. The [change of denominator](#changing-the-denominator-in-cotangent-generation) reads the transport used by the projection. The jet forms keep their previous reading level. The [denominator and open-cover proof](#choosing-the-denominator-and-detecting-the-open-cover) reads the two inputs for choosing $f_0$ and checking coverage; <code>TransvZeros.finite_transv_zeros</code> is read in the [next subsection](#why-the-transversal-zeros-are-finite-nakayama-and-minimal-primes).
+- The following are used at their statements and not read here: the basic value lemmas of the point topology (<code>valR_add</code>, <code>valR_mul</code> and their companions), and the Mathlib lemmas listed below. The [change of denominator](#changing-the-denominator-in-cotangent-generation) reads the transport used by the projection. The jet forms keep their previous reading level. The [denominator and open-cover proof](#choosing-the-denominator-and-detecting-the-open-cover) reads the two inputs for choosing $f_0$ and checking coverage; <code>TransvZeros.finite_transv_zeros</code> is read in the [next subsection](#why-the-transversal-zeros-are-finite-nakayama-and-minimal-primes).
 
 **Reading the formal proof.** Paths are relative to the root of archive A2 (Lean 4.33.1, joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>, Mathlib pinned at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>).
 
@@ -1932,12 +1934,120 @@ The failure is exactly inseparability. A morphism of smooth curves has nonzero d
 | <code>ext_of_valR</code>, <code>basicSet</code>, <code>topology</code>, <code>tendsto_iff</code>, <code>tendsto_valR_of_closure</code>, <code>tendsto_of_isAffineOpen</code>, <code>tendsto_iff_of_generators</code>, <code>PtsOver.tendsto_iff_of_generators</code> | <code>src/Development/AbelianVarietyTheory/Definitions/ThetaMetrics/MemRangeCompIffOfIsClosedImmersion.lean:116–121,181–182,205–207,228–244,366–386,390–418,420–426,428–440</code> | The analytic topology and convergence tested on generators. Definitions and bodies read. |
 | <code>isOpen_over</code>, <code>mem_over</code> | <code>src/Development/AbelianVarietyTheory/Definitions/Divisors/ChartMeasApplyOfSubset.lean:20–25</code> | Chart bookkeeping. Read. |
 | <code>EtaleFamily.exists_holomorphic_sections</code> | <code>src/Development/AbelianVarietyTheory/Proofs/ModuliProofs/ExistsHolomorphicSections.lean:74–205</code> | Holomorphic implicit functions for étale algebras. See [holomorphic local sections](#holomorphic-local-sections-of-étale-families), scoped R3 [Lean, read]. |
-| <code>CotDim.exists_cotangent_basis</code> | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/ExistsCotangentBasis.lean:108–112</code> | Cotangent basis at a complex point of an affine open. Statement level [Lean]. |
+| <code>CotDim.exists_cotangent_basis</code> | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/ExistsCotangentBasis.lean:108–139</code> | The [cotangent-basis subsection](#a-cotangent-basis-at-a-smooth-complex-point) reads the production body [Lean, read]. |
 | Actual call | <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/ExistsFormsTransversalAtComplexPoints.lean:100–162,195–201,211–222,226</code> | Consumer. Body read in the reduced auxiliary projection; the Sard call and the choice of $c$ rechecked here. |
 
 Mathlib supplies <code>addHaar_image_eq_zero_of_det_fderivWithin_eq_zero</code> (<code>Mathlib/MeasureTheory/Function/Jacobian.lean:645</code>), <code>measure_biUnion_null_iff</code> (<code>Mathlib/MeasureTheory/OuterMeasure/Basic.lean:107</code>), <code>TopologicalSpace.isOpen_iUnion_countable</code> (<code>Mathlib/Topology/Bases.lean:914</code>), <code>Homeomorph.secondCountableTopology</code> (<code>Mathlib/Topology/Homeomorph/Lemmas.lean:37</code>), <code>Matrix.exists_mulVec_eq_zero_iff</code> (<code>Mathlib/LinearAlgebra/Matrix/ToLinearEquiv.lean:163</code>), <code>LinearMap.det_eq_zero_iff_ker_ne_bot</code> (<code>Mathlib/LinearAlgebra/Determinant.lean:359</code>), <code>HasFDerivAt.restrictScalars</code> (<code>Mathlib/Analysis/Calculus/FDeriv/RestrictScalars.lean:56</code>), <code>Algebra.FiniteType.iff_quotient_mvPolynomial''</code> (<code>Mathlib/RingTheory/FiniteType.lean:174</code>), <code>MvPolynomial.isNoetherianRing</code> (<code>Mathlib/RingTheory/Polynomial/Basic.lean:935</code>), <code>LocallyOfFiniteType.finiteType_of_affine_subset</code> (<code>Mathlib/AlgebraicGeometry/Morphisms/FiniteType.lean:51</code>), <code>RingHom.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial</code> and <code>Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial</code> (<code>Mathlib/RingTheory/RingHom/StandardSmooth.lean:253,200</code>), <code>MeasureTheory.Measure.pi_hyperplane</code> (<code>Mathlib/MeasureTheory/Constructions/Pi.lean:409</code>) and <code>IsOpen.measure_pos</code> (<code>Mathlib/MeasureTheory/Measure/OpenPos.lean:47</code>); all are cited at their statements.
 
 The [jet forms](#forms-with-prescribed-jets-at-finitely-many-points), the [reduced auxiliary projection](#from-a-general-projection-to-a-reduced-origin-fibre), the [reduced-fibre trace](#from-the-finite-algebra-trace-to-the-reduced-fibre), the [global boundary](#from-fixed-point-vanishing-to-a-global-čech-boundary) and the [local Koszul weights](#from-a-finite-étale-chart-to-the-local-lefschetz-weight) keep the reading levels recorded there.
+
+#### A cotangent basis at a smooth complex point
+
+**Motivation.** The [prescribed-jet construction](#forms-with-prescribed-jets-at-finitely-many-points) counts $d$ independent first-order classes at a complex point. The [Sard step](#the-sard-step-translation-parameters-that-keep-the-jets) uses $d$ spanning classes to turn an invertible analytic Jacobian into an ideal inclusion in the original affine ring. Both steps use evaluation at the given point. Their common input is a basis of the evaluation ideal modulo its square, represented by functions on the entire affine open.
+
+**Examples.** On the parabola $y=x^2$, the term $y$ is already quadratic at the origin, and $x$ gives the only independent linear class. On the cusp $y^2=x^3$, the defining equation has zero linear part. Both $x$ and $y$ contribute independent classes although the curve has dimension one. The calculations below compute these spaces on the ring and on the differential side.
+
+**Definitions.** Fix a commutative $\mathbb C$-algebra $A$ with scalar map $i:\mathbb C\to A$ and a unital ring map $e:A\to\mathbb C$ with $ei=\mathrm{id}$. Write $\mathfrak m=\ker e$ and $V_e=\mathbb C\otimes_A\Omega_{A/\mathbb C}$, with $\mathbb C$ an $A$-algebra via $e$. We use $da$ for the universal $\mathbb C$-derivation. It generates $\Omega_{A/\mathbb C}$ as an $A$-module. The action of $A$ on $\mathfrak m/\mathfrak m^2$ factors through $e$: if $u\in\mathfrak m$, then $(a-i(e(a)))u\in\mathfrak m^2$. Each ideal square here consists of finite sums of products of two elements of the ideal.
+
+##### The same evaluation on both spaces
+
+**Lemma (the split-evaluation isomorphism).** For every such $A,e$ there is a natural $\mathbb C$-linear isomorphism
+$$
+\Theta_e:\mathfrak m/\mathfrak m^2\longrightarrow V_e,\qquad [u]\longmapsto 1\otimes du.
+$$
+Its inverse sends $c\otimes da$ to $c[a-i(e(a))]$. This uses the map in Mathlib's conormal sequence and the split case of the injection used by the archive. [Stacks 00RU](https://stacks.math.columbia.edu/tag/00RU) · [Milne, *Algebraic Geometry*, v6.10, §§4.29–4.31, printed pp. 91–93](https://www.jmilne.org/math/CourseNotes/AG.pdf)
+
+**Proof.** The Leibniz rule gives $1\otimes d(uv)=0$ for $u,v\in\mathfrak m$ since both $e(u)$ and $e(v)$ vanish. The same rule gives $1\otimes d(au)=e(a)(1\otimes du)$ for $u\in\mathfrak m$. This defines $\Theta_e$. To construct its inverse set $q(a)=[a-i(e(a))]$. Writing $a=i(e(a))+u$ and $b=i(e(b))+v$, the term $uv$ vanishes modulo $\mathfrak m^2$, so
+$$
+q(ab)=e(a)q(b)+e(b)q(a).
+$$
+The map is $\mathbb C$-linear and kills constants. The universal property of differentials gives an $A$-linear map $\Omega_{A/\mathbb C}\to\mathfrak m/\mathfrak m^2$ sending $da$ to $q(a)$. Extending along $e$ gives the displayed inverse formula. On $[u]$ its composition with $\Theta_e$ is $q(u)=[u]$, and on $c\otimes da$ the other composition is $c\otimes d(a-i(e(a)))=c\otimes da$. These tensors span $V_e$. If $f:A\to A'$ is a $\mathbb C$-algebra map with $e'f=e$, the maps induced by $f$ send both sides of the defining formula to $1\otimes d(f(u))$ in the new fibre. The inverse respects the same square since $f$ preserves constants and evaluation. $\square$
+
+In A2, <code>CotDim.exists_basis_mod_sq</code> obtains surjectivity by exactness of
+$$
+\mathfrak m/\mathfrak m^2\longrightarrow V_e\longrightarrow\Omega_{\mathbb C/\mathbb C}=0.
+$$
+For injectivity it calls <code>SmoothTangent.kerCotangentToTensor_injective</code>. That declaration concerns a surjection $R\to F$ of $k$-algebras with $F$ formally smooth over $k$. For $I=\ker(R\to F)$, it lifts the identity of $F$ to a section of $R/I^2\to F$, whose kernel has square zero. The section gives a left inverse to the conormal map. Here $k=F=\mathbb C$ and the section is $c\mapsto[i(c)]$. The derivation $q$ above is the corresponding square-zero projection. Thus this part of the proof applies even when $A$ is singular.
+
+##### Local rank and representatives on the original affine open
+
+**Theorem (cotangent basis at a smooth complex point) [Lean, read].** Let $p:X\to\operatorname{Spec}\mathbb C$ be smooth of relative dimension $d$, let $U\subset X$ be affine and let $z\in U(\mathbb C)$. Set $A=\Gamma(X,U)$ and $e=\operatorname{ev}_z$. There exist $g_1,\ldots,g_d\in\mathfrak m=\ker e$ such that
+$$
+\begin{aligned}
+&\text{for every }a\in\mathfrak m\text{ there is }c\in\mathbb C^d
+   \text{ with } a-\sum_j c_jg_j\in\mathfrak m^2,\\
+&\text{for every }c\in\mathbb C^d,\qquad
+   \sum_j c_jg_j\in\mathfrak m^2 \ \Longrightarrow\ c=0.
+\end{aligned}
+$$
+Hence the coefficients in the first line are unique. The assertion includes $d=0$, in which case $\mathfrak m/\mathfrak m^2=0$. The representatives give a vector-space basis of $\mathfrak m/\mathfrak m^2$.
+
+**Proof.** The affine restriction of $p$ supplies principal opens $D(s)$ of $\operatorname{Spec}A$ with standard-smooth rings $A_s$ of relative dimension $d$. The defining elements $s$ generate the unit ideal. If every one evaluated to zero under $e$, their ideal would lie in $\mathfrak m$ and would contain $1$, contrary to $e(1)=1$. Choose $t$ from this very family with $e(t)\ne0$. In the source this uses <code>HasRingHomProperty.appLE</code> and <code>RingHom.locally_iff_isLocalization</code>. The identification $\Gamma(\operatorname{Spec}\mathbb C)\simeq\mathbb C$ transports the standard-smooth structure to the given scalar map $i$. The constant law $ei=\mathrm{id}$ is <code>CxPts.ev_eq</code> together with <code>CxPts.ev_algX</code>.
+
+Put $B=A_t$ and let $\ell:A\to B$ be the localization map. The extension $e_t:B\to\mathbb C$ is determined by $e_t\ell=e$ and is given by $a/t^n\mapsto e(a)/e(t)^n$. In particular $B$ is nonzero. The standard-smooth differential rank theorem gives a free $B$-module $\Omega_{B/\mathbb C}$ of rank $d$. To see the rank in a standard-smooth presentation with $n$ variables and $r$ equations, start with the $n$ ambient differentials. The conormal sequence presents $\Omega_{B/\mathbb C}$ as their module modulo the $r$ rows of the relation Jacobian. The invertible Jacobian minor in $r$ selected variables expresses those $r$ differentials in terms of the others. A combination of rows with zero selected coefficients has all row coefficients zero, by the same minor. Thus the complementary differentials are independent and their number is $n-r=d$. The archive uses the pinned free-module and rank theorems to choose a basis $b_{0,j}$ of $\Omega_{B/\mathbb C}$. [Stacks 00T6](https://stacks.math.columbia.edu/tag/00T6) · [Stacks 00T7](https://stacks.math.columbia.edu/tag/00T7)
+
+The vectors $1\otimes b_{0,j}$ form a basis of $\mathbb C\otimes_B\Omega_{B/\mathbb C}$, using $e_t$. The comparison used in <code>CotDim.nonempty_basis_fibre</code> is
+$$
+\mathbb C\otimes_B\Omega_{B/\mathbb C}
+ \xrightarrow{\ E_1^{-1}\ }
+ \mathbb C\otimes_B(B\otimes_A\Omega_{A/\mathbb C})
+ \xrightarrow{\ E_2\ } V_e .
+$$
+Here $E_1$ is induced by $B\otimes_A\Omega_{A/\mathbb C}\simeq\Omega_{B/\mathbb C}$, since localization is formally étale, and $E_2$ cancels the intermediate base change. On $1\otimes d(\ell(a))$ the first arrow gives $1\otimes(1\otimes da)$ and the second gives $1\otimes da$. The compatibility $e_t\ell=e$ fixes the scalar action throughout. Denote the resulting basis of $V_e$ by $b_j$.
+
+Now use $\Theta_e$ for the **original** $A,e$. For each $j$ take $g_j$ representing $\Theta_e^{-1}(b_j)$ in $\mathfrak m$. These are the same lifts in both assertions. For $a\in\mathfrak m$, write $\Theta_e([a])=\sum_j c_jb_j$ by the basis expansion. The difference $a-\sum_j c_jg_j$ belongs to $\mathfrak m$ and maps to zero, so it belongs to $\mathfrak m^2$. Conversely, if a combination lies in $\mathfrak m^2$, its image is $\sum_j c_jb_j=0$ and every $c_j=0$. This is the generation and independence argument in <code>CotDim.exists_basis_mod_sq</code>, where the coefficient function is <code>b.repr</code>. $\square$
+
+##### Hand calculations
+
+**The parabola and a proper principal open [Expository].** Put $A=\mathbb C[x,y]/(y-x^2)$ and let $e$ evaluate at $(0,0)$. Eliminating $y$ identifies $A$ with $\mathbb C[x]$. Thus $\mathfrak m=(x,y)=(x)$, $\mathfrak m^2=(x^2)$, and the class of $x$ is nonzero. For a polynomial representative $P(x,y)$, $P(x,x^2)\equiv P(0,0)+P_x(0,0)x$ modulo $x^2$, since each term involving $y$ becomes a multiple of $x^2$. The equation gives $dy=2x\,dx$ and $\Omega_{A/\mathbb C}=A\,dx$ by the differential presentation. At the origin $1\otimes dx$ is a basis and $1\otimes dy=0$.
+
+Take the proper principal open $D(t)$ for $t=2+x$. It contains the origin and omits $(-2,4)$. Its ring $B$ has presentation $\mathbb C[x,y,w]/(y-x^2,(2+x)w-1)$, with $w=t^{-1}$. The Jacobian minor in $y,w$ is diagonal with entries $1,t$, so $B$ is standard smooth of relative dimension $3-2=1$. Differentiating gives $dy=2x\,dx$ and $dw=-w^2dx$. Choose the $B$-basis $b_0=t\,dx$. The same evaluation extends with $e_t(w)=1/2$, so $b_0$ specializes to $2(1\otimes dx)$ and corresponds under the differential comparison to $2(1\otimes dx)$ in the original fibre. Take the original lift $g_1=2x\in A$. If $e(P)=0$, then $P-\tfrac12P_x(0,0)g_1\in\mathfrak m^2$. If $c g_1\in\mathfrak m^2$, its coefficient of $x$ is $2c=0$.
+
+The first-order expansion on the open can also be read directly. In $B/(x^2)$, $t^{-1}=\tfrac12-\tfrac14x$ since its product with $t$ is $1-\tfrac14x^2$. Therefore for every $n\ge0$, with $t^{-n}=(t^{-1})^n$,
+$$
+\frac{P(x,y)}{t^n}\equiv
+2^{-n}P(0,0)+2^{-n}\bigl(P_x(0,0)-\tfrac n2 P(0,0)\bigr)x\pmod{x^2B}.
+$$
+For example, $(x+y)/t^2\equiv x/4=g_1/8$. In the chart with coordinate $x$, take $\varphi=3+x+y$. Its derivative at zero is $1$ and $\varphi-e(\varphi)=x+y\equiv g_1/2$. In the Jacobian factorization the row coefficient is $1/2$ and the derivative of $g_1$ is $2$. The conclusion is $(x)=(x+y)+(x^2)$ in the original ring, since $x=(x+y)-x^2$.
+
+**The cusp at its origin [Expository].** Let $A=\mathbb C[x,y]/(y^2-x^3)$, with the origin evaluation and $\mathfrak m=(x,y)$. Division by the monic polynomial in $y$ gives unique expressions $p(x)+yq(x)$. Substituting $x=s^2$, $y=s^3$ is injective: $p(s^2)$ has even powers and $s^3q(s^2)$ has odd powers. Thus $A$ is a domain and integral over $\mathbb C[x]$, since it is generated by the root $y$ of the monic polynomial $Y^2-x^3$. Incomparability for integral extensions makes the contractions of a strict prime chain strict, so the dimension is at most one. The chain $(0)\subsetneq(x,y)$ gives dimension one both globally and at the origin. [Stacks, Lemma 10.36.20](https://stacks.math.columbia.edu/tag/00GT)
+
+The defining relation belongs to $(x,y)^2$ in the polynomial ring, so
+$$
+A/\mathfrak m^2 \simeq \mathbb C[x,y]/(x^2,xy,y^2).
+$$
+Every class is uniquely $a+bx+cy$, as the ideal on the right has no nonzero term of degree at most one. Hence $\mathfrak m/\mathfrak m^2$ has basis $[x],[y]$ and dimension two. The differential presentation gives
+$$
+\Omega_{A/\mathbb C}=(A\,dx\oplus A\,dy)/A(2y\,dy-3x^2\,dx).
+$$
+At the origin both coefficients of the displayed relation evaluate to zero. The fibre is $\mathbb C(1\otimes dx)\oplus\mathbb C(1\otimes dy)$, and the natural map takes $[x],[y]$ to these two basis vectors. For every proposed single lift $g\in\mathfrak m$, the span of $[g]$ has dimension at most one, so it misses a class. The smooth dimension-one basis conclusion fails for this curve. For every $t$ with $e(t)\ne0$, the same fibre comparison preserves dimension two and so excludes a standard-smooth relative-dimension-one neighborhood of this point.
+
+##### Return to the jet and Sard consumers
+
+**Finite jets.** In <code>EtProj.Jets.jet_range</code> take exactly the affine $U=\operatorname{fOpen}(\iota,a)$ of the denominator form $a$ and the evaluation $e=\operatorname{ev}_z$ on $U$. The previously supplied single-point jet surjectivity puts the images of the original $g_j$ in the range of the jet map in $A/\mathfrak m^2$. The generation formula shows that they span that range because the admitted numerator forms vanish at $z$. The independence formula gives its dimension $d$. A second call inside <code>exists_jet_forms</code> uses vanishing and independence to rule out a generic point in the prescribed finite image when $d>0$: a nonzero coordinate vector would otherwise give a zero lift at the generic point of the integral scheme.
+
+**Sard.** In <code>JacSpan.ker_le_span_jac</code>, fix the original $U,z$ and use its $e=\operatorname{ev}_z$ and the $g_j$ just obtained in $A$. The chart derivatives $\delta_b$ on $A$ kill constants and $\mathfrak m^2$ by the pointwise Leibniz rule. Write $\varphi'_a=\varphi_a-i(e(\varphi_a))$ and let $C_{aj}$ be the coefficients of $[\varphi'_a]$ in the same basis $[g_j]$. If $M_{jb}=\delta_b(g_j)$, the Jacobian is $CM$. Its nonzero determinant makes $C$ invertible. For $[u]=\sum_j\beta_j[g_j]$, use the row $\gamma=\beta C^{-1}$ to obtain
+$$
+u-\sum_a\gamma_a\varphi'_a\in\mathfrak m^2.
+$$
+This is the ideal inclusion in $A$ used in <code>AlgSard.main</code>. The archive's Jacobian argument needs the spanning formula. The jet range additionally uses independence.
+
+**Remarks.** The principal open $D(t)$ in the proof is inside the same original affine $U$ as the consumer. The projective denominator defining $U$ and the holomorphic chart used for a Jacobian play different roles from $t$. The basis theorem only concerns first-order classes. Even on the parabola the representative $2x+x^2$ gives a basis modulo $(x^2)$ while the ideal it generates in $\mathbb C[x]$ is proper inside $(x)$, and polynomials in $2x+x^2$ cannot recover $x$ since every nonconstant one has even degree.
+
+**Reading the formal proof.** The A2 paths in the table are relative to <code>src/Development/AbelianVarietyTheory/</code>, with archive SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>. Mathlib is pinned at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. The [source notes](../sources/SOURCES.md#chapter-12-1244-cotangent-bases-at-smooth-complex-points) give the library boundaries and attribution.
+
+| Declaration | Fixed source | Role |
+|---|---|---|
+| <code>CotDim.exists_basis_mod_sq</code> | <code>Proofs/SatakeParameters/ExistsCotangentBasis.lean:17–70</code> | Exactness and injectivity give representatives. Lines 50–70 use the same representatives for generation and independence. |
+| <code>SmoothTangent.exists_section_of_ker_sq_eq_bot</code>, <code>kerCotangentToTensor_injective</code> | <code>Proofs/ModuliProofs/SmoothOfRelativeDimensionOfDimOfFinrankDerivatio.lean:14–32</code> | A section of the square-zero quotient yields the retraction. |
+| <code>CotDim.nonempty_basis_fibre</code> | <code>Proofs/SatakeParameters/ExistsCotangentBasis.lean:78–104</code> | Extend evaluation, specialize the standard-smooth basis and transport it to the original fibre. |
+| <code>CotDim.exists_cotangent_basis</code> | <code>Proofs/SatakeParameters/ExistsCotangentBasis.lean:108–139</code> | Select the original $t$ and call both preceding producers with the same evaluation. |
+| <code>CxPts.evHom</code>, <code>ev_eq</code>, <code>ev_algX</code> | <code>Definitions/Divisors/DetJacMatCoordsEqTransitionJacobianDet.lean:71–73,94–95</code> | The evaluation and its constant law. |
+| <code>fOpen</code>, <code>fRatio</code>, <code>fRatio_self</code>, <code>mem_fOpen</code> | <code>Proofs/SatakeParameters/FRatioSelf.lean:16–29</code> | The projective affine-chart notation used by the jet and Sard consumers. |
+| <code>EtProj.Jets.jet_range</code>, <code>exists_jet_forms</code> | <code>Proofs/SatakeParameters/ExistsFormsVanishingComplexPointsFullJets.lean:379–431,501–508</code> | Calls at :390 and :503. |
+| <code>JacSpan.ker_le_span_sup</code>, <code>ker_le_span_jac</code>, <code>AlgSard.main</code> | <code>Proofs/SatakeParameters/KerEvalComplexPointLeSpanJacobian.lean:16–73,79–116</code> and <code>AlgebraicSardShiftedFunctionsRegularZeros.lean:59–67</code> in the same directory | The call at :86 supplies the basis for the same evaluation at :115–116. Sard consumes the inclusion through its statement wrapper at :64. |
+
+The reading is local to these production bodies and the cited parts of the conormal, free-module and rank proofs. The general scheme-to-ring locality machinery, the deeper submersive-presentation basis machinery and the localization–tensor comparisons are used through their stated interfaces. The proof does not require the converse dimension criterion for smoothness elsewhere in <code>SmoothOfRelativeDimensionOfDimOfFinrankDerivatio.lean</code>.
 
 #### Holomorphic local sections of étale families
 
@@ -2722,7 +2832,7 @@ So the consumer combines two facts, neither of which suffices alone. The Sard st
 - The bound is the number of minimal primes over $I$. No Bézout bound, degree or multiplicity appears. In the plane example with $c=0$ we have $|T|=3=\dim_{\mathbb C}A/I$, the product of the degrees, but the archive proves nothing of this kind.
 - The theorem says nothing about the zeros that are not transversal. They may be infinite in number (counterexample 1). In the consumer they are excluded beforehand by the Sard step.
 - No topology is used: not the analytic topology, not compactness of $X(\mathbb C)$, not the holomorphic inverse function theorem, and not smoothness of $X$. Once $A$ is known to be Noetherian, the step is pure commutative algebra.
-- The following are used at their statements and not read here: Mathlib's <code>set_has_maximal_iff_noetherian</code>, <code>Algebra.FiniteType.isNoetherianRing</code> (Hilbert's basis theorem), <code>LocallyOfFiniteType.finiteType_of_affine_subset</code>, <code>RingHom.FiniteType.of_surjective</code>, <code>RingHom.ker_isMaximal_of_surjective</code>, <code>Ideal.comap_map_of_surjective'</code>, <code>Ideal.map_isPrime_of_surjective</code>, <code>IsAffineOpen.SpecMap_appLE_fromSpec</code> and <code>Set.Finite.of_finite_image</code>, together with the archive's evaluation lemmas <code>CxPts.ev_eq</code> and <code>CxPts.ev_algX</code>, whose definitions are read in the Sard step. The jet forms and the Sard argument retain their stated scope. See [holomorphic local sections](#holomorphic-local-sections-of-étale-families) for the chart inverse and the [change of denominator](#changing-the-denominator-in-cotangent-generation) for transport to the final projective chart. The cotangent basis <code>CotDim.exists_cotangent_basis</code> remains [Lean]. The [denominator and open-cover proof](#choosing-the-denominator-and-detecting-the-open-cover) reads the two producers called at lines 162 and 176.
+- The following are used at their statements and not read here: Mathlib's <code>set_has_maximal_iff_noetherian</code>, <code>Algebra.FiniteType.isNoetherianRing</code> (Hilbert's basis theorem), <code>LocallyOfFiniteType.finiteType_of_affine_subset</code>, <code>RingHom.FiniteType.of_surjective</code>, <code>RingHom.ker_isMaximal_of_surjective</code>, <code>Ideal.comap_map_of_surjective'</code>, <code>Ideal.map_isPrime_of_surjective</code>, <code>IsAffineOpen.SpecMap_appLE_fromSpec</code> and <code>Set.Finite.of_finite_image</code>, together with the archive's evaluation lemmas <code>CxPts.ev_eq</code> and <code>CxPts.ev_algX</code>, whose definitions are read in the Sard step. The jet forms and the Sard argument retain their stated scope. See [holomorphic local sections](#holomorphic-local-sections-of-étale-families) for the chart inverse and the [change of denominator](#changing-the-denominator-in-cotangent-generation) for transport to the final projective chart. See the [cotangent-basis subsection](#a-cotangent-basis-at-a-smooth-complex-point) for the production of <code>CotDim.exists_cotangent_basis</code>. The [denominator and open-cover proof](#choosing-the-denominator-and-detecting-the-open-cover) reads the two producers called at lines 162 and 176.
 
 **Reading the formal proof.** Paths are relative to the root of archive A2 (Lean 4.33.1, joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>, Mathlib pinned at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>).
 
