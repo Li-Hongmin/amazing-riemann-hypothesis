@@ -81,6 +81,7 @@
   - [Finite Gram-class representatives and separating characters](chapters/07-finite-gram-class-representatives.md)
   - [Lifting a residue-field basis to a lattice basis](chapters/07-local-flat-module-basis.md)
   - [Countable compact exhaustions for local groups](chapters/07-countable-compact-exhaustions.md)
+  - [Open orbit maps for sigma-compact groups](chapters/07-sigma-compact-orbit-open-mapping.md)
 - [8. Divisibility at inert primes](chapters/08-divisibility-at-inert-primes.md)
 <!-- Chapter 8 includes §8.4.5.1 (#8451-from-the-gauss-point-to-the-unscaled-kernel-jet) and §8.4.5.2 (#8452-from-a-finite-jet-expansion-to-entrystar) on the first Gauss bound and its finite EntryStar_of supply. -->
 <!-- Chapter 8 §8.4.10.2 (#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation) reads the Hasse integrality and translation-degree production. -->

@@ -6,6 +6,12 @@
 
 **Hongmin Li with OpenAI Codex.** Supplied the English proof correspondence, the two modulus calculations, the failure-boundary examples and the declaration map linking the same-height estimate to its original real-zero consumer. [§17.4.31](chapters/17-principal-character-logarithmic-derivative.md)
 
+## Chapter 7 open orbit maps (2026-12-03)
+
+**Classical and community sources.** I. N. Bernstein and A. V. Zelevinsky give the locally compact precedent. Sébastien Gouëzel supplied the pinned Mathlib orbit argument and Baire lemmas, and Damien Thomine supplied the pinned local compactness Baire instance. Levent Alpöge with Claude supplied the A2 double-coset action, compact lifting and support applications. [Source record](sources/SOURCES.md#chapter-7-open-orbit-maps)
+
+**Hongmin Li with OpenAI Codex.** Wrote the English proof, the Bruhat cell congruence calculation, the $p$-adic translation calculation and the rational non-Baire example. Mapped the original point, orbit topology and factor neighborhoods through the support and averaging calls. [Textbook page](chapters/07-sigma-compact-orbit-open-mapping.md)
+
 ## Chapter 7 countable compact exhaustions (2026-12-03)
 
 **Classical and community sources.** Bruno Martelli and Jan-Hendrik Evertse supply the cited textbook treatments of compact exhaustions and compact open balls. Bernstein and Zelevinsky give the classical orbit-map precedent. Mathlib's compactness files credit Johannes Hölzl, Mario Carneiro and Yury Kudryashov, and its open mapping file credits Sébastien Gouëzel. The original double-coset reduction is Alpöge with Claude's A2. [Source ledger](sources/SOURCES.md#chapter-7-countable-compact-exhaustions-for-local-groups)
