@@ -317,6 +317,8 @@ additive character (`IsStd`, `src/Development/AbelianVarietyTheory/BlockTheory/D
 
 Let us inspect the exact declarations in `RH-lean-archive` that formalize node `P17` and wire it to `P7` and `P4`:
 
+The real Weil line acts continuously on the archimedean Schwartz factor. The moving-vector limit in the derivative-of-products argument uses uniform equicontinuity on a compact interval. The [operator-topology supplement](07-uniform-boundedness-and-strongly-continuous-representations.md#the-pinned-proof-and-the-representation-consumers) reads that call and proves its normed-space counterpart.
+
 **Definition 7.3 (The Lean archive's P17 theta-correspondence and chain-family structures).**
 
 1. **Adelic unitary groups, Witt towers, and Rallis/Siegel–Weil step relations (`src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean:48,160,182,532,559,571,581,585`):**
@@ -1977,6 +1979,8 @@ Author-level local R3. [Source and declaration ledger](../sources/SOURCES.md#cha
 For $u=\sum_{j\ge1}2^{-j}(e_j+f_j)$ the $J_m$-average keeps the first $m$ pairs, since each later sign has mean zero. The squared norm of $u$ is $2/3$ and the squared error after averaging is $(2/3)4^{-m}$. At $m=2$ the average is $(e_1+f_1)/2+(e_2+f_2)/4$, of squared norm $5/8$, with squared error $1/24$. Every $J_m$ moves $u$ by a flip at $m+1$, so $u$ is outside the smooth vectors even though it is a norm limit of smooth vectors.
 
 **Definitions.** Let $G$ be a Hausdorff topological group with a basis of compact open subgroups at the identity. For a representation on $X$, write $X^J$ for the vectors fixed by every element of $J$ and $X^{\mathrm{sm}}$ for the vectors with open stabilizer in $G$. The basis assumption gives $X^{\mathrm{sm}}=\bigcup_J X^J$, with $J$ running over compact open subgroups. A smooth complex representation $V$ is admissible if every such $V^J$ is finite-dimensional. Fix a positive-definite $G$-invariant Hermitian inner product $B$ on $V$ and identify $V$ with its isometric image in the Hilbert completion $H$ for the norm $\sqrt{B(v,v)}$.
+
+The [operator-topology supplement](07-uniform-boundedness-and-strongly-continuous-representations.md#compact-parameters-and-joint-evaluation) distinguishes strong continuity from continuity in operator norm and proves joint evaluation from a common local bound. The isometric actions below already have that bound.
 
 **Lemma (compact averaging in the completion) [Expository].** For every smooth $V$ with this inner product, its action extends uniquely to a strongly continuous unitary action on $H$. For every compact open $J$ the probability Haar average extends to a contraction $A_J$ on $H$ and
 $A_J(V)=V^J,\quad A_J(H)=H^J=\overline{V^J}^{\,H}$.

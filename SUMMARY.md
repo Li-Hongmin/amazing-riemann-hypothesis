@@ -86,6 +86,7 @@
   - [The self-dual lattice attached to an integral Gram matrix](chapters/07-integral-gram-self-dual-lattice.md)
   - [Finite Gram-class representatives and separating characters](chapters/07-finite-gram-class-representatives.md)
   - [Lifting a residue-field basis to a lattice basis](chapters/07-local-flat-module-basis.md)
+  - [Uniform boundedness and strongly continuous representations](chapters/07-uniform-boundedness-and-strongly-continuous-representations.md)
   - [Countable compact exhaustions for local groups](chapters/07-countable-compact-exhaustions.md)
   - [Local compactness and the Baire property of the double coset](chapters/07-local-compactness-baire.md)
   - [Open orbit maps for sigma-compact groups](chapters/07-sigma-compact-orbit-open-mapping.md)

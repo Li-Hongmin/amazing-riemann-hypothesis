@@ -6,6 +6,13 @@
 
 **Hongmin Li with OpenAI Codex.** Supplied the English proof correspondence, the two modulus calculations, the failure-boundary examples and the declaration map linking the same-height estimate to its original real-zero consumer. [§17.4.31](chapters/17-principal-character-logarithmic-derivative.md)
 
+## Chapter 7 uniform boundedness and strongly continuous representations (2026-12-04)
+
+- **Classical sources [Paper].** Stefan Banach and Hugo Steinhaus supply the historical result, with the original paper crediting Stanisław Saks for the text of §2. Richard B. Melrose supplies a modern textbook presentation of the complete-metric and sequence arguments. [Source record](sources/SOURCES.md#chapter-7-uniform-boundedness-and-strongly-continuous-representations)
+- **Mathlib community [Lean, read].** Jireh Loreaux supplies the normed-space declarations, Anatole Dedecker the barrelled-space proof, and Sébastien Gouëzel and Yury Kudryashov the first Baire production. The supporting declarations are credited by file in the ledger. [Source record](sources/SOURCES.md#chapter-7-uniform-boundedness-and-strongly-continuous-representations)
+- **Levent Alpöge with Claude [Lean, read].** A2 supplies the original Schwartz-space equicontinuity call and its derivative-of-products consumer, plus the isometric Hilbert-space argument. [Source record](sources/SOURCES.md#chapter-7-uniform-boundedness-and-strongly-continuous-representations)
+- **Hongmin Li with OpenAI Codex [Expository].** The textbook proves the arbitrary-family normed theorem, gives the examples and explains how the estimates are used at the original representations. [Textbook](chapters/07-uniform-boundedness-and-strongly-continuous-representations.md)
+
 ## Chapter 7 local compactness and the Baire property (2026-12-03)
 
 **Classical and community sources.** Alex Freire and the Stacks Project Authors give locally compact Hausdorff proofs, and Jan-Hendrik Evertse gives the compact open ball theorem. Damien Thomine supplied the pinned Mathlib Baire instance. The source ledger credits the authors of its compactness and separation ingredients and Levent Alpöge with Claude for the original A2 call. [Source record](sources/SOURCES.md#chapter-7-local-compactness-and-the-baire-property-of-the-double-coset)
