@@ -4096,3 +4096,10 @@ Mathlib contributors provide the fixed localization and polynomial lift declarat
 ### Chapter 4 vertical-strip Phragmén–Lindelöf
 
 Edvard Phragmén and Ernst Lindelöf supply the classical principle, and Jacques Hadamard gives his name to the three-lines inequality. E. C. Titchmarsh gives the cited strip interpolation treatment. Alessandro Maria Masullo supplies the separately cited Appendix B.1. Mathlib credits Yury Kudryashov for the pinned strip and maximum-modulus files and Xavier Généreux for its bounded Hadamard route. Levent Alpöge with Claude supplied the original A2 Hecke argument and its Mathlib application. Hongmin Li with OpenAI Codex supplied the English reconstruction, worked examples and declaration map. [Textbook](chapters/04-vertical-strip-phragmen-lindelof.md) · [Source register](sources/SOURCES.md#ch04-vertical-strip-sources)
+
+## Chapter 9 Herglotz lower semicontinuous lattice samples (2026-12-04)
+
+- **G. Herglotz** supplied the historical positive-definiteness background. [Bibliographic record](https://api.crossref.org/works/10.1007/978-3-322-90926-8_1)
+- **Levent Alpöge with Claude** supplied the coordinate proof and the lattice pairing and curvature uses in A2. [Source ledger](sources/SOURCES.md#chapter-9-herglotz-lower-semicontinuous-lattice-samples)
+- **Sébastien Gouëzel and the Mathlib contributors** supplied the peak limit and the integration library. Chapter 15's same-source preliminary review examined the limit and its application interface. [Pinned Mathlib theorem](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/PeakFunction.lean#L350-L365)
+- **Hongmin Li with Codex** supplied the textbook proof reading, absolute-integrability explanation, hand calculations, deletion examples, and navigation from the original curvature consumer. [Textbook](chapters/09-herglotz-lattice-samples.md)

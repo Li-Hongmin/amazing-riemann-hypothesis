@@ -19362,3 +19362,17 @@ R3 describes full bodies for the rows explicitly marked R3. For the selected dow
 [strip-pl-classic]: https://doi.org/10.1007/BF02415450
 [strip-pl-titch]: https://personal.math.ubc.ca/~gor/ModularForms/titchmarsh.pdf#page=188
 [strip-pl-ik]: https://doi.org/10.1090/coll/053
+
+### Chapter 9 Herglotz lower semicontinuous lattice samples
+
+[Lean, read] Levent Alpöge with Claude, external A2 archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Attribution and archive link are on p. 1 and footnote 1 of the four-page note dated 2026-11-20. The joined archive and the named members were verified against the external copy. [Announcement](https://alpo.ge/remark.pdf)
+
+All A2 paths in this entry are relative to `lean/src/Formalism/HermitianCurvature/`. `StatementE.lean:42–55` states `Formalism.FourierDecayAlt.E.HerglotzLSC`. In `HermitianCurvatureProofs/HerglotzLowerSemicontinuous.lean` (SHA-256 `4181da7aba8e5a2c07fc4a868c487e9f8c4b26a5376e7417a0d1e30d8bf25039`), lines 10–125 prove the finite polynomial estimate, 127–241 give orthogonality, binomial expansion and translation, 246–338 give the peak and upper bound, 340–420 prove the lower bound, and 426–482 assemble the limit. `HermitianCurvatureProofs/Herglotz.lean:9–30` provides the positive-sign character algebra. These coordinate bodies have author-level local R3.
+
+`HermitianCurvatureProofs/PairingTriangular.lean:245–349` is the consumer that changes coordinates and restores covolume, with the call at line 326. `HeisenbergConjugationMeasurePreserving.lean:493,1722` provides the respective wrappers. `HermitianCurvatureProofs/PBCStep.lean:157,191` uses the lattice bound on `Nz` with the mean correction and with zero. [Textbook and consumer](../chapters/09-herglotz-lattice-samples.md#the-lattice-pairing-in-chapter-9)
+
+Mathlib is pinned by `lean/lake-manifest.json:6–13` at `0df444a360eaa60ab8c11dca51a86af692955474`. The direct peak limit is Sébastien Gouëzel's integrable-input wrapper at `PeakFunction.lean:350–365`, called with the cube and an indicator locally constant at zero. Chapter 15's same-source preliminary review covers the limit and this application interface. Other direct library supplies include finite-product integration (Xavier Roblot's `Integral/Pi.lean:106–117`), the complex exponential integral (`Integrals/Basic.lean:242–252`), bounded multiplication and finite integration, and translation invariance. [Pinned peak proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/PeakFunction.lean#L350-L365) · [Chapter 15](../chapters/15-two-proofs-side-by-side.md#154310-how-powers-of-a-unique-peak-concentrate-at-a-point)
+
+[Paper] Historical background for the name is G. Herglotz, *Über Potenzreihen mit positivem, reellen Teil im Einheitskreis*, 1991 reprint in *Ausgewählte Arbeiten zu den Ursprüngen der Schur-Analysis*, pp. 6–19. The proof above uses finite quadratic forms and the peak theorem. The historical reference is background. [Crossref bibliographic record](https://api.crossref.org/works/10.1007/978-3-322-90926-8_1)
+
+[Open] Kernel replay, compiled declaration reachability from `Main`, independent review of this page, and peer review are separate from the local reading and publication record.

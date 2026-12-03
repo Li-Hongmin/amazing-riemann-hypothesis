@@ -113,6 +113,7 @@
 <!-- Chapter 10 includes the finite inertia exclusions in §10.4.13.1 (#104131-only-finitely-many-places-have-inertia-moving-a-fixed-finite-extension). -->
 <!-- Chapter 10 includes the DVR quotient-length formula in §10.4.7.2.1 (#104721-quotient-length-and-determinant-valuation-over-a-dvr). -->
 <!-- Chapter 10 includes the tame inertia witness in §10.4.7.3.1 (#104731-choosing-a-tame-inertia-witness-for-the-auxiliary-prime-construction). -->
+  - [A Herglotz bound for lower semicontinuous lattice samples](chapters/09-herglotz-lattice-samples.md)
 - [10. From congruence modules to Tate–Shafarevich groups](chapters/10-congruence-modules-to-sha.md)
   - [Noetherianity of an adically complete ring (§10.4.12.8)](chapters/10-adic-complete-ring-noetherian-lift.md)
   - [Recovering compatible ideals by intersection (§10.4.12.9)](chapters/10-adic-compatible-ideals-intersection.md)

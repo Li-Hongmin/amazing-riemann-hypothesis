@@ -4358,6 +4358,10 @@ The proofs in module notation and the calculations are [Expository]. The indicat
 
 [§9.4.50](09-principal-cover-exactness-detection.md#ch09-principal-cover-detection) reflects injectivity, surjectivity, bijectivity and middle exactness on a unit-ideal principal-open cover. Finite power coefficients give a single preimage for an original target element.
 
+### Lattice samples in the curvature pairing
+
+The lattice bound in the curvature argument compares sampled values of the density `Nz` with the sum of the moduli of its Fourier coefficients plus the invariant-mean correction. In `PairingTriangular.lean:326` the lattice is written in integer coordinates, and the same bound reappears with its covolume factor. `PBCStep.lean:157,191` uses this bound for the germ and plain cases. [Proof of the coordinate bound and return to the lattice pairing](09-herglotz-lattice-samples.md)
+
 ## 9.5 Remarks, formalization notes, and Masullo's counterpart
 
 ### 9.5.1 A reusable Mathlib-grade gem inside the archive: `LatticeSlopes/` and `HarderNarasimhan/`
