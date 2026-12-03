@@ -3720,7 +3720,7 @@ Levent Alpöge with Claude supplied the A2 production from the specified integra
 
 - **Classical sources.** J. S. Milne gives the cited Chinese remainder and Dedekind ideal factorization theorems. J. A. Green uses the primary canonical blocks and refers to Nathan Jacobson's canonical form. [Printed references](sources/SOURCES.md#chapter-13-primary-torsion-as-an-internal-direct-sum)
 - **Formal production.** Pierre-Alexandre Bazin and the Mathlib community supply the ideal-torsion and PID structure theorems. Levent Alpöge with Claude supplies the A2 consumer that takes this equivalence into the transpose-similarity proof. [Declaration map](sources/SOURCES.md#chapter-13-primary-torsion-as-an-internal-direct-sum)
-- **This book.** Hongmin Li with Codex assistance explains the elementwise ideal decomposition, both inverse maps on the same module, and the transport to the original matrix. The two worked calculations and hypothesis deletions accompany the author-level source reading. Independent reviews, kernel replay and compiled Main reachability for this section are [Open]. [§13.4.29](chapters/13-primary-torsion-internal-direct-sum.md)
+- **This book.** Hongmin Li with Codex assistance explains the elementwise ideal decomposition, both inverse maps on the same module, and the transport to the original matrix. The two worked calculations and hypothesis deletions accompany the author-level source reading. Same-source preliminary review (12031135) accepted five claims. Different-source final review, kernel replay and compiled Main reachability are [Open]. [§13.4.29](chapters/13-primary-torsion-internal-direct-sum.md)
 
 ### Chapter 15 §15.4.3.19 · Multiplicativity of abstract reciprocity
 
@@ -3737,3 +3737,9 @@ Levent Alpöge with Claude supplied the archived construction. Mathlib contribut
 **Community and printed sources.** Johannes Hölzl and Mario Carneiro are credited in the pinned Mathlib constructor and outer-measure files. Martin Zinkevich is credited in the pinned measure subtraction file, and Kexing Ying in the downstream Lebesgue decomposition file. Halmos and Hunter provide the printed comparisons. [Source register](sources/SOURCES.md#chapter-3-measure-constructor-sources)
 
 **Our exposition.** Hongmin Li with AI assistance explains recovery of the original measurable values, the measurable-superset formula and fixed-space uniqueness, adds two hand calculations and a strict trim example, and traces the exact residual call. The cut and restriction proof is inherited from Chapter 15. [Textbook proof](chapters/03-measure-of-measurable.md#measure-of-measurable)
+
+### Chapter 13 §13.4.30 — Inverting nonzero fractional ideals
+
+- **Classical source.** J. S. Milne supplies the cited prime-product containment lemma, fractional ideal group theorem and quadratic integer basis. [Printed references](sources/SOURCES.md#ch13-dedekind-fractional-ideal-inversion)
+- **Formal contributions.** Kenji Nakagawa, Anne Baanen and Filippo A. E. Nuccio are credited in the pinned inverse and Dedekind ideal files. The Mathlib community supplies the algebra and torsion infrastructure, and Levent Alpöge with Claude supplies the A2 matrix consumer. [Declaration map](sources/SOURCES.md#ch13-dedekind-fractional-ideal-inversion)
+- **Book exposition.** Hongmin Li with Codex assistance connects the fixed minimal-prime-product proof and the converse to the primary-sum source graph. The page reuses the proofs and examples of §§17.4.20–21 and evaluates both examples by the original inverse test. [§13.4.30](chapters/13-dedekind-fractional-ideal-inversion.md)

@@ -5833,6 +5833,10 @@ The A2 statements and implementations are due to Levent Alpöge with Claude, usi
 
 [Expository] [Lean, read]. Factor the annihilator of each torsion element, use complementary ideal powers to project it, and separate every finite relation in the same module. Finite generation gives a common annihilator, so the one-prime cyclic decompositions assemble into the equivalence used by the original matrix action. [Proof and two worked calculations](13-primary-torsion-internal-direct-sum.md) · [Fixed sources](../sources/SOURCES.md#chapter-13-primary-torsion-as-an-internal-direct-sum)
 
+### 13.4.30 Inverting nonzero fractional ideals
+
+[Lean, read] [Expository]. The original product test defines the inverse candidate in the same fraction field. A minimal prime product and integral closedness give the unit equation, which supplies cancellation and reverse divisibility for the annihilator factorization. [Proof and calculations](13-dedekind-fractional-ideal-inversion.md) · [Fixed sources](../sources/SOURCES.md#ch13-dedekind-fractional-ideal-inversion)
+
 ## 13.5 Remarks, formalization notes, and Masullo's counterpart
 
 ### 13.5.1 Ongoing community pruning and dead-code removal
