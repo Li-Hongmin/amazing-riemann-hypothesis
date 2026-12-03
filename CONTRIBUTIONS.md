@@ -2694,6 +2694,12 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Formalization and verification.** Levent Alpöge with Claude supplied the A2 declarations and ambiguity-bound assembly. The ledger credits the pinned Mathlib files and the inertia section by Andrew Yang and Thomas Browning. Andrew Sutherland supplied the kernel export and James Shore published the dependency data used for the name matches. [Source ledger](sources/SOURCES.md#chapter-11-finite-characters-with-fixed-ramification-support) · [Dependency release](https://github.com/james-shore/rh-proof-dependencies/releases/tag/v0.2.1)
 - **Textbook work.** Hongmin Li with Codex assistance supplied the English proof, the root-choice argument, the consumer correspondence, the two worked calculations and the hypothesis comparisons. [§11.4.3.24](chapters/11-the-window-bound-vwin.md#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support)
 
+### Chapter 11 finite torsion-free PID basis
+
+- **Anne Baanen and Mathlib contributors.** The pinned library constructs the basis by a finite product, a submodule recursion and transport by the inverse to the multiplication map onto its range. [Fixed Mathlib source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FreeModule/PID.lean#L280-L390)
+- **Levent Alpöge with Claude.** A2 applies the free instance to the original local integer rings and uses the same chosen integral basis in the unramified residue calculation. [A2 source locations](sources/SOURCES.md#chapter-11-finite-torsion-free-pid-basis)
+- **Hongmin Li with Codex.** The book reconstructs the finite-family proof, the return of coordinates to the original module, the unramified reduction, and two complete hand calculations with hypothesis tests. [§11.4.3.26](chapters/11-finite-torsion-free-pid-basis.md#finite-torsion-free-pid-basis)
+
 ### Chapter 11 ramification indices and residue degrees in towers
 
 - **Levent Alpöge with Claude.** The A2 archive forms the original valuative and integer-ring tower in `Integers.lean` and applies its ramification law at both edges of the restriction argument in `UnramifiedRes.lean`. [Source map](sources/SOURCES.md#chapter-11-ramification-residue-tower)

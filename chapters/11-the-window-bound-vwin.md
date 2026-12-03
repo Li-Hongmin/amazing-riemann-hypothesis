@@ -1176,6 +1176,8 @@ $$
 \mathrm{res}\bigl(\mathrm{Tr}_{\mathcal O_L/\mathcal O_K}(y)\bigr)=\mathrm{Tr}_{k_L/k_K}(\mathrm{res}\,y).
 $$
 
+[§11.4.3.26](11-finite-torsion-free-pid-basis.md#finite-torsion-free-pid-basis) constructs the integral basis from a finite generating family in the original upper integer ring.
+
 **Proof.** The ring $\mathcal O_L$ is a finite free $\mathcal O_K$-module (a finitely generated torsion-free module over a discrete valuation ring). Choose a basis $b_1,\dots,b_m$ (`Module.Free.chooseBasis`), so $m=[L:K]$ (`finrank_integer`, `Integers.lean:88`). Every element of $k_L$ is the residue of some $y=\sum c_ib_i$, and $\mathrm{res}\,y=\sum\mathrm{res}(c_i)\,\mathrm{res}(b_i)$ (`residue_eq_sum_repr`, `UnramifiedNormSurj.lean:37–44`), so the residues $\bar b_i$ span $k_L$ over $k_K$. Since $e=1$, the count $m=[L:K]=f=[k_L:k_K]$ shows that $m$ spanning vectors form a basis (`residueBasis`, `UnramifiedNormSurj.lean:52–61`, through Mathlib's `basisOfTopLeSpanOfCardEqFinrank`). With respect to these two bases the matrix of multiplication by $\mathrm{res}\,y$ on $k_L$ is the entrywise residue of the matrix of multiplication by $y$ on $\mathcal O_L$ (`leftMulMatrix_residueBasis`, `:76–81`). Norm and trace are determinant and trace of this matrix, and the residue map is a ring homomorphism, so it commutes with determinant and trace (`:83–94`). $\square$
 
 The hypothesis $e=1$ is used exactly once, in the dimension count. Example 3 shows what happens without it.

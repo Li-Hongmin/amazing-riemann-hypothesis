@@ -121,6 +121,8 @@ $$
 $$
 Strictness recovers the same $e(K,M)$ as Lemma 1. The prime residue fields identify with $k_K,k_L,k_M$ by the maximal-ideal case of Lemma 2, compatibly on every lift. They are finite, and the basis calculation gives multiplication of the three actual residue dimensions. This proves the claim on the original objects. [A2 `Integers.lean:16–18,55–83,130–181`](../sources/SOURCES.md#chapter-11-ramification-residue-tower)
 
+The PID construction of the finite free basis used on the upper integer-ring edge is given in [§11.4.3.26](11-finite-torsion-free-pid-basis.md#finite-torsion-free-pid-basis).
+
 ## Return to the restriction square
 
 Use the two given towers $K\to L\to L'$ and $K\to K'\to L'$ and the compatible valuations of [§11.4.3.17](11-the-window-bound-vwin.md#114317-arithmetic-realization-of-the-non-archimedean-local-class-formation-localclassformation). The proof at `UnramifiedRes.lean:56–65` obtains the composite valuative extension through $K'$ and makes $L'/K$ finite via $K'/K$ and $L'/K'$. Restricting scalars gives finiteness of $L'/L$: a finite spanning family over $K$ spans over $L$ as well. The two calls at lines 61–62 now compute the ramification index in the same $\mathcal O_{L'}$:
