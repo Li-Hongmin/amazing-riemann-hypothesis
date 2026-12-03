@@ -10094,6 +10094,7 @@ Source IDs A2 (Levent Alpöge with Claude, 2026, joined archive) and M0 (Mathlib
 - [Chapter 14, §14.4.2](../chapters/14-masullos-trace-formula-route.md#1442-poisson-summation-and-jumps-on-the-local-logarithmic-lattice) · [Chapter 14 factorial ratios and the Banach exponential](#chapter-14-factorial-ratios-and-the-banach-exponential) · [Chapter 14 differentiating the Banach exponential](#chapter-14-differentiating-the-banach-exponential) · [Chapter 14 the logarithm of a near-identity unitary matrix](#chapter-14-the-logarithm-of-a-near-identity-unitary-matrix)
 - [Chapter 14, §14.4.2.1](../chapters/14-masullos-trace-formula-route.md#14421-fourier-completeness-on-the-circle-and-pointwise-reconstruction) · [4. Mathlib at the pinned commit](#4-mathlib-at-the-pinned-commit)
 - [Chapter 14, §14.4.2.2](../chapters/14-masullos-trace-formula-route.md#14422-stoneweierstrass-for-the-circle-character-algebra) · [4. Mathlib at the pinned commit](#4-mathlib-at-the-pinned-commit)
+- [Dini's theorem and uniform convergence of monotone limits](../chapters/14-dini-monotone-limits.md) · [Declaration and classical sources](#chapter-14-dini-monotone-uniform-limits)
 - [Chapter 14, §14.4.2.3](../chapters/14-masullos-trace-formula-route.md#14423-continuous-functions-are-dense-in-l2-of-the-circle) · [4. Mathlib at the pinned commit](#4-mathlib-at-the-pinned-commit)
 - [Chapter 14, §14.4.2.3.1](../chapters/14-masullos-trace-formula-route.md#144231-finite-measure-simple-functions-in-lp) · [4. Mathlib at the pinned commit](#4-mathlib-at-the-pinned-commit)
 - [Chapter 14, §14.4.2.4](../chapters/14-masullos-trace-formula-route.md#14424-urysohn-cutoffs-with-finite-measure) · [4. Mathlib at the pinned commit](#4-mathlib-at-the-pinned-commit)
@@ -19387,3 +19388,34 @@ Mathlib is pinned by `lean/lake-manifest.json:6–13` at `0df444a360eaa60ab8c11d
 - **[Lean, read] Weak closure and separation.** A2 manifest lines 6–15 pin Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Jireh Loreaux’s `Convex.toWeakSpace_closure` and `toWeakSpace_closedConvexHull_eq` occupy lines 33–67. Bhavik Mehta and Yaël Dillies supply the gauge and strict separation bodies at lines 55–85, 95–149, 198–236 and 339–365. Kalle Kytölä and Moritz Doll supply the product evaluation tests and the weak-space identity. This is author-level local R3 for those bodies. `WeakSpace.lean` SHA-256 `0e026f535c5c0176abfedbba42f388aa224bc0c6e673c785d46e435aa5a1e8fb`. [WeakSpace](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/LocallyConvex/WeakSpace.lean#L33-L67) · [Separation](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/LocallyConvex/Separation.lean) · [WeakBilin](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Module/Spaces/WeakBilin.lean#L93-L117)
 - **[Lean, read] Hilbert and A2 supply.** Zhouhang Zhou, Sébastien Gouëzel and Frédéric Dupuis supply `innerSL`, `innerSL_apply_norm`, the norm-square formula and `Filter.Tendsto.inner`. Dupuis's `InnerProductSpace.toDual` is the Hilbert representation. A2, Levent Alpöge with Claude, uses the norm-topology graph and the a.e. subsequence in `src/Formalism/SharpRestriction/CuspSpanNormBounds/BridgeCSchur.lean:187–229`. Its JetHarmonics bodies `MemLpTwoAndTendstoOfCauchyOfAeTendsto.lean:6–44` and `TendstoIntegralInnerOfTendstoELpNormTwo.lean:7–23` use the earlier `LpSpace/Complete.lean:73–84,110–138,378–380` and `L2Space.lean:134–196`. A2 joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. [Hilbert dual](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/InnerProductSpace/Dual.lean#L129-L174)
 - **[Expository] Sequence proofs and examples.** Hongmin Li with Codex supplies the same-tail selection, the finite Hilbert estimate and the boundary examples. [Open] The fixed-pin search located the convex closure result directly. Dedicated sequence statements for the tail selection and for the Hilbert estimate remain unlocated, and independent mathematical review of this exposition is pending. [Community] The prior compiled graph receipt for `Tlin_cont` remains at its recorded scope. This companion adds source reading. [Textbook](../chapters/WEAK_LIMITS_TAIL_CONVEX_AVERAGES_AND_HILBERT_CESARO_TEXTBOOK_EN.md) · [Compiled graph release](https://github.com/aapolipponen/rh-lean-check-lumi/releases/tag/dependency-graph-1)
+
+### Chapter 14 Dini monotone uniform limits
+<a id="chapter-14-dini-monotone-uniform-limits"></a>
+
+- **Classical sources [Paper].** Ulisse Dini, *Fondamenti per la teorica delle
+  funzioni di variabili reali*, Pisa, T. Nistri, 1878, viii + 407 pp., catalogue
+  evidence for authorship and edition. Martin Klazar, *Mathematical Analysis III*,
+  Lecture 8, 21 November 2019, pp. 2–3, gives the metric-sequence statement
+  and finite-cover proof. Retrieved 2026-12-04 (+08). Lecture PDF SHA-256
+  `10b9d5ae35ba112b3357e455f8cc590508d130784381bc899af7a465ecbaca27`. [Dini catalogue](https://archimede.dimai.unifi.it/archimede/matematicaitaliana/schede_opere/43dini78.html) · [Klazar lecture](https://kam.mff.cuni.cz/~klazar/pr8_19_MAIII_eng.pdf#page=2)
+- **Pinned declarations [Lean, read].** Jireh Loreaux, Mathlib
+  `Topology/UniformSpace/Dini.lean`, SHA-256
+  `c24dc858a3de09adef781ab638e84a78c25a00a27565e09e52b748195082eec0`.
+  Commit `0df444a360eaa60ab8c11dca51a86af692955474`, fixed by
+  A2 `lean/lake-manifest.json:6–15`. The `Monotone` local, local-on,
+  uniform and uniform-on proofs are at lines 52–70, 75–81, 86–90 and
+  95–100. The corresponding `Antitone` declarations are at lines 108–112,
+  117–121, 126–129 and 133–137. The two `ContinuousMap` declarations are
+  at lines 150–154 and 159–162. `LocallyUniformConvergence.lean:127–148`
+  supplies the compact-space and compact-set equivalences.
+  `CompactConvergence.lean:100–144,239–247` supplies the compact-open
+  convergence conversion. [Dini](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Dini.lean#L48-L164) · [Local-to-uniform](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean#L127-L148) · [Compact-open](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/CompactConvergence.lean#L239-L247)
+- **Archive and chapter use.** A2 archive SHA-256
+  `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`.
+  `src/GroundTheory/HeightsAndTheta/Heights/ComplexAnalyticSets/PSliceRegTailMass.lean:15–71`
+  uses `Antitone.tendstoUniformlyOn_of_forall_tendsto` at line 52.
+  `Heights/ArithmeticBezout/Assembly.lean:161,578–585` imports and uses it.
+  The formal comparison for the Chapter 14 Poisson lemma is
+  `Real.tsum_eq_tsum_fourier`, whose body calls uniform Fourier
+  reconstruction from summability. The Dini page is [Expository] at that
+  reading entry. [A2 archive catalogue](#a2) · [Pinned Poisson](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/PoissonSummation.lean#L103-L117) · [Textbook page](../chapters/14-dini-monotone-limits.md)

@@ -1,0 +1,92 @@
+# Dini's theorem and uniform convergence of monotone limits
+
+## Motivation
+
+Suppose $F_i$ converges to $f$ at each point of a compact space. The index beyond which the error is small can depend on the point. If every later function stays between an earlier approximant and the limit, then every point that has reached the desired accuracy keeps it. Dini's theorem turns this persistence into one tail that works on the whole compact space.
+
+In Chapter 14 the same distinction between a pointwise tail and a common tail matters for Fourier reconstruction and polynomial approximation. The hypotheses governing those tails depend on how the approximants are obtained. [Circle reconstruction](14-masullos-trace-formula-route.md#14421-fourier-completeness-on-the-circle-and-pointwise-reconstruction) · [Bernstein approximation](14-masullos-trace-formula-route.md#144221-bernstein-polynomials-and-interval-weierstrass-approximation)
+
+## First example: an exact uniform error
+
+On $[0,1]$ let $F_n(x)=x^n(1-x)$ for $n\ge1$. Each $F_n$ is continuous and $0\le F_{n+1}(x)=xF_n(x)\le F_n(x)$. At $x<1$ the geometric factor tends to zero, and $F_n(1)=0$ for every $n$. Thus the pointwise limit is the continuous zero function. Differentiating in the interior gives
+$$
+ F_n'(x)=x^{n-1}\bigl(n-(n+1)x\bigr).
+$$
+The derivative is positive before $n/(n+1)$ and negative after it. Both endpoint values are zero. Therefore
+$$
+ \|F_n\|_\infty=\frac{1}{n+1}\left(\frac{n}{n+1}\right)^n<\frac{1}{n+1}.
+$$
+For strict error below $\varepsilon>0$, every $n\ge\max(1,\lfloor1/\varepsilon\rfloor)$ suffices. Dini's theorem will give convergence from the qualitative hypotheses alone. Here the rate comes from maximizing this particular error.
+
+## Definitions: tails and neighborhoods
+
+Let $I$ be a nonempty directed preorder. Every pair of indices has a common upper bound and therefore so does every nonempty finite list, by induction. The tail filter $\operatorname{atTop}$ consists of the sets containing $\{j\in I:i\le j\}$ for some $i$. The family $F_i:X\to\mathbb R$ is increasing if $F_i(x)\le F_j(x)$ for all $x$ whenever $i\le j$. Reversing the inequality everywhere defines a decreasing family. These inequalities concern the index, with the spatial variable held fixed.
+
+Pointwise convergence along this filter says that for every $x$ and $\varepsilon>0$ the inequality $|F_j(x)-f(x)|<\varepsilon$ holds for every $j$ beyond some index. Uniform convergence on $S\subseteq X$ says that for each $\varepsilon>0$ a single index works for every $x\in S$. For **local uniform convergence on $S$** in the pinned Mathlib sense, the quantifiers are
+$$
+ \forall \varepsilon>0,\ \forall x\in S,\ \exists U\ni x,\ \exists i_0\in I,\
+ \forall j\ge i_0,\ \forall y\in U,\quad |F_j(y)-f(y)|<\varepsilon,
+$$
+where $U$ is a neighborhood in the subspace $S$. The neighborhood can depend on $\varepsilon$. The condition that there is one neighborhood of each point on which the convergence is uniform gives this condition. On a locally compact Hausdorff domain the converse follows by taking a compact neighborhood and applying the finite-cover argument below for each tolerance on that compact neighborhood. [Mathlib local convergence definitions and discussion](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean#L11-L57)
+
+## Lemma: the absolute error decreases
+
+Let $F_i$ be increasing and converge pointwise to $f$ along the tail filter. Fix $x$ and an index $i$. If $F_i(x)>f(x)$, choose the pointwise tail at $x$ with tolerance $(F_i(x)-f(x))/2$. An index $j$ above both $i$ and the start of that tail satisfies $F_j(x)\ge F_i(x)$ by monotonicity and $F_j(x)<F_i(x)$ by the tail bound. Hence $F_i(x)\le f(x)$. Consequently, for $j\ge i$,
+$$
+ 0\le f(x)-F_j(x)\le f(x)-F_i(x).
+$$
+For a decreasing family, apply the increasing case to $-F_i\to -f$. The resulting error is $F_i-f$. In either direction, $e_i=|F_i-f|$ is a decreasing family of nonnegative functions tending pointwise to zero. This step uses order and pointwise convergence.
+
+## Theorem: Dini on a space and on a compact set
+
+Suppose all $F_i$ and $f$ are continuous on $X$, the family is increasing or decreasing, and $F_i\to f$ pointwise along $\operatorname{atTop}$. Then the convergence is locally uniform in the sense above. If $X$ is compact it is uniform. The same conclusions apply on a subset $S$ when the continuity, monotonicity and pointwise convergence hypotheses hold on $S$ in its subspace topology. Uniform convergence on the whole subset follows when $S$ is compact. Sequences are the case $I=\mathbb N$.
+
+**Proof by open sets and a finite subcover.** Work on the subspace under consideration. Fix $\varepsilon>0$ and let $U_i=\{y:e_i(y)<\varepsilon\}$. Continuity of each approximant and of the limit makes $e_i$ continuous and $U_i$ open. Pointwise convergence gives an $i$ with $x\in U_i$ for each $x$. For all $j\ge i$ the error lemma gives $e_j(y)\le e_i(y)<\varepsilon$ on $U_i$. This is the local assertion, including the use of the original tail filter at every point.
+
+If the subspace is compact and nonempty, take a finite subcover $U_{i_1},\ldots,U_{i_m}$. Directedness gives an upper bound $i_0$ of these indices. At any $y$ at least one $U_{i_k}$ contains $y$, so for all $j\ge i_0$ the error $e_j(y)$ is less than $\varepsilon$. An empty subspace has a vacuous uniform estimate.
+
+In fact the patching step takes local uniform convergence as its sole convergence hypothesis. For each $x$ take an open neighborhood inside its tolerance neighborhood and choose finitely many that cover the compact space. For an arbitrary filter on the indices, intersect the finitely many corresponding eventual sets. Their intersection belongs to the filter and gives the uniform estimate. On $\operatorname{atTop}$ this intersection contains the tail above a common upper bound. Uniform convergence implies the local condition by taking the whole space as neighborhood.
+
+**Equivalent proof by closed bad sets.** Let $B_i=\{y:e_i(y)\ge\varepsilon\}$. These sets are closed in the compact space and $B_j\subseteq B_i$ for $j\ge i$. Pointwise convergence means $\bigcap_i B_i=\varnothing$. If every $B_i$ were nonempty, each finite intersection would contain the nonempty $B_j$ for a common upper bound $j$. Compactness, in its finite-intersection form for closed sets, would give a point in the full intersection. Thus some $B_{i_0}$ is empty and all later bad sets are empty. The two proofs use complementary sets $B_i=X\setminus U_i$ and the same finite upper-bound property. In particular compactness converts local control to global control, while continuity supplies the open good sets and monotonicity makes them persist. [Classical sequence proof, Klazar, Lecture 8, pp. 2–3](https://kam.mff.cuni.cz/~klazar/pr8_19_MAIII_eng.pdf#page=2)
+
+### The conclusion in $C(K)$
+
+For a compact space $K$, write $C(K)=C(K,\mathbb R)$ with the supremum norm. A continuous real function on nonempty compact $K$ has compact image, so the norm equals the maximum of its absolute value. For empty $K$ take the norm to be zero. Applying uniform convergence with tolerance $\varepsilon/2$ gives $\|F_j-f\|_\infty\le\varepsilon/2<\varepsilon$ on the resulting tail. Conversely, if $\|F_j-f\|_\infty<\varepsilon$ eventually, then the same tail works at every point. Thus the theorem gives convergence in the norm topology of $C(K)$.
+
+On a general $X$, the local conclusion gives uniform convergence on each compact subset by restriction and patching. This implies convergence in the compact-open topology on $C(X,\mathbb R)$: a subbasic neighborhood of $f$ prescribes $f(K_0)\subset V$ for compact $K_0$ and open $V\subset\mathbb R$. If $f(K_0)$ and $\mathbb R\setminus V$ are both nonempty, their distance is positive by compactness of $f(K_0)$ and closedness of $\mathbb R\setminus V$. Uniform approximation on $K_0$ within this distance puts $F_j(K_0)$ in $V$. The empty-image and all-real cases impose no constraint. Finite intersections of such requirements hold on a common tail. This accounts for the topology in the bundled Lean statement.
+
+## What fails when one hypothesis is removed
+
+**Limit continuity.** On $[0,1]$ take $F_n(x)=x^n$, $n\ge1$. The sequence is decreasing since multiplying by $x\in[0,1]$ decreases a nonnegative power. It tends to zero for each $x<1$ and stays equal to one at $1$. Its limit is discontinuous at $1$. The absolute error is $x^n$ for $x<1$ and zero at $1$. It is at most one and tends to one as $x\uparrow1$ with $n$ fixed, so its supremum is exactly one at every index. Local uniform convergence fails at $1$ as every relative neighborhood there contains points arbitrarily close to $1$ from below.
+
+**Compactness.** On $[0,1)$ the same $x^n$ decreases pointwise to zero, now a continuous limit. The relatively open sets $[0,1-1/m)$, $m\ge2$, cover $[0,1)$, and any finite subfamily stops at its largest endpoint below one. The space is therefore noncompact. Again $\sup_{0\le x<1}x^n=1$ for every $n$. For each $a<1$ with $a\ge0$, the supremum on $[0,a]$ is $a^n\to0$. Given a point $x<1$ choose $x<a<1$ to obtain a fixed relative neighborhood of $x$ with uniform convergence. This example retains even that stronger local property.
+
+**Monotonicity.** On $[0,1]$ put $p_n(x)=\max(0,1-|2nx-1|)$ for $n\ge1$. It rises linearly from zero to one on $[0,1/(2n)]$, falls linearly to zero at $1/n$, and is zero beyond. For each $x>0$ it is eventually zero and $p_n(0)=0$ throughout, so the continuous functions have continuous pointwise limit zero. The old and new peaks compare in opposite directions at $1/(2n)$ and $1/(2(n+1))$, because each function reaches one only at its own peak. Hence this sequence is neither increasing nor decreasing. For all $n$, $\|p_n\|_\infty=1$. Lebesgue $L^2$ on this same interval gives
+$$
+ \|p_n\|_2^2
+ =\int_0^{1/(2n)}(2nx)^2\,dx+
+   \int_{1/(2n)}^{1/n}(2-2nx)^2\,dx
+ =\frac1{6n}+\frac1{6n}=\frac1{3n}.
+$$
+Thus even simultaneous pointwise and $L^2$ convergence leaves the peak error unchanged.
+
+**Approximant continuity.** On $[0,1]$ use $q_n=\mathbf 1_{(0,1/n]}$. The sets on which $q_n=1$ shrink with $n$, so $q_n$ is decreasing. It is identically zero at $0$, and for $x>0$ it equals zero once $n>1/x$. The limit is the continuous zero function. Every $q_n$ is discontinuous at $0$ and has supremum norm as a bounded function equal to one, attained at $1/(2n)$. At tolerance $1/2$ the bad set $(0,1/n]$ excludes $0$, although its closure contains $0$. These bad sets have all finite intersections nonempty and empty total intersection. The closedness step in the proof is precisely the one that fails.
+
+## Notes on the fixed Lean proof
+
+**[Lean, read]** At Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, Jireh Loreaux's `Monotone.tendstoLocallyUniformly_of_forall_tendsto` uses a preordered index and a normed lattice additive commutative group with ordered addition and a solid norm. It uses `atTop` on the original index type. The proof splits off the bottom-filter case, where eventual statements are vacuous. In the proper-filter case, passing the inequality on each tail to the limit gives $F_i\le f$ pointwise. Pointwise convergence supplies an index with small norm error at the fixed point. The corresponding strict norm sublevel is open by continuity. Later errors have smaller lattice absolute value because both differences $F_i-f$ and $F_j-f$ are nonpositive. Solidity carries that comparison to the norms. For real targets this is the absolute-error lemma above. [Mathlib Dini proof, lines 39–70](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Dini.lean#L39-L70)
+
+**[Lean, read]** `Monotone.tendstoLocallyUniformlyOn_of_forall_tendsto` restricts to the subtype of points in the set. `Monotone.tendstoUniformlyOn_of_forall_tendsto` then uses the compact-set local-to-uniform theorem, and `Monotone.tendstoUniformly_of_forall_tendsto` uses its compact-space form. The names in `Antitone` have separate definitions that apply the corresponding `Monotone` lemmas to the order dual of the target. This changes the order and keeps the topology and norm. The compact-space supplier chooses a finite neighborhood subcover at a fixed entourage, then combines its finitely many eventual estimates. The compact-set supplier passes to the compact subtype. [Dini wrappers, lines 72–139](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Dini.lean#L72-L139) · [Compactness supplier, lines 127–148](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean#L127-L148)
+
+**[Lean, read]** `ContinuousMap.tendsto_of_monotone_of_pointwise` reads continuity from the bundled maps and converts their local uniform convergence to compact-open convergence. `ContinuousMap.tendsto_of_antitone_of_pointwise` uses the order dual. The compact-open conversion tests uniform convergence on each compact subset. The $C(K)$ norm conclusion above specializes this topology to the compact real case. [Bundled Dini, lines 143–164](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Dini.lean#L143-L164) · [Compact-open conversion, lines 239–247](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/CompactConvergence.lean#L239-L247)
+
+**Archive use and reading status.** Chapter 14 uses Dini as a classical companion. Its Poisson lemma takes uniform tails from summable coefficient bounds and uses circle $L^2$ completeness to identify the resulting continuous function pointwise. The corresponding pinned `Real.tsum_eq_tsum_fourier` uses the same summability and reconstruction interfaces. A2's Eisenstein row and half-weight periodization call its inverse-power-decay wrapper. A separate A2 theorem calls `Antitone.tendstoUniformlyOn_of_forall_tendsto`: `GroundTheory.Heights₂.Heights.SliceRegTailMass.proof` in `PSliceRegTailMass.lean:15–71` extends each regularization tail at zero by its right limit, given by a weighted finite component sum. Antitonicity passes to those endpoint values by taking the same right limit in the tail inequalities. The resulting functions tend pointwise to zero as the cutoff increases, including at zero by summing the component limits. The proof then uses the compact interval $[0,1]$ to get one cutoff for every $0<t\le1$. `ArithmeticBezout/Assembly.lean:161,578–583` imports and uses that production. These source readings have local author-level R3 for the cited Dini bodies, direct compactness supplier and application. Fresh pinned kernel replay, compiled declaration reachability from `Main`, independent mathematical review and peer review remain separately [Open]. [Source register](../sources/SOURCES.md#chapter-14-dini-monotone-uniform-limits) · [Pinned Poisson call](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/PoissonSummation.lean#L103-L117)
+
+## Return to Chapter 14
+
+- **Pointwise, uniform and $L^2$.** Pointwise convergence permits a different index at each point. The supremum norm requires one tail across the domain. On a space of finite mass, $\|u\|_2\le\mu(K)^{1/2}\|u\|_\infty$ for a bounded measurable $u$, with factor one on the normalized circle. The peak calculation shows why the Hilbert norm alone gives no uniform estimate. Circle reconstruction uses the existing continuous representative and full support to pass from equality in $L^2$ to equality everywhere. [Fourier completeness and pointwise reconstruction](14-masullos-trace-formula-route.md#14421-fourier-completeness-on-the-circle-and-pointwise-reconstruction) · [$L^2$ density](14-masullos-trace-formula-route.md#14423-continuous-functions-are-dense-in-l2-of-the-circle)
+- **Operator norm.** For operators, the supremum is over the unit ball of inputs. In the chapter's Fourier multiplier example, an almost-everywhere uniform bound on the difference of multiplier symbols gives an operator norm bound on $L^2$. Applying Dini to a real monotone continuous symbol family on a compact parameter space would first give a scalar uniform error. A multiplier bound would then be a separate step. [Fourier convolution and the reflected Mellin multiplier](14-masullos-trace-formula-route.md#14427-fourier-convolution-and-the-reflected-mellin-multiplier)
+- **Density and constructive approximation.** Stone–Weierstrass constructs an approximant from a point-separating algebra for every tolerance. Its two finite subcovers patch interpolants by pointwise maxima and minima. Dini starts with a specified ordered family and uses its order to propagate a small error into one tail. Bernstein's general convergence comes from mass one, uniform continuity and a variance bound for distant samples. For the particular quadratic in the Bernstein section, the already computed error $x(1-x)/n$ happens to decrease from above, so that example also fits Dini. Its exact rate is supplied by the calculation. [Stone–Weierstrass](14-masullos-trace-formula-route.md#14422-stoneweierstrass-for-the-circle-character-algebra) · [Bernstein](14-masullos-trace-formula-route.md#144221-bernstein-polynomials-and-interval-weierstrass-approximation)
+- **Approximate identities.** Chapter 15 obtains norm approximation from continuity of translation, mass one and concentration near the identity. Those hypotheses control a near/far split in an integral and require no pointwise order in the approximants. The resulting $L^1$ and $L^2$ limits feed the chapter's Mellin–Plancherel comparison. [Haar approximate identities](15-haar-approximate-identities.md) · [Mellin–Plancherel](14-masullos-trace-formula-route.md#mellinplancherel-on-the-positive-multiplicative-group)
+
+The proofs and calculations on this page are textbook exposition [Expository]. The classical theorem bears Ulisse Dini's name. Klazar's lecture gives a modern metric-sequence version and the open-cover proof. [Dini bibliography, University of Florence](https://archimede.dimai.unifi.it/archimede/matematicaitaliana/schede_opere/43dini78.html) · [Klazar, Lecture 8, pp. 2–3](https://kam.mff.cuni.cz/~klazar/pr8_19_MAIII_eng.pdf#page=2)

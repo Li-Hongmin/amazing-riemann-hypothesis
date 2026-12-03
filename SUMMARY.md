@@ -225,6 +225,7 @@
 # Part IV. Comparison and assessment
 
 - [14. Masullo's trace-formula route](chapters/14-masullos-trace-formula-route.md)
+  - [Dini's theorem and uniform convergence of monotone limits](chapters/14-dini-monotone-limits.md)
   - [Norm-preserving Tietze extension and spectral restriction](chapters/14-norm-preserving-tietze-extension.md)
 <!-- Chapter 14 includes §14.4.2.2.1 (#144221-bernstein-polynomials-and-interval-weierstrass-approximation). -->
 <!-- Chapter 14 includes §14.4.2.10.1 (#countable-bochner-exchange) on integrating a countable sum of Bochner integrable functions. -->

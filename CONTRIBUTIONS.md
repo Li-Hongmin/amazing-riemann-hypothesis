@@ -4107,3 +4107,10 @@ Edvard Phragmén and Ernst Lindelöf supply the classical principle, and Jacques
 ### Chapter 2 §2.3.2.14 · Weak limits and averages
 
 - Frigyes Riesz supplies the 1910 completeness comparison. Stanisław Mazur supplies convex approximation and Stefan Banach and Stanisław Saks supply the historical strong Cesàro theorem. Jireh Loreaux and the Mathlib contributors supply the pinned weak-topology arguments. Levent Alpöge with Claude supply the original A2 convergence calls. Aapo Lipponen and the LUMI contributors supply the inherited compiled graph. Hongmin Li with Codex wrote the English proofs, estimate, examples and Chapter 2 reading path. [Companion](chapters/WEAK_LIMITS_TAIL_CONVEX_AVERAGES_AND_HILBERT_CESARO_TEXTBOOK_EN.md) · [Sources](sources/SOURCES.md#ch02-weak-averages-sources)
+
+### Chapter 14 Dini companion
+
+- **Ulisse Dini and Martin Klazar.** The classical theorem bears Dini's name. Klazar supplies the cited compact-metric sequence exposition. [Classical records](sources/SOURCES.md#chapter-14-dini-monotone-uniform-limits)
+- **Jireh Loreaux, Sébastien Gouëzel and Mathlib contributors.** Loreaux authored the pinned Dini development. Gouëzel authored the local uniform convergence module. The wider Mathlib community supplies the bundled compact-open and ordered norm infrastructure. [Dini development](https://github.com/leanprover-community/mathlib4/pull/19068) · [Local convergence source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean)
+- **Levent Alpöge with Claude.** The A2 authors supply the slice-tail mass application and the separate periodization consumers of Mathlib Poisson summation. Alessandro Masullo supplies the human draft discussed in Chapter 14. [Archive and chapter sources](sources/SOURCES.md#chapter-14-dini-monotone-uniform-limits)
+- **Hongmin Li with AI assistance.** Wrote the directed-net and local-uniform textbook proofs, examples and comparisons and read the fixed formal declarations and consumer edges. [Chapter 14 companion](chapters/14-dini-monotone-limits.md)

@@ -2063,3 +2063,15 @@ Local R3 [Lean, read] covers the specified Mathlib multiplier and strip producer
 ### Chapter 2 §2.3.2.14 · Weak limits, a companion to the P1 background
 
 Local R3 [Lean, read] for `Convex.toWeakSpace_closure`, `toWeakSpace_closedConvexHull_eq`, their weak-evaluation and separation bodies, and the Hilbert evaluation and dual representation bodies. The tail choice and Hilbert Cesàro estimate are hand proofs. The original A2 comparisons are `BridgeCSchur.Tlin_cont` and the JetHarmonics norm and a.e. convergence callers. The inherited compiled reachability receipt covers `Tlin_cont`. [Companion](../chapters/WEAK_LIMITS_TAIL_CONVEX_AVERAGES_AND_HILBERT_CESARO_TEXTBOOK_EN.md) · [Source ledger](../sources/SOURCES.md#ch02-weak-averages-sources)
+
+### Chapter 14, Dini's theorem as a convergence companion
+
+Local author R3 [Lean, read] covers the Monotone and Antitone Dini bodies,
+the ContinuousMap bundles, and the compact local-to-uniform supplier.
+The chapter's classical Poisson lemma and Mathlib correspondence use
+summable tails and circle reconstruction. In A2 the independent
+`SliceRegTailMass.proof` invokes the Antitone compact-set declaration at
+`PSliceRegTailMass.lean:52`, and `ArithmeticBezout/Assembly.lean:578–585`
+uses the resulting common cutoff in its slice argument. Source reading
+is recorded separately from [Open] kernel replay, compiled reachability
+from `Main`, independent mathematical review and peer review. [Textbook](../chapters/14-dini-monotone-limits.md) · [Sources](../sources/SOURCES.md#chapter-14-dini-monotone-uniform-limits)

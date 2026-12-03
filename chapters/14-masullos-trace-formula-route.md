@@ -1007,6 +1007,13 @@ the circle-specific approximation and uniqueness arguments above
 · [`HilbertBasis.hasSum_repr`, `Mathlib/Analysis/InnerProductSpace/l2Space.lean`, lines 446–447](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L446-L447)
 · [`HilbertBasis.mk`, same file, lines 540–541](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L540-L541)
 
+**Companion on convergence.** The summable Fourier coefficients above give a
+uniform tail. For a given family of continuous real functions with pointwise
+order and a continuous pointwise limit, compactness gives a uniform tail by
+[Dini's theorem](14-dini-monotone-limits.md). The companion compares pointwise,
+$L^2$, supremum-norm and operator-norm convergence at the corresponding
+Chapter 14 arguments. [Expository]
+
 #### 14.4.2.2 Stone–Weierstrass for the circle character algebra
 
 **Motivation.** The library proof behind the circle Fourier basis starts
@@ -1463,6 +1470,11 @@ subsequent consumers, see [the circle density proof](#14423-continuous-functions
 [the Urysohn construction](#14424-urysohn-cutoffs-with-finite-measure)
 and [the Hilbert expansion](01-statement-and-fidelity.md#1228-hilbert-expansion-and-the-norm-behind-poisson-summation).
 [Bernstein, pp. 1–2](https://nonagon.org/ExLibris/sites/default/files/pdf/Bernstein-1912.pdf) · [Source ledger](../sources/SOURCES.md#chapter-14-bernstein-polynomials-and-interval-weierstrass)
+
+The [Dini companion](14-dini-monotone-limits.md#return-to-chapter-14) compares
+this explicit variance estimate with the finite-cover argument for an already
+specified monotone family. The quadratic example above satisfies both sets of
+hypotheses. [Expository]
 
 #### 14.4.2.3 Continuous functions are dense in $L^2$ of the circle
 
@@ -2812,6 +2824,10 @@ assembly at lines 41–45 and 57–58 yields the almost-everywhere
 $L^2$ assertion. Masullo's positive-width strip trace comparison
 remains [Open].
 [Archive provenance and declaration path](../sources/SOURCES.md#chapter-14-fourier-convolution-and-the-reflected-mellin-multiplier)
+
+The [Dini companion](14-dini-monotone-limits.md#return-to-chapter-14) explains
+how a scalar uniform error can enter the multiplier operator bound in this
+section. [Expository]
 
 <a id="bochner-production-of-convolution-and-its-representatives"></a>
 
