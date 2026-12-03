@@ -1,5 +1,9 @@
 # Contributions
 
+## Chapter 3 Measurable Vitali covering (2026-12-03)
+
+Sébastien Gouëzel supplies the pinned Vitali selection, measurable covering, family and differentiation constructions. Oliver Nash supplies the doubling and closed-ball wrappers, Yizheng Zhu the interval derivative, and Levent Alpöge with Claude the A2 mollification consumer. Pitt and Hunter provide the printed interval and finite-ball comparisons. Hongmin Li with OpenAI Codex supply the textbook proof correspondence, two exact window models, the failure without fineness and the declaration-level call map. [Chapter 3](chapters/03-landau-window-criterion.md#vitali-disjoint-ae-covering) · [Sources](sources/SOURCES.md#ch03-vitali-disjoint-ae-sources)
+
 ## Chapter 2 Euler products over the natural numbers (2026-12-03)
 
 Michael Stoll supplied the pinned Mathlib Euler-product construction and Dirichlet wrappers. The finite-support file credits Michael Stoll and Ralf Stephan, and the norm-product file credits Anatole Dedecker. David Loeffler and Michael Stoll are credited in the continuation file. Levent Alpöge with Claude supplied the A2 Gauss comparison, conductor-descent and product-witness consumers. Montgomery and Vaughan record the classical finite-prime proof. Hongmin Li with OpenAI Codex supplied the English exposition, exact truncations, boundary example and same-character comparison. [§2.6.4](chapters/02-functional-equations-and-primitive-characters.md#natural-number-euler-product) · [Declaration ledger](sources/SOURCES.md#ch02-natural-number-euler-product-sources)

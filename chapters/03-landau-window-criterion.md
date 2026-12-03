@@ -32,7 +32,7 @@ remarks, Masullo's counterpart, and the Lean concordance.
 
 **Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator. [§3.7.3 How a ramified shell integral becomes a finite Gauss sum](#ramified-gauss-sums) evaluates the ramified local epsilon factor on the unit quotient at the multiplicative conductor. [§3.7.4 Why a continuous multiplicative quasi-character has finite conductor](#multiplicative-character-open-kernel) proves the open-kernel and conductor assertions used in that calculation. [§3.7.5 Why the two local Tate products agree](#local-tate-product-symmetry) proves the analytic symmetry on the common strip and uses the existing nonzero test to recover the local functional equation.
 
-**Analysis reference.** [Almost-everywhere differentiation of an interval integral](#almost-everywhere-differentiation-of-an-interval-integral) in §3.4.1 proves the ordinary derivative formula for locally integrable functions, with one exceptional set for every base point.
+**Analysis reference.** [Almost-everywhere differentiation of an interval integral](#almost-everywhere-differentiation-of-an-interval-integral) in §3.4.1 proves the ordinary derivative formula for locally integrable functions, with one exceptional set for every base point. The [measurable Vitali covering subsection](#vitali-disjoint-ae-covering) proves the general disjoint outer-null selection behind the library comparison.
 
 ## 3.1 Motivation
 
@@ -2709,13 +2709,174 @@ For the interval assertion let $g=\mathbf 1_{(L,R]}f$, which is globally integra
 
 A Lebesgue point controls intervals containing the point. Strict differentiation would control quotients also over intervals with both endpoints nearby that miss the point. In the preceding [strict FTC section](#strict-differentiation-with-two-moving-endpoints), the thin-spike example has nonnegative anchored averages tending to zero at $0$, yet every secant across a whole spike has slope one. The [Vitali–Carathéodory proof](02-functional-equations-and-primitive-characters.md#2325-the-vitalicarathéodory-majorant-lower-semicontinuous-upper-bounds-for-integrable-functions-and-what-the-one-sided-fundamental-theorem-takes-from-them) instead uses a semicontinuous majorant to advance an inequality about a derivative at each point.
 
-**Reading the pinned implementation. [Lean, read]** Mathlib's general route first differentiates measures along a Vitali family. For a nonnegative integrable density, the measure with that density identifies the numerator and its Radon–Nikodym derivative identifies the limit. The next body tests scalar distances to a countable dense set in the range of a strongly measurable representative, with constants cut off on finite-measure open sets. This gives the normalized integral of the norm difference. The a.e. representative is transferred back, and a countable integrable open cover localizes the conclusion. The measure-ratio assembly separates a singular part, whose ratio vanishes a.e., from the absolutely continuous part. The latter uses a measurable version of the ratio limit and identifies its density. The two average wrappers convert to real averages and squeeze the norm of the Bochner-average error. Lemmas 1 and 2 prove the needed norm-average convergence directly on the line. The deeper general measure-ratio and covering supplies retain their scope in the source map.
+**Reading the pinned implementation. [Lean, read]** Mathlib's general route first differentiates measures along a Vitali family. For a nonnegative integrable density, the measure with that density identifies the numerator and its Radon–Nikodym derivative identifies the limit. The next body tests scalar distances to a countable dense set in the range of a strongly measurable representative, with constants cut off on finite-measure open sets. This gives the normalized integral of the norm difference. The a.e. representative is transferred back, and a countable integrable open cover localizes the conclusion. The measure-ratio assembly separates a singular part, whose ratio vanishes a.e., from the absolutely continuous part. The latter uses a measurable version of the ratio limit and identifies its density. The two average wrappers convert to real averages and squeeze the norm of the Bochner-average error. Lemmas 1 and 2 prove the needed norm-average convergence directly on the line. The deeper general measure-ratio supplies retain their scope in the source map. The [next subsection](#vitali-disjoint-ae-covering) proves the measurable Vitali covering theorem used by the library family.
 
 In one dimension a positive-length closed interval with endpoint $x$ is a ball whose center is exactly one radius from $x$. This accounts for the parameter $1$ of the library Vitali family. The two one-sided interval lemmas combine membership in the family at $x$ with eventual containment in every closed ball about $x$. In `LebesgueDifferentiationThm.lean:38–61` the a.e. average limit is fixed at $x$ before introducing $c$. The slope lemma splits the goal into two one-sided limits. Lines 66–84 use zero extension, remove two singletons and transfer the derivative by agreement on the open interval. [Declaration and consumer map](../sources/SOURCES.md#ch03-ae-integral-derivative-sources)
 
 The two interval declarations are classical Mathlib comparisons. A2 does consume the separate general closed-ball norm-average wrapper in its proof of mollifier convergence, at `MollLeClosedBall.lean:25–57`. `RegBall.lean:20` uses the limit to identify a regular representative a.e. on the ball. The published disk-logarithm argument uses its own fixed-endpoint FTC supply. Compiled reachability from `Main` remains open for this reading.
 
 **Printed comparison. [Paper]** John K. Hunter's *Measure Theory*, UC Davis Chapter 6 course PDF (July 2011 listing), Lemma 6.1 on pp. 64–65 and Theorems 6.9–6.10 on pp. 67–70 give the scalar centered-ball argument by finite disjoint selection and a weak bound. The proof above uses intervals admitting the evaluation point on the boundary, constructs continuous Banach-valued approximants from simple functions and records the common exceptional set for all base points. [Hunter, Chapter 6](https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes_ch6.pdf)
+
+<a id="vitali-disjoint-ae-covering"></a>
+
+#### Measurable Vitali covering by disjoint sets
+
+##### Motivation
+
+The finite interval argument for differentiating integrals selects disjoint intervals and uses their threefold dilates to estimate a maximal function. The general covering theorem has a different conclusion. The **selected sets themselves** cover the target outside a set of outer measure zero. Threefold balls enter the proof as estimates for the points missed by the selection. The starting family can have arbitrarily large radii, the measure can be infinite on the whole space, and the target can be nonmeasurable. [Interval differentiation](#almost-everywhere-differentiation-of-an-interval-integral)
+
+##### An example to keep in mind
+
+In $(0,1)$ keep $[1/3,2/3]$. Then keep the closed middle thirds of $(0,1/3)$ and $(2/3,1)$, and continue inside the two open children of every remaining interval. The new closed intervals stay strictly inside those open children, so they miss all earlier choices, including the endpoints. After $N$ rounds the length still available is $(2/3)^N$. The complete countable selection has length one. In the general proof the small quantity is a tail of the measures of an already selected family, and we have to show that this tail controls the missed set.
+
+##### Definitions and theorem [Lean, read]
+
+Let $(X,d)$ be a second-countable pseudometric space with a sigma-algebra in which every open set is measurable. Write $D(x,r)=\{y:d(x,y)\le r\}$ and $U(x,r)=\{y:d(x,y)<r\}$. Let $\mu$ be locally finite, meaning that each point has an open neighborhood of finite measure. For every subset $E\subseteq X$ use the outer measure
+$$
+ \mu^{\mathrm{out}}(E)=\inf\{\mu(M): E\subseteq M,\ M\text{ measurable}\}.
+$$
+This agrees with $\mu$ on measurable sets. Countable subadditivity follows by choosing measurable supersets with summable errors and taking their union. In particular an outer-null set is contained in a measurable null set by intersecting supersets of measure less than $2^{-n}$ for all $n\ge1$.
+
+**Theorem (measurable Vitali covering).** Let $s\subseteq X$ be arbitrary. Suppose $t$ is an index set, $C$ a finite nonnegative real constant, and each $a\in t$ has a set $B_a$, a center $c_a\in X$ and a real radius $r_a$. Assume that for every $a\in t$,
+$$
+ B_a\text{ is closed},\qquad \operatorname{int}B_a\ne\varnothing,\qquad
+ B_a\subseteq D(c_a,r_a),\qquad
+ \mu(D(c_a,3r_a))\le C\mu(B_a).
+$$
+Multiplication in the mass bound uses extended nonnegative reals, with $0\cdot\infty=0$. Assume the following fineness condition.
+$$
+ \forall x\in s\ \forall\eta>0\ \exists a\in t
+ \quad c_a=x,\quad r_a\le\eta.
+$$
+Then there is a countable $u\subseteq t$ with
+$$
+ \bigl(\forall a,b\in u,\ a\ne b\ \Rightarrow\ B_a\cap B_b=\varnothing\bigr),
+ \qquad
+ \mu^{\mathrm{out}}\!\left(s\setminus\bigcup_{a\in u} B_a\right)=0.
+$$
+Nonemptiness and ball containment imply $r_a\ge0$. A pseudometric can have radius-zero closed balls with nonempty interior. The hypotheses do not require $c_a\in B_a$. Mathlib evaluates $\mu$ on arbitrary sets using its associated outer measure. [Pinned declaration, Vitali.lean:237–424](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Vitali.lean#L237-L424)
+
+##### Selection with comparable radii [Lean, read]
+
+**Lemma.** Let $(B_a)_{a\in T}$ be nonempty subsets of any set and let $\delta_a$ be nonnegative reals bounded above on $T$. For every $\tau>1$ there is $u\subseteq T$ with the $B_b$ for $b\in u$ pairwise disjoint and
+$$
+ \forall a\in T\ \exists b\in u
+ \quad B_a\cap B_b\ne\varnothing,\qquad \delta_a\le\tau\delta_b.
+$$
+
+*Proof.* Order by inclusion the disjoint subfamilies $v\subseteq T$ satisfying this condition whenever $B_a$ meets **some** $B_b$ with $b\in v$. The empty family qualifies. For a chain, its union is disjoint since any two indices occur together in a member of the chain. If $B_a$ meets a set of the union, that set occurs in a chain member and its comparable witness there also belongs to the union. Zorn's lemma gives a maximal such $u$.
+
+Suppose $A=\{a\in T:B_a\cap B_b=\varnothing\text{ for all }b\in u\}$ is nonempty. Put $m=\sup_{a\in A}\delta_a$. If $m=0$ any $a_0\in A$ satisfies $m\le\tau\delta_{a_0}$. If $m>0$, use $m/\tau<m$ to choose $a_0\in A$ with $\delta_{a_0}>m/\tau$. Nonemptiness of $B_{a_0}$ implies $a_0\notin u$. Adjoin $a_0$. Every index meeting the old family keeps its old witness. An index meeting only $B_{a_0}$ belongs to $A$ and has $\delta_a\le m\le\tau\delta_{a_0}$, so it gets the new witness. This strictly enlarges $u$ within the ordered class, a contradiction. Thus $A=\varnothing$, and every index has a comparable witness. $\square$ [Pinned selection, Vitali.lean:59–153](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Vitali.lean#L59-L153)
+
+##### Proof of the measurable covering theorem [Lean, read]
+
+**Choose one family globally.** For every $x\in X$ take an open $G_x\ni x$ of finite measure and choose $0<R_x\le1$ with $D(x,20R_x)\subseteq G_x$. For example, if $U(x,h_x)\subseteq G_x$ with $h_x>0$, take $R_x=\min(1,h_x/40)$. Thus $\mu(D(x,20R_x))<\infty$. Put $T=\{a\in t:r_a\le R_{c_a}\}$. For $x\in s$ and $\eta>0$, the original fineness condition at $\min(\eta,R_x)>0$ gives an index in $T$ with center $x$ and radius at most $\eta$. Apply the lemma once to $T$ with $\delta_a=r_a$ and $\tau=2$. It gives a disjoint $u\subseteq T$ such that
+$$
+ \forall a\in T\ \exists b\in u
+ \quad B_a\cap B_b\ne\varnothing,\qquad r_a\le2r_b. \tag{1}
+$$
+For each $a\in u$, take the first nonempty member of a fixed countable base contained in $\operatorname{int}B_a$. Distinct $a$ give distinct base members because the sets $B_a$ are disjoint. This injects $u$ into a countable set. Fix this $u$ for the rest of the proof and put $E=s\setminus\bigcup_{a\in u}B_a$.
+
+**Control the mass of the selected sets meeting a window.** For arbitrary $x\in X$, write $W_x=U(x,R_x)$ and $v_x=\{b\in u:B_b\cap W_x\ne\varnothing\}$. If $v_x=\varnothing$, its mass sum is zero. Otherwise, for every $b\in v_x$ choose $y\in B_b\cap W_x$. The triangle inequality gives
+$$
+ d(c_b,x)\le r_b+R_x,\qquad B_b\subseteq D(x,2r_b+R_x).
+$$
+Write $S=\sup_{b\in v_x}r_b$, so $0\le S\le1$. If $S\le R_x$, every $B_b$ in the window lies in $D(x,3R_x)\subseteq D(x,20R_x)$. If $S>R_x$, choose $a_0\in v_x$ with $r_{a_0}>S/2$. All $B_b$ for $b\in v_x$ lie in $D(x,8S)$, since $2r_b+R_x\le3S$. For $p\in D(x,8S)$,
+$$
+ d(p,c_{a_0})\le8S+r_{a_0}+R_x\le10S
+  <20r_{a_0}\le20R_{c_{a_0}}.
+$$
+Consequently $D(x,8S)\subseteq D(c_{a_0},20R_{c_{a_0}})$, a finite-measure ball. This second case uses the finite neighborhood at the center of one **selected** set. In either case the selected sets meeting $W_x$ are all contained in a single finite-measure set. Closed sets are measurable because open sets are measurable, so countable additivity and disjointness give
+$$
+ \sum_{b\in v_x}\mu(B_b)=\mu\!\left(\bigcup_{b\in v_x}B_b\right)<\infty. \tag{2}
+$$
+
+**Avoid a finite head at every point missed by the same selection.** For each $x\in X$ and every $\varepsilon>0$, (2) gives a finite $F\subseteq v_x$ with
+$$
+ \sum_{b\in v_x\setminus F}\mu(B_b)<\frac{\varepsilon}{1+C}.
+$$
+Indeed a finite partial sum can come within $\varepsilon/(1+C)$ of the total, and the complementary sum is the difference of the two finite numbers. Put $K_F=\bigcup_{b\in F}B_b$, a closed set. For every $z\in E\cap W_x$, the open set $W_x\setminus K_F$ contains $z$. Choose $\eta>0$ such that $U(z,2\eta)\subseteq W_x\setminus K_F$. This gives $d(z,p)\ge2\eta$ for all $p\in K_F$, as well as $D(z,\eta)\subseteq W_x\setminus K_F$. It works for an empty head with the distance inequality vacuous. Apply fineness at $z$ with $\min(\eta,R_z)$ to obtain $a\in T$ with $c_a=z$ and $B_a\subseteq D(z,\eta)$. By (1) there is $b\in u$ with $r_a\le2r_b$ and $e\in B_a\cap B_b$. Since $e\in W_x\setminus K_F$, we have $b\in v_x\setminus F$. The equality $c_a=z$ gives
+$$
+ d(z,c_b)\le d(c_a,e)+d(e,c_b)\le r_a+r_b\le3r_b.
+$$
+Thus, for every $x$ and every $\varepsilon>0$, the finite head chosen at that precision gives the inclusion
+$$
+ E\cap W_x\subseteq\bigcup_{b\in v_x\setminus F}D(c_b,3r_b).
+$$
+Outer subadditivity and the assumed mass comparison yield
+$$
+ \begin{aligned}
+ \mu^{\mathrm{out}}(E\cap W_x)
+ &\le \sum_{b\in v_x\setminus F}\mu(D(c_b,3r_b))\\
+ &\le C\sum_{b\in v_x\setminus F}\mu(B_b)\\
+ &\le \frac{C}{1+C}\varepsilon
+ \le\varepsilon .
+ \end{aligned}
+$$
+Using $1+C$ in the denominator also covers $C=0$. The left side is independent of $\varepsilon$ and hence is zero for every $x$. Finally, the open windows cover $X$ and have a countable subcover. To obtain one, for each member of the countable base that lies in any window choose one such window. These chosen windows cover $X$ by the base property. Countable outer subadditivity gives $\mu^{\mathrm{out}}(E)=0$. Only the finite head and its avoiding sets depended on the precision. The same $u$ works for every window. In quantifier order the local certificate is
+$$
+ \exists u\subseteq T\ \ \forall x\in X\ \ \forall\varepsilon>0\
+ \ \exists F\subseteq v_x\text{ finite}\ \ \forall z\in E\cap W_x\
+ \ \exists b\in v_x\setminus F\quad z\in D(c_b,3r_b),
+$$
+where $u$ is countable and disjoint and the same $F$ satisfies the stated tail bound. $\square$
+
+##### Two worked examples [Expository]
+
+**Closed intervals in any bounded window.** Use Borel Lebesgue measure $m$ on the line. For $J=[p,q]$ with $p<q$, let $\ell=q-p$, $y=(p+q)/2$, $h=\ell/2$. Then $J=D(y,h)$, $m(D(y,\lambda h))=\lambda\ell$ for $\lambda\ge0$, and the centered threefold mass bound has sharp constant $3$. For a tagged $x\in J$, the least radius about $x$ containing $J$ is
+$$
+ r=\max(x-p,q-x)=h+|x-y|,\qquad
+ \frac{m(D(x,3r))}{m(J)}=3\left(1+\frac{|x-y|}{h}\right)\in[3,6].
+$$
+The upper endpoint $6$ is attained at either endpoint of $J$. Also $D(x,3r)\subseteq D(y,7h)$ by $3r+|x-y|\le7h$. The factor $7$ is the centered scaling used for the uniform $K=1$ library comparison, whereas $6$ is the exact worst mass ratio of the ball at the tag.
+
+Let $L<R$ and take all nondegenerate closed intervals inside $(L,R)$, tagged by each point they contain. For $x\in(L,R)$ and $\eta>0$, choose $h=\min(\eta/2,(x-L)/2,(R-x)/2)>0$. Then $D(x,h)$ belongs to the family with tag $x$ and radius $h$. The theorem therefore works for every $s\subseteq(L,R)$. It also covers arbitrary targets in $[L,R]$ if the intervals are allowed in the closed window. At $L$ and $R$ use one-sided intervals of length $\min(\eta,(R-L)/2)$ with the endpoint as tag. Alternatively the open-window selection misses at most two extra null endpoints. A singleton window has zero measure. The same reasoning works for an arbitrary prescribed fine family of positive-length closed intervals containing its tags. Keep only its intervals contained in the chosen open window. At an interior tag take the length below both the requested radius and the distance to the boundary. The least containing radius at the tag is at most the length, and the bound $C=6$ applies to every retained interval.
+
+The explicit middle-third selection extends to $(L,R)$ by affine rescaling. At round $n+1$, for $n\ge0$, the $2^n$ open parents of length $(R-L)/3^n$ each supply their closed middle third. Current choices lie strictly inside their disjoint open parents, and later choices lie strictly inside surviving children. Hence all closed intervals are pairwise disjoint. The uncovered part after $N$ rounds consists of the $2^N$ open survivors, of total length $(R-L)(2/3)^N$. The selected lengths sum to
+$$
+ \sum_{n\ge0}\frac{2^n(R-L)}{3^{n+1}}=R-L.
+$$
+In particular the same explicit selection covers every subset of the window up to outer measure zero.
+
+**Closed squares in the Euclidean plane.** Use Borel area $m_2$. For a closed axis-parallel square $Q$ of side $2h>0$ and midpoint $x$, the least Euclidean radius containing $Q$ about $x$ is $r=\sqrt2\,h$, by the vertex distances and the coordinate bounds. Therefore
+$$
+ m_2(Q)=4h^2,\qquad m_2(D(x,3r))=18\pi h^2,\qquad
+ \frac{m_2(D(x,3r))}{m_2(Q)}=\frac{9\pi}{2}.
+$$
+In the open square $W=(L_1,L_1+\ell)\times(L_2,L_2+\ell)$, $\ell>0$, allow all closed squares lying inside $W$ with their own midpoints as centers. For $x=(x_1,x_2)\in W$, let $\delta$ be the minimum of its four positive coordinate distances to the sides. For any $\eta>0$, choose $h=\min(\delta/2,\eta/(2\sqrt2))>0$. The closed square of this half-side about $x$ lies in $W$ and its containing radius is at most $\eta$. The mass ratio is independent of the size and position of the window.
+
+For an explicit disjoint selection, divide each open survivor of side $a$ into nine open squares of side $a/3$, apart from the subdivision lines. Keep the closure of the central child, which stays inside its parent, and recurse in the other eight open children. Each child misses the closed central square because at least one of its coordinates belongs to an open outer third. All later choices therefore miss every earlier closed square, including its boundary. At round $n+1$ there are $8^n$ chosen squares of side $\ell/3^{n+1}$. Their total area is $\ell^2(8/9)^n/9$. Subdivision lines at all finite stages form a countable union of line segments of area zero. After $N$ rounds, outside these lines, any missed point lies in one of the $8^N$ survivors, of total area $\ell^2(8/9)^N$. The residual outer area tends to zero, and the sum of all selected areas is $\ell^2$. This also covers the closed window up to its null boundary.
+
+##### What fineness supplies [Expository]
+
+Drop only the arbitrarily small radius requirement. In $\mathbb R$ with Borel length take $s=t=(-1,0)\cup(0,1)$ and set $c_a=a$, $r_a=1$, $B_a=[a-1,a+1]$ for $a\in t$. Each point of $s$ is a center, and $B_a=D(c_a,1)$ is closed with nonempty interior. The threefold ball has length $6=3m(B_a)$. All members contain $0$, so a disjoint selection is empty or a singleton. If $0<a<1$, the interval $(-1,a-1)$ lies in the missed target and has length $a$. If $-1<a<0$, the interval $(a+1,1)$ lies in the missed target and has length $-a$. The empty selection leaves length $2$. In fact $\bigcup_{a\in t}B_a$ contains $s$ by the centering. A covering at one fixed scale therefore does not suffice, even with the sharp centered mass ratio and finite mass on a common bounded window.
+
+##### From the covering theorem to the two consumers [Lean, read]
+
+**The Vitali-family wrapper.** Suppose the same constant $C$ satisfies $\mu(D(x,3r))\le C\mu(D(x,r))$ at arbitrarily small positive radii at each $x\in X$. Declare $A$ admissible at $x$ when it is closed, has nonempty interior, and has a radius witness $r$ with $A\subseteq D(x,r)$ and $\mu(D(x,3r))\le C\mu(A)$. The good positive-radius balls supply admissible sets in every positive-radius neighborhood, since each such ball contains its nonempty open ball.
+
+For any $s\subseteq X$, choose families $f(x)$ of admissible sets for $x\in s$, with some $A\in f(x)$ inside $D(x,\eta)$ for every $\eta>0$. Index all valid triples $(r,x,A)$ with $x\in s$, $A\in f(x)$ and a radius witness $r$ at $x$. For any $x\in s$ and $\eta>0$, choose $A\subseteq D(x,\eta)$ from $f(x)$ and one admissibility witness $r$. Then $r'=\min(r,\eta)$ still works. Containment holds in both balls and the threefold ball shrinks by monotonicity. The covering theorem applies to the triples with $c=x$ and $B=A$. Project a selected triple to $(x,A)$. Distinct image pairs have distinct selected preimages and hence disjoint sets. The projected union is the same union. This proves the structure's covering axiom, with countability also available from disjoint nonempty interiors. [Vitali.lean:457–496](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Vitali.lean#L457-L496) · [VitaliFamily.lean:68–84, 98–116](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/VitaliFamily.lean#L68-L116)
+
+**Uniformly locally doubling measures.** The pinned wrapper in the second-countable Borel setting uses a positive small-scale bound $R$ and a finite scaling constant $C\ge1$ for all centers and all factors in $(0,\max(4K+3,3)]$ at radii at most $R$. This supplies the good threefold ball at each $x$ and any precision by taking the smaller of $R$ and the precision. The wrapper enlarges the family by allowing every measurable set of nonempty interior that fails containment in $D(x,R/4)$. On taking sets within $D(x,\min(\eta,R/4))$, the added alternative disappears, so both the covering axiom and the filter of shrinking admissible sets retain their local meaning.
+
+Here is how the construction admits $D(y,h)$ when $h>0$ and $d(x,y)\le Kh$. If it fails containment in $D(x,R/4)$ it is admitted by enlargement. Otherwise if $h\le R$, use radius $(K+1)h$ at $x$ and
+$$
+ D(y,h)\subseteq D(x,(K+1)h),\qquad
+ D(x,3(K+1)h)\subseteq D(y,(4K+3)h).
+$$
+The local scaling inequality gives the mass comparison. In the remaining case $h>R$ and $D(y,h)\subseteq D(x,R/4)$, use radius $R/4$ at $x$. Containment puts $y$ within distance $R/4$ of $x$, so $D(x,3R/4)\subseteq D(y,R)\subseteq D(y,h)$ and the mass bound holds with $C\ge1$. [DensityTheorem.lean:52–106](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/DensityTheorem.lean#L52-L106) · [VitaliFamily.enlarge and filterAt_enlarge](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/VitaliFamily.lean#L176-L264)
+
+**Where differentiation uses covering.** For a Vitali family, applying its covering axiom to a fine subfamily yields a disjoint selection and a null residual. The sum of the selected masses bounds the outer mass of the target. In the proof of eventual positivity, the bad points admit arbitrarily small admissible sets of mass zero, so this sum is zero. A second consumer chooses sets on which one measure is at most another, places all selected sets inside an open superset, and sums their masses. It uses absolute continuity with respect to the base measure to keep the residual null for the measure being bounded. These are the direct covering steps used in the general differentiation machinery. [Differentiation.lean:97–147](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L97-L147)
+
+**Intervals and mollifiers.** On the line the midpoint of $[x,y]$ lies exactly one radius from either endpoint, so the original interval consumer uses $K=1$. For $y\to x$ from above, $[x,y]$ belongs to the family at $x$ and lies in $D(x,\eta)$ once $0<y-x\le\eta$. For $y\to x$ from below, $[y,x]$ has the same properties once $0<x-y\le\eta$. These are the two filter convergences used with the general vector average at the same good point in the interval derivative. The common exceptional set and the local zero-extension theorem are proved in the preceding subsection. [OneDim.lean:28–56](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/OneDim.lean#L28-L56) · [LebesgueDifferentiationThm.lean:38–84](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/LebesgueDifferentiationThm.lean#L38-L84)
+
+A2 directly calls the closed-ball **norm-average** wrapper with $K=1$ in `MollLeClosedBall.lean:28–34`. It specializes to centers constantly equal to $x$ and positive radii tending to zero. At the same a.e. point $x$, the norm-average limit, kernel mass tending to one, support in the closed ball, and the bound by a constant divided by ball volume enter the weighted-average lemma at lines 53–55. `RegBall.lean:20–30` consumes that mollification limit and uniqueness of limits to identify the regular representative a.e. on the open ball. These are source-level calls. The deep Radon–Nikodym differentiation proof remains a named supply, and kernel replay and compiled reachability from `Main` are [Open]. [Pinned norm-average wrapper](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/DensityTheorem.lean#L148-L155) · [Declaration and consumer map](../sources/SOURCES.md#ch03-vitali-disjoint-ae-sources)
+
+##### Printed comparison and scope
+
+**[Paper]** H. R. Pitt's *Lectures on Measure Theory and Probability*, notes by Raghavan Narasimhan, TIFR online scan, §18, Theorem 49, printed pp. 49–50, treats bounded arbitrary sets of the line with fine closed intervals containing each point. Its proof avoids a finite head and estimates the remaining points by fivefold dilates of a tail. The center in the present proof is the target point itself, so the comparison $r_a\le2r_b$ suffices for a threefold **center** estimate. Bounding an entire intersecting interval by this comparison would instead use $r_b+2r_a\le5r_b$. [Pitt, TIFR scan](https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr12.pdf#page=53)
+
+**[Paper]** John K. Hunter's *Measure Theory*, UC Davis Chapter 6 course PDF listed July 2011, Lemma 6.1, printed pp. 64–65, treats finite open-ball families and covers their union by threefold dilates. The disjoint outer-null conclusion above comes from local summability and arbitrarily small tails for the same selection. The pseudometric localization, threefold mass hypothesis and wrapper here follow the pinned Mathlib bodies. The explicit window models and the fineness counterexample are textbook calculations. [Hunter, Chapter 6](https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes_ch6.pdf)
 
 #### A normalized holomorphic logarithm on a zero-free disk
 
