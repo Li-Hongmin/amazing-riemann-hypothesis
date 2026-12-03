@@ -6,6 +6,12 @@
 
 **Hongmin Li with OpenAI Codex.** Supplied the English proof correspondence, the two modulus calculations, the failure-boundary examples and the declaration map linking the same-height estimate to its original real-zero consumer. [§17.4.31](chapters/17-principal-character-logarithmic-derivative.md)
 
+## Chapter 7 local compactness and the Baire property (2026-12-03)
+
+**Classical and community sources.** Alex Freire and the Stacks Project Authors give locally compact Hausdorff proofs, and Jan-Hendrik Evertse gives the compact open ball theorem. Damien Thomine supplied the pinned Mathlib Baire instance. The source ledger credits the authors of its compactness and separation ingredients and Levent Alpöge with Claude for the original A2 call. [Source record](sources/SOURCES.md#chapter-7-local-compactness-and-the-baire-property-of-the-double-coset)
+
+**Hongmin Li with OpenAI Codex.** Wrote the English proof through compact closures and nested intersections, the real and $p$-adic recursions, the failure examples and the declaration map for the same locally closed double coset. [Textbook page](chapters/07-local-compactness-baire.md)
+
 ## Chapter 7 open orbit maps (2026-12-03)
 
 **Classical and community sources.** I. N. Bernstein and A. V. Zelevinsky give the locally compact precedent. Sébastien Gouëzel supplied the pinned Mathlib orbit argument and Baire lemmas, and Damien Thomine supplied the pinned local compactness Baire instance. Levent Alpöge with Claude supplied the A2 double-coset action, compact lifting and support applications. [Source record](sources/SOURCES.md#chapter-7-open-orbit-maps)
