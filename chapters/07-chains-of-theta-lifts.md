@@ -3984,7 +3984,7 @@ Here is the supplier and its use in the descent. For an orbit $O=K_T(x+\Lambda)$
 3. For every such self-dual lattice, $a=gk$ for $g\in G_S$ and $k\in\mathrm{GL}_n(\mathcal O)$. Self-duality here means that $a^\dagger J_Sa$ and its inverse are integral.
 4. For every $z,y$ with the integral Gram and the pair conditions of item 2, if $\operatorname{latIdx}(y)=\operatorname{latIdx}(z)$ then $y+\Lambda=hz+\Lambda$ for some $h\in K_T$.
 
-The first item is the integral-Gram supplier, which combines the Cayley phase implication with the integral Gram criterion. [§7.4.3.34](#cayley-stabilizer-phase) derives the phase implication on the original lattice. Apply item 1 to $x$, then form the extremal sum of item 2 at $z=x-\ell$. Item 4 will identify its terms of full height. The self-dual lattice factorization gives $a=gk$ with $g\in G_S$, $k\in\mathrm{GL}_n(\mathcal O)$, so $\Lambda a^{-1}=\Lambda g^{-1}$. Covariance sends any vacuum for this lattice back by $\omega(g^{-1},1)$ to an original vacuum, and the original vacuum space is $\mathbb C s$. Indeed the fixed integral translation characters just proved are trivial only on the zero class, whose line is $\mathbb C s$. Thus $v\in S_S$. The kernel inclusion $K_z\subseteq K_y$ gives $\operatorname{latIdx}(y)\le\operatorname{latIdx}(z)$ by the quotient surjection. In the equality case the integral-unitary Gram-class supplier gives $y+\Lambda=hz+\Lambda$ for some $h\in K_T$. Take $u$ to be the subsum of strictly lower height. Then $v-u\in W_O$, since $z+\Lambda=x+\Lambda$, and its $z$-component is $c_z e_z\ne0$. This supplies the witness for the lemma, which gives $M^{K_T}\subseteq S_S$.
+The first item is the integral-Gram supplier, which combines the Cayley phase implication with the integral Gram criterion. [§7.4.3.34](#cayley-stabilizer-phase) derives the phase implication on the original lattice, and [§7.4.3.35](#integral-gram-recovery) constructs the integral shift. Apply item 1 to $x$, then form the extremal sum of item 2 at $z=x-\ell$. Item 4 will identify its terms of full height. The self-dual lattice factorization gives $a=gk$ with $g\in G_S$, $k\in\mathrm{GL}_n(\mathcal O)$, so $\Lambda a^{-1}=\Lambda g^{-1}$. Covariance sends any vacuum for this lattice back by $\omega(g^{-1},1)$ to an original vacuum, and the original vacuum space is $\mathbb C s$. Indeed the fixed integral translation characters just proved are trivial only on the zero class, whose line is $\mathbb C s$. Thus $v\in S_S$. The kernel inclusion $K_z\subseteq K_y$ gives $\operatorname{latIdx}(y)\le\operatorname{latIdx}(z)$ by the quotient surjection. In the equality case the integral-unitary Gram-class supplier gives $y+\Lambda=hz+\Lambda$ for some $h\in K_T$. Take $u$ to be the subsum of strictly lower height. Then $v-u\in W_O$, since $z+\Lambda=x+\Lambda$, and its $z$-component is $c_z e_z\ne0$. This supplies the witness for the lemma, which gives $M^{K_T}\subseteq S_S$.
 
 *Proof of the first clause.* Put $D'=\operatorname{Mat}_{n\times n'}(L)$ and
 $$
@@ -4231,11 +4231,255 @@ Then $C^\dagger=-C$, $Cx=C$ is integral and $G=I$ for either field below.
 
 *With residue characteristic two.* Use $L=\mathbb Q_2(\omega)$ with $\omega^2+\omega+1=0$, $\mathcal O=\mathbb Z_2[\omega]$, $\varpi=2$, $q=2$, $\sigma(\omega)=-1-\omega$ and $\delta=1+2\omega$. The polynomial is irreducible modulo $2$. The norm of any integral element with nonzero residue in $\mathbb F_4$ is a unit, so the same scaling and inversion argument gives the stated valuation ring and valuation invariance. The difference $\sigma(\omega)-\omega=-\delta$ is a unit, and $\sigma(\delta)=-\delta$. Take $\psi(z)=\chi_2(z+\sigma(z))$, which kills the fixed integral scalars. The integral $G$ calculation gives integral $H=H(I,h-I)$ for every $h\in K_T$. Hence $\psi((H+\sigma(H))/2)=\chi_2(H+\sigma(H))=1$. Both nonzero entries of $C$ lie in $2\mathcal O$. But $Y=2D$ and $Z=D$ because $v(1/2)>1$. The same two singular matrices result, and $\operatorname{tr}(C)=0$ still. These two failures concern the prescribed construction.
 
-**Use and provenance.** In `ExistsIntGramOfFixed.lean:23–34`, the stabilizer fixes a nonzero vector $\rho(x)s$, and the translation product with $hx-x\in\Lambda$ allows cancellation of that vector to yield the original phase condition. At lines 35–36 the wrapper `cayleyTransform_trivial_phase_skewHermitian` supplies the full family of tests for the same $x$ to `exists_integral_gram_of_phase_conditions` in `ExistsIntegralGramOfPhaseConditionsStatement.lean:7–18`. The latter uses its own additional conductor witness $\psi(\varpi^{-1}a)\ne1$ on some fixed integral $a$ and returns one $l\in\Lambda$ with integral $(x-l)J_S^{-1}(x-l)^\dagger$. Its Gram recovery remains a named supply. The fixed-vector wrapper returns that same witness to `RhoMemOfMkEq.lean:116`. The two vacuum-orbit spans use this chain through their existing direct and adjoint-transposed applications.
+**Use and provenance.** In `ExistsIntGramOfFixed.lean:23–34`, the stabilizer fixes a nonzero vector $\rho(x)s$, and the translation product with $hx-x\in\Lambda$ allows cancellation of that vector to yield the original phase condition. At lines 35–36 the wrapper `cayleyTransform_trivial_phase_skewHermitian` supplies the full family of tests for the same $x$ to `exists_integral_gram_of_phase_conditions` in `ExistsIntegralGramOfPhaseConditionsStatement.lean:7–18`. The latter uses its own additional conductor witness $\psi(\varpi^{-1}a)\ne1$ on some fixed integral $a$ and returns one $l\in\Lambda$ with integral $(x-l)J_S^{-1}(x-l)^\dagger$. [§7.4.3.35](#integral-gram-recovery) proves that Gram recovery. The fixed-vector wrapper returns that same witness to `RhoMemOfMkEq.lean:116`. The two vacuum-orbit spans use this chain through their existing direct and adjoint-transposed applications.
 
 Levent Alpöge with Claude supplied the A2 proof. Takeda's author preprint arXiv:1206.3589v2, printed pp. 2–3 and §6, pp. 19–22, gives the lattice-model context for the two key local lemmas. Its printed p. 3 discusses the even-residue-characteristic issue and p. 21 states Conjectures 6.5 and 6.6. This comparison concerns the surrounding lattice model. The precise Cayley phase implication here follows the fixed A2 declarations. [Takeda preprint](https://arxiv.org/pdf/1206.3589v2) · [Journal edition](https://www.mathjournals.org/jrms/2014-029-003/2014-029-003-006.html)
 
 [Fixed declarations and reading scope](../sources/SOURCES.md#ch07-cayley-phase-sources)
+
+<a id="integral-gram-recovery"></a>
+
+#### 7.4.3.35 Integral Gram recovery from the full phase family
+
+**Motivation.** The Cayley step supplies a character value for every small skew-hermitian test sending $x$ into the lattice. The vacuum-orbit argument needs one representative of $x$ modulo that lattice whose Gram matrix is integral. A test at a pair of pole depths gives a bound involving the larger depth. This lets us assign the cross term to a row of smaller depth and cancel all the poles in one square completion.
+
+**Example.** In the first calculation below the diagonal pole part has depths $2$ and $1$ at $3$. Its Gram entry $G_{12}=i/9$ has a pole. The tests force $9G_{12}$ to be integral, enough to assign the cross term to the row of depth $1$. The original matrix also has an integral row and undergoes both a row and a column change.
+
+**Definitions.** Let $L$ be a characteristic-zero field with the A2 multiplicative discrete valuation $v$. Use $\operatorname{ord}(\varpi)=1$ for its additive normalization and $\operatorname{ord}(0)=+\infty$. Put $\mathcal O=\{z:v(z)\le1\}$ and $\mathfrak m=\{z:v(z)<1\}=\varpi\mathcal O$. The original $\operatorname{IsUnramInv}(\varpi,\sigma,q)$ requires that the ring endomorphism $\sigma$ satisfy $\sigma^2=1$, $v(\sigma z)=v(z)$ for all $z$, $\sigma\varpi=\varpi$, $v(\varpi)$ is the specified generator below $1$, some $z_0\in\mathcal O$ has $v(\sigma z_0-z_0)=1$, $q\ge2$, and $\#(\mathcal O/\mathfrak m)=q^2$. Assume $q$ is odd. Then $2$ is an integral unit since the residue field has odd cardinality. Write $\bar z=\sigma z$, $U^\dagger=(\bar U)^t$, $K=L^\sigma$, $\mathcal O_K=K\cap\mathcal O$, $T(z)=z+\bar z$, and $\operatorname{sym}(z)=T(z)/2$. An integral matrix has every entry in $\mathcal O$. The group $\mathrm{GL}_n(\mathcal O)$ requires integral entries for both the matrix and its inverse.
+
+For arbitrary $n,n'\ge0$ put $\Lambda=\operatorname{Mat}_{n'\times n}(\mathcal O)$. Let $A$ be a hermitian $n\times n$ matrix and let $G_A(x)=xAx^\dagger$. Take $v(\delta)=1$, $\bar\delta=-\delta$, and an additive character $\psi:L\to\mathbb C^\times$. The full phase condition at $(x,A)$ is
+$$
+\forall C\in\operatorname{Mat}_{n'\times n'}(L),\qquad
+\left.
+\begin{gathered}
+\bar C_{ij}=-C_{ji}\quad\text{for all }i,j,\\
+v(C_{ij})<1\quad\text{for all }i,j,\\
+(Cx)_{ij}\in\mathcal O\quad\text{for all }i,j
+\end{gathered}
+\right\}
+\ \Longrightarrow\
+\psi\bigl(\operatorname{sym}(\delta\operatorname{tr}_{n'}(C G_A(x)))\bigr)=1 .
+\tag{1}
+$$
+For rectangular $U,V$ of complementary sizes, $\operatorname{tr}(UV)=\operatorname{tr}(VU)$ by exchanging the two finite index sums. With $G_A(x)$ hermitian and $C$ skew-hermitian, conjugation sends $\operatorname{tr}(CG_A(x))$ to $\operatorname{tr}(G_A(x)^\dagger C^\dagger)=-\operatorname{tr}(CG_A(x))$. Together with $\bar\delta=-\delta$, this makes the raw character argument fixed. Formula (1) keeps the symmetric half in the source.
+
+**Theorem (integral Gram recovery from the full phase family) [Lean, read].** With these data suppose $J_S\in\mathrm{GL}_n(\mathcal O)$ is hermitian. Assume $\psi(a)=1$ for every $a\in\mathcal O_K$, and assume some $a_0\in\mathcal O_K$ has $\psi(\varpi^{-1}a_0)\ne1$. For every $x\in\operatorname{Mat}_{n'\times n}(L)$ satisfying (1) with $A=J_S^{-1}$ there is one $l\in\Lambda$ such that
+$$
+((x-l)J_S^{-1}(x-l)^\dagger)_{ij}\in\mathcal O
+\quad\text{for every }i,j.
+\tag{2}
+$$
+The hermitian integral form $J_T$ occurs in the preceding Cayley step supplying (1). The form input to the recovery theorem is $J_S$.
+
+**Lemma (rectangular Smith approximation).** For every $x$ there are $P\in\mathrm{GL}_{n'}(\mathcal O)$ and $Q\in\mathrm{GL}_n(\mathcal O)$ with integral inverses $P',Q'$ and nonnegative row depths $a_i$ such that
+$$
+y=PxQ=D+F,\qquad F\in\Lambda,\qquad
+D_{ij}=\begin{cases}\varpi^{-a_i}&i=j,\ a_i>0,\\0&\text{otherwise}.\end{cases}
+\tag{3}
+$$
+Equality of indices in a rectangle refers to their numerical values.
+
+*Proof.* For a nonzero rectangle choose an entry of largest multiplicative valuation and swap its row and column into the first position. Denote this matrix by $X$ and set $p=X_{11}$. Put $R_{i1}=X_{i1}/p$ for $i>1$, $S_{1j}=X_{1j}/p$ for $j>1$, and all other entries of these square matrices zero. The pivot is nonzero and maximal, so these ratios are integral even for a matrix with denominators. The supports give $R^2=S^2=0$, so $I-R,I-S$ have integral inverses $I+R,I+S$. In $Y=(I-R)X$ the first row is unchanged and $Y_{i1}=0$ for $i>1$. In $Y(I-S)$ the first column is unchanged and the $j$th column for $j>1$ is $Y_{\cdot j}-Y_{\cdot1}(X_{1j}/p)$. This clears the first row away from $p$ while leaving the lower right block of $Y$ in place. This is `Smith.clear`.
+
+Apply the procedure to the smaller rectangle and extend its basis changes by the identity in the pivot position. The total left factor is the extended recursive factor times the row-clearer times the row swap. The right factor is the column swap times the column-clearer times the extended recursive factor. Their inverses reverse these orders. The zero matrix or a rectangle with either size zero uses identity factors. Induction gives an exact rectangular diagonal $z$ with entries $d_i$ at the available diagonal positions. This is `Smith.exists_diag`.
+
+If $d_i\ne0$ has negative order, set $a_i=-\operatorname{ord}(d_i)$ and multiply that row by the unit $\varpi^{-a_i}/d_i$, with inverse $d_i/\varpi^{-a_i}$. For an integral or missing diagonal entry set $a_i=0$ and use row multiplier $1$. Adding these scalings to $P$ gives (3), with $F$ retaining the integral entries. This is `smith_int_approx`.
+
+**Lemma (transport of the whole test family).** With $P,Q$ as in (3) and $A_0=Q'A(Q')^\dagger$, condition (1) at $(x,A)$ is equivalent to (1) at $(y,A_0)$. If $\psi$ kills $\mathcal O_K$, it is also equivalent to (1) at $(D,A_0)$.
+
+*Proof.* For any test $C_0$ at $y$, use $C=P^\dagger C_0P$ at $x$. This matrix is skew-hermitian and small because $P,P^\dagger$ are integral and $\mathfrak m$ is an ideal. The equality $Cx=P^\dagger(C_0y)Q'$ proves integrality. Using $QQ'=I$ and $(Q')^\dagger Q^\dagger=I$ gives $G_{A_0}(y)=PG_A(x)P^\dagger$. A trace rotation gives
+$$
+\operatorname{tr}(C_0 G_{A_0}(y))=\operatorname{tr}(P^\dagger C_0P G_A(x)).
+$$
+The forward proof uses $P,Q'$ integral and $QQ'=I$, as in `phaseCondition_basisChange`. The integral inverses give the reverse using $C_0=(P')^\dagger CP'$ and the same argument, so the map is bijective on the eligible tests and preserves their arguments.
+
+For any integral $F$, small $C$ has $CF$ integral, so $Cy$ is integral exactly when $C(y-F)$ is. Skew-hermiticity gives $y^\dagger C=-(Cy)^\dagger$. The difference of the traces at $y$ and $y-F$ is
+$$
+\operatorname{tr}(Cy A_0 F^\dagger)
++\operatorname{tr}(y^\dagger C F A_0)
+-\operatorname{tr}(CF A_0 F^\dagger).
+\tag{4}
+$$
+The middle term is a rectangular trace rotation. All three displayed products are integral using $Cy$, $y^\dagger C$, $CF$, $A_0$ and $F^\dagger$. Multiplication by $\delta$ and taking the symmetric half sends this integral difference into $\mathcal O_K$, since $\sigma$ preserves the valuation and $2$ is an integral unit. The two character values agree. Taking $F=y-D$ proves the assertion, following `ShiftPhase.shift` and `phase_shift`.
+
+**Lemma (the conductor detects entries).** If $\psi(T(bw))=1$ for every $b\in\mathcal O$, the original conductor witness implies $w\in\mathcal O$.
+
+*Proof.* The $\operatorname{IsUnramInv}$ witness gives $e=z_0/(z_0-\bar z_0)\in\mathcal O$ with $T(e)=1$. If $w$ is nonintegral, then $w\ne0$ and discreteness implies $\operatorname{ord}(\varpi w)\le0$. Thus $b=e a_0/(\varpi w)$ is integral and $T(bw)=\varpi^{-1}a_0$, a contradiction. This is the choice in `int_of_psi`, which also works without oddness.
+
+**Proof of the theorem.** In the form used by `Square.gen`, take an integral hermitian $A$ and an integral $B$ with $AB=I$. Over the field, $A$ acts surjectively on a finite-dimensional space, so it is invertible and $BA=I$. This also applies to the one-sided inverse equations for the square basis changes. For the public statement take $A=J_S^{-1}$ and $B=J_S$. The inverse $A$ is hermitian by taking adjoints of the inverse equations. The argument for `Square.gen` uses the invertibility of $2$ supplied by odd $q$, and works over a field without assuming characteristic zero.
+
+Apply (3) to $x$. The changed form is $A_0=Q'A(Q')^\dagger$ and its inverse is $B_0=Q^\dagger BQ$. For $A_0B_0$, cancel $(Q')^\dagger Q^\dagger=I$, then $AB=I$ and $Q'Q=I$. For $B_0A_0$, cancel $QQ'=I$, then $BA=I$ and $Q^\dagger(Q')^\dagger=I$. Thus both are integral and hermitian. The transport lemma gives (1) at $(D,A_0)$.
+
+Let $I_D=\{i:i\text{ is a column index and }a_i>0\}$. Let $E$ have row $i$ equal to the $i$th coordinate row on $I_D$ and zero elsewhere. Put $s_i=1$ on $I_D$ and $0$ elsewhere, $\Delta=\operatorname{diag}(\varpi^{-a_i})$, $M=EA_0E^t$, and $G=G_{A_0}(D)$. The row description gives $D=\Delta E$, $D^\dagger=D^t$ and $EE^t=\operatorname{diag}(s_i)$. Thus $M$ is integral, hermitian and supported on $I_D\times I_D$, with
+$$
+G=\Delta M\Delta,\qquad G_{ij}=\varpi^{-a_i}M_{ij}\varpi^{-a_j}.
+$$
+
+For each pair $i,j$ take $m=\max(a_i,a_j,1)$ and for every $b\in\mathcal O$ use the test
+$$
+C=\delta\varpi^m(bE_{ij}+\bar b E_{ji}),
+$$
+where $E_{ij}$ is a square matrix unit of size $n'$. For $i=j$ both summands occur in the same entry. The conjugation rule for $\delta$ gives skew-hermiticity, and $m\ge1$ gives smallness. Multiplication by $D$ uses only rows $i,j$, whose entries have pole depths at most $a_i,a_j$, at most $m$. Therefore $CD$ is integral. The trace of $E_{ij}G$ is $G_{ji}$. As $G$ is hermitian and $\delta^2,\varpi$ are fixed, the argument in (1) is exactly $T(bw)$ for $w=\delta^2\varpi^m G_{ji}$. The conductor lemma and the unit $\delta$ give $\varpi^mG_{ji}\in\mathcal O$. Interchanging $i,j$ gives the same bound on $G_{ij}$. When $0<a_i\le a_j$, this says $\varpi^{-a_i}M_{ij}=\varpi^{a_j}G_{ij}\in\mathcal O$. When $a_i=0$, $M$ is integral. Thus
+$$
+a_i\le a_j\quad\Longrightarrow\quad\varpi^{-a_i}M_{ij}\in\mathcal O .
+\tag{5}
+$$
+
+Order the pairs $(a_i,i)$ lexicographically. Define $t_{ij}=1$ if $(a_i,i)<(a_j,j)$, $t_{ii}=1/2$, and $t_{ij}=0$ otherwise. Then $t_{ij}+t_{ji}=1$ and $\bar t_{ij}=t_{ij}$. Set
+$$
+W_{ij}=t_{ij}\varpi^{-a_i}M_{ij},\qquad Z=WE,\qquad l'=ZB_0 .
+$$
+Equation (5) makes $W$ integral, including its diagonal, so $Z$ and $l'$ are integral. By $EE^t=\operatorname{diag}(s_i)$ and $M_{ji}=\bar M_{ij}$ the $(i,j)$ entries of $DZ^\dagger$ and $ZD^t$ are $s_i t_{ji}G_{ij}$ and $s_j t_{ij}G_{ij}$. On the support of $G$ both $s_i,s_j$ are one. Hence $DZ^\dagger+ZD^t=G$. The expansion uses $B_0^\dagger=B_0$ and both inverse equations.
+$$
+\begin{aligned}
+(D-l')A_0(D-l')^\dagger
+&=DA_0D^t-DA_0B_0Z^\dagger-ZB_0A_0D^t+ZB_0A_0B_0Z^\dagger\\
+&=G-DZ^\dagger-ZD^t+ZB_0Z^\dagger
+=ZB_0Z^\dagger .
+\end{aligned}
+\tag{6}
+$$
+The last product is integral. This is `SquareDiag.square_diag` with its prescribed $ZB_0$.
+
+Finally take
+$$
+l=P'(F+l')Q',\qquad x-l=P'(D-l')Q'.
+$$
+The first product is integral. In the second identity $P'P=I$ and $QQ'=I$ act on their respective sides. Therefore
+$$
+(x-l)A(x-l)^\dagger
+=P'\bigl((D-l')A_0(D-l')^\dagger\bigr)(P')^\dagger,
+$$
+which is integral by (6). The formulas cover empty sizes and no active rows, where $D,Z,l'$ vanish. The transports and witness are those of `Square.gen`, `exists_int_gram_of_phases`, and the wrapper `exists_integral_gram_of_phase_conditions`.
+
+**Remark (exact loss without the conductor witness).** Keep the other hypotheses and define
+$$
+I_\psi=\{t\in K:\psi(tu)=1\text{ for every }u\in\mathcal O_K\}.
+$$
+This $\mathcal O_K$-submodule contains $\mathcal O_K$. Since $\varpi\in K$ has order one, every nonzero $t$ of order $k$ generates $\varpi^k\mathcal O_K$. A lower bound on the orders of nonzero elements of $I_\psi$ gives a least order, so $I_\psi=\varpi^{-r}\mathcal O_K$ for some integer $r\ge0$. Unbounded pole depths give $I_\psi=K$. The original witness is equivalent to $r=0$.
+
+For $w\ne0$, the range of $T(bw)$ as $b$ varies over $\mathcal O$ is $\varpi^{\operatorname{ord}(w)}\mathcal O_K$. Inclusion follows from valuation invariance. Every fixed $u$ of order at least $\operatorname{ord}(w)$ is attained by $b=eu/w$, since $T(e)=1$. For finite $r$, the sparse tests therefore give $\operatorname{ord}(G_{ij})\ge-\max(a_i,a_j,1)-r$. These bounds also suffice for the full family. For active $i,j$, the column of $D$ supported on row $j$ forces $C_{ij}\in\varpi^{a_j}\mathcal O$, and the column supported on row $i$ and skew-hermiticity force $C_{ij}\in\varpi^{a_i}\mathcal O$. Thus each term $\delta C_{ij}G_{ji}$ has order at least $-r$. All terms outside active pairs vanish. The symmetric half belongs to $\varpi^{-r}\mathcal O_K$. In sum, for finite $r$ the full tests are equivalent to
+$$
+\operatorname{ord}(M_{ij})\ge \min(a_i,a_j)-r\qquad(i,j\in I_D).
+\tag{7}
+$$
+If $I_\psi=K$, every $x$ passes the tests because their symmetric arguments lie in $K$. The transport lemma carries both claims to the original coordinates.
+
+An integral Gram shift exists precisely when the inequalities in (7) hold with $r=0$, independently of the character. Sufficiency is (5)–(6). For necessity suppose an integral $l'$ makes $H=G_{A_0}(D-l')$ integral, and set $U=l'A_0$. Then
+$$
+G=H+DU^\dagger+UD^\dagger-l'A_0(l')^\dagger.
+$$
+The two cross terms at $(i,j)$ have pole depths at most $a_i$ and $a_j$, respectively. Hence $\varpi^{\max(a_i,a_j,1)}G_{ij}$ is integral. On active pairs this gives exactly (7) with $r=0$. An original integral shift transports to the diagonal by $l'=PlQ-F$, so the criterion applies to the same $x$.
+
+In particular for every character trivial on $\varpi^{-1}\mathcal O_K$, take $n=n'=1$, $J_S=J_T=1$ and $x=\varpi^{-1}$. Every eligible scalar $C$ has $C\in\varpi\mathcal O$, so its symmetric trace argument lies in $\varpi^{-1}\mathcal O_K$ and its phase is one. For every integral $l$, however, $\operatorname{ord}((x-l)(x-l)^\dagger)=-2$. This includes characters nontrivial on $K$, for instance $\psi(z)=\chi_p(p\operatorname{sym}(z))$ on either field below. Equation (7) and its $r=0$ counterpart specify which individual matrices still admit recovery when the witness fails.
+
+##### Hand calculations
+
+In both examples take $L=\mathbb Q_p(s)$ with $s^2=d$ a nonsquare unit modulo $p$, $\sigma(s)=-s$, $\delta=s$, $\varpi=p$, $q=p$, and $\mathcal O=\mathbb Z_p[s]$. Indeed, after scaling a nonzero scalar by a power of $p$, its two coefficients are integral with at least one a unit. The norm of the scaled scalar reduces to a nonzero element because $d$ is nonsquare. The norm formula gives an integral inverse for the scaled scalar. This describes the valuation ring and makes $\operatorname{ord}(a+bs)=\min(\operatorname{ord}_p a,\operatorname{ord}_p b)$, with conjugation preserving order. Its residue field is $\mathbb F_p[t]/(t^2-d)$, and $\sigma(s)-s=-2s$ is a unit. These facts give all seven unramified clauses. Let $\chi_p$ send $a\in\mathbb Q_p$ to $\exp(2\pi i_{\mathbb C}\{a\}_p)$, where the finite negative-power part $\{a\}_p$ represents $a$ modulo $\mathbb Z_p$ and is additive modulo integers. Its kernel is exactly $\mathbb Z_p$. Use $\psi(z)=\chi_p(\operatorname{sym}(z))$. This character kills the fixed integers and has $\psi(1/p)=\exp(2\pi i_{\mathbb C}/p)\ne1$, so $a_0=1$. Take $J_T=I_{n'}$ if the data are viewed in the setting of the preceding section. In the matrices here $E_{ij}$ denotes a matrix unit in the stated square size, with indices starting at one.
+
+**Residue characteristic $3$.** Let $s=i$ with $i^2=-1$, and take $n'=3$, $n=4$. With $A=J_S^{-1}$, use
+$$
+x=\begin{pmatrix}
+2/9&0&2/9&0\\ 2/9&1/3&2/9&0\\ 0&0&1&0
+\end{pmatrix},\quad
+A=\begin{pmatrix}
+7&3i&1&0\\ -3i&6&0&1\\ 1&0&0&0\\ 0&1&0&0
+\end{pmatrix},\quad
+J_S=\begin{pmatrix}
+0&0&1&0\\0&0&0&1\\1&0&-7&-3i\\0&1&3i&-6
+\end{pmatrix}.
+$$
+Both forms in the inverse pair are integral and hermitian. In $2\times 2$ blocks, $A$ has blocks $N,I,I,0$ and $J_S$ has blocks $0,I,I,-N$, so both inverse products are identities. The first pivot $2/9$ has maximal valuation. Subtract the first row from the second, subtract column one from column three, and scale row one by $1/2$. The lower-right rectangle after the first clear has diagonal entries $1/3,1$ and a zero last column. Thus
+$$
+P=\operatorname{diag}(1/2,1,1)(I_3-E_{21}),\quad
+P'=(I_3+E_{21})\operatorname{diag}(2,1,1),\quad Q=I_4-E_{13},\quad Q'=I_4+E_{13}.
+$$
+Their two-sided inverses follow from the square-zero matrix units and the unit $2$. The row and column operations give
+$$
+y=\begin{pmatrix}1/9&0&0&0\\0&1/3&0&0\\0&0&1&0\end{pmatrix},\quad
+D=\begin{pmatrix}1/9&0&0&0\\0&1/3&0&0\\0&0&0&0\end{pmatrix},\quad
+F=y-D,\qquad a=(2,1,0).
+$$
+Multiplying in the order of the form transport gives
+$$
+A_0=\begin{pmatrix}N_0&I_2\\ I_2&0\end{pmatrix},\quad
+B_0=\begin{pmatrix}0&I_2\\ I_2&-N_0\end{pmatrix},\quad
+N_0=\begin{pmatrix}9&3i\\-3i&6\end{pmatrix}.
+$$
+In fact $Q'A(Q')^\dagger$ adds row three to row one and column three to column one, changing $7$ to $9$. The same block inverse check gives $B_0=Q^\dagger J_S Q$. In the diagonal calculation $M$ is $N_0$ in the upper-left block with zero third row and column. Therefore
+$$
+G=G_{A_0}(D)=\begin{pmatrix}1/9&i/9&0\\-i/9&2/3&0\\0&0&0\end{pmatrix},\qquad
+G_{A_0}(y)=\begin{pmatrix}1/9&i/9&1/9\\-i/9&2/3&0\\1/9&0&0\end{pmatrix}.
+$$
+
+Every eligible normalized test is of the form
+$$
+C_0=i\begin{pmatrix}9u&9b&9c\\9\bar b&3v&3d_1\\9\bar c&3\bar d_1&3w\end{pmatrix},
+\qquad u,v,w\in\mathbb Z_3,\quad b,c,d_1\in\mathbb Z_3[i].
+$$
+Indeed $C_0D$ divides column one by $9$ and column two by $3$. Combined with smallness and skew-hermiticity this gives exactly the displayed powers and coefficient sets. The integral $F$ gives the same tests at $y$, and in original coordinates they are exactly $C=P^\dagger C_0P$, with $Cx=P^\dagger(C_0y)Q'$. For the two normalized traces, multiplication gives the character arguments
+$$
+\delta\operatorname{tr}(C_0G)=-\bigl(u+2v+T(-ib)\bigr),\qquad
+\delta\operatorname{tr}(C_0G_{A_0}(y))=-\bigl(u+2v+T(-ib)+T(c)\bigr).
+$$
+They are fixed integral for all the displayed coefficients, proving (1) for the original $x$. The second expression differs from the first by $-T(c)$, the translation correction in this example.
+
+To see what the tests force, temporarily give the active block the entries $M_{11}=\alpha,M_{22}=\beta,M_{21}=\bar\gamma,M_{12}=\gamma$. The $u=1$ and $v=1$ tests alone, with other coefficients zero, give $\chi_3(-\alpha/9)=\chi_3(-\beta/3)=1$, so $\alpha/9,\beta/3\in\mathbb Z_3$. The $b=1,i$ tests give the fixed trace of $\bar\gamma/3$ and of $i\bar\gamma/3$, each up to the unit $-1$. For $\gamma=h+ki$ these are $2h/3,2k/3$. They force $\gamma/3\in\mathcal O$. In our block these three quotients are $1,2,i$. This recovers precisely the divisions needed in (5), while the Gram still has poles.
+
+The half-selection assigns the $(2,1)$ term to row two. Now
+$$
+W=\begin{pmatrix}1/2&0&0\\-i&1&0\\0&0&0\end{pmatrix},\quad
+Z=\begin{pmatrix}1/2&0&0&0\\-i&1&0&0\\0&0&0&0\end{pmatrix},\quad
+l'=ZB_0=\begin{pmatrix}0&0&1/2&0\\0&0&-i&1\\0&0&0&0\end{pmatrix}.
+$$
+Here $ZD^t$ has top-left entries $(1/18,0;-i/9,1/3)$ and its adjoint is $DZ^\dagger$. Their sum is $G$. The upper-left block of $B_0$ vanishes, so $ZB_0Z^\dagger=0$. Returning to the original coordinates gives
+$$
+l=P'(F+l')Q'=\begin{pmatrix}0&0&1&0\\0&0&1-i&1\\0&0&1&0\end{pmatrix},\qquad
+x-l=\begin{pmatrix}2/9&0&-7/9&0\\2/9&1/3&-7/9+i&-1\\0&0&0&0\end{pmatrix}.
+$$
+As a direct check, write the two column blocks of $x-l$ as $U,V$. Multiplication gives
+$$
+UNU^\dagger=
+\begin{pmatrix}28/81&28/81+2i/9&0\\28/81-2i/9&82/81&0\\0&0&0\end{pmatrix},
+\qquad UV^\dagger+VU^\dagger=-UNU^\dagger .
+$$
+Thus the original shifted Gram is zero.
+
+**Residue characteristic $5$.** Let $s=j$ with $j^2=2$, $n'=2$, $n=3$, and take
+$$
+x=\begin{pmatrix}0&2&0\\1/5&1/5&0\end{pmatrix},\qquad
+A=\operatorname{diag}(4,1,2),\qquad J_S=\operatorname{diag}(1/4,1,1/2).
+$$
+Swap the rows for the pivot $1/5$, then subtract column one from column two. The lower rectangle keeps the unit $2$. Thus with $P=P'=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $Q=I_3-E_{12}$ and $Q'=I_3+E_{12}$, we get
+$$
+y=\begin{pmatrix}1/5&0&0\\0&2&0\end{pmatrix},\quad D=\begin{pmatrix}1/5&0&0\\0&0&0\end{pmatrix},
+\quad F=y-D,\quad a=(1,0).
+$$
+Congruence by $Q'$ and inverse congruence by $Q^\dagger$ give
+$$
+A_0=\begin{pmatrix}5&1&0\\1&1&0\\0&0&2\end{pmatrix},\qquad
+B_0=\begin{pmatrix}1/4&-1/4&0\\-1/4&5/4&0\\0&0&1/2\end{pmatrix}.
+$$
+The $2\times 2$ block has determinant $4$ and direct block inversion gives the displayed integral inverse. Now $M=\operatorname{diag}(5,0)$, $G=\operatorname{diag}(1/5,0)$, and $G_{A_0}(y)=\begin{pmatrix}1/5&2/5\\2/5&4\end{pmatrix}$.
+
+Every eligible normalized test is $C_0=5j\begin{pmatrix}u&b\\\bar b&v\end{pmatrix}$ with $u,v\in\mathbb Z_5$ and $b\in\mathbb Z_5[j]$. Smallness already forces all the displayed powers and $C_0D$ has first column $j(u,\bar b)^t$ and other columns zero. The original tests are precisely $C=P^\dagger C_0P=5j\begin{pmatrix}v&\bar b\\b&u\end{pmatrix}$. In fact
+$$
+Cx=j\begin{pmatrix}\bar b&\bar b+10v&0\\u&u+10b&0\end{pmatrix}.
+$$
+At $D$ the fixed argument is $2u$. At $y$ and hence at $x$ it is $2(u+2T(b)+20v)$. Both lie in $\mathbb Z_5$ for every eligible test. The $u=1$, $b=v=0$ test at $D$ reads $\chi_5(2M_{11}/5)=1$, so it forces $M_{11}/5\in\mathbb Z_5$. Here the quotient is one. There is no Gram restriction on the inactive row.
+
+The diagonal half now gives $W=\operatorname{diag}(1/2,0)$, $Z=\begin{pmatrix}1/2&0&0\\0&0&0\end{pmatrix}$ and $l'=\begin{pmatrix}1/8&-1/8&0\\0&0&0\end{pmatrix}$. The two cross terms both equal $\operatorname{diag}(1/10,0)$, and $ZB_0Z^\dagger=\operatorname{diag}(1/16,0)$. In original coordinates this gives
+$$
+l=P'(F+l')Q'=\begin{pmatrix}0&2&0\\1/8&0&0\end{pmatrix},\qquad
+x-l=\begin{pmatrix}0&0&0\\3/40&1/5&0\end{pmatrix}.
+$$
+The $(2,2)$ entry of its Gram is $4(3/40)^2+(1/5)^2=1/16$ and every other entry is zero. This integral Gram is nonzero.
+
+**Use and provenance.** In `ExistsIntGramOfFixed.lean:23–34` the nonzero vector $\rho(x)s$ supplies the scalar cancellation that yields the original stabilizer phase. At lines 35–36 the existing Cayley implication supplies (1) at the same $x$, and the Gram wrapper receives `LocPair.psi_ne` as its separate conductor witness. The wrapper returns the lattice element and entrywise Gram conclusion to `exists_int_gram_of_fixed_alt`. At `RhoMemOfMkEq.lean:116–128`, the proof takes this same $l$, uses its Gram at $x-l$ at line 117, and uses integrality of $l$ to identify its height and the translated lattice classes. Both vacuum-orbit branches consume this construction through the original and adjoint-exchanged data.
+
+Levent Alpöge with Claude supplied the fixed Lean proof. Takeda's author preprint arXiv:1206.3589v2 gives the conductor convention on printed p. 3 and the surrounding lattice-model setting in §6, pp. 19–22, with its two general conjectures on p. 21. The Smith and square-completion proof here follows the fixed A2 declarations. The hand calculations and the weakened-conductor analysis are textbook additions. [Takeda preprint](https://arxiv.org/pdf/1206.3589v2) · [Journal edition](https://www.mathjournals.org/jrms/2014-029-003/2014-029-003-006.html)
+
+[Fixed declarations and reading scope](../sources/SOURCES.md#ch07-gram-recovery-sources)
 
 ## 7.5 Remarks and formalization notes
 
@@ -4890,8 +5134,9 @@ The full decomposition into ordinary and twisted parts uses the named `UAtom`, `
 - **Local data and statement [Lean, read].** `LocPair`, `locH` and `LocVac` are at `src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/NormalFam.lean:163–187`. `HoweUnram` in `src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisGeometry₂/HoweUnram.lean:8–19` requires the same nonzero cyclic vacuum in both slots.
 - **Production [Lean, read], local R3.** In `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/RhoMemOfMkEq.lean:107–132,145–240,250–256`, `step` builds the highest-orbit witness, `fixed_mem_span` applies finite height descent, and `howeUnram_holds` fills slot 2 directly and slot 1 after the hermitian-adjoint exchange. The exchange body is in `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/UnramifiedLocalDualPairSwapHermitianAdjoint.lean:137–194`.
 - **Actual use [Lean, read], local R3.** `gen_of` in `src/Development/WeilBound/ThetaLifts/SphericalLattices/GenOf.lean:13–51` takes one `LocData`. Lines 30–40 carry the right orbit through the right group map. Lines 41–51 carry the left orbit through the left group map. Both paths use that model's vacuum.
-- **Cayley phase supply [Lean, read], local R3.** The integral inverse, the original stabilizer element and the integral trace error are derived in [§7.4.3.34](#cayley-stabilizer-phase). The output is the test family used by the separate Gram criterion. [Fixed declarations](../sources/SOURCES.md#ch07-cayley-phase-sources)
-- **Named supplies [Lean], R2 in this reading.** The integral Gram criterion, the finite Gram-class sum, the self-dual lattice factorization and the equal-height integral-unitary comparison supply the four inputs in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
+- **Cayley phase supply [Lean, read], local R3.** The integral inverse, the original stabilizer element and the integral trace error are derived in [§7.4.3.34](#cayley-stabilizer-phase). The output is the test family used by the separate Gram criterion. The 3 December same-source preliminary review accepted five selected Cayley conclusions within the stated hypotheses. Different-source final review is [Open]. [Fixed declarations](../sources/SOURCES.md#ch07-cayley-phase-sources)
+- **Integral Gram recovery [Lean, read], local R3.** The full Cayley family and the separate conductor witness give one integral shift in [§7.4.3.35](#integral-gram-recovery). Its shifted Gram is used at `RhoMemOfMkEq.lean:117`. [Fixed declarations](../sources/SOURCES.md#ch07-gram-recovery-sources)
+- **Named supplies [Lean], R2 in this reading.** The finite Gram-class sum, the self-dual lattice factorization and the equal-height integral-unitary comparison supply items 2–4 in [§7.4.3.33](#fixed-vectors-opposite-vacuum-orbit). The local chart, the selected vacuum and its cyclicity are separate supplies used to instantiate the theorem. The source record gives the fixed declarations, ranges and dependencies. [Declaration and literature map](../sources/SOURCES.md#ch07-vacuum-orbit-sources)
 - **Textbook contribution [Expository].** The finite-support proof, two rank-one calculations and cyclicity counterexamples follow the fixed A2 definitions. Author-level reading applies to the listed interface and production bodies. The 3 December same-source preliminary review accepted five selected conclusions of §7.4.3.33 under its named inputs. Different-source final review, Lean replay and reachability from Main are [Open].
 
 ### 7.6.2 Cross-chapter interfaces referenced in the Part II roadmap (nodes P8–P12, P15–P16, P18)

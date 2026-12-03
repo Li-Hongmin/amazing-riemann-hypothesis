@@ -1087,7 +1087,9 @@ Chapter 16, [§16.6.8](../chapters/16-open-problems-and-what-remains.md#1668-sam
 
 **Chapter 7, §7.4.3.33.** Both opposite vacuum-orbit spans follow from lattice-class lines, finite height descent and the hermitian-adjoint exchange. The chapter verifies the four local supply conditions in two rank-one models and traces both slots through one local datum. [Textbook section](../chapters/07-chains-of-theta-lifts.md#fixed-vectors-opposite-vacuum-orbit)
 
-**Chapter 7, §7.4.3.34.** Construct the original integral unitary element from a small skew-hermitian test, then use its displacement to transfer the stabilizer phase. Two calculations in different odd residue characteristics show the trace and its integral error. The Gram criterion enters through its existing interface. [Textbook section](../chapters/07-chains-of-theta-lifts.md#cayley-stabilizer-phase)
+**Chapter 7, §7.4.3.34.** Construct the original integral unitary element from a small skew-hermitian test, then use its displacement to transfer the stabilizer phase. Two calculations in different odd residue characteristics show the trace and its integral error. The resulting phase family is the input to integral Gram recovery. [Textbook section](../chapters/07-chains-of-theta-lifts.md#cayley-stabilizer-phase)
+
+**Chapter 7, §7.4.3.35.** A rectangular Smith approximation and two phase transports reduce the complete tests to a diagonal pole matrix. Sparse skew-hermitian tests give the bounds for a single integral square completion, which returns to the original lattice. Two calculations and the exact conductor boundary follow. [Textbook section](../chapters/07-chains-of-theta-lifts.md#integral-gram-recovery)
 
 **Chapter 11, §11.4.9.13.** Solve for the inverse at each finite-support exponent over an arbitrary ring. Lift right cancellation from the inverse constant, obtain the second product and recover the maximal ideal by taking constants. Work both a nilpotent and a noncommuting example at every degree. [Subsection](../chapters/11-formal-series-unit-inverse.md#formal-series-unit-inverse)
 

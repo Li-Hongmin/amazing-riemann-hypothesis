@@ -3589,6 +3589,10 @@ Levent Alpöge with Claude supplied the A2 lattice-model proof, the adjoint exch
 
 Levent Alpöge with Claude supplied the fixed Cayley proof and Gram consumer. The Mathlib community supplied valuation, residue field, matrix inverse, trace and additive-character interfaces. Shuichiro Takeda gives the lattice-model and even-residue-characteristic comparison. Hongmin Li with OpenAI Codex supplied the English derivation, the nondiagonal and rectangular calculations, the construction boundary tests and the declaration-level source reading. [Chapter section](chapters/07-chains-of-theta-lifts.md#cayley-stabilizer-phase) · [Source record](sources/SOURCES.md#ch07-cayley-phase-sources)
 
+## Chapter 7 Integral Gram recovery from the full phase family (2026-12-03)
+
+Levent Alpöge with Claude supplied the fixed A2 Smith approximation, phase transports, diagonal completion and local consumers. Mathlib contributors supplied the valuation bounds, matrix operations and additive-character laws. Shuichiro Takeda gives the lattice-model and conductor context. Hongmin Li with OpenAI Codex supplied the English derivation, two rectangular hand calculations, the exact weakened-conductor criterion and counterexample, and the declaration-level reading. [Chapter section](chapters/07-chains-of-theta-lifts.md#integral-gram-recovery) · [Source record](sources/SOURCES.md#ch07-gram-recovery-sources)
+
 ### Chapter 11 units in formal power series
 
 - **Johan Commelin, Kenny Lau, Antoine Chambert-Loir, Yakov Pechersky and the Mathlib community** supplied the fixed inverse construction, the constant coefficient and local ring interfaces, and the right-cancellation lemmas. **Peter J. Cameron** gives the classical commutative recurrence in his counting notes. [Sources](sources/SOURCES.md#chapter-11-formal-series-unit-inverse)
