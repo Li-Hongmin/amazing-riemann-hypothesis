@@ -638,6 +638,10 @@ Claude Code supplies the archive machine-check record [Community].
 
 - **Hongmin Li with OpenAI Codex** supplied the proof exposition for Chapter 2 §2.3.2.11, including the complete-set detector, the default-zero preimage proof, two hand calculations, counterexamples and the same restricted-measure FTC connection. [Chapter 2, §2.3.2.11](chapters/02-functional-equations-and-primitive-characters.md#right-derivative-measurability)
 
+**Chapter 2 §2.3.2.12, community and classical sources.** The fixed Mathlib file headers credit Sébastien Gouëzel and Yury Kudryashov for derivative measurability, Kudryashov for the slope file, Rémy Degenne and Gouëzel for the strong measurability files, and Zhouhang Zhou, Kudryashov and Heather Macbeth for the simple approximation file. B. J. Pettis supplies the classical measurability reference and Jan van Neerven the lecture-note treatment of the criterion and finite minimizers. Levent Alpöge with Claude supply the A2 consumers. [Source register](sources/SOURCES.md#chapter-2-vector-right-derivative-sources)
+
+**This book.** Hongmin Li with OpenAI Codex develops the sampled-span proof, the explicit rational centers, the two Hilbert-space calculations, the separability boundary and the original restriction-measure comparison. [Chapter 2, §2.3.2.12](chapters/02-vector-right-derivative-strong-measurability.md#vector-right-derivative-strong-measurability)
+
 <a id="attribution-3-from-the-box-filter-to-epsilon-and-gauges"></a>
 
 <a id="attribution-3-subbox-filters-and-the-cauchy-net-of-tagged-sums"></a>
