@@ -2375,6 +2375,12 @@ editorial corrections. The rational checks cover the worked examples and finite 
 - [1.3.2.1 The odd Hurwitz part and its Mellin transform](chapters/01-statement-and-fidelity.md#1321-the-odd-hurwitz-part-and-its-mellin-transform)
 
 
+### Chapter 2 — Schwarz reflection
+
+- **Classical analysis.** Hermann Amandus Schwarz is credited for the reflection principle. Alexander Kupers supplies a modern classroom reference.
+- **Formal source.** Levent Alpöge with Claude supply the A2 functional-equation and global conjugation calls. The Mathlib contributors credited in the source ledger supply the fixed library declarations.
+- **This book.** Hongmin Li with OpenAI Codex supplies the boundary proof with an explicit triangle limit, the hand computations and the comparison to the two A2 uses. [Schwarz reflection across the real axis](chapters/REAL_AXIS_SCHWARZ_REFLECTION_CONTINUATION_TEXTBOOK_EN.md) · [Sources](sources/SOURCES.md#chapter-2-real-axis-schwarz-reflection)
+
 <a id="attribution-chapter-3-specific-sections"></a>
 
 ### Chapter 3 — Subsections in the November settlement

@@ -2779,6 +2779,8 @@ and if $\chi^* = 1$ with $d = 1$ that forces $s \neq 1$ [Expository].
 
 ### 2.4.2 Functional-equation reflection in the critical strip
 
+The companion [Schwarz reflection across the real axis](REAL_AXIS_SCHWARZ_REFLECTION_CONTINUATION_TEXTBOOK_EN.md) proves analytic continuation from a continuous real boundary trace. Here the functional equation supplies an identity for already defined functions, which we use to transport zeros.
+
 We turn to the deduction of the critical-line theorems from `EveryCharacter`. First we check that
 the archimedean Gamma factors never vanish in the open right half-plane $\Re s > 0$.
 

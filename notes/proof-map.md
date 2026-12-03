@@ -158,6 +158,8 @@ same holds for `DirichletLNonvanishingRightOfHalf` versus `UpperTheory.EveryChar
 (`src/Main.lean:8`). The reductions in `ClaimStrip.lean` import only `HalfPlane.lean`, which imports
 only Mathlib. Detail and prose: Chapter 1.
 
+**Chapter 2 classical complex analysis companion.** [Schwarz reflection across the real axis](../chapters/REAL_AXIS_SCHWARZ_REFLECTION_CONTINUATION_TEXTBOOK_EN.md) [Paper] [Expository] uses the triangle criterion from Chapter 1 after proving the boundary limits and cancellation. The pinned double-conjugation derivative and rectangle criterion have local R3 readings [Lean, read]. An exact formal counterpart to the boundary theorem remains unlocated [Open]. A2 calls the existing functional equations in `Formalism.VW.rh_of_right`, `Formalism.VW.critLine` and `Claim.prim_reflect`, used by `Claim.strip`. The separate `realCharConj` identity supplies reality on the real axis in `LRealPos.lean`. [Declaration ledger](../sources/SOURCES.md#chapter-2-real-axis-schwarz-reflection)
+
 **P1 supply (Chapter 2, §2.3.2.1).** Local R3 for the beta-integral evaluation, the Euler quotient
 limit, the cosine recurrence and normalized sine-product limit wrapper, the Gamma reflection
 formula, and the real/nonreal split proving `Complex.Gamma_ne_zero`. The positive-real-part
