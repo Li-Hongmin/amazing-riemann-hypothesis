@@ -5803,6 +5803,10 @@ The same matrix tests the same residues before and after extension. Any solution
 
 [The detection theorem](10-proper-adic-reduction-detection.md#proper-adic-reduction-detection) passes from every power reduction to the original ideal sheaf by a uniform affine annihilator and the closed image of the possible failure locus.
 
+#### 10.4.12.11 A uniform cutoff for the map–comap intersection
+
+[The cutoff theorem](10-map-comap-torsion-uniform-cutoff.md#map-comap-torsion-uniform-cutoff) uses local torsion and Artin–Rees to produce one depth for the ideal comparison at every subsequent power.
+
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
 #### Motivation
