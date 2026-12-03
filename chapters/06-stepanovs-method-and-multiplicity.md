@@ -50,6 +50,8 @@ The crystalline period module follows the fixed-ratio and stable-line inputs to 
 
 The field and injection used in the ratio argument come from the principal adic parameter. [The de Rham field (§6.4.31)](#bdr-field-production) · [A core for the same local model (§6.4.32)](#fitted-local-period-core) · [The integral crystalline logarithm (§6.4.33)](#integral-crystalline-logarithm) · [The Teichmüller lift (§6.4.38)](#perfection-teichmuller-limit) · [Exact root towers (§6.4.39)](#perfection-exact-root-towers)
 
+The uniformizer and the original fraction field give a coefficient test for irreducibility in the chapter’s extension examples. [Eisenstein irreducibility and shifted polynomials](EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md)
+
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation) · [Constructing the Krull topology (§6.4.42)](#group-filter-basis-to-krull-topology)
 
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)
@@ -4697,6 +4699,8 @@ Delete precompleteness by taking $R=\mathbb Z$, $I=(5)$. This ring is separated,
 
 ### 6.4.39 Recovering exact root towers from their residues
 
+For irreducibility of the polynomial equations in the square-root example, see the [Eisenstein companion](EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md).
+
 **Motivation.** The Teichmüller map of §6.4.38 takes a compatible sequence of residues and gives one element of the original ring. To recover a whole tower of roots, apply that map to each tail. The resulting elements must satisfy the power relations as equalities in the ring. We will show that they do and that every compatible sequence of residues has exactly one such lift. [The Teichmüller lift](#perfection-teichmuller-limit)
 
 #### Two examples
@@ -4790,6 +4794,8 @@ The definition `rootT` evaluates `PreTilt.untilt` on $s^m\varepsilon$, so its va
 <a id="discrete-valuation-ring-production"></a>
 
 ### 6.4.40 How a discrete valuation produces a uniformizer and a DVR
+
+The [Eisenstein companion](EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md) uses this uniformizer to test irreducibility over the original fraction field.
 
 **Motivation.** The local coefficients of §6.4.13 are integral when their values are at most one. To divide an integral coefficient by a prime parameter, we need an element of the original field that realizes the first positive order. To decide whether an integral determinant or a coefficient is invertible, we need to know whether its inverse is still integral. These are two algebraic questions about the same ring. The [valuation-to-norm and topology comparison](11-the-window-bound-vwin.md#114321-why-finite-extensions-are-local-fields-in-the-same-valuation-topology) and the [compact unit ball argument](02-functional-equations-and-primitive-characters.md#2351-finite-residue-fields-and-compact-unit-balls) give the analytic background.
 
