@@ -412,6 +412,10 @@ and let $\chi \bmod N$ satisfy the admissibility condition $N = 1 \lor \chi \neq
 `mellin_Gchi_modOne`, `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiModOne.lean:115`; `poleData_integrable` and `poleData_change`,
 `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean:91,114`.)* [Lean, read]
 
+<a id="measurable-images-in-the-mellin-substitution"></a>
+
+The substitution in part 3 uses Mathlib’s one-dimensional Jacobian formula. Its proof obtains a measurable embedding of the Borel source ray from continuity and injectivity, then applies the integral transport identity. The [Lusin–Souslin companion](./LUSIN_SEPARATION_AND_INJECTIVE_BOREL_IMAGES_TEXTBOOK_EN.md#reading-the-change-of-variables-in-chapter-3) proves that measurable-image step and traces the call in `poleData_change`.
+
 *Proof.*
 (1) For $y \ge 1$ and $1 \le n \le \lfloor y \rfloor$, we have $0 \le \Lambda(n) \le \log n \le n$,
 $\lvert \chi(n) \rvert \le 1$, and $0 \le \max(y/n - 1, 0) \le y/n$. Thus each summand of
@@ -3166,12 +3170,16 @@ $$\int_Y^{Y^{1+\delta}} \frac{\lvert C \rvert}{y}\,dy
 = \lvert C \rvert \delta \log Y \le Y^\eta.$$
 This establishes `WindowHyp F θ δ`.
 
+<a id="measurable-images-in-logarithmic-windows"></a>
+
 Finally, given $\eta > 0$ and $U_0 \in \mathbb R$, apply `WindowHyp F θ δ` at $Y_0 = e^{U_0}$ to
 obtain $Y \ge e^{U_0} > 0$ and $R$, and set $U := \log Y \ge U_0$ and $\widetilde R(u) := R(e^u)$.
 The diffeomorphism $u \mapsto e^u$ maps $[U, (1+\delta)U]$ onto $[Y, Y^{1+\delta}]$ with Jacobian
 $e^u$, transforming $\widetilde R(u) e^{-\theta u}\,du = R(e^u) (e^u)^{-\theta - 1} e^u\,du$ into
 $R(y) y^{-\theta - 1}\,dy$ and bounding the integral by $Y^\eta = e^{\eta U}$. This gives
 `WindowHypU (gm F) θ δ`. $\square$
+
+The Lean proof transports integrability and the value of the integral in two separate Jacobian calls. Both use the measurable embedding of the closed logarithmic window. [Measurable images and the window call sites](./LUSIN_SEPARATION_AND_INJECTIVE_BOREL_IMAGES_TEXTBOOK_EN.md#reading-the-change-of-variables-in-chapter-3)
 
 ### 3.4.3 One-sided kernel inequality and tail concentration
 
