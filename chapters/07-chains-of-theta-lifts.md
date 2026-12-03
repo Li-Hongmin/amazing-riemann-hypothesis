@@ -319,6 +319,8 @@ Let us inspect the exact declarations in `RH-lean-archive` that formalize node `
 
 The real Weil line acts continuously on the archimedean Schwartz factor. The moving-vector limit in the derivative-of-products argument uses uniform equicontinuity on a compact interval. The [operator-topology supplement](07-uniform-boundedness-and-strongly-continuous-representations.md#the-pinned-proof-and-the-representation-consumers) reads that call and proves its normed-space counterpart.
 
+The [unitary Cesàro supplement](UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md) uses the strong operator topology for a sequence obtained by averaging powers of a single unitary operator. It gives the orthogonal projection onto that operator’s fixed space.
+
 **Definition 7.3 (The Lean archive's P17 theta-correspondence and chain-family structures).**
 
 1. **Adelic unitary groups, Witt towers, and Rallis/Siegel–Weil step relations (`src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean:48,160,182,532,559,571,581,585`):**
@@ -3497,6 +3499,8 @@ Each generator is killed by $A_K$ by input translation invariance. Conversely, i
 **Source and reading boundary.** [Lean, read] The average, its finite-quotient and topology proofs, and the direct calls above are read at the A2 pin `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The average bodies are in `lean/src/GroundTheory/AutomorphicForms/GeometricLemmaAverage.lean:16–355`; Mathlib is pinned at `0df444a360eaa60ab8c11dca51a86af692955474`. The worked examples and the functional formulation of the theorem are expository. The coefficient projection's complement construction (`exists_nhds_cosetSum_eq_zero`, `exists_normal_subgroup`, `disjoint_fixedVectors_coinvariantsKer`, `codisjoint_fixedVectors_coinvariantsKer`) is proved in [§7.4.3.29](#74329-why-fixed-vectors-complement-the-coinvariant-relations). The other named supplies here are `exists_finset_levi_eq_mul`, the ambient support-level supply `exists_unipotentCompactG_support`, the exhaustions `exists_unipotentCompactG_of_isCompact` and `exists_compactOpen_unipotentRadical`, and the relative-volume conversion `cellNorm_eq_of_le`. Their use retains the hypotheses of [§§7.4.3.3–6](#7433-compact-bumps-and-averaged-kernels-on-a-single-cell). The cited levels and support suppliers have their prior reading in §7.4.3.5. The declaration ledger records the scope of the local reading. Independent review, proof-cone kernel replay and reachability from `Main` remain open for this subsection. [Declaration ledger](../sources/SOURCES.md#ch07-compact-average)
 
 #### 7.4.3.29 Why fixed vectors complement the coinvariant relations
+
+For a Hilbert-space comparison, the [cyclic Cesàro averages](UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md#reading-the-representation-and-averaging-in-chapter-7) give the invariant projection of a single unitary. The original coefficient projection below comes from finite quotients.
 
 The single-cell kernel proof in [§7.4.3.28](#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space) produces a coefficient vector $u$ that is fixed by a compact open subgroup and represents the same coinvariant class as a vector $v$. The class of $v$ is zero. To conclude that $u=0$, one needs the map from fixed vectors to coinvariants to be injective. To explain the Lean map used at that step, we will also show that every class has a fixed representative. The resulting unique representative is the coefficient projection.
 

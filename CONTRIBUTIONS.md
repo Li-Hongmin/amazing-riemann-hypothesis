@@ -1,5 +1,12 @@
 # Contributions
 
+## Chapter 7 unitary Cesàro averages (2026-12-04)
+
+- **John von Neumann [Paper] and Frigyes Riesz.** Von Neumann proves the historical flow theorem. Terence Tao's discrete lecture attributes the range-density proof to Riesz. [Source record](sources/SOURCES.md#ch07-unitary-cesaro-sources)
+- **Yury Kudryashov and the Mathlib community [Lean, read].** Kudryashov supplied the two mean-ergodic proofs. The source map credits the authors of the Birkhoff-average, projection and operator declarations. [Source record](sources/SOURCES.md#ch07-unitary-cesaro-sources)
+- **Levent Alpöge with Claude [Lean, read].** A2 supplies the actual representation, support, finite-quotient projection and opposite-vacuum statements and calls. [Source record](sources/SOURCES.md#ch07-unitary-cesaro-sources)
+- **Hongmin Li with OpenAI Codex [Expository].** The book supplies the detailed English proof for one unitary, its two distinct convergence tests, worked examples and the reading connections. [Textbook](chapters/UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md)
+
 ## Chapter 17 Principal logarithmic derivative (2026-12-03)
 
 **Classical and community sources.** H. L. Montgomery and R. C. Vaughan give the printed principal Euler correction and the one-sided bound at height zero. Levent Alpöge with Claude supplied the formal estimate and its same-modulus real-zero call. David Loeffler and Michael Stoll are credited in Mathlib's continuation file, Chris Birkbeck in the logarithmic derivative file, and Stuart Presnell in the natural-number factorization file. [Sources](sources/SOURCES.md#p13-principal-log-derivative-sources)

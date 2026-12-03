@@ -62,6 +62,8 @@ For $x\ne0$ take $v=rx/(2\|x\|)$. Scaling gives $\|T_i x\|\le(4m/r)\|x\|$ for ev
 
 ## Compact parameters and joint evaluation
 
+The [unitary Cesàro supplement](UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md) gives a sequence of operators that converges strongly while its distance from the limit in operator norm stays equal to one.
+
 **Proposition.** Let $E$ be Banach, $F$ normed and $S$ a topological space. Suppose $A(s)\in\mathcal L(E,F)$ for each $s\in S$ and every $s\mapsto A(s)x$ is continuous. For each compact $K\subseteq S$ there is a finite $M_K\ge0$ with $\|A(s)\|\le M_K$ for all $s\in K$. Evaluation is jointly continuous on $K\times E$. It is jointly continuous at $(s_0,x_0)$ in $S\times E$ whenever $s_0$ has a neighborhood on which the operator norms have a common bound. In particular, this holds on $S\times E$ when each point of $S$ has a compact neighborhood, as for a locally compact Hausdorff group.
 
 **Proof.** For fixed $x$, the continuous real function $s\mapsto\|A(s)x\|$ is bounded on the compact $K$. Thus the family indexed by $K$ is pointwise bounded and Banach–Steinhaus supplies $M_K$. For $(s_0,x_0)\in K\times E$ use
