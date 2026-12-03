@@ -2229,7 +2229,7 @@ For a free generator $u_k=a/t^\ell$ of the chosen presentation, its transported 
 $$
  e(t)^{-\ell}(1\otimes da)-\ell e(a)e(t)^{-\ell-1}(1\otimes dt).
 $$
-Indeed, the inverse of the differential comparison before specialization sends $d(a/t^\ell)$ to $t^{-\ell}\otimes da-\ell(a/t^{\ell+1})\otimes dt$ by the generator rule for $d(a/1)$ and the denominator rule. The outer tensor and $E_2$ evaluate its coefficients via $e_t$. This is the same fibre of the same $A,e$ as at lines 99–104. The published split-evaluation map and the jet and Sard applications consume that fibre basis. [Cotangent basis at a smooth complex point](#a-cotangent-basis-at-a-smooth-complex-point) · [Localization of modules is tensor base change](#localization-of-modules-is-tensor-base-change)
+Indeed, the inverse of the differential comparison before specialization sends $d(a/t^\ell)$ to $t^{-\ell}\otimes da-\ell(a/t^{\ell+1})\otimes dt$ by the generator rule for $d(a/1)$ and the denominator rule. The outer tensor and $E_2$ evaluate its coefficients via $e_t$. This is the same fibre of the same $A,e$ as at lines 99–104. The [formally étale differential comparison](#formally-etale-differential-base-change) supplies the inverse already on the chart, before this evaluation. The published split-evaluation map and the jet and Sard applications consume that fibre basis. [Cotangent basis at a smooth complex point](#a-cotangent-basis-at-a-smooth-complex-point) · [Localization of modules is tensor base change](#localization-of-modules-is-tensor-base-change)
 
 **Remarks on scope.** The proof uses units in the chart ring. A nonzero determinant over a ring with zero divisors can be a nonunit. The selected coordinates are eliminated in the linear equations for derivations and differentials. The curve example still has a quadratic equation over its free coordinate. The textbook calculation is an explicit account of the cited local production. General scheme locality, the generic tensor comparison and the formalization's deeper differential-quotient and tensor routines enter at their named interfaces. The new source reading is at author level. A separate preliminary review, a different-source final review, kernel replay and Main reachability for this addition remain [Open]. A2 is fixed at SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code> and Mathlib at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. [Detailed sources](../sources/SOURCES.md#chapter-12-1244-a-unit-jacobian-minor-and-the-differential-basis)
 
@@ -2349,7 +2349,14 @@ where $d(\ell(t)^{-m})=-m\ell(t)^{-m-1}d\ell(t)$ follows from the inverse rule a
 $$
  e(t)^{-m}(1\otimes d_Aa)-m\,e(a)e(t)^{-m-1}(1\otimes d_At).
 $$
-For an arbitrary finite sum $b_{0,j}=\sum_i b_i d_Bv_i$, linearity applies these formulas termwise with coefficients $e_t(b_i)$. In the other direction one first inserts $1$ in the intermediate tensor by $E_2^{-1}$ and then applies $E_1=\mathrm{id}\otimes F$. This recovers every $1\otimes b_{0,j}$ and all its coefficients, so the two arrows preserve spanning and independence without a flatness assumption on $e_t$. It gives exactly <code>(b1.map E1.symm).map E2</code>. At line 139, <code>exists_basis_mod_sq</code> consumes that basis for the original $A,e$ by the previously proved split-evaluation isomorphism. [Pinned tensor cancellation](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/TensorProduct/Tower.lean#L436-L449)
+For an arbitrary finite sum $b_{0,j}=\sum_i b_i d_Bv_i$, linearity applies these formulas termwise with coefficients $e_t(b_i)$. In the other direction one first inserts $1$ in the intermediate tensor by $E_2^{-1}$ and then applies $E_1=\mathrm{id}\otimes F$. In particular the reverse composite on generators is
+$$
+ c\otimes d_Aa
+ \xmapsto{E_2^{-1}} c\otimes(1\otimes d_Aa)
+ \xmapsto{E_1} c\otimes d_B(\ell(a)).
+$$
+Applying this reverse composite to the displayed fraction image recovers $1\otimes d_B(a/t^m)$. The fraction rule gives its two terms in $\Omega_{B/\mathbb C}$, and balancing over $B$ moves their coefficients across the outer tensor by $e_t$.
+This recovers every $1\otimes b_{0,j}$ and all its coefficients, so the two arrows preserve spanning and independence without a flatness assumption on $e_t$. It gives exactly <code>(b1.map E1.symm).map E2</code>. At line 139, <code>exists_basis_mod_sq</code> consumes that basis for the original $A,e$ by the previously proved split-evaluation isomorphism. [Pinned tensor cancellation](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/TensorProduct/Tower.lean#L436-L449)
 
 
 ##### Hand calculations
