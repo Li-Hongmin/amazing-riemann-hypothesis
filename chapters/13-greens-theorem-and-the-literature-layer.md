@@ -5604,6 +5604,8 @@ The lower bound uses nontriviality of $\psi$ even when $\psi$ has a kernel, beca
 
 ### 13.4.26 Unique polynomial labels and squarefree Harish–Chandra series
 
+[§13.4.32](13-monic-polynomial-factorization.md#13432-monic-irreducible-factorization-over-a-field) constructs the normalized factor multiset of an arbitrary nonzero polynomial over a field, including every repeated occurrence. The two uses here are recovery from an existing witness and extraction of the list from the input label.
+
 A Harish–Chandra induction can contain several distinct irreducibles. The label records the cuspidal factors with their multiplicities, so it can be shared by several irreducibles even though each irreducible has only one label. The two principal series below show how a repeated factor changes the self-pairing.
 
 #### Two principal series over $\mathbb F_5$
