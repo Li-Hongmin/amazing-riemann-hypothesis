@@ -3829,6 +3829,10 @@ In this example the target is already abelian. To see precisely what fails if ra
 
 [Read the full section](15-profinite-integer-division.md#profinite-integer-division-and-relative-degree). A coordinate modulo $nm$ determines the quotient coordinate modulo $m$. This gives the kernel of reduction modulo $n$, the topological isomorphism onto the multiples, and the division by the inertia degree used in the degree and valuation maps of §15.4.3.19. [Declarations and exact calls](../sources/SOURCES.md#chapter-15-profinite-integer-division)
 
+#### 15.4.3.21 A common normal subgroup for a discrete action
+
+[Read the full section](15-discrete-action-common-normal-level.md#discrete-action-common-normal-level). Open point stabilizers give one normal subgroup that fixes the original three primes and their translates. The action on the subgroup they generate factors through a finite quotient. The section also treats compact coefficient families and gives an infinite discrete module where no one open subgroup fixes every element. [Source map](../sources/SOURCES.md#chapter-15-discrete-action-common-normal-level)
+
 ### 15.4.4 Axis IV: Arithmetic geometry versus nuclear functional analysis — and the opposite fate of $\mathbb F_q(X)$
 
 **Motivation.** For a smooth projective curve $X$ over a finite field $\mathbb F_q$ the Riemann Hypothesis is a theorem. Hasse proved it for elliptic curves [Hasse1936] and Weil for every curve [Weil1948]. Nothing in this section is new mathematics, and nothing in it bears on RH over $\mathbb Q$. The question is comparative: which ingredients of the function-field theorem have counterparts over $\mathbb Q$, and how does each route of this chapter stand toward them? Alpöge describes the archive as "a descendant of" Stepanov's function-field argument [Paper; remark p. 1, quoted in [Chapter 6](06-stepanovs-method-and-multiplicity.md)]. Masullo states that his trace method does not adapt to function fields [Paper; Masullo pp. 33–35, 534–536]. We compute two curves first, then prove the two classical facts behind the computations, then locate the steps that use the finite field.

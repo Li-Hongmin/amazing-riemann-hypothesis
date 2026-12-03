@@ -187,6 +187,7 @@
 - [15. Two proofs side by side](chapters/15-two-proofs-side-by-side.md)
   - [15.4.3.19 Why the abstract reciprocity map is multiplicative](chapters/15-abstract-reciprocity-multiplicativity.md)
   - [15.4.3.20 Dividing profinite integers and normalizing relative degree](chapters/15-profinite-integer-division.md)
+  - [15.4.3.21 A common normal subgroup for a discrete action](chapters/15-discrete-action-common-normal-level.md)
 - [16. Open problems and what remains to be checked](chapters/16-open-problems-and-what-remains.md)
 <!-- Chapter 16 includes §16.6.5 (#1665-which-pairing-reaches-the-divisor-bounds) on the pairing used by the divisor bounds. -->
 - [18. Auditing `GlobalTheory.Published`: worked statement-fidelity case studies (`P18`)](chapters/18-auditing-the-published-layer-case-studies.md)
