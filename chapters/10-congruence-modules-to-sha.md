@@ -26,6 +26,7 @@
 > [flatness of the completed ring](#adic-completion-ring-flatness) in §10.4.12.6,
 > [faithful flatness and descent along the completion map](#faithful-completion-detection) in §10.4.12.7,
 > [Noetherianity of the completed ring](10-adic-complete-ring-noetherian-lift.md#adic-complete-ring-noetherian-lift) in §10.4.12.8,
+> [recovery of compatible ideals by intersection](10-adic-compatible-ideals-intersection.md#adic-compatible-ideals-intersection) in §10.4.12.9,
 > [finite-module adic completion](#finite-modules-along-the-same-ideal) in §10.4.12.3,
 > the [construction of one injective target](#injective-target-for-selmer-relations) in §10.4.12.2,
 > the [compatible Tate generator](#10414-a-compatible-tate-generator-for-torsion-coefficients) and its local top-degree consumer in §10.4.14,
@@ -5793,6 +5794,10 @@ The same matrix tests the same residues before and after extension. Any solution
 #### 10.4.12.8 Noetherianity of the completed ring
 
 [Noetherianity of an adically complete ring](10-adic-complete-ring-noetherian-lift.md#adic-complete-ring-noetherian-lift) proves the residue-ring lifting theorem and supplies the Noetherian field on the same completion used in the flatness package.
+
+#### 10.4.12.9 Recovering compatible ideals by intersection
+
+[The intersection theorem](10-adic-compatible-ideals-intersection.md#adic-compatible-ideals-intersection) recovers each original layer on the completed ring by lifting elements through the compatible tower.
 
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
