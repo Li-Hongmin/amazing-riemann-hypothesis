@@ -55,6 +55,8 @@ The textbook chain at the original base level runs from the scalar sum in [§13.
 
 [§13.4.9.9](#13499-why-the-full-space-trace-equals-the-trace-on-the-image) explains the passage from the regular-module trace to the same image representation and the tensor trace used in its self-intertwiner calculation [Lean, read].
 
+[§13.4.9.9.1](#134991-the-tensor-description-of-hom-for-finite-projective-modules) constructs the Hom–tensor equivalence used there by splitting a finite free module and using its coordinates on the projective summand [Lean, read].
+
 The primary kernel count uses a PID construction of its cyclic factors. [§13.4.6.1.1](#134611-lifting-torsion-classes-and-splitting-off-a-cyclic-factor) follows the torsion lifts and the right splitting on the original quotient [Lean, read].
 
 ## 13.1 Motivation
@@ -3132,6 +3134,129 @@ The last equality is the inherited self-pairing of the absolute witness. Injecti
 **Reading scope.** The classical tensor-basis calculation is in Jean-Pierre Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §2.1, Proposition 2(ii), printed p. 11. The exact-sequence rule in §18.1(iii), printed p. 148, concerns Brauer characters. The ordinary linear trace decomposition used here is the argument above. [Serre's text](https://math.mcgill.ca/darmon/courses/23-24/algebra4/Serre.pdf)
 
 The local reading covers the restricted-trace production, the direct Smith-coordinate comparisons, the short-exact trace calculation and the tensor contraction used by the Hom character. The existence construction for Smith bases, the earlier averaging, coordinate conjugation, Maschke and density retain their named roles. The new reading is author-level local R3 [Lean, read] at the registered declarations. A same-source initial review, different-source adjudication and fresh Lean replay of this section are [Open]. [Declaration ledger](../sources/SOURCES.md#chapter-13-trace-on-the-image)
+
+#### 13.4.9.9.1 The tensor description of Hom for finite projective modules
+
+The Hom character in §13.4.9.9 uses the map that sends a functional and a vector to an operator whose image is contained in a cyclic submodule. Over a field, basis coordinates give its inverse. Over a ring, a finite projective module can be a summand of a finite free module with different ranks on different components of the ring. The coordinates of the *ambient free module* still give a finite expansion for every vector of the summand. This is enough to recover the same inverse.
+
+##### Two nonfree examples
+
+**An idempotent ideal in $\mathbb Z/6\mathbb Z$.** [Expository] Put $R=\mathbb Z/6\mathbb Z$, $e=4$ and $M=eR=\{0,2,4\}$. Then $e^2=e$. Use the section $i\colon M\to R$, $i(x)=x$, and the projection $p\colon R\to M$, $p(r)=4r$. Their composites satisfy $pi=1_M$ and $ip=[4]$ on $R^1$. In fact $R=eR\oplus(1-e)R$, since $e(1-e)=0$ and $e+(1-e)=1$. Thus $M$ is cyclic projective. A finite free $R$-module has cardinality $6^d$ for some $d\ge0$, whereas $M$ has cardinality $3$.
+
+The vector and functional from this splitting are $m_1=4$ and $\lambda_1(x)=x$. Their expansion is $\lambda_1(x)m_1=4x=x$. For a target with both components, use $N=\mathbb Z/3\mathbb Z\oplus\mathbb Z/2\mathbb Z$, with the residue action in each slot. A map $f\colon M\to N$ is determined by $y=f(4)$, with $ey=y$. Conversely, every such $y=(t,0)$ defines $f_y(4r)=r y$, since $4(r-r')=0$ implies $(r-r')y=(r-r')ey=0$. The inverse tensor is $\lambda_1\otimes(t,0)$. Its evaluation on $4r$ is $(4r)(t,0)=r(t,0)$.
+
+To see all tensors in this form, a functional $\mu$ has $\mu(4)=a\in eR$ and $\mu=a\lambda_1$, since $a\lambda_1(4r)=4ra=ra$. Thus $\mu\otimes n=\lambda_1\otimes an$, with $an\in eN$. Addition gives a single tensor of the displayed form, and evaluation at $4$ recovers its second factor. For $t=2$ the values at $0,2,4$ are $(0,0),(1,0),(2,0)$, respectively. Its inverse is $\lambda_1\otimes(2,0)$.
+
+**Different ranks on the two components of $k\times k$.** [Expository] Let $k$ be any field, $R=k\times k$, $M=k^2\oplus k$ and $N=k\oplus k^2$. The first factor of $R$ acts on the first summand of each module, and the second factor on the second. Write $m=(x,y;z)$. On $F=R^2$, choose
+$$
+ i(x,y;z)=((x,z),(y,z)),\qquad
+ p((a,b),(c,d))=(a,c;b).
+$$
+Then $pi(x,y;z)=(x,y;z)$ and the matrix of $ip$ on $F$ is
+$$
+ \begin{pmatrix}(1,1)&(0,0)\\(0,1)&(1,0)\end{pmatrix}.
+$$
+On the components this is $I_2$ and $\begin{pmatrix}1&0\\1&0\end{pmatrix}$, respectively. It exhibits $M$ as a finite projective summand. A free $R$-module with a finite basis of size $d$ has dimension $d$ in each component, while $M$ has dimensions $2$ and $1$.
+
+The two pairs are
+$$
+ m_1=(1,0;1),\quad m_2=(0,1;0),\qquad
+ \lambda_1(x,y;z)=(x,z),\quad \lambda_2(x,y;z)=(y,z).
+$$
+The second functional uses the second coordinate of $i$, including its $z$ component. Changing the section to $i_0(x,y;z)=((x,z),(y,0))$ changes $\lambda_2$ to $(1,0)\lambda_2$. The tensor $\lambda_2\otimes(v;0)$ is unchanged by balancing because $(1,0)(v;0)=(v;0)$. Its contribution on $m_2$ is $(0,y;0)$. The contribution on $m_1$ is $(x,0;z)$, so their sum recovers the original vector. A linear map to $N$ is of the form $f(x,y;z)=(u x+v y;z w)$ for unique $u,v\in k$ and $w\in k^2$, because the two idempotents preserve the two components. The inverse tensor is
+$$
+ \lambda_1\otimes(u;w)+\lambda_2\otimes(v;0).
+$$
+On $(x,y;z)$ these two terms evaluate to $(xu;zw)$ and $(yv;0)$. Conversely, if $\mu(x,y;z)=(a x+b y,c z)$, then $\mu=(a,c)\lambda_1+(b,0)\lambda_2$. Hence a pure tensor $\mu\otimes(s;q)$ reduces to $\lambda_1\otimes(as;cq)+\lambda_2\otimes(bs;0)$. This reduces any sum to the displayed inverse form. Its evaluation determines $u,v,w$ by setting $(x,y;z)$ successively to $(1,0;0),(0,1;0),(0,0;1)$. For example $f(x,y;z)=(x+y;z,z)$ has inverse $\lambda_1\otimes(1;1,1)+\lambda_2\otimes(1;0,0)$ in every characteristic.
+
+##### Definition and finite expansion
+
+Let $R$ be a commutative ring. Write $M^\vee=\operatorname{Hom}_R(M,R)$. The rule
+$$
+ \Phi_{M,N}(\lambda\otimes n)(x)=\lambda(x)n
+$$
+is $R$-bilinear in $\lambda,n$ and linear in $x$. For example $\Phi_{M,N}((a\lambda)\otimes n)(x)=a\lambda(x)n=\Phi_{M,N}(\lambda\otimes an)(x)$. The tensor universal property therefore defines this linear map on $M^\vee\otimes_R N$. It is the pinned Mathlib map <code>dualTensorHom</code>. A **finite dual frame** consists of finitely many $m_j\in M$ and $\lambda_j\in M^\vee$ with
+$$
+ x=\sum_j\lambda_j(x)m_j\qquad(x\in M).
+$$
+
+**Lemma (dual frame from a finite free splitting).** [Lean, read] If $M$ is finitely generated and projective, it admits a finite dual frame.
+
+*Proof.* Choose a finite generating list, so the map $p\colon F=R^d\to M$ sending the standard coordinate vectors $e_j$ to the generators is onto. Projectivity lifts $1_M$ through $p$, giving $i\colon M\to F$ with $pi=1_M$. More explicitly, the pinned projective lifting property starts with a section of the free module on the elements of $M$. Lift each element through $p$ and extend these lifts linearly on that free module. Composing with its section gives $i$, since the composite with $p$ sends each free generator to the corresponding element of $M$. This is <code>Finite.exists_comp_eq_id_of_projective</code>, which also returns surjectivity of $p$ and injectivity of $i$. Let $\epsilon_j$ be the $j$-th coordinate functional on $F$ and set $m_j=p(e_j)$, $\lambda_j=\epsilon_j\circ i$. For every $x\in M$,
+$$
+ x=p(i(x))=p\Bigl(\sum_j\epsilon_j(i(x))e_j\Bigr)=\sum_j\lambda_j(x)m_j.
+$$
+Applying an arbitrary $\mu\in M^\vee$ to this formula pointwise also gives
+$$
+ \mu=\sum_j\mu(m_j)\lambda_j.
+$$
+The identities include the empty frame for the zero module. $\square$
+
+##### The isomorphism and its functoriality
+
+**Theorem (finite projective Hom–tensor isomorphism).** [Lean, read] For every commutative ring $R$, every finitely generated projective $R$-module $M$, and every $R$-module $N$, the map $\Phi_{M,N}$ is an isomorphism. Its inverse is independent of the finite dual frame and natural in $N$.
+
+*Proof.* For any finite dual frame define the linear map
+$$
+ \Psi_{M,N}(f)=\sum_j\lambda_j\otimes f(m_j).
+$$
+Each summand is linear in $f$ by linearity of evaluation on $\operatorname{Hom}_R(M,N)$ and bilinearity of tensoring. For every $x\in M$,
+$$
+ (\Phi_{M,N}\Psi_{M,N}(f))(x)
+ =\sum_j\lambda_j(x)f(m_j)
+ =f\Bigl(\sum_j\lambda_j(x)m_j\Bigr)=f(x).
+$$
+For $\mu\in M^\vee$ and $n\in N$ one has
+$$
+ \begin{aligned}
+ \Psi_{M,N}\Phi_{M,N}(\mu\otimes n)
+ &=\sum_j\lambda_j\otimes\mu(m_j)n\\
+ &=\sum_j\bigl(\mu(m_j)\lambda_j\bigr)\otimes n\\
+ &=\Bigl(\sum_j\mu(m_j)\lambda_j\Bigr)\otimes n\\
+ &=\mu\otimes n .
+ \end{aligned}
+$$
+The second equality uses tensor balancing. Pure tensors span the tensor product, so this identity holds on the entire domain. This proves bijectivity and both inverse laws. For a second frame $(m'_a,\lambda'_a)$ one can check frame independence inside the tensor product:
+$$
+ \begin{aligned}
+ \sum_j\lambda_j\otimes f(m_j)
+ &=\sum_{a,j}\lambda_j\otimes\lambda'_a(m_j) f(m'_a)\\
+ &=\sum_a\Bigl(\sum_j\lambda'_a(m_j)\lambda_j\Bigr)\otimes f(m'_a)\\
+ &=\sum_a\lambda'_a\otimes f(m'_a).
+ \end{aligned}
+$$
+Here the first line uses the second frame on each $m_j$, and the last uses the first frame on the functional $\lambda'_a$.
+
+For any linear $h\colon N\to N'$, one has
+$$
+ \Phi_{M,N'}\bigl((1\otimes h)(\lambda\otimes n)\bigr)(x)
+ =\lambda(x)h(n)=h\bigl(\Phi_{M,N}(\lambda\otimes n)(x)\bigr).
+$$
+This is the target naturality square on pure tensors, hence on all tensors. The inverse square sends $f$ to the same tensor by either route, since
+$$
+ (1\otimes h)\Psi_{M,N}(f)=\sum_j\lambda_j\otimes h(f(m_j))=\Psi_{M,N'}(h\circ f).
+$$
+The source-variable square also commutes. For $a\colon M'\to M$, precomposition $a^\vee(\lambda)=\lambda\circ a$ gives $\Phi_{M',N}\circ(a^\vee\otimes 1)=(-\circ a)\circ\Phi_{M,N}$. On a pure tensor both sides evaluated at $x'$ are $\lambda(a(x'))n$. These two squares hold for the forward map for arbitrary modules. When the source modules in a square are finite projective, its inverse square follows from the inverse laws. $\square$
+
+A2 also uses the target square directly. In <code>TensorObjDualRepresents.lean:17–37</code>, <code>homEquiv</code> composes the inverse of the given tensor-object equivalence on $T$-points with $\Phi_{X,\operatorname{Pts}(T)}$. Pullback along $T'\to T$ induces a linear map on the target points. The pointwise square above is the identity used in <code>homEquiv_pre</code> after the tensor-object naturality step.
+
+##### The fixed proof and the trace consumer
+
+**The split comparison in Mathlib.** [Lean, read] In <code>Contraction.lean:210–223</code> Mathlib uses the source-variable square twice. Put $A=p^\vee\otimes 1$ and $B=i^\vee\otimes 1$. On Hom modules put $C(f)=f\circ p$ and $D(g)=g\circ i$. Thus $BA=1$ and $DC=1$, since $pi=1_M$. The squares read $C\Phi_{M,N}=\Phi_{F,N}A$ and $\Phi_{M,N}B=D\Phi_{F,N}$. The first right-hand side is injective because $A$ is split injective and $\Phi_{F,N}$ is the free equivalence. This proves injectivity of $\Phi_{M,N}$. The second right-hand side is surjective because $\Phi_{F,N}$ is onto and $D$ is split surjective. This proves surjectivity of $\Phi_{M,N}$. Its inverse is consequently $B\Phi_{F,N}^{-1}C$. Evaluating the previously established free inverse on $f\circ p$ gives $\sum_j\epsilon_j\otimes f(p(e_j))$ before applying $B$, hence exactly the dual-frame sum after applying $B$.
+
+The implementation packages the same forward map by <code>LinearEquiv.ofBijective</code> at lines 281–283. Its docstring mentions finite free modules, and its declaration asks for <code>Module.Finite</code> and <code>Module.Projective</code> on the source. If $M$ has a finite basis $b$ with dual coordinates $b^j$, take the split presentation from its coordinate isomorphism with the finite free coordinate module. The frame formula becomes the existing inverse $\sum_j b^j\otimes f(b_j)$ of <code>dualTensorHomEquivOfBasis</code>. Both equivalences have forward map $\Phi_{M,N}$, so they agree by extensionality, exactly as at lines 285–289. The matrix units in §13.4.9.9 use this same forward map.
+
+**The original trace calculation.** [Lean, read] On a finite free module $V$, the existing <code>trace_eq_contract_apply</code> is $\operatorname{tr}_V(\Phi_{V,V}(t))=\operatorname{contractLeft}(t)$, with $\operatorname{contractLeft}(\lambda\otimes v)=\lambda(v)$. Substituting the free inverse yields the already-used formula $\operatorname{tr}_V(T)=\sum_j b^j(Tb_j)$. In <code>trace_tensorProduct</code> the two calls to <code>dualTensorHomEquiv</code> give surjective maps from the two dual tensors, permitting the established computation on pure tensors. The earlier short-exact proof also uses <code>trace_comp_comm'</code>, whose parent <code>trace_comp_comm</code> uses the two corresponding surjections for the rectangular composition.
+
+In <code>RepresentationTheory/Intertwining.lean:811–819</code> the underlying map of <code>Representation.Equiv.dualTensorHom</code> is precisely this equivalence. For representations $\rho,\sigma$ on finite-dimensional $V,W$ over a field, precompose by $\rho(g^{-1})$ and postcompose by $\sigma(g)$. The two naturality formulas send $\lambda\otimes w$ to $(\lambda\circ\rho(g^{-1}))\otimes\sigma(g)w$, whose image is $x\mapsto \lambda(\rho(g^{-1})x)\sigma(g)w$. Thus <code>char_linHom</code> uses this very map to obtain $\chi_\rho(g^{-1})\chi_\sigma(g)$ with the previous tensor and dual trace identities. In the A2 call of §13.4.9.9, the original $W=K[G]f$ first supplies one coordinate representation $\tau$ over $K$. The pairing puts that same $\tau$ in both slots, using $\Phi$ on the dual tensor of its coordinate space. The trace equality with $\chi$ and the inherited averaging identity give the same self-intertwiner dimension. The values in the pairing are mapped into $\overline K$ while the Hom space counted remains over $K$. The image restriction and the coordinate transport use their established proofs. [Source register](../sources/SOURCES.md#chapter-13-finite-projective-hom-and-tensor)
+
+##### What each source hypothesis supplies
+
+**Deleting projectivity.** [Expository] Take $R=\mathbb Z/4\mathbb Z$ and $M=N=R/(2)$. The source is cyclic. A section of $R\to R/(2)$ would send $\bar 1$ to an element annihilated by $2$, thus to $0$ or $2$, neither of which lifts $\bar 1$. Hence $M$ is nonprojective. Its dual consists of the maps $\mu_a$ with $\mu_a(\bar 1)=a\in 2R$. Every such value acts by zero on $N$, so $\Phi_{M,N}=0$. The identity of $M$ is a nonzero missing operator. Also $\mu_2\otimes\bar 1\ne0$: the $R$-balanced pairing $(\mu_{2s},\bar t)\mapsto\overline{st}\in R/(2)$ is well-defined and sends this tensor to $\bar 1$. Thus injectivity and surjectivity both fail.
+
+**Deleting finite generation.** [Expository] Let $R=k$ be a field and $M=N=V=\bigoplus_{j\ge0}k e_j$. This free source is projective. No finite list can generate it, since the union of the supports of a finite list is finite. For any tensor $\sum_{j=1}^s\mu_j\otimes v_j$ its operator image lies in the span of $v_1,\ldots,v_s$. The identity has infinite-dimensional image and is absent. Injectivity survives: regroup any tensor using a basis $w_1,\ldots,w_r$ of the finite span of its second factors, writing it as $\sum_a\nu_a\otimes w_a$. If its operator is zero, then for every $x$ the equality $\sum_a\nu_a(x)w_a=0$ forces all $\nu_a(x)=0$. The tensor is therefore zero.
+
+**References and reading status.** The Stacks Project, *Commutative Algebra*, version <code>ed88ff78</code> (14 July 2026), printed pp. 184–185, gives the finite free summand characterization in Lemma 78.2 (00NX). Lemma 78.9 (0DVB), printed p. 187, gives the tensor–Hom comparison via localization. Taking its middle Hom argument to be $R$ gives the comparison studied here. The explicit dual frame and the split comparison above follow the fixed Mathlib declarations. Their reading is author-level local R3 [Lean, read]. Independent initial review, different-source adjudication and fresh Lean kernel replay are [Open]. [Stacks chapter PDF](https://stacks.math.columbia.edu/download/algebra.pdf) · [Declaration ledger](../sources/SOURCES.md#chapter-13-finite-projective-hom-and-tensor)
 
 ### 13.4.10 From a norm-one virtual character to a positive irreducible character
 
