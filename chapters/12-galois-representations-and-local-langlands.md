@@ -63,6 +63,8 @@ For the commutative-algebra supply within §12.4.4, see [exactness of module loc
 
 For the first-order bridge used by finite jets and Sard, see [the cotangent basis at a smooth complex point](#a-cotangent-basis-at-a-smooth-complex-point).
 
+To construct the differential basis on that principal open, see [the unit Jacobian minor and its complementary differentials](#from-a-unit-jacobian-minor-to-a-basis-of-differentials).
+
 ## 12.1 Motivation
 
 ### 12.1.1 Where Part II actually used Galois representations and local Langlands
@@ -2047,7 +2049,185 @@ This is the ideal inclusion in $A$ used in <code>AlgSard.main</code>. The archiv
 | <code>EtProj.Jets.jet_range</code>, <code>exists_jet_forms</code> | <code>Proofs/SatakeParameters/ExistsFormsVanishingComplexPointsFullJets.lean:379–431,501–508</code> | Calls at :390 and :503. |
 | <code>JacSpan.ker_le_span_sup</code>, <code>ker_le_span_jac</code>, <code>AlgSard.main</code> | <code>Proofs/SatakeParameters/KerEvalComplexPointLeSpanJacobian.lean:16–73,79–116</code> and <code>AlgebraicSardShiftedFunctionsRegularZeros.lean:59–67</code> in the same directory | The call at :86 supplies the basis for the same evaluation at :115–116. Sard consumes the inclusion through its statement wrapper at :64. |
 
-The reading is local to these production bodies and the cited parts of the conormal, free-module and rank proofs. The general scheme-to-ring locality machinery, the deeper submersive-presentation basis machinery and the localization–tensor comparisons are used through their stated interfaces. The proof does not require the converse dimension criterion for smoothness elsewhere in <code>SmoothOfRelativeDimensionOfDimOfFinrankDerivatio.lean</code>.
+The reading is local to these production bodies and the cited parts of the conormal, free-module and rank proofs. The general scheme-to-ring locality machinery is used through its stated interface. The [unit-minor section](#from-a-unit-jacobian-minor-to-a-basis-of-differentials) and the [localization–tensor section](#localization-of-modules-is-tensor-base-change) explain the two main algebraic comparisons used here. The proof does not require the converse dimension criterion for smoothness elsewhere in <code>SmoothOfRelativeDimensionOfDimOfFinrankDerivatio.lean</code>.
+
+#### From a unit Jacobian minor to a basis of differentials
+
+**Motivation.** The cotangent-basis argument at a smooth complex point starts with an actual basis on a standard smooth principal open and then specializes it. To construct that basis, ask what a derivation into an arbitrary module can do to the coordinates. Each equation imposes one linear constraint. A unit minor solves those constraints over the chart ring itself, so the complementary coordinates can take any prescribed first-order values. [Cotangent basis at a smooth complex point](#a-cotangent-basis-at-a-smooth-complex-point)
+
+**Examples.** On $x=y^2$ with $y$ inverted over $\mathbb Q$, one can prescribe the value on $x$ and solve $2y\,\delta(y)=\delta(x)$. This gives a first-order coordinate even though $x$ does not generate the algebra. The surface example over the dual numbers has two coupled equations and a Jacobian determinant of $1-\epsilon u$. The inverse $1+\epsilon u$ keeps the nilpotent part in the first-order calculation.
+
+**Definitions.** Let $R$ be a commutative ring with identity, $P=R[X_1,\ldots,X_n]$, $I=(f_1,\ldots,f_m)$ and $T=P/I$. Let $g\in T$ and set $S=T_g$, the localization at the powers of $g$. Write $q:P\to S$ for the composite map and use $u=q(X_U)$ and $y=q(X_Y)$ for its two coordinate tuples, where $Y$ is an ordered list of $m$ distinct selected variables and $U$ is the ordered complement of size $r=n-m$. Each index in $Y$ is paired in order with one equation. Products involving columns of elements of an $S$-module use the scalar action. Use the matrices
+$$
+J_{ab}=q(\partial_{Y_b} f_a),\qquad
+B_{ak}=q(\partial_{U_k} f_a).
+$$
+An $R$-derivation $S\to M$ into an $S$-module $M$ is an additive map vanishing on the image of $R$ and satisfying the Leibniz rule. The universal such map is $d:S\to\Omega_{S/R}$, whose values generate $\Omega_{S/R}$ over $S$. We write $dX_i$ for $d(q(X_i))$. [Stacks, Definitions 131.1–131.2 and Lemma 131.3](https://stacks.math.columbia.edu/tag/00RM)
+
+**Theorem (Jacobian minor and complementary differentials).** Suppose $\det J$ is a unit of $S$. Put $Q=J^{-1}$ and $H=-QB$. For each $1\le k\le r$, there is a unique $S$-valued $R$-derivation $\delta_k$ with $\delta_k(u_j)=1$ for $j=k$ and $0$ otherwise. It has $\delta_k(y_b)=H_{bk}$. For every $S$-module $M$ and every $a\in M^r$ there is exactly one $R$-derivation $\Delta:S\to M$ with $\Delta(u)=a$, and it satisfies
+$$
+\Delta(y)=Ha,\qquad
+\Delta(s)=\sum_{k=1}^{r}\delta_k(s)a_k
+\quad(s\in S).
+$$
+In particular $(du_k)_{k=1}^{r}$ is an $S$-basis of $\Omega_{S/R}$, with $dy=H\,du$. The empty matrix has determinant $1$. If $r=0$, the only derivation into every $M$ is zero and the differential module has the empty basis. The basis assertion allows the zero ring. The rank count $r$ as a numerical module rank uses $S\ne0$. [Stacks, Definition 137.5 and Lemma 137.6(2)](https://stacks.math.columbia.edu/tag/00T7)
+
+**Polynomial coefficients and the relation ideal.** The adjugate identities give $JQ=1$ and $QJ=1$ over the commutative ring $S$. For assigned coordinate values $c_i\in M$, give $M$ its $P$-action via $q$. For a polynomial $p=\sum_{\alpha}r_\alpha X^\alpha$, define
+$$
+D_c(p)=\sum_{\alpha}\sum_{i:\,\alpha_i>0}
+ q(r_\alpha)\,\alpha_i\,q(X^{\alpha-e_i})c_i
+       =\sum_i q(\partial_{X_i}p)c_i ,
+$$
+where $e_i$ is the $i$th unit multi-index and the integer acts by repeated addition. This uses the unique coefficient list of $p$. On products of two monomials the contribution at $i$ splits into the two terms from $\alpha_i+\beta_i$, with a term absent when its corresponding exponent is zero. This proves the product rule by distributivity. The rule kills constants and has $D_c(X_i)=c_i$. Repeated Leibniz on a monomial forces this same formula for every derivation with those values.
+
+For the free tuple $a$, prescribe $c_U=a$ and $c_Y=Ha$. The values on the equations form the column $Bc_U+Jc_Y=Ba-JQBa=0$. Every $p\in I$ is a finite sum $\sum_a h_a f_a$. We have
+$$
+D_c(p)=\sum_a\big(q(h_a)D_c(f_a)+q(f_a)D_c(h_a)\big)=0 .
+$$
+Thus $D_c$ descends to an $R$-derivation $D_T:T\to M$ along the quotient, with the prescribed values on the images of the variables. Conversely, any derivation of $S$ pulls back to one of this form. Its relation equations $Jc_Y=-Bc_U$ force $c_Y=-QBc_U$ by $QJ=1$. All coefficients in these operations belong to $S$.
+
+**Denominators and the unique expansion.** For $b\in T$ write $\bar b$ for its image in $S$ and let $\gamma=\bar g$. Differentiating $\gamma\gamma^{-1}=1$ forces the formula
+$$
+\Delta(b/g^\ell)=\gamma^{-\ell}D_T(b)-\ell\bar b\,\gamma^{-\ell-1}D_T(g)
+\qquad(\ell\ge0).
+$$
+For existence and well-definedness, give $S\oplus M$ the square-zero multiplication $(s,m)(s',m')=(ss',sm'+s'm)$ and its $R$-algebra structure $r\mapsto(q(r),0)$. The map $b\mapsto(\bar b,D_T(b))$ is an $R$-algebra map. The image of $g$ has the two-sided inverse $(\gamma^{-1},-\gamma^{-2}D_T(g))$, by multiplication. The localization property extends the map uniquely to $S$. Its first component is the identity since it is the identity on images of $T$ and on $\gamma^{-1}$. Its second component is a derivation. Multiplying the numerator by the $\ell$th power of the inverse in $S\oplus M$ gives the displayed formula. This proves the formula on every representative even if $g$ was a zero divisor in $T$. In particular, any additional polynomial in $\ker q$ has zero derivative. Directly, if $b$ maps to zero in $S$, some $g^N b$ vanishes in $T$. Applying $D_T$ gives $\gamma^N D_T(b)=0$, since $\bar b=0$, and $\gamma^N$ is a unit.
+
+Take $M=S$ and the standard unit columns to obtain $\delta_k$. The polynomial values can therefore be read coefficient by coefficient as
+$$
+\delta_k(q(p))=
+q(\partial_{U_k}p)+\sum_{b=1}^{m}q(\partial_{Y_b}p)H_{bk}.
+$$
+The denominator formula extends these values to all of $S$. For general $M,a$, the map $s\mapsto\sum_k\delta_k(s)a_k$ is a derivation with values $a$ on the free coordinates. The uniqueness already proved gives the asserted expansion pointwise and makes the correspondence natural under $S$-linear maps of targets.
+
+**Spanning and independence.** Apply the construction to the universal derivation, with $M=\Omega_{S/R}$ and $a=du$. Its values on $y$ give $dy=H\,du$ and its values on every polynomial and fraction lie in the span of $du$. As the $ds$ generate the differential module, this proves spanning. The universal property gives $S$-linear maps $\lambda_k:\Omega_{S/R}\to S$ with $\lambda_k(ds)=\delta_k(s)$. Applying $\lambda_k$ to $\sum_j c_jdu_j=0$ gives $c_k=0$. In particular the map from $S^r$ taking the unit columns to $du_k$ and the map $\omega\mapsto(\lambda_k(\omega))_k$ are inverse linear maps. $\square$
+
+##### The split exact sequence in the fixed source
+
+**Polynomial presentation of the same algebra.** Choose a lift $G\in P$ of $g$. There is an $R$-algebra isomorphism
+$$
+P[W]/(f_1,\ldots,f_m,GW-1)\ \simeq\ S,\qquad W\longmapsto w=\gamma^{-1}.
+$$
+The reverse map sends $T$ into the quotient and extends across $g$ because the class of $W$ is an inverse. The composites fix the variables and the inverse. The added equation therefore generates the full kernel together with the $f_a$. With selected variables $(Y,W)$ and free variables $U$, the enlarged selected matrix, in the equation-row convention, and its inverse are
+$$
+\widehat J=
+\begin{pmatrix}J&0\\w\,q(\partial_Y G)&\gamma\end{pmatrix},\qquad
+\widehat J^{-1}=
+\begin{pmatrix}Q&0\\-\gamma^{-1} w\,q(\partial_YG)Q&\gamma^{-1}\end{pmatrix}.
+$$
+Here $q(\partial_YG)$ is a row, and both products are the identity by the two inverse identities for $J$. The last equation gives $\Delta(w)=-\gamma^{-2}\Delta(\gamma)$, exactly the denominator rule. Thus the polynomial presentation has one more selected variable and one more relation, with the original free coordinates unchanged. [Stacks, Example 137.7](https://stacks.math.columbia.edu/tag/00T8)
+
+**Lemma (the retraction giving the same basis) [Lean, read].** Write $L=P[W]$ and $K=(f_1,\ldots,f_m,GW-1)$. Let $F=S^{r}\oplus S^{m+1}$ have coordinate unit vectors for $(U;Y,W)$, let $\pi:F\to S^{m+1}$ select the last block, and put $\widehat B=\binom{B}{w\,q(\partial_U G)}$. In the conormal sequence
+$$
+K/K^2 \xrightarrow{\ \alpha\ } F
+             \xrightarrow{\ \beta\ }\Omega_{S/R}\longrightarrow0,
+$$
+the map $\alpha$ sends $[h]$ to the evaluated gradient column of $h$, and $\beta$ sends each unit vector to its coordinate differential. The map $\pi\alpha$ is an isomorphism. In the relation basis of $K/K^2$, its matrix is $\widehat J^{\mathsf T}$, and the map $s=(\pi\alpha)^{-1}\pi$ is a retraction of $\alpha$. Then $\beta$ restricts to an isomorphism on $\ker s=S^r\oplus0$, taking its unit vectors to exactly the basis of the theorem. [Stacks, Lemma 131.9 and Lemma 137.6(2)–(3)](https://stacks.math.columbia.edu/tag/00RU)
+
+**Proof.** The product rule makes $\alpha$ $S$-linear on the classes of all elements of $K$ and kills $K^2$. The sequence is exact: an $S$-linear map from $F$ specifies the polynomial coordinate values of a derivation, and the map annihilates the image of $\alpha$ precisely when the derivation kills $K$. In that case the derivation descends to $L/K=S$. In particular the quotient $F/\operatorname{im}\alpha$ carries the derivation given by the gradient modulo the image. This derivation and the universal one induce inverse maps, as their composites fix the coordinate differentials on the quotient and all $ds$ on $\Omega_{S/R}$.
+
+The relation classes define a surjection $\eta:S^{m+1}\to K/K^2$. For a coefficient column $c$, the entire gradient of the combination is
+$$
+\alpha\eta(c)=(\widehat B^{\mathsf T}c,\ \widehat J^{\mathsf T}c).
+$$
+The derivative terms on the coefficients vanish after evaluating the equations. The selected projection $\pi\alpha\eta=\widehat J^{\mathsf T}$ has inverse $(\widehat J^{-1})^{\mathsf T}$. Hence $\eta$ is also injective and $\pi\alpha$ is invertible. The equality $s\alpha=1$ follows by applying $(\pi\alpha)^{-1}$ to $\pi\alpha$. The other composite $\alpha s$ is the projection onto the relation image along the free-coordinate space. For an ambient vector $(a,b)$ the representative in $\ker s$ is
+$$
+(a,b)-\alpha s(a,b)=
+\big(a-\widehat B^{\mathsf T}(\widehat J^{-1})^{\mathsf T}b,\ 0\big).
+$$
+This representative has the same $\beta$-image by exactness, proving spanning. If an element of $\ker s$ maps to zero under $\beta$, exactness writes it as $\alpha v$ and $s\alpha v=v$ gives $v=0$. This proves independence. The coefficient of each free coordinate in this formula agrees with evaluation by the corresponding $\lambda_k$. The same proof for a polynomial presentation with no added inverse variable uses $J$ and $B$ directly. $\square$
+
+In the pin, <code>PreSubmersivePresentation.aevalDifferential</code> sends the unit column for relation $a$ to its selected gradient column. The declaration <code>SubmersivePresentation.aevalDifferentialEquiv</code> obtains its invertibility from the determinant after evaluation. The actual declaration <code>Algebra.SubmersivePresentation.basisDeriv</code> then maps the standard function basis by this equivalence. Each basis vector is the selected gradient of a single relation. Its matrix has selected variables as rows and equations as columns, hence the transpose of the matrix used to solve the derivation equations. The two inverses act on different columns. [Submersive.lean, fixed lines 101–158 and 598–632](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Extension/Presentation/Submersive.lean#L598)
+
+<code>cotangentComplexAux</code> is $\pi\alpha$, using the coordinate basis <code>cotangentSpaceBasis</code>. For injectivity, the source represents a conormal class by an arbitrary element of the kernel, writes it as a finite relation sum and uses independence of the selected gradients to show that every coefficient evaluates to zero. The element therefore belongs to the square of the kernel. For surjectivity, each element of <code>basisDeriv</code> lifts to the class of its actual relation. This constructs <code>cotangentEquiv</code>. The definition <code>sectionCotangent</code> composes the selected projection with its inverse. Its lemma <code>sectionCotangent_comp</code> asserts the left inverse $s\alpha=1$. [StandardSmoothCotangent.lean, fixed lines 51–192](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Smooth/StandardSmoothCotangent.lean#L51)
+
+The library proves exactness by applying the general quotient conormal sequence <code>exact_kerCotangentToTensor_mapBaseChange</code> to the surjective extension map. Its proof lifts a tensor to an ambient differential sum, groups terms with the same image in the quotient, and subtracts one representative in each group. The subtracted term vanishes after base change because the coefficient sum in that group maps to zero. The remaining terms are differentials of kernel elements. Surjectivity uses that differentials of quotient elements generate and those elements have lifts. [Extension/Cotangent/Basic.lean, fixed lines 323–331 and 523–526](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Extension/Cotangent/Basic.lean#L323) · [Kaehler/Basic.lean, fixed lines 690–728, 762–849](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Kaehler/Basic.lean#L793)
+
+The general constructor <code>Basis.ofSplitExact</code> proves independence by applying the retraction to a combination in the image of the first map. For spanning it subtracts the image of the retraction from a lift of the target, then applies independence of the retracted selected coordinate vectors to erase the selected coefficients. Here $s$ kills each free coordinate vector and takes the selected vectors to $(\pi\alpha)^{-1}$ of the standard coordinate basis. This supplies the independence assumption of the constructor. The formula <code>basisKaehlerOfIsCompl_apply</code> identifies the resulting vector with $d$ of the *original* generator value for every complementary index. For the enlarged presentation the algebra isomorphism above fixes those values. The induced maps on differential modules, with scalars transported along the isomorphism, take $da$ to $d$ of the image of $a$ and are inverse on these generators. Thus the theorem's basis agrees element by element, after the chosen reindexing, with <code>basisKaehler</code> for this presentation. For any original finite <code>SubmersivePresentation</code> the same statement uses its <code>map</code> and its own generator values. [Basis/Exact.lean, fixed lines 35–109](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Basis/Exact.lean#L35) · [StandardSmoothCotangent.lean, fixed lines 199–250](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Smooth/StandardSmoothCotangent.lean#L199)
+
+##### Hand calculations
+
+**Curve over $\mathbb Q$.** Take $S=(\mathbb Q[X,Y]/(Y^2-X))_y$ with $x,y$ the coordinate images and $w=y^{-1}$. Substitution gives $S=\mathbb Q[y,y^{-1}]$ since $x=y^2$. The selected variable is $Y$ and the free variable is $X$. The single-row blocks are $J=(2y)$ and $B=(-1)$, so $Q=(1/(2y))$ and $H=(1/(2y))$. In the polynomial presentation with $YW-1$ adjoined, the selected block and inverse are
+$
+\begin{pmatrix}2y&0\\ w&y\end{pmatrix},
+\qquad
+\begin{pmatrix}1/(2y)&0\\ -1/(2y^3)&1/y\end{pmatrix}.
+$
+Multiplication in either order gives the identity. With basis $dx$, the coordinate differentials and the single dual derivation are
+$
+dy=\frac{1}{2y}dx,\quad dw=-\frac{1}{2y^3}dx,\qquad
+\delta_x(x)=1,\quad\delta_x(y)=\frac{1}{2y},\quad
+\delta_x(w)=-\frac{1}{2y^3}.
+$
+Indeed $\delta_x(y^2-x)=2y/(2y)-1=0$ and $\delta_x(yw-1)=w/(2y)-y/(2y^3)=0$. For every polynomial $p$ and $\ell\ge0$ the derivation takes $p(x,y)/y^\ell$ to
+$
+ y^{-\ell}\left(p_X(x,y)+\frac{p_Y(x,y)}{2y}\right)
+                 -\frac{\ell\,p(x,y)}{2y^{\ell+2}} .
+$
+For example $(x+y)/y^2=1+w$ has derivative $-1/(2y^3)$ by either formula. In Laurent coordinates $\delta_x=(2y)^{-1}\,d/dy$ and $dx=2y\,dy$, so the complementary differential is a basis also by the Laurent-polynomial description. The ordinary involution $y\mapsto-y$ shows that the subalgebra generated by $x$ cannot contain $y$.
+
+**Relative surface over dual numbers.** Let $R=\mathbb Q[\epsilon]/(\epsilon^2)$. Use free coordinates $u,v$, selected coordinates $y,z$, and impose
+$
+f_1=y+uz-v,\qquad f_2=\epsilon y+z-u^2 .
+$
+Invert $g=1+v$ and set $w=(1+v)^{-1}$. Put $h=1+\epsilon u$. The equations give $(1-\epsilon u)y=v-u^3$ and $(1-\epsilon u)z=u^2-\epsilon v$. Hence $y=h(v-u^3)$ and $z=h(u^2-\epsilon v)$. These expressions satisfy the two equations, so substitution and inclusion identify the chart with $R[u,v,(1+v)^{-1}]$. This is the principal open of the relative affine plane, with nonzero $\epsilon$ and two free coordinates. In the order $(y,z)$ and $(u,v)$ the blocks and inverse are
+$
+J=\begin{pmatrix}1&u\\ \epsilon&1\end{pmatrix},\qquad
+B=\begin{pmatrix}z&-1\\ -2u&0\end{pmatrix},\qquad
+Q=h\begin{pmatrix}1&-u\\ -\epsilon&1\end{pmatrix}.
+$
+Both products with $J$ are $h(1-\epsilon u)1=1$. In the enlarged polynomial presentation the selected block is $\operatorname{diag}(J,1+v)$, with inverse $\operatorname{diag}(Q,w)$. Multiplication gives
+$
+ -QB=h\begin{pmatrix}-(z+2u^2)&1\\ \epsilon z+2u&-\epsilon\end{pmatrix}.
+$
+In the basis $(du,dv)$ all other coordinates have the differentials
+$
+dy=-h(z+2u^2)\,du+h\,dv,\qquad
+dz=h(\epsilon z+2u)\,du-\epsilon h\,dv,\qquad
+dw=-w^2\,dv .
+$
+The constants from $R$, including $\epsilon$, have zero differential. The full coordinate values of the dual derivations are
+$
+\begin{array}{c|ccccc}
+ &u&v&y&z&w\\ \hline
+\delta_u&1&0&-h(z+2u^2)&h(\epsilon z+2u)&0\\
+\delta_v&0&1&h&-\epsilon h&-w^2
+\end{array}
+$
+For $\delta_u$ the contribution from the selected coordinates to the two equations is the column $(-z,2u)$, since $JH=-B$. The free-coordinate contribution is $(z,-2u)$. For $\delta_v$ these columns are $(1,0)$ and $(-1,0)$. The inverse relation $(1+v)w-1$ has derivative zero under $\delta_u$, and under $\delta_v$ its derivative is $w-(1+v)w^2=0$. To evaluate on any $p(u,v,y,z)/(1+v)^\ell$, use the polynomial operators
+$
+ L_u=\partial_U-h(z+2u^2)\partial_Y+h(\epsilon z+2u)\partial_Z,
+ \qquad
+ L_v=\partial_V+h\partial_Y-\epsilon h\partial_Z ,
+$
+where each partial is evaluated in $S$ before multiplying by its coefficient. The values are $w^\ell L_u(p)$ and $w^\ell L_v(p)-\ell w^{\ell+1}p$. For instance
+$
+ \delta_u((y+z)w)=w h\big((\epsilon-1)z+2u-2u^2\big),\qquad
+ \delta_v((y+z)w)=w h(1-\epsilon)-w^2(y+z).
+$
+These are also the coefficients of $du,dv$ in $d((y+z)w)$ by the displayed coordinate differentials.
+
+**Failure with a nonunit minor.** Take $R=\mathbb Z$, $S=\mathbb Z[X,Y]/(2Y-X)$ and $g=1$. The selected variable is $Y$. The minor $2$ is nonzero and is a nonunit, since substituting $x=2y$ identifies $S$ with $\mathbb Z[y]$. Its differential module is $S\,dy$, while the proposed family consists of $dx=2dy$ alone. If it spanned, $2c=1$ for some $c\in\mathbb Z[y]$, contradicted by reduction modulo $2$. Equivalently, no $S$-valued derivation can take $x$ to $1$, since the relation would force $2\Delta(y)=1$. Selecting $X$ instead gives minor $-1$ and basis $dy$. Hence the unit hypothesis concerns the specified block and the specified complementary coordinates, even for a polynomial ring.
+
+##### The basis in the original evaluation fibre
+
+In <code>CotDim.nonempty_basis_fibre</code> put $A=\Gamma(X,U)$ for the original affine open and $S=A_t$ for the chosen standard smooth principal open of relative dimension $d$. The same evaluation $e:A\to\mathbb C$ extends to $e_t:S\to\mathbb C$ with $e_t(a/t^\ell)=e(a)/e(t)^\ell$. This $t$ is the element in the original affine ring. The $g$ of a polynomial model describes its internal localization. At lines 91–98 the free and rank results let A2 select a <code>Fin d</code>-basis $b_0$ by module rank. The explicit presentation basis above gives the source of that freeness and rank. The chosen $b_0$ can differ from the complementary-coordinate basis: if its $j$th vector is $b_{0,j}=\sum_k C_{kj}du_k$, then $C_{kj}=\lambda_k(b_{0,j})$ and $C$ is invertible after reindexing. Base change sends this matrix to $e_t(C)$ with inverse $e_t(C^{-1})$. In particular the comparison works for either basis, with no flatness condition on $e_t$.
+
+With the scalar action defined by this very extension $e_t$, the basis $1\otimes du_k$ first passes through the inverse of base-changed $E_1$, then through $E_2$:
+$$
+\mathbb C\otimes_S\Omega_{S/\mathbb C}
+ \xrightarrow{\ E_1^{-1}\ }
+\mathbb C\otimes_S(S\otimes_A\Omega_{A/\mathbb C})
+ \xrightarrow{\ E_2\ }
+\mathbb C\otimes_A\Omega_{A/\mathbb C}.
+$$
+For a free generator $u_k=a/t^\ell$ of the chosen presentation, its transported vector is
+$$
+ e(t)^{-\ell}(1\otimes da)-\ell e(a)e(t)^{-\ell-1}(1\otimes dt).
+$$
+Indeed, the inverse of the differential comparison before specialization sends $d(a/t^\ell)$ to $t^{-\ell}\otimes da-\ell(a/t^{\ell+1})\otimes dt$ by the generator rule for $d(a/1)$ and the denominator rule. The outer tensor and $E_2$ evaluate its coefficients via $e_t$. This is the same fibre of the same $A,e$ as at lines 99–104. The published split-evaluation map and the jet and Sard applications consume that fibre basis. [Cotangent basis at a smooth complex point](#a-cotangent-basis-at-a-smooth-complex-point) · [Localization of modules is tensor base change](#localization-of-modules-is-tensor-base-change)
+
+**Remarks on scope.** The proof uses units in the chart ring. A nonzero determinant over a ring with zero divisors can be a nonunit. The selected coordinates are eliminated in the linear equations for derivations and differentials. The curve example still has a quadratic equation over its free coordinate. The textbook calculation is an explicit account of the cited local production. General scheme locality, the generic tensor comparison and the formalization's deeper differential-quotient and tensor routines enter at their named interfaces. The new source reading is at author level. A separate preliminary review, a different-source final review, kernel replay and Main reachability for this addition remain [Open]. A2 is fixed at SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code> and Mathlib at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. [Detailed sources](../sources/SOURCES.md#chapter-12-1244-a-unit-jacobian-minor-and-the-differential-basis)
 
 #### Holomorphic local sections of étale families
 
