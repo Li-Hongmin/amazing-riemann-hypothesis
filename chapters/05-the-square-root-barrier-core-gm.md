@@ -98,7 +98,11 @@ Three questions immediately confront an analytic number theorist looking at $\ma
 We illustrate the two mechanisms of `core_gm` — finite Fourier isolation on $E_0 \times H$ and the
 $x/m + m$ vs. $x/m + m^2$ chain balance — in miniature.
 
+<a id="toy-finite-fourier-projection"></a>
+
 ### 5.2.1 Toy finite Fourier projection on $E_0 \times H$
+
+The [Finite abelian Fourier support and all equality cases](FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) companion explains why this coset has exactly two Fourier coefficients and classifies all extremizers of the support product.
 
 Take $o = \Lambda.o = 3$ (say $\psi$ is a cubic character of conductor $7$), and collapse $A_0 = \{0\}$
 so $H = \mathbb Z/3\mathbb Z$ (`o = 3`). Then $E_0 \times H = (\mathbb Z/2\mathbb Z \times \mathbb Z/2\mathbb Z) \times \mathbb Z/3\mathbb Z$
@@ -255,7 +259,11 @@ CM-type places of $E$) evaluates at $\mathrm{partner}_t(g) \in \Phi$ for every $
    \sum_{\psi \in \widehat{E_0 \times H}} \overline{\psi(g)}\,w(\mathrm{partner}_t(g))\,
    \mathrm{GPsi}\Bigl(D, \ell, \psi, \frac{a}{w(\mathrm{partner}_t(g))}\Bigr).$$
 
+<a id="inertia-average-character"></a>
+
 ### 5.3.1.1 Why inertia averaging recovers the primitive character
+
+The [Finite abelian Fourier support and all equality cases](FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) companion relates this inertia average to the Fourier support of a coset indicator.
 
 **Motivation.** A character pulled back from the host group to units modulo $N$ is
 extended by zero at the nonunits. A prime dividing $N$ can be coprime to the conductor,
@@ -3986,7 +3994,11 @@ We now prove `core_gm` from end to end in five clean steps, following the exact 
 `ChBalance.lean`, `LipschitzWeightAndMinimum.lean`, `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean`, `ChTop.lean`, `GmAEq.lean`,
 `SigALe.lean`, and `CoreGm.lean`.
 
+<a id="prime-to-character-fourier-identity"></a>
+
 ### 5.4.1 Prime-to-character Fourier identity on $E_0 \times H$ (`ch_balance`)
+
+See [Finite abelian Fourier support and all equality cases](FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) for the subgroup character calculation behind `colour_sum` and the two normalizations in the split-prime branch.
 
 **Theorem 5.1 (Inert prime sum minus main term equals character-side discrepancy: `ch_balance`).**
 *Let $H$ be a finite abelian group, let $D : \mathrm{ArithData}\,H$ satisfy `HostFactsS D S₀` for a
@@ -4043,7 +4055,11 @@ $\psi \in \widehat{E_0 \times H}$ and $g \in \Phi^c$, dividing by $\lvert\Phi\rv
 
 Thus $\mathrm{De} = \mathrm{ASK} - \mathrm{MAIN}$. $\square$
 
+<a id="atom-subgroup-average"></a>
+
 ### 5.4.2 Thick/thin smoothing, $A_0$-averaging, and $TT$-equidistribution (`ChCore` & `tops_sum`)
+
+See [Finite abelian Fourier support and all equality cases](FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) for the restriction to the atom subgroup behind `sum_A` and the exact frequency filter `PsiA`.
 
 Theorem 5.1 still evaluates $\mathrm{GPsi}(D, \ell, \psi, a_t / w_{u_0, j}(\rho))$ at the
 place-dependent argument $a_t / w_{u_0, j}(\rho)$ rather than at the single target scale $x$. How
