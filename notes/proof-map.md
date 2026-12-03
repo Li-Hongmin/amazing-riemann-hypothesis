@@ -1624,6 +1624,10 @@ Local R3 covers the short-vector supplier, the scaled-Gram denominator and finit
 
 [§15.4.3.17](../chapters/15-two-proofs-side-by-side.md#abstract-reciprocity-sylow) reads `AbstractLocalReciprocity/Isomorphism.lean:11–169,177–199,216–229` at author-level local R3. `IsoPGroup.lean:297–346` supplies surjectivity and the kernel bound on the inverse image of each Sylow subgroup. Norm after fixed-element inclusion gives the index power in the image quotient. Transfer followed by the abelianized inclusion gives the index power in the source abelianization. Both use an index prime to the selected prime divisor of the element order. The resulting `reciprocityAbEquiv` enters the same `LocalReciprocityFinite.lean:14–24,115–117` base transport and the norm index of §15.4.3.16. Cyclic arithmetic and the local class-field inputs are named in the ledger. [Source ledger](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
 
+### Chapter 15 transfer and inclusion on Tate zero
+
+[§15.4.3.18](../chapters/15-two-proofs-side-by-side.md#reciprocity-transfer-naturality) opens `FunctorialityTransfer.lean:197–205,212–292,294–402` at author-level local R3. The minimal period of a coset produces a positive-degree conjugate power in the intermediate open subgroup. Its auxiliary open subgroup is the intersection with the conjugate of the first auxiliary group, and the valuation of the translated prime stays one. `FunctorialityNorm.lean:17–65` regroups these norms, and the resulting equality feeds the same `Isomorphism.lean:105–109,229` calls. [Source ledger](../sources/SOURCES.md#chapter-15-reciprocity-transfer-naturality)
+
 ### Chapter 15 integration against mixtures
 
 In pinned Mathlib, `Measure/GiryMonad.lean:190–217` reduces the join exchange to simple levels and then moves the increasing supremum. The null hull and a.e. fibre passage are at 159–178. `lintegral_bind` at 285–287 follows join with `Integral/Lebesgue/Map.lean:36–47`. `bind_bind` at 293–300 tests each measurable set and applies the exchange with the a.e. second family.

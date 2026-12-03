@@ -904,6 +904,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 **Chapter 15, §15.4.3.17.** Use norm and transfer compatibility at the Sylow stages to prove surjectivity, the exact commutator kernel and the abelianized isomorphism. Follow the same finite equivalence to the norm-index consumer. [Subsection](../chapters/15-two-proofs-side-by-side.md#abstract-reciprocity-sylow)
 
+**Chapter 15, [§15.4.3.18](../chapters/15-two-proofs-side-by-side.md#reciprocity-transfer-naturality).** Match each transfer return to the norm of a translate of the same auxiliary prime. Regroup by double cosets to obtain the Tate zero inclusion used at the Sylow stages. The degree-four and degree-six towers compute both paths. [Source ledger](../sources/SOURCES.md#chapter-15-reciprocity-transfer-naturality)
+
 **Chapter 15, §15.4.3.15.** Compare norm order, the extending absolute value and the Haar modulus over a finite local extension. Read the quadratic wrappers and their direct consumers and use the same two quadratic fields for ball images and half-density weights. [Subsection](../chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus)
 
 **Chapter 8 [§8.4.35](../chapters/08-divisibility-at-inert-primes.md#8435-finite-coset-sums-and-all-order-point-moments).** Finite coset projection, companion-lattice translation, all-order jets and the exact p-power table loss. Local R3 covers the named production body and direct consumers.

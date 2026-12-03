@@ -3466,6 +3466,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **J. S. Milne.** [Paper] The cited edition records finite Artin reciprocity, its local squares and the classical transfer and Sylow calculations. [Printed page references](sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
 - **Hongmin Li with Codex assistance.** [Expository] The book reconstructs both Sylow arguments and their finite norm consumer, with explicit discrete modules and two finite-group counterexamples. [Section](chapters/15-two-proofs-side-by-side.md#abstract-reciprocity-sylow)
 
+### Chapter 15 transfer and inclusion on Tate zero
+
+- **Levent Alpöge with Claude.** [Lean, read] The A2 production proof supplies the conjugate-power reciprocity norm and the transfer square. [Declaration ledger](sources/SOURCES.md#chapter-15-reciprocity-transfer-naturality)
+- **Thomas Browning and Mathlib contributors.** Supply the pinned transfer homomorphism and orbit formula. [Pinned declarations](sources/SOURCES.md#chapter-15-reciprocity-transfer-naturality)
+- **J. S. Milne.** [Paper] The cited edition states the local Artin square and gives classical transfer and unramified unit norms. [Printed page references](sources/SOURCES.md#chapter-15-reciprocity-transfer-naturality)
+- **Hongmin Li with Codex assistance.** [Expository] Explains the common auxiliary prime, the regrouping of its norms, the two local towers and the direction and representative tests. [Section](chapters/15-two-proofs-side-by-side.md#reciprocity-transfer-naturality)
+
 ### Chapter 15 quadratic local norm image and Weil sign
 
 - **Levent Alpöge with Claude.** [Lean, read] A2 supplies the finite abelian index production entry, the transport to a separable-closure image, continuity and properness of the field norm, and the sign constructor with its Weil applications. [Declaration ledger](sources/SOURCES.md#chapter-15-quadratic-local-norm-image)

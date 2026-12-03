@@ -530,7 +530,7 @@ For a finite extension of a local factor, see [§15.4.3.15](#154315-finite-local
 
 For the two cosets of the quadratic field norm and their Weil sign character, see [§15.4.3.16](#quadratic-local-norm-image).
 
-The finite reciprocity isomorphism used in the norm-index step is proved from its Sylow stages in [§15.4.3.17](#abstract-reciprocity-sylow).
+The finite reciprocity isomorphism used in the norm-index step is proved from its Sylow stages in [§15.4.3.17](#abstract-reciprocity-sylow). [§15.4.3.18](#reciprocity-transfer-naturality) proves the transfer square used there.
 
 #### 15.4.3.1 Half-densities: the modulus, the multiplicative Haar measure and the diagonal weight
 
@@ -3587,7 +3587,7 @@ Q & \xrightarrow{V_H} & (M/L)^{\mathrm{ab}}\\
 T_{K,L} & \xrightarrow{J} & T_{M,L}.
 \end{array}
 $$
-The equality $\bar r_{M,L}V_H=Jr_{K,L}$ is `FunctorialityTransfer.lean:294`. It is a named input from the Frobenius-lift construction. Its proof matches the transfer factors with norms of conjugates of the chosen prime element, indexed by the orbits on $Q/H$, then reassembles them by the double coset norm formula. The top map is group transfer, and the bottom map is induced by inclusion of fixed elements. [A2 direct supplies](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
+The equality $\bar r_{M,L}V_H=Jr_{K,L}$ is `FunctorialityTransfer.lean:294`. The proof in [§15.4.3.18](#reciprocity-transfer-naturality) matches the transfer factors with norms of conjugates of the chosen prime element, indexed by the orbits on $Q/H$, then reassembles them by the double coset norm formula. The top map is group transfer, and the bottom map is induced by inclusion of fixed elements. [A2 direct supplies](../sources/SOURCES.md#chapter-15-abstract-reciprocity-sylow)
 
 **Lemma (the index power).** [Lean, read] If $j^{\mathrm{ab}}$ is induced by $M/L\hookrightarrow Q$, then
 $$
@@ -3664,6 +3664,157 @@ The target quotient therefore has cardinality $|\operatorname{Gal}(E/k)^{\mathrm
 **Notes on sources.** [Paper] Milne records the finite local Artin isomorphism in the inverse direction in *Class Field Theory*, v4.03, I Theorem 1.1(b), p. 20. III Lemma 3.2, p. 107, states the two squares at a fixed top field. II Corollary 1.33, p. 71, uses the same coprime Sylow-index principle on cohomology. II Proposition 3.2, p. 79, gives the transfer in Tate degree minus two, and V Proposition 3.18, p. 162, gives its coset formula. [Milne, p. 20](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=29) · [p. 107](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=116) · [p. 71](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=80) · [p. 79](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=88) · [p. 162](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=171)
 
 [Lean, read] The production proof and indicated direct supplies are read at the fixed A2 version. [Open] Separate review of this reconstruction and pinned kernel replay remain open.
+
+<a id="reciprocity-transfer-naturality"></a>
+
+#### 15.4.3.18 Why reciprocity carries transfer to inclusion of fixed elements
+
+**Motivation.** In the Sylow kernel argument, a group element with trivial reciprocity image must have trivial transfer to each Sylow stage after applying that stage’s reciprocity map. The needed equality is a statement about two different maps out of the same finite quotient. Group transfer follows a permutation of cosets until each orbit returns. The inclusion of fixed elements leaves the element of the coefficient group unchanged. The proof explains why the norm representing that element factors into exactly the norms attached to the returns.
+
+**Example.** In the unramified tower of degrees $1,2,4$, a generator $\sigma$ of the order-four Galois group interchanges the two cosets of $\langle\sigma^2\rangle$. Its transfer is $\sigma^2$. The same uniformizer represents the reciprocity class of $\sigma$ over the base and of $\sigma^2$ over the quadratic stage. Its normalized valuation is one in both fields. We will compute every class in this tower and in the two intermediate stages of the degree-six extension below.
+
+**Definitions and hypotheses.** [Lean, read] Use the same compact, totally disconnected topological group $G$, commutative group $A$ with a multiplicative $G$-action, and datum $D$ of type `ClassFieldData G A` as in the archive. Write $d:G\to\widehat{\mathbb Z}$ for the degree in additive coordinates and $v_U$ for the valuation on $A^U$ in the same coordinates. Keep the continuous surjective degree, the valuation and all range conditions of $D$, the cyclic Tate assertions $h_{\mathrm{ax}}$ of type `ClassFieldAxiom G A`, and the open-stabilizer condition $\texttt{IsDiscreteModule}\ G\ A$. Take open subgroups $L\le K'\le K$ with $L$ normal in $K$ and in $K'$, as in the two instances in the declaration. Put $Q=K/L$ and $H=K'/L$, identified with its image in $Q$ by $j=\texttt{galRestrict}$. On representatives $j(k'L)=k'L$ in $Q$, so its kernel is trivial. The quotient $Q/H$ is the set of left cosets, with no normality assumption on $H$.
+
+For open $V\le U$, use the fixed-element norm
+$$
+N_{U,V}(a)=\prod_{uV\in U/V}u\cdot a,\qquad a\in A^V.
+$$
+A change $u\mapsto uv$ with $v\in V$ preserves its factor, and left multiplication by $U$ permutes the cosets. Write $T_{U,L}=A^U/N_{U,L}(A^L)$ for `tateZero`, and $r_{U,L}:U/L\to T_{U,L}$ for the given `reciprocity` homomorphism. Its factorization through the abelianization is denoted $\bar r_{U,L}$. Let $V_H:Q\to H^{\mathrm{ab}}$ be `verlagerung`, defined by transfer into the image of $j$ followed on each factor by the inverse of $j$ onto that image and abelianization. Let $J:T_{K,L}\to T_{K',L}$ denote `tateZeroIncl`.
+
+In additive valuation coordinates the remaining data in $D$ consist of a homomorphism $v_G:A^G\to\widehat{\mathbb Z}$ whose image contains the integers. For every $n>0$ and $a\in A^G$, $v_G(a)=m+n v_G(b)$ for some $m\in\mathbb Z$, $b\in A^G$. For each open $U$, the image of $v_G N_{G,U}$ is $e_U v_G(A^G)$, where $e_U=[\widehat{\mathbb Z}:d(U)]$. The cyclic axiom requires, for every open normal pair $V\triangleleft U$ with cyclic quotient, that $T_{U,V}$ have cardinality $[U:V]$ and that the kernel of $N_{U,V}$ modulo the subgroup generated by $(g\cdot a)a^{-1}$ for $g\in U,\ a\in A^V$ have cardinality one. The normalized $v_U$ used here is the archive’s valuation obtained from $v_G$ and $N_{G,U}$ by dividing by $e_U$ in the profinite integers.
+
+The map $J$ is induced by $A^K\subseteq A^{K'}$. To check it on the quotient, choose right cosets $K't$ in $K$. Since $L\triangleleft K$, each $t\cdot b$ for $b\in A^L$ is fixed by $L$. The left $L$-cosets in $K't$ are $k'tL$ for $k'L\in K'/L$. Multiplying their factors first gives
+$$
+N_{K,L}(b)=\prod_{K't}N_{K',L}(t\cdot b)
+          =N_{K',L}\left(\prod_{K't}t\cdot b\right).
+$$
+Thus $J([a])=[a]$ with the same $a$ in the larger fixed group and the appropriate norm subgroup in the denominator. This is the norm-range and representative calculation of `FunctorialityNorm.lean:85–138`.
+
+**Lifts and auxiliary norms.** Let $e_U=[\widehat{\mathbb Z}:d(U)]$, so $d(U)=e_U\widehat{\mathbb Z}$ with $e_U>0$. A Frobenius lift in $U$ is an element $\sigma\in U$ with $d(\sigma)=m e_U$ for some positive integer $m$. Every element $g\in Q$ admits such a representative. In the construction in `ReciprocityMap.lean:19–44,176–180`, start with $a\in K$ representing $g$, with $d(a)=e_K w$. Let $F=e_L/e_K$. Choose $m$ as the least nonnegative residue of $w$ modulo $F$ plus $F$. The difference $e_K(m-w)$ is in $d(L)$, so there is $\ell\in L$ of this degree. Then $\sigma=a\ell$ represents $g$ and has degree $m e_K$. A positive-degree element already lying in $U$ can itself be packaged as a lift: if $d(y)=N>0$ is integral, membership in $d(U)$ yields $e_U\mid N$ by reduction modulo $e_U$. The positive relative degree is $N/e_U$. This proves `exists_frobeniusLift_of_deg`.
+
+For the chosen lift in $K$, put $I=\ker d$, $B=L\cap I$, and
+$$
+S=\overline{\langle\sigma\rangle B}.
+$$
+Here $\langle\sigma\rangle$ uses all integer powers. Normality of $L$ in $K$ makes $B$ normal in $K$, so these products form a subgroup. The archived Frobenius-closure facts give $S\le K$ open, $d(S)=d(\sigma)\widehat{\mathbb Z}$ and $S\cap I=B$. For any auxiliary prime $\pi\in A^S$ with $v_S(\pi)=1$, the original representative formula gives
+$$
+r_{K,L}(g)=[N_{K,S}(\pi)].
+$$
+This uses `exists_prime` and `reciprocity_mk_eq_norm`. The prime is an element of the multiplicative coefficient group with valuation one. Its norm is independent of the prime in the Tate quotient: the ratio of two possible primes has valuation zero, and `norm_mem_range_of_mem_units` puts its norm in $N_{K,L}(A^L)$ since $S\cap I\le L$. For different Frobenius lifts of the same class, `recFrob_eq_of_mem` gives the same quotient value. These are the existing inputs used to construct $r_{K,L}$. In particular, `liftOf` chooses a representative, and the multiplication proof of `recHom` compares the lift of a product with the product of the lifts **modulo $L$**. Even the identity class is represented by a lift of positive degree. We use the homomorphism on quotient classes.
+
+**Lemma (the norm of one return).** Fix $x\in K$. Suppose $f>0$ and, for all $k\in\mathbb Z$, $x^{-1}\sigma^k x\in K'$ exactly when $f\mid k$. Define
+$$
+\rho=x^{-1}\sigma x,\qquad S_x=x^{-1}Sx,\qquad M_x=K'\cap S_x.
+$$
+Then $\rho^f\in K'$ and
+$$
+r_{K',L}(\rho^f L)=[N_{K',M_x}(x^{-1}\cdot\pi)].
+$$
+
+**Proof.** Conjugation commutes with integer powers and preserves degree. Write $N=d(\sigma)>0$, so $d(\rho^f)=fN$. The first lift calculation packages $\rho^f$ itself as a Frobenius lift in $K'$. Since $x$ normalizes $B$, $S_x=\overline{\langle\rho\rangle B}$. The auxiliary subgroup for the new lift is $\overline{\langle\rho^f\rangle B}=M_x$. Here is the closure comparison in `frobeniusClosure_pow_eq_inf`. Write $S_f=\overline{\langle\rho^f\rangle B}$. It is contained in $K'\cap S_x$ since $K'$ is closed and contains $\rho^f$ and $B$. For $y\in K'\cap S_x$, the open neighborhood
+$$
+y\bigl(L\cap d^{-1}(fN\widehat{\mathbb Z})\bigr)
+$$
+contains an element $\rho^k b$ with $b\in B$. Write $u=y^{-1}\rho^k b$. Then $u\in L$ and $\rho^k=yub^{-1}\in K'$, hence $f\mid k$ and $\rho^k b\in S_f$. Also $u\in S_x$ and $d(u)\in fN\widehat{\mathbb Z}=d(S_f)$. Choose $z\in S_f$ with $d(z)=d(u)$. Then $z^{-1}u\in S_x\cap I=B\le S_f$. Thus $u\in S_f$, and $y=\rho^k b u^{-1}\in S_f$ as required.
+
+The translate $x^{-1}\cdot\pi$ is fixed by $S_x$, and hence by $M_x$. The identity `valuation_conj` gives $v_{S_x}(x^{-1}\cdot\pi)=1$. The ramification index appearing in `valuation_of_mem` is
+$$
+[S_x\cap I:M_x\cap I]=1
+$$
+because $S_x\cap I=B\le K'$. Thus the same element has valuation one in $A^{M_x}$. Apply `reciprocity_mk_eq_norm` in $K'$ to the lift $\rho^f$ and this prime. This proves `reciprocity_mk_conj_pow` with the same original $\pi$ for every $x$.
+
+**Theorem (the transfer square).** Under the stated hypotheses, the following diagram of homomorphisms commutes. Equivalently, $\bar r_{K',L}\circ V_H=J\circ r_{K,L}$.
+$$
+\begin{array}{ccc}
+Q & \xrightarrow{\ V_H\ } & H^{\mathrm{ab}}\\
+{\scriptstyle r_{K,L}}\downarrow && \downarrow{\scriptstyle\bar r_{K',L}}\\
+T_{K,L} & \xrightarrow{\ J\ } & T_{K',L}.
+\end{array}
+$$
+
+**Proof.** Fix $g\in Q$, and use one lift $\sigma$, one $S$ and one $\pi$ as above. Let $\mathcal O$ be the finite set of orbits of $\langle g\rangle$ acting on $Q/H$ by left multiplication. For each $i\in\mathcal O$, lift a coset of that orbit to $x_i\in K$. The canonical choices in the source use `out` successively to choose a coset in the orbit, an element of $Q$ above the coset, and an element of $K$ above that group element. Choose $f_i$ to be the least positive return time of $x_iK'$ under $\sigma$. The action on $K/K'$ identifies with the action on $Q/H$. The stabilizer in $\mathbb Z$ is a subgroup containing $\operatorname{ord}_Q(g)\mathbb Z$, so it is $f_i\mathbb Z$ with $f_i>0$. Explicitly,
+$$
+\sigma^k x_iK'=x_iK'\quad\Longleftrightarrow\quad
+x_i^{-1}\sigma^k x_i\in K'\quad\Longleftrightarrow\quad f_i\mid k
+\qquad(k\in\mathbb Z).
+$$
+In the second quotient this is the range test for $j$, using $L\le K'$. In particular the return $\lambda_i=x_i^{-1}\sigma^{f_i}x_i$ lies in $K'$.
+
+The pinned Mathlib transfer orbit formula gives $V_H(g)=\prod_i[\lambda_i L]_{\mathrm{ab}}$. Its orientation can be read off from the transversal on an orbit, $x_i,\sigma x_i,\ldots,\sigma^{f_i-1}x_i$ modulo $L$. Each correction factor $t_{\sigma c}^{-1}\sigma t_c$ is one until the last step, which gives $x_i^{-1}\sigma^{f_i}x_i$. In A2 the inverse equivalence on the range of $j$ sends the orbit factor to $\lambda_i L$ in $K'/L$. By `map_transfer`, postcomposition pushes $\bar r_{K',L}$ through the product, and the preceding lemma gives
+$$
+\bar r_{K',L}(V_H(g))=\prod_{i\in\mathcal O}[N_{K',M_i}(x_i^{-1}\cdot\pi)],
+\qquad M_i=K'\cap x_i^{-1}Sx_i .
+$$
+
+**Regrouping the norm.** The $\sigma$-orbits on $K/K'$ are the $S$-orbits. Indeed, every $s\in S$ lies in $\sigma^k L$ for some $k\in\mathbb Z$. To see this, the open coset $sL$ meets the dense subgroup $\langle\sigma\rangle B$, and $B\le L$. Every member of $L$ fixes every coset in $K/K'$ by $L\triangleleft K$ and $L\le K'$. Inversion therefore identifies the orbit set with the double cosets $K'\backslash K/S$, represented by $x_i^{-1}$.
+
+We check the three conditions in `coe_norm_eq_prod_norm_inf` in its original orientation.
+
+1. For $k\in K'$, membership $k\in M_i$ means $x_i k x_i^{-1}\in S$.
+2. For $c\in K$, the coset $c^{-1}K'$ is in some orbit $i$, so $\sigma^m c^{-1}K'=x_iK'$ for some integer $m$. With $k=c\sigma^{-m}x_i\in K'$, one has $x_i k^{-1}c=\sigma^m\in S$. This gives cover.
+3. If $x_i k^{-1}k'x_j^{-1}\in S$ for $k,k'\in K'$, it carries $x_jK'$ to $x_iK'$. These cosets are in one orbit, so $i=j$. With $i=j$, membership in $S$ says precisely $k^{-1}k'\in M_i$. This gives disjointness and the equivalence relation within a block.
+
+Consequently the map $\coprod_i K'/M_i\to K/S$, $(i,kM_i)\mapsto kx_i^{-1}S$, is a bijection. All sets are finite by openness and compactness, and the element associated to this coset is $(kx_i^{-1})\cdot\pi=k\cdot(x_i^{-1}\cdot\pi)$. The norm identity of `FunctorialityNorm.lean:17–65` therefore gives the equality already in $A$
+$$
+\prod_{i\in\mathcal O}N_{K',M_i}(x_i^{-1}\cdot\pi)=N_{K,S}(\pi).
+$$
+Both sides belong to $A^{K'}$. Passing to $T_{K',L}$ and using $J([a])=[a]$ proves `reciprocity_verlagerung`.
+
+**Independence of the choices.** The choices of the initial lift and prime are governed by the original representative identities above. For a fixed lift, another representative of an orbit has the form $x_i'=\sigma^m x_i k$ with $k\in K'$ and the same period. Then $\lambda_i'=k^{-1}\lambda_i k$, giving the same class in $H^{\mathrm{ab}}$, and
+$$
+M_i'=k^{-1}M_i k,\qquad (x_i')^{-1}\cdot\pi=k^{-1}\cdot(x_i^{-1}\cdot\pi).
+$$
+Here $\sigma$ fixes $\pi$. Right multiplication by $k^{-1}$ identifies $K'/M_i'$ with $K'/M_i$ and preserves the corresponding norm factors. Changes of the representatives in $K$ of elements of $Q$ are included since $L\le K'$. Reordering the orbits changes neither product. The bottom map is independent of the fixed-element representative by its norm-range calculation, and every arrow in the diagram is a homomorphism. The top and left arrows also factor through $Q^{\mathrm{ab}}$ because their targets are commutative, giving the square on abelianizations.
+
+**Two unramified calculations.** [Expository] In one separable closure of $E_1=\mathbb F_2((t))$, let $E_j=\mathbb F_{2^j}((t))$ be its degree-$j$ unramified extension. Use $G=\operatorname{Gal}(E_1^{\mathrm{sep}}/E_1)$ and $A=(E_1^{\mathrm{sep}})^\times$, with the archived local datum, action and axiom. For $j\ge 1$, put $U_j=d^{-1}(j\widehat{\mathbb Z})$, so $A^{U_j}=E_j^\times$ and $U_j$ contains $I=\ker d$. Choose $\sigma\in G$ of degree one, whose action on the unramified tower is the arithmetic Frobenius on coefficients. For a row with top degree $n$ and intermediate degree $b\mid n$, set $K=U_1$, $K'=U_b$, $L=U_n$, and use $\sigma$ also for its image in $Q=C_n$. The subgroup $H$ is generated by $h=\sigma^b$ and has order $n/b$. All normalized valuations have $v(t)=1$.
+
+The unit norm is surjective for each unramified pair, and the norm of $t$ from $E_n$ to $E_b$ is $t^{n/b}$. Thus a multiplicative element $t^a u$, with $u\in\mathcal O_{E_b}^{\times}$, represents the residue $a\bmod (n/b)$ in $T_{U_b,U_n}$. In particular the unit $1+t$ has class zero at both stages, and $J([t^a u])=[t^a u]$ reduces the base residue modulo $n/b$. This uses the fixed-unit and norm dictionary and the unramified unit norm theorem. [Milne v4.03, III Proposition 1.2, printed p. 98](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=107)
+
+For input $g=\sigma^r$, use the positive lift $\sigma^m$ with $m=r$ for $1\le r<n$ and $m=n$ for $r=0$. This is a choice of representatives allowed by the formula for reciprocity. The auxiliary subgroup is $S=U_m$, by its degree image and its containing $I$. Every $S_x$ equals $S$, every $M_x=U_{\operatorname{lcm}(b,m)}$, and every translate of the auxiliary prime $t$ equals $t$. Label $Q/H$ by $j\in\mathbb Z/b\mathbb Z$ via $\sigma^j H$. The permutation adds $r$. An orbit of length $f$ contributes $\sigma^{mf}=h^{mf/b}$ to transfer and $t^{mf/b}$ to the auxiliary norm product, since $[U_b:U_{\operatorname{lcm}(b,m)}]=mf/b$. Thus the table can show the exponent of each return in $h$ and also that of its auxiliary norm in $t$ in one column. The product of the auxiliary norms is $t^m=N_{U_1,U_m}(t)$ in each row.
+
+**Degree four.** The subgroups of the finite quotient are $C_4=\langle\sigma\rangle$, $C_2=\langle\sigma^2\rangle$ and $1=\langle\sigma^4\rangle$. The chain is $U_4\le U_2\le U_1$. With $b=2$, the left edge has valuation coordinates modulo $4$, and the right edge modulo $2$. Each parenthesized cycle lists its cosets in action order, so its length is the corresponding period.
+
+| $r$ | $m$ | Cycles on $Q/H$ | $M_x$ for each orbit | Return and norm exponents | $V_H(\sigma^r)$ | Base class | $Jr_{K,L}$ | $\bar r_{K',L}V_H$ |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 4 | $(0),(1)$ | $U_4$ | $2,2$ | $1$ | 0 | 0 | 0 |
+| 1 | 1 | $(0\,1)$ | $U_2$ | $1$ | $h$ | 1 | 1 | 1 |
+| 2 | 2 | $(0),(1)$ | $U_2$ | $1,1$ | $1$ | 2 | 0 | 0 |
+| 3 | 3 | $(0\,1)$ | $U_6$ | $3$ | $h$ | 3 | 1 | 1 |
+
+For $r=2$ there are two separate factors $t$, one from each stationary coset. For $r=3$ the lower norm is from $E_6$ to $E_2$ even though the fixed top field is $E_4$. The auxiliary fields need not be intermediate fields of the fixed top extension.
+
+**Degree six.** The finite subgroups are $C_6=\langle\sigma\rangle$, $C_3=\langle\sigma^2\rangle$, $C_2=\langle\sigma^3\rangle$ and $1=\langle\sigma^6\rangle$. The two chains are $U_6\le U_2\le U_1$ and $U_6\le U_3\le U_1$. The base classes are modulo $6$, and the two target coordinates are modulo $3$ and modulo $2$ respectively.
+
+| $b$ | $r$ | $m$ | Cycles on $Q/H$ | $M_x$ for each orbit | Return and norm exponents | $V_H(\sigma^r)$ | Base class | $Jr_{K,L}$ | $\bar r_{K',L}V_H$ |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 0 | 6 | $(0),(1)$ | $U_6$ | $3,3$ | $1$ | 0 | 0 | 0 |
+| 2 | 1 | 1 | $(0\,1)$ | $U_2$ | $1$ | $h$ | 1 | 1 | 1 |
+| 2 | 2 | 2 | $(0),(1)$ | $U_2$ | $1,1$ | $h^2$ | 2 | 2 | 2 |
+| 2 | 3 | 3 | $(0\,1)$ | $U_6$ | $3$ | $1$ | 3 | 0 | 0 |
+| 2 | 4 | 4 | $(0),(1)$ | $U_4$ | $2,2$ | $h$ | 4 | 1 | 1 |
+| 2 | 5 | 5 | $(0\,1)$ | $U_{10}$ | $5$ | $h^2$ | 5 | 2 | 2 |
+| 3 | 0 | 6 | $(0),(1),(2)$ | $U_6$ | $2,2,2$ | $1$ | 0 | 0 | 0 |
+| 3 | 1 | 1 | $(0\,1\,2)$ | $U_3$ | $1$ | $h$ | 1 | 1 | 1 |
+| 3 | 2 | 2 | $(0\,2\,1)$ | $U_6$ | $2$ | $1$ | 2 | 0 | 0 |
+| 3 | 3 | 3 | $(0),(1),(2)$ | $U_3$ | $1,1,1$ | $h$ | 3 | 1 | 1 |
+| 3 | 4 | 4 | $(0\,1\,2)$ | $U_{12}$ | $4$ | $1$ | 4 | 0 | 0 |
+| 3 | 5 | 5 | $(0\,2\,1)$ | $U_{15}$ | $5$ | $h$ | 5 | 1 | 1 |
+
+For example, at $b=3,r=3$ all three periods are one. Each return is $h$ and each norm is $t$, so the products are $h^3=h$ and $t^3$. The latter has residue one modulo two. At $b=2,r=4$ the two returns are $h^2$, hence the transfer is $h^4=h$. The corresponding two lower norms are both $t^2$.
+
+**Tests of the direction.** [Expository] Keep the full local setup of degree six with $b=2$. On $g=\sigma$ the transfer return is $h$ and the lower class is $[t]$ of valuation $1\bmod 3$. Replacing $x^{-1}\sigma^f x$ by its inverse gives $h^{-1}$ and class $[t^{-1}]$ of valuation $2\bmod 3$, while the inclusion still sends $[t]$ to residue one. Thus the inversion fails with the original data and all subgroup hypotheses.
+
+For the restriction-direction test keep the degree-four setup with $b=2$. Here `galRestrict` takes $h$ in $H$ to $\sigma^2$ in $Q$. Reading this arrow backwards is undefined at $\sigma$, which lies outside its image. Even on the image, the inverse to that injection sends $\sigma^2$ to $h$. Its lower reciprocity class has valuation one modulo two, whereas $J(r_{K,L}(\sigma^2))=[t^2]$ has residue zero. Transfer sends $\sigma^2$ to $1$ by the two singleton returns. In the other naturality square, the norm of $t$ from $E_2$ to $E_1$ is $t^2$, so the norm from the lower Tate group points back to the base and gives $2\bmod 4$. This is the direction paired with `galRestrict`.
+
+**Non-normal target and abelianization.** [Expository] In $S_3$ put $s=(12)$, $c=(123)$ and $H=\langle s\rangle$. The three left cosets are $H,cH,c^2H$. Left multiplication by $s$ fixes $H$ and interchanges $cH$ and $c^2H$. The periods are $1,2$, and the return factors are $s$ and $c^{-1}s^2c=1$. For $c$ there is one orbit of length three with return $c^3=1$. The other two transpositions give the conjugate coset permutations with one fixed coset and one pair, hence the same transfer $s$. The other $3$-cycle gives a single triple and transfer $1$. At the identity all returns are $1$. Thus the map to $H^{\mathrm{ab}}=H$ records the sign even though $S_3/H$ is only a coset set. In particular $(23)$ fixes $cH$ and gives $c^{-1}(23)c=(12)$ there, while $c(23)c^{-1}=(13)$ is outside $H$.
+
+In this example the target is already abelian. To see precisely what fails if raw return factors are used in a nonabelian target, take the finite group $S_4$ and $H_4=\operatorname{Stab}(4)\cong S_3$. Identify $S_4/H_4$ with the four points via $xH_4\mapsto x(4)$. For $g=(12)$ the pair $\{1,2\}$ has period two and return one. The fixed points $4,3$ give returns $(12),(12)$ with representatives $1,(34)$. Their product is one. Change the representative $(34)$ to $(34)(23)$, which still sends $4$ to $3$. The return for $3$ becomes $(13)$ and the product in the fixed order $4,3$ becomes $(12)(13)\ne 1$. Both products have trivial image in $H_4^{\mathrm{ab}}$, where each transposition has the same order-two class. This identifies the ambiguity that abelianization removes. These finite groups are examples of group transfer. The local computations above use the absolute Galois group and its surjective degree to $\widehat{\mathbb Z}$.
+
+**Notes on sources and the Sylow consumer.** [Lean, read] The theorem uses the same `verlagerung` as `Isomorphism.lean:93–112`. For $K'$ the inverse image of a Sylow subgroup and $r_{K,L}(g)=1$, the square gives $\bar r_{K',L}(V_H(g))=1$. The already supplied Sylow injectivity then gives $V_H(g)=1$ in the required abelianization. This is exactly the input of `map_verlagerung` in the previous section. The same square also enters the inverse formula `reciprocityAbEquiv_symm_tateZeroIncl` at `Isomorphism.lean:216–229`. [A2 declarations and Mathlib pin](../sources/SOURCES.md#chapter-15-reciprocity-transfer-naturality)
+
+[Paper] Milne’s *Class Field Theory*, v4.03 (6 August 2020), III Lemma 3.2, printed p. 107, states the local transfer and field inclusion square in the Artin direction. A2 proves the displayed equality for its abstract group-to-Tate reciprocity maps before using their bijectivity. Milne’s V Proposition 3.18, printed p. 162, gives the group transfer and its independence of the transversal. [Printed p. 107](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=116) · [Printed p. 162](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=171)
+
+[Open] Independent mathematical review of this section and pinned Lean kernel replay.
 
 ### 15.4.4 Axis IV: Arithmetic geometry versus nuclear functional analysis — and the opposite fate of $\mathbb F_q(X)$
 
