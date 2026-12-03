@@ -23,6 +23,7 @@
 > the [Artin–Rees proof and common relation truncation](#artin-rees-uniform-truncation) in §10.4.12.1,
 > the [Hilbert basis theorem for the Rees algebra](#hilbert-basis-for-rees) in §10.4.12.4,
 > [exactness of adic completion](#adic-completion-exactness) in §10.4.12.5,
+> [flatness of the completed ring](#adic-completion-ring-flatness) in §10.4.12.6,
 > [finite-module adic completion](#finite-modules-along-the-same-ideal) in §10.4.12.3,
 > the [construction of one injective target](#injective-target-for-selmer-relations) in §10.4.12.2,
 > the [compatible Tate generator](#10414-a-compatible-tate-generator-for-torsion-coefficients) and its local top-degree consumer in §10.4.14,
@@ -5038,7 +5039,7 @@ All archive references are to A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6
 
 ### 10.4.12 A square presentation of the global Selmer functor
 
-The coefficient-ring completeness supply and the intrinsic completion of the finite relation module are developed in [§10.4.12.3](#finite-modules-along-the-same-ideal). The exactness input to its tensor comparison is proved in [§10.4.12.5](#adic-completion-exactness).
+The coefficient-ring completeness supply and the intrinsic completion of the finite relation module are developed in [§10.4.12.3](#finite-modules-along-the-same-ideal). The exactness input to its tensor comparison is proved in [§10.4.12.5](#adic-completion-exactness). The resulting [flatness theorem](#adic-completion-ring-flatness) applies to scalar extension along the completion map.
 
 #### Motivation
 
@@ -5619,6 +5620,72 @@ Now set $x_n=[\sum_{1\le j<n}p^j e_j]_n$. The adjacent difference is $p^n e_n$ f
 **Left endpoint and the shift.** For the earlier Artin–Rees deletion example $\mathbb Z\hookrightarrow\mathbb Z[1/p]$ with quotient $\mathbb Z[1/p]/\mathbb Z$, the middle module is again nonfinite and $p^n\mathbb Z[1/p]=\mathbb Z[1/p]$ for all $n$. The completed left map is $\mathbb Z_p\to0$, so injectivity can also fail. In the positive examples the intrinsic and induced layers differ at individual levels, yet the shifted bounds hold uniformly. For the proof above it is even enough to have, for every $n$, some $j(n)\ge n$ with $F_{j(n)}\subseteq I^nK$. Increase the indices to be nondecreasing and make the same choices at $j(n)$; the difference of the lifts has image in $F_{j(n)}$ and the coordinate calculation still works. The finite-middle theorem supplies the specific uniform choice $j(n)=k+n$. [Earlier Artin–Rees deletion example](#artin-rees-uniform-truncation)
 
 **Literature and scope.** The Stacks Project, *Commutative Algebra*, PDF build 14 July 2026 UTC, Lemma 51.2, printed p. 121, gives Artin–Rees; Lemma 96.1(2), p. 223, gives preservation of surjections; Lemma 97.1, pp. 226–227, gives the finite-module sequence and tensor comparison using the induced quotient tower. The pinned production gives the completed lift by adjacent corrections. Judith Ludwig and Christian Merten are credited in the pinned exactness file. The proof-body reading here is author-level local R3. The finite-module comparison and Artin–Rees have their own same-source preliminary reviews. Review of this exactness exposition, independent final adjudication and kernel replay are [Open]. The arithmetic supplies for the Selmer presentation retain their recorded scopes. [Stacks, Lemma 10.97.1](https://stacks.math.columbia.edu/tag/00MA) · [Pinned declaration ledger](../sources/SOURCES.md#chapter-10-adic-completion-exactness)
+
+#### 10.4.12.6 Why the completed ring is flat over the original ring {#adic-completion-ring-flatness}
+
+**Motivation.** Scalar extension can lose a relation if it sends a submodule inclusion to a map with a kernel. For adic completion over a Noetherian ring, the comparison in [§10.4.12.3](#finite-modules-along-the-same-ideal) lets us answer the kernel question on finite modules by using [§10.4.12.5](#adic-completion-exactness). Testing just the inclusions of ideals into the original ring then gives exact scalar extension on arbitrary modules.
+
+##### Example 10.4.12.6a. A visible kernel at each finite precision [Expository]
+
+Fix a prime $p$. Take $R=\mathbb Z$, $I=(p)$, $J=p^2\mathbb Z$ and $S=\mathbb Z_p$. Write $j:J\hookrightarrow R$ for inclusion. The source of $1\otimes j$ is $S$ in the coordinate given by $p^2$, since $s\otimes p^2b\mapsto sb$ has inverse $u\mapsto u\otimes p^2$. The target $S\otimes_{\mathbb Z}R$ is $S$ by multiplication. In these coordinates the arrow is $u\mapsto p^2u$.
+
+At level $n$, multiplication by $p^2$ identifies $\mathbb Z/p^n$ with $J/p^nJ$. Relative to that coordinate the map to $\mathbb Z/p^n$ has kernel
+$$p^{\max(n-2,0)}\mathbb Z/p^n\mathbb Z$$
+and image $p^2(\mathbb Z/p^n)$. Both claims follow by divisibility and include level zero, where both modules are zero. These coordinates use the ordinary reductions between levels. If a compatible family is in the kernel, then its coordinate at $n+2$ is divisible by $p^n$, so its coordinate at $n$ vanishes. This proves that the completed arrow has zero kernel and identifies its image as $p^2S$.
+
+In the intrinsic completion coordinate of $J$ the comparison sends $s\otimes p^2b$ to the family $(s_nb\bmod p^n)_n$, where $s_n$ is the $n$-th residue of $s$. The inverse reads that family as $u\in S$ and sends it to $u\otimes p^2$. The comparison for $R$ is the same calculation with generator $1$. Thus both routes from $s\otimes p^2b$ to $\widehat R$ give $p^2sb$. The cokernel of this arrow is $\mathbb Z/p^2$: reduction at level $2$ is onto and its kernel consists of multiples of $p^2$. Indeed, for a family reducing to zero there, divide its coordinate at $n+2$ by $p^2$ modulo $p^n$, for every $n$.
+
+##### Example 10.4.12.6b. A nilpotent direction and an ideal-torsion quotient [Expository]
+
+Let $k$ be a field, $B=k[x]$, $R=B[\epsilon]/(\epsilon^2)$ and $I=(x)$. This is Noetherian by the [Hilbert basis theorem and the quotient result](#hilbert-basis-for-rees). Set $J=(x^2,\epsilon)$ and $A=k[[x]]$. Truncating the two polynomial coordinates gives $R/x^nR=(B/x^nB)\oplus\epsilon(B/x^nB)$. Compatible truncations recover each coefficient uniquely, so $S=\widehat R=A\oplus\epsilon A$ with $\epsilon^2=0$.
+
+Every $j_0\in J$ is uniquely $x^2a+\epsilon b$ with $a,b\in B$. In particular $\epsilon$ kills the nonzero element $\epsilon\in J$, and $R/J\simeq k[x]/(x^2)$ has nonzero $I$-torsion. For $s=u+\epsilon v\in S$ the tensor coordinate rule is
+$$s\otimes (x^2a+\epsilon b)\longmapsto (ua,ub+x^2va)\in A^2.$$
+The rule is balanced over $R$: multiplying either factor by $c+\epsilon d$ gives the coordinates $(uca,ucb+x^2(ud+vc)a)$. It has inverse $(f,g)\mapsto f\otimes x^2+g\otimes\epsilon$, with $A$ included in $S$. The inverse formula uses $\epsilon\otimes x^2=1\otimes\epsilon x^2=x^2\otimes\epsilon$ and $\epsilon\otimes\epsilon=0$. The two composites give the identity by these formulas. Under multiplication $S\otimes_R R\simeq S$, the ideal arrow becomes
+$$(f,g)\longmapsto x^2 f+\epsilon g.$$
+Its kernel is zero by reading the two series and using that $x^2 f=0$ implies $f=0$ in $A$. Its image is $x^2A\oplus\epsilon A$, with cokernel $A/x^2A\simeq k[x]/(x^2)$.
+
+In the coordinates $(a,b)$ the intrinsic $x^nJ$ multiplies both entries by $x^n$. Thus the map $J/x^nJ\to R/x^nR$ has kernel $(x^{\max(n-2,0)}B/x^nB)\oplus 0$. A compatible kernel family has zero second coordinate and its first coordinate at $n+2$ is zero modulo $x^n$. Consequently every coordinate in the limit vanishes. Moreover the comparison $T_J$ on the displayed tensor is precisely the family obtained by truncating $(ua,ub+x^2va)$, since the action of $\epsilon$ on $J$ sends $(a,b)$ to $(0,x^2a)$. Recovering the series and using the tensor inverse above gives the inverse of $T_J$. The comparison $T_R$ reads the two series of the product in $S$. Both routes give $x^2ua+\epsilon(ub+x^2va)$ in the completed ambient ring. The quotient $R/J$ already has a constant tower from level $2$ onward, so comparison there identifies the same cokernel.
+
+##### Definitions and earlier supplies [Lean, read]
+
+For a commutative ring $R$, an ideal $I$ and an $R$-module $X$, write $\widehat X=\varprojlim_{n\ge0} X/I^nX$ and $S=\widehat R$. Use the canonical algebra map $\eta_R:R\to S$ for the $R$-action. For $f:M\to N$ write $\widehat f$ for the reduction of $f$ on each coordinate. The standard comparison is $T_X:S\otimes_R X\to\widehat X$, defined by $T_X(s\otimes x)=s\,\eta_X(x)$, where $\eta_X(x)$ is the family of reductions of $x$ and $S$ acts coordinatewise.
+
+We use two results over a commutative Noetherian $R$. For every finite $X$, $T_X$ is an $S$-linear isomorphism. For an injective map $M\to N$ with $N$ finite, $\widehat M\to\widehat N$ is injective. In the second result the Artin–Rees shift compares the induced filtration on the image with its intrinsic filtration. The comparison theorem already uses completion exactness and ordinary tensor right exactness, independently of the flatness conclusion below. [Finite comparison](#finite-modules-along-the-same-ideal) · [Completion exactness and its left endpoint](#adic-completion-exactness)
+
+Recall that $P$ is flat over $R$ when $P\otimes_R-$ preserves injections, or equivalently when it preserves short exact sequences by tensor right exactness. The ideal test of [§9.4.46](09-heights-slopes-and-near-orthogonality.md#9446-how-a-tensor-zero-gives-finite-coefficient-relations) characterizes this by injectivity of
+$$1_P\otimes j:P\otimes_R J\longrightarrow P\otimes_R R
+ \qquad\text{for every ideal }J\subseteq R,$$
+where $j$ is the inclusion. Mathlib's `Module.Flat.iff_lTensor_injective'` quantifies over all ideals. The unprimed version explicitly restricts to finitely generated ideals. The pinned primed proof first uses tensor symmetry to pass to `iff_rTensor_injective'`. That criterion identifies extension of characters on ideals with Baer's criterion for the character module $\operatorname{Hom}_{\mathbb Z}(P,\mathbb Q/\mathbb Z)$. Chapter 9 gives the free-module proof of the ideal test and proves tensor right exactness in §9.4.46. Its [character-module proof](09-heights-slopes-and-near-orthogonality.md#flatness-and-character-extension) explains the right-tensor criterion and the universe lift used in the pin. [Pinned ideal test](../sources/SOURCES.md#chapter-10-adic-completion-ring-flatness)
+
+##### Lemma. Transport the original tensor arrow [Lean, read]
+
+Let $R$ be commutative Noetherian, $I$ any ideal, and $f:M\to N$ a linear map of finite modules. Then
+$$1_S\otimes f=T_N^{-1}\circ\widehat f\circ T_M.$$
+In particular $1_S\otimes f$ is injective whenever $f$ is injective. The arrows and comparison isomorphisms here are $S$-linear.
+
+*Proof.* On $s\otimes m$ both $\widehat f\,T_M$ and $T_N(1_S\otimes f)$ give $s\,\eta_N(f(m))$. This uses $S$-linearity of $\widehat f$ and the coordinate identity $\widehat f(\eta_M(m))=\eta_N(f(m))$. Pure tensors additively generate the source, so the maps agree. Compose on the left with $T_N^{-1}$ to obtain the stated equality. If $f$ is injective and $t$ is killed by $1_S\otimes f$, the equality yields $\widehat f(T_M(t))=0$. Completed injectivity gives $T_M(t)=0$, and injectivity of $T_M$ gives $t=0$. These are the two declarations `tensor_map_id_left_eq_map` and `tensor_map_id_left_injective_of_injective`. The pinned finite comparison and these declarations have $R,M,N$ in the same universe. [Fixed declarations](../sources/SOURCES.md#chapter-10-adic-completion-ring-flatness)
+
+##### Theorem. The completion ring is flat [Lean, read]
+
+If $R$ is a commutative Noetherian ring and $I\subseteq R$ is any ideal, $S=\widehat R_I$ is flat as an $R$-module. For **every** short exact sequence of $R$-modules $0\to U\xrightarrow{a}V\xrightarrow{b}W\to0$, the sequence
+$$0\longrightarrow S\otimes_R U\xrightarrow{1_S\otimes a}
+ S\otimes_R V\xrightarrow{1_S\otimes b}S\otimes_R W\longrightarrow0$$
+is short exact.
+
+*Proof.* Fix an arbitrary ideal $J$ of $R$. Noetherianity makes $J$ a finite $R$-module and $R$ is cyclic. The inclusion $j:J\hookrightarrow R$ is injective. The lemma for this very $j$ identifies $1_S\otimes j$ with $T_R^{-1}\widehat j\,T_J$ and proves its injectivity. Under the tensor unit isomorphism $S\otimes_R R\simeq S$, this is the map $s\otimes y\mapsto s\eta_R(y)$, with image the extended ideal $JS$. Since $J$ was arbitrary, the primed ideal test proves $\operatorname{Flat}_R(S)$. This is exactly the application at `AsTensorProduct.lean:379–381`. Flatness gives injectivity of $1_S\otimes a$, and the existing tensor right-exactness theorem gives equality of image and kernel at $S\otimes_R V$ and surjectivity of $1_S\otimes b$. This use of the flatness criterion places no finite generation condition on $U,V,W$. The ideal $I$ can be zero, in which case $S=R$, or the unit ideal, in which case $S=0$ and the tensored row is zero. The proof also allows nonseparated $R$ for the given $I$. [Fixed instance and exactness interfaces](../sources/SOURCES.md#chapter-10-adic-completion-ring-flatness)
+
+##### Remarks on faithfulness, completion and the original calls
+
+**Faithfulness requires a further condition [Expository].** Retain the Noetherian base $\mathbb Z$, the ideal $(p)$ and the flat completed module $\mathbb Z_p$. For a prime $q\ne p$, the inverse of $q$ modulo $p^n$ exists at each level and is compatible by uniqueness. Hence $q$ is a unit in $\mathbb Z_p$. Tensor the cokernel presentation of $\mathbb Z/q$ to obtain $\mathbb Z_p\otimes_{\mathbb Z}(\mathbb Z/q)=\mathbb Z_p/q\mathbb Z_p=0$. The identity of the nonzero module $\mathbb Z/q$ becomes zero, so the exact tensor functor fails to be faithful.
+
+**The comparison still has a finite-module hypothesis [Expository].** Use the [earlier infinite direct sum](#finite-modules-along-the-same-ideal) over $R=\mathbb Z_p$, $I=(p)$, with $X=\bigoplus_{j\ge0}Re_j$. Here $S=R$ and $T_X$ is $\eta_X$ via the tensor unit. The compatible family given by $\sum_{j<n}p^j e_j$ modulo $p^n$ has no finitely supported preimage. At a missing index $j$ its $(j+1)$-st residue has nonzero $j$-th coordinate. Thus the canonical comparison can fail to be surjective even when the scalar-extension functor is the identity up to isomorphism.
+
+**Arbitrary-module adic completion can fail at the middle term [Expository].** In the [preceding direct-sum example](#adic-completion-exactness), retain $\mathbb Z$ and $(p)$ and use $N=\bigoplus_{j\ge1}(\mathbb Z/p^{j+1})e_j$ and $K=\bigoplus_{j\ge1}\langle p^j e_j\rangle$. The kernel of $\widehat N\to\widehat{N/K}$ contains the family given at level $n$ by $\sum_{1\le j<n}p^j e_j$. A preimage would belong to $\widehat K=K$, since $pK=0$, but at level $j+1$ it would need a nonzero $j$-th coordinate for every $j$. This is the same finite-support obstruction as in the preceding proof. Tensoring that short exact row with $\mathbb Z_p$ is exact by the theorem. Completing the row uses a different functor.
+
+**Archive and use [Lean, read].** A2's `GlobalTheory.AdicPackage.adicCompletion_package` takes $C=\widehat B_I$ and supplies flatness of $B\to C$ from this instance by `RingHom.flat_algebraMap_iff`. The package has separate proofs of Noetherianity, completeness and ideal contraction. The local-completion model in `IsCplAt.flat` first applies the instance over the localization, then composes with localization flatness and transports across the algebra equivalence. The patching calculation `pmDim` uses that result for its specified completion algebra. For a principal ideal generated by an element of the maximal ideal of a Noetherian local ring, `GlobalTheory.GoodEtaleSection.faithfullyFlat_adicCompletion_span` installs this flatness instance and then separately proves properness of the extended maximal ideal. The Selmer call in §10.4.12.3 still uses the finite-algebra completeness supply for its own coefficients. For a matrix map $D:R^m\to R^n$, exact scalar extension gives $S\otimes_R\ker D\simeq\ker(1_S\otimes D)$ inside $S^m$. Indeed, tensor the short exact row with quotient $\operatorname{im}D$ and then use the tensored injection $\operatorname{im}D\hookrightarrow R^n$. Identification with a Selmer group after scalar extension requires the original arithmetic comparison of local conditions. [A2 call sites](../sources/SOURCES.md#chapter-10-adic-completion-ring-flatness)
+
+**Literature and status.** The Stacks Project, *Commutative Algebra*, version `ed88ff78`, compiled 14 July 2026, gives the ideal test in Lemma 39.5, printed pp. 87–88, the finite comparison in Lemma 97.1, pp. 226–227, and completion flatness in Lemma 97.2, p. 227. The extra Jacobson-radical hypothesis for faithful flatness is in Lemma 97.3, p. 227. This subsection is author-level local R3 for the indicated Mathlib bodies and A2 call sites. Same-source preliminary review of this subsection, distinct-source final review, pinned Lean kernel replay and compiled `Main` reachability are [Open]. [Printed source](https://stacks.math.columbia.edu/download/algebra.pdf) · [Declaration ledger](../sources/SOURCES.md#chapter-10-adic-completion-ring-flatness)
 
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
