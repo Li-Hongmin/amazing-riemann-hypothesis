@@ -2621,6 +2621,12 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Formalization and verification.** Levent Alpöge with Claude supplied the A2 declarations and ambiguity-bound assembly. The ledger credits the pinned Mathlib files and the inertia section by Andrew Yang and Thomas Browning. Andrew Sutherland supplied the kernel export and James Shore published the dependency data used for the name matches. [Source ledger](sources/SOURCES.md#chapter-11-finite-characters-with-fixed-ramification-support) · [Dependency release](https://github.com/james-shore/rh-proof-dependencies/releases/tag/v0.2.1)
 - **Textbook work.** Hongmin Li with Codex assistance supplied the English proof, the root-choice argument, the consumer correspondence, the two worked calculations and the hypothesis comparisons. [§11.4.3.24](chapters/11-the-window-bound-vwin.md#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support)
 
+### Chapter 11 ramification indices and residue degrees in towers
+
+- **Levent Alpöge with Claude.** The A2 archive forms the original valuative and integer-ring tower in `Integers.lean` and applies its ramification law at both edges of the restriction argument in `UnramifiedRes.lean`. [Source map](sources/SOURCES.md#chapter-11-ramification-residue-tower)
+- **Thomas Browning and the Mathlib contributors.** The pinned ramification, inertia and local length files credit Browning. The community library supplies the localized algebra and residue maps, quotient–tensor equivalence, faithfully flat descent and basis tower. [Pinned declarations](sources/SOURCES.md#chapter-11-ramification-residue-tower)
+- **Hongmin Li with Codex assistance.** The book reconstructs both proof bodies, verifies the original maps element by element, gives the two worked towers and the boundary examples, and identifies exactly where the arithmetic re-enters the already published restriction argument. [§11.4.3.25](chapters/11-ramification-residue-tower.md#ramification-residue-tower)
+
 ### Chapter 9 top-level closure of LinkG and LinkS (§9.4.34)
 
 - **Lean archive authors.** The archive supplies the gain, period, mass and rank theorems and their composition into the global chain.
