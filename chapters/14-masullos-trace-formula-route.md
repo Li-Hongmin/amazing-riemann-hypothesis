@@ -3061,6 +3061,8 @@ class and Masullo's strip-parameter independence remain [Open].
 
 #### 14.4.2.9 Kernel vectors and truncated convolution
 
+The [Weighted Schur test for integral kernels](WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md) constructs the bounded operator associated with a scalar measurable kernel under two weighted integral bounds. Read it alongside the cut construction below to compare the scalar norm estimate with the operator-valued Bochner representative. [Expository]
+
 **Motivation.** This subsection supplies the separate `kvSpec` construction identified at the end of §14.4.2.8. The convolution convention here is
 $T_\kappa u(x)=\int_{\mathbb R}\kappa(t)u(x+t)\,dt$ at the level of
 representatives. To see what input at position $y$ contributes to
@@ -3335,6 +3337,8 @@ revision and library source links are recorded in the source ledger.
 [Sources](../sources/SOURCES.md#chapter-14-kernel-vectors-and-truncated-convolution)
 
 #### 14.4.2.10 Hilbert–Schmidt norms and mixed traces of truncated integral operators
+
+The [Weighted Schur test for integral kernels](WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md) gives a separate boundedness criterion and examples that distinguish boundedness, compactness and the two trace ideals. The cut formulas here start with bounded operators and their Bochner representations. [Expository]
 
 **Motivation.** The [preceding subsection](#14429-kernel-vectors-and-truncated-convolution) gives the two integral representations used in `BandHS`. Once those representations are available, two quantities can be read directly from their kernels. The Hilbert–Schmidt square is an integral of column energies. The trace of the product with a second cut operator's adjoint is an integral of column pairings. Both assertions use the adjoint of the cut operator to turn its evaluation against a fixed output vector into a function of the input coordinate.
 

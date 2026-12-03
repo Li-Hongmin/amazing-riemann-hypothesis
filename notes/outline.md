@@ -862,6 +862,7 @@ They link to dominated convergence and §§2.3.2.7.4–6 at the $L^1$ conclusion
 | Chapter 14, §14.4.2.1 | [Chapter 14, §14.4.2.1](../chapters/14-masullos-trace-formula-route.md#14421-fourier-completeness-on-the-circle-and-pointwise-reconstruction) |
 | Chapter 14, §14.4.2.2.1 | [Bernstein polynomials and interval Weierstrass approximation](../chapters/14-masullos-trace-formula-route.md#144221-bernstein-polynomials-and-interval-weierstrass-approximation) |
 | Chapter 14, companion to §§14.4.2.1–3 and the multiplier estimate in §14.4.2.7 | [Dini's theorem and uniform convergence of monotone limits](../chapters/14-dini-monotone-limits.md) |
+| Chapter 14, companion to §§14.4.2.9–10 | [Weighted Schur test for integral kernels](../chapters/WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md). Construct the scalar operator on classes, prove the sharp norm estimate, and distinguish its conclusion from compactness and the trace ideals. |
 | Chapter 14, §14.4.2.3.1 | [Chapter 14, §14.4.2.3.1](../chapters/14-masullos-trace-formula-route.md#144231-finite-measure-simple-functions-in-lp) |
 | Chapter 14, §14.4.2.4 | [Chapter 14, §14.4.2.4](../chapters/14-masullos-trace-formula-route.md#14424-urysohn-cutoffs-with-finite-measure) |
 | Chapter 14, companion to §14.4.2.4 and the continuous functional calculus | [Norm-preserving Tietze extension and spectral restriction](../chapters/14-norm-preserving-tietze-extension.md) |

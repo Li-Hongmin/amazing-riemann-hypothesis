@@ -4148,3 +4148,10 @@ Eugène Rouché supplies the classical theorem. Jeremy Orloff’s MIT lectures g
 ## Chapter 4 finite-matrix Riesz–Thorin interpolation
 
 Marcel Riesz supplied the classical convexity theorem and G. O. Thorin the complex interpolation proof. Daniel W. Stroock's MIT notes give a modern account of the method [Paper]. Mathlib credits Yury Kudryashov for the strip proof and Xavier Généreux for its formal three-lines application [Lean, read]. Levent Alpöge with Claude supplied the A2 completed-Hecke argument. Hongmin Li with AI assistance supplies the finite matrix exposition, sharp norm calculations, counterexamples and source reading [Expository]. [Textbook](chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md) · [Source register](sources/SOURCES.md#ch04-riesz-thorin-sources)
+
+### Chapter 14 weighted Schur test
+
+- **Issai Schur and Christopher Heil.** Schur supplies the discrete historical criterion. Heil gives the weighted real-line integral formulation in Exercise 8.3.7. Richard B. Melrose supplies the cited classical ideal and singular-value background. [Classical references](sources/SOURCES.md#chapter-14-weighted-schur-test)
+- **Mathlib contributors.** The pinned files supply nonnegative product integration, Hölder's inequality, the section-integral and quotient interfaces, and continuous linear extension. File-header authors and source fingerprints accompany each declaration. [Fixed source ledger](sources/SOURCES.md#chapter-14-weighted-schur-test)
+- **Levent Alpöge with Claude.** The A2 authors supply the separate reflected kernel-vector, cut Bochner, Hilbert–Schmidt and trace-ideal developments. [A2 source ledger](sources/SOURCES.md#chapter-14-kernel-vectors-and-truncated-convolution)
+- **Hongmin Li with OpenAI Codex.** Prepared the general weighted integral-kernel textbook proof, representative and truncation details, sharp hand calculations and ideal-boundary examples. [Textbook](chapters/WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md)
