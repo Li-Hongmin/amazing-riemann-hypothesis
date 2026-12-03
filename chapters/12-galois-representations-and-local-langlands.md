@@ -59,7 +59,7 @@ organized.
 
 ---
 
-For the commutative-algebra supply within §12.4.4, see [exactness of module localization](#why-localization-preserves-short-exact-sequences).
+For the commutative-algebra supply within §12.4.4, see [exactness of module localization](#why-localization-preserves-short-exact-sequences) and [localization as tensor base change](#localization-of-modules-is-tensor-base-change).
 
 ## 12.1 Motivation
 
@@ -4769,6 +4769,163 @@ For models $j_M:M\to X_M$ and $j_N:N\to X_N$, the induced map sends $D_s^{-1}j_M
 **Ring-localization comparisons.** Lying over uses ring fraction comparison and a commuting ring square. The coprime factorization uses the extension through the inverted Jacobian. The discrete-spectrum proof uses local-to-local ring lifts and the naturality of localization at a prime. These are comparison branches for the module calculation. The direct module-exactness calls above occur in the length and away-fraction arguments. [Lying over](#how-an-integral-map-lifts-a-prescribed-prime) · [Coprime factorization](#the-universal-coprime-factorization-ring-and-its-residue-points) · [Chapter 18 discrete spectrum](18-auditing-the-published-layer-case-studies.md#18339-when-every-tuple-of-local-elements-comes-from-the-ring)
 
 **Classical source and review status.** The Stacks Project, *Commutative Algebra*, version `ed88ff78` (14 July 2026), printed pp. 16–18, gives the module fractions and their universal property in Definition 9.6 and Lemma 9.7, then the exactness proof in Proposition 9.12 (p. 18). The English proof and hand calculations accompany the author-level local R3 [Lean, read] source reading. Independent review of this subsection, Lean kernel replay and compiled `Main` reachability are [Open]. [Stacks §9](https://stacks.math.columbia.edu/tag/00CM) · [Proposition 9.12](https://stacks.math.columbia.edu/tag/00CS) · [Pinned declaration map](../sources/SOURCES.md#chapter-12-exactness-of-module-localization)
+
+#### Localization of modules is tensor base change
+
+**Motivation.** The preceding exactness theorem follows a numerator through a sequence of localized modules. In a calculation with base change, the same localized element appears as a scalar times a tensor generator. The comparison must identify the structural maps and the arrows of the sequence. This lets one use a calculation in either presentation. [Exactness of module localization](#why-localization-preserves-short-exact-sequences)
+
+##### Two calculations
+
+**Inverting $2$ in $\mathbb Z/12\mathbb Z$.** Let $R=\mathbb Z/12\mathbb Z$, $S=\{2^j:j\geq0\}$ and $M=R$. Put $A=S^{-1}R$. Reduction modulo $3$ identifies $A$ with $\mathbb Z/3\mathbb Z$ via $a/2^j\mapsto a(-1)^j\bmod3$. Every residue is attained at denominator $1$. A fraction with numerator divisible by $3$ is zero by the multiplier $4\in S$, and reduction of the witnessed equality modulo $3$ preserves fractions. The formula preserves ring operations by the fraction laws. The nonzero $3$-torsion element $4\in M$ survives as $4/1=1$ in $A$. In fact both nonzero elements of $4R=\{0,4,8\}$ survive. Every element of $3R=\{0,3,6,9\}$ is killed by $4$, and $3$ and $9$ have additive order exactly $4$. Under $A\otimes_R R\to A$, $a\otimes m\mapsto a(m/1)$ with inverse $a\mapsto a\otimes1$, the comparison sends $4/1$ to $1\otimes4=1\otimes1$, and $3/1$ to $1\otimes3=0$. The inverse on $(5/2)\otimes4$ is $20/2=8/2$, with residue $1$. This follows also by multiplying the residues of $5/2$ and $4$.
+
+For a map between different modules take $N=R/(6)=\mathbb Z/6\mathbb Z$ and $f(m)=2m\bmod 6$. This is $R$-linear. In $N_S$ the formula $n/2^j\mapsto n(-1)^j\bmod3$ is again a module isomorphism with inverse $i\mapsto i/1$ for any lift of $i\bmod3$. A numerator divisible by $3$ is killed by $2$, and reduction modulo $3$ sends every denominator to a unit. Also $A\otimes_R N\cong A$ by $a\otimes n\mapsto a(n\bmod3)$ and $a\mapsto a\otimes\bar1$. These are inverses by $a\otimes\bar n=(a(n/1))\otimes\bar1$, with $n/1$ taken in $A$. Thus both horizontal arrows of the naturality square below act by $2$ on the displayed residue coordinates, and both vertical arrows preserve the coordinates. Explicitly, $5/2$ goes by $f_S$ to $\bar4/2$ in $N_S$ and then to $(1/2)\otimes\bar4$. The other path first sends $5/2$ to $(1/2)\otimes5$ and then to $(1/2)\otimes\bar4$. Both results have residue $2$. For $4/1$ both paths give residue $2$, and for $3/1$ both give zero. In this example the source of each vertical arrow has three elements and the inverse is the residue lift at denominator $1$ in the displayed coordinates.
+
+**Inverting $x$ on $xy=0$.** Let $k$ be a field, $R=k[x,y]/(xy)$, $S=\{x^i:i\geq0\}$, $M=R/(y)=k[x]$, and $N=R/(x)=k[y]$. Write $p(x,y)$ for a representative of an element of $R$. Then
+$$
+A\simeq k[x,x^{-1}],\qquad p(x,y)/x^i\longmapsto x^{-i}p(x,0).
+$$
+Indeed, evaluation at $y=0$ is onto $k[x]$, with kernel $(y)$ annihilated by $x$. Since $x$ is invertible in the Laurent polynomial ring, the fraction formula respects witnessed equality. A zero value implies $p(x,0)=0$ and gives annihilator $x$ in $R$. The map respects ring operations by the fraction laws, and the inverse sends $x^{-i}g(x)$ to $g(x)/x^i$. The same Laurent formula with numerator $m(x)$ identifies $M_S$ with $A$. Its injectivity follows from the fact that multiplying by powers of $x$ on $k[x]$ is injective. In $A\otimes_R M$ the identification with $A$ is $a\otimes m(x)\mapsto a m(x)$, with inverse $a\mapsto a\otimes\bar1$ by balancing. The comparison and its inverse are
+$$
+\frac{m(x)}{x^i}\longmapsto (1/x^i)\otimes m(x),\qquad
+\frac{p(x,y)}{x^j}\otimes m(x)\longmapsto
+\frac{p(x,0)m(x)}{x^j}.
+$$
+For example, $(x+y)/x^2\otimes(1+x)$ goes to $(x+x^2)/x^2$ and back to $(1/x^2)\otimes(x+x^2)$, equal to the original tensor by balancing and $y/1=0$ in $A$.
+
+For $N$, every $n(y)/x^i$ is zero with witness $x$. On the tensor side $a\otimes n(y)=(a/x)\otimes xn(y)=0$. Thus the forward formula $(1/x^i)\otimes n(y)$ gives zero, and the reverse formula sends $(p(x,y)/x^j)\otimes n(y)$ to $p(0,y)n(y)/x^j=0$ in $N_S$.
+
+The original tensor $M\otimes_R N$ is $k$: the generator $\bar1\otimes\bar1$ is killed by $y$ on the first factor and by $x$ on the second. Balance moves every polynomial scalar to the other factor and shows that $m(x)\otimes n(y)=m(0)n(0)(\bar1\otimes\bar1)$. The balanced map $m\otimes n\mapsto m(0)n(0)$ sends the generator to $1$, giving the inverse to the scalar multiple of the generator. That generator remains nonzero in the original tensor and is killed in its localization by $x$. On the other side $M_S\otimes_A N_S=A\otimes_A0=0$. The forward comparison sends $(\bar1\otimes\bar1)/1$ to $(\bar1/1)\otimes_A(\bar1/1)=0$ because the second factor localizes to zero. The reverse sends $(m/x^i)\otimes_A(n/x^j)$ to $(m\otimes_R n)/x^{i+j}$, where $x$ kills the numerator.
+
+##### Definitions and the comparison
+
+Let $R$ be any commutative ring with identity, $S$ any multiplicative submonoid, and $M$ any $R$-module. Put $A=S^{-1}R$, $M_S=S^{-1}M$, and write $\bar r=r/1$ for the ring map to $A$. We use the fraction laws already established. In particular, $m/s=n/t$ exactly when some $u\in S$ satisfies $utm=usn$. The $A$-action on $A\otimes_R M$ is on its first factor. The defining tensor relations are additivity in each variable and $R$-balance, $(\bar c a)\otimes m=a\otimes(cm)$ for $c\in R$. A map additive in each variable and compatible with the target $R$-action in each variable is $R$-bilinear. The tensor universal property gives it a unique $R$-linear lift. The tensor is additively generated by pure tensors. [Ring fractions](#how-localization-fractions-determine-the-extension-map) · [Module fraction laws](#why-localization-preserves-short-exact-sequences) · [Tensor lift and uniqueness](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/TensorProduct/Basic.lean#L42-L143)
+
+**Theorem [Lean, read].** The $A$-linear maps
+$$
+\Phi_M:M_S\longrightarrow A\otimes_R M,\qquad \frac m s\longmapsto (1/s)\otimes m,
+\qquad
+\Psi_M:A\otimes_R M\longrightarrow M_S,\qquad (r/s)\otimes m\longmapsto \frac{rm}{s}
+$$
+are inverse. The comparison carries $m/1$ to $1\otimes m$ and is natural in every $R$-linear map.
+
+**Proof of the reverse map.** Define $b(a,m)=a(m/1)$ in $M_S$. For $a=r/s$ its value is $rm/s$. If $r/s=r'/s'$ in $A$, choose $u\in S$ with $u(s'r-sr')=0$ in $R$. Applying this scalar equality to $m$ witnesses $rm/s=r'm/s'$. The two additivity laws and the balance law are
+$$
+\begin{aligned}
+ b(r/s+r'/s',m)&=\frac{(s'r+sr')m}{ss'}=\frac{rm}{s}+\frac{r'm}{s'},\\
+ b(r/s,m+m')&=\frac{rm+rm'}s=\frac{rm}s+\frac{rm'}s,\\
+ b(\bar c\,r/s,m)&=\frac{crm}s=\frac{r(cm)}s=b(r/s,cm).
+\end{aligned}
+$$
+The scalar multiplication on the target gives $b(da,m)=d\,b(a,m)$ for $d\in A$. These identities give the map $\Psi_M$ by the tensor universal property, and the last scalar identity extends by additivity from pure tensors to prove $A$-linearity.
+
+**Proof of the forward map.** Given $m/s=n/t$, choose $u\in S$ with $utm=usn$. In the following chain the two common-denominator rewritings take place in $A$, and the steps moving $ut$ and $us$ use $R$-balance:
+$$
+(1/s)\otimes m=(ut/(ust))\otimes m
+=(1/(ust))\otimes utm=(1/(ust))\otimes usn
+=(us/(ust))\otimes n=(1/t)\otimes n .
+$$
+Thus $\Phi_M$ is well defined. Addition and scalar multiplication are checked in the tensor:
+$$
+\begin{aligned}
+\Phi_M(m/s+n/t)
+ &= (1/(st))\otimes(tm+sn)\\
+ &= (t/(st))\otimes m+(s/(st))\otimes n\\
+ &= (1/s)\otimes m+(1/t)\otimes n,\\
+\Phi_M((a/v)(m/s))
+ &= (1/(vs))\otimes(am)=(a/(vs))\otimes m
+ = (a/v)\big((1/s)\otimes m\big).
+\end{aligned}
+$$
+It sends zero to zero. The composition $\Psi_M\Phi_M$ sends $m/s$ to $m/s$. On pure tensors the other composition sends $(r/s)\otimes m$ to $(1/s)\otimes(rm)=(r/s)\otimes m$, hence is the identity on the entire tensor.
+
+**Naturality.** For any $R$-linear $f:M\to N$, write $T(f)=\operatorname{id}_A\otimes_R f$. The square is
+$$
+\begin{array}{ccc}
+M_S & \xrightarrow{f_S} & N_S\\
+\downarrow\scriptstyle{\Phi_M} && \downarrow\scriptstyle{\Phi_N}\\
+A\otimes_R M & \xrightarrow{T(f)} & A\otimes_R N.
+\end{array}
+$$
+It commutes on every fraction.
+$$
+\Phi_N(f_S(m/s))=(1/s)\otimes f(m)=T(f)(\Phi_M(m/s)).
+$$
+The reverse square also follows on generators, since $\Psi_N((r/s)\otimes f(m))=rf(m)/s=f_S(rm/s)$. At denominator $1$ the two comparisons identify the structural maps themselves. [Pinned comparison and values](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/BaseChange.lean#L41-L86)
+
+##### Arbitrary models and their universal property
+
+**Theorem [Lean, read].** Allow $A$ to be any ring-localization model for $(R,S)$, using its canonical identification with the fraction ring for the notation $r/s$. For an $A$-module $X$ with its compatible $R$-action and an $R$-linear $j:M\to X$, the following are equivalent:
+
+1. The map $j$ satisfies the three <code>IsLocalizedModule</code> axioms of the preceding section.
+2. The map $A\otimes_R M\to X$, $a\otimes m\mapsto a\,j(m)$, is an $A$-linear isomorphism. This is <code>IsBaseChange A j</code>.
+3. For every $A$-module $Q$ and every $R$-linear $g:M\to Q$ there is exactly one $A$-linear $\ell:X\to Q$ satisfying $\ell j=g$.
+
+**Proof.** The balanced tensor lift in (2) exists because $(a\bar c)j(m)=a\,j(cm)$, because it is additive in each variable, and because $A$ acts on the first factor. Every $A$-linear isomorphism carrying $1\otimes m$ to $j(m)$ agrees with it on $a\otimes m=a(1\otimes m)$. Under (1), use the previously proved model comparison $E_M:M_S\to X$, with $E_M(m/s)=(1/s)j(m)$. It is $A$-linear for the compatible action since $1/s$ acts as the unique inverse of multiplication by $s$. Then $E_M\Psi_M$ realizes (2), with inverse $x\mapsto (1/s)\otimes m$ for any presentation $sx=j(m)$. The inverse formula is independent of the presentation because it is $\Phi_M E_M^{-1}$. Under (2), composing the given tensor isomorphism with $\Phi_M$ gives an isomorphism $M_S\to X$ carrying $m/1$ to $j(m)$. The three localization conditions transport along it: conjugate the denominator endomorphisms, lift the presentation from $M_S$, and pull equality of two images back to the witnessed equality at denominator $1$.
+
+On $A\otimes_R M$, an extension of $g$ is uniquely given by $a\otimes m\mapsto a\,g(m)$. Additivity, balance and $A$-linearity follow as for the tensor lift of $j$. This gives (3) from (2). Under (3), choose $Q=A\otimes_R M$ with $g(m)=1\otimes m$, to obtain $V:X\to A\otimes_R M$. Write $U$ for the tensor lift of $j$. The composition $VU$ fixes $1\otimes m$ and hence every pure tensor. The composition $UV$ has $(UV)j=j$, so is $\operatorname{id}_X$ by uniqueness in (3) for $Q=X$. Thus (2) follows.
+
+In the localization proof of (3), the lift on $X$ sends $(1/s)j(m)$ to $(1/s)g(m)$. The target has unit denominator actions. The fraction lift on $M_S$ is well defined since applying $g$ to the witnessed equality and multiplying by $1/(ust)$ gives equality of the proposed values in $Q$. The common-denominator sum proves additivity and the scalar formula proves $A$-linearity. Composing with $E_M^{-1}$ gives existence on $X$. For uniqueness multiply the value at $(1/s)j(m)$ by $s$ to force it from the value at $j(m)$. This is the mechanism of <code>IsLocalizedModule.isBaseChange</code> in the pinned proof: obtain the unique $R$-linear lift, then promote it to $A$-linearity. Indeed any $R$-linear $F$ between compatible $A$-modules satisfies $s F((r/s)x)=F(rx)=rF(x)$, so division by $s$ in the target proves $A$-linearity. The Lean reverse implication compares the two tensor presentations and transports the localization conditions. <code>IsBaseChange.equiv</code> points from the tensor to the model, and <code>LocalizedModule.equivTensorProduct</code> takes its inverse. [Pinned base-change proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/BaseChange.lean#L26-L86) · [Base-change equivalence and lift](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/IsTensorProduct.lean#L318-L428)
+
+If $X$ starts as only an $R$-module satisfying (1), use the unique compatible $A$-action from the model comparison. For another model $j_N:N\to X_N$ and an $R$-linear $f:M\to N$, the induced arrow sends $(1/s)j(m)$ to $(1/s)j_N(f(m))$. The comparison with the tensor model commutes on these elements since both paths have value $(1/s)\otimes f(m)$. In particular $m\mapsto1\otimes m$ itself satisfies <code>IsLocalizedModule</code>. For an $R$-algebra $T$, the algebra structure map $T\to A\otimes_R T$ has the same value $t\mapsto1\otimes t$, so it has the same localization property as a map of modules. [Tensor localization instances](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/BaseChange.lean#L88-L99)
+
+##### Localizing a tensor product
+
+**Theorem.** For any two $R$-modules there is a natural $A$-linear isomorphism
+$$
+\Gamma:(M\otimes_R N)_S\ \xrightarrow{\ \sim\ }\ M_S\otimes_A N_S,
+\quad \Gamma((m\otimes_R n)/s)=(m/s)\otimes_A(n/1),
+\quad \Gamma^{-1}((m/s)\otimes_A(n/t))=(m\otimes_R n)/(st).
+$$
+
+**Proof.** The map on the original factors $(m,n)\mapsto(m/1)\otimes_A(n/1)$ is additive in each and $R$-balanced because $\bar c$ moves across $\otimes_A$. It induces $h:M\otimes_R N\to M_S\otimes_A N_S$. Extend by $\Gamma(z/s)=(1/s)h(z)$ using the preceding fraction lift. Directly, a witness $utz=usz'$ implies $ut h(z)=us h(z')$, which gives the same lifted value by multiplying by $1/(ust)$. Its pure-fraction value is the displayed formula.
+
+For the reverse let $B(m/s,n/t)=(m\otimes_R n)/(st)$. If $u s'm=u s m'$ then
+$$
+u(s't)(m\otimes_R n)=(us'm)\otimes_R(tn)
+=(usm')\otimes_R(tn)=u(st)(m'\otimes_R n).
+$$
+The same witness thus works in the localized tensor. If $v t'n=v t n'$ then $v(st')(m\otimes_R n)=(sm)\otimes_R(vt'n)=(sm)\otimes_R(vtn')=v(st)(m\otimes_R n')$. The two tests in succession handle simultaneous changes. For sums in the first variable, evaluating at $(s'm+sm')/(ss')$ and $n/t$ gives
+$$
+\frac{s'(m\otimes_R n)+s(m'\otimes_R n)}{ss't}
+=\frac{m\otimes_R n}{st}+\frac{m'\otimes_R n}{s't},
+$$
+by putting the sum on the right over $ss't$. In the second variable one similarly obtains
+$$
+\frac{t'(m\otimes_R n)+t(m\otimes_R n')}{stt'}
+=\frac{m\otimes_R n}{st}+\frac{m\otimes_R n'}{st'}.
+$$
+Zero in either variable gives zero. For $a/v\in A$ both scalar evaluations are
+$$
+B((a/v)(m/s),n/t)=\frac{(am)\otimes_R n}{vst}
+=\frac{m\otimes_R(an)}{vst}
+=B(m/s,(a/v)(n/t)).
+$$
+This common value is $(a/v) B(m/s,n/t)$. The middle equality uses balance over $R$ in the numerator. Together the identities give an $A$-bilinear map and an $A$-linear map out of $M_S\otimes_A N_S$.
+
+The reverse after $\Gamma$ fixes $(m\otimes_R n)/s$. Every $z\in M\otimes_R N$ is a finite sum of pure tensors, with signs absorbed in a factor, so this composition fixes every fraction. In the opposite order the value on a pure tensor is
+$$
+(m/(st))\otimes_A(n/1)=((1/t)(m/s))\otimes_A(n/1)
+=(m/s)\otimes_A(n/t).
+$$
+Here balance over $A$ moves the inverse of $t$. Pure tensors generate the target. For $f:M\to M'$ and $g:N\to N'$ both paths of the naturality square send $(m\otimes_R n)/s$ to $(f(m)/s)\otimes_A(g(n)/1)$, which suffices by the same finite-sum argument.
+
+**The pinned tensor localization instance.** For $A$-modules $X,Y$ with compatible $R$-actions, in $X\otimes_R Y$ the two actions of $a/v\in A$ agree. Give this tensor its $A$-action on the first factor. Multiplying the proposed equality
+$$
+((a/v)x)\otimes_R y=x\otimes_R((a/v)y)
+$$
+by $v/1$ gives $(ax)\otimes_R y=x\otimes_R(ay)$, where on the right one first moves the $R$-scalar $v$ to the second factor. The multiplier is a unit on the tensor, so the original equality holds. The tensor map over $R$ is therefore also $A$-balanced, and the two tensor products compare by maps in both directions fixing the pure tensor of each pair. In Lean, <code>tensorProduct_compatibleSMul</code> supplies this cancellation. The instance on <code>TensorProduct.map f g</code> has both domain and codomain tensor products over $R$. Its proof compares the source's tensor base change with the tensor of the two base changes over $A$, transports the two factors along their model equivalences, then uses compatible scalar actions to compare with the codomain tensor over $R$. On structural generators the map has the value $f(m)\otimes_R g(n)$. The theorem above gives the fraction formula when the factors are the canonical models. [Tensor localization production](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Localization/BaseChange.lean#L94-L139)
+
+##### Exactness, boundary cases, and source use
+
+**Using the preceding theorem on exactness.** Given a short exact sequence $0\to L\xrightarrow{f}M\xrightarrow{g}N\to0$, apply the preceding localization theorem and use the naturality squares above to identify its maps with $T(f)$ and $T(g)$. The vertical isomorphisms carry image and kernel to image and kernel and preserve the two endpoints. Thus the tensor model gives the same short exact sequence over $A$. In particular the localized original kernel of a surjection corresponds to the kernel of its tensor base change by the same maps. [Previously proved exactness](#why-localization-preserves-short-exact-sequences)
+
+**The case $0\in S$.** The ring $A$ has $0=1$, and every $M_S$ is zero by the fraction criterion with witness $0$. Every unital $A$-module is zero since $x=1x=0x=0$. In any model the zero endomorphism is invertible by the first axiom, which also forces the zero module. Both comparison maps and the maps in the tensor comparison are the unique maps between zero modules. Their formulas and naturality hold, including on fractions with denominator $0$.
+
+**Scope of the hypotheses.** For injectivity of the structural map $M\to A\otimes_R M$, the fraction criterion gives the precise condition that multiplication by each $s\in S$ be injective on $M$. The order-four class $3$ in the first example violates it even though $0\notin S$. The equivalence of the two model conditions also uses $A$ being the localization for the specified $S$. For $R=\mathbb Z$, $S=\{1\}$ and $B=\mathbb Z[t]$, the map $\mathbb Z\to B$ is a base-change model for $M=\mathbb Z$ along $\mathbb Z\to B$, since $B\otimes_{\mathbb Z}\mathbb Z\simeq B$. It fails the presentation axiom for $t$ with the only denominator $1$. For this algebra $B\otimes_{\mathbb Z} B\cong\mathbb Z[t_1,t_2]$, by sending pure tensors of monomials to $t_1^i t_2^j$ and reversing that rule on monomials. The canonical map to $B\otimes_B B\cong B$ identifies $t_1$ and $t_2$ and has $t_1-t_2\neq0$ in its kernel. The equality of the two tensor presentations over different base rings therefore needs its own justification.
+
+**Actual consumers [Lean, read].** In A2, <code>vb_of_free_on_basicOpens</code> uses the tensor model as the argument of a finite-presentation descent lemma and applies the inverse <code>LocalizedModule.equivTensorProduct</code> to transport projectivity from that model to the localized module. <code>isLocalizedModule_mulTensor</code> uses both directions of <code>isLocalizedModule_iff_isBaseChange</code> and verifies on a pure tensor that the local map is the product of the two restriction values. <code>LocalizationProjectiveKernelFinite</code> applies the previously established exactness interface to the original kernel inclusion and presentation surjection, with an isomorphism to the kernel of the localized presentation. <code>PLengthCutGlobal.length_localized_add</code> applies the arbitrary-model exactness and endpoint interfaces, extends the scalars on the same arrows and uses length additivity. The last two production bodies use localization maps and exactness directly. Applying the naturality squares gives their tensor interpretation with the original arrows. [Declaration map and consumer lines](../sources/SOURCES.md#chapter-12-localization-of-modules-as-tensor-base-change)
+
+**Classical sources and reading level.** The Stacks Project, *Commutative Algebra*, version <code>ed88ff78</code> (14 July 2026), gives the tensor universal property in §12 and the two comparisons in Lemmas 12.15–12.16, printed pp. 25–26. The hypothesis tests and calculations are [Expository]. The fixed production bodies and cited calls have author-level local R3 [Lean, read]. Independent review of this subsection, Lean kernel replay and compiled <code>Main</code> reachability are [Open]. [Tensor construction and lift](https://stacks.math.columbia.edu/tag/00CV) · [First comparison](https://stacks.math.columbia.edu/tag/00DK) · [Tensor of two localizations](https://stacks.math.columbia.edu/tag/00DL)
 
 #### The universal coprime factorization ring and its residue points
 

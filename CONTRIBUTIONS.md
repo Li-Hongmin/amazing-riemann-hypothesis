@@ -3045,6 +3045,11 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Andrew Yang and Jujian Zhang** supply the fixed Mathlib module fraction and exactness bodies. **Junyan Xu and Anne Baanen** are credited on the scalar-transport file. The Stacks Project supplies the classical proof in print. **Levent Alpöge with Claude** supply the A2 calls traced here. [Declarations and print references](sources/SOURCES.md#chapter-12-exactness-of-module-localization)
 - **Hongmin Li with OpenAI Codex** supply the English proof, the model comparison, the two hand calculations, the counterexample to reflection of exactness and the original consumer trace. The reading level is author-level local R3. [Subsection](chapters/12-galois-representations-and-local-langlands.md#why-localization-preserves-short-exact-sequences)
 
+### Chapter 12 §12.4.4, localization of modules as tensor base change
+
+- **Andrew Yang and Jujian Zhang** supply the pinned Mathlib localization base-change proofs. The source map credits the tensor lift, scalar compatibility and mixed tensor equivalences by file. **Levent Alpöge with Claude** supply the A2 applications, and **the Stacks Project** supplies the classical comparison in print. [Declarations and print references](sources/SOURCES.md#chapter-12-localization-of-modules-as-tensor-base-change)
+- **Hongmin Li with OpenAI Codex** supply the explicit inverse constructions and naturality proofs, the two hand calculations, hypothesis tests and original consumer trace. The pinned reading is author-level local R3. [Subsection](chapters/12-galois-representations-and-local-langlands.md#localization-of-modules-is-tensor-base-change)
+
 ### Chapter 12 §12.4.4, universal coprime factorization and residue points
 
 - **Levent Alpöge with Claude.** A2 uses the residue-preserving étale isolation and specializes its projector to the Henselian base. [Source register](sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)
