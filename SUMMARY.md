@@ -159,6 +159,7 @@
 <!-- Chapter 17 includes §17.4.18.4 (#174184-how-one-element-controls-finitely-many-prime-places) on coprime ideal powers and finite Chinese remainders. -->
 <!-- Chapter 17 includes §17.4.18.5 (#174185-why-finitely-many-prime-powers-recover-an-ideal) on finite prime-ideal support and multiplicities. -->
 <!-- Chapter 17 includes §17.4.18.6 (#noetherian-acc) on finite generation, ACC and maximal selection. -->
+<!-- Chapter 17 includes §17.4.28 (#p13-exceptional-pair-uniform-region) on the exceptional pair and the uniform zero-free region. -->
 
 # Part IV. Comparison and assessment
 

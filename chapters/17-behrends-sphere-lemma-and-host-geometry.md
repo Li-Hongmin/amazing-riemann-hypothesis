@@ -864,7 +864,7 @@ for $g_i$ come from their `NormOne` data. [Lean, read]
 **Analytic boundary.** `primesRel_holds` chooses $c_1$ as the minimum
 of $1/8$ and the positive cutoffs in the zero-free-region and Chebyshev
 estimates. The former gives uniqueness, simplicity, $\beta\ge7/8$,
-and the gap for the exceptional pair. It bounds other zeros
+and the gap for the exceptional pair. See [§17.4.28](#p13-exceptional-pair-uniform-region) for its proof. It bounds other zeros
 $\rho$ with $\Re\rho<1$ by
 $\Re\rho\le1-c/\log(M(|\Im\rho|+2))$ for some positive $c$.
 The Chebyshev estimate bounds the relative error of the von Mangoldt sum
@@ -1280,7 +1280,7 @@ using $\log s\le s$ and $\delta s\ge64B\ge192>128$. The main-term integral is no
 - `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/PrimeCountRelativeErrorOfPsiRelativeError.lean:10–114` gives the weights, calculus and Abel identity. In that file lines 116–156 give the interval estimate and filtered power bound, lines 158–301 give the main-term and endpoint estimates, and lines 309–388 give the uniform constants and sign cases.
 - `src/Formalism/GL3MeanSquares/SmoothedRemainderRealIntegralFormula.lean:105–107` defines the main term. Mathlib's `integrableOn_mul_sum_Icc` and `sum_mul_eq_sub_sub_integral_mul` use constant sums on unit subintervals and telescoping. Its elementary `Chebyshev.psi_sub_theta_le` groups by prime-power exponent and uses the primorial bound. [Mathlib/NumberTheory/AbelSummation.lean:58–172](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/AbelSummation.lean#L58-L172) · [Mathlib/NumberTheory/Chebyshev.lean:381–442](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Chebyshev.lean#L381-L442) · [Mathlib/NumberTheory/Primorial.lean:122–145](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Primorial.lean#L122-L145) · [Mathlib/NumberTheory/Chebyshev.lean:494–496](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Chebyshev.lean#L494-L496)
 - `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/PrimeCountRelativeErrorOfPsiRelativeErrorStatement.lean:8–9` exports the proposition. `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/PrimesInProgressionsRelativeError.lean:11–51` passes it the progression data. `src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/ZerosDisc.lean:24–43` gives the three fields and their hypotheses.
-- The weighted input `PsiRel.psiAP_relative` in `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ChebyshevPsiProgressionRelativeError.lean:294` and the exceptional-zero input `GlobalTheory.ExceptionalPair.main` in `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExceptionalDirichletZeroUniqueZeroFreeRegion.lean:47` remain [Lean], with their deeper proofs [Open] for this reading.
+- The weighted input `PsiRel.psiAP_relative` in `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ChebyshevPsiProgressionRelativeError.lean:294` and the exceptional-zero input `GlobalTheory.ExceptionalPair.main` in `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExceptionalDirichletZeroUniqueZeroFreeRegion.lean:47` are inputs to this reading. [§17.4.28](#p13-exceptional-pair-uniform-region) reads the exceptional-pair assembly and names its deeper suppliers.
 
 Chebyshev's *Mémoire sur les nombres premiers* defines the logarithm-weighted prime sum and accounts for higher prime powers by comparing coefficients of $\log p$ in a factorial identity. This is a historical antecedent of the elementary prime-power accounting above. [Chebyshev (1852), pp. 369–370](https://www.numdam.org/item/JMPA_1852_1_17__366_0.pdf#page=5)
 
@@ -3097,6 +3097,105 @@ The production body splits at zero and uses the inherited zero-norm criterion. F
 **Remarks.** The positive-index argument works for a finitely generated abelian group $L$. Every subgroup of index $n>0$ contains $nL$, and reducing the coefficients of a finite set of generators modulo $n$ shows that $L/nL$ is finite. For the ideals the quotient retains multiplication. If finiteness of the ambient quotient is dropped, the conclusion can fail even at positive norm. In the characteristic-zero ring $A=\mathbb Z[X_1,X_2,\ldots]$, evaluate to $\mathbb F_2$ by sending $X_j$ to $1$ and every other variable to $0$. The surjection has a norm-$2$ kernel for every $j\ge1$. The kernels for $j\ne k$ differ on $X_j$. Here $A/2A$ is infinite. The ring $A$ is free over $\mathbb Z$ and has characteristic zero, but it is neither finite over $\mathbb Z$ nor Noetherian, so it is not a Dedekind domain and lies outside the formal hypotheses above. It tests only the finite-quotient premise of the elementary argument.
 
 Milne proves bounded ideal-norm finiteness in the proof of Theorem 4.4 using prime-ideal factorization and residue degrees. The power-set bound here is a finite upper bound. The quantitative estimates of §§17.4.15 and 17.4.17 use their own counting arguments. Local R3 here covers the listed quotient and finite-image proofs and the cited consumer blocks. The inherited readings of the principal determinant, multiplication, and class-number finiteness are recorded in §§17.4.18 and 17.4.22–23. The HNF calculations are textbook examples. Independent review and local Lean kernel replay for this subsection are [Open]. [Milne, *Algebraic Number Theory*, proof of Theorem 4.4, p. 71](https://www.jmilne.org/math/CourseNotes/ANT.pdf) · [Source ledger](../sources/SOURCES.md#p13-finite-absolute-norm-fibres)
+
+### 17.4.28 Exceptional real zeros and a uniform zero-free region {#p13-exceptional-pair-uniform-region}
+
+**Motivation.** The rational progression count used in the host construction has a main term with one optional real-zero correction. To use the same correction for all reduced classes modulo $M$, we need uniqueness of the pair consisting of a character modulo $M$ and a real zero. To bound the other zeros in the weighted count, we need a uniform region at every height. There is also a separate numerical requirement on how close the exceptional zero itself can come to $1$. The archive supplies the three conclusions with one choice of constants.
+
+**Examples [Expository].** The following are abstract input models. Each list specifies its whole zero data at the displayed modulus. A character label records whether it is principal and whether its square is one. The original and inducing functions are specified explicitly, so their zero transport can be checked directly. The models use elementary functions to supply their zeros.
+
+1. **An exceptional pair and overlapping conclusions.** Put $M=4$, $\ell=\log 4$, $c_u=c_p=1/4$, $c_z=1/64$, $c_s=1/16$ and $c_1=1/16$. There are a principal label with constant function $1$ and one nonprincipal square-one label. Give the latter the inducing function $s-\beta$ and the original function $(1-2^{-s})(s-\beta)$, with $\beta=1-1/(32\ell)$. The additional factor has modulus of its exponential term strictly less than $1$ in the right half-plane, so $\beta$ transports in both directions and its derivative in the original function is $1-2^{-\beta}>0$. The additional zeros all have real part zero. They satisfy the low-height gap since $c_s/(16\log 12)<1$, and at nonzero height they satisfy the strict nonprincipal region since $c_z/\log(4(|t|+2))<1$. The real uniqueness input holds in its specified window, which contains $\beta$ because $\log 8=3\ell/2$. The gap input at $\beta$ holds since $1/(256\log 12)<1/(32\ell)$. Thus the inputs below give $c_0=1/8$ and $c=1/64$. The pair is exceptional because $1/(32\ell)<c_1/\ell$. It also satisfies the region inequality since $1/(32\ell)>c/\log 8=1/(96\ell)$. The two conclusions for an arbitrary zero can overlap.
+
+2. **The smallest modulus and the strict exceptional cutoff.** Put $M=3$, $\ell=\log 3$, $c_u=c_p=1/4$, $c_z=1/8$, $c_s=1/16$ and $c_1=c_0=1/8$. Use a principal label with function $1$ and a nonprincipal square-one label whose original and inducing functions are both $s-b$, where $b=1-1/(8\ell)$. The one simple real zero lies in the input uniqueness window since $\log 6<2\ell$. The principal and nonreal-or-nonsquare-one input tests have empty zero sets here. The gap input asks for $1/(144\log 9)=1/(288\ell)$, at most $1-b$, and the transport is identity. The output constant is $c=1/32$. The equality $b=1-c_1/\ell$ places $b$ on the ordinary side, where $c/\log 6\le c_1/\ell$. At this modulus the conversion of the gap input to the output denominator is exact: $c_s/(9\log 9)=(c_s/2)/(9\ell)$. To test the conversion on its own, replace $b$ by $1-1/(288\ell)$ in the same linear functions. This is a simple exceptional zero in the model and saturates the supplied gap. Using $c_s$ in place of $c_s/2$ with denominator $9\ell$ would claim twice its actual distance.
+
+**Definitions.** Write $L_{\chi}(s)$ for the archive's Dirichlet $L$-function of a character modulo $M$, $\chi_0=1$ for the principal character, and $\chi^{\ast}$ for the primitive character inducing $\chi$, of conductor dividing $M$. We identify a real number with its image in $mathbb C$ when evaluating an $L$-function. Set
+$$
+\ell=\log M,\qquad \mathcal L_M(t)=\log\bigl(M(|t|+2)\bigr).
+$$
+In `ZerosDisc.lean`, `ord` is the natural-valued analytic order, and `zerosDisc` is the closed disk of zeros with the principal point $(\chi_0,1)$ excluded. The separate set `zerosBox` uses the inequalities $\sigma\le\Re\rho<1$ and $|\Im\rho|\le T$. The exceptional predicate `IsExc` is
+$$
+\operatorname{IsExc}(c_1,\chi,\beta)
+\quad\Longleftrightarrow\quad
+\chi^2=1,\quad 1-\frac{c_1}{\ell}<\beta<1,\quad L_{\chi^{\ast}}(\beta)=0.
+$$
+Thus the strip uses the given modulus, while its zero test uses the inducing function. The equality $\chi^2=1$ includes the principal character. Nonprincipality is a conclusion to prove.
+
+**Analytic inputs [Lean].** The constants here are positive witnesses chosen before $M$ and the characters.
+
+- **Real zeros, $c_u$.** At a common modulus, take two nonprincipal square-one characters and two real zeros of their original functions, both at least $1-c_u/\log(2M)$. Then the characters and the points agree, and the derivative of the original function at the common zero is nonzero. This is `RealZeroNearOne.main`.
+- **Principal region, $c_p$.** If $s\ne1$ and $L_{\chi_0}(s)=0$, then $\Re s<1-c_p/\mathcal L_M(\Im s)$. This is `ZeroFreePrincipal.zero_free`.
+- **Nonprincipal region, $c_z$.** If $\chi\ne\chi_0$, $L_{\chi}(s)=0$, and $(\chi^2\ne1\ \text{or}\ \Im s\ne0)$, then $\Re s<1-c_z/\mathcal L_M(\Im s)$. This is `ZeroFreeComplex.zero_free_region`.
+- **Low-height gap, $c_s$.** For a zero of the original function with $|\Im s|\le1$ and $(\chi\ne\chi_0 \text{or} s\ne1)$, the gap is $1-\Re s\ge c_s/(M^2\log(3M))$. This is `exists_dirichletLFunction_zero_gap_near_one`.
+
+**Lemma (transport through the inducing character) [Lean, read].** If $\Re s>0$ and $(\chi\ne\chi_0\ \text{or}\ s\ne1)$, then the two functions vanish at $s$ simultaneously and have the same natural-valued analytic order there.
+
+**Proof.** The level-change identity in a neighborhood of $s$ is
+$$
+L_{\chi}(z)=L_{\chi^{\ast}}(z)
+  \prod_{p\mid M}\bigl(1-\chi^{\ast}(p)p^{-z}\bigr).
+$$
+The product is over prime divisors. At primes already dividing the conductor, $\chi^{\ast}(p)=0$ and the factor is $1$. The inducing character could be principal only if the original character were principal, by induction of the principal character. Thus the stated disjunction guarantees analyticity and the level-change identity on a neighborhood, using a neighborhood avoiding $1$ in the principal case. For every prime factor in the product,
+$|\chi^{\ast}(p)p^{-s}|\le p^{-\Re s}<1$.
+The finite product is analytic and nonzero at $s$. Multiplication by it preserves vanishing and adds zero to the analytic order. Taking natural-valued orders gives the archive's second equality. The main assembly below uses both directions of the vanishing equivalence, and proves simplicity directly on $L_{\chi}$. $\square$
+
+**Lemma (logarithm comparisons).** For $M\ge3$, $\ell\ge1$ and
+$$
+\ell\le\log(2M)\le2\ell,\qquad \ell\le\log(3M)\le2\ell .
+$$
+Indeed $e<3\le M$, and for $a=2,3$ the identity $\log(aM)=\ell+\log a$ gives the bounds since $1\le a\le M$. In particular, for $d\ge0$ and $c_1\le d/2$ one has $c_1/\ell\le d/\log(2M)$. All denominators are positive, and $c_1\log(2M)\le (d/2)2\ell=d\ell$ when $c_1\ge0$. For $c_1<0$ the quotient comparison follows from its sign. Also $\mathcal L_M(t)>0$ at every real height since $M(|t|+2)\ge6$.
+
+**Theorem (same-modulus uniqueness, gap and region) [Lean, read].** There exists $c_0>0$ such that for **each** $0<c_1\le c_0$ there exists **one** $c>0$ with the following properties for **every** integer $M\ge3$.
+
+1. If $\operatorname{IsExc}(c_1,\chi,\beta)$ and $\operatorname{IsExc}(c_1,\chi',\beta')$ at that modulus, then $\chi=\chi'$ and $\beta=\beta'$.
+2. If $\operatorname{IsExc}(c_1,\chi,\beta)$, then $\chi\ne\chi_0$, $\beta\ge7/8$, $L_{\chi}(\beta)=0$, $\operatorname{ord}_{\beta} L_{\chi}=1$, and
+   $$
+   \frac{c}{M^2\log M}\le1-\beta.
+   $$
+3. For every character modulo $M$ and every $\rho\in\mathbb C$ with $\Re\rho<1$ and $L_{\chi}(\rho)=0$, either $\Im\rho=0$ and $\operatorname{IsExc}(c_1,\chi,\Re\rho)$, or
+   $$
+   \Re\rho\le1-\frac{c}{\log\bigl(M(|\Im\rho|+2)\bigr)} .
+   $$
+
+**Proof.** Choose the witnesses $c_u,c_p,c_z,c_s$ from the analytic inputs. Set
+$$
+c_0=\min\{1/8,c_u/2,c_p/2\}.
+$$
+All three entries are positive. Given $0<c_1\le c_0$, set
+$$
+c=\min\{c_1,c_z,c_p,c_s/2\}>0.
+$$
+This completes the choice before $M$ varies. Now fix $M\ge3$. The cap $c_1\le1/8$ and $\ell\ge1$ give $c_1/\ell\le1/8$. The two remaining caps on $c_1$ give
+$$
+\frac{c_1}{\ell}\le\frac{c_u}{\log(2M)},\qquad
+\frac{c_1}{\ell}\le\frac{c_p}{\log(2M)} .
+$$
+
+First let $(\chi,\beta)$ be exceptional. Its strict lower cutoff gives $\beta>7/8$, hence $\beta>0$. Its upper cutoff gives $\beta\ne1$. Apply transport from the primitive function to the original function to obtain $L_{\chi}(\beta)=0$. If $\chi=\chi_0$, the principal region gives $\beta<1-c_p/\log(2M)$. The exceptional cutoff and the second comparison above instead give $\beta>1-c_1/\ell\ge1-c_p/\log(2M)$, a contradiction. The first comparison gives $\beta\ge1-c_u/\log(2M)$. These properties put every exceptional pair in the real-zero input at the same original modulus.
+
+Given two exceptional pairs, apply the real-zero input to them to obtain both equalities in conclusion 1. Apply the same input to a pair and itself to obtain $L_{\chi}'(\beta)\ne0$. Nonprincipality ensures analyticity of the original function there. Its value vanishes and its first derivative does not, so its analytic order is one. Apply the low-height gap with height zero and $\chi\ne\chi_0$. Because $c\le c_s/2$ and $\log(3M)\le2\ell$,
+$$
+\frac{c}{M^2\ell}\le
+\frac{c_s}{2M^2\ell}\le
+\frac{c_s}{M^2\log(3M)}\le 1-\beta .
+$$
+This completes conclusion 2.
+
+Finally take $\rho=\sigma+it$ with $\sigma<1$ and $L_{\chi}(\rho)=0$.
+
+- If $\chi^2=1$ and $t=0$, first test $\sigma>1-c_1/\ell$. If the test passes, $\sigma>0$ and $\rho\ne1$. Transport from the original function to the inducing function at $\rho=\sigma$ gives its zero and thus the first alternative.
+- If $\chi^2=1$, $t=0$ and the test fails, $\sigma\le1-c_1/\ell$. Here $c\le c_1$ and $\ell\le\mathcal L_M(0)$ imply $c/\mathcal L_M(0)\le c_1/\ell$. This gives the second alternative, including equality at the exceptional cutoff.
+- In the remaining cases a principal character must have $t\ne0$, since its square is one. In particular $\rho\ne1$. The principal input gives $\sigma<1-c_p/\mathcal L_M(t)\le1-c/\mathcal L_M(t)$ by $c\le c_p$.
+- In the remaining nonprincipal cases, either $\chi^2\ne1$ or $t\ne0$. The nonprincipal input gives $\sigma<1-c_z/\mathcal L_M(t)\le1-c/\mathcal L_M(t)$ by $c\le c_z$.
+
+This proves the disjunction. $\square$
+
+**Remarks.** The conclusion permits an empty exceptional set. Its uniqueness compares characters indexed by the same $M$. Even the same inducing character can be lifted to different levels, and the theorem makes no comparison of pairs at different moduli. At $\Re s=0$ the nonvanishing proof for the level-change multiplier ceases to apply. In the factor model above $1-2^{-s}$ vanishes at $s=0$ while $s-\beta$ is nonzero there. The principal point $s=1$ is outside the statements that require $s\ne1$ or $\Re s<1$. The range $M\ge3$ pays for both $\ell\ge1$ and the half-factor conversion of $\log(3M)$, since $\log 6>2\log 2$ at $M=2$. Example 2 exhibits the equality side of the strict exceptional test and shows what the gap comparison alone can guarantee.
+
+**The host progression call.** In `primesRel_holds` let $a$ be this theorem's $c_0$ and $a'$ the cutoff from the weighted theorem. The producer chooses the common $c_1=\min\{1/8,a,a'\}$ and takes $c$ from this theorem at that width. The uniqueness and the full $c/(M^2\log M)$ gap become fields of `PrimesRel`. For the weighted-to-unweighted step of §17.4.7, an `ExcData` pair gives $	heta=\chi(b)=\pm1$ on a reduced class, $\beta\ge7/8$, and $c/M^3\le1-\beta$ by $\log M\le M$. With no pair, `ExcData` gives $	heta=0$. Inside the weighted theorem `PsiRel.psiAP_relative`, the same assembly is called to classify zeros in `zerosBox`, identify the exceptional term and read its gap. The repulsion, truncated explicit formula and zero-density estimate are further inputs to that weighted proof. The resulting `PrimesRel` is the argument passed as `GlobalTheory.T.primesInProgressions_relativeError` to `UpperTheory.T3.smallOne_of` in `Primes.lean` for the three auxiliary progression primes of §17.4.5. The two quadratic norm primes use the separate ray-family supply of §§17.4.8–16, with its own functions and modulus. [Small-prime supply](#1745-from-congruence-primes-to-a-usable-host-field-scale) · [Deweighting](#1747-from-the-von-mangoldt-sum-to-the-prime-count) · [Ray weights](#17416-the-ideal-level-weight-lamray-its-convolution-and-the-real-character-square)
+
+**The Chapter 4 inputs.** The `excBound` consumed by `count_a` gives $1-\beta\ge h_\epsilon M^{-\epsilon}$ for every $\epsilon>0$, with its own uniform witness $h_\epsilon>0$. It uses `siegelLower` and the ordinary derivative bound and enters the mean-square count alongside its relative PNT package. The assembly here uses the fixed-power, low-height input with denominator $M^2\log(3M)$ and supplies uniqueness and the complex-zero disjunction as well. The published principal-character `Count0` result supplies a density estimate through its detector and mean-square bound. It is a parallel density reading. The weighted call here uses the power-weighted sum from `SumRpowZerosLe`, which calls `logFree_zeroDensity_dirichlet_one_modulus`. The assembly takes only the four analytic inputs and the transport lemma above. [Siegel separation and relative PNT](04-auxiliary-prime-pairs-and-host-fields.md#p13-siegel-relative-pnt) · [Principal-character count](04-auxiliary-prime-pairs-and-host-fields.md#p13-first-zero-count)
+
+**Classical reference and reading scope.** Montgomery and Vaughan give the Dirichlet region in Theorem 11.3, p. 360, the fixed-modulus product statement in Corollary 11.8, p. 368, and a real-zero gap in Corollary 11.12, p. 370, of *Multiplicative Number Theory I. Classical Theory* (Cambridge, 2007 print edition). The constants, predicate and consumer calls above are those in A2. The assembly and transport have local R3 source readings. The deeper real uniqueness, principal and nonprincipal regions and low-height gap retain their named reading boundaries. The local disk method already developed for the ray family supplies the companion explanation of the logarithmic-derivative argument. The work here comprises the textbook proof and two hand checks. Lean compilation and independent mathematical review are separate checks. [Montgomery–Vaughan, Chapter 11](https://doi.org/10.1017/CBO9780511618314.013) · [Ray-family local formula](#17412-producing-the-finite-local-zero-formula) · [Declaration map and A2 archive pin](../sources/SOURCES.md#p13-exceptional-pair-sources)
 
 ## 17.5 Remarks, formalization notes, and Masullo's counterpart
 

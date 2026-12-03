@@ -1,5 +1,9 @@
 # Contributions
 
+## Chapter 17 Dirichlet exceptional pair and uniform region
+
+Levent Alpöge with Claude supplied the A2 assembly and its progression-count consumers. The Mathlib community supplied the Dirichlet level-change and analytic-order interfaces. Montgomery and Vaughan record the classical region, Landau product uniqueness and real-gap precedents. Hongmin Li with OpenAI Codex supplied the English proof correspondence, the two model calculations and the source trace into the existing host progression count. [§17.4.28](chapters/17-behrends-sphere-lemma-and-host-geometry.md#p13-exceptional-pair-uniform-region) · [Declaration map](sources/SOURCES.md#p13-exceptional-pair-sources)
+
 ## Chapter 3 Measurable Vitali covering (2026-12-03)
 
 Sébastien Gouëzel supplies the pinned Vitali selection, measurable covering, family and differentiation constructions. Oliver Nash supplies the doubling and closed-ball wrappers, Yizheng Zhu the interval derivative, and Levent Alpöge with Claude the A2 mollification consumer. Pitt and Hunter provide the printed interval and finite-ball comparisons. Hongmin Li with OpenAI Codex supply the textbook proof correspondence, two exact window models, the failure without fineness and the declaration-level call map. [Chapter 3](chapters/03-landau-window-criterion.md#vitali-disjoint-ae-covering) · [Sources](sources/SOURCES.md#ch03-vitali-disjoint-ae-sources)
