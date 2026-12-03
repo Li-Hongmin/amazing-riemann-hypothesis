@@ -176,6 +176,7 @@
   - [13.4.30 Inverting nonzero fractional ideals](chapters/13-dedekind-fractional-ideal-inversion.md)
   - [13.4.31 From a local Dedekind domain to a discrete valuation ring](chapters/13-local-dedekind-dvr-classification.md)
   - [13.4.32 Monic irreducible factorization over a field](chapters/13-monic-polynomial-factorization.md)
+  - [13.4.33 Primitive polynomial least common multiples over a GCD domain](chapters/13-primitive-polynomial-lcm.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->

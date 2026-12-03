@@ -3882,3 +3882,9 @@ Hongmin Li with OpenAI Codex supplied the textbook derivation of finite monic ex
 ### Chapter 7 §7.4.3.37.1 — Quadratic cancellation of the Gram defect
 
 Hongmin Li with OpenAI Codex wrote the English derivation of the right correction, the rank-one and rank-two calculations, the two premise boundaries and the correspondence with the original recursion. The matrix correction and its A2 proof are credited to Levent Alpöge with Claude in the source record. [Textbook](chapters/07-unitary-newton-gram-defect.md#unitary-newton-gram-defect) · [Source record](sources/SOURCES.md#ch07-unitary-newton-gram-defect-sources)
+
+### Chapter 13 primitive polynomial least common multiples (§13.4.33)
+
+**Formalization and sources.** Aaron Anderson is credited in the pinned polynomial content, Gauss lemma, leading-term cancellation and finite gcd files. The generic GCD constructor file credits Johannes Hölzl and Jens Wagemaker. The field-division file credits Chris Hughes, Johannes Hölzl, Kim Morrison and Jens Wagemaker. The Green-label consumers are from Levent Alpöge with Claude. J. S. Milne records the field and integer background in the cited course notes. [Source register](sources/SOURCES.md#ch13-primitive-polynomial-lcm)
+
+**Book exposition.** Hongmin Li with OpenAI Codex explains the pinned least-degree witness and its input lemmas, identifies its associate class by fraction-field quotient descent, works the integer and valuation-domain examples, and restores the normalized GCD constructor call. [§13.4.33](chapters/13-primitive-polynomial-lcm.md#13433-primitive-polynomial-least-common-multiples-over-a-gcd-domain)
