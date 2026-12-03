@@ -4817,6 +4817,12 @@ The [independent subsection](07-integral-gram-self-dual-lattice.md#integral-gram
 
 The [second existence supply](07-finite-gram-class-representatives.md#finite-gram-class-representative-family) takes the same given self-dual basis and its four fields. It constructs the finite group and the representatives containing the original matrix, proves coverage after each integral correction, and recovers the full Gram comparison from equality of all character values.
 
+<a id="local-flat-module-basis-entry"></a>
+
+#### 7.4.3.41 Lifting a residue-field basis to a lattice basis
+
+[§7.4.3.41](07-local-flat-module-basis.md#local-flat-module-basis) follows the finite flat-module call under §7.4.3.39, proves the finite-presentation lifting theorem and traces the same integral basis to its fraction-field coordinates.
+
 ## 7.5 Remarks and formalization notes
 
 ### 7.5.1 Honest audit of formalization scope in P17: `structure` bundles, `UnusedSlot72`, and unread cones

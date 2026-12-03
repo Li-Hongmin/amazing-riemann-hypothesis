@@ -1151,3 +1151,5 @@ Chapter 13 [§13.4.31](../chapters/13-local-dedekind-dvr-classification.md#ch13-
 Chapter 15 continues the abstract reciprocity material in [§15.4.3.20](../chapters/15-profinite-integer-division.md#profinite-integer-division-and-relative-degree) with division in the original compatible residue coordinates, two hand calculations, the exact topological quotient, and normalization of degree and valuation by the same inertia index.
 
 Chapter 17, §17.4.29 proves the real-zero input to §17.4.28 using the sign of four same-modulus Dirichlet factors, the finite-set local zero estimate and three multiplicity cases. [Subsection](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#p13-real-exceptional-zero-uniqueness)
+
+**Chapter 7 §7.4.3.41.** [Local flat-module basis](../chapters/07-local-flat-module-basis.md#local-flat-module-basis) explains how the integral column-span proof produces a basis. It contrasts the finite-presentation relation-kernel argument with Mathlib’s finite-generation elimination and traces the basis to the fraction field.

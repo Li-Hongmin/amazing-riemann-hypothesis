@@ -29,6 +29,8 @@ Here the adjoint is the map in the reverse direction between the two Hermitian s
 The theorem includes empty matrix sizes with the usual zero-module conventions.
 
 ## Lattice bases and the ordinary transpose
+[§7.4.3.41](07-local-flat-module-basis.md#local-flat-module-basis) follows the archived selection of a free module basis from the finite flat instance and identifies its integral and fraction-field coordinates.
+
 
 **Lemma.** Fix any $X\in\operatorname{Mat}_{n'\times n}(L)$, put $B_X=\Lambda_S+X^t\Lambda_T$ and $N_X=\Lambda_S\cap X^{-1}(\Lambda_T)$, where $X^{-1}(\Lambda_T)$ means the preimage. Then
 $$

@@ -1,5 +1,9 @@
 # Contributions
 
+## Chapter 7 local flat-module basis (2026-12-03)
+
+Andrew Yang is credited in Mathlib's local-module file, and the Mathlib contributors supply the tensor, finite presentation, Nakayama and valuation interfaces. The Stacks Project records the finite-flat local freeness argument. Levent Alpöge with Claude supplied the A2 lattice and its column-span calls. Hongmin Li with OpenAI Codex supplied the finite-relation-kernel exposition, comparison with the pinned elimination proof, two hand calculations and declaration map. [§7.4.3.41](chapters/07-local-flat-module-basis.md#local-flat-module-basis) · [Fixed sources](sources/SOURCES.md#ch07-local-flat-module-basis-sources)
+
 ## Chapter 17 Real exceptional-zero uniqueness and simplicity (2026-12-03)
 
 Levent Alpöge with Claude supplied the formal real-zero argument, the four-factor positivity proof and the diagonal simplicity call. Michael Stoll authored the pinned Mathlib twisted-series, convolution and derivative files. David Loeffler and Michael Stoll are credited in the continuation file, and Vincent Beffara and Stefan Kebekus in the analytic-order file. Montgomery and Vaughan present Landau's classical four-factor argument. Hongmin Li with OpenAI Codex supplied the English proof correspondence, the modulus-4 and modulus-8 tables, the hypothesis checks and the declaration map. [§17.4.29](chapters/17-behrends-sphere-lemma-and-host-geometry.md#p13-real-exceptional-zero-uniqueness) · [Pinned sources](sources/SOURCES.md#p13-real-exceptional-zero-sources)
