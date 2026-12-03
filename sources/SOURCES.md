@@ -19226,6 +19226,8 @@ Archive A2 is Levent Alpöge with Claude's Lean `v4.33.1` source, joined SHA-256
 
 The companion gives the author's mathematical exposition [Expository] and source correspondence [Lean, read]. Publication checks concern the Markdown build and deployed text. [Chapter 9 companion](../chapters/09-banach-open-mapping-and-closed-graph.md) · [Verification record](../notes/proof-map.md#chapter-9-banach-open-mapping-and-closed-graph)
 
+**Compiled declaration evidence [Community].** Aapo Lipponen and the LUMI contributors published the A2 dependency graph. The book checked the release asset digests, a proof-value path from `LFunction_eq_zero_re_of_isPrimitive` to `Tlin_cont`, and the direct value edges through the pinned graph and Baire suppliers. This is evidence about the compiled export. A kernel replay is a separate check. [Graph release](https://github.com/aapolipponen/rh-lean-check-lumi/releases/tag/dependency-graph-1)
+
 <a id="ch15-haar-approximation-sources"></a>
 
 ### Chapter 15 §15.4.3.22, Haar norm approximation and Mellin integral identification
