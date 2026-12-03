@@ -3890,3 +3890,11 @@ Hongmin Li with OpenAI Codex wrote the English derivation of the right correctio
 **Formalization and sources.** Aaron Anderson is credited in the pinned polynomial content, Gauss lemma, leading-term cancellation and finite gcd files. The generic GCD constructor file credits Johannes Hölzl and Jens Wagemaker. The field-division file credits Chris Hughes, Johannes Hölzl, Kim Morrison and Jens Wagemaker. The Green-label consumers are from Levent Alpöge with Claude. J. S. Milne records the field and integer background in the cited course notes. [Source register](sources/SOURCES.md#ch13-primitive-polynomial-lcm)
 
 **Book exposition.** Hongmin Li with OpenAI Codex explains the pinned least-degree witness and its input lemmas, identifies its associate class by fraction-field quotient descent, works the integer and valuation-domain examples, and restores the normalized GCD constructor call. [§13.4.33](chapters/13-primitive-polynomial-lcm.md#13433-primitive-polynomial-least-common-multiples-over-a-gcd-domain)
+
+<a id="closed-subgroup-dimension-credits"></a>
+
+### Chapter 18 closed-subgroup dimension (§18.3.46)
+
+- **Classical sources.** Jürgen Neukirch, Alexander Schmidt and Kay Wingberg supply the published monotonicity, Sylow equality and simple-coefficient criterion. [Printed references and edition](sources/SOURCES.md#chapter-18-closed-subgroup-dimension-sources)
+- **Archive and community.** Levent Alpöge with Claude supply the A2 fixed coinduction, section, evaluation and dimension proof. Amelia Livingston and Mathlib contributors supply coinduction and the pinned representation and subgroup infrastructure. Andrew Sutherland with Claude Code reports separate archive-level machine checks. [Fixed sources](sources/SOURCES.md#chapter-18-closed-subgroup-dimension-sources) · [Public verification](https://math.mit.edu/~drew/grh/)
+- **Book.** Hongmin Li with OpenAI Codex assistance supplies the exposition, the two cochain computations, the deleted-hypothesis examples and the mapping of the local producers to the existing Sylow consumers. [Textbook](chapters/18-closed-subgroup-dimension.md#closed-subgroup-coinduced-summand-dimension)
