@@ -32,7 +32,7 @@ remarks, Masullo's counterpart, and the Lean concordance.
 
 **Reader's reference.** [§3.7 Local Fourier inversion and Plancherel](#local-fourier-plancherel) gives the additive local-field background for Chapter 12. [§3.7.1 How the different determines the triviality ball of a trace character](#trace-character-conductor) computes the conductor and self-dual measure when the character comes from a field trace. [§3.7.2 The unramified quadratic norm integral and the compact fixed vector](#unramified-quadratic-norm-gauss) evaluates the norm integral in both branches and applies it to the integer indicator. [§3.7.3 How a ramified shell integral becomes a finite Gauss sum](#ramified-gauss-sums) evaluates the ramified local epsilon factor on the unit quotient at the multiplicative conductor. [§3.7.4 Why a continuous multiplicative quasi-character has finite conductor](#multiplicative-character-open-kernel) proves the open-kernel and conductor assertions used in that calculation. [§3.7.5 Why the two local Tate products agree](#local-tate-product-symmetry) proves the analytic symmetry on the common strip and uses the existing nonzero test to recover the local functional equation.
 
-**Analysis reference.** [Almost-everywhere differentiation of an interval integral](#almost-everywhere-differentiation-of-an-interval-integral) in §3.4.1 proves the ordinary derivative formula for locally integrable functions, with one exceptional set for every base point. The [measurable Vitali covering subsection](#vitali-disjoint-ae-covering) proves the general disjoint outer-null selection behind the library comparison.
+**Analysis reference.** [Almost-everywhere differentiation of an interval integral](#almost-everywhere-differentiation-of-an-interval-integral) in §3.4.1 proves the ordinary derivative formula for locally integrable functions, with one exceptional set for every base point. The [measurable Vitali covering subsection](#vitali-disjoint-ae-covering) proves the general disjoint outer-null selection behind the library comparison. [From singular mass to the Radon–Nikodym density](#vitali-radon-nikodym-ratio) uses that comparison to prove the limit of measure ratios.
 
 ## 3.1 Motivation
 
@@ -2709,7 +2709,7 @@ For the interval assertion let $g=\mathbf 1_{(L,R]}f$, which is globally integra
 
 A Lebesgue point controls intervals containing the point. Strict differentiation would control quotients also over intervals with both endpoints nearby that miss the point. In the preceding [strict FTC section](#strict-differentiation-with-two-moving-endpoints), the thin-spike example has nonnegative anchored averages tending to zero at $0$, yet every secant across a whole spike has slope one. The [Vitali–Carathéodory proof](02-functional-equations-and-primitive-characters.md#2325-the-vitalicarathéodory-majorant-lower-semicontinuous-upper-bounds-for-integrable-functions-and-what-the-one-sided-fundamental-theorem-takes-from-them) instead uses a semicontinuous majorant to advance an inequality about a derivative at each point.
 
-**Reading the pinned implementation. [Lean, read]** Mathlib's general route first differentiates measures along a Vitali family. For a nonnegative integrable density, the measure with that density identifies the numerator and its Radon–Nikodym derivative identifies the limit. The next body tests scalar distances to a countable dense set in the range of a strongly measurable representative, with constants cut off on finite-measure open sets. This gives the normalized integral of the norm difference. The a.e. representative is transferred back, and a countable integrable open cover localizes the conclusion. The measure-ratio assembly separates a singular part, whose ratio vanishes a.e., from the absolutely continuous part. The latter uses a measurable version of the ratio limit and identifies its density. The two average wrappers convert to real averages and squeeze the norm of the Bochner-average error. Lemmas 1 and 2 prove the needed norm-average convergence directly on the line. The deeper general measure-ratio supplies retain their scope in the source map. The [next subsection](#vitali-disjoint-ae-covering) proves the measurable Vitali covering theorem used by the library family.
+**Reading the pinned implementation. [Lean, read]** Mathlib's general route first differentiates measures along a Vitali family. For a nonnegative integrable density, the measure with that density identifies the numerator and its Radon–Nikodym derivative identifies the limit. The next body tests scalar distances to a countable dense set in the range of a strongly measurable representative, with constants cut off on finite-measure open sets. This gives the normalized integral of the norm difference. The a.e. representative is transferred back, and a countable integrable open cover localizes the conclusion. The measure-ratio assembly separates a singular part, whose ratio vanishes a.e., from the absolutely continuous part. The latter uses a measurable version of the ratio limit and identifies its density. The two average wrappers convert to real averages and squeeze the norm of the Bochner-average error. Lemmas 1 and 2 prove the needed norm-average convergence directly on the line. The [measure-ratio subsection](#vitali-radon-nikodym-ratio) proves the general differentiation step. The [next subsection](#vitali-disjoint-ae-covering) proves the measurable Vitali covering theorem used by the library family.
 
 In one dimension a positive-length closed interval with endpoint $x$ is a ball whose center is exactly one radius from $x$. This accounts for the parameter $1$ of the library Vitali family. The two one-sided interval lemmas combine membership in the family at $x$ with eventual containment in every closed ball about $x$. In `LebesgueDifferentiationThm.lean:38–61` the a.e. average limit is fixed at $x$ before introducing $c$. The slope lemma splits the goal into two one-sided limits. Lines 66–84 use zero extension, remove two singletons and transfer the derivative by agreement on the open interval. [Declaration and consumer map](../sources/SOURCES.md#ch03-ae-integral-derivative-sources)
 
@@ -2870,13 +2870,183 @@ The local scaling inequality gives the mass comparison. In the remaining case $h
 
 **Intervals and mollifiers.** On the line the midpoint of $[x,y]$ lies exactly one radius from either endpoint, so the original interval consumer uses $K=1$. For $y\to x$ from above, $[x,y]$ belongs to the family at $x$ and lies in $D(x,\eta)$ once $0<y-x\le\eta$. For $y\to x$ from below, $[y,x]$ has the same properties once $0<x-y\le\eta$. These are the two filter convergences used with the general vector average at the same good point in the interval derivative. The common exceptional set and the local zero-extension theorem are proved in the preceding subsection. [OneDim.lean:28–56](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/OneDim.lean#L28-L56) · [LebesgueDifferentiationThm.lean:38–84](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/LebesgueDifferentiationThm.lean#L38-L84)
 
-A2 directly calls the closed-ball **norm-average** wrapper with $K=1$ in `MollLeClosedBall.lean:28–34`. It specializes to centers constantly equal to $x$ and positive radii tending to zero. At the same a.e. point $x$, the norm-average limit, kernel mass tending to one, support in the closed ball, and the bound by a constant divided by ball volume enter the weighted-average lemma at lines 53–55. `RegBall.lean:20–30` consumes that mollification limit and uniqueness of limits to identify the regular representative a.e. on the open ball. These are source-level calls. The deep Radon–Nikodym differentiation proof remains a named supply, and kernel replay and compiled reachability from `Main` are [Open]. [Pinned norm-average wrapper](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/DensityTheorem.lean#L148-L155) · [Declaration and consumer map](../sources/SOURCES.md#ch03-vitali-disjoint-ae-sources)
+A2 directly calls the closed-ball **norm-average** wrapper with $K=1$ in `MollLeClosedBall.lean:28–34`. It specializes to centers constantly equal to $x$ and positive radii tending to zero. At the same a.e. point $x$, the norm-average limit, kernel mass tending to one, support in the closed ball, and the bound by a constant divided by ball volume enter the weighted-average lemma at lines 53–55. `RegBall.lean:20–30` consumes that mollification limit and uniqueness of limits to identify the regular representative a.e. on the open ball. These are source-level calls. The [next subsection](#vitali-radon-nikodym-ratio) gives the measure-ratio production. Kernel replay and compiled reachability from `Main` are [Open]. [Pinned norm-average wrapper](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/DensityTheorem.lean#L148-L155) · [Declaration and consumer map](../sources/SOURCES.md#ch03-vitali-disjoint-ae-sources)
 
 ##### Printed comparison and scope
 
 **[Paper]** H. R. Pitt's *Lectures on Measure Theory and Probability*, notes by Raghavan Narasimhan, TIFR online scan, §18, Theorem 49, printed pp. 49–50, treats bounded arbitrary sets of the line with fine closed intervals containing each point. Its proof avoids a finite head and estimates the remaining points by fivefold dilates of a tail. The center in the present proof is the target point itself, so the comparison $r_a\le2r_b$ suffices for a threefold **center** estimate. Bounding an entire intersecting interval by this comparison would instead use $r_b+2r_a\le5r_b$. [Pitt, TIFR scan](https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr12.pdf#page=53)
 
 **[Paper]** John K. Hunter's *Measure Theory*, UC Davis Chapter 6 course PDF listed July 2011, Lemma 6.1, printed pp. 64–65, treats finite open-ball families and covers their union by threefold dilates. The disjoint outer-null conclusion above comes from local summability and arbitrarily small tails for the same selection. The pseudometric localization, threefold mass hypothesis and wrapper here follow the pinned Mathlib bodies. The explicit window models and the fineness counterexample are textbook calculations. [Hunter, Chapter 6](https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes_ch6.pdf)
+
+<a id="vitali-radon-nikodym-ratio"></a>
+
+#### From singular mass to the Radon–Nikodym density
+
+##### Motivation
+
+Two measures assign masses to the same small set. Dividing those masses asks how much of the numerator measure there is per unit of the reference measure near a point. The Lebesgue decomposition supplies a density through an identity of measures. The differentiation theorem recovers that same density by taking limits. The same pointwise family is used for the original measure and for both components.
+
+##### Two interval calculations
+
+Write $\lambda$ for Borel length on the real line, $\delta_c$ for unit mass at $c$, and $u_+=\max(u,0)$.
+
+**Length as reference.** Let $g=2$ on $(-\infty,0)$ and $g=5$ on $[0,\infty)$, and let $\rho=g\lambda+6\delta_0$. For a closed interval $I=[a,b]$, $a<b$, put $L_-=(\min(b,0)-a)_+$ and $L_+=(b-\max(a,0))_+$. Then $L_-+L_+=b-a$, and
+$$
+ \frac{\rho(I)}{\lambda(I)}
+ =\frac{2L_-+5L_++6\mathbf1_{\{0\in I\}}}{b-a}.
+$$
+The singular part is $6\delta_0$ because it is carried by a $\lambda$-null singleton. The density is $g$ $\lambda$-almost everywhere because $\int_I g\,d\lambda=2L_-+5L_+$, and the same constant-density formula holds on each half-line for every Borel subset. If $x<0$ or $x>0$, all sufficiently small intervals about $x$ lie on its side of $0$. The ratio is then exactly $2$ or $5$, respectively, and the singular ratio is zero. At $0$, on $[-r,r]$, the ratio is $7/2+3/r\to+\infty$. In fact, for every nondegenerate interval containing $0$, the singular term is $6/(b-a)$, so it diverges as the length tends to zero. The absolutely continuous contribution alone has centered limit $7/2$ and one-sided limits $2$ and $5$. The value chosen for the density at $0$ is freely adjustable on this $\lambda$-null set. In particular, the displayed finite representative fails there. The full family used below also admits a path that misses the atom.
+
+**An atom in the reference measure.** Keep $g$ and add a second atom to the numerator. Set
+$$
+ \mu=\lambda+2\delta_0,\qquad \eta=g\lambda+6\delta_0+4\delta_1.
+$$
+Let $h(x)=g(x)$ for $x\ne0$ and $h(0)=3$. For every Borel $S$,
+$$
+ \int_S h\,d\mu=\int_S g\,d\lambda+2h(0)\mathbf1_{\{0\in S\}}
+ =\int_S g\,d\lambda+6\mathbf1_{\{0\in S\}} .
+$$
+Thus $\eta=\mu.\mathrm{withDensity}(h)+4\delta_1$, with singular part $4\delta_1$ since $\mu(\{1\})=0$. At the reference atom the value $h(0)=3$ is forced by the mass of the singleton. On $I=[a,b]$ as above the two ratios are
+$$
+ \frac{\eta(I)}{\mu(I)}
+ =\frac{2L_-+5L_++6\mathbf1_{\{0\in I\}}+4\mathbf1_{\{1\in I\}}}
+ {b-a+2\mathbf1_{\{0\in I\}}},\qquad
+ \frac{4\delta_1(I)}{\mu(I)}
+ =\frac{4\mathbf1_{\{1\in I\}}}{b-a+2\mathbf1_{\{0\in I\}}}.
+$$
+For intervals containing $0$ and small enough to miss $1$, subtract $3$ from the total ratio. The numerator of the difference is $-L_-+2L_+$, so the absolute difference is at most $2(b-a)/(2+b-a)$. This gives limit $3$, with singular ratio zero. For $x\notin\{0,1\}$ the ratio is eventually the constant $g(x)$ and the singular ratio is zero. At $1$ the ratio is $5+4/(b-a)$ for small intervals containing $1$, and diverges on this $\mu$-null singleton. With $\lambda$ as reference for the *same* numerator $\eta$, both atoms are singular, the density is $g$ $\lambda$-a.e., and the centered ratios at $0$ diverge instead of tending to $3$. The atom at $1$ still causes divergence. These interval paths can be taken in a Vitali family for each reference. For a tag $x\in I$ use the least containing radius $R=\max(x-a,b-x)$. Then $R\le b-a$ and the length of the threefold ball is $6R$. For $\mu$, this ball misses the atom once $3R<|x|$ at $x\ne0$. At $x=0$ both numerator of the covering comparison and the interval mass gain $2$, so $\mu(\overline B(x,3R))\le6\mu(I)$. Use the covering wrapper with constant $12$ for each reference. The preceding estimate is even $6$ for the intervals containing their tags, and small centered positive-radius balls at each point give the required arbitrarily fine members. For length at $0$, $[r,2r]$ is also admissible at tag $0$. In fact, its threefold containing ball has length $12r$, and the interval has length $r$. For small $r$ its length ratios are $5$ for both numerators. The centered intervals give $+infty$, so the full filter has no limit at $0$ for length. For the mixed reference the same two paths based at tag $1$ give $5$ and $+infty$, because the intervals and their witness balls miss $0$ for small enough $r$. At the positive reference atom $0$, every sufficiently small admissible set contains $0$. Otherwise the sets omitting $0$ would be fine on ${0}$, and their disjoint selection would leave that singleton of positive mass uncovered. For such sufficiently small sets the estimate after subtracting $3$ also holds with $b-a$ replaced by their length, which tends to zero by containment. Thus the full filter for $mu$ has limit $3$ at $0$.
+
+##### Definitions and the covering comparison
+
+Let $X$ be a second-countable pseudometric space with its Borel measurable structure. Fix locally finite nonnegative measures $\mu$ and $\rho$ and **one** Vitali family $v$ for $\mu$. A statement is eventual at $x$ if it holds for every $A\in v(x)$ contained in some $\overline B(x,r)$ with $r>0$. It holds frequently if for every $r>0$ some such $A$ satisfies it. This is the proper filter $v.\mathrm{filterAt}(x)$. The family consists of measurable sets with nonempty interior and has a member in every positive-radius ball at its tag. Its covering axiom says that from any subfamily still having this smallness property at every tag of a target set, one can select pairwise disjoint members that cover the target up to outer $\mu$-measure zero. Evaluations of measures on arbitrary subsets below are outer evaluations, equivalently the infima over measurable supersets.
+
+For any locally finite measure $\theta$, small admissible sets have finite $\theta$-mass at every $x$, by containment in a finite-mass neighborhood. The disjoint covering axiom gives $0<\mu(A)$ eventually at $\mu$-almost every $x$. Indeed the bad set admits arbitrarily small zero-mass sets, and the covering sum is zero. Hence on a common good set the quotient uses $0<\mu(A)<\infty$ eventually and its numerator is finite eventually. Throughout the proof the target space is the order-topological $[0,\infty]$. In the library, division is multiplication by the extended inverse, with $0\cdot\infty=0$ and $\infty^{-1}=0$. On the eventual range of positive finite denominators, multiplication by the denominator preserves order in both directions. A limit of finite ratios can still be infinite, so the proof must also handle that endpoint.
+
+We use the covering comparison [Lean, read]. If $\alpha\ll\mu$, $\beta$ is locally finite, and at every point of $S$ the inequality $\alpha(A)\le\beta(A)$ holds frequently, then
+$$
+ \alpha(S)\le\beta(S). \tag{1}
+$$
+Here $\alpha$ and $\beta$ are measures, and $S$ is arbitrary. The selected disjoint sets may be required to lie in an open superset of $S$ with $\beta$-mass at most $\beta(S)+\varepsilon$. The null residual transfers to $\alpha$, and summation inside the open set gives (1). The case $\beta(S)=\infty$ is immediate. We use the same Vitali family at every application. A finite scalar multiple $c\mu$ is locally finite and absolutely continuous with respect to $\mu$. [Differentiation.lean:97–147](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L97-L147)
+
+##### Lemma 1. Singular mass has zero ratio almost everywhere
+
+Suppose $\rho\perp\mu$. There is a measurable $O$ with $\rho(O)=0$ and $\mu(X\setminus O)=0$. Fix a finite $\varepsilon>0$. Let $S_\varepsilon$ be the set of points where $\rho(A)<\varepsilon\mu(A)$ fails to hold eventually. On $S_\varepsilon\cap O$, the reverse weak inequality holds frequently. Apply (1) with $\alpha=\varepsilon\mu$ and $\beta=\rho$. Then
+$$
+ \mu(S_\varepsilon)
+ \le \mu(S_\varepsilon\cap O)+\mu(X\setminus O)
+ = \varepsilon^{-1}(\varepsilon\mu)(S_\varepsilon\cap O)
+ \le \varepsilon^{-1}\rho(S_\varepsilon\cap O)
+ \le \varepsilon^{-1}\rho(O)=0 .
+$$
+The scalar cancellation is valid even if the measure before comparison is infinite, since $\varepsilon$ and its inverse are positive and finite. Use $\varepsilon_n=2^{-n}$, $n\ge1$, and discard the countable union of these null sets and the null set for eventual positivity. Given any $z>0$ in $[0,\infty]$, choose $\varepsilon_n<z$. At a remaining point, $\rho(A)/\mu(A)<\varepsilon_n<z$ eventually. The lower bound is zero. This proves convergence to zero. The inequality controls the ratio even when every neighborhood of a good point meets the set carrying $\rho$. [Differentiation.lean:163–203](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L163-L203)
+
+##### Lemma 2. The absolutely continuous ratio converges to the original density
+
+Assume $\rho\ll\mu$. In this proof we build the limit before using the Radon–Nikodym identification. We may discard the measurable null envelope of the bad set for denominator positivity throughout. Write $Q(A)=\rho(A)/\mu(A)$.
+
+###### Convergence from two comparisons
+
+Fix finite $0\le c<d$. Suppose that at each point of $S$ both $\rho(A)\le c\mu(A)$ and $d\mu(A)\le\rho(A)$ occur frequently. The two families may be different. For each point choose an open neighborhood $U$ of finite $\mu$-mass. On $S'=S\cap U$, (1) in the two directions gives
+$$
+ d\mu(S')\le\rho(S')\le c\mu(S').
+$$
+If $0<\mu(S')<\infty$, these inequalities contradict $c<d$. Thus $\mu(S')=0$, and second countability gives a countable subcover of $S$ by the neighborhoods and hence $\mu(S)=0$. In particular, for each pair $0<c<d$ of positive rational thresholds the points with both $Q(A)<c$ and $d<Q(A)$ frequently form a null set on the positive-denominator good set. Multiplying the inequalities by $\mu(A)$ is valid after taking the eventual intersection with the positive finite denominators. The pinned proof uses the extended division inequalities directly.
+
+Take the countable union over rational pairs. At a remaining point, the liminf and limsup of $Q$ along the proper filter are in the complete interval $[0,\infty]$. If they were different, two such rationals would lie strictly between them, giving the two forbidden frequent events. Equal liminf and limsup imply convergence in the order topology, including at $0$ or $\infty$. Let $G$ consist of points with this convergence and eventual positive finite denominators. Its complement has outer $\mu$-mass zero. Denote the limit on $G$ by $\ell$, with arbitrary values elsewhere, as in the library's temporary limit function. [Differentiation.lean:213–263](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L213-L263)
+
+###### A measurable representative from finite joint envelopes
+
+Let $M=\rho+\mu$. Intersect finite-mass open neighborhoods for the two measures at each point and take a countable subcover. This gives $\sigma$-finiteness of $M$ and of each measure. Use measurable spanning sets $E_n$ of finite $M$-mass whose union is $X$. They serve to cut **sets of points** to finite mass, while the ratios continue to use the original measures and $v$.
+
+For a subset $D$ with $M(D)<\infty$, take a measurable envelope $D^\sharp\supseteq D$ with $M(D^\sharp)=M(D)$. The two individual outer masses also agree with those of $D^\sharp$. Indeed $M(T)=\rho(T)+\mu(T)$ on arbitrary sets in this setting, so monotonicity and equality of the finite sums force equality of each term. For any measurable $H$ and either measure $\gamma=\mu,\rho$,
+$$
+ \gamma(D^\sharp\cap H)=\gamma(D\cap H).
+$$
+To see this for outer evaluations, split both equal masses into their intersections with $H$ and $X\setminus H$. Measurability of $H$ gives both splittings, and containment gives the two component inequalities. Finiteness permits cancellation. This identity concerns intersections with a **measurable** set $H$.
+
+Let $p<q$ be finite nonnegative thresholds. Put
+$$
+ U_m=E_m\cap G\cap\{\ell<p\},\qquad
+ W_n=E_n\cap G\cap\{\ell>q\}.
+$$
+Fix $m,n$ and set $J=U_m^\sharp\cap W_n^\sharp$. On $U_m\cap W_n^\sharp$ the upper bound $Q(A)<p$ is eventual and hence frequent. On $U_m^\sharp\cap W_n$ the lower bound $Q(A)>q$ is eventual and hence frequent. Apply (1) to each intersection after multiplying by the eventual denominators. The envelope identities give
+$$
+ \begin{aligned}
+ \rho(J)&=\rho(U_m\cap W_n^\sharp)
+ \le p\mu(U_m\cap W_n^\sharp)=p\mu(J),\\
+ q\mu(J)&=q\mu(U_m^\sharp\cap W_n)
+ \le \rho(U_m^\sharp\cap W_n)=\rho(J).
+ \end{aligned}
+$$
+Because $J\subseteq U_m^\sharp$ has finite $\mu$-mass, $\mu(J)=0$. Let $N_0$ be a measurable $\mu$-null envelope of $X\setminus G$. The sets
+$$
+ U_{pq}=N_0\cup\bigcup_m U_m^\sharp,\qquad
+ W_{pq}=N_0\cup\bigcup_n W_n^\sharp
+$$
+are measurable supersets of the full sublevel and superlevel sets of $\ell$, with $\mu(U_{pq}\cap W_{pq})=0$ by the countable pairwise estimate.
+
+To extract a representative, use the countable set $D_+$ of positive rational thresholds. For $p\in D_+$ set $U_p=\bigcap_{q\in D_+,\,q>p}U_{pq}$, and set $f(x)=\inf\{p\in D_+:x\in U_p\}$, with $\inf\varnothing=\infty$. The strict sublevel sets of $f$ are countable unions of the $U_p$, so $f$ is measurable. Outside the union of all $U_{pq}\cap W_{pq}$, $\ell(x)<p$ implies $x\in U_p$. If $p<\ell(x)$, choose $q\in D_+$ between them. Then $x\in W_{pq}$ forces $x\notin U_{pq}$ and $x\notin U_p$. These implications give $f=\ell$ there by density, including when $\ell=0$ or $\ell=\infty$. The library chooses a measurable representative of this a.e. class and calls it `limRatioMeas`. For that representative the quotient converges to $f$ on a full-measure set. [Differentiation.lean:269–426](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L269-L426)
+
+###### Bounds on level sets and the two endpoints
+
+Let $S$ be any subset of $\{f<p\}$ for a finite $p\ge0$. Outside the exceptional set, eventual $Q(A)<p$ gives the upper comparison in (1). The exceptional subset of $S$ has both $\mu$- and $\rho$-mass zero, the latter by absolute continuity. The same reasoning with the reversed comparison applies if $S\subseteq\{f>q\}$ for finite $q\ge0$. Thus
+$$
+ \begin{aligned}
+ S\subseteq\{f<p\}&\ \Longrightarrow\ \rho(S)\le p\mu(S),\\
+ S\subseteq\{f>q\}&\ \Longrightarrow\ q\mu(S)\le\rho(S).
+ \end{aligned} \tag{2}
+$$
+For the second line the left measure in (1) is $q\mu$, so deleting the exceptional subset leaves its mass unchanged. Outer subadditivity justifies both deletions for arbitrary $S$.
+
+On $\{f=\infty\}\cap U$ with $\rho(U)<\infty$, the second line gives $q\mu(\{f=\infty\}\cap U)\le\rho(U)$ for every positive finite $q$. Let $q\to\infty$ to obtain zero $\mu$-mass. On $\{f=0\}\cap U$ with $\mu(U)<\infty$, use the first line and $p\downarrow0$ to obtain zero $\rho$-mass. Countably many such neighborhoods cover each level set, giving
+$$
+ \mu\{f=\infty\}=0,\qquad \rho\{f=0\}=0 .
+$$
+In particular the second equality allows $\mu\{f=0\}$ to be positive. [Differentiation.lean:431–512](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L431-L512)
+
+###### Reconstructing the measure with geometric slices
+
+Put $\nu=\mu.\mathrm{withDensity}(f)$, so $\nu(S)=\int_S f\,d\mu$ for measurable $S$. Fix a finite $t>1$. Split any such $S$ into its intersections with the two endpoint levels and the disjoint slices
+$$
+ S_n=S\cap\{t^n\le f<t^{n+1}\},\qquad n\in\mathbb Z.
+$$
+The powers run from zero in the limit to infinity in the limit, so these measurable slices exhaust the positive finite level. Both measures vanish on the zero level, by the integral identity for $\nu$ and (2) with the localization for $\rho$. Both vanish on the infinity level, by absolute continuity and the previous paragraph. On $S_n$, (2) and monotonicity of the lower integral give the two different estimates
+$$
+ \begin{aligned}
+ \nu(S_n)&\le t^{n+1}\mu(S_n)
+       =t^2t^{n-1}\mu(S_n)\le t^2\rho(S_n),\\
+ \rho(S_n)&\le t^{n+1}\mu(S_n)
+       =t\,t^n\mu(S_n)\le t\nu(S_n).
+ \end{aligned}
+$$
+The threshold in the first line is $t^{n-1}$, strictly below $f$ even at the included lower endpoint $t^n$. Countable additivity now gives $\nu(S)\le t^2\rho(S)$ and $\rho(S)\le t\nu(S)$ on every measurable $S$. For a finite right-hand measure value let $t\downarrow1$. For an infinite right-hand value the corresponding final inequality already holds in $[0,\infty]$. Hence $\nu(S)=\rho(S)$ on all measurable sets, so $\nu=\rho$. By the pinned identity $(\mu.\mathrm{withDensity}(f)).\mathrm{rnDeriv}(\mu)=f$ $\mu$-a.e. for measurable $f$ and $\sigma$-finite $\mu$, the limit is $\rho.\mathrm{rnDeriv}(\mu)$ on the intersection of the two good sets. [Differentiation.lean:516–675](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L516-L675)
+
+##### Theorem. Differentiation of locally finite measures along the original family
+
+Under the hypotheses above, for $\mu$-almost every $x$,
+$$
+ \lim_{A\to x\ \mathrm{in}\ v}\frac{\rho(A)}{\mu(A)}
+ = \rho.\mathrm{rnDeriv}(\mu)(x).
+$$
+**Proof.** Write $g=\rho.\mathrm{rnDeriv}(\mu)$, $\sigma=\rho.\mathrm{singularPart}(\mu)$, and $\tau=\mu.\mathrm{withDensity}(g)$. The named Lebesgue decomposition gives the identity $\rho=\sigma+\tau$, with $\sigma\perp\mu$ and measurable $g$. Both components are locally finite by domination by $\rho$. Moreover $\tau\ll\mu$. Lemma 1 gives $\sigma(A)/\mu(A)\to0$ a.e. Lemma 2 gives $\tau(A)/\mu(A)\to\tau.\mathrm{rnDeriv}(\mu)(x)$ a.e., and the density identity identifies this last function with $g$ a.e. On the intersection of these three good sets and the denominator good set, add the limits using
+$$
+ \frac{\rho(A)}{\mu(A)}=
+ \frac{\sigma(A)}{\mu(A)}+\frac{\tau(A)}{\mu(A)} \longrightarrow 0+g(x)=g(x).
+$$
+Extended nonnegative addition is continuous here. If $g(x)=\infty$, the absolutely continuous ratio alone is eventually above any finite bound. The identification in Lemma 2 in fact gives finiteness a.e. for the locally finite absolutely continuous component. All discarded sets are contained in one Borel null set for this fixed $\rho,\mu,v$. Outside it, each tolerance has a radius valid for every sufficiently small admissible set at the point, so the result holds for every approaching path in the same filter there. [Differentiation.lean:685–700](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L685-L700)
+
+##### Remarks on the hypotheses and the consumers
+
+**Local finiteness is substantive.** Retain length as reference and let the numerator count the rational points in a Borel set. It is a $\sigma$-finite measure, singular with respect to length because the countable set $\mathbb Q$ carries it. Every nondegenerate real interval contains infinitely many rationals, so every positive-radius centered interval has ratio $\infty$, at every point. Its Radon–Nikodym density relative to length is zero a.e. by the singular decomposition. Thus $\sigma$-finiteness of the numerator alone cannot replace its local finiteness. The first interval example also shows why the conclusion is a.e. even under the full local hypotheses.
+
+**The decomposition interface [Lean].** The fixed instance `haveLebesgueDecomposition_of_sigmaFinite` requires an s-finite numerator and a $\sigma$-finite reference measure. Here the open covers give both measures $\sigma$-finite, which supplies s-finiteness of the numerator as well. The read interfaces are the decomposition identity, measurability, singularity and a.e. density uniqueness for a $\sigma$-finite reference. The underlying existence proof and the general uniqueness machinery remain named inputs. The differentiation proof uses the covering to prove a pointwise limit and reconstructs a density in the absolutely continuous case. The decomposition gives an identity on measurable sets before any shrinking family is chosen. [Decomposition/Lebesgue.lean:72–117](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Decomposition/Lebesgue.lean#L72-L117) · [Density identification](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Decomposition/Lebesgue.lean#L568-L592) · [Existence instance](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Decomposition/Lebesgue.lean#L935-L965)
+
+**The same average and mollifier [Lean, read].** For measurable nonnegative $F$ of finite lower integral, take $\rho=\mu.\mathrm{withDensity}(F)$. This is a finite measure. On eventual measurable $A$, its mass is $\int_A F\,d\mu$, and its Radon–Nikodym density relative to $\mu$ is $F$ a.e. Substitution gives exactly the normalized lower integral in `ae_tendsto_lintegral_div'`. The next theorem transfers the conclusion to the specified a.e. measurable representative. The existing norm-average proof uses the same scalar statement for distances to countably many values, with finite-mass cutoffs and local integrability. A2's `MollLeClosedBall.lean:28–34` consumes the closed-ball norm average at the fixed center $x$ and $K=1$. At lines 53–55 the weighted-average lemma uses it with local integrability, kernel mass tending to one, support in the ball and a bound by a constant over ball volume. `RegBall.lean:20–30` uses that mollification limit and uniqueness to identify the regular representative a.e. on the ball. [Scalar average](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/Differentiation.lean#L743-L765) · [Closed-ball consumer](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Covering/DensityTheorem.lean#L150-L155) · [Weighted average](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/Average.lean#L770-L825)
+
+**Printed comparisons [Paper].** John K. Hunter's *Measure Theory*, UC Davis notes listed July 2011, Chapter 6, Theorem 6.27, pp. 75–77, gives existence and uniqueness of the Lebesgue–Radon–Nikodym decomposition for a $\sigma$-finite signed measure and a $\sigma$-finite positive reference. Theorem 6.10, pp. 68–70, differentiates locally integrable scalar functions using centered Euclidean balls. The proof here follows the particular general Vitali-family development in the pinned Mathlib file. Its header credits Sébastien Gouëzel and cites Federer's *Geometric Measure Theory*, `2.9. The two interval models and the failure example are textbook calculations. The proof correspondence has author-level [Lean, read] status. Independent review of this proof, pinned kernel replay and compiled reachability from `Main` are [Open]. [Hunter, Chapter 6](https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes_ch6.pdf) · [Federer, 1996 reprint](https://doi.org/10.1007/978-3-642-62010-2)
+
+
+[Declaration and consumer map](../sources/SOURCES.md#ch03-vitali-radon-nikodym-ratio-sources)
 
 #### A normalized holomorphic logarithm on a zero-free disk
 

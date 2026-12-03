@@ -3643,3 +3643,7 @@ Levent Alpöge with Claude supplied the fixed A2 Smith approximation, phase tran
 
 - **Jean-Pierre Serre, Levent Alpöge with Claude, and Mathlib contributors.** Serre gives the classical induced-character normalization. A2 supplies the two independent finite general linear group implementations and their consumers, using Mathlib's finite group and matrix infrastructure. [Declaration register](sources/SOURCES.md#chapter-13-three-block-harishchandra-associativity)
 - **This book.** Hongmin Li with OpenAI Codex assistance gives the proof via the same flag, explicit fiber counts and denominator cancellations, and two worked examples with failure tests. [§13.4.27](chapters/13-greens-theorem-and-the-literature-layer.md#13427-harishchandra-associativity-counts-the-same-flags)
+
+### Chapter 3 §3.4.1 — Vitali measure ratios
+
+Sébastien Gouëzel supplies the pinned general differentiation proof. Oliver Nash supplies the closed-ball wrapper used by Levent Alpöge with Claude in A2. Hunter gives the printed comparison for scalar differentiation and Lebesgue decomposition, and the Mathlib header cites Federer. Hongmin Li with OpenAI Codex supply the textbook proof correspondence, the two interval computations and the failure example without local finiteness. This subsection has author-level [Lean, read] status. [Chapter 3](chapters/03-landau-window-criterion.md#vitali-radon-nikodym-ratio) · [Declarations and literature](sources/SOURCES.md#ch03-vitali-radon-nikodym-ratio-sources)
