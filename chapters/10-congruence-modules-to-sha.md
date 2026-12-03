@@ -5799,6 +5799,10 @@ The same matrix tests the same residues before and after extension. Any solution
 
 [The intersection theorem](10-adic-compatible-ideals-intersection.md#adic-compatible-ideals-intersection) recovers each original layer on the completed ring by lifting elements through the compatible tower.
 
+#### 10.4.12.10 Detecting ideal sheaves on all adic reductions
+
+[The detection theorem](10-proper-adic-reduction-detection.md#proper-adic-reduction-detection) passes from every power reduction to the original ideal sheaf by a uniform affine annihilator and the closed image of the possible failure locus.
+
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
 #### Motivation

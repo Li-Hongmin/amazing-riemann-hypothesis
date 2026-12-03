@@ -85,6 +85,7 @@
 - [10. From congruence modules to Tate–Shafarevich groups](chapters/10-congruence-modules-to-sha.md)
   - [Noetherianity of an adically complete ring (§10.4.12.8)](chapters/10-adic-complete-ring-noetherian-lift.md)
   - [Recovering compatible ideals by intersection (§10.4.12.9)](chapters/10-adic-compatible-ideals-intersection.md)
+  - [Detecting ideal sheaves on all adic reductions (§10.4.12.10)](chapters/10-proper-adic-reduction-detection.md)
 <!-- Chapter 10 includes §10.4.7.14.1 (#1047141-from-finite-detectors-to-a-continuous-lattice-cocycle) on compatible finite detectors and lattice recovery, linked from §10.4.7.14. -->
 <!-- Chapter 10 includes §10.4.7.14.2 (#1047142-finite-cocycle-sets-and-nonboundary-lifts) on finite cocycle sets and nonboundary lifts. -->
 <!-- Chapter 10 includes §10.4.7.14.3 (#1047143-a-common-uniformizer-bound-for-a-divisible-cocycle) on the common uniformizer bound, linked from §10.4.7.14.2. -->
