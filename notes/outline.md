@@ -728,6 +728,8 @@ Chapter 7 [§7.4.3.22](../chapters/07-chains-of-theta-lifts.md#74322-smooth-acti
 
 **Chapter 2, §2.6.4 (P1/P3).** Unique prime exponents identify each finite product with the sum over positive integers supported on those primes. An absolute tail establishes convergence over all finite prime sets. The Dirichlet wrapper then gives the same series used in the Gauss and level-change branches. [§2.6.4](../chapters/02-functional-equations-and-primitive-characters.md#natural-number-euler-product)
 
+**Chapter 2, §2.6.4.1 (P1/P3).** Least-divisor descent and Euclid cancellation give unique prime counts. The two inverse fields recover the new-prime exponent and the residual product in the original insertion. [Subsection](../chapters/02-functional-equations-and-primitive-characters.md#natural-prime-factorization-for-euler-products)
+
 **Chapter 1, §§1.3.2.2–3.** The odd theta derivative and its two endpoint bounds supply the Mellin reflection. Unit reindexing and proper-divisor conductor descent supply the primitive Gauss shift, followed by the Euler-factor identity for level change. The worked examples use moduli $3,4,6,8,12$ and retain the modulus-one case and the counterexamples for zero divisors and absent finiteness. Chapter 2 uses the same unit reduction and primitive character. [§1.3.2.2](../chapters/01-statement-and-fidelity.md#1322-producing-odd-theta-inversion-and-primitive-fourier-shifts) · [§1.3.2.3](../chapters/01-statement-and-fidelity.md#1323-conductor-descent-nonunit-gauss-vanishing-and-the-imprimitive-bridge)
 
 ### Chapter 11 finite Tate cup and the two-degree shift

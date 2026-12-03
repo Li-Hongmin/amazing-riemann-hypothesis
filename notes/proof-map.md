@@ -1360,6 +1360,8 @@ Named library inputs retained at `[Lean]` statement level: `Finite.injective_iff
 
 ### P1/P3, Chapter 2 §2.6.4
 
+[§2.6.4.1](../chapters/02-functional-equations-and-primitive-characters.md#natural-prime-factorization-for-euler-products) supplies author-level local R3 for the arithmetic producers in the pinned natural-prime and factorization files. The existing insertion and finite-product proofs retain their earlier reading records. The direct A2 product call is rechecked at R2 here. [Declaration record](../sources/SOURCES.md#ch02-natural-prime-factorization-sources)
+
 Local R3 [Lean, read] for the finite-support bijection at `SmoothNumbers.lean:197–232`, the finite expansion and complementary tail in `EulerProduct/Basic.lean:85–136,175–200`, the geometric specialization at `:285–292,346–378`, and the summand, convergence and value wrappers at `EulerProduct/DirichletLSeries.lean:33–132`. The two direct level-change argument rewrites take the same $s$ with $\Re s>1$. The original A2 Gauss estimate uses the inverse character at its original $w$. Identifying that right-hand series with a prime product on $\Re w>1$ is the textbook comparison. The existing Möbius inverse, negative logarithmic derivative and ray-ideal exponentiation keep their review records. New independent review and Lean replay remain open. [Chapter 2, §2.6.4](../chapters/02-functional-equations-and-primitive-characters.md#natural-number-euler-product) · [Declarations](../sources/SOURCES.md#ch02-natural-number-euler-product-sources)
 
 ### Chapter 11 finite Tate cup and the two-degree shift

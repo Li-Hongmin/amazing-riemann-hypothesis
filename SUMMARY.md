@@ -13,6 +13,7 @@
 # Part I. The analytic endgame
 
 - [2. One half-plane implies everything: functional equations and primitive characters](chapters/02-functional-equations-and-primitive-characters.md)
+<!-- Chapter 2 includes §2.6.4.1 (#natural-prime-factorization-for-euler-products) on natural prime factorization and the Euler insertion. -->
 <!-- Chapter 2 includes §2.3.2.7.9 (#conditional-jensen) on closed convex constraints and conditional Jensen. -->
 <!-- Chapter 2 includes §2.3.2.7.10 (#l2-increasing-observations) on the L2 limit of increasing observations. -->
 <!-- Chapter 2 includes §2.3.2.10 (#finite-measure-converse-and-subsequence-criterion) on finite measure and the subsequence criterion. -->
