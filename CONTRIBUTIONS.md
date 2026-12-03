@@ -2821,6 +2821,13 @@ Levent Alpöge with Claude supplied the A2 proofs of the short-frame, genus scal
 - **Levent Alpöge with Claude.** A2 uses finite-presentation projectivity on the original lattice quotient to construct its flag retraction. [A2](sources/SOURCES.md#a2) · [Original quotient](sources/SOURCES.md#chapter-9-saturation-and-integral-projection)
 - **Hongmin Li with Codex assistance.** Reconstructed the natural square and its elementwise lifts, worked both example pairs and checked the separation hypothesis by deletion. [§9.4.47](chapters/09-heights-slopes-and-near-orthogonality.md#flatness-and-character-extension)
 
+### Chapter 9 testing flatness on finitely generated subideals (§9.4.48)
+
+- **Mathlib contributors.** The file credits list Kim Morrison and Johan Commelin for the finite tensor representatives, Junyan Xu for the finitely generated submodule system and equality producer, and Jujian Zhang for the tensor comparison of directed limits. The flatness files credit Johan Commelin, Jujian Zhang and Yongle Hu. [Pinned declaration register](sources/SOURCES.md#chapter-9-finite-subideal-tensor-tests)
+- **The Stacks Project authors.** The printed directed-limit and flatness arguments supply the cited mathematical precedents. [*Commutative Algebra*, pp. 12, 24, 87–88](https://stacks.math.columbia.edu/download/algebra.pdf)
+- **Levent Alpöge with Claude.** A2 supplies the original arithmetic quotient, projection and flag-lift applications. [A2](sources/SOURCES.md#a2)
+- **Hongmin Li with Codex assistance.** Reconstructed the finite representatives and later-stage equality, worked out the infinite-variable and dual-number witnesses, and traced the primed and unprimed tests to their actual calls. [§9.4.48](chapters/09-heights-slopes-and-near-orthogonality.md#finite-subideal-tensor-tests)
+
 ### Chapter 15 finite local extension norms and Haar
 
 Classical inputs are the complete DVR extension and norm comparison in Andrew V. Sutherland’s Lecture 10, and the residue-normalized Haar convention described by J. S. Milne. The A2 archive supplies the order proof, residue cardinality, Haar scaling and quadratic wrappers with their Whittaker uses. Mathlib supplies the determinant norm and ideal theory. The book connects these proofs to the existing half-density comparison and extends the original quadratic examples with volume and wrong-exponent calculations. [Subsection](chapters/15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus) · [Declaration ledger](sources/SOURCES.md#chapter-15-finite-local-extension-norms-and-haar)
