@@ -19653,3 +19653,76 @@ Mathlib is pinned by `lean/lake-manifest.json:6–13` at `0df444a360eaa60ab8c11d
 | `rectRes_ftc_log`, `rectInt_inv_sub`, `rectangle_residue` | `src/Formalism/LFunctionBounds/LFunctionBoundsProofs/RectResidue.lean:9–186`. The interval FTC uses the slit-plane logarithm at :13. Three edges use the translated points and the left edge uses their negatives at :66–87. The signed endpoint differences give the whole positive circuit integral. |
 
 **Verification.** [Expository] Hongmin Li with OpenAI Codex supplied the classical straight-line proof, the elementary disk integral evaluation and the new exact calculations. [Community] James Shore’s v0.2.1 parent table from Andrew Sutherland’s compiled export gives value-edge paths from the original A2 circle argument principle through `branchProperAtPoint`, and from the rectangle proof through `ex_rect_Fchi` and `exm_core`, to `LFunction_ne_zero_of_half_lt_re` at `Main.lean:8`. New local kernel replay, independent mathematical review and scholarly peer review are [Open]. [Compiled dependency release](https://github.com/james-shore/rh-proof-dependencies/releases/tag/v0.2.1) · [Companion](../chapters/04-rouche-boundary-perturbation.md)
+
+<a id="ch04-riesz-thorin-sources"></a>
+
+## Chapter 4 finite-matrix Riesz–Thorin interpolation
+
+The book’s finite-matrix theorem, including the dual norm lemma, analytic coordinate lemma, norm calculations and counterexamples, is a classical proof written for this companion. [Expository] credits the book's explanation. The published three-lines theorem is its analytic input. The A2 source path below is a separate use of the equal-boundary strip theorem. [Finite-matrix companion](../chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md) · [Three-lines theorem](../chapters/04-vertical-strip-phragmen-lindelof.md#two-different-boundary-bounds)
+
+### Literature
+
+- Marcel Riesz, “Sur les maxima des formes bilinéaires et sur les fonctionnelles linéaires,” *Acta Mathematica* **49**, pp. 465–497. The Crossref print record gives 1926. [Paper] [DOI](https://doi.org/10.1007/BF02564121)
+- G. O. Thorin, *Convexity Theorems, Generalizing Those of M. Riesz and Hadamard, with Some Applications*, Lund doctoral thesis (1948), no. 9 of the Lund mathematics seminar series. The 1948 edition is catalogued as 57 pages. Attribution of the analytic proof was cross-checked in the course text below. [Paper] [Edition record](https://openlibrary.org/books/OL14241723M/Convexity_theorems_generalizing_those_of_M._Riesz_and_Hadamard)
+- Daniel W. Stroock, *Topics in Fourier Analysis*, MIT OpenCourseWare RES.18-015, Spring 2024 posting, §22, printed pp. 67–69 (PDF pp. 68–70). The proof of Theorem 22.1 uses analytic powers with fixed phases on simple functions and Lemma 22.2 applies three lines. Those proof pages were checked online. The finite proof handles the two infinite input endpoints directly and uses finite sums throughout. PDF SHA-256 `1c6ac3aa4777ef6e395f901abd5feeacdc6c7b8dd5ed159e1e04aef5e624dd57`. [Paper] [§22 PDF](https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/mitres_18_015_s24_full_lec.pdf#page=68)
+
+### Fixed Lean source
+
+A2 is Levent Alpöge with Claude's public archive, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, with Lean v4.33.1. Its `lean/lake-manifest.json:10,13` fixes Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The manifest SHA-256 is `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774`. Yury Kudryashov is credited in the Mathlib strip and maximum modulus files. Xavier Généreux is credited in `Hadamard.lean`. [Archive record](SOURCES.md#a2) · [Earlier strip register](SOURCES.md#ch04-vertical-strip-sources)
+
+| Declaration | Fixed source and reading scope |
+| --- | --- |
+| `PhragmenLindelof.vertical_strip` | R3 [Lean, read]. Rotates by multiplication with the imaginary unit and transports the growth filter to the horizontal theorem. [PhragmenLindelof.lean:275–292][rt-v] |
+| `PhragmenLindelof.horizontal_strip` | R3 [Lean, read]. Positive-bound reduction, strict choice of damping rate, uniform decay on the far edges, rectangle bound and removal of the multiplier. The book consumes this via the published strip lesson. [PhragmenLindelof.lean:113–220][rt-h] |
+| `Complex.norm_exp_mul_exp_add_exp_neg_le_of_abs_im_le` | R3 [Lean, read], inherited and checked against the call at line 165. Supplies the multiplier modulus estimate. [Trigonometric/Basic.lean:1249–1265][rt-trig] |
+| `Complex.norm_le_of_forall_mem_frontier_norm_le` | R3 [Lean, read]. Bounded-domain frontier bound used at line 208 of the horizontal proof. [AbsMax.lean:397–418][rt-abs] |
+| `DiffContOnCl`, `Differentiable.diffContOnCl`, `DiffContOnCl.comp`, `DiffContOnCl.mono`, `DiffContOnCl.smul` | Definitions and local R3 [Lean, read] bodies for regularity, rotation and restriction to a rectangle. [DiffContOnCl.lean:31–58][rt-dc], and lines 79–81,107–110. |
+| `Asymptotics.IsBigO.of_bound`, `Asymptotics.IsBigO.exists_pos`, `Asymptotics.isBigO_iff` | Local R3 [Lean, read] for the short source bodies used to enter the bounded case and unpack the uniform eventual majorant. [Asymptotics/Defs.lean:89–124][rt-o], and lines 151–152,251–256. |
+| `Complex.HadamardThreeLines.invInterpStrip`, `F`, `norm_invInterpStrip`, `diffContOnCl_invInterpStrip`, `F_BddAbove`, `F_edge_le_one` | R3 [Lean, read] for the local normalization bodies. The perturbed positive line suprema give analytic powers with whole-strip and edge bounds. [Hadamard.lean:85–209][rt-norm] |
+| `Complex.HadamardThreeLines.norm_mul_invInterpStrip_le_one_of_mem_verticalClosedStrip` | R3 [Lean, read]. Direct call to the equal-boundary strip theorem on the normalized function at line 215. [Hadamard.lean:211–232][rt-call] |
+| `Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip_eps`, `eventuallyle`, `norm_le_interpStrip_of_mem_verticalStrip_zero`, `norm_le_interpStrip_of_mem_verticalClosedStrip₀₁`, `norm_le_interp_of_mem_verticalClosedStrip₀₁'` | R3 [Lean, read] for the local bodies. Undo the normalization, let the perturbation tend to zero, extend to the closure, then bound the line suprema by the supplied constants. [Hadamard.lean:399–519][rt-unit] |
+| `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'` | R3 [Lean, read]. Public arbitrary-width version. It uses affine rescaling and the unit-strip lemma. This is a formal counterpart of the bounded three-lines input. [Hadamard.lean:608–619][rt-public] |
+| `Differentiable.const_cpow` | R2 [Lean] here for the interface at the normalization call in `Hadamard.lean:123–130`. [Pow/Deriv.lean:159–161][rt-pow] |
+
+Source SHA-256 values were checked against the pinned Mathlib files and the external A2 archive.
+
+| File | SHA-256 |
+| --- | --- |
+| `Mathlib/Analysis/Complex/Hadamard.lean` | `fa390c823cb1159cd4e5e03807246a033236c31132b9c68724ed0f16f79ce9cc` |
+| `Mathlib/Analysis/Complex/PhragmenLindelof.lean` | `bfc7d04dc63ca19ed4545a59fba533ea80883bea0414bc6411704f0a29463c78` |
+| `Mathlib/Analysis/Complex/AbsMax.lean` | `2cff3d160fdfc64073b6071b842772e8224a255c2aed0389d7971923cc00d4c8` |
+| `Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean` | `00f647ae54ddeef8ccb4bb194aa104bc92ae548714e80ec6de37e07cb7d7dd02` |
+| `Mathlib/Analysis/SpecialFunctions/Pow/Deriv.lean` | `1c42da13b6121a76de1ec5cbc49833cbdaa71901c7c9d5e3b44bdf33b2c1c481` |
+| `Mathlib/Analysis/Calculus/DiffContOnCl.lean` | `f92c0e5d152effda40b933dfc7936160ea359a076aa54e628b1faeab5d930e90` |
+| `Mathlib/Analysis/Asymptotics/Defs.lean` | `9d9f03b59c6a8ca243954c72b150d79eaba2c2ffb5ca2f8d9ed55bdaebe8eb1b` |
+| `src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/CompletedLStripBounds.lean` | `0cfc7bdf9dcef3ac7ebe4a5373ee03f40161da0383ca612e67e59e9d2f52c139` |
+| `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/CompletedHeckeLBoundedInVerticalStrips.lean` | `0815a9cac772c3337eb994633a1c8f64c5ef45e09db701cbaff5d87b5b1f6828` |
+| `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/NormCompletedHeckeLCMOneLePhragmenLindelofStatement.lean` | `11447a28238bd56c808951952e7845f12106234542abd7c12b3fad9f7c446bdd` |
+| `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/NormCompletedHeckeLCMOneLePhragmenLindelof.lean` | `f87b55b77d1e2d98175a487b137c5b2414b5efee50c5ef19de18777c7ff52a09` |
+
+### Actual A2 use and evidence
+
+A2 paths start at `lean/`. Let D denote `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/`.
+
+| Declaration | Source and scope |
+| --- | --- |
+| `GlobalTheory.HeckeLOneBound.pl_strip` | R3 [Lean, read]. `D/NormCompletedHeckeLCMOneLePhragmenLindelof.lean:50–60` consumes entire differentiability, an independent uniform bound and equal line bounds. Line 54 calls `vertical_strip`; lines 55–60 provide zero growth parameters. |
+| `GlobalTheory.HeckeLOneBound.norm_heckeL_one_le` | R3 [Lean, read]. Same file lines 99–179. The completed witness and its bound are obtained at 115. The right-line comparison and the reflected left bound run at 130–155, and 157–159 apply the wrapper to the same witness at $1$. Lines 161–179 divide out the completion factor. |
+| `IsCompletedL`, `BoundedInStrips`, `CompletedLBoundedInStrips`, `IsCompletedL.eq_mul` | Definitions and identity body read in `src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/CompletedLStripBounds.lean:15–24,39–42`. The entire function and the whole-strip bound come from distinct fields of one witness. |
+| `GlobalTheory.HeckeStrip.completedLBoundedInStrips` | R3 [Lean, read]. `D/CompletedHeckeLBoundedInVerticalStrips.lean:17–53`. The bound for the finite sum is assembled at 46–53 from named partial-series inputs. |
+| `GlobalTheory.T.norm_completedHeckeL_CM_one_le_phragmenLindelof` | R3 [Lean, read]. The public forwarding wrapper calls the actual A2 consumer. `D/NormCompletedHeckeLCMOneLePhragmenLindelofStatement.lean:10–16`. |
+| `GlobalTheory.Published.HeckeFunctionalEquationAbs` and `GlobalTheory.T.norm_heckeLFunction_le_zeta_three_halves_pow` | R2 [Lean] arithmetic interfaces at the A2 consumer. The prior strip register records the remaining immediate inputs and outer source edges. |
+
+R1 locates a declaration and its type. R2 covers the named interface, and R3 covers the local proof body. The complete matrix theorem's Lean declaration is [Open] after a name, topic and source search in A2 and the pinned Mathlib. The author-level finite-matrix mathematical proof and local Lean source reading are recorded here. Independent mathematical review of the matrix lesson, Lean kernel replay of the strip slice, compiled declaration-level reachability from `Main`, and scholarly peer review are separately [Open]. The strip lesson has a same-model first review in the project records. [Earlier strip register](SOURCES.md#ch04-vertical-strip-sources)
+
+[rt-v]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/PhragmenLindelof.lean#L275-L292
+[rt-h]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/PhragmenLindelof.lean#L113-L220
+[rt-trig]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean#L1249-L1265
+[rt-abs]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/AbsMax.lean#L397-L418
+[rt-dc]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Calculus/DiffContOnCl.lean#L31-L58
+[rt-o]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Asymptotics/Defs.lean#L89-L124
+[rt-norm]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L85-L209
+[rt-call]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L211-L232
+[rt-unit]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L399-L519
+[rt-public]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L608-L619
+[rt-pow]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Pow/Deriv.lean#L159-L161

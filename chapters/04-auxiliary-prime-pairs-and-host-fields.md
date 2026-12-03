@@ -1130,6 +1130,8 @@ argument behind the pinned `PhragmenLindelof.vertical_strip` and the growth thre
 [archive application](04-vertical-strip-phragmen-lindelof.md#where-the-archive-uses-the-theorem)
 follows A2's completed-Hecke witness through `GlobalTheory.HeckeLOneBound.pl_strip`.
 
+The separate [Finite-matrix Riesz–Thorin interpolation lesson](FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md) uses the companion's three-lines inequality to pass from two operator endpoint estimates to an intermediate norm bound.
+
 Masullo's draft *The Music of the Primes* never introduces auxiliary prime pairs $(q, d)$, CM host
 fields, character-family mean squares, zero-density estimates, or duality and large-sieve
 inequalities: because his strategy works directly

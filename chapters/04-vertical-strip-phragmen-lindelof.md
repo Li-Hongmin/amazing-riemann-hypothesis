@@ -85,6 +85,8 @@ $$
 $$
 The logarithms used here are ordinary real logarithms of positive constants. This derivation and Example 1 are [Expository]. The pin also contains a bounded-strip three-lines proof. Its normalized unit-strip lemma calls `vertical_strip`. [Pinned Hadamard.lean:211–231](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L211-L231)
 
+The [Finite-matrix Riesz–Thorin interpolation companion](FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md) applies this bounded-strip inequality to a scalar pairing of a matrix with two analytic test vectors. It gives the full finite-dimensional operator estimate and the sharp normalized discrete Fourier bound.
+
 ## Example 2. Scale the strip used in A2
 
 A2 uses $a=-1/2$ and $b=3/2$. The map $z=-1/2+2\zeta$ sends $0\le\Re\zeta\le1$ to this closed strip, and $\lvert\Im z\rvert=2\lvert\Im\zeta\rvert$. Thus a growth rate $c=\pi/8$ in $z$ becomes $2c=\pi/4$ in $\zeta$, below the unit-strip threshold $\pi$. The point $z=1$ maps to $\zeta=3/4$. The centered multiplier with $d=\pi/4$ in $z$ has argument
