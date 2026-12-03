@@ -4018,3 +4018,8 @@ Hongmin Li with OpenAI Codex wrote the English derivation of the right correctio
 ### Chapter 13 §13.4.36 — One denominator for a polynomial and its coefficient lift
 
 Mathlib contributors provide the fixed localization and polynomial lift declarations. The Stacks Project documents the fraction construction. Hongmin Li with Codex prepared the textbook proofs, the integer and cusp ring examples, the declaration map and the handoffs to the primitive lcm and coefficient-prime sections. The book records local author-level source reading for the cited declarations. [Textbook](chapters/13-finite-common-denominator-polynomial-lift.md#ch13-common-denominator) · [Sources](sources/SOURCES.md#ch13-common-denominator-sources)
+
+### Chapter 9 spectrum upper hemicontinuity
+
+- **Formal sources.** Jireh Loreaux is credited in the pinned Mathlib spectrum, hemicontinuity and CFC continuity files. Heather Macbeth is credited in the units file and Frédéric Dupuis in the exponential and logarithm file. Levent Alpöge with Claude supply the original A2 polar logarithm and its use in the continuous polar decomposition. Gerald Teschl gives the classical operator resolvent estimates. [Source record](sources/SOURCES.md#chapter-9-spectrum-upper-hemicontinuity)
+- **This book.** Hongmin Li with Codex explains uniform invertibility on the compact complement, constructs the common compact spectral set and checks the passage to the real self-adjoint unit domain in the original consumer. The chapter includes direct matrix, multiplier and boundary calculations. [Textbook section](chapters/09-spectrum-upper-hemicontinuity.md)

@@ -2,6 +2,8 @@
 
 **Motivation.** In the polar factorization $g=k\exp X$, the unitary factor disappears from the product $g^\dagger g=\exp(2X)$ when $X$ is Hermitian. Recovering $X$ therefore calls for the same logarithm that inverts the exponential on Hermitian matrices. The inverse polar coordinates also need this recovery to depend continuously on $g$. Chapter 14 supplies the continuous functional calculus for each fixed operator. Here the matrix itself varies in a fixed finite-dimensional space. [Continuous functional calculus and the positive square root](https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/14-masullos-trace-formula-route.html#continuous-functional-calculus-and-the-positive-square-root)
 
+The [spectrum perturbation section](09-spectrum-upper-hemicontinuity.md) proves the general common compact-set result used by the pinned continuity theorem. The calculation below gives the positive matrix interval explicitly.
+
 **Example 1 [Expository] (a rotating positive definite matrix).** For $0\le t<1$ put
 $$
 c_t=\frac{1-t^2}{1+t^2},\qquad s_t=\frac{2t}{1+t^2},\qquad
