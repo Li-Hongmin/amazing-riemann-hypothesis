@@ -20,6 +20,8 @@ read in full (Section 4.7). The prime number theorem in progressions modulo divi
 moduli, Siegel's lower bound and the internal lemmas of the Perron contour tail were read at
 statement level (`R2` / `[Lean]`). Sections 4.8–4.10 later read local proof bodies for the Perron tail with its Perron and local-zero suppliers (§§4.8.7–4.8.8), the candidate count and the relative progression estimate, including its numerical lemma (§4.10.5), the differencing step of its far range (§4.10.6), the residual of the smoothed explicit formula (§4.10.7), its local expansion and rectangle identity (§4.10.8), and the uniform polynomial-growth supply in the half-plane $\Re s \ge 1/2$ (§4.10.9); the deeper analytic suppliers remain at `R2`. We distinguish the two tags explicitly throughout.
 
+The companion section [Inverse trigonometric derivatives and square-root endpoints](04-inverse-trigonometric-derivatives-and-endpoints.md) differentiates the real phase across the imaginary axis and traces the existing logarithm and power calls used below.
+
 [Section 4.4.5.1](#4451-why-coprime-twists-stay-primitive) proves the exact conductor formula for the coprime twists used in both sieve stages.
 
 [§4.8.7.7](#p13-twisted-von-mangoldt) proves the twisted von Mangoldt series identity used in the Perron numerator.

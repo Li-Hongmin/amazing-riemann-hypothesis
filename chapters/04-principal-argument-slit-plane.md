@@ -4,6 +4,8 @@
 
 To form the principal logarithm of a nonzero complex number, we need its modulus and a real angle for its direction. The modulus is already continuous. The angle requires a choice of representative, and the representatives just above and below the negative real axis approach different endpoints. This matters when differentiating the principal power near a positive real base. The base can move in the complex plane even though the final formulas for de-smoothing and the Dirichlet partial sum are used on real intervals. We construct the precise angle used by the existing power and prove its continuity at every point where that argument is needed. [Principal complex power](04-principal-complex-power-differentiation.md)
 
+The sequel, [Inverse trigonometric derivatives and square-root endpoints](04-inverse-trigonometric-derivatives-and-endpoints.md), uses these same half-plane formulas to differentiate the real phase across the imaginary axis.
+
 ## Worked examples
 
 **A horizontal line across the imaginary axis.** Take $z(t)=t+i$ for real $t$. Its modulus is $r(t)=\sqrt{1+t^2}$ and its unit direction has coordinates $(t/r(t),1/r(t))$. The direction is in the upper semicircle, where the angle with cosine $t/r(t)$ is unique in $(0,\pi)$. Its sine there is $\sqrt{1-t^2/r(t)^2}=1/r(t)$, so

@@ -367,6 +367,8 @@ Kinds: `proof` · `formalization` · `compilation/kernel check` · `review` · `
 
 ## Mathlib
 
+- **Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo, Calle Sönne and Benjamin Davidson** are the credited authors of the pinned inverse trigonometric derivative file. The real square-root file credits **Mario Carneiro, Floris van Doorn and Yury Kudryashov**. **Ranjan Roy and Frank W. J. Olver** give the classical principal derivative formulas. **Levent Alpöge with Claude** supply the A2 consumer proofs. [Chapter 4 source record](sources/SOURCES.md#ch04-inverse-trigonometric-sources)
+
 - **Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo, Calle Sönne, Sébastien Gouëzel, Rémy Degenne and David Loeffler** are the pinned power files’ authors. The principal-log files credit **Hughes, Sudhir, Lo, Sönne and Benjamin Davidson**. The exponential derivative file credits **Hughes, Sudhir, Lo and Sönne**, and the complex power integral file credits **Davidson**. [Chapter 4 declaration register](sources/SOURCES.md#ch04-principal-complex-power-sources)
 
 - For Chapter 3's endpoint-to-logarithm chain, the pinned headers credit **Zhouhang Zhou and Yury Kudryashov** for filter integrability and the Bochner FTC, **Yury Kudryashov, Patrick Massot and Sébastien Gouëzel** for interval integration and its FTC, **Ian Jauslin, Alex Kontorovich and Oliver Nash** for primitives on complex disks, and **Yury Kudryashov** for the Cauchy integral file. [Source record](sources/SOURCES.md#chapter-3-local-integrability-at-a-filter)
@@ -614,6 +616,8 @@ Claude Code supplies the archive machine-check record [Community].
 - **Archive application.** Levent Alpöge with Claude use the lemma on the real-linear archimedean coordinate map in A2 and transport the estimate to `realSize`. [Consumer record](sources/SOURCES.md#chapter-19-quantitative-inverse-bounds-for-real-adelic-charts)
 
 ## Our contributions
+
+- **Hongmin Li with OpenAI Codex** wrote the Chapter 4 exposition of clipped inverse derivatives, endpoint asymptotics, the sharp Hölder estimate and the two phase calculations, and traced the original power and tail calls. [Chapter 4 companion](chapters/04-inverse-trigonometric-derivatives-and-endpoints.md)
 
 ### Chapter 12 quotient norms and dual distance
 

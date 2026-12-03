@@ -1212,3 +1212,5 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 ### Chapter 12 quotient norms and dual distance
 
 [Closed subspaces, quotient norms, and dual distance](../chapters/12-closed-subspace-quotient-and-dual-distance.md) follows the Schwarz and Hahn–Banach companions. It proves the norm topology on the quotient, completeness by summable lifts, the annihilator isometry and exact pointwise distance attainment. Its examples include the maximum norm, null sequences in bounded sequences, and an unattained nearest-point infimum for a closed hyperplane. Chapter 2 supplies the earlier Hilbert projection comparison.
+
+**Chapter 4, inverse trigonometric derivatives.** The companion supplies the exact interior derivatives and exterior constant derivatives, the four endpoint asymptotics and optimal Hölder order, and the real phase differential on the established slit plane. The same inverse continuity, principal logarithm and strict power proofs supply the original calls. [Textbook](../chapters/04-inverse-trigonometric-derivatives-and-endpoints.md) · [Source register](../sources/SOURCES.md#ch04-inverse-trigonometric-sources)
