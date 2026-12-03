@@ -269,6 +269,8 @@ Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and
 
 **Chapter 18 §18.3.43 (P18).** [Lean, read] Identify the original stalks by flattening fractions, compute the induced maps on germs, and apply the open immersion to the original DVR pullback. [Proof and calculations](../chapters/18-localization-stalk-isomorphism.md#ch18-localization-stalk-isomorphism)
 
+**Chapter 18 §18.3.44 (P18).** Fill the three away fields on the original DVR fraction field. Compute both fraction maps and the comparison after changing the uniformizer. [Proof and calculations](../chapters/18-dvr-fraction-field-away.md#ch18-dvr-fraction-field-away)
+
 - **Chapter 12, P14, §12.4.4.** Teach the odd-rank seed’s finite étale holomorphic Lefschetz input using a permutation matrix, then prove the conditional formula by clopen trace gluing and the integral Čech assembly. Follow the actual Hecke specialization to `GeoOne`. [Chapter 12](../chapters/12-galois-representations-and-local-langlands.md#the-holomorphic-lefschetz-input-to-the-odd-rank-seed)
 
 - **P14, Chapter 12.** After the two-leg formula, compute the local weight in dimensions one and two, then prove the chart identity through the cochain lift, exterior trace, Koszul comparison and reduced-fibre trace. [Local Lefschetz weight](../chapters/12-galois-representations-and-local-langlands.md#from-a-finite-étale-chart-to-the-local-lefschetz-weight)

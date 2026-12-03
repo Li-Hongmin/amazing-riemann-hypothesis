@@ -270,6 +270,7 @@ and passes to the required inclusion of ranges. This gives the $K$-algebra embed
 [§18.3.41](#18341-generic-points-and-irreducible-components-of-a-prime-spectrum) identifies the unique generic point of each irreducible closed subset and the minimal primes that index its components.
 [§18.3.42](#18342-why-localization-gives-the-spectrum-of-a-principal-open) identifies localized spectra with the original subspaces, including the principal opens and their restrictions used in §§18.3.38–39.
 [§18.3.43](#18343-the-same-local-ring-on-a-localized-spectrum) identifies the induced maps of local rings and proves the principal-open immersion used by the original DVR pullback.
+[§18.3.44](#18344-the-fraction-field-of-a-dvr-by-inverting-one-element) constructs the original fraction-field model of that principal open.
 
 ### 18.3.1 Motivation: where $p$-adic and cohomological edge hypotheses hide
 
@@ -4155,6 +4156,15 @@ Let $A=S^{-1}R$ and let $\mathfrak q=\mathfrak pA$ correspond to $\mathfrak p$ d
 
 For $S$ the powers of $f$, §18.3.42 gives the open image $D_R(f)$. The isomorphisms on germs identify the sheaf maps on that open, giving the open immersion of schemes. In A2 this is the open immersion for the original DVR fraction-field map. Its pullback to $X$ is the principal open of the pulled-back uniformizer, which is the open used in the restriction of global functions. [Full proof and hand calculations](18-localization-stalk-isomorphism.md#ch18-localization-stalk-isomorphism) · [Fixed declarations](../sources/SOURCES.md#ch18-localization-stalk-sources)
 
+
+### 18.3.44 The fraction field of a DVR by inverting one element
+
+Let $V$ be the original DVR, $\varpi$ its specified irreducible, and $i:V\to K=\operatorname{Frac}(V)$ the original algebra map. Nonzero powers of $\varpi$ have unit image. For an arbitrary fraction $x/y$ with $y=u\varpi^n$, the equation $(x/y)i(y)=i(x)$ gives $(x/y)i(\varpi^n)=i(xu^{-1})$. Equality of images of original scalars has witness $1$ by injectivity. These three fields give the away model on $K$ itself and hence the canonical $V$-algebra isomorphism
+$$
+V[1/\varpi]\longrightarrow K,\qquad
+[a,\varpi^n]\longmapsto a/\varpi^n.
+$$
+In the inverse direction the original fraction $x/y$ maps to $[xu^{-1},\varpi^n]$. If $\varpi'=w\varpi$ with $w\in V^\times$, the canonical comparison of the two quotient models sends $[a,\varpi^n]$ to $[aw^n,(\varpi')^n]$ and fixes every original scalar. This is the model comparison behind the fraction-field map used in §18.3.43. [Full proof and hand calculations](18-dvr-fraction-field-away.md#ch18-dvr-fraction-field-away) · [Fixed declarations](../sources/SOURCES.md#ch18-dvr-fraction-field-away-sources)
 
 ## 18.4 Cluster III — Automorphic purity, unitary base change, Siegel–Weil, and $p$-adic Hodge theory
 

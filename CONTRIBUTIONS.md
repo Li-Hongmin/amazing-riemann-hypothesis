@@ -3681,3 +3681,10 @@ Levent Alpöge with Claude supplied the A2 finite character sum, representative 
 ### Chapter 3 §3.4.1 — Lebesgue–Radon–Nikodym decomposition
 
 The pinned Mathlib file credits Kexing Ying for Lebesgue decomposition, and its unsigned Hahn supplier credits Johannes Hölzl and Loic Simon. Sébastien Gouëzel supplies the downstream measure-ratio proof used in the book. John K. Hunter supplies the July 2011 printed comparison for the classical finite argument and signed $\sigma$-finite theorem. Hongmin Li with OpenAI Codex supply the English source reading, the two hand calculations and the finite-mass failure examples. The source correspondence has author-level [Lean, read] status. [Textbook exposition](chapters/03-lebesgue-radon-nikodym-decomposition.md#lebesgue-radon-nikodym-decomposition) · [Declaration and consumer map](sources/SOURCES.md#ch03-lebesgue-radon-nikodym-sources)
+
+
+### Chapter 18 fraction-field localization (§18.3.44)
+
+<a id="ch18-dvr-fraction-field-away-contributions"></a>
+
+Levent Alpöge with Claude supply the A2 away instance on the original fraction ring and its geometric consumers. Mathlib contributors Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston and Anne Baanen supply the localization and fraction-ring API in the cited files. Amelia Livingston's monoid localization underlies the quotient and mapping properties. Kevin Buzzard is credited in the DVR source file for the normal-form input. The Stacks Project and Andrew V. Sutherland supply the classical references. Hongmin Li's book with OpenAI Codex assistance gives the representative-level proof, the coordinate change over the original ring, the two noncomplete calculations and the dimension-two control, and traces the original A2 consumers. [Textbook section](chapters/18-dvr-fraction-field-away.md#ch18-dvr-fraction-field-away) · [Source and reading scope](sources/SOURCES.md#ch18-dvr-fraction-field-away-sources)
