@@ -4521,3 +4521,10 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Classical literature.** Paul Lévy gives the finite and asymptotically equivalent count alternatives in 1936, §7. David Williams gives the modern martingale proof and the Kronecker interface in Chapter 12 of his 1991 textbook. [Lévy, printed p. 24](https://www.numdam.org/item/JMPA_1936_9_15__11_0.pdf#page=15) · [Sources](sources/SOURCES.md#ch12-conditional-bc-sources)
 - **Community formalization.** Kexing Ying and Mathlib contributors supply the pinned conditional limsup equivalence, convergence and the independent specialization. [Sources](sources/SOURCES.md#ch12-conditional-bc-sources)
 - **Our contribution.** The classical companion proves the relative count asymptotic via a predictable reciprocal weight and gives a finite-compensator stopping proof, two worked examples and a marginal-divergence counterexample. It records the actual spectral-measure calls at the existing A2 reading scope. [Expository] [Textbook section](chapters/12-levy-conditional-borel-cantelli.md)
+
+
+### Chapter 14 · The Hardy reproducing kernel and finite interpolation
+
+- **Classical literature.** Nachman Aronszajn gives the abstract reproducing-kernel framework and the least-norm restriction theorem. [Original article and verified pages](sources/SOURCES.md#ch14-hardy-kernel-sources)
+- **Formal sources and community.** Levent Alpöge with Claude supply the A2 Hermitian bundle Gram, scattering and abstract sharp-restriction applications. Mathlib's generic reproducing-kernel file credits Hampus Nyberg and Yaël Dillies. [Fixed declaration and consumer ledger](sources/SOURCES.md#ch14-hardy-kernel-sources)
+- **Hongmin Li with OpenAI Codex [Expository].** Wrote the explicit half-plane kernel and sharp norm derivation, the finite interpolation proof, and the two worked examples and boundary analysis. [Textbook companion](chapters/14-hardy-reproducing-kernel.md)

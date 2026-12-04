@@ -2625,6 +2625,8 @@ The [Hilbert transform companion](14-hilbert-transform.md) uses this additive Fo
 
 The [Hardy boundary companion](14-hardy-boundary-and-riesz-projections.md) uses these Hilbert bounds for the Riesz projections and the Cauchy representation on the upper half-plane. [Expository]
 
+The [Hardy kernel companion](14-hardy-reproducing-kernel.md) uses that boundary representation to derive the sharp interior evaluation norm and solve the finite minimum-norm interpolation problem. [Expository]
+
 The shift $x\mapsto xe^u$ on the positive multiplicative group becomes
 translation by $+u$ in logarithmic coordinates. Averaging such translations
 gives an operator diagonalized by Fourier transformation. The direction of

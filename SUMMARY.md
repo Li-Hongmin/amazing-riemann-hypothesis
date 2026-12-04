@@ -295,6 +295,7 @@
   - [The Hilbert transform on the real line](chapters/14-hilbert-transform.md)
   - [Maximal truncations and almost-everywhere Hilbert principal values](chapters/14-maximal-hilbert-transform.md)
   - [Hardy boundary values and Riesz projections on the upper half-plane](chapters/14-hardy-boundary-and-riesz-projections.md)
+  - [The Hardy reproducing kernel and finite interpolation](chapters/14-hardy-reproducing-kernel.md)
   - [Weighted Schur test for integral kernels](chapters/WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md)
   - [Dini's theorem and uniform convergence of monotone limits](chapters/14-dini-monotone-limits.md)
   - [Norm-preserving Tietze extension and spectral restriction](chapters/14-norm-preserving-tietze-extension.md)
