@@ -1856,6 +1856,8 @@ and its compact neighborhood control the missing mass and the closed support.
 
 ##### 14.4.2.3.1 Finite-measure simple functions in Lp
 
+The [Riesz–Thorin interpolation companion](14-lp-interpolation.md) uses this density theorem to pass two compatible endpoint bounds to an intermediate class on σ-finite measure spaces. [Expository]
+
 At $p=1$, this density theorem supplies the dense inclusion used to [extend the simple integral](./02-functional-equations-and-primitive-characters.md#banach-dense-extension).
 
 **Motivation.** Lemma E starts with an approximation procedure for indicators
