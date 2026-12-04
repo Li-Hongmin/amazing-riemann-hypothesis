@@ -582,6 +582,8 @@ Chapter 7, [§7.4.3.1](../chapters/07-chains-of-theta-lifts.md#7431-spherical-tr
 
 **Chapter 13, §13.4.45 (P16/P18 finite-group companion).** Prove the two-way Goursat correspondence including uniqueness. Compute the diagonal and equal-sign subgroup of the product of two symmetric groups and a mixed subgroup of the product of cyclic groups of orders four and two. Use §13.4.9.6 for external tensor background. [Companion](../chapters/13-goursat-lemma.md) · [Pinned sources](../sources/SOURCES.md#ch13-goursat-sources)
 
+**Chapter 13, §13.4.46 (P16 finite-group and Brauer companion).** [Expository] Averages a factor set to produce a homomorphic section for a finite abelian normal Hall kernel, then averages the difference of two sections to conjugate their complements by the kernel. Computes the original elements in the symmetric and alternating examples and a nonsplit cyclic example. Proposition 13.11 uses general Schur–Zassenhaus for its normal Sylow kernel. [Companion](../chapters/13-abelian-hall-complements.md) · [Pinned sources](../sources/SOURCES.md#ch13-abelian-hall-sources)
+
 **Chapter 13, [§13.4.16](../chapters/13-greens-theorem-and-the-literature-layer.md#13416-cuspidality-from-unipotent-radical-sums) (P16).** Standard maximal radical sums detect all proper parabolic coinvariants. The criterion supplies module cuspidality in polynomial-label realization and in character exhaustion.
 
 **Chapter 13, [§13.4.18](../chapters/13-greens-theorem-and-the-literature-layer.md#13418-whittaker-averages-and-the-degree-of-a-green-series) (P16).** Whittaker averaging and the parabolic index give the genericity and degree of a squarefree Green series.

@@ -323,6 +323,7 @@
   - [13.4.43 The complex group algebra and matrix Fourier inversion](chapters/13-complex-group-algebra-and-matrix-fourier.md)
   - [13.4.44 The Frobenius kernel theorem](chapters/13-frobenius-kernel-theorem.md)
   - [13.4.45 Goursat’s lemma for subgroups of a finite direct product](chapters/13-goursat-lemma.md)
+  - [13.4.46 Normal abelian Hall subgroups and their complements](chapters/13-abelian-hall-complements.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->
