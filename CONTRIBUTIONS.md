@@ -1,5 +1,12 @@
 # Contributions
 
+## Chapter 7 Birkhoff’s pointwise ergodic theorem (2026-12-04)
+
+- **George D. Birkhoff [Paper] and Terence Tao.** Birkhoff supplies the 1931 almost-everywhere theorem for time proportions in a flow. Tao supplies the modern discrete formulation and the maximum-of-partial-sums and dense-approximation arguments. [Original records](sources/SOURCES.md#ch07-birkhoff-pointwise-sources)
+- **Yury Kudryashov, Lua Viana Reis, Oliver Butterley and the Mathlib community [Lean, read].** Kudryashov supplied the Hilbert contraction theorem and orbit-sum machinery. The pinned average file credits all three, and the a.e. congruence file credits Butterley and Reis. Chapter 2 records the conditional-expectation contributors. [Declaration record](sources/SOURCES.md#ch07-birkhoff-pointwise-sources)
+- **Levent Alpöge with Claude [Lean, read].** A2 supplies the original smooth coefficient projection, finite-quotient averages and local cell consumers. [Archive reading](sources/SOURCES.md#ch07-birkhoff-pointwise-sources)
+- **Hongmin Li with OpenAI Codex [Expository].** Wrote the complete English companion, including the bounded difference approximation, proof of the invariant representative, completion and $L^1$ arguments, and the worked examples. [Textbook](chapters/07-birkhoff-pointwise-ergodic.md)
+
 ## Chapter 7 unitary Cesàro averages (2026-12-04)
 
 - **John von Neumann [Paper] and Frigyes Riesz.** Von Neumann proves the historical flow theorem. Terence Tao's discrete lecture attributes the range-density proof to Riesz. [Source record](sources/SOURCES.md#ch07-unitary-cesaro-sources)

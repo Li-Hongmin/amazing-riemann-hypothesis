@@ -3500,6 +3500,8 @@ Each generator is killed by $A_K$ by input translation invariance. Conversely, i
 
 #### 7.4.3.29 Why fixed vectors complement the coinvariant relations
 
+The classical [pointwise ergodic companion](07-birkhoff-pointwise-ergodic.md) follows the Hilbert norm limit with a proof of almost-everywhere and $L^1$ convergence for a probability-preserving map.
+
 For a Hilbert-space comparison, the [cyclic Cesàro averages](UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md#reading-the-representation-and-averaging-in-chapter-7) give the invariant projection of a single unitary. The original coefficient projection below comes from finite quotients.
 
 The single-cell kernel proof in [§7.4.3.28](#74328-why-compact-subgroup-averaging-needs-no-topology-on-the-representation-space) produces a coefficient vector $u$ that is fixed by a compact open subgroup and represents the same coinvariant class as a vector $v$. The class of $v$ is zero. To conclude that $u=0$, one needs the map from fixed vectors to coinvariants to be injective. To explain the Lean map used at that step, we will also show that every class has a fixed representative. The resulting unique representative is the coefficient projection.
