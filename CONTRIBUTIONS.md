@@ -75,6 +75,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the finite weighted Rayleigh and optimal Poincaré proof, the two-truncation coarea argument with explicit constants, and the point-start total-variation bound. Worked out the lazy cycle and nonuniform example and the negative-spectrum and reducibility boundaries. Traced the A2 producers to their graded Jacquet consumer. [Textbook](chapters/07-reversible-markov-gap.md)
 
+## Chapter 7 numerical range (2026-12-05)
+
+**Classical sources.** Otto Toeplitz and Felix Hausdorff established the classical convexity result. Chi-Kwong Li supplies a modern proof of the two-dimensional elliptical range theorem. Mark Embree and Lloyd N. Trefethen record the spectral inclusion and resolvent precedent, citing Tosio Kato. [Source register](sources/SOURCES.md#ch07-numerical-range-sources)
+
+**Formal sources.** The Mathlib community supplies the pinned inner-product, orthogonal projection, convex combination and Hermitian spectral infrastructure. Levent Alpöge with Claude supplies the cited Gram constructions and their uses in the archive. The separate Atlas Lean project formalizes convexity by a phase and intermediate-value argument. [Pinned sources and formal precedent](sources/SOURCES.md#ch07-numerical-range-sources)
+
+**This book.** Hongmin Li with OpenAI Codex wrote the English proof by two-dimensional compression, the proof of the exterior resolvent estimate, and the three worked examples. The argument is an exposition of classical results. [Chapter](chapters/07-numerical-range.md)
+
 ## Chapter 7 Hoffman–Wielandt spectral perturbation (2026-12-05)
 
 **Classical sources.** Alan J. Hoffman and Helmut W. Wielandt proved the normal-matrix perturbation inequality. Garrett Birkhoff and John von Neumann are credited for the permutation decomposition, and Philip Hall for the finite matching theorem. Djalil Chafaï gives a modern account of the spectral proof and the Jordan perturbation precedent. [Source register](sources/SOURCES.md#ch07-hoffman-wielandt-sources)

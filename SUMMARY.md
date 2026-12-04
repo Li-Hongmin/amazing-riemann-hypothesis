@@ -152,6 +152,7 @@
   - [Finite Markov chains: stationary laws, Cesàro projection, and periodicity](chapters/07-finite-markov-chains.md)
   - [Perron–Frobenius and Collatz–Wielandt for nonnegative matrices](chapters/07-perron-frobenius.md)
   - [Hermitian matrices: Courant–Fischer and interlacing](chapters/07-hermitian-minmax.md)
+  - [The numerical range and the Toeplitz–Hausdorff theorem](chapters/07-numerical-range.md)
   - [The Hoffman–Wielandt inequality for normal matrices](chapters/07-hoffman-wielandt.md)
   - [Jordan chains, sums of powers, and matrix exponentials](chapters/07-jordan-chains-and-matrix-exponentials.md)
   - [Reversible Markov chains: spectral gaps, Poincaré, and Cheeger bounds](chapters/07-reversible-markov-gap.md)
