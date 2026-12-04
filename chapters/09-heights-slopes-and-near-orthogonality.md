@@ -487,6 +487,8 @@ modules), `src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLi
 
 ### 9.4.5 A positive-semidefinite bound for the period rows
 
+The [Hermitian congruence companion](09-hermitian-inertia-and-singular-schur-complements.md) develops the finite-dimensional PSD block test when a principal Gram block has a kernel.
+
 **Motivation.** In the diagonal part of Theorem S, the squared norm of a sum of
 operators expands into a double sum over a finite index set. The terms with
 different indices can contribute positively, even if the individual squared

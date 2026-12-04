@@ -4726,3 +4726,9 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 
 - Rick Durrett supplies the cited classical lattice theorem and Fourier proof precedent. The NIST DLMF supplies Stirling’s expansion. The Mathlib community supplies the pinned characteristic-function, independent-sum, Fubini and Fourier bodies. Levent Alpöge with Claude supplies the A2 real-line convolution and kernel proofs read at the named use sites. [Sources](sources/SOURCES.md#ch12-lattice-local-clt-sources)
 - Hongmin Li with OpenAI Codex supplies the English finite-support exposition, the arithmetic proof of maximal span, the explicit uniform Fourier error budget, worked calculations and boundary analysis, and the source and consumer cross-references. [Textbook](chapters/12-lattice-local-central-limit-theorem.md)
+
+### Chapter 9 · Hermitian congruence and singular Schur complements
+
+- **Classical sources.** J. J. Sylvester supplied the real quadratic-form inertia precedent. Arthur Albert gave pseudoinverse criteria for positive and nonnegative definiteness. David Carlson, Emilie V. Haynsworth and Thomas L. Markham developed the generalized Schur complement. Joel A. Tropp, Nicholas J. Higham and Takashi Sano supply the cited modern formulations. [Bibliography](sources/SOURCES.md#ch09-singular-schur-sources)
+- **Mathlib and A2.** The Mathlib community provides the pinned Hermitian, spectral, PSD and ordinary Schur declarations. Levent Alpöge with Claude supplies the archived Gram determinant and quadratic-minimization applications tied to the invertible-pivot branch. [Declaration map](sources/SOURCES.md#ch09-singular-schur-lean)
+- **This book.** Hongmin Li with Codex supplies the English proofs, the explicit singular kernel transport and the two complex hand calculations, with the zero and empty cases and the bounded source reading. [Companion](chapters/09-hermitian-inertia-and-singular-schur-complements.md)
