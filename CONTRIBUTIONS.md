@@ -4621,6 +4621,12 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Proof archive and community.** Levent Alpöge with Claude provides the fixed Breuil–Kisin disc coefficient and multiplication proofs and their archive consumers. Damiano Testa and the Mathlib community supply the finite Laurent polynomial and localization interfaces. [Declaration ledger](sources/SOURCES.md#closed-annulus-unit-sources)
 - **This book [Expository].** Hongmin Li with OpenAI Codex gives the two-endpoint proof via extremal indices, the exact scalar freedom and geometric inverse estimates, and the $3$-adic calculations comparing endpoint ties, intermediate radii, and finite-extension zeros. [English companion](chapters/ANALYTIC_UNITS_ON_THE_CLOSED_ANNULUS_TEXTBOOK_EN.md)
 
+### Chapter 14 · Beurling’s theorem for the Hardy shift
+
+- **Classical literature.** Arne Beurling proves the cyclic-subspace theorem. Alexandru Aleman, Nathan S. Feldman, William T. Ross and Rajesh K. Srivastava supply the cited modern Hardy presentations. [Editions and pages](sources/SOURCES.md#ch14-beurling-shift-sources)
+- **Community and archive sources.** The Mathlib community supplies the projection, completion, circle Fourier and RKHS machinery at the fixed pin. Levent Alpöge with Claude supply the mapped scattering, Fourier uniqueness and Gram production and consumers in A2. [Declaration record](sources/SOURCES.md#ch14-beurling-shift-sources)
+- **This book [Expository].** Hongmin Li with OpenAI Codex gives the circle $L^1$ uniqueness and multiplier arguments, the proof through successive orthogonal splits, the three hand calculations and the reducing-subspace argument. [English companion](chapters/14-beurling-shift-invariant-subspaces.md)
+
 ### Chapter 14 disk Herglotz representation
 
 - **Classical authors.** Gustav Herglotz supplies the original result on positive real parts, and the coefficient inequality is classical Carathéodory. Conway and Krishnapur supply the cited modern analytic formulations. [Editions and pages](sources/SOURCES.md#chapter-14-disk-herglotz-sources)

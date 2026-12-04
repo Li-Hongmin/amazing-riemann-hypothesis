@@ -314,6 +314,7 @@
   - [The Hardy reproducing kernel and finite interpolation](chapters/14-hardy-reproducing-kernel.md)
   - [Finite Nevanlinna–Pick interpolation](chapters/14-finite-nevanlinna-pick-interpolation.md)
   - [Positive real parts on the disk](chapters/14-disk-herglotz-representation.md)
+  - [Beurling’s theorem for the Hardy shift](chapters/14-beurling-shift-invariant-subspaces.md)
   - [Weighted Schur test for integral kernels](chapters/WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md)
   - [Dini's theorem and uniform convergence of monotone limits](chapters/14-dini-monotone-limits.md)
   - [Norm-preserving Tietze extension and spectral restriction](chapters/14-norm-preserving-tietze-extension.md)
