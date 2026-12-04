@@ -4397,3 +4397,9 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 **Classical sources and community.** Constantin Carathéodory established the Jordan boundary correspondence. Hemasundar and Simha provide the general Jordan separation and continuous index references. Beliaev and Binder, Rojas and Yampolsky provide modern boundary and length–area references. Vincent Beffara and the Mathlib contributors supply the pinned local open-mapping and related analytic interfaces. [Sources and versions](sources/SOURCES.md#ch04-jordan-boundary-sources)
 
 **Our contribution [Expository].** Hongmin Li with OpenAI Codex wrote the proof for Jordan domains, including the coincident-endpoint case, the disk and square calculations, the radial slit comparison and the source map to the interior P13 calls. [Textbook](chapters/CARATHEODORY_JORDAN_BOUNDARY_TEXTBOOK_EN.md)
+
+### Chapter 12 — Doob upcrossings and martingale convergence
+
+- **Classical literature.** Doob's upcrossing and convergence theorems supply the classical setting. Nicholas H. Bingham's notes give the predictable transform, convergence and closed-martingale treatments. Mathlib cites Olav Kallenberg for its finite upcrossing proof. [Source register](sources/SOURCES.md#ch12-doob-sources)
+- **Community formalization.** Kexing Ying is credited in Mathlib's upcrossing, martingale convergence and uniform integrability files. The adjacent filtration file credits Kexing Ying and Rémy Degenne. A2's spectral-measure construction is due to Levent Alpöge with Claude. [Fixed declarations](sources/SOURCES.md#ch12-doob-sources)
+- **Textbook contribution [Expository].** Hongmin Li with Codex wrote the inclusive-horizon settlement proof, the full-measure rational-crossing argument and the clipping and closure proofs, with the three-toss calculation, the doubling game and the example of divergence to infinity. [Chapter 12 companion](chapters/12-doob-upcrossings-and-martingale-convergence.md)

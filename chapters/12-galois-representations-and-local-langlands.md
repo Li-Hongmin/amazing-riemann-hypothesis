@@ -357,6 +357,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [The central limit theorem for iid real variables](12-iid-central-limit-theorem.md) uses the characteristic-function product and a quadratic remainder controlled by the second moment. The real-line Lévy theorem gives the standard normal limit after centering and scaling. [Expository]
 
+The probability companion proves almost sure convergence of first-moment-bounded real martingales and identifies the extra tail condition for convergence in $L^1$. [Expository] [Doob upcrossings and martingale convergence](12-doob-upcrossings-and-martingale-convergence.md)
+
 Continuous evaluation also describes convergence of probability measures acting on continuous tests by integration. The [Portmanteau companion](12-compact-metric-portmanteau.md) explains what this gives for open, closed and boundary-null events.
 
 [Compact convex faces and extreme-point generation](12-compact-convex-faces-and-extreme-point-generation.md) follows Hahn–Banach separation through closed faces and extreme points to the Krein–Milman theorem for a given compact convex set.
