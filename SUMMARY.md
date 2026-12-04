@@ -197,6 +197,7 @@
   - [Weak sequential compactness of probability measures](chapters/12-weak-sequential-compactness-of-probabilities.md)
   - [Uniform tightness and Helly selection on the real line](chapters/12-real-line-tightness.md)
   - [Characteristic functions and Lévy’s continuity theorem](chapters/12-characteristic-functions-and-levy-continuity.md)
+  - [Kolmogorov’s maximal inequality and the strong law](chapters/12-kolmogorov-maximal-inequality-and-strong-law.md)
   - [The central limit theorem for iid real variables](chapters/12-iid-central-limit-theorem.md)
   - [The Portmanteau theorem on a compact metric space](chapters/12-compact-metric-portmanteau.md)
   - [Compact convex faces and extreme-point generation](chapters/12-compact-convex-faces-and-extreme-point-generation.md)

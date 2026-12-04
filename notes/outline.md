@@ -1253,6 +1253,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 [Characteristic functions and Lévy’s continuity theorem](../chapters/12-characteristic-functions-and-levy-continuity.md) follows the real-line selection theorem. It computes shrinking Gaussian and expanding uniform laws, proves uniqueness by Gaussian smoothing, and derives uniform tightness from a small-frequency integral.
 
+[Kolmogorov’s maximal inequality and the strong law](../chapters/12-kolmogorov-maximal-inequality-and-strong-law.md) develops the first-crossing argument for independent centered sums, then uses dyadic endpoint and block estimates with Borel–Cantelli to obtain almost sure convergence. The two finite laws give explicit tail sums, and Cauchy trials illustrate the failure without integrability. [Expository]
+
 [The central limit theorem for iid real variables](../chapters/12-iid-central-limit-theorem.md) continues with the Bernoulli and exponential calculations, the independent-sum transform, the second-moment remainder and the complex power limit. The boundary examples give Cauchy stability and a Gaussian limit for a law with infinite variance at a larger scale. A2 supplies a separate fixed-vector spectral measure.
 
 [The Portmanteau theorem on a compact metric space](../chapters/12-compact-metric-portmanteau.md) continues evaluation with probabilities as positive functionals. Distance cutoffs, null-boundary neighborhoods and layer sets prove the four equivalent conditions and the lower semicontinuous integral bound. The moving Dirac mass and the uniform grid show why setwise convergence is stronger.

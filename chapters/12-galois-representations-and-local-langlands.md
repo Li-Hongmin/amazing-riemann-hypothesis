@@ -353,6 +353,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Characteristic functions and Lévy’s continuity theorem](12-characteristic-functions-and-levy-continuity.md) uses an integral over frequencies near zero to control real-line tails. Gaussian smoothing determines the measure, and Helly selection gives existence and weak convergence. [Expository]
 
+[Kolmogorov’s maximal inequality and the strong law](12-kolmogorov-maximal-inequality-and-strong-law.md) bounds first crossings of centered partial sums and uses the resulting block estimates to prove almost sure convergence of the sample mean at every integer. [Expository]
+
 [The central limit theorem for iid real variables](12-iid-central-limit-theorem.md) uses the characteristic-function product and a quadratic remainder controlled by the second moment. The real-line Lévy theorem gives the standard normal limit after centering and scaling. [Expository]
 
 Continuous evaluation also describes convergence of probability measures acting on continuous tests by integration. The [Portmanteau companion](12-compact-metric-portmanteau.md) explains what this gives for open, closed and boundary-null events.
