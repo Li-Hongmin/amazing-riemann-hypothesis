@@ -1065,6 +1065,8 @@ Write $1=\sum_i r_i a_i$ with $r_i$ algebraic integers and $a_i\in A$. In the ad
 
 The finite-group companion proves Schur–Zassenhaus for abelian normal Hall kernels and constructs the conjugacy of their complements. Here the normal Sylow kernel can be nonabelian, so the complement used above comes from the general existence theorem [Lean]. [§13.4.46](13-abelian-hall-complements.md)
 
+[§13.4.47](13-frattini-burnside-basis.md) explains how prime-order quotients detect generating sets in a finite $p$-group. It uses the dihedral group from the monomial-basis example to illustrate the Frattini quotient and computes the corresponding quaternion and elementary abelian examples.
+
 Write $g=\pi(g)s$ with $s\in Q$, and choose $m$ with $s^{p^m}=1$. Then $g^{p^m}=\pi(g)^{p^m}$. Over $K=\overline F$, the multiset of roots of a matrix power is obtained by raising the original roots individually to that power, as is seen in a triangular basis. Raising to $p^m$ is injective on $K$, so the original root multisets coincide. Base extension simply maps the characteristic polynomial into $K[X]$. Hence $S_k|_E=(S_k|_H)\circ\pi$.
 
 The group $H$ has `AbByP` and order invertible in $K$. Apply input 1 to the base-changed representation on $H$. Write $h b_i=c(h,i)b_{\sigma_h(i)}$ with nonzero $c(h,i)$. Invertibility makes $\sigma_h$ a permutation. Composition gives $\sigma_{ht}=\sigma_h\sigma_t$ and $c(ht,i)=c(h,\sigma_t(i))c(t,i)$. Applying $\theta$ preserves these identities and the identity matrix, producing a complex representation $\rho$. Both the original and lifted matrices have $|H|$th power the identity, so input 2 gives $\operatorname{tr}\rho(h)=S_1(h)$. Evaluating at $h^k$ and using the power rule on roots gives $S_k(h)=\operatorname{tr}(\rho(h)^k)$.
