@@ -96,6 +96,8 @@ Chapter 8, [§8.4.10.3](../chapters/08-hasse-iteration-p-typical-generators-and-
 
 Chapter 8, §8.4.10.2 reads the Hasse integrality and translation-degree production (`e_one_integral_of`) at author-level local R3. Two subring layers give the coefficient bound, and the total degree of the same nested polynomial gives homogeneity and overshoot vanishing. The section locates the one projection used in the finite term bound. [Subsection](../chapters/08-divisibility-at-inert-primes.md#84102-integral-hasse-coefficients-and-the-two-degrees-of-a-translation)
 
+**Chapter 17, P13 background.** The Cauchy–Davenport companion proves prime-cyclic sumset growth by Lagrange interpolation and translation counting, iterates it through saturation, and connects the cardinality question to the role of relation-free sets in the Behrend construction. [Companion](../chapters/17-cauchy-davenport.md) · [Declaration map](../sources/SOURCES.md#ch17-cauchy-davenport-sources)
+
 Chapter 17, §§17.4.6–9 gives the Bernoulli top-place selection, the relative deweighting theorem for rational progressions, the short-norm count and the finite projection onto the principal ray. The proofs follow the actual host calls and connect the weighted short interval to §§17.4.10–16. [Four sections](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#1746-bernoulli-selection-of-the-top-places) · [Conditional dependency diagram](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#conditional-dependencies-for-the-two-host-primes)
 
 Chapter 17, §17.4.11 derives the uniform ray-class endpoint estimate used in §17.4.10, including the finite local zero sum, the avoiding rectangle, the inclusive Perron truncation and both interval endpoints.
