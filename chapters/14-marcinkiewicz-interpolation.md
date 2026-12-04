@@ -130,7 +130,7 @@ This is the bound for the interval supremum on every $L^p$ class. In particular 
 
 ## Notes
 
-The [Hilbert transform companion](14-hilbert-transform.md#strong-bounds) applies the finite-endpoint theorem to the common linear map on $L^1+L^2$.
+The [Hilbert transform companion](14-hilbert-transform.md#strong-bounds) applies the finite-endpoint theorem to the common linear map on $L^1+L^2$. The [maximal truncation companion](14-maximal-hilbert-transform.md) uses the noncentered interval bounds above to control the singular cutoff family.
 
 **Classical sources.** Marcinkiewicz announced the interpolation theorem on the unit interval in *Sur l’interpolation d’opérations* (1939), pp. 1272–1273. Zygmund’s 1956 paper gives a proof. Hardy and Littlewood’s original maximal theorem uses the one-sided average in §8, p. 92 of their 1930 paper. Grafakos presents the modern diagonal theorem and the noncentered maximal estimates on pp. 33–35 and 88–89 of *Classical Fourier Analysis*, third edition. [Source ledger](../sources/SOURCES.md#ch14-marcinkiewicz-sources)
 
