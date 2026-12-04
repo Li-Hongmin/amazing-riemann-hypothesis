@@ -4528,3 +4528,13 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Classical literature.** Nachman Aronszajn gives the abstract reproducing-kernel framework and the least-norm restriction theorem. [Original article and verified pages](sources/SOURCES.md#ch14-hardy-kernel-sources)
 - **Formal sources and community.** Levent Alpöge with Claude supply the A2 Hermitian bundle Gram, scattering and abstract sharp-restriction applications. Mathlib's generic reproducing-kernel file credits Hampus Nyberg and Yaël Dillies. [Fixed declaration and consumer ledger](sources/SOURCES.md#ch14-hardy-kernel-sources)
 - **Hongmin Li with OpenAI Codex [Expository].** Wrote the explicit half-plane kernel and sharp norm derivation, the finite interpolation proof, and the two worked examples and boundary analysis. [Textbook companion](chapters/14-hardy-reproducing-kernel.md)
+
+### Chapter 6 · The affinoid strong Nullstellensatz and radical ideals
+
+**Classical sources and community**
+
+- **John Tate** established the classical affinoid framework. **Siegfried Bosch** gives the Jacobson proof and the vanishing-ideal theorem used as the classical reference. **Levent Alpöge with Claude** supplies the fixed weighted-disc context. The ordinary algebra interfaces are credited to the **Mathlib contributors**. [Sources and declaration ranges](sources/SOURCES.md#affinoid-strong-nullstellensatz-sources)
+
+**This book [Expository]**
+
+- **Hongmin Li with OpenAI Codex** gives the finite-fiber separation proof from the published normalization input, the two closed-point calculations, and the analytic boundary of the extra-variable argument. [English textbook companion](chapters/AFFINOID_STRONG_NULLSTELLENSATZ_TEXTBOOK_EN.md)

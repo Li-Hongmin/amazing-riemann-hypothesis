@@ -99,6 +99,7 @@
   - [Ideals in the one-variable Tate algebra](chapters/IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
   - [Noetherianity of finite-variable Tate algebras](chapters/NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)
   - [The affinoid weak Nullstellensatz and points of the closed polydisc](chapters/AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md)
+  - [The affinoid strong Nullstellensatz and radical ideals](chapters/AFFINOID_STRONG_NULLSTELLENSATZ_TEXTBOOK_EN.md)
   - [Local period comparison, crystalline matrices, norms, fixed field, Tate twists, Ax approximation, Teichmüller lifts and exact root towers and the Krull topology (§§6.4.24–43)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.41 on left cosets and the Hausdorff factor (#closed-subgroup-coset-separation), linked from the local period comparison reading guide. -->
 <!-- Chapter 6 includes §6.4.42 on producing the Krull topology (#group-filter-basis-to-krull-topology), linked from the local period comparison reading guide. -->

@@ -62,6 +62,8 @@ A triangular coordinate change and the resulting finite free quotient give finit
 
 The finite remainders also give finite normalization of prime quotients, finite residue fields and the evaluation description of closed polydisc points. [The affinoid weak Nullstellensatz and points of the closed polydisc](AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md)
 
+The strong form uses finite normalization to separate a nonnilpotent class from zero at a closed point and identifies each radical with the vanishing ideal of its zeros. [Classical algebra companion](AFFINOID_STRONG_NULLSTELLENSATZ_TEXTBOOK_EN.md)
+
 Over a complete discretely valued field, the same slope data give factors over the base field and a single-segment irreducibility test. [Newton slope factorization and single-segment irreducibility](NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
 
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation) · [Constructing the Krull topology (§6.4.42)](#group-filter-basis-to-krull-topology)
