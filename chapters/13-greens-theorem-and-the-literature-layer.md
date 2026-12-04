@@ -5912,6 +5912,7 @@ preparations:
 - **Appendix B ("Preparations from Analytic Number Theory", pp. 587–654):** Phragmén–Lindelöf convexity
   bounds, asymptotic Cauchy and residue theorems, Weil explicit formulas for Hecke $L$-functions,
   Kronecker–Weyl equidistribution, classical zero-free regions, and partial Euler products on $\Re s = 1$;
+  Theorem B.5.2.1 treats continuous time on the closure of a linear flow. Remark B.5.2.5 points to the discrete counterpart, whose independence condition includes the constant $1$ for full-torus equidistribution. [Chapter 5 companion](05-kronecker-weyl.md#remarks-and-the-two-chapter-interfaces)
 - **Appendix C ("Preparations on locally convex topological vector spaces", pp. 655–742):** Strict
   LF-spaces, Grothendieck nuclearity and nuclear operators, Pettis integration, and vector-valued
   meromorphic functions;

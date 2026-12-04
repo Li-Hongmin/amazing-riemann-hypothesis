@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 5 Weyl’s criterion and Kronecker–Weyl (2026-12-05)
+
+**Classical work.** Leopold Kronecker supplies the approximation antecedent and Hermann Weyl the exponential-sum criterion and equidistribution results. Peter Humphries records the discrete orbit-closure version cited by Alessandro Maria Masullo, whose Appendix B supplies the continuous-flow literature connection. [Original sources](sources/SOURCES.md#ch05-kronecker-weyl-sources)
+
+**Community and archive contributions.** The pinned Mathlib files credit Heather Macbeth and David Loeffler for circle Fourier analysis, David Loeffler for its multivariate extension, and Yaël Dillies and Bhavik Mehta for finite Pontryagin duality. Levent Alpöge with Claude supply the archived torus character integrals, their positive-definite moment consumers, and the finite arithmetic averages. [Read declarations and calls](sources/SOURCES.md#ch05-kronecker-weyl-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the discrete textbook proofs, the boundary and simultaneous approximation arguments, the hand calculations, and the comparison with exact P6 averages and Masullo’s continuous flow. [English companion](chapters/05-kronecker-weyl.md)
+
 ## Chapter 6 curve covers and Riemann–Hurwitz (2026-12-05)
 
 **Classical work.** The formula bears the names of Bernhard Riemann and Adolf Hurwitz. Constantin Teleman's lectures supply a modern account of the cell count, Whitehead's triangulation theorem supplies the boundary input, and Jean-Pierre Serre and classical Hodge theory supply the genus comparison over the complex numbers. The Stacks Project supplies the algebraic different reference. [Classical sources](sources/SOURCES.md#ch06-riemann-hurwitz-sources)

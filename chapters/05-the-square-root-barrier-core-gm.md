@@ -102,6 +102,8 @@ $x/m + m$ vs. $x/m + m^2$ chain balance — in miniature.
 
 ### 5.2.1 Toy finite Fourier projection on $E_0 \times H$
 
+The torus companion starts from the same character cancellation and proves how geometric sums control continuous averages and rectangle visits along integer-time rotations. [Weyl’s criterion and Kronecker–Weyl equidistribution](05-kronecker-weyl.md)
+
 The circle companion turns a pointwise nonnegative finite Fourier sum into the squared modulus of a polynomial. Its Toeplitz test uses every matrix size. [Fejér–Riesz factorization](05-fejer-riesz-factorization.md)
 
 The weighted matrix-tree companion uses signed incidence matrices and determinant expansion to count spanning trees, then uses the finite Fourier basis to read the cycle Laplacian spectrum. [The weighted undirected matrix-tree theorem](05-weighted-matrix-tree.md)

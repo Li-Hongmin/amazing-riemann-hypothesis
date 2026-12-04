@@ -1399,3 +1399,5 @@ After optional sampling, the [maximal and closed martingale companion](../chapte
 **Chapter 14, circle Fourier companion.** [Wiener inversion](../chapters/14-wiener-inversion.md) proves the Banach algebra structure of the absolutely convergent Fourier series, identifies its characters and proves the reciprocal and translate-density theorems. [Source register](../sources/SOURCES.md#chapter-14-wiener-inversion-on-the-circle)
 
 **Chapter 7, finite linear algebra.** [Jordan chains, sums of powers, and matrix exponentials](../chapters/07-jordan-chains-and-matrix-exponentials.md) specializes the split primary decomposition of Chapter 9 and builds compatible nilpotent chain bases. It derives the finite block formulas and checks them by hand.
+
+**Chapter 5, P6 character-average background.** The [torus companion](../chapters/05-kronecker-weyl.md) follows finite Fourier projection with the full Weyl criterion, discrete Kronecker–Weyl, and boundary-null rectangle frequencies. Its continuous-time comparison explains the Appendix B signpost in Chapter 13.
