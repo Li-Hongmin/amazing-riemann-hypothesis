@@ -4487,6 +4487,12 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Archive and Mathlib contributors.** Levent Alpöge with Claude provide the specialized disc and its consumers. The pinned Mathlib files credit Kenny Lau for the polynomial file, Riccardo Brasca, Anthony Fernandes and Marc Robin for the formal-series ideal file, Bingyu Xia and Wenrong Zou for formal regrouping, and Jz Pan for ideal-adic Weierstrass preparation. [Declarations and use sites](sources/SOURCES.md#finite-variable-tate-noether-sources)
 - **Hongmin Li with OpenAI Codex.** The book proves the analytic regrouping, the isometric substitution and uniform tail bound, and finite generation through the free remainder module. It includes the rank-two remainder and the calculation of the two independent generators at the origin. [Textbook chapter](chapters/NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)
 
+### Chapter 12 · Predictable quadratic variation and finite-energy martingales
+
+- **Classical literature.** Rick Durrett presents predictable stakes, Doob’s maximal inequality and localization just before the predicted energy crosses a budget. [Version, hypotheses and pages](sources/SOURCES.md#ch12-predictable-quadratic-variation-sources)
+- **Community formalization and A2.** Rémy Degenne is credited in Mathlib’s centering and conditional projection files, Kexing Ying in convergence and optional stopping, and Yongxi Lin and Thomas Zhu in conditional Jensen. Levent Alpöge with Claude supply the A2 vector spectral measure, its restriction-based integral tests and E2 assembly. [Production bodies and callers](sources/SOURCES.md#ch12-predictable-quadratic-variation-sources)
+- **Book contribution [Expository].** Hongmin Li with OpenAI Codex gives the classical proofs with a square-integrable initial value and weighted-square-integrable stakes, the exact tail identity, the pathwise cutoff bound and four explicit examples. The fixed-source reading records the adjacent formal interfaces and spectral calls. [English companion](chapters/12-predictable-quadratic-variation.md)
+
 ### Chapter 12 · Doob's maximal inequality and closed martingales
 
 - **Classical literature.** Durrett presents the bounded hitting-time argument, truncation and tail integration. Bingham presents the $L^p$ martingale convergence theorem through UI closure and contractive approximation. [Versions and pages](sources/SOURCES.md#ch12-doob-maximal-sources)

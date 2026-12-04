@@ -227,6 +227,7 @@
   - [Doob upcrossings and martingale convergence](chapters/12-doob-upcrossings-and-martingale-convergence.md)
   - [Optional sampling and exit times](chapters/12-optional-sampling-and-exit-times.md)
   - [Doob’s maximal inequality and closed martingales](chapters/12-doob-maximal-and-lp-convergence.md)
+  - [Predictable quadratic variation and finite-energy martingales](chapters/12-predictable-quadratic-variation.md)
   - [Exponential tails for bounded martingale differences](chapters/12-exponential-tails-for-bounded-martingale-differences.md)
   - [Lévy’s conditional Borel–Cantelli counting law](chapters/12-levy-conditional-borel-cantelli.md)
   - [Reverse martingales and Lévy’s downward theorem](chapters/12-reverse-martingales-and-levy-downward.md)

@@ -363,6 +363,8 @@ The next probability companion gives the stopping-event test, proves bounded and
 
 At the first threshold hit, bounded sampling gives a tail bound for the entire observed path. The next companion integrates it to obtain the strong $L^p$ estimate and proves closure and norm convergence for real and complex martingales. [Doob's maximal inequality and closed martingales](12-doob-maximal-and-lp-convergence.md)
 
+For square-integrable martingales, predicted squared increments give the finite-sum transform isometry and control convergence on paths with finite total predicted energy. [Expository] [Predictable quadratic variation and finite-energy martingales](12-predictable-quadratic-variation.md)
+
 A compensated exponential gives terminal and finite first-crossing bounds for bounded martingale differences. For independent inputs, the conditional range length gives McDiarmid’s bounded differences inequality. [Expository] [Exponential tails for bounded martingale differences](12-exponential-tails-for-bounded-martingale-differences.md)
 
 The conditional counting law compares observed occurrences with their cumulative forecast under increasing information. It gives the almost sure finite-count criterion and the relative asymptotic on paths with divergent forecasts. [Expository] [Lévy’s conditional Borel–Cantelli counting law](12-levy-conditional-borel-cantelli.md)
