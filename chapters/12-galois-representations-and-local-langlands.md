@@ -397,6 +397,8 @@ For square-integrable martingales, predicted squared increments give the finite-
 
 A compensated exponential gives terminal and finite first-crossing bounds for bounded martingale differences. For independent inputs, the conditional range length gives McDiarmid’s bounded differences inequality. [Expository] [Exponential tails for bounded martingale differences](12-exponential-tails-for-bounded-martingale-differences.md)
 
+[Efron–Stein variance and the Hoeffding–ANOVA decomposition](12-efron-stein-and-hoeffding-anova.md) uses commuting coordinate averages on a finite product. Each interaction counts once in total variance and by its order in the sum of expected conditional variances. A fresh replacement represents each summand, and equality is equivalent to additivity. [Expository]
+
 The predictable-variance companion charges each step for its conditional variance and bounds the probability of reaching an upper threshold within that budget. [Expository] [Freedman's maximal inequality from predictable variance](12-freedman-predictable-variance.md)
 
 The conditional counting law compares observed occurrences with their cumulative forecast under increasing information. It gives the almost sure finite-count criterion and the relative asymptotic on paths with divergent forecasts. [Expository] [Lévy’s conditional Borel–Cantelli counting law](12-levy-conditional-borel-cantelli.md)

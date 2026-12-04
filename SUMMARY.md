@@ -277,6 +277,7 @@
   - [Doob’s maximal inequality and closed martingales](chapters/12-doob-maximal-and-lp-convergence.md)
   - [Predictable quadratic variation and finite-energy martingales](chapters/12-predictable-quadratic-variation.md)
   - [Exponential tails for bounded martingale differences](chapters/12-exponential-tails-for-bounded-martingale-differences.md)
+  - [Efron–Stein variance and the Hoeffding–ANOVA decomposition](chapters/12-efron-stein-and-hoeffding-anova.md)
   - [Freedman's maximal inequality from predictable variance](chapters/12-freedman-predictable-variance.md)
   - [Lévy’s conditional Borel–Cantelli counting law](chapters/12-levy-conditional-borel-cantelli.md)
   - [Reverse martingales and Lévy’s downward theorem](chapters/12-reverse-martingales-and-levy-downward.md)
