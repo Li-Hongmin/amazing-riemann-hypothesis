@@ -77,6 +77,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.42 Artin cyclic induction for rational-valued characters](13-artin-cyclic-induction.md) [Expository] inverts the cumulative sums on the actual cyclic subgroups. The resulting permutation basis gives a uniform denominator bound and explicit coordinates for the standard plane of $S_3$ and the quaternion plane of $Q_8$.
 
+[§13.4.43 The complex group algebra and matrix Fourier inversion](13-complex-group-algebra-and-matrix-fourier.md) [Expository] uses finite Schur orthogonality to realize every matrix unit in a chosen simple block. The companion gives the full inverse and works out the noncentral coefficients and convolution for $S_3$.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
@@ -4320,6 +4322,8 @@ This is nonzero because $a_k \neq 0$ and $\lvert G\rvert \neq 0$ (`:128`), a con
 ---
 
 ### 13.4.15 Central idempotent orthogonality `zIdemOrthogonal_holds` and the representation-level bridge to `PM.greenCuspidal`
+
+The established injective comparison also supplies the faithfulness step of [§13.4.43](13-complex-group-algebra-and-matrix-fourier.md). That companion constructs the preimages of individual matrix units and the explicit Fourier inverse.
 
 **Motivation.** Sections 13.4.13 and 13.4.14 discharged the two character-theoretic obligations **(U2)** (`cuspElliptic_statement`, Theorem 13.46(B)) and **(U1)** (`exists_regular`, Theorem 13.54) on the representation-level parametrization path `cuspParam_all` $\to$ `PM.greenCuspidal` (Theorem 13.40(B)). On the exhaustion leg of `PM.greenCuspidal`, given a degree-$d$ prime polynomial label $P \in K[X]$ and two simple cuspidal complex representations $\tau, \tau' : \mathrm{FDRep}\,\mathbb C\,(\mathrm{GL}(\mathrm{Fin}\,d, K))$ both satisfying `HasCuspLabel C τ P` and `HasCuspLabel C τ' P`, Theorem 13.46(C)(1) produces global character equality on the finite group $\Gamma := \mathrm{GL}(\mathrm{Fin}\,d, K)$:
 $$\chi_\tau(\gamma) = \chi_{\tau'}(\gamma) \qquad (\forall\,\gamma \in \Gamma).$$

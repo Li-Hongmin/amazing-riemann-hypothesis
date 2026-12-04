@@ -312,6 +312,7 @@
   - [13.4.40 Burnside’s solvability theorem](chapters/13-burnside-solvability.md)
   - [13.4.41 Clifford decomposition and induction from the inertia group](chapters/13-clifford-correspondence.md)
   - [13.4.42 Artin cyclic induction for rational-valued characters](chapters/13-artin-cyclic-induction.md)
+  - [13.4.43 The complex group algebra and matrix Fourier inversion](chapters/13-complex-group-algebra-and-matrix-fourier.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->
