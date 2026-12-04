@@ -13,6 +13,12 @@
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English companion and its classical proofs, including the mixed tame calculation, the two wild layers and all three quadratic quotient checks. Mapped the A2 quotient producer and the direct jump-sum calls. [Textbook](chapters/11-upper-ramification-and-herbrand.md)
 
 
+## Chapter 11 Artin conductors and discriminants of fixed fields (2026-12-04)
+
+**Classical and community sources.** Jean-Pierre Serre supplies the classical weighted codimension, trace-dual and conductor induction formulas. Levent Alpöge with Claude supply the A2 lower groups, different, conductor, induction and integrality declarations. Antoine Labelle supplies the pinned Mathlib representation and invariant-space files. Chris Hughes and Thomas Browning are credited in the pinned orbit–stabilizer file. [Source ledger](sources/SOURCES.md#artin-conductors-and-discriminants-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English companion proving the arbitrary fixed-field formula by an orbit basis and the different tower law. Computed the tame and wild conductors and checked them against integral trace determinants. Mapped the local regular and induced-character production bodies and their actual consumers. [Textbook](chapters/11-artin-conductor-discriminant.md)
+
 ## Chapter 11 lower ramification groups and the different (2026-12-04)
 
 **Classical and community sources.** Serre gives the different formula and graded injections. Fesenko and Vostokov and Milne give the integer-action and uniformizer tests. Levent Alpöge with Claude supply the A2 declarations and their original consumers. The Mathlib community supplies the pinned valuation, polynomial, quotient and different-ideal infrastructure. [Source ledger](sources/SOURCES.md#lower-ramification-and-different-sources)
