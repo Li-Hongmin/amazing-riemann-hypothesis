@@ -2,6 +2,8 @@
 
 The theorem and proof in this companion are classical textbook mathematics [Expository].
 
+[Whittaker–Shannon sampling and aliasing](WHITTAKER_SHANNON_SAMPLING_TEXTBOOK_EN.md) uses this canonical entire representative to study lattice samples, reconstruction and the effect of changing the sample spacing.
+
 ## Motivation
 
 A Fourier integral over a finite interval makes sense at a complex argument. Moving the argument from $x$ to $x+iy$ multiplies the integrand at frequency $t$ by $e^{2\pi yt}$. A finite band therefore gives an entire function whose growth is controlled by the ends of the band. The converse is subtler. A radial bound on an entire function gives no decay along a long vertical edge of a contour. The real-axis $L^2$ condition will help turn radial growth into a bound that works with a contour shift against a smooth test function.

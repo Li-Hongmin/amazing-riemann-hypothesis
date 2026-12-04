@@ -788,6 +788,8 @@ $N(\mathfrak p) \le R$ or $\varphi$ ramifies (`pp. 495–496, 520`). $\square$
 
 #### 14.4.2.1 Fourier completeness on the circle and pointwise reconstruction
 
+The [Whittaker–Shannon sampling and aliasing](WHITTAKER_SHANNON_SAMPLING_TEXTBOOK_EN.md) companion uses this completeness on a fundamental interval in frequency.
+
 The coefficient calculation in §14.4.2 gives the same coefficients for
 the periodization and its uniformly convergent series. To identify the
 two functions, we need the characters to detect every nonzero difference.
@@ -2428,6 +2430,8 @@ the cutoff. [Lean, read] for the producer and induction.
 <a id="mellinplancherel-on-the-positive-multiplicative-group"></a>
 
 #### 14.4.2.6 Mellin–Plancherel on the positive multiplicative group
+
+The [Whittaker–Shannon sampling and aliasing](WHITTAKER_SHANNON_SAMPLING_TEXTBOOK_EN.md) companion uses the real-line Fourier isometry proved here to transfer norm convergence of spectral projections to the real-axis signals.
 
 Poisson summation samples a transform on a lattice. The [Schwartz and Gaussian cases in §1.2.2.7](01-statement-and-fidelity.md#1227-from-poisson-summation-to-theta-inversion) supply that background. An $L^2$ argument on the
 positive multiplicative group instead uses a continuum of frequencies. The

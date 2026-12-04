@@ -1317,6 +1317,8 @@ For a general discrete real martingale, the finite gain of a predictable holding
 
 **Chapter 3 companion.** [The real-line L² Paley–Wiener theorem](../chapters/REAL_LINE_L2_PALEY_WIENER_TEXTBOOK_EN.md) proves the compact-band and entire-growth equivalence with the Chapter 14 Plancherel normalization. It accompanies the P5 Laplace discussion and compares Masullo’s Theorem 9.2.2.6.
 
+**Chapter 3 companion.** [Whittaker–Shannon sampling and aliasing](../chapters/WHITTAKER_SHANNON_SAMPLING_TEXTBOOK_EN.md) develops the critical sampling isometry, the sinc series, examples and the two spacing regimes using Chapter 14’s Plancherel and circle completeness. [Expository]
+
 **Chapter 4, Carathéodory’s boundary theorem.** The [Jordan-domain companion](../chapters/CARATHEODORY_JORDAN_BOUNDARY_TEXTBOOK_EN.md) uses Jordan separation and short image crosscuts to prove continuity, then rules out collisions by a chord argument and reflection. It calculates boundary values for a disk and a square and compares the two sides of a radial slit. [Sources](../sources/SOURCES.md#ch04-jordan-boundary-sources)
 
 **Chapter 4, Jordan-domain Dirichlet problem.** The classical companion transfers the continuous disk solution, constructs chart-independent harmonic measure, and computes its values for a disk arc and the diameter of an upper half-disk. [Companion](../chapters/JORDAN_DIRICHLET_AND_HARMONIC_MEASURE_TEXTBOOK_EN.md)

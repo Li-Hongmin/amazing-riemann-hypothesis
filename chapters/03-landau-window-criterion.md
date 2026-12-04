@@ -329,6 +329,8 @@ The companion [Hadamard factorization for entire functions of exponential type](
 
 The companion [The real-line L² Paley–Wiener theorem](REAL_LINE_L2_PALEY_WIENER_TEXTBOOK_EN.md) proves how compact support of the real-line inverse Fourier transform and global exponential growth with a square-integrable real trace determine each other. The comparison explains which growth assumptions belong to the Laplace package below. [Expository]
 
+The classical follow-up on [Whittaker–Shannon sampling and aliasing](WHITTAKER_SHANNON_SAMPLING_TEXTBOOK_EN.md) determines when equally spaced samples recover a bandlimited real-line signal. [Expository]
+
 Rather than tangling complex-analytic manipulations with Dirichlet series, the archive isolates the
 analytic properties of $(g_F, \Phi, Z(F))$ into a clean seven-clause structure [Lean, read]
 (`Deduction.PoleData`, `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean:15`):
