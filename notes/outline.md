@@ -1301,6 +1301,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 [Uniform tightness and Helly selection on the real line](../chapters/12-real-line-tightness.md) gives the Chapter 12 / P12 [Expository] real-line criterion. Rational diagonal selection and right continuity give the candidate, uniform tails give total mass one, and interval partitions give weak convergence. A2 uses the compact Hausdorff character space for a separate fixed-vector representation.
 
+**Chapter 12, P14 probability companion (§12.4).** [Skorokhod representation on the real line](../chapters/12-real-line-skorokhod-representation.md) takes a given weak limit and realizes the laws on one Lebesgue interval. The generalized inverse gives exact marginal laws, and strict CDF brackets at continuity points give almost sure convergence. [Expository] [Source register](../sources/SOURCES.md#ch12-real-line-skorokhod-sources)
+
 [Characteristic functions and Lévy’s continuity theorem](../chapters/12-characteristic-functions-and-levy-continuity.md) follows the real-line selection theorem. It computes shrinking Gaussian and expanding uniform laws, proves uniqueness by Gaussian smoothing, and derives uniform tightness from a small-frequency integral.
 
 [Kolmogorov’s maximal inequality and the strong law](../chapters/12-kolmogorov-maximal-inequality-and-strong-law.md) develops the first-crossing argument for independent centered sums, then uses dyadic endpoint and block estimates with Borel–Cantelli to obtain almost sure convergence. The two finite laws give explicit tail sums, and Cauchy trials illustrate the failure without integrability. [Expository]

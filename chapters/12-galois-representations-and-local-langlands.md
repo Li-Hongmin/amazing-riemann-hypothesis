@@ -359,6 +359,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Uniform tightness and Helly selection on the real line](12-real-line-tightness.md) proves the subsequence criterion on the noncompact real line and uses three examples to distinguish mass escape, uniform tail bounds and moment convergence. [Expository]
 
+[Skorokhod representation on the real line](12-real-line-skorokhod-representation.md) follows tightness and weak convergence with the common-uniform quantile coupling. It proves almost sure convergence for the chosen realization and computes how the joint law can change. [Expository]
+
 [Characteristic functions and Lévy’s continuity theorem](12-characteristic-functions-and-levy-continuity.md) uses an integral over frequencies near zero to control real-line tails. Gaussian smoothing determines the measure, and Helly selection gives existence and weak convergence. [Expository]
 
 [Kolmogorov’s maximal inequality and the strong law](12-kolmogorov-maximal-inequality-and-strong-law.md) bounds first crossings of centered partial sums and uses the resulting block estimates to prove almost sure convergence of the sample mean at every integer. [Expository]
