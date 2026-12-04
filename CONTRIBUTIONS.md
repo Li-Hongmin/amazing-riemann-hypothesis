@@ -4550,3 +4550,9 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 **This book [Expository]**
 
 - **Hongmin Li with OpenAI Codex** gives the finite-fiber separation proof from the published normalization input, the two closed-point calculations, and the analytic boundary of the extra-variable argument. [English textbook companion](chapters/AFFINOID_STRONG_NULLSTELLENSATZ_TEXTBOOK_EN.md)
+
+### Chapter 12 · Exponential tails for bounded martingale differences
+
+- **Classical literature.** Kazuoki Azuma supplies the bounded martingale-difference exponential comparison, Wassily Hoeffding the exponential chord and range-length bound, and Colin McDiarmid the bounded differences method for independent inputs. Lutz Warnke provides the cited modern statement of the classical inequality. [Versions and pages](sources/SOURCES.md#ch12-azuma-sources)
+- **Community formalization and A2.** The pinned Mathlib files credit Rémy Degenne for conditional expectations, kernels and sub-Gaussian bounds, Etienne Marion, Rémy Degenne and Kexing Ying for pull-out, and Kexing Ying and Rémy Degenne for martingales and stopping. The convexity and series files credit Yury Kudryashov, Sébastien Gouëzel, Heather Macbeth, Eric Wieser and Yaël Dillies. Levent Alpöge with Claude supplies the original A2 spectral construction and finite-integral uses. [Source declarations](sources/SOURCES.md#ch12-azuma-sources)
+- **Open book.** Hongmin Li with OpenAI Codex assistance supplies the English proofs, three worked examples, boundary cases and the source reading for this companion. [Textbook](chapters/12-exponential-tails-for-bounded-martingale-differences.md)
