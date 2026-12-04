@@ -367,6 +367,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Glivenko–Cantelli and the empirical distribution](12-glivenko-cantelli.md) applies the strong law to strict and non-strict threshold counts. Finite probability-mass brackets give one almost sure uniform CDF limit, including at atoms and in the tails. The real-line CDF criterion then gives weak convergence of the empirical measures on the original sample space. [Expository]
 
+[First Wasserstein distance on the real line](12-wasserstein-distance-on-the-real-line.md) measures the mean displacement of an optimal coupling. It proves the CDF and common-quantile formulas and adds first absolute moment convergence to the weak convergence criterion. [Expository]
+
 [Kolmogorov’s three-series theorem](12-kolmogorov-three-series.md) characterizes almost sure convergence of independent random series by the exceedance probabilities, truncated means and truncated variances. The maximal inequality controls centered tails, and independent variance blocks give the converse. [Expository]
 
 [The central limit theorem for iid real variables](12-iid-central-limit-theorem.md) uses the characteristic-function product and a quadratic remainder controlled by the second moment. The real-line Lévy theorem gives the standard normal limit after centering and scaling. [Expository]
