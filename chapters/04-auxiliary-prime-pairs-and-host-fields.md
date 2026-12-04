@@ -40,6 +40,8 @@ The [Vitali companion](HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) follows Mo
 
 The [Riemann mapping and normalized uniqueness companion](RIEMANN_MAPPING_AND_NORMALIZED_UNIQUENESS_TEXTBOOK_EN.md) uses a single Montel subsequence in a derivative extremal problem. It proves the classical mapping theorem, computes the normalized half-plane and slit-plane maps, and records the local limit tools shared with P13.
 
+The [area theorem and Koebe’s one-quarter companion](AREA_THEOREM_AND_KOEBE_QUARTER_TEXTBOOK_EN.md) follows the normalized Riemann map with a classical area bound for exterior Laurent coefficients, the sharp quadratic coefficient bound, and the resulting disk inclusion. The two P13 Abel sums keep their original local convergence and identity inputs.
+
 [§4.10.34](#p13-analytic-identity) proves analytic uniqueness and traces its use in the same Abel equality and in the even completed functional equation.
 
 [§4.10.34.1](#normed-completion-analytic-transport) constructs the linear isometry into the normed completion and follows an analytic expansion and its zero germ through that map.
