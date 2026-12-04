@@ -241,6 +241,7 @@
   - [The Lindeberg central limit theorem for independent arrays](chapters/12-lindeberg-central-limit-theorem.md)
   - [The Berry–Esseen bound for independent sums](chapters/12-berry-esseen-normal-approximation.md)
   - [Cramér’s large-deviation principle for bounded iid means](chapters/12-cramer-large-deviations-for-bounded-iid-means.md)
+  - [Sanov’s theorem for finite alphabets and the method of types](chapters/12-sanov-finite-alphabet-method-of-types.md)
   - [The lattice local central limit theorem for finite iid sums](chapters/12-lattice-local-central-limit-theorem.md)
   - [Doob upcrossings and martingale convergence](chapters/12-doob-upcrossings-and-martingale-convergence.md)
   - [Optional sampling and exit times](chapters/12-optional-sampling-and-exit-times.md)

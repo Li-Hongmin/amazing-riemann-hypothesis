@@ -4734,6 +4734,11 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - Harald Cramér supplies the historical fixed-deviation result, Hugo Touchette the bilingual edition, Rick Durrett the textbook half-line treatment, and David Gamarnik the modern open- and closed-set formulation in the cited lecture. The Mathlib file headers credit Rémy Degenne for the tilt and log-moment development, Etienne Marion for the infinite product measure, and Sébastien Gouëzel for the strong law. The source register identifies the community’s remaining integral, product and convergence interfaces. [Versions, pages and declarations](sources/SOURCES.md#ch12-cramer-sources)
 - Hongmin Li with OpenAI Codex gives the bounded-law exposition with the explicit finite-product change of measure, compact closed-set upper bound, open-set lower bound, boundary cases and two hand-worked examples. [Textbook](chapters/12-cramer-large-deviations-for-bounded-iid-means.md)
 
+### Chapter 12 · Sanov’s theorem for finite alphabets
+
+- I. N. Sanov supplies the historical large-deviation theorem. Peter Mörters supplies the cited finite-alphabet treatment. The Mathlib community provides the pinned finite probability, combinatorial and entropy bodies. Levent Alpöge with Claude provides the A2 product, count and log applications in the source register. InfoTheoryLib supplies the separately cited external formal precedent. [Sources and declarations](sources/SOURCES.md#ch12-sanov-sources)
+- Hongmin Li with OpenAI Codex gives the English textbook proof with an exact uniform modal bound, support-preserving rounding, the support-face extension, the ratio optimization and the thin-event calculation. [Textbook](chapters/12-sanov-finite-alphabet-method-of-types.md)
+
 ### Chapter 12 · The lattice local central limit theorem for finite iid sums
 
 - Rick Durrett supplies the cited classical lattice theorem and Fourier proof precedent. The NIST DLMF supplies Stirling’s expansion. The Mathlib community supplies the pinned characteristic-function, independent-sum, Fubini and Fourier bodies. Levent Alpöge with Claude supplies the A2 real-line convolution and kernel proofs read at the named use sites. [Sources](sources/SOURCES.md#ch12-lattice-local-clt-sources)
