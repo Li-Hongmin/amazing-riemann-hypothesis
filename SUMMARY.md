@@ -142,6 +142,7 @@
   - [Birkhoff’s pointwise ergodic theorem in L¹](chapters/07-birkhoff-pointwise-ergodic.md)
   - [Finite Markov chains: stationary laws, Cesàro projection, and periodicity](chapters/07-finite-markov-chains.md)
   - [Perron–Frobenius and Collatz–Wielandt for nonnegative matrices](chapters/07-perron-frobenius.md)
+  - [Hermitian matrices: Courant–Fischer and interlacing](chapters/07-hermitian-minmax.md)
   - [Reversible Markov chains: spectral gaps, Poincaré, and Cheeger bounds](chapters/07-reversible-markov-gap.md)
   - [Electrical networks, hitting times, and commute times](chapters/07-electrical-networks.md)
   - [Countable compact exhaustions for local groups](chapters/07-countable-compact-exhaustions.md)

@@ -3506,6 +3506,8 @@ The [finite Markov chain companion](07-finite-markov-chains.md) uses a finite tr
 
 The [Perron–Frobenius companion](07-perron-frobenius.md) constructs the positive eigenvectors of an irreducible nonnegative matrix, derives the Collatz–Wielandt bounds, and uses diagonal similarity to apply the finite Markov power theorem.
 
+The [Hermitian matrix companion](07-hermitian-minmax.md) uses orthogonal projection in finite dimensions to prove how compressions and perturbations change ordered eigenvalues.
+
 The [electrical network companion](07-electrical-networks.md) solves the finite Poisson boundary problem for a hitting time and derives the commute-time identity from the voltage of a unit current.
 
 The [reversible-chain companion](07-reversible-markov-gap.md) develops the Poincaré constant, Cheeger bounds, and rates for ordinary powers as classical background to the chapter’s discussion of why averaging works.

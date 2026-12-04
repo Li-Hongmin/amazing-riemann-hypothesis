@@ -63,6 +63,16 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English textbook proof from compact simplex optimization through algebraic simplicity, the two variational optima and stochastic similarity. Worked out the positive two-state matrix, weighted three-cycle and reducible triangular controls. [Textbook](chapters/07-perron-frobenius.md)
 
+## Chapter 7 Hermitian matrices and interlacing (2026-12-04)
+
+**Classical sources.** Courant–Fischer gives the eigenvalue variational principle, Cauchy gives principal-submatrix interlacing, and Weyl's inequalities give the classical perturbation bounds. Terence Tao supplies the paginated contemporary presentation and Nicholas J. Higham supplies the rank and inertia formulation. [Sources](sources/SOURCES.md#ch07-hermitian-minmax-sources)
+
+**Mathlib community [Lean, read].** The pinned files credit Alexander Bentkamp for the Hermitian matrix and matrix spectrum declarations, Heather Macbeth for inner-product-space spectral theory, Macbeth and Frédéric Dupuis for Rayleigh extrema, Joseph Myers, Sébastien Gouëzel and Macbeth for the finite orthonormal-basis infrastructure, and Zhouhang Zhou, Dupuis and Macbeth for orthogonal projection. The mean-ergodic comparison is due to Yury Kudryashov in Mathlib. [Declaration locations](sources/SOURCES.md#ch07-hermitian-minmax-sources)
+
+**Levent Alpöge with Claude [Lean, read].** The archive supplies the separate algebraic fixed-vector and finite Hermitian matrix constructions and their local consumers. [Archive locations](sources/SOURCES.md#ch07-hermitian-minmax-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proofs in ascending order, the compression and update comparison, the two hand calculations and the boundary exercises. Traced the fixed declarations and their uses for the companion. [Textbook](chapters/07-hermitian-minmax.md)
+
 ## Chapter 7 finite Markov chains (2026-12-04)
 
 **Classical and community sources.** Grinstead and Snell give the absorbing-chain fundamental matrix. Levin and Peres, with contributions by Wilmer, give the finite irreducible theory, period analysis and ordinary convergence. The pinned source credits Steven Herbert for stochastic matrices, Matteo Cipollina and Bryan Wang for matrix and kernel irreducibility, Johannes Hölzl and Devon Tuma for finite probability mass functions, Rémy Degenne, Étienne Marion and Lorenzo Luccioli for kernel and measure composition, and Yury Kudryashov for the Hilbert mean theorem. Levent Alpöge with Claude supply the original A2 cell and fixed-projection calculation. [Source and declaration record](sources/SOURCES.md#ch07-finite-markov-sources)

@@ -2,6 +2,8 @@
 
 **[Expository]**
 
+For self-adjoint finite models, the [Hermitian matrix companion](07-hermitian-minmax.md) gives the two Rayleigh variational formulas and relates the spectrum to orthogonal compressions.
+
 For nonnegative matrices with arbitrary row sums, see the [Perron–Frobenius and Collatz–Wielandt companion](07-perron-frobenius.md) for positive eigenvectors, spectral bounds, and the change of coordinates to a stochastic matrix.
 
 For the time to hit a target and return on a weighted network, see [electrical networks, hitting times, and commute times](07-electrical-networks.md).
