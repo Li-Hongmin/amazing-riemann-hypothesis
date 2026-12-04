@@ -178,6 +178,7 @@
   - [Finite unramified extensions and Frobenius (§11.4.3.5.1)](chapters/UNRAMIFIED_EXTENSIONS_AND_FROBENIUS_TEXTBOOK_EN.md)
   - [Exact norm images in tame local extensions (§11.4.3.5.2)](chapters/11-tame-local-norm-images.md)
   - [Generators and models of tame local extensions (§11.4.3.5.3)](chapters/11-tame-local-extension-models.md)
+  - [Lower ramification groups and the different (§11.4.3.5.4)](chapters/11-lower-ramification-groups-and-the-different.md)
   - [Ramification indices and residue degrees in towers (§11.4.3.25)](chapters/11-ramification-residue-tower.md)
   - [From finite generators to a basis of the same integer module (§11.4.3.26)](chapters/11-finite-torsion-free-pid-basis.md)
   - [Maximal independent families and fraction-field rank (§11.4.3.27)](chapters/11-maximal-independent-module-families.md)
