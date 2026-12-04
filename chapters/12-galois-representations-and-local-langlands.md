@@ -369,6 +369,10 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [The central limit theorem for iid real variables](12-iid-central-limit-theorem.md) uses the characteristic-function product and a quadratic remainder controlled by the second moment. The real-line Lévy theorem gives the standard normal limit after centering and scaling. [Expository]
 
+<a id="cramer-wold-probability-companion"></a>
+
+[The Cramér–Wold theorem](12-cramer-wold.md) extends the weak-convergence reading to finite-dimensional joint laws. Coordinate tails give a compact box, all linear directions identify subsequential limits, and the scalar iid CLT then yields the multivariate Gaussian limit with positive semidefinite covariance. [Expository] [Source register](../sources/SOURCES.md#ch12-cramer-wold-sources)
+
 [The Lindeberg central limit theorem for independent arrays](12-lindeberg-central-limit-theorem.md) controls the total squared tail and the product of different characteristic functions in each row. Weighted signs give the Gaussian limit, and rare Bernoulli spikes give a centered Poisson limit. [Expository]
 
 [The Berry–Esseen bound for independent sums](12-berry-esseen-normal-approximation.md) proves a uniform normal-approximation bound from the third absolute moments, with explicit constants for the smoothing window and the product comparison. [Expository]

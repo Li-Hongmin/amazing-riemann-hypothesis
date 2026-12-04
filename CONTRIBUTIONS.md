@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 12 Cramér–Wold and the multivariate iid CLT (2026-12-05)
+
+**Classical work.** Harald Cramér and Herman Wold supply the projection theorem. Christian Döbler records the multivariate Gaussian smoothing formula and the classical compactness route for comparison. [Literature](sources/SOURCES.md#ch12-cramer-wold-sources)
+
+**Community and archive contributions [Lean, read].** The pinned Mathlib headers credit Rémy Degenne for directional tightness and finite-dimensional Lévy convergence, Thomas Zhu and Etienne Marion for the scalar CLT, and Rémy Degenne and Etienne Marion for multivariate Gaussians. Levent Alpöge with Claude supply the A2 density argument and its quadratic push-forward application. [Declaration map](sources/SOURCES.md#ch12-cramer-wold-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof from coordinate tightness, compact-cube extraction and Gaussian smoothing, with the two Gaussian calculations, the coordinate-marginal obstruction and the iid consequence including singular covariance. [Companion](chapters/12-cramer-wold.md)
+
 ## Chapter 6 Mason–Stothers and polynomial Fermat (2026-12-05)
 
 **Classical work.** W. W. Stothers and R. C. Mason established the polynomial and function-field theorem. Noah Snyder supplies the short derivative proof. [Literature](sources/SOURCES.md#ch06-mason-stothers-sources)

@@ -257,6 +257,7 @@
   - [Kolmogorov’s maximal inequality and the strong law](chapters/12-kolmogorov-maximal-inequality-and-strong-law.md)
   - [Kolmogorov’s three-series theorem](chapters/12-kolmogorov-three-series.md)
   - [The central limit theorem for iid real variables](chapters/12-iid-central-limit-theorem.md)
+  - [The Cramér–Wold theorem](chapters/12-cramer-wold.md)
   - [The Lindeberg central limit theorem for independent arrays](chapters/12-lindeberg-central-limit-theorem.md)
   - [The Berry–Esseen bound for independent sums](chapters/12-berry-esseen-normal-approximation.md)
   - [Cramér’s large-deviation principle for bounded iid means](chapters/12-cramer-large-deviations-for-bounded-iid-means.md)
