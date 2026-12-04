@@ -1380,6 +1380,10 @@ The companion to §9.3.1 gives the maximum-volume centered ellipsoid, its unique
 
 The companion takes compact convex sets in the real space behind a Hermitian lattice. It proves the volume-root inequality by matching slice masses and pays the lower-dimensional cases by Euclidean parallel approximation. The norm-ball budget connects to the existing discrete lattice threshold. [Expository companion](../chapters/09-brunn-minkowski.md)
 
+### Chapter 9 discrete Loomis–Whitney by entropy
+
+The companion bounds the $(d-1)$st power of a finite grid set by the product of its coordinate projection sizes. It proves the chain rule, the log-sum inequality from $\log v\le v-1$, the conditioning inequality by an explicit comparison law, the uniform Shearer inequality in a fixed coordinate order and the support bound, then computes boxes, the diagonal and the even-parity set. [Expository companion](../chapters/09-discrete-loomis-whitney.md)
+
 ### Chapter 9 Banach open mapping and closed graph
 
 [Banach open mapping and the closed graph of a Schur coefficient map](../chapters/09-banach-open-mapping-and-closed-graph.md) supplies the functional analysis used by the Schur coefficient argument in §9.4.8 and cited in §9.4.36. Follow the complete-metric closed cover to half-error lifts, sum the geometric corrections, then invert the first coordinate projection on the complete graph. Two finite-dimensional calculations and sequence-space counterexamples test the constants and hypotheses. The original coefficient identification and the Chapter 2 completeness theorem enter at their existing interfaces.

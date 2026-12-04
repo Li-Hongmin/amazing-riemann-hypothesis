@@ -224,6 +224,10 @@ For a general real norm ball, a maximum-volume centered ellipsoid gives an inner
 
 The Brunn–Minkowski companion uses the same real Euclidean setting to prove concavity of the volume root and a lower bound for parallel bodies. The archived short-vector argument uses the unit ball and successive minima. This volume inequality is background to P9. [Expository companion](./09-brunn-minkowski.md)
 
+#### Counting grid points by projections
+
+The discrete Loomis–Whitney companion replaces volume by cardinality. For a finite set in a product of $d$ finite coordinate sets, the $(d-1)$st power of its size is at most the product of the sizes of its $d$ coordinate projections. The proof is the entropy argument of Han and Shearer, with the conditioning inequality paid in full, and boxes show equality. The archive contains no discrete entropy statement, so this is [Expository] background to the finite-dimensional geometry here. [Expository companion](./09-discrete-loomis-whitney.md)
+
 ### 9.3.2 Composite $m$-step chains (`KerChain`, `ChainTie`, `DivClauses`)
 
 **Definition 9.2 (Tied $m$-step operator chains and `DivClauses`, `src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean:248,321,553,565,641` and `src/Formalism/QuotientMetricDivisors/HermitianTwistDivisors/GlobalBoundRefinements.lean:44,63`).**

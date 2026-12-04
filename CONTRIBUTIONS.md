@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 9 discrete Loomis–Whitney inequality by entropy (2026-12-05)
+
+**Classical work.** Lynn H. Loomis and Hassler Whitney supply the projection inequality. Te Sun Han, and Fan Chung, Péter Frankl, Ronald Graham and James Shearer, supply the entropy inequalities among sub-tuples. Yufei Zhao’s text records the Hölder route, the special and general Shearer statements and the attributions. [References](sources/SOURCES.md#ch09-discrete-loomis-whitney-sources)
+
+**Community and archive contributions.** The pinned Mathlib file headers credit Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo and Calle Sönne for the real logarithm, Yury Kudryashov, Sébastien Gouëzel, Rémy Degenne and Jireh Loreaux for the mean inequalities, Alexander Bentkamp and Yury Kudryashov for Jensen, Yury Kudryashov, Sébastien Gouëzel and Heather Macbeth for the convex special functions, and Rémy Degenne for the $-x\log x$ file. Levent Alpöge with Claude supply the A2 heights-kernel, small-saturating-vector and Arakelov bodies that consume the pinned real inequalities. [Declarations and uses](sources/SOURCES.md#ch09-discrete-loomis-whitney-sources)
+
+**Hongmin Li with Claude [Expository].** Wrote the explicit comparison-law proof that conditioning does not increase entropy, the fixed-order proof of the uniform Shearer inequality, the support bound through the log-sum inequality, the box equality and the diagonal, even-parity and cube computations, and the comparison with the actual archive consumers. [English companion](chapters/09-discrete-loomis-whitney.md)
+
 ## Ledger and sources corrections (2026-12-05)
 
 **Classical and community work.** No new community contribution is recorded here. The corrections rest on the original publications by Joel A. Tropp, Paul Erdős, Chao Ko and Richard Rado, Jacques Hadamard, Raymond Paley and Norbert Wiener, Rajesh K. Srivastava, Christopher J. Bishop, Jean-Pierre Serre, F. Thomson Leighton and Ronald L. Rivest, and the MIT 6.436J notes, together with DataCite and Crossref metadata.
