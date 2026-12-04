@@ -4803,3 +4803,9 @@ Norbert Wiener proved the reciprocal theorem. Paul Lévy extended the classical 
 **Formal sources.** Levent Alpöge with Claude supply the A2 cyclic mass, primary conjugacy, elliptic testing and companion applications. The pinned Mathlib contributors provide the polynomial module action, cyclic PID decomposition, power basis, characteristic and minimal polynomial infrastructure, and compatible bases. [Names and declaration register](sources/SOURCES.md#chapter-13-rational-canonical-form-sources)
 
 **This book.** Hongmin Li with OpenAI Codex supply the two-way cokernel proof, the ordered Smith-to-companion construction, the splitting-field comparison, the four-dimensional hand calculations, and the source comparison. [Companion](chapters/13-rational-canonical-form.md)
+
+### Chapter 12 · Kolmogorov extension for finite-state paths
+
+- **Classical attribution.** A. N. Kolmogorov supplies the extension theorem. The MIT OpenCourseWare probability notes supply a published comparison of the cylinder-content proof. [Classical sources](sources/SOURCES.md#ch12-finite-state-extension-sources)
+- **Formal sources.** Rémy Degenne, Peter Pfaffelhuber, Yaël Dillies, Kin Yau James Wong, Floris van Doorn, Johannes Hölzl, Mario Carneiro, Martin Zinkevich, Yury Kudryashov, Etienne Marion and the Mathlib community provide the pinned constructions and measure lemmas. Levent Alpöge with Claude provides the A2 finite torus probability and its coefficient-estimate use. [Declarations and call sites](sources/SOURCES.md#ch12-finite-state-extension-sources)
+- **Open book.** Hongmin Li with OpenAI Codex develops the finite-state diagonal and premeasure proof, the two-matrix chain and the tests for dependence and incompatibility. [Textbook](chapters/12-finite-state-kolmogorov-extension.md)

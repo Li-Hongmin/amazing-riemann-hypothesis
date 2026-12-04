@@ -347,6 +347,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Weak-star compactness of dual balls](12-weak-star-dual-ball-compactness.md) continues that reading with the topology on the bounded annihilator, the Banach–Alaoglu proof and the separable subsequence theorem.
 
+[Kolmogorov extension for finite-state paths](12-finite-state-kolmogorov-extension.md) builds a unique probability on the path space from compatible finite prefixes. The diagonal argument for decreasing cylinders gives countable additivity. A chain with alternating transition rules gives explicit path and first-hit probabilities. [Expository]
+
 [Weak sequential compactness of probability measures](12-weak-sequential-compactness-of-probabilities.md) constructs a Borel probability limit along one subsequence on a compact metric space, using dense tests and positive real-linear representation.
 
 [Uniform tightness and Helly selection on the real line](12-real-line-tightness.md) proves the subsequence criterion on the noncompact real line and uses three examples to distinguish mass escape, uniform tail bounds and moment convergence. [Expository]

@@ -236,6 +236,7 @@
   - [Real and complex Hahn–Banach extension (§12.4.4)](chapters/12-real-complex-hahn-banach.md)
   - [Closed subspaces, quotient norms, and dual distance](chapters/12-closed-subspace-quotient-and-dual-distance.md)
   - [Weak-star compactness of dual balls](chapters/12-weak-star-dual-ball-compactness.md)
+  - [Kolmogorov extension for finite-state paths](chapters/12-finite-state-kolmogorov-extension.md)
   - [Weak sequential compactness of probability measures](chapters/12-weak-sequential-compactness-of-probabilities.md)
   - [Uniform tightness and Helly selection on the real line](chapters/12-real-line-tightness.md)
   - [Characteristic functions and Lévy’s continuity theorem](chapters/12-characteristic-functions-and-levy-continuity.md)

@@ -1263,6 +1263,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 [Weak-star compactness of dual balls](../chapters/12-weak-star-dual-ball-compactness.md) follows the annihilator isometry with the closed image in the product of compact scalar disks, the metric from dense evaluations, the sequence-space calculations and the nonseparable subsequence obstruction.
 
+**Chapter 12, P14 probability companion (§12.4).** [Kolmogorov extension for finite-state paths](../chapters/12-finite-state-kolmogorov-extension.md) constructs the probability on a countable path space from compatible finite-prefix laws. The proof covers the cylinder algebra, the finite-state diagonal argument, the premeasure and the extension and uniqueness steps. [Expository] [Source record](../sources/SOURCES.md#ch12-finite-state-extension-sources)
+
 [Weak sequential compactness of probability measures](../chapters/12-weak-sequential-compactness-of-probabilities.md) uses a countable dense test family, diagonal extraction and real Riesz–Markov representation to construct the probability used by Portmanteau. Two examples compute distinct subsequential limits, and the dense-test metric quantifies finite truncation.
 
 [Uniform tightness and Helly selection on the real line](../chapters/12-real-line-tightness.md) gives the Chapter 12 / P12 [Expository] real-line criterion. Rational diagonal selection and right continuity give the candidate, uniform tails give total mass one, and interval partitions give weak convergence. A2 uses the compact Hausdorff character space for a separate fixed-vector representation.
