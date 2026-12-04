@@ -256,6 +256,7 @@
   - [Skorokhod representation on the real line](chapters/12-real-line-skorokhod-representation.md)
   - [Characteristic functions and Lévy’s continuity theorem](chapters/12-characteristic-functions-and-levy-continuity.md)
   - [Kolmogorov’s maximal inequality and the strong law](chapters/12-kolmogorov-maximal-inequality-and-strong-law.md)
+  - [Glivenko–Cantelli and the empirical distribution](chapters/12-glivenko-cantelli.md)
   - [Kolmogorov’s three-series theorem](chapters/12-kolmogorov-three-series.md)
   - [The central limit theorem for iid real variables](chapters/12-iid-central-limit-theorem.md)
   - [The Cramér–Wold theorem](chapters/12-cramer-wold.md)
