@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 7 finite Markov chains (2026-12-04)
+
+**Classical and community sources.** Grinstead and Snell give the absorbing-chain fundamental matrix. Levin and Peres, with contributions by Wilmer, give the finite irreducible theory, period analysis and ordinary convergence. The pinned source credits Steven Herbert for stochastic matrices, Matteo Cipollina and Bryan Wang for matrix and kernel irreducibility, Johannes Hölzl and Devon Tuma for finite probability mass functions, Rémy Degenne, Étienne Marion and Lorenzo Luccioli for kernel and measure composition, and Yury Kudryashov for the Hilbert mean theorem. Levent Alpöge with Claude supply the original A2 cell and fixed-projection calculation. [Source and declaration record](sources/SOURCES.md#ch07-finite-markov-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English finite-chain companion, including the block proof of the absorption-weighted Cesàro limit, the cyclic-class and transient-entry formulas for ordinary powers, three rational examples, and the distinction between law, function and trajectory averages. [Textbook](chapters/07-finite-markov-chains.md)
+
 ## Chapter 7 Birkhoff’s pointwise ergodic theorem (2026-12-04)
 
 - **George D. Birkhoff [Paper] and Terence Tao.** Birkhoff supplies the 1931 almost-everywhere theorem for time proportions in a flow. Tao supplies the modern discrete formulation and the maximum-of-partial-sums and dense-approximation arguments. [Original records](sources/SOURCES.md#ch07-birkhoff-pointwise-sources)

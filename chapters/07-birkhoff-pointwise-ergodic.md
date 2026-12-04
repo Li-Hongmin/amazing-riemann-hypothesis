@@ -8,6 +8,8 @@ Take a transformation $T$ of a probability space and a real observable $f$. Star
 
 The [unitary Cesàro companion](UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md) concerns norm convergence for each input vector. Here we want convergence of the real numbers along almost every orbit of one given observable. A norm bound at one time controls the set where the error is large at that time. The pointwise proof needs a single bound for the set where the error is large at **any** time.
 
+The [finite Markov chain companion](07-finite-markov-chains.md#notes-on-the-three-averaging-operations) distinguishes a trajectory average from its expected value. In the example with two absorbing states the empirical limit picks one destination, while the matrix mean records the probabilities of both.
+
 ## Examples by hand
 
 **A cycle with three points.** Give $X=\{0,1,2\}$ mass $1/3$ at each point and use all subsets as measurable sets. Let $T(i)=i+1\bmod 3$ and take $(f(0),f(1),f(2))=(4,-2,1)$. The permutation preserves the uniform measure. A full turn has sum $3$ from every starting point, so for $N=3q+r\ge1$ the three averages are obtained by dividing the following row by $N$.

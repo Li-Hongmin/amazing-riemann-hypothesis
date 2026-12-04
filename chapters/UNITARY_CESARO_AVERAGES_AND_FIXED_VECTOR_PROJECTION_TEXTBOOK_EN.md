@@ -2,6 +2,8 @@
 
 **Motivation.** Fix one element $g$ in a unitary representation $\pi$ and write $U=\pi(g)$. A vector fixed by $U$ is unchanged by every power of $U$, so averaging the first $N$ iterates preserves that vector. A difference $y-Uy$ behaves differently. Almost every term cancels against its neighbor, leaving just the two ends of the orbit segment. The Hilbert projection theorem tells us what these two types of vectors account for. The [Chapter 7 operator-topology entry](07-uniform-boundedness-and-strongly-continuous-representations.md#definitions) supplies the strong operator topology used here.
 
+The [finite Markov chain companion](07-finite-markov-chains.md) computes the Cesàro projector of a stochastic matrix entry by entry. A stationary inner product on a closed irreducible class gives a concrete Hilbert contraction, including a nonreversible example.
+
 ## Examples to compute by hand
 
 **A cycle of length $m$.** On $\mathbb C^m$ let $Ue_j=e_{j+1\bmod m}$ for $0\le j<m$, where $e_j$ are the standard orthonormal vectors. The fixed vectors have all coordinates equal. The projection of $x$ is $Px=\bar x\mathbf 1$ with $\bar x=m^{-1}\sum_{k=0}^{m-1}x_k$, since the coordinate sum of $x-Px$ is zero. Each complete period of the orbit visits every coordinate once in each position, so $\sum_{j=0}^{m-1}U^j=mP$. Write $N=qm+r$ with $0\le r<m$. The exact remainder, with an empty sum for $r=0$, is
