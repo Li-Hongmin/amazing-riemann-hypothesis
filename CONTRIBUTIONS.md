@@ -4556,3 +4556,13 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Classical literature.** Kazuoki Azuma supplies the bounded martingale-difference exponential comparison, Wassily Hoeffding the exponential chord and range-length bound, and Colin McDiarmid the bounded differences method for independent inputs. Lutz Warnke provides the cited modern statement of the classical inequality. [Versions and pages](sources/SOURCES.md#ch12-azuma-sources)
 - **Community formalization and A2.** The pinned Mathlib files credit Rémy Degenne for conditional expectations, kernels and sub-Gaussian bounds, Etienne Marion, Rémy Degenne and Kexing Ying for pull-out, and Kexing Ying and Rémy Degenne for martingales and stopping. The convexity and series files credit Yury Kudryashov, Sébastien Gouëzel, Heather Macbeth, Eric Wieser and Yaël Dillies. Levent Alpöge with Claude supplies the original A2 spectral construction and finite-integral uses. [Source declarations](sources/SOURCES.md#ch12-azuma-sources)
 - **Open book.** Hongmin Li with OpenAI Codex assistance supplies the English proofs, three worked examples, boundary cases and the source reading for this companion. [Textbook](chapters/12-exponential-tails-for-bounded-martingale-differences.md)
+
+### Chapter 14 · Finite Nevanlinna–Pick interpolation
+
+**Classical sources and community**
+
+- **Georg Pick and Rolf Nevanlinna** solved the finite disk problem by distinct classical methods. **Donald E. Marshall** gives the elementary matrix reduction, necessity and singular classification. **Levent Alpöge with Claude** and **Mathlib contributors** provide the separate fixed Gram, Schwarz and Schur-complement sources and their actual archive applications. [References and declaration ledger](sources/SOURCES.md#ch14-pick-interpolation-sources)
+
+**This book [Expository]**
+
+- **Hongmin Li with OpenAI Codex** gives the disk Hardy multiplier proof of necessity, the scalar Schur-complement induction through singular and boundary cases, exact examples, and the Cayley comparison with the published line kernel. [English textbook companion](chapters/14-finite-nevanlinna-pick-interpolation.md)

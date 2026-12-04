@@ -139,6 +139,8 @@ At $i$ the two terms are $3-6i$ and $-2+6i$, which sum to $1$. At $1+2i$ they ar
 
 ## Remarks on the boundary and scope
 
+**Contractive interpolation.** The [next Hardy companion](14-finite-nevanlinna-pick-interpolation.md) imposes a supremum-norm bound on the whole disk and derives the resulting finite Pick criterion. [Expository]
+
 **Approach to the boundary.** Fix $x_0\in\mathbb R$ and put $w_y=x_0+iy$ for $y>0$. The normalized functions $U_y=\sqrt{4\pi y}\,K_{w_y}$ have norm one and
 $$
  U_y(w_y)=\frac{1}{\sqrt{4\pi y}}.

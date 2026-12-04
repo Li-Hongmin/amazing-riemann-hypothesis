@@ -2627,6 +2627,8 @@ The [Hardy boundary companion](14-hardy-boundary-and-riesz-projections.md) uses 
 
 The [Hardy kernel companion](14-hardy-reproducing-kernel.md) uses that boundary representation to derive the sharp interior evaluation norm and solve the finite minimum-norm interpolation problem. [Expository]
 
+The [finite Nevanlinna–Pick companion](14-finite-nevanlinna-pick-interpolation.md) uses Hardy kernel vectors to test contractive holomorphic interpolation and reconstructs solutions by Möbius reduction. [Expository]
+
 The shift $x\mapsto xe^u$ on the positive multiplicative group becomes
 translation by $+u$ in logarithmic coordinates. Averaging such translations
 gives an operator diagonalized by Fourier transformation. The direction of
