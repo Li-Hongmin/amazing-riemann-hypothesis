@@ -56,6 +56,8 @@ The polynomial calculation between exact root towers, Eisenstein and the Gauss s
 
 For a restricted series, division and preparation give a monic polynomial carrying the zeros on the closed unit disc. [Weierstrass division and preparation on the closed unit disc](WEIERSTRASS_DIVISION_AND_PREPARATION_ON_THE_CLOSED_DISC_TEXTBOOK_EN.md)
 
+The coefficients of a formal inverse can be extracted using a formal residue change of variable. [Lagrange–Bürmann inversion of formal power series](06-lagrange-burmann-inversion.md)
+
 Minimizing the last Gauss index gives a generator for each ideal, and the prepared polynomial describes the quotient and its residue fields. [Ideals in the one-variable Tate algebra](IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
 
 A triangular coordinate change and the resulting finite free quotient give finite generation in any finite number of variables. [Noetherianity of finite-variable Tate algebras](NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)

@@ -117,6 +117,8 @@ Modulo $P$ one has $T^2=4T-3$ and $T^3=13T-12$. The exact identity $T^3=(T+4)P+(
 
 **Dropping coefficient decay.** The bounded formal series $H=\sum_{n\ge0}T^n$ satisfies $(1-T)H=1$ and has infinitely many coefficients of maximum norm. It has no last maximizing index and its terms at $T=1$ do not tend to zero. If such bounded formal series are admitted as quotients, division of $1$ by the monic $T-1$ with remainder of degree below one has the two expressions $1=0\cdot(T-1)+1=(-H)(T-1)+0$. The formal inverse uses the nonzero constant coefficient. The Tate algebra unit criterion uses strict Gauss dominance of that coefficient.
 
+For composition at the formal origin, finite coefficient cutoffs give a formula for an inverse coordinate and its composites. [Lagrange–Bürmann inversion of formal power series](06-lagrange-burmann-inversion.md)
+
 ## Sources and the scope of the archive comparison
 
 The next analytic division theorem works with coefficients in a smaller Tate algebra. [Noetherianity of finite-variable Tate algebras](NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)

@@ -104,6 +104,7 @@
   - [Sturm chains, repeated roots, and real root isolation](chapters/STURM_CHAINS_AND_REAL_ROOT_ISOLATION_TEXTBOOK_EN.md)
   - [Buchberger’s criterion, ideal membership, and lexicographic elimination](chapters/BUCHBERGER_CRITERION_AND_LEXICOGRAPHIC_ELIMINATION_TEXTBOOK_EN.md)
   - [Weierstrass division and preparation on the closed unit disc](chapters/WEIERSTRASS_DIVISION_AND_PREPARATION_ON_THE_CLOSED_DISC_TEXTBOOK_EN.md)
+  - [Lagrange–Bürmann inversion of formal power series](chapters/06-lagrange-burmann-inversion.md)
   - [Ideals in the one-variable Tate algebra](chapters/IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
   - [Noetherianity of finite-variable Tate algebras](chapters/NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)
   - [The affinoid weak Nullstellensatz and points of the closed polydisc](chapters/AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md)
