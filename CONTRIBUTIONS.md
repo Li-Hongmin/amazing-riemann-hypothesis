@@ -4743,3 +4743,8 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 ### Wiener inversion on the circle
 
 Norbert Wiener proved the reciprocal theorem. Paul Lévy extended the classical statement to holomorphic composition, and Ovidiu Costin's notes give the character-space proof for the circle. The Mathlib contributors produced the pinned normed-ring, summability, quotient, spectrum and character declarations. Levent Alpöge with Claude produced the A2 consumer code. The open-book contribution is the English teaching proof with explicit completeness and ideal arguments, three reciprocal calculations and the evaluation obstruction, together with the fixed source and call-site reading. [Textbook](chapters/14-wiener-inversion.md) · [Source and attribution register](sources/SOURCES.md#chapter-14-wiener-inversion-on-the-circle)
+
+### Chapter 7 Jordan chains, sums of powers, and matrix exponentials
+
+- **Hongmin Li with OpenAI Codex [Expository].** The companion teaches the graded-kernel chain construction and its finite dynamics, supplies two explicit matrix comparisons, and connects the earlier primary-decomposition and primary-class chapters. [Book chapter](chapters/07-jordan-chains-and-matrix-exponentials.md)
+- **Prior sources and formal work.** Sheldon Axler and Higham–Al-Mohy provide the classical comparison. Mathlib contributors provide the generalized eigenspace and polynomial APIs and proofs. Levent Alpöge with Claude provide the A2 primary cyclic, kernel-profile conjugacy, and trace-power proofs and the cited direct uses. [Source register](sources/SOURCES.md#chapter-7-jordan-chains-sums-of-powers-and-matrix-exponentials)

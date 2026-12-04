@@ -2194,3 +2194,5 @@ The companion consumes the finite factor stripping and normalized disk logarithm
 
 
 **Chapter 14, Wiener inversion on the circle.** [Expository] The textbook gives the reciprocal and translate-density theorems by maximal ideals and circle evaluations. [Lean, read] The pinned quotient, resolvent and character bodies supply the corresponding generic construction. A2 uses nearby matrix inversion, summable Fourier reconstruction, finite Euler-factor products and operator spectral facts at the cited source edges. [Companion](../chapters/14-wiener-inversion.md) · [Declaration register](../sources/SOURCES.md#chapter-14-wiener-inversion-on-the-circle)
+
+**Chapter 7, finite linear algebra.** The [Jordan chains companion](../chapters/07-jordan-chains-and-matrix-exponentials.md) assembles the Chapter 9 primary decomposition, constructs chains by lifting quotient bases, and applies the Chapter 13 kernel-profile count at linear factors. The fixed A2 trace-power and primary-class consumers are listed in the [source register](../sources/SOURCES.md#chapter-7-jordan-chains-sums-of-powers-and-matrix-exponentials).

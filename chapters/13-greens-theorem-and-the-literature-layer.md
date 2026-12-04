@@ -149,6 +149,10 @@ $G := \mathrm{GL}_2(\mathbb F_q)$, of order $\lvert G \rvert = (q^2 - 1)(q^2 - q
 `[Green1955]` [Expository]. Let us construct all cuspidal characters of $G$ and verify parabolic
 restriction (`res`), cuspidality (`IsCusp`), and Schur orthonormality (`ip`) completely by hand!
 
+<a id="gl2-class-types"></a>
+
+The [Jordan chains companion](07-jordan-chains-and-matrix-exponentials.md) uses the scalar and shear cases below to illustrate the kernel dimensions at a linear factor.
+
 1. **The four conjugacy-class types of $\mathrm{GL}_2(\mathbb F_q)$:** Every matrix $x \in \mathrm{GL}_2(\mathbb F_q)$
    is classified up to $\mathrm{GL}_2(\mathbb F_q)$-conjugacy by its rational canonical / Jordan form over $\mathbb F_q$:
    - **Central scalars** $c_a := \begin{pmatrix} a & 0 \\ 0 & a \end{pmatrix}$ ($a \in \mathbb F_q^\times$):
