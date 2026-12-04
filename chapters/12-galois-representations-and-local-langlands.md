@@ -363,6 +363,8 @@ The next probability companion gives the stopping-event test, proves bounded and
 
 At the first threshold hit, bounded sampling gives a tail bound for the entire observed path. The next companion integrates it to obtain the strong $L^p$ estimate and proves closure and norm convergence for real and complex martingales. [Doob's maximal inequality and closed martingales](12-doob-maximal-and-lp-convergence.md)
 
+For successively coarser observations, the conditional predictions converge to the conditional value for the intersection of the observation σ-algebras. [Expository] [Reverse martingales and Lévy’s downward theorem](12-reverse-martingales-and-levy-downward.md)
+
 Continuous evaluation also describes convergence of probability measures acting on continuous tests by integration. The [Portmanteau companion](12-compact-metric-portmanteau.md) explains what this gives for open, closed and boundary-null events.
 
 [Compact convex faces and extreme-point generation](12-compact-convex-faces-and-extreme-point-generation.md) follows Hahn–Banach separation through closed faces and extreme points to the Krein–Milman theorem for a given compact convex set.
