@@ -20486,3 +20486,83 @@ The P5/P4 linkage runs through <code>zeroFree_of_rpow_window</code> at <code>Lan
 | <code>AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero</code> and <code>eqOn_of_preconnected_of_eventuallyEq</code>, Sébastien Gouëzel | [Uniqueness.lean:204–229](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/Uniqueness.lean#L204-L229) |
 | <code>DifferentiableOn.analyticAt</code> and <code>Differentiable.analyticAt</code>, Yury Kudryashov | [CauchyIntegral.lean:622–651](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/CauchyIntegral.lean#L622-L651) |
 | <code>TendstoLocallyUniformlyOn.differentiableOn</code> and <code>TendstoLocallyUniformlyOn.deriv</code>, Vincent Beffara | [LocallyUniformLimit.lean:133–163](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L133-L163) |
+
+<a id="finite-fourier-shannon-entropy-sources"></a>
+
+## Chapter 5 · Shannon entropy and finite Fourier uncertainty
+
+The companion derives a finite-dimensional Shannon bound at the isometric endpoint of the published interpolation inequality. The entropy proof, worked calculations and support corollary are [Expository]. [Companion](../chapters/FINITE_FOURIER_SHANNON_ENTROPY_TEXTBOOK_EN.md)
+
+### Classical sources and normalization
+
+The published versions were checked online on 2026-12-04 (Asia/Shanghai).
+
+- **[Paper] Hans Maassen and J. B. M. Uffink**, “Generalized entropic uncertainty relations,” *Physical Review Letters* **60** (1988), 1103–1106, published 21 March 1988. Page 1103, equations (1) and (3), give squared coordinate moduli and natural logarithms. Equations (5)–(6) use the maximum **modulus** of the basis overlap and the lower bound $-2\log c$. Page 1104, equation (10), uses the isometric matrix on unweighted sequence spaces with conjugate exponents and the constant $c^{2/s-1}$. The authors take their generalized means to the Shannon endpoint after equations (11)–(13). In the companion the same endpoint is evaluated by differentiating the logarithms of the counting norms. The UvA repository copy identifies itself as the final published version. [Publisher record](https://doi.org/10.1103/PhysRevLett.60.1103) · [University of Amsterdam copy](https://dare.uva.nl/id/0932eb8f-0bf0-4004-bbc1-8e1eca23f90a)
+- **[Paper] John Gilbert and Ziemowit Rzeszotnik**, “The norm of the Fourier transform on finite abelian groups,” *Annales de l’Institut Fourier* **60** (2010), 1317–1346. Section 1, p. 1319, uses counting on both sides and the factor $|G|^{-1/2}$, with unitarity and the subgroup transform in that convention. Theorem 2.1, p. 1320, gives $|G|^{1/2-1/s}$ along the conjugate-exponent segment from $(1,\infty)$ to $(2,2)$. [Journal record](https://doi.org/10.5802/aif.2556) · [Published PDF](https://numdam.org/item/10.5802/aif.2556.pdf)
+
+| Companion statement | Source or derivation |
+| --- | --- |
+| Two worked vectors | [Expository] Finite cyclic coefficient sums and squared moduli. The strict excess is $(2/5)\log(3125/1296)$. |
+| Counting unitarity, averaged Parseval and normalized probability masses | [Expository] Matrix consequence of the pinned character rows and character count below. The averaged coefficient uses the convention of the support companion. The undivided sum uses the convention of the Hausdorff–Young companion. |
+| Log-norm derivative and treatment of zeros | [Expository] Direct finite differentiation on the positive coordinates, with zero-coordinate contributions extended continuously. |
+| Unitary-matrix theorem and Fourier specialization | [Expository] The finite-matrix Riesz–Thorin theorem from Chapter 4 (publication object `84aa2c4`) and the sharp counting Hausdorff–Young theorem from Chapter 5 (`64a06cf`) supply the norm estimates. A left endpoint difference quotient gives the Shannon bound. |
+| Coset equality examples | [Expository] The published coset transform and annihilator count from the support companion (`6367d7b`), rescaled for the counting-unitary convention. |
+| Support-product corollary | [Expository] Jensen's inequality followed by the Shannon lower bound. The full support equality classification is in the preceding support companion with its own sources. |
+| Limit of the arithmetic analogy | [Expository] A bound on total entropy yields neither the occupancy of a prescribed frequency nor the real part of a phased, weighted average. The host quantities below use their own hypotheses. |
+
+[Finite-matrix theorem](../chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md#the-finite-matrix-theorem) · [Hausdorff–Young](../chapters/FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md) · [Support and equality](../chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md)
+
+### Pinned formal sources and reading scope
+
+A2 is Levent Alpöge with Claude's [public archive](#a2). Its joined tarball is identified by the SHA-256 below. Its `lean/lake-manifest.json:6–15` pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` and `lean/lean-toolchain:1` specifies Lean v4.33.1. Here local R3 records the particular proof bodies read. R2 records the indicated interface and proof entry. Independent review of this companion, compiled reachability from `Main` and kernel replay for this slice remain [Open]. The cited formal nodes supply character and archive identities. An entropy declaration for this argument was not located in the searched A2 and pinned finite Fourier files.
+
+| Mathlib declaration | Pinned file and lines | Reading and supply |
+| --- | --- | --- |
+| `IsOfFinOrder.norm_eq_one`, `AddChar.norm_apply` | [Mathlib/Analysis/Normed/Ring/Finite.lean:30–37](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Normed/Ring/Finite.lean#L30-L37) | [Lean, read] R3. Finite order forces real norm one. |
+| `AddChar.doubleDualEmb`, `sum_eq_ite`, `sum_eq_zero_iff_ne_zero` | [Mathlib/Algebra/Group/AddChar.lean:314–341](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/AddChar.lean#L314-L341) | [Lean, read] R3. Evaluation defines the dual character. Translation by a point at which the character value differs from one forces the nontrivial sum to vanish. |
+| `AddChar.expect_eq_ite`, `expect_eq_zero_iff_ne_zero` | [Mathlib/Analysis/Fourier/FiniteAbelian/Orthogonality.lean:35–39](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/FiniteAbelian/Orthogonality.lean#L35-L39) | [Lean, read] R3. Dividing by group order normalizes the trivial sum to one. |
+| `AddChar.wInner_cWeight_self`, `wInner_cWeight_eq_boole`, `linearIndependent`, `instFintype`, `card_addChar_le` | [Mathlib/Analysis/Fourier/FiniteAbelian/Orthogonality.lean:48–86](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/FiniteAbelian/Orthogonality.lean#L48-L86) | [Lean, read] R3. The weighted inner product reduces to expectation of a character quotient. The orthogonality yields independence and the dimension bound. |
+| `AddChar.card_eq`, `complexBasis`, `complexBasis_apply` | [Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean:101–109,124–136](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean#L101-L136) | [Lean, read] R3. The cyclic-decomposition injection supplies the reverse cardinal bound. Equality makes the independent family a basis. The companion uses the cardinal equality to make the character matrix square. |
+| `AddChar.sum_apply_eq_ite` | [Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean:188–190](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean#L188-L190) | [Lean, read] R3. Orthogonality in the dual variable evaluates the column products. The finite Parseval step in the companion is the resulting elementary matrix identity. |
+| `ZMod.auxDFT`, `auxDFT_auxDFT`, `dft`, `dft_apply`, `invDFT_apply'` | [Mathlib/Analysis/Fourier/ZMod.lean:51–72,88–124](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/ZMod.lean#L51-L124) | [Lean, read] R3. The cyclic API sums with negative phase and multiplies by $N^{-1}$ in the inverse. It corresponds to the undivided sum. General-abelian Parseval in the lesson uses the orthogonality nodes above. |
+
+A2 paths in this table are relative to `lean/src/`. `LandauTheorems/` abbreviates `Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/`.
+
+| A2 declaration | File and lines | Reading and supply |
+| --- | --- | --- |
+| `ColourSum`, `MAIN`, `De` | `Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean:89–96,123–125` | Definitions read. The colour sum uses conjugated characters. The special character term in `MAIN` has a positive sign. The `GPsi` part stays in the weighted `De`. |
+| `PB.chC_apply'`, `PB.card_G`, `colour_sum` | `Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean:85,136–143,171–211` | [Lean, read] R3. The indicator decomposes as half the difference of two characters. Separate sums give the two signed values after the group-to-half cardinal conversion. |
+| `Deduction.ch_balance` | `LandauTheorems/ChBalance.lean:200–260` | [Lean, read] R3 for the named body. `hsplit` separates the trivial term, `hcol` consumes `colour_sum` at 241, and 256–260 collect the terms using `MAIN`. Earlier prime-power inputs are inherited from the support and norm source maps. |
+| `PsiA`, `CharsA` | `Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean:26,56–62` | Definitions read. `PsiA` filters by restriction to the atom subgroup. `CharsA` includes the hypothesis on sums over `TT` for the specified kept characters. |
+| `e1`, `Th`, `mem_psi` | `LandauTheorems/ChCore.lean:16–26` | Definitions read and [Lean, read] R3 for the filter membership proof. `Th` has divisor $\lvert\Phi\rvert$. |
+| `CharacterBalanceMoves.sum_A` | `LandauTheorems/ChCore.lean:28–54` | [Lean, read] R3. Extracts the translated phase and rewrites the restricted sum via negation and orthogonality. |
+| `CharacterBalanceMoves.sum_Th` | `LandauTheorems/ChCore.lean:56–73` | [Lean, read] R3. Calls `sum_A` at 66 with every $s\in T_2$, then counts the outer summands. |
+| `phiSet_card`, `delta2` | `Formalism/ThickAverageLoss/ThickAverageProofs/ThickAverage.lean:39–48` and `Formalism/SizeWindowBrackets/GrowthBoundGivesRiemannHypothesis.lean:39–41` | [Lean, read] R3 for the finite cardinal calculation, and definition read for $\delta_2(T_2)=\lvert T_2\rvert/\lvert H\rvert$. These identify the prefactor after `sum_Th`. |
+| `CharacterBalanceMoves.one_char` | `LandauTheorems/ChCore.lean:202–281` | [Lean, read] R3. The kept-character branch consumes the quantitative phase-sum assumption at 231–236, identifies the phase at 238–242 and uses the discrepancy at 257–261. |
+| `CharacterBalanceMoves.core` | `LandauTheorems/ChCore.lean:283–338` | [Lean, read] R3. The comparison in its hypothesis `hY` is for a weighted real-part sum. Calls `ch_balance` at 309–310 and `sum_Th` at 332. |
+| `Deduction.ch_core` | `LandauTheorems/ChCore.lean:343–442` | [Lean, read] R3. Unpacks `CharsA`, uses `one_char` at 419–425 and builds `hY` at 427–439. Calls `core` at 440. |
+| `UpperTheory.Comparison₂.core_gm` | `Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean:12–74` | [Lean, read] R3. Takes the threshold from `ch_core` at 21–22 and applies it to the host data, including `charsA`, at 55–60. |
+
+The pinned Mathlib headers credit Yaël Dillies and Bhavik Mehta for finite orthogonality and Pontryagin duality, Michael Stoll for additive characters, Patrick Massot and Johannes Hölzl for finite normed-ring facts, and David Loeffler for the cyclic Fourier API. For the quotient-duality and additional P6 supplies this lesson inherits the prior reading scope, including its R2 interfaces. [Support declaration map](#finite-abelian-fourier-support-sources) · [Norm declaration map](#finite-abelian-hausdorff-young-sources)
+
+### SHA-256 fingerprints
+
+| Source | SHA-256 |
+| --- | --- |
+| A2 joined `lean.tar.gz` | `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` |
+| A2 `lean/lake-manifest.json` | `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` |
+| A2 `ChCore.lean` | `80ceae1e3c5728267fe7e7848342ca2d754c5363e9b6d8ae2d628c70f26772e0` |
+| A2 `ChBalance.lean` | `502b43ca1aa951cad0f60719ea17e17912db992ee8371f6d88cdd2d496159911` |
+| A2 `StronglyIrreducible.lean` | `8871c7b007650900936033e9d830127bdd116de6fe04ce5f567a996714eea5a3` |
+| A2 `FirstPrimeNeSecondPrime.lean` | `0af06fb5bd926de8235472c1c0482770d70e13b5bc58a0afef86d7d6b512246d` |
+| A2 `SplitInertia.lean` | `7cba3fb7f7bae39df7e93248dfcf9b4255c37e8c1ebc0cb6a821b506b3839563` |
+| A2 `ThickAverage.lean` | `4fd7ef8b506a89b5d19dba160cfc74c28fcc329b05a8f6654670876c17c4bcc6` |
+| A2 `GrowthBoundGivesRiemannHypothesis.lean` | `8143a96da8be39cf426ef142bccbff94bac7706e5bd8e97719a8feebf3272309` |
+| A2 `CoreGm.lean` | `73abeaad38ed40bde0c2f974f53cae9d851e72d23ae389dea129b2bbddc58bc8` |
+| Mathlib `Finite.lean` | `1d4fc7f0391407088a700e023887f2c31496610a8794f03f46f56c2e3e4c5da5` |
+| Mathlib `AddChar.lean` | `3da4e64b4e32d8b091585f8cc561668043cb91c883548d1808c82078e8d25fcb` |
+| Mathlib `Orthogonality.lean` | `0ee33967ba2e7eb358f659c9411776ab2218de1f416103e609f36c526927ef27` |
+| Mathlib `PontryaginDuality.lean` | `0b993301f80544689015c73be76a3c82c01bcbdd0a9a8ea1a86870fa95fd9b69` |
+| Mathlib `ZMod.lean` | `0735a2370e6a0fb62fed50660757914a01400c19b6f66a1d768c71b907d972c9` |
+| Maassen–Uffink published-version UvA PDF, as retrieved | `613f6d5564e52334ca8f584e0fd685cbc22d550aad9e2ba53055f6e7faf20869` |
+| Gilbert–Rzeszotnik published PDF | `971eebe9be9b4401ddc3eb5e377c80be47c06a71713679934e7215a702722e8c` |

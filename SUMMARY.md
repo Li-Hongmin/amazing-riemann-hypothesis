@@ -58,6 +58,7 @@
 - [5. The square-root barrier as bookkeeping: `core_gm`](chapters/05-the-square-root-barrier-core-gm.md)
   - [Finite abelian Fourier support and all equality cases](chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md)
   - [Finite abelian Hausdorff–Young inequality](chapters/FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md)
+  - [Shannon entropy and finite Fourier uncertainty](chapters/FINITE_FOURIER_SHANNON_ENTROPY_TEXTBOOK_EN.md)
 <!-- Chapter 5 includes Steinitz’s criterion in §5.3.1.25 (#53125-steinitzs-criterion-for-simple-extensions), the quadratic norm branch in §5.3.1.23 (#53123-from-a-square-root-basis-to-the-quadratic-hasse-norm-principle) and the S-unit supplier in §5.3.1.24 (#53124-auxiliary-places-and-the-s-unit-norm-index), with the involution identities and their first-inequality application in §5.3.1.24.1 (#531241-two-square-index-identities-for-an-involution). -->
 
 # Part II. The arithmetic engine: Stepanov over the integers
