@@ -34,6 +34,7 @@
   - [Blaschke products and zero sets of bounded holomorphic functions](chapters/DISK_BLASCHKE_ZERO_SETS_TEXTBOOK_EN.md)
   - [Prescribed principal parts in the complex plane](chapters/COMPLEX_PLANE_PRESCRIBED_PRINCIPAL_PARTS_TEXTBOOK_EN.md)
   - [Canonical products for discrete zeros in the complex plane](chapters/COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md)
+  - [Hadamard factorization for entire functions of exponential type](chapters/ENTIRE_EXPONENTIAL_TYPE_HADAMARD_FACTORIZATION_TEXTBOOK_EN.md)
   - [The Lebesgue–Radon–Nikodym decomposition](chapters/03-lebesgue-radon-nikodym-decomposition.md)
   - [Finite signed measures, Hahn–Jordan decomposition and total variation](chapters/03-finite-signed-measures-hahn-jordan-variation.md)
   - [From a function on measurable sets to a measure](chapters/03-measure-of-measurable.md)

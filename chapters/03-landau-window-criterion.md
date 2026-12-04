@@ -325,6 +325,8 @@ The classical companion [Prescribed principal parts in the complex plane](COMPLE
 
 The companion [Canonical products for discrete zeros in the complex plane](COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md) develops the multiplicative construction from prescribed zero orders. It proves convergence on compact sets and shows that the divisor leaves a factor equal to the exponential of an entire function. [Expository]
 
+The companion [Hadamard factorization for entire functions of exponential type](ENTIRE_EXPONENTIAL_TYPE_HADAMARD_FACTORIZATION_TEXTBOOK_EN.md) uses Jensen’s formula and the fixed genus-one product to reduce that entire exponent to an affine polynomial under a global exponential bound. [Expository]
+
 Rather than tangling complex-analytic manipulations with Dirichlet series, the archive isolates the
 analytic properties of $(g_F, \Phi, Z(F))$ into a clean seven-clause structure [Lean, read]
 (`Deduction.PoleData`, `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean:15`):

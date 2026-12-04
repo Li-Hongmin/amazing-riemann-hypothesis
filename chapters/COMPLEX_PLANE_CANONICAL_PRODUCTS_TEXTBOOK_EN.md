@@ -356,3 +356,5 @@ passage from a zero factor of a given function to a pole of its
 logarithmic derivative. The plane product theorem and the
 Mittag–Leffler construction are classical companion results.
 [Chapter 3 §3.3.3](03-landau-window-criterion.md#333-abstract-laplace-pole-packages-poledata) · [Declaration and source map](../sources/SOURCES.md#chapter-3-canonical-products)
+
+The [Hadamard factorization for entire functions of exponential type](ENTIRE_EXPONENTIAL_TYPE_HADAMARD_FACTORIZATION_TEXTBOOK_EN.md) companion uses Jensen’s formula and bounds on selected circles to determine the degree of the entire exponent under an exponential-type bound.
