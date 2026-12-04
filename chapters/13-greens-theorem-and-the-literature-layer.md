@@ -71,6 +71,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.39 Molien’s formula and polynomial invariants](13-molien-invariants.md) [Expository] applies the trivial-character projector in each homogeneous degree and sums the traces into Molien’s determinant formula. Three monomial calculations give explicit generators, relations, and Hilbert series.
 
+[§13.4.40 Burnside’s solvability theorem](13-burnside-solvability.md) [Expository] uses integral class scalars and ordinary character orthogonality to prove solvability for groups whose orders involve at most two primes. The calculations for $S_3$ and $A_4$ exhibit the character arithmetic and the normal series.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof

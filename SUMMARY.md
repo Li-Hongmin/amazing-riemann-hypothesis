@@ -288,6 +288,7 @@
   - [13.4.37 The Steinberg character from alternating flags](chapters/13-steinberg-alternating-flags.md)
   - [13.4.38 The Frobenius–Schur indicator and real forms](chapters/13-frobenius-schur-indicator.md)
   - [13.4.39 Molien’s formula and polynomial invariants](chapters/13-molien-invariants.md)
+  - [13.4.40 Burnside’s solvability theorem](chapters/13-burnside-solvability.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->
