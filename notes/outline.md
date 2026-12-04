@@ -1246,6 +1246,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 [Weak-star compactness of dual balls](../chapters/12-weak-star-dual-ball-compactness.md) follows the annihilator isometry with the closed image in the product of compact scalar disks, the metric from dense evaluations, the sequence-space calculations and the nonseparable subsequence obstruction.
 
+[Weak sequential compactness of probability measures](../chapters/12-weak-sequential-compactness-of-probabilities.md) uses a countable dense test family, diagonal extraction and real Riesz–Markov representation to construct the probability used by Portmanteau. Two examples compute distinct subsequential limits, and the dense-test metric quantifies finite truncation.
+
 [The Portmanteau theorem on a compact metric space](../chapters/12-compact-metric-portmanteau.md) continues evaluation with probabilities as positive functionals. Distance cutoffs, null-boundary neighborhoods and layer sets prove the four equivalent conditions and the lower semicontinuous integral bound. The moving Dirac mass and the uniform grid show why setwise convergence is stronger.
 
 [Compact convex faces and extreme-point generation](../chapters/12-compact-convex-faces-and-extreme-point-generation.md) follows dual separation with the maximizing-face lemma, the compact chain intersection and Zorn argument, and separation from the closed convex hull. The square, simplex and product cube show how the convex combinations are formed.

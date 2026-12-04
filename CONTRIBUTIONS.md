@@ -642,6 +642,12 @@ Claude Code supplies the archive machine-check record [Community].
 
 **Our exposition.** Hongmin Li with AI assistance supplies the summable representative construction, a self-contained reading of the existing isometry, the attained distance formula, the exact examples and the link to Chapter 2's projection theorem. [Textbook](chapters/12-closed-subspace-quotient-and-dual-distance.md)
 
+### Weak sequential compactness of probability measures
+
+- **S. R. S. Varadhan and Peter Philip.** Compact-space diagonal argument and classical positive-functional representation, respectively. [Classical sources](sources/SOURCES.md#ch12-probability-weak-compactness-sources)
+- **Kalle Kytölä, Yoh Tanimoto, Oliver Butterley, and Sébastien Gouëzel.** Pinned Mathlib measure topologies, real representation and compactness production. **Levent Alpöge with Claude.** A2 character-space and fixed-vector spectral constructions. [Declaration map](sources/SOURCES.md#ch12-probability-weak-compactness-sources)
+- **Hongmin Li with Codex.** English exposition, countable dense family, uniform extension and mass normalization, quantitative metric estimates and worked examples. [Textbook](chapters/12-weak-sequential-compactness-of-probabilities.md)
+
 ### The Portmanteau theorem on a compact metric space
 
 - **Patrick Billingsley and Adam B. Kashlak.** Classical textbook reference and course-note account, with version and page references in the source register. [Classical references](sources/SOURCES.md#ch12-compact-metric-portmanteau-sources)

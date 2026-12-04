@@ -8,6 +8,8 @@ For a Borel probability measure $\nu$ on a compact metric space $X$, integration
 
 For a Borel set $A$, its probability is the integral of $\mathbf 1_A$. At a boundary point, every neighborhood meets both $A$ and its complement, so the indicator is discontinuous there. Continuous tests can fail to distinguish mass approaching the same boundary from different sides. The Portmanteau theorem gives bounds using the interior and closure and identifies the events for which these bounds force convergence.
 
+The [weak sequential compactness companion](12-weak-sequential-compactness-of-probabilities.md) constructs a candidate limit after passing to a subsequence.
+
 ## Two worked examples
 
 **A point mass approaching the origin.** On $X=[0,1]$ let $\mu_n=\delta_{1/n}$ for $n\ge1$ and $\mu=\delta_0$. For $f\in C([0,1],\mathbb R)$ define $\omega_f(r)=\sup\{|f(x)-f(y)|:x,y\in[0,1],\ |x-y|\le r\}$. Uniform continuity gives $\omega_f(r)\to0$ as $r\downarrow0$. The integration error is
