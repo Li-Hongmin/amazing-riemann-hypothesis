@@ -32,6 +32,8 @@ The observation sequence in [§2.3.2.7.10](#l2-increasing-observations) gives th
 
 Chapter 12 treats general real martingales through a count of crossings and uses the $L^1$ operator and Jensen from this chapter. [Doob upcrossings and martingale convergence](12-doob-upcrossings-and-martingale-convergence.md)
 
+The same conditional integral test applies to the information observed at a stopping time. [Optional sampling and exit times](12-optional-sampling-and-exit-times.md)
+
 The adelic character used in [the Poisson formula](#adelic-poisson) is constructed in [§2.5.2.10](#adelic-character-choice). The compact cover used for the [Tate residues](#tate-norm-one-residues) is proved in [§2.5.2.11](#norm-one-idele-class-compactness).
 
 Two supplementary sections return to the automorphic integrals used later in the book. [§2.3.4](#234-measurable-fundamental-domains-for-discrete-quotients) constructs a Borel fundamental domain and quotient measure. [§2.3.5](#235-why-the-adelic-unitary-group-is-locally-compact-and-second-countable) constructs the topology of the adelic unitary group on which they are used.

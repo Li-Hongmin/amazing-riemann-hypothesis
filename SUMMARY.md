@@ -208,6 +208,7 @@
   - [Kolmogorov’s maximal inequality and the strong law](chapters/12-kolmogorov-maximal-inequality-and-strong-law.md)
   - [The central limit theorem for iid real variables](chapters/12-iid-central-limit-theorem.md)
   - [Doob upcrossings and martingale convergence](chapters/12-doob-upcrossings-and-martingale-convergence.md)
+  - [Optional sampling and exit times](chapters/12-optional-sampling-and-exit-times.md)
   - [The Portmanteau theorem on a compact metric space](chapters/12-compact-metric-portmanteau.md)
   - [Compact convex faces and extreme-point generation](chapters/12-compact-convex-faces-and-extreme-point-generation.md)
   - [Localizing first cotangent homology (§12.4.4)](chapters/12-h1-cotangent-localization.md)
