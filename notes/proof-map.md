@@ -2055,6 +2055,12 @@ Local author R3 [Lean, read] covers A2 `IndefiniteUnitaryPreservesForm.lean:31�
 
 [§10.4.12.14](../chapters/10-compatible-affine-ideals-closed-subscheme-gluing.md#compatible-affine-ideals-closed-subscheme-gluing) reads the pinned `IdealSheaf/Subscheme.lean:44–577` quotient charts, overlap and cocycle, glued scheme, inverse-image cover, section isomorphism and ideal recovery at local author R3 on the bodies recorded in the source map. Lines 659–718 supply the original `f.imageι` and its quotient lift `f.toImage`, and lines 739–751 identify the factor on sections. `MapComapFlat.lean:12–20` uses these inverse-image affines and the existing injectivity theorem. Lines 24–40 use the same factor and recover the ideal of the same immersion after the inherited flat comparison. The classical proof and hand calculations are [Expository]. Section-specific mathematical review, fixed Lean kernel replay, compiled reachability from `Main` and peer review are [Open]. [Declarations and scope](../sources/SOURCES.md#chapter-10-compatible-affine-ideals-closed-subscheme-gluing)
 
+<a id="ch07-eckart-young-proof-map"></a>
+
+### Chapter 7 best low-rank approximation (P17/P7 companion)
+
+[Expository] The singular coordinates give the exact tails for an original rectangular matrix. A kernel intersection gives the operator lower bound, and the row-space projection with Ky Fan's trace budget gives the Frobenius lower bound and its gap equality criterion. [Lean, read] Local source reading covers the pinned basis, norm and trace supplies and the cited A2 SVD, polar, inverse-Gram and graded-block calls. This companion adds finite-matrix background. Positive Gram spectra and the nonvanishing of the specified columns depend on their original hypotheses. [Companion](../chapters/07-eckart-young.md) · [Fixed sources](../sources/SOURCES.md#ch07-eckart-young-sources)
+
 ### Chapter 7 separated Gershgorin row disks (P17/P7 companion)
 
 [Expository] The diagonal homotopy and fixed contour give the algebraic count. [Lean, read] The fixed sources give row inclusion, dominance and the spectral and characteristic-polynomial interfaces. A2 uses coefficient continuity for dense-set equality, local simple roots for embeddings, and row inclusion for the determinant of the same near-identity matrix and then its signed Gram minor consumers. This reading leaves P17/P7 proof-supply grades at their existing scope. [Companion](../chapters/07-gershgorin-disk-count.md) · [Declarations and direct calls](../sources/SOURCES.md#ch07-gershgorin-sources)

@@ -3510,6 +3510,8 @@ The [Perron–Frobenius companion](07-perron-frobenius.md) constructs the positi
 
 The [Hermitian matrix companion](07-hermitian-minmax.md) uses orthogonal projection in finite dimensions to prove how compressions and perturbations change ordered eigenvalues.
 
+The [Eckart–Young companion](07-eckart-young.md) uses the rectangular singular value decomposition to find the best rank-budget residual in the Euclidean operator and Frobenius norms. Its source notes follow the original polar and inverse-Gram consumers.
+
 The [numerical range companion](07-numerical-range.md) uses two-dimensional orthogonal compressions to prove convexity for a single complex matrix, then connects the range to the spectrum and to Gram positivity.
 
 The [Hoffman–Wielandt companion](07-hoffman-wielandt.md) uses inner-product coordinates to match the full spectra of two finite normal matrices with a squared cost bounded by the Frobenius difference.

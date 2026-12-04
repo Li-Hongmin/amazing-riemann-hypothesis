@@ -156,6 +156,7 @@
   - [Counting eigenvalues in separated Gershgorin disks](chapters/07-gershgorin-disk-count.md)
   - [Perron–Frobenius and Collatz–Wielandt for nonnegative matrices](chapters/07-perron-frobenius.md)
   - [Hermitian matrices: Courant–Fischer and interlacing](chapters/07-hermitian-minmax.md)
+  - [Eckart–Young and truncated singular value decomposition](chapters/07-eckart-young.md)
   - [The numerical range and the Toeplitz–Hausdorff theorem](chapters/07-numerical-range.md)
   - [The Hoffman–Wielandt inequality for normal matrices](chapters/07-hoffman-wielandt.md)
   - [Schur–Horn and diagonals with prescribed spectrum](chapters/07-schur-horn.md)

@@ -131,6 +131,14 @@
 
 **This book.** Hongmin Li with OpenAI Codex developed the classical finite-dimensional proof and the calculated family, with the closed pseudospectrum, normal control and defective limit. [Companion](chapters/07-bauer-fike.md)
 
+## Chapter 7 Eckart–Young and truncated SVD (2026-12-05)
+
+**Classical sources.** Carl Eckart and Gale Young treat the least-squares matrix problem. Leon Mirsky extends low-rank optimality to unitarily invariant norms. Ky Fan gives the finite variational trace principle. Ryota Tomioka and Chi-Kwong Li with Gilbert Strang supply the cited modern presentations. [Classical references](sources/SOURCES.md#ch07-eckart-young-sources)
+
+**Formal sources [Lean, read].** Niels Voss and Arnav Mehta are credited in the Mathlib singular-value file. The other pinned Mathlib contributors supply the orthonormal and projection, trace and matrix norm infrastructure. Levent Alpöge with Claude supply A2's rectangular SVD, polar and inverse-Gram uses and its graded Frobenius decomposition. The external Atlas Lean contributors supply the finite operator-norm and real Frobenius best-approximation proofs. [Declarations and consumers](sources/SOURCES.md#ch07-eckart-young-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the finite rectangular proof, including the unused-rank term in the projection trace argument, the strict-gap equality calculation and the rational SVD example. Earlier PiSSA, Matryoshka and GaLore work used the classical theorem in specific settings. [Companion](chapters/07-eckart-young.md)
+
 ## Chapter 7 Davis–Kahan spectral subspaces (2026-12-05)
 
 **Classical sources.** Chandler Davis and W. M. Kahan established the sin-theta perturbation theory. Yi Yu, Tengyao Wang, and Richard J. Samworth give a finite symmetric formulation, and Nicholas J. Higham describes the Sylvester integral. [Sources](sources/SOURCES.md#ch07-davis-kahan-sources)
