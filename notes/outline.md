@@ -1289,3 +1289,6 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 **Chapter 10, P11.** The [Krasner companion](../chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md) supplies the strict conjugate-distance bound and the cofinality of the selected completions used in §10.4.14.
 
 **Chapter 4, radial growth companion (background for P4/P13).** [Hadamard’s three-circles theorem](../chapters/HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md) uses the strip argument to transport two concentric boundary estimates to an intermediate disk. The chapter’s original arithmetic and local Landau inputs keep their existing scopes.
+
+
+**Chapter 5, prime cyclic Fourier uncertainty.** The companion follows the finite support, Hausdorff–Young and Shannon entropy lessons. It proves nonvanishing for every square Fourier minor at prime order by evaluating an integral Vandermonde quotient modulo the prime. It then obtains the sharp support-sum bound and prescribed-support converse. [Companion](../chapters/PRIME_CYCLIC_FOURIER_UNCERTAINTY_TEXTBOOK_EN.md) · [Source register](../sources/SOURCES.md#prime-cyclic-fourier-uncertainty-sources)
