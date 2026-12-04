@@ -319,6 +319,8 @@ needed for Stepanov–Bombieri, followed by the formal definitions of node `P7` 
 
 ### 6.3.1 Hasse–Schmidt higher derivations and curve function fields
 
+The [rational function field companion](06-rational-function-fields-and-luroth.md) proves the degree formula and Lüroth’s theorem over arbitrary fields. Its characteristic-$p$ example shows why the substitution on a rational field and the extension across a separable algebraic step are distinct constructions.
+
 Why do we need Hasse–Schmidt derivations rather than repeated ordinary differentiation $(d/dx)^k$?
 Because over any field $K$ of prime characteristic $p > 0$, $(d/dx)^p(x^n) = n(n-1)\cdots(n-p+1)x^{n-p} = 0$
 for **every** $n \ge 0$, so $(d/dx)^p \equiv 0$ identically! Thus ordinary derivatives cannot detect

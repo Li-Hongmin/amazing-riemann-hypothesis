@@ -4581,6 +4581,14 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 
 **Our textbook contribution.** Hongmin Li with OpenAI Codex wrote the local straightening and reflected inverse proofs, the compact-arc to Borel arclength calculation, and the explicit eccentric-disk and sector examples. The source comparison records the archived inverse and open-map producers and their actual calls. [Companion](chapters/ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
 
+### Chapter 6 · Rational function fields and Lüroth’s theorem (2026-12-05)
+
+**Classical work.** Jakob Lüroth supplies the theorem. The pinned formal proof credits P. M. Cohn for its algebraic approach. J. S. Milne supplies a modern treatment of the degree formula and primitive-polynomial proof. [References](sources/SOURCES.md#ch06-luroth-sources)
+
+**Community and archive contributions.** Miriam Philipp, Justus Springer and Junyan Xu formalized the degree formula and Lüroth’s theorem in Mathlib. The rational function infrastructure credits Anne Baanen, María Inés de Frutos-Fernández and Filippo A. E. Nuccio across the cited files. Levent Alpöge with Claude use the degree formula in the pinned curve function field computations. [Declaration and call-site map](sources/SOURCES.md#ch06-luroth-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the arbitrary-field companion, the worked towers and the Hasse–Schmidt obstruction, and read the fixed declarations and their actual uses. [English companion](chapters/06-rational-function-fields-and-luroth.md)
+
 ### Chapter 6 · Noether normalization over an arbitrary field
 
 - **Classical sources.** Emmy Noether's normalization theorem is presented in Milne's and Eisenbud's accounts. Eisenbud credits Nagata for the power substitution over an arbitrary field. [Checked editions and printed pages](sources/SOURCES.md#polynomial-noether-normalization-sources)
