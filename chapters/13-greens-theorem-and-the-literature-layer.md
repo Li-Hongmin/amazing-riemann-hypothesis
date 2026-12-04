@@ -79,6 +79,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.43 The complex group algebra and matrix Fourier inversion](13-complex-group-algebra-and-matrix-fourier.md) [Expository] uses finite Schur orthogonality to realize every matrix unit in a chosen simple block. The companion gives the full inverse and works out the noncentral coefficients and convolution for $S_3$.
 
+[§13.4.44 The Frobenius kernel theorem](13-frobenius-kernel-theorem.md) [Expository] uses induction of degree-zero virtual characters to make the fixed-point-free elements and identity into the kernel of an ordinary representation. The examples are the three-point symmetric group, the affine line over the field of five elements, and the four-point alternating group.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
@@ -1783,6 +1785,8 @@ Take $\sigma=\sigma_{0,0}$ and $U=Fv_1$. For $W_t=\langle s_1+t a\rangle$ and $k
 **Reading boundary.** The finite powers and the unified torsor theorem are textbook deductions from the indicated constructions. The local source comparison retains `zorn_subset_nonempty`, `Finsupp.sum_mapDomain_index`, `Finsupp.lsum`, `LinearMap.ringLmapEquivSelf`, `QuotientAddGroup.lift`, and `Finset.sum_fiberwise` as named library inputs [Lean]. Independent review of this subsection, Lean kernel replay and declaration reachability from Main are [Open]. [Source ledger](../sources/SOURCES.md#chapter-13-linear-extensions-right-inverses-and-hom-fibers)
 
 ### 13.4.7 Parabolic induction and the virtual-character subtraction
+
+[§13.4.44](13-frobenius-kernel-theorem.md) applies the same finite induction mechanism to a Frobenius complement. The character correction there vanishes at the identity before induction.
 
 The Green candidate is defined by subtracting its values on proper invariant subspaces from a root power sum. A trace in a smaller dimension supplies a value on each subspace, but the sum is a function on the large group. The stabilizer of a single subspace yields a representation whose trace is the whole sum. This puts the subtraction in the integer lattice needed for the norm-one argument.
 
@@ -3688,6 +3692,8 @@ archive (SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7
 | Our check | `check_positive_sign.py`: Examples 13.24–13.25, Lemma 13.26 and the identity in Remark 13.4.10(5) in exact arithmetic | not in the repository; see `sources/SOURCES.md`, Part I §7 |
 
 ### 13.4.11 Why virtual characters have integral coefficients
+
+[§13.4.44](13-frobenius-kernel-theorem.md) applies the integral norm-one test to genuine representations whose common trace at full degree identifies a normal kernel.
 
 Lemma 13.29 uses the norm on a lattice. Its integral coordinates originate in representation theory: direct sums add traces, and removing an invariant subspace leaves a quotient whose trace accounts for the remainder. We first compute two lattices explicitly.
 

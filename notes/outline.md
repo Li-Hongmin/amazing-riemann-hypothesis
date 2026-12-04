@@ -576,6 +576,8 @@ Chapter 7, [§7.4.3.1](../chapters/07-chains-of-theta-lifts.md#7431-spherical-tr
 
 **Chapter 13, §13.4.43.** Finite Schur orthogonality gives the preimages of individual matrix units, and §13.4.15 supplies injectivity. The companion derives the dimension identity and trace inverse, works out the three blocks and convolution for $S_3$, and records the modular failure. [Companion](../chapters/13-complex-group-algebra-and-matrix-fourier.md)
 
+**Chapter 13, §13.4.44 (P16/P18 finite-character companion).** [Expository] Prove Frobenius's kernel theorem via degree-zero induction, Schur orthogonality and the extended regular character of the complement. Work out the kernels and induced traces for the symmetric group on three letters, the affine line over the field of five elements and the alternating group on four letters. [Companion](../chapters/13-frobenius-kernel-theorem.md)
+
 **Chapter 13, [§13.4.16](../chapters/13-greens-theorem-and-the-literature-layer.md#13416-cuspidality-from-unipotent-radical-sums) (P16).** Standard maximal radical sums detect all proper parabolic coinvariants. The criterion supplies module cuspidality in polynomial-label realization and in character exhaustion.
 
 **Chapter 13, [§13.4.18](../chapters/13-greens-theorem-and-the-literature-layer.md#13418-whittaker-averages-and-the-degree-of-a-green-series) (P16).** Whittaker averaging and the parabolic index give the genericity and degree of a squarefree Green series.
