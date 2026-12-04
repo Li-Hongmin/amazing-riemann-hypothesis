@@ -321,6 +321,8 @@ needed for Stepanov–Bombieri, followed by the formal definitions of node `P7` 
 
 The [rational function field companion](06-rational-function-fields-and-luroth.md) proves the degree formula and Lüroth’s theorem over arbitrary fields. Its characteristic-$p$ example shows why the substitution on a rational field and the extension across a separable algebraic step are distinct constructions.
 
+The [Tsen companion](06-tsen-rational-function-field.md) proves that a form of degree $d>0$ in more than $d$ variables over $k(t)$ has a nonzero zero when $k$ is algebraically closed. Its search in bounded-degree polynomial coordinates leads to homogeneous coefficient equations, with a common zero supplied by Krull’s height theorem and the Nullstellensatz.
+
 Why do we need Hasse–Schmidt derivations rather than repeated ordinary differentiation $(d/dx)^k$?
 Because over any field $K$ of prime characteristic $p > 0$, $(d/dx)^p(x^n) = n(n-1)\cdots(n-p+1)x^{n-p} = 0$
 for **every** $n \ge 0$, so $(d/dx)^p \equiv 0$ identically! Thus ordinary derivatives cannot detect

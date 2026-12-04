@@ -4597,6 +4597,12 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the arbitrary-field companion, the worked towers and the Hasse–Schmidt obstruction, and read the fixed declarations and their actual uses. [English companion](chapters/06-rational-function-fields-and-luroth.md)
 
+### Chapter 6 · Tsen’s theorem for the rational function field
+
+- **Classical work.** C. C. Tsen is the source of the theorem. Philippe Gille and Tamás Szamuely give the polynomial-coordinate proof in a modern account. The common-zero argument uses the theorems of Krull and Hilbert and consumes the book’s existing treatment of Noether normalization. [Classical sources](sources/SOURCES.md#ch06-tsen-sources)
+- **Formal work.** Levent Alpöge with Claude supply the A2 production bodies and their function-field applications. The pinned Mathlib files credit Anne Baanen on rational functions, Johan Commelin and Eric Wieser on homogeneity, Devon Tuma on the Nullstellensatz, and Wanyi He, Jiedong Jiang, Christian Merten, Jingting Wang, Andrew Yang and Shouxin Zhang on the height theorem. [Pinned declarations and calls](sources/SOURCES.md#ch06-tsen-sources)
+- **Textbook work.** Hongmin Li with OpenAI Codex wrote the one-form proof, the coefficient expansion, the ternary quadratic calculation with its failed constant search, and the real counterexample. The companion connects the polynomial search to the Chapter 6 auxiliary-polynomial discussion. [Companion](chapters/06-tsen-rational-function-field.md)
+
 ### Chapter 6 · Noether normalization over an arbitrary field
 
 - **Classical sources.** Emmy Noether's normalization theorem is presented in Milne's and Eisenbud's accounts. Eisenbud credits Nagata for the power substitution over an arbitrary field. [Checked editions and printed pages](sources/SOURCES.md#polynomial-noether-normalization-sources)

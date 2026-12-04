@@ -95,6 +95,7 @@
 <!-- Chapter 5 includes §5.3.1.32, Why the multiplication determinant is a product of embedding values (#53132-why-the-multiplication-determinant-is-a-product-of-embedding-values). -->
 - [6. Stepanov's method and multiplicity over the integers](chapters/06-stepanovs-method-and-multiplicity.md)
   - [Rational function fields and Lüroth’s theorem](chapters/06-rational-function-fields-and-luroth.md)
+  - [Tsen’s theorem for the rational function field](chapters/06-tsen-rational-function-field.md)
 
 <!-- Chapter 6 includes §6.4.15.1 (#complex-polynomial-roots), linked from the host-embedding subsection. -->
 
