@@ -1,5 +1,7 @@
 # Finite abelian Fourier support and all equality cases
 
+The [Hausdorff–Young companion](FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md) uses the inversion, Parseval identity and coset transform below to compute the sharp finite Fourier norm.
+
 ## Motivation
 
 In [§5.2.1](05-the-square-root-barrier-core-gm.md#toy-finite-fourier-projection), averaging over the nonsplit half of the host group keeps just two character coefficients. In [§5.4.2](05-the-square-root-barrier-core-gm.md#atom-subgroup-average), the atom subgroup keeps exactly the characters whose restriction is trivial. Both are instances of the Fourier transform of a coset indicator. How small can the spatial and Fourier supports of the same function be? When their sizes have the smallest possible product, the coset construction accounts for every function.

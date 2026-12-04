@@ -20308,3 +20308,71 @@ A2 is fixed by joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369
 | Holomorphic inverse | The scalar wrapper <code>AnalyticAt.analyticAt_localInverse</code> is read at <code>Analysis/Calculus/InverseFunctionTheorem/Analytic.lean:19–34</code>. Inherited [Lean, read] from the strict inverse manuscript and published Chapter 12. The strict inverse chart, inverse derivative and analytic inverse are supplied by <code>InverseFunctionTheorem/FDeriv.lean:74–82,99–137,184–188</code>, <code>FDeriv/Analytic.lean:137–145,414–430</code>, and <code>Analysis/Analytic/Inverse.lean:76–101,283–290,482–560,615–694</code>, with the earlier producer boundaries. [Strict inverse chart](../chapters/12-galois-representations-and-local-langlands.md#strict-inverse-chart-for-etale-local-sections) · [Inverse-series supply](../chapters/12-galois-representations-and-local-langlands.md#a-positive-radius-for-the-inverse-series) |
 
 The direct source reading is local R3. The generic divided-slope recursion in <code>Analysis/Calculus/DSlope.lean</code>, lower-level series uniqueness, and the generic filter-level <code>HasFDerivAtFilter.of_comp_of_leftInverse</code> remain named inputs. Kernel replay and independent review are open.
+
+
+<a id="finite-abelian-hausdorff-young-sources"></a>
+
+## Chapter 5 finite abelian Hausdorff–Young sources
+
+[Expository] Hongmin Li with OpenAI Codex prepared the textbook derivation, both hand calculations, the growing-group counterexample, and the comparison with P6. The original arithmetic identities and consumer belong to Levent Alpöge's A2 archive with Claude. [Read the companion](../chapters/FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md)
+
+### Mathematical statements and prerequisites
+
+| Claim in the companion | Evidence and scope |
+| --- | --- |
+| Fourier matrix, inversion and counting Parseval | [Expository] With the conjugated phase, multiply the support companion's coefficients by the group order. Its cardinality, inversion and averaged Parseval give all three formulas. [Definitions and normalization](https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.html#definitions-and-normalization) · [Pinned character and duality inputs](https://li-hongmin.github.io/amazing-riemann-hypothesis/sources/SOURCES.html#finite-abelian-fourier-support-sources) |
+| Exact endpoint norms | [Expository] Apply the triangle inequality with character modulus one and evaluate a point mass. Take the square root of counting Parseval for the second norm. |
+| Sharp conjugate-exponent bound for the whole interval | [Expository] Apply the existing matrix theorem to the two endpoint estimates. The endpoint lemma supplies both endpoints directly, and linearity supplies the zero case. [Finite-matrix theorem](https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.html#the-finite-matrix-theorem) · [Interpolation source register](https://li-hongmin.github.io/amazing-riemann-hypothesis/sources/SOURCES.html#ch04-riesz-thorin-sources) |
+| Attainment by point mass and modulated coset | [Expository] The point mass has constant output modulus one. For the coset, rescale the preceding coefficient formula and use the annihilator order. The support theorem supplies its full equality class, which the companion uses as a family of norm extremizers. [Coset transform](https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.html#lemma-annihilators-and-the-transform-of-a-coset-expository) · [Support equality](https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.html#theorem-support-product-and-equality-expository) |
+| Averaged and unitary versions | [Expository] The averaged transform contributes one inverse order, and a probability-measure norm contributes the order to the negative reciprocal exponent. The unitary convention multiplies the counting transform by the inverse square root of the order. |
+| Two explicit examples and failure beyond two | [Expository] Direct character evaluations on the cyclic group of order four and the Klein four group. Factoring the finite sums on products of the Klein four group gives the unbounded ratio. |
+
+### Published mathematics and independent formal precedent
+
+- [Paper] John Gilbert and Ziemowit Rzeszotnik, “The norm of the Fourier transform on finite abelian groups,” *Annales de l’Institut Fourier* **60** (2010), 1317–1346. Section 1 sets counting measure on both groups and the unitary transform. Theorem 2.1 computes the full operator norm, including the conjugate-exponent interval here. Theorem 5.1 gives the extremizers, including restricted characters on that interval's open segment. Checked online on 2026-12-04 Asia/Shanghai. PDF SHA-256 `971eebe9be9b4401ddc3eb5e377c80be47c06a71713679934e7215a702722e8c`. [Article and DOI](https://doi.org/10.5802/aif.2556) · [PDF](https://www.numdam.org/article/AIF_2010__60_4_1317_0.pdf)
+- [Community] The separate ATLAS MathlibExt development at `035e1808ca0c8983682b74153a02628d616d77ce` has `dftFun_sup_le`, `sum_norm_sq_dftFun` and `hausdorffYoung_dft` at lines 106, 119 and 215 of the cited file. The positive-phase transform permutes the coefficients by character inversion relative to this companion. The third declaration states the counting bound for the finite conjugate exponent and calls `riesz_thorin` at line 293. File SHA-256 `ffc3240bcf75bd62db2f303fc495aa5e28b4a7cd577ae92a359ef1dc33dc9052`. The declaration statements and immediate proof calls were inspected as an external precedent. Imported proof bodies and compilation remain unchecked here. [Pinned ATLAS file](https://github.com/Deicyde/atlas-lean/blob/035e1808ca0c8983682b74153a02628d616d77ce/MathlibExt/Analysis/Fourier/HausdorffYoungFiniteAbelian.lean#L106)
+
+### Fixed A2 source and exact consumers
+
+A2's joined archive SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its `lean-toolchain:1` selects Lean v4.33.1 and `lake-manifest.json:10,13` pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. Paths below start at the archive's `lean/` directory. Local R3 refers to reading the specified proof body. The consumer rows specify the inspected part of an enclosing proof when only the downstream call is used. [Archive record](https://li-hongmin.github.io/amazing-riemann-hypothesis/sources/SOURCES.html#a2)
+
+| Declaration or proof block | File and lines | Scope |
+| --- | --- | --- |
+| `E0`, `InPhi`, `PhiSet` | `src/Formalism/ThickAverageLoss/PartnersToFactorsAt.lean:13,20,29` | Definitions read. First coordinate zero defines the half-group. |
+| `sgc0`, `partner`, `chC` | `src/Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean:17–29` | Definitions and local sign homomorphism read. |
+| `ArithData`, `cosetMean`, `primVal`, `GPsi`, `MAIN`, `De`, `OrthoRam`, `ColourSum` | `src/Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean:31–42,61–70,89–96,107–125` | Definitions read. The inner phase is positive and divides by inertia order. The outer phase is conjugated and divides by half the group order. |
+| `PB.ortho`, `PB.card_G`, `colour_sum` | `src/Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean:85–96,140–143,171–211` | [Lean, read] Local R3. The indicator half splits the sum into two full character sums. The two surviving signs are determined by the trivial character and the first-coordinate sign. |
+| `primitive_value_pow`, `ortho_coset`, `orthogonality_ramified`, `Kc`, `Fc` | `src/Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean:213–229,275–316,446–450` | [Lean, read] Local R3 for the prime-power rewrite and reverse character summation. Orthogonality gives twice the coset indicator divided by inertia order. The last two declarations are definitions. |
+| `HostFactsS.split_inertia`, `HostFactsS.split_frob`, `PsiA` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean:14–26` | Definitions and hypothesis fields read. These fix the support restriction and atom filter. |
+| `Deduction.CharacterBalance.lsplit`, `askExp` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:77–97,122–196` | [Lean, read] Local R3. The zero follows from split Frobenius and inertia containment and is used in the prime split at line 164. |
+| `Deduction.ch_balance` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:200–260` | [Lean, read] Local R3. Line 206 consumes `askExp`. Then `hsplit` separates the trivial term and `hcol` calls `colour_sum` at 241. The two minus signs produce the positive contribution in `MAIN`. |
+| `Deduction.CharacterBalanceMoves.e1`, `Th`, `mem_psi`, `sum_A`, `sum_Th` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean:16–73` | Definitions and [Lean, read] local R3. Line 50 uses the nontrivial subgroup sum, and line 66 uses the exact result over each atom translate. The divisor in `Th` converts the remaining density to `delta2 T2 / 2`. |
+| `Deduction.CharacterBalanceMoves.core`, `Deduction.ch_core` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean:283–338,433–442` | [Lean, read] Local R3 for `core`. At lines 309 and 332 it calls `ch_balance` and `sum_Th`, respectively. The `ch_core` return block calls `core` at 440 and feeds its inequality to `proposition_size_bound`. |
+| `UpperTheory.Comparison₂.core_gm` | `src/Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean:12–22,47–60` | [Lean, read] Direct forwarding and application of the conditional threshold from `ch_core`. The arithmetic packages are the hypotheses stated in the main chapter. |
+
+### Pinned Mathlib and reading boundary
+
+| Declaration | Pinned input and scope |
+| --- | --- |
+| `AddChar`, `zero_apply`, `map_add_eq_mul`, `compAddMonoidHom`, `sum_eq_ite`, `sum_eq_zero_iff_ne_zero` | [Lean, read] Definitions, restriction and local character-sum proof. The subgroup call in `sum_A` uses the last lemma. File SHA-256 `3da4e64b4e32d8b091585f8cc561668043cb91c883548d1808c82078e8d25fcb`. [AddChar.lean:64–113,185–196,319–343](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/AddChar.lean#L319-L343) |
+| `IsOfFinOrder.norm_eq_one`, `AddChar.norm_apply` | [Lean, read] Local finite-order and norm proof, used to explain the triangle endpoint. File SHA-256 `1d4fc7f0391407088a700e023887f2c31496610a8794f03f46f56c2e3e4c5da5`. [Finite.lean:24–38](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Normed/Ring/Finite.lean#L24-L38) |
+| `AddChar.card_eq`, `complexBasis`, `sum_apply_eq_ite` | [Lean, read] Local dual cardinality, basis and dual summation bodies. A2 uses the dual sum in `PB.ortho`. File SHA-256 `0b993301f80544689015c73be76a3c82c01bcbdd0a9a8ea1a86870fa95fd9b69`. [PontryaginDuality.lean:99–110,125–128,186–195](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean#L186-L195) |
+
+The Mathlib headers credit Michael Stoll for `AddChar`, Patrick Massot and Johannes Hölzl for the finite norm file, and Yaël Dillies and Bhavik Mehta for Pontryagin duality. The interpolation and support registers credit their additional dependencies. [Community] Aapo Lipponen reports a separate LUMI archive check. [Community record](https://github.com/aapolipponen/rh-lean-check-lumi)
+
+The hypotheses `EAtH`, `CoreAtH`, `ThinScales` and `CostWindows` and imported arithmetic estimates such as `proposition_size_bound` and `lipschitz_weight_all` enter this companion through the interfaces at the cited calls and the earlier P6 reading. The companion does no new body audit for those inputs. The textbook norm proof is classical and the exact cancellation uses the A2 declarations identified above. [Open] Independent review of the lesson, compiled dependency reachability from `Main` and kernel replay for this reading remain outside the verified scope. [Chapter 5](https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/05-the-square-root-barrier-core-gm.html#prime-to-character-fourier-identity)
+
+### A2 file fingerprints
+
+| File relative to `lean/` | SHA-256 |
+| --- | --- |
+| `lake-manifest.json` | `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` |
+| `lean-toolchain` | `3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71` |
+| `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean` | `502b43ca1aa951cad0f60719ea17e17912db992ee8371f6d88cdd2d496159911` |
+| `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean` | `80ceae1e3c5728267fe7e7848342ca2d754c5363e9b6d8ae2d628c70f26772e0` |
+| `src/Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean` | `7cba3fb7f7bae39df7e93248dfcf9b4255c37e8c1ebc0cb6a821b506b3839563` |
+| `src/Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean` | `73abeaad38ed40bde0c2f974f53cae9d851e72d23ae389dea129b2bbddc58bc8` |
+| `src/Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean` | `0af06fb5bd926de8235472c1c0482770d70e13b5bc58a0afef86d7d6b512246d` |
+| `src/Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean` | `8871c7b007650900936033e9d830127bdd116de6fe04ce5f567a996714eea5a3` |
+| `src/Formalism/ThickAverageLoss/PartnersToFactorsAt.lean` | `bebc91c34ad8abca4bdea86738be95217a72884c9fb7397ea73b91d723a5c39e` |
+| `src/Formalism/ThickAverageLoss/ThickAverageProofs/ThickAverage.lean` | `4fd7ef8b506a89b5d19dba160cfc74c28fcc329b05a8f6654670876c17c4bcc6` |

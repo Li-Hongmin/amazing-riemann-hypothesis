@@ -103,6 +103,7 @@ $x/m + m$ vs. $x/m + m^2$ chain balance — in miniature.
 ### 5.2.1 Toy finite Fourier projection on $E_0 \times H$
 
 The [Finite abelian Fourier support and all equality cases](FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) companion explains why this coset has exactly two Fourier coefficients and classifies all extremizers of the support product.
+The [Finite abelian Hausdorff–Young inequality](FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md) companion uses the same character matrix to give sharp bounds on the coefficient vector in conjugate norms.
 
 Take $o = \Lambda.o = 3$ (say $\psi$ is a cubic character of conductor $7$), and collapse $A_0 = \{0\}$
 so $H = \mathbb Z/3\mathbb Z$ (`o = 3`). Then $E_0 \times H = (\mathbb Z/2\mathbb Z \times \mathbb Z/2\mathbb Z) \times \mathbb Z/3\mathbb Z$
