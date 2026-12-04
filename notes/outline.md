@@ -1287,6 +1287,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 [Kolmogorov’s maximal inequality and the strong law](../chapters/12-kolmogorov-maximal-inequality-and-strong-law.md) develops the first-crossing argument for independent centered sums, then uses dyadic endpoint and block estimates with Borel–Cantelli to obtain almost sure convergence. The two finite laws give explicit tail sums, and Cauchy trials illustrate the failure without integrability. [Expository]
 
+**Chapter 12, P14 probability companion (§12.4).** [Kolmogorov’s three-series theorem](../chapters/12-kolmogorov-three-series.md) applies the finite maximal inequality to centered tails and proves the variance converse with independent blocks. The fixed-cutoff equivalence includes explicit shell and boundary estimates, weighted signs and sparse jumps. [Expository] [Source register](../sources/SOURCES.md#ch12-three-series-sources)
+
 [The central limit theorem for iid real variables](../chapters/12-iid-central-limit-theorem.md) continues with the Bernoulli and exponential calculations, the independent-sum transform, the second-moment remainder and the complex power limit. The boundary examples give Cauchy stability and a Gaussian limit for a law with infinite variance at a larger scale. A2 supplies a separate fixed-vector spectral measure.
 
 For a general discrete real martingale, the finite gain of a predictable holding bounds the number of crossings. A uniform first-moment bound gives a finite almost sure limit, and uniform integrability gives convergence in $L^1$ and recovers earlier conditional values. [Doob upcrossings and martingale convergence](../chapters/12-doob-upcrossings-and-martingale-convergence.md)

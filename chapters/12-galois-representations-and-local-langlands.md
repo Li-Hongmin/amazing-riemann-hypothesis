@@ -361,6 +361,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Kolmogorov’s maximal inequality and the strong law](12-kolmogorov-maximal-inequality-and-strong-law.md) bounds first crossings of centered partial sums and uses the resulting block estimates to prove almost sure convergence of the sample mean at every integer. [Expository]
 
+[Kolmogorov’s three-series theorem](12-kolmogorov-three-series.md) characterizes almost sure convergence of independent random series by the exceedance probabilities, truncated means and truncated variances. The maximal inequality controls centered tails, and independent variance blocks give the converse. [Expository]
+
 [The central limit theorem for iid real variables](12-iid-central-limit-theorem.md) uses the characteristic-function product and a quadratic remainder controlled by the second moment. The real-line Lévy theorem gives the standard normal limit after centering and scaling. [Expository]
 
 [The Lindeberg central limit theorem for independent arrays](12-lindeberg-central-limit-theorem.md) controls the total squared tail and the product of different characteristic functions in each row. Weighted signs give the Gaussian limit, and rare Bernoulli spikes give a centered Poisson limit. [Expository]

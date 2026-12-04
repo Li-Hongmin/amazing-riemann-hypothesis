@@ -247,6 +247,7 @@
   - [Uniform tightness and Helly selection on the real line](chapters/12-real-line-tightness.md)
   - [Characteristic functions and Lévy’s continuity theorem](chapters/12-characteristic-functions-and-levy-continuity.md)
   - [Kolmogorov’s maximal inequality and the strong law](chapters/12-kolmogorov-maximal-inequality-and-strong-law.md)
+  - [Kolmogorov’s three-series theorem](chapters/12-kolmogorov-three-series.md)
   - [The central limit theorem for iid real variables](chapters/12-iid-central-limit-theorem.md)
   - [The Lindeberg central limit theorem for independent arrays](chapters/12-lindeberg-central-limit-theorem.md)
   - [The Berry–Esseen bound for independent sums](chapters/12-berry-esseen-normal-approximation.md)

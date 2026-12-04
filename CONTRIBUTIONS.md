@@ -4483,6 +4483,12 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Open book.** Hongmin Li with OpenAI Codex wrote the English companion with the Bernoulli and exponential calculations, quadratic integral remainder, local complex logarithm, fixed-scale obstruction and direct heavy-tail calculation. [Textbook companion](chapters/12-iid-central-limit-theorem.md)
 
 
+### Chapter 12 · Kolmogorov’s three-series theorem
+
+- **Classical probability.** A. Khintchine and A. Kolmogoroff established the convergence criterion in 1925. Kolmogoroff restated it in 1928 with the maximal inequality. Rick Durrett gives the modern fixed-cutoff statement and the weighted-sign example. [Bibliography](sources/SOURCES.md#ch12-three-series-sources)
+- **Mathlib community.** The source record credits the pinned authors of independence, variance, truncation, the Borel–Cantelli lemmas and the characteristic-function product. [Pinned declarations](sources/SOURCES.md#ch12-three-series-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex wrote the maximal-tail and bounded-increment arguments, threshold comparison and exact sparse-jump calculations. [Chapter](chapters/12-kolmogorov-three-series.md)
+
 ### Chapter 12 · Kolmogorov’s maximal inequality and the strong law
 
 - **Classical probability.** A. Kolmogoroff supplied the first-crossing maximal inequality in 1928. Rick Durrett’s textbook records the modern maximal inequality, Borel–Cantelli and the Cauchy transform. Nasrollah Etemadi gave the integrable strong law with pairwise independence and the proof followed by Mathlib. [Classical sources](sources/SOURCES.md#ch12-strong-law-sources)
