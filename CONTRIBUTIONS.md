@@ -4789,3 +4789,11 @@ Norbert Wiener proved the reciprocal theorem. Paul Lévy extended the classical 
 
 - **Classical literature and community formalization.** Ira M. Gessel documents the coefficient formula, Jacobi’s residue proof and the classical examples. Mathlib’s pinned coefficient, truncation, inverse and substitution implementations are community work, with Antoine Chambert-Loir and María Inés de Frutos Fernández credited in the substitution file. Levent Alpöge with Claude authored the A2 uses of those declarations, including the inverse of the integral rescaled logarithm. [Source and declaration register](sources/SOURCES.md#ch06-lagrange-burmann-sources)
 - **OpenBook.** The companion supplies the finite quotient argument for substitution, the detailed formal residue proof of Lagrange–Bürmann, the two coefficient and square calculations with direct checks, and the characteristic and convergence boundaries. [Textbook](chapters/06-lagrange-burmann-inversion.md)
+
+### Chapter 13 rational canonical form (2026-12-04)
+
+**Classical sources.** The characteristic-matrix and Smith approach is classical. Lazebnik's lecture notes give the rational form and the characteristic-matrix calculation. J. A. Green uses the finite invertible primary blocks and credits Nathan Jacobson for the canonical-form input.
+
+**Formal sources.** Levent Alpöge with Claude supply the A2 cyclic mass, primary conjugacy, elliptic testing and companion applications. The pinned Mathlib contributors provide the polynomial module action, cyclic PID decomposition, power basis, characteristic and minimal polynomial infrastructure, and compatible bases. [Names and declaration register](sources/SOURCES.md#chapter-13-rational-canonical-form-sources)
+
+**This book.** Hongmin Li with OpenAI Codex supply the two-way cokernel proof, the ordered Smith-to-companion construction, the splitting-field comparison, the four-dimensional hand calculations, and the source comparison. [Companion](chapters/13-rational-canonical-form.md)

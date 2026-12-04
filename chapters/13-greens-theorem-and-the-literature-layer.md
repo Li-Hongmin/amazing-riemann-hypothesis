@@ -153,6 +153,8 @@ restriction (`res`), cuspidality (`IsCusp`), and Schur orthonormality (`ip`) com
 
 <a id="gl2-class-types"></a>
 
+The rational canonical form used in this class table follows from the characteristic-matrix presentation and Smith normal form over the original field. The companion proves the classification and works out two different primary partitions with the same characteristic polynomial. [Rational canonical form](13-rational-canonical-form.md)
+
 The [Jordan chains companion](07-jordan-chains-and-matrix-exponentials.md) uses the scalar and shear cases below to illustrate the kernel dimensions at a linear factor.
 
 1. **The four conjugacy-class types of $\mathrm{GL}_2(\mathbb F_q)$:** Every matrix $x \in \mathrm{GL}_2(\mathbb F_q)$
