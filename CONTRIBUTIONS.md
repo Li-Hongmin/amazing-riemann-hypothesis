@@ -4483,3 +4483,9 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 **This book**
 
 - **Hongmin Li with OpenAI Codex.** The companion spells out finite normalization of prime quotients, proves contractivity of finite-field-valued maps and the closed-polydisc bijection, and computes the split, nonreduced and quadratic fibers of a single finite map. [The affinoid weak Nullstellensatz and points of the closed polydisc](chapters/AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md)
+
+
+### Chapter 14 · Upper-half-plane Hardy boundary values
+
+- **Classical sources and community.** Marcel Riesz supplies the historical conjugate-function theorem. Stein and Shakarchi and Rajesh K. Srivastava supply classical half-plane precedents. Levent Alpöge with Claude supply the archived scattering and spectral-measure arguments. The pinned Mathlib contributions include Moritz Doll’s Fourier convolution and Plancherel extension and the circle and disk Poisson work credited to Mihai Iancu, Stefan Kebekus, Sebastian Schleissinger and Aristotle AI. [Sources and declaration map](sources/SOURCES.md#ch14-hardy-projection-sources)
+- **Book contribution [Expository].** Hongmin Li with OpenAI Codex wrote the projection proof from the published real-line Hilbert bounds, the two-sided contour and weak-limit proof, the non-tangential convergence argument, and the rational and frequency-window calculations. [English companion](chapters/14-hardy-boundary-and-riesz-projections.md)

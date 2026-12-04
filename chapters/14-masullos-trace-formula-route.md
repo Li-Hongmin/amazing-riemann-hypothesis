@@ -498,6 +498,8 @@ from $\mathbb A_F$ to $S$-adeles $\mathbb A_{F, S}$ for finite sets of places $S
      whenever **$s > 2m - 1$**, so choosing $s \ge 2[F : \mathbb Q]$ accommodates all non-central local
      polar derivatives up to order $[F : \mathbb Q]$!
 
+<a id="hardy-sobolev-strip-setup"></a>
+
 ### 14.3.3 Strip-weighted Hardy–Sobolev spaces $W_I^{s,2}(C_F)$ and Spectral Markushevich Bases (`Chs. 9–10`)
 
 **Definition 14.3 (Hardy–Sobolev spaces and spectral bases, `§1.1.3` pp. 11–12, `Def. 9.1.1.1` p. 396, `§9.2` pp. 403–418, `§10.2` pp. 438–447).**
@@ -2620,6 +2622,8 @@ complex Hilbert spaces. For the positive-width strip application see the
 #### 14.4.2.7 Fourier convolution and the reflected Mellin multiplier
 
 The [Hilbert transform companion](14-hilbert-transform.md) uses this additive Fourier normalization for the odd kernel $1/(\pi t)$. It identifies the symmetric truncation in $L^2$ and uses mean-zero cancellation to obtain weak $(1,1)$ and strong $L^p$ bounds. [Expository] The [maximal truncation companion](14-maximal-hilbert-transform.md) proves almost-everywhere principal values for all finite input exponents on the line.
+
+The [Hardy boundary companion](14-hardy-boundary-and-riesz-projections.md) uses these Hilbert bounds for the Riesz projections and the Cauchy representation on the upper half-plane. [Expository]
 
 The shift $x\mapsto xe^u$ on the positive multiplicative group becomes
 translation by $+u$ in logarithmic coordinates. Averaging such translations
