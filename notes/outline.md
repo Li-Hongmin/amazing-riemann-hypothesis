@@ -1267,6 +1267,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 For a general discrete real martingale, the finite gain of a predictable holding bounds the number of crossings. A uniform first-moment bound gives a finite almost sure limit, and uniform integrability gives convergence in $L^1$ and recovers earlier conditional values. [Doob upcrossings and martingale convergence](../chapters/12-doob-upcrossings-and-martingale-convergence.md)
 
+After optional sampling, the [maximal and closed martingale companion](../chapters/12-doob-maximal-and-lp-convergence.md) gives the finite first-crossing bound, the strong $L^p$ estimate and its all-time limit. It uses the Chapter 2 density lemma to prove $L^p$ convergence, with a finite doubling game at the $L^1$ endpoint and an explicit square-integrable example.
+
 [The Portmanteau theorem on a compact metric space](../chapters/12-compact-metric-portmanteau.md) continues evaluation with probabilities as positive functionals. Distance cutoffs, null-boundary neighborhoods and layer sets prove the four equivalent conditions and the lower semicontinuous integral bound. The moving Dirac mass and the uniform grid show why setwise convergence is stronger.
 
 [Compact convex faces and extreme-point generation](../chapters/12-compact-convex-faces-and-extreme-point-generation.md) follows dual separation with the maximizing-face lemma, the compact chain intersection and Zorn argument, and separation from the closed convex hull. The square, simplex and product cube show how the convex combinations are formed.

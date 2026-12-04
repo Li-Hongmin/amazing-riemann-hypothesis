@@ -186,6 +186,8 @@ The value $S_\tau=1$ almost surely is integrable. Nevertheless $\mathbb E S_\tau
 
 ## Source notes
 
+The first threshold hit also gives the level estimate for a finite submartingale maximum. Integrating that estimate controls the maximum in $L^p$. [Doob's maximal inequality and closed martingales](12-doob-maximal-and-lp-convergence.md)
+
 **Pinned Mathlib.** In this revision, <code>Stopping.lean</code> contains <code>IsStoppingTime</code>, its <code>measurableSpace</code> and both <code>stoppedValue</code> and <code>stoppedProcess</code>. It uses the supremum of the filtration as the ambient algebra for stopped events, and <code>untopA</code> chooses a time index on paths with infinite stopping time. Here the definition uses $\mathcal F$, and the choice of zero there serves the explicit layer proof. At a pointwise bounded stop the two event algebras agree, since the test at the bound already puts every tested event in a finite stage. At an almost surely finite stop, every event in the textbook algebra agrees almost surely with its intersection with $\{\rho<\infty\}$, which belongs to the supremum by the countable layer union.
 
 The bounded conditional identity in <code>OptionalSampling.lean</code> first compares restrictions to the time layers, joins the countable restrictions, and then applies the tower law. The expected-value comparison for submartingales in <code>OptionalStopping.lean</code> uses the finite increment sum and the by-time event for its coefficients. The textbook proofs above are classical [Expository]. [Pinned declarations and production bodies](../sources/SOURCES.md#ch12-optional-sampling-sources)
