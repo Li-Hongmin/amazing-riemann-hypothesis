@@ -3954,6 +3954,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Levent Alpöge with Claude** authored the A2 complex-point argument and the number-field application in Chapter 9. [A2](sources/SOURCES.md#a2) · [Consumer declarations](sources/SOURCES.md#chapter-12-lying-over-for-integral-homomorphisms)
 - **Hongmin Li with OpenAI Codex** explains the original-ideal membership tests and the two commuting squares, gives the Gaussian and nilpotent-ring calculations and premise tests, and traces the selected ideals into the existing consumers. [Chapter 12](chapters/12-galois-representations-and-local-langlands.md#how-an-integral-map-lifts-a-prescribed-prime)
 
+### Chapter 12 §12.4.4 Going up and incomparability
+
+- **The Stacks Project contributors** supply the classical quotient proof of going up and the field and fibre arguments for incomparability. [Classical sources](sources/SOURCES.md#chapter-12-going-up-and-incomparability)
+- **Anne Baanen, Yongle Hu, Robert Shlyakhtenko, Kenny Lau and the Mathlib community** supply the specified-prime quotient proof, strict contraction by coefficients, finite-chain induction and integral field lemma. [Pinned declarations](sources/SOURCES.md#chapter-12-going-up-and-incomparability)
+- **Levent Alpöge with Claude** supply the A2 applications to dimension, the étale leaf and patching chains, and specialization in an integral fibre. [A2 declarations and calls](sources/SOURCES.md#chapter-12-going-up-and-incomparability)
+- **Hongmin Li with OpenAI Codex** wrote the textbook proof exposition, followed the original primes through quotients and localization, and worked the Gaussian and Laurent examples. [Chapter 12](chapters/12-going-up-and-incomparability.md)
+
 ### Chapter 11 formal power series Noetherianity
 
 - **Levent Alpöge with Claude** supplied the A2 complete local algebra construction and its calls on the original weighted presentations. [A2 declarations](sources/SOURCES.md#chapter-11-formal-power-series-noetherian)
