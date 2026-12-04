@@ -23133,3 +23133,81 @@ The listed proof bodies were read at author level where specified. This declarat
 - Jean-Pierre Serre, *Local Fields*, translated by Marvin Jay Greenberg, Springer GTM 67, 1979. Chapter III §4, Proposition 8, printed p. 51, gives transitivity. Chapter III §6, Corollary 2 to Proposition 11, pp. 56–57, gives the derivative formula with its integer-generation condition. Chapter IV §1, pp. 61–64, gives the filtration, uniformizer reduction, subgroup relation and Proposition 4. Chapter IV §2, Propositions 6–7, pp. 66–67, gives the graded units and injections. PDF page count is offset by seven at these loci. Retrieved from the University of Rochester copy, SHA-256 `cfda5836dfddf3c74b0ccb6e28c390e2559227b2a2160bafcd6946f101b869d4`. [Edition](https://doi.org/10.1007/978-1-4757-5673-9) · [Derivative](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Local.pdf#page=63) · [Different formula](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Local.pdf#page=71) · [Quotients](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Local.pdf#page=74)
 - I. B. Fesenko and S. V. Vostokov, *Local Fields and Their Extensions*, second edition, 2002, Chapter II §4, (4.3)–(4.5), printed pp. 57–59. The residue-field hypothesis, the uniformizer polynomial test, normality and the graded maps are given in their original context. SHA-256 `019f09b449c8a5310a699855d88dfd43d202d2697f44b0a0fd1378c9dd257ec0`. [Author PDF](https://ivanfesenko.org/wp-content/uploads/2021/10/vol.pdf)
 - J. S. Milne, *Algebraic Number Theory*, v3.08, July 19, 2020, Lemma 7.57, Theorem 7.58 and Corollary 7.59, printed pp. 130–131. These cover termination, the unramified layer, the uniformizer test and the lower quotients. Exercise 8-2, p. 152, gives the leading coefficient expression. SHA-256 `24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847`. [Author PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+<a id="affinoid-weak-nullstellensatz-sources"></a>
+
+### Chapter 6 · The affinoid weak Nullstellensatz and points of the closed polydisc
+
+[Textbook chapter](../chapters/AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md)
+
+#### Classical statements [Expository]
+
+| Statement | Input and proof boundary |
+| --- | --- |
+| Restricted series, triangular automorphism and finite free remainder | Published finite-variable chapter at `4d920c41ee96c4a6f9443580720696bc0108352b`, §§ “Restricted series and regrouping”, “Making a series distinguished in the last variable” and “Division over the smaller Tate algebra”. The matching delivered Markdown was checked byte-for-byte. The one-variable division and preparation input is `7dfe6f75e2b0bf5641bab6d36ff84fa3a3a59490`. |
+| Finite injection into a prime quotient | Kedlaya Proposition 7, p. 6, and Tate Theorem 4.4, p. 8 of the translation, give the normalization precedent. The chapter spells out the contracted prime, module generators and inverse substitution on the target. Tate's construction uses residue-polynomial normalization. |
+| A field finite over its subring | The adjugate yields a monic relation on an arbitrary finite generating list. Applying it to the inverse of a nonzero base element yields that inverse in the base. Tate invokes the field criterion in Theorem 4.5. |
+| Affinoid weak Nullstellensatz | Kedlaya Corollary 8, p. 6, and Tate Theorem 4.5, p. 8 of the translation. The chapter applies prime normalization and the field criterion to the pullback of the maximal ideal. |
+| Evaluation and contractivity of a finite-field-valued map | One-variable evaluation and conjugate-value arguments at `cf8deeb88bb56e25de72ea322958425dce5e02a3`, and the finite-extension norm theorem in §11.4.3.21. The chapter proves multivariable convergence and uses a constant-dominant minimal polynomial to force contractivity of an algebraically given map. |
+| Closed-polydisc bijection | The contractive quotient map and polynomial density identify evaluation. Regrouping at the origin and translation give the coordinate generators. Surjectivity of evaluation and separation by the coordinates complete the correspondence. |
+| Fibers and scope | New calculations with $Y^2-X^3$, its parameterization and specialized remainders. The fibers at $1,0,5$ give two degree-one fields, one degree-one field with a nonreduced fiber, and a degree-two field. The outside-disc evaluation and the weighted-disc unit give scope examples. |
+
+**References checked online on 2026-12-04.** Kiran S. Kedlaya, *Tate algebras (or, Commutative algebra revisited)*, MIT 18.727, Fall 2004, printed pp. 4–6, specifically Theorem 3(c), Proposition 7 and Corollary 8. Author PDF SHA-256 `a4c69d0a9704c2f8d4ed249384606c31c4b8e11dfa48184b06f8720ebc495596`. John Tate, *Rigid analytic spaces*, *Inventiones Mathematicae* **12** (1971), 257–289, DOI `10.1007/BF01403307`. The text was read in M. E. Novodvorskii's Russian translation of Tate's preprint, *Matematika* **13**(3) (1969), 3–37. Printed p. 8 contains Theorems 4.4 and 4.5 and the field argument. Theorem 4.5's Noetherian induction continues on p. 9. These are the translation's page numbers. [Kedlaya](https://kskedlaya.org/18.727/tate-algebras.pdf#page=6) · [Tate translation, printed p. 8](https://www.mathnet.ru/links/da0acd385ad0c4df3b0f58bf0c01b174/mat511.pdf#page=6) · [Tate journal DOI](https://doi.org/10.1007/BF01403307)
+
+**Published book inputs.** [Finite variables](https://github.com/Li-Hongmin/amazing-riemann-hypothesis/blob/4d920c41ee96c4a6f9443580720696bc0108352b/chapters/NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md) · [One-variable ideals](https://github.com/Li-Hongmin/amazing-riemann-hypothesis/blob/cf8deeb88bb56e25de72ea322958425dce5e02a3/chapters/IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md) · [Closed-disc division](https://github.com/Li-Hongmin/amazing-riemann-hypothesis/blob/7dfe6f75e2b0bf5641bab6d36ff84fa3a3a59490/chapters/WEIERSTRASS_DIVISION_AND_PREPARATION_ON_THE_CLOSED_DISC_TEXTBOOK_EN.md) · [Finite-extension norm](https://li-hongmin.github.io/amazing-riemann-hypothesis/chapters/11-the-window-bound-vwin.html#114321-why-finite-extensions-are-local-fields-in-the-same-valuation-topology)
+
+#### A2 weighted-disc producers and direct consumers
+
+[Lean, read] Scope is the declarations and ranges below. Read on 2026-12-04 from Alpöge–Claude A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, rehashed for this companion. Lean `v4.33.1` is recorded at `lean/lean-toolchain:1`. `lean/lake-manifest.json:6–13` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths start at `lean/src/Development/AbelianVarietyTheory/` with **D** denoting `Definitions/NonGaloisDescent/` and **I** denoting `Proofs/InertiaEigenvalues/`. Names beginning `BSP`, `T` and `BKLim` have prefix `GlobalTheory.`. [A2 archive entry](https://li-hongmin.github.io/amazing-riemann-hypothesis/sources/SOURCES.html#1-the-lean-archive-primary-source)
+
+| Declaration | Fixed source and read range | Production or consumption |
+| --- | --- | --- |
+| `BSP.PreDisc` | D `MemBallOfGaugeLt.lean:11–17` | Localization away from $\ell$. |
+| `BSP.monos`, `BSP.ball` | D `MemBallOfGaugeLt.lean:20–24` | Weighted costs of scaled powers of the chosen element and their submodule span. |
+| `BSP.gauge`, `BSP.mem_ball_of_gauge_lt`, `BSP.gaugeSeminorm` | D `MemBallOfGaugeLt.lean:63,104–139` | Infimum of ball bounds, recovery at any strictly larger bound, ultrametric submultiplicative seminorm. |
+| `BSP.Disc`, `BSP.ofPre`, `BSP.toDisc` | D `MemBallOfGaugeLt.lean:145–158` | Uniform completion and the maps from localization and original ring. |
+| `BSP.norm_ofPre`, `BSP.denseRange_ofPre`, `BSP.isUnit_l_disc` | D `MemBallOfGaugeLt.lean:163–181` | Norm preservation and dense input, called by the coefficient proof, Gauss product and WDiv closure. The final unit is spent at `EisensteinDvdOfDvdRestrictClosedDisc.lean:23`. |
+| `BSP.BK`, `BSP.BK.S`, `BSP.BK.E`, `BSP.BK.ρ₀`, `BSP.BK.DS`, `BSP.BK.DA` | D `IsStratHom.lean:14–37,42–48,83–85,115–117` | Datum with its own monic Eisenstein polynomial, Witt formal series and two choices of weighted disc input. |
+| `BSP.DiscSer.phi`, `BSP.DiscSer.aPre` | I `ExistsGaussNormCoeffWittDisc.lean:13–40` | Localizes coefficientwise and reads one coefficient. |
+| `BSP.DiscSer.norm_aPre_le`, `BSP.DiscSer.norm_le_of_aPre` | I `ExistsGaussNormCoeffWittDisc.lean:42–153` | A ball gives the upper coefficient bound. The converse uses formal truncation with a common denominator and its small weighted tail. |
+| `BSP.DiscSer.continuous_aPre`, `BSP.DiscSer.norm_aPre_le_const` | I `ExistsGaussNormCoeffWittDisc.lean:154–170` | A bound for a fixed coefficient gives continuity. Clearing one denominator bounds all unweighted coefficients of the localized input. |
+| `BSP.DiscSer.exists_coeff_disc` | I `ExistsGaussNormCoeffWittDisc.lean:171–233` | Extends the additive coefficient maps, recovers the norm bound in both directions, proves weighted decay by dense approximation and $0<\rho<1$. |
+| `T.exists_gaussNorm_coeff_wittDisc` | I `ExistsGaussNormCoeffWittDiscStatement.lean:8–9` | Forwards the coefficient theorem. |
+| `BSP.disc_restrict_injective` | I `BreuilKisinClosedDiscRestrictInjective.lean:14–45` | Wrapper calls at :18–19. Coefficients agree on dense inputs and detect the kernel. |
+| `BSP.disc_bdd_isSeries` | I `DiscBoundedFunctionIsPowerSeries.lean:12–66` | Wrapper calls at :22 and :46. Bounded lifts at radii approaching one force integral coefficients. Norm recovery identifies the reconstructed series. |
+| `BSP.DiscRem.coeff_mul_disc`, `BSP.DiscRem.eq_zero_of_dvd` | I `BreuilKisinPolyEqZeroOfDiscDvd.lean:25–44,46–124` | Obtains the weighted coefficients at :61. Uses the product coefficient rule at :81 and the last quotient coefficient above a positive threshold. At $\rho_0$ the leading contribution strictly dominates, so the low-degree $E$-divisible remainder vanishes. |
+| `BSP.GaussMul.exists_eq_sup`, `BSP.GaussMul.gauss` | I `BreuilKisinClosedDiscNormMulMultiplicative.lean:17–81` | Decay gives attainment. At the sum of the first maximizing indices, each other convolution summand has strictly smaller norm. |
+| `BSP.GaussMul.norm_mul_disc`, `BSP.GaussMul.norm_mul` | I `BreuilKisinClosedDiscNormMulMultiplicative.lean:87–148` | Coefficient wrapper at :89. Convolution on formal inputs, prime rescaling for localization, then density in both arguments. |
+| `T.breuilKisin_closedDisc_norm_mul_multiplicative` | I `BreuilKisinClosedDiscNormMulMultiplicativeStatement.lean:8–9` | Forwards the norm identity for $0<\rho<1$. |
+| `BSP.BK.norm_toDisc_E_mul` | I `NormEisensteinMulClosedDiscEqRpow.lean:16–69` | Consumes norm multiplication at :35 and the coefficient map at :63. The leading term gives equality in the bound $\|E\|=\rho^e$. |
+| `BSP.linDisjoint_disc` | I `AinfClosedDiscLinearDisjointOverPowerSeries.lean:14–64` | Reads a nonzero coefficient via the topological basis. The call at :37 gives cancellation of $g$ in $\mathrm{DS}(\rho_0)$ at :55–64. |
+| `BSP.DiscDvd.mem_nzd` | I `AinfDvdOfClosedDiscDvdEisensteinPow.lean:83–90` | Calls the Gauss body at :85 and :88 for the two nonzero-divisor conditions. |
+| `BSP.WDiv.Div` | I `WeierstrassDivisionClosedDiscBreuilKisin.lean:17–22` | Bounded decomposition on the localization, with coefficients in the localized constant ring. |
+| `BSP.WDiv.div_monomial`, `BSP.WDiv.div_ball` | I `WeierstrassDivisionClosedDiscBreuilKisin.lean:24–116` | Formal division at low exponents, high exponents reduced by $E=X^e+\ell z$, then ball induction. |
+| `BSP.WDiv.cMap`, `BSP.WDiv.div_disc` | I `WeierstrassDivisionClosedDiscBreuilKisin.lean:118–174` | Includes constants by the disc map. The bounded decomposition map has controlled surjectivity on the dense image. At :173 controlled closure transfers the decomposition. |
+| `BSP.WDiv.div_disc_poly` | I `WeierstrassDivisionClosedDiscBreuilKisin.lean:176–209` | Scales by one prime power, lifts the finitely many coefficients of norm at most one, and assembles the polynomial. |
+| `BSP.WDiv.eq_X_pow_add`, `BSP.WDiv.exists_div` | I `WeierstrassDivisionClosedDiscBreuilKisin.lean:211–235` | Separates the leading monomial from the $\ell$-multiple. Invokes formal ideal-adic division at :226–227. |
+| `BSP.WDiv.weierstrass_div` | I `WeierstrassDivisionClosedDiscBreuilKisin.lean:239–263` | Assembles the radius bound, distinction at the prime ideal and Witt coefficient lifting for the datum's $E$. |
+| `T.weierstrass_division_closedDisc_breuilKisin` | I `WeierstrassDivisionClosedDiscBreuilKisinStatement.lean:8–9` | Forwards $\ell^k y=Eq+r$ in the disc, with Witt polynomial remainder. |
+| `BSP.dvd_of_dvd_restrict_discS` | I `EisensteinDvdOfDvdRestrictClosedDisc.lean:12–23` | Division at :14, transport to $\rho_0$, remainder vanishing at :21, and cancellation of the prime power at :23. |
+| `BKLim.WApprox.exists_congr_pow_E` | I `ExistsCongrPowE.lean:15–37` | Direct division at :28, induction on its quotient at :29 and reassembly modulo the next $E$-power. |
+
+#### Pinned Mathlib algebra
+
+[Lean, read] These are ordinary algebra interfaces at the A2 Mathlib pin above, read on 2026-12-04. The analytic normalization and residue-point construction are classical proofs.
+
+| Declaration | Fixed source and read range | Interface or body |
+| --- | --- | --- |
+| `Module.Finite.of_surjective`, `Module.Finite.quotient` | `Mathlib/RingTheory/Finiteness/Basic.lean:249–267` | Takes the finite image of the spanning set. The quotient uses the surjective quotient map after scalar restriction. |
+| `Module.Finite.trans` | `Mathlib/RingTheory/Finiteness/Basic.lean:369–376` | Uses the finite pairwise scalar products and span identity in a scalar tower. |
+| `RingHom.Finite.of_surjective`, `RingHom.Finite.comp` | `Mathlib/RingTheory/Finiteness/Basic.lean:463–475` | Converts ring maps to algebra structures and invokes module finiteness or its transitivity. |
+| `LinearMap.exists_monic_and_natDegree_eq_and_coeff_mem_pow_and_aeval_eq_zero`, `LinearMap.exists_monic_and_natDegree_eq_and_aeval_eq_zero`, `LinearMap.exists_monic_and_aeval_eq_zero` | `Mathlib/LinearAlgebra/Matrix/Charpoly/LinearMap.lean:208–225,234–244` | Uses a representation on finite module generators and Cayley–Hamilton, then specializes the coefficient ideal and drops degree. |
+| `Module.End.isIntegral`, `IsIntegral.of_finite`, `Algebra.IsIntegral.of_finite` | `Mathlib/RingTheory/IntegralClosure/Algebra/Basic.lean:58–73` | The endomorphism result supplies integrality. Injective left multiplication transfers it to elements of a finite algebra. |
+| `RingHom.Finite.to_isIntegral` | `Mathlib/RingTheory/IntegralClosure/Algebra/Basic.lean:126–131` | Ring-map form, using integrality of elements in the finite top subalgebra. |
+| `RingHom.IsIntegral.isLocalHom`, `Algebra.IsIntegral.isLocalHom`, `isField_of_isIntegral_of_isField` | `Mathlib/RingTheory/IntegralClosure/IsIntegralClosure/Basic.lean:606–630` | Reverses the monic relation for an inverse, packages unit reflection via faithful scalars and descends the field property. |
+| `Ideal.IsPrime.comap`, `Ideal.comap_isPrime` | `Mathlib/RingTheory/Ideal/Maps.lean:137–141,258–260` | Prime contraction via preservation of products and one. |
+| `Ideal.Quotient.field`, `Ideal.Quotient.maximal_of_isField`, `Ideal.Quotient.maximal_ideal_iff_isField_quotient` | `Mathlib/RingTheory/Ideal/Quotient/Basic.lean:99–169` | Constructs inverses from maximality. In reverse, a nonzero class is invertible and forces any strictly larger ideal to contain one. |
+| `RingHom.quotientKerEquivOfSurjective` | `Mathlib/RingTheory/Ideal/Quotient/Operations.lean:66–104` | The quotient equivalence from injectivity of the factored map and surjectivity of the original. |
+| `Ideal.isMaximal_comap_of_isIntegral_of_isMaximal` | `Mathlib/RingTheory/Ideal/GoingUp.lean:204–215` | Uses the injective quotient algebra map, descends the field property and recovers maximality. |
+
+The source reading labels apply locally to the rows. The author-level classical proof, independent mathematical review, Lean replay and Pages verification have distinct statuses. This companion records the first and a fixed-source reading. Existing proof-map grades remain in force.

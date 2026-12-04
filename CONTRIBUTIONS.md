@@ -4473,3 +4473,13 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 **Classical sources and community.** Lebl and Kupers give the analytic-arc and real-axis reflection precedents. Beliaev gives the analytic Jordan boundary statement, and Beliaev and Bishop give the conformal-coordinate formulation of harmonic measure. The pinned Mathlib sources credit the contributors named in the declaration ledger. The A2 complex curve and $L$-function proofs belong to the archive authors. [Sources and line references](sources/SOURCES.md#ch04-analytic-arcs-sources)
 
 **Our textbook contribution.** Hongmin Li with OpenAI Codex wrote the local straightening and reflected inverse proofs, the compact-arc to Borel arclength calculation, and the explicit eccentric-disk and sector examples. The source comparison records the archived inverse and open-map producers and their actual calls. [Companion](chapters/ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
+
+### Chapter 6 · The affinoid weak Nullstellensatz and points of the closed polydisc
+
+**Community and original sources**
+
+- **John Tate** developed the normalization and finite-codimension theorems in his preprint. **Kiran S. Kedlaya** gives the Weierstrass route in his lecture notes. **Levent Alpöge with Claude** provides the A2 weighted-disc constructions and the named consumers. The cited algebra interfaces are maintained by the **Mathlib contributors**. [Fixed source record](sources/SOURCES.md#affinoid-weak-nullstellensatz-sources)
+
+**This book**
+
+- **Hongmin Li with OpenAI Codex.** The companion spells out finite normalization of prime quotients, proves contractivity of finite-field-valued maps and the closed-polydisc bijection, and computes the split, nonreduced and quadratic fibers of a single finite map. [The affinoid weak Nullstellensatz and points of the closed polydisc](chapters/AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md)

@@ -31,6 +31,7 @@
 - [Weierstrass division and preparation on the closed unit disc](WEIERSTRASS_DIVISION_AND_PREPARATION_ON_THE_CLOSED_DISC_TEXTBOOK_EN.md) extends the closed-ball count to restricted series by preparing a monic polynomial.
 - [Ideals in the one-variable Tate algebra](IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md) uses the same prepared polynomial to explain closed ideals, the quotient norm and finite residue fields.
 - [Noetherianity of finite-variable Tate algebras](NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md) proves division over the smaller Tate algebra and uses the finite free remainder module to prove finite generation.
+- [The affinoid weak Nullstellensatz and points of the closed polydisc](AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md) applies the finite remainders to prime quotients and identifies the maximal ideals of the closed polydisc over an algebraically closed field.
 - Equal-valuation root groups descend over a complete discretely valued field. The horizontal length and height give a degree constraint for a single segment. [Newton slope factorization and single-segment irreducibility](NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
 
 [Chapter 6, P7](./06-stepanovs-method-and-multiplicity.md) · [Proof map](../notes/proof-map.md#chapter-6-period-comparison)
