@@ -83,6 +83,8 @@ In $S_3$, compose permutations from right to left and take $N=\langle(123)\rangl
 
 The theorem is classical and is named for Issai Schur and Hans Zassenhaus. Keith Conrad's notes give the Sylow normalizer argument and the reduction through a minimal normal subgroup. The induction here ends with the earlier abelian average. It uses elementary finite-group theory and that average, with no use of Feit–Thompson. The conjugacy theorem proved in §13.4.46 applies to abelian kernels. The general theorem above asserts existence. [Classical and formal sources](../sources/SOURCES.md#ch13-schur-zassenhaus-sources)
 
+[§13.4.51](13-schur-zassenhaus-solvable-conjugacy.md) compares two complements when the normal Hall kernel is solvable. It uses the existence result above to supply complements and the abelian-kernel conjugacy of §13.4.46 to compare their lifts.
+
 The Frattini argument in the normalizer lemma concerns the position of a Sylow subgroup inside a normal subgroup and the ambient group. The [Frattini quotient and Burnside basis theorem](13-frattini-burnside-basis.md) concern generators of a fixed finite $p$-group. Here the subgroup used to conclude commutativity is the center.
 
 Thomas Browning's pinned Mathlib proof uses the same order induction. Its final abelian step compares left transversals via a product over the quotient, then takes a stabilizer. The English proof is **[Expository]** and uses the already proved factor-set average at that step. [Declaration-level mapping](../sources/SOURCES.md#ch13-schur-zassenhaus-sources)

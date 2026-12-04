@@ -101,6 +101,8 @@ that `core_gm` takes as hypotheses and that are *proved* elsewhere in the archiv
 
 **P16 finite-character companion (§13.4.50).** The pinned Hom pairing supplies natural multiplicities for CharDec.char_decomp. Lemma 13.14 consumes the list in the generic-constituent proof. The left regular specialization and polynomial determinant product are classical [Expository] consequences. The Green label-uniqueness consumer uses central idempotent laws. [Companion](../chapters/13-group-determinant.md) · [Sources](../sources/SOURCES.md#ch13-group-determinant-sources)
 
+**P16 finite-group background (§13.4.51).** Proposition 13.11 uses pinned complement existence and the quotient equivalence. The separate A2 local lift uses the abelian-kernel comparison `lu_conj` in `lu_abs`, which corrects the Frobenius lift before assembling a homomorphism. The solvable-kernel induction is [Expository] and uses the proved average of §13.4.46. [Companion](../chapters/13-schur-zassenhaus-solvable-conjugacy.md) · [Sources](../sources/SOURCES.md#ch13-solvable-conjugacy-sources)
+
 **P16 and choice of coordinates.** The map in §13.4.9 takes (I1) through
 `exists_cusp_of_regular`, then compares the root sums on every invariant
 restriction in the common finite layer. The recursive transport is an

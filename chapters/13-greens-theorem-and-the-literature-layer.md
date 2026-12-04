@@ -87,6 +87,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.50 The group determinant and convolution](13-group-determinant.md) [Expository] evaluates the normalized character pairing on the left regular action, then uses the resulting multiplicities to factor the universal convolution determinant over a polynomial ring.
 
+[§13.4.51 Conjugacy of complements to a solvable normal Hall subgroup](13-schur-zassenhaus-solvable-conjugacy.md) [Expository] aligns two complements modulo a minimal normal subgroup and applies the abelian average in their common preimage.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof

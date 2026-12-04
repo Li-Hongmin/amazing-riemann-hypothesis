@@ -344,6 +344,7 @@
   - [13.4.48 Schur–Zassenhaus existence for normal Hall subgroups](chapters/13-schur-zassenhaus-existence.md)
   - [13.4.49 Burnside’s orbit count and Pólya’s color inventories](chapters/13-burnside-polya-counting.md)
   - [13.4.50 The group determinant and convolution](chapters/13-group-determinant.md)
+  - [13.4.51 Conjugacy of complements to a solvable normal Hall subgroup](chapters/13-schur-zassenhaus-solvable-conjugacy.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
   - [17 companion. Cauchy–Davenport in a prime cyclic group](chapters/17-cauchy-davenport.md)

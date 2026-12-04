@@ -608,6 +608,8 @@ Chapter 7, [§7.4.3.1](../chapters/07-chains-of-theta-lifts.md#7431-spherical-tr
 
 **Chapter 13, §13.4.50 (P16 finite-character companion).** [Expository] The regular character average gives multiplicity equal to dimension. A constant basis then gives Frobenius’s group determinant over the polynomial coefficient ring, with Dedekind’s linear factors, convolution units and explicit cyclic and symmetric examples. [Companion](../chapters/13-group-determinant.md) · [Sources](../sources/SOURCES.md#ch13-group-determinant-sources)
 
+**Chapter 13, §13.4.51 (P16 finite-group background).** [Expository] Proves kernel conjugacy for two complements to a solvable normal Hall subgroup by induction on kernel order. A minimal normal subgroup in the kernel is elementary abelian. Aligning the images in the quotient gives a common preimage where §13.4.46 applies. The quaternion semidirect product shows the subgroup and quotient calculations. [Companion](../chapters/13-schur-zassenhaus-solvable-conjugacy.md) · [Sources](../sources/SOURCES.md#ch13-solvable-conjugacy-sources)
+
 **Chapter 13, [§13.4.16](../chapters/13-greens-theorem-and-the-literature-layer.md#13416-cuspidality-from-unipotent-radical-sums) (P16).** Standard maximal radical sums detect all proper parabolic coinvariants. The criterion supplies module cuspidality in polynomial-label realization and in character exhaustion.
 
 **Chapter 13, [§13.4.18](../chapters/13-greens-theorem-and-the-literature-layer.md#13418-whittaker-averages-and-the-degree-of-a-green-series) (P16).** Whittaker averaging and the parabolic index give the genericity and degree of a squarefree Green series.
