@@ -4723,6 +4723,12 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Archive A2.** Levent Alpöge with Claude authored the archived restriction semisimplicity theorem, the self-twist production, and the prime-index application read here. [Archive declaration map](sources/SOURCES.md#chapter-13-clifford-decomposition-and-inertia-group-induction)
 - **This book.** Hongmin Li with Codex supplies the full finite-complex companion proof, the hand calculations, and the comparison of forward transport with the archived preimage convention. [Companion](chapters/13-clifford-correspondence.md)
 
+### Chapter 13, §13.4.42 — Artin cyclic induction for rational-valued characters
+
+- **Classical sources.** Emil Artin's induction theory provides the setting. Jean-Pierre Serre's text, translated by Leonard L. Scott, gives the classical generator-support argument for the wider character induction theorem. J. S. Milne supplies the cited treatment of cyclotomic automorphisms. [Editions and pages](sources/SOURCES.md#ch13-artin-cyclic-induction-sources)
+- **Mathlib and archive.** Amelia Livingston authored the pinned Mathlib induction file, Eric Rodriguez the cyclotomic Galois file, and Alex J. Best and Yaël Dillies the incidence algebra file. Levent Alpöge with Claude authored the A2 permutation, character and subspace bodies read with their local consumers. [Declarations and pin](sources/SOURCES.md#ch13-artin-cyclic-induction-sources)
+- **This book.** Hongmin Li with OpenAI Codex supplies the English proof of the cyclic permutation basis, the explicit normalization and denominator argument, and the full small-group calculations. [Companion](chapters/13-artin-cyclic-induction.md)
+
 ### Chapter 12 · Cramér’s large-deviation principle for bounded iid means
 
 - Harald Cramér supplies the historical fixed-deviation result, Hugo Touchette the bilingual edition, Rick Durrett the textbook half-line treatment, and David Gamarnik the modern open- and closed-set formulation in the cited lecture. The Mathlib file headers credit Rémy Degenne for the tilt and log-moment development, Etienne Marion for the infinite product measure, and Sébastien Gouëzel for the strong law. The source register identifies the community’s remaining integral, product and convergence interfaces. [Versions, pages and declarations](sources/SOURCES.md#ch12-cramer-sources)

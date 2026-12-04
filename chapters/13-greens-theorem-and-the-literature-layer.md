@@ -75,6 +75,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.41 Clifford decomposition and induction from the inertia group](13-clifford-correspondence.md) [Expository] proves the orbit and multiplicity formulas and the induction correspondence for an arbitrary normal subgroup, with a separate [Lean, read] account of the archived restriction theorem and its self-twist consumer.
 
+[§13.4.42 Artin cyclic induction for rational-valued characters](13-artin-cyclic-induction.md) [Expository] inverts the cumulative sums on the actual cyclic subgroups. The resulting permutation basis gives a uniform denominator bound and explicit coordinates for the standard plane of $S_3$ and the quaternion plane of $Q_8$.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
