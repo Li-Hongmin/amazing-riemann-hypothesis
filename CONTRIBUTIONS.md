@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 17 Bollobás’s set-pair inequality (2026-12-05)
+
+**Classical work.** Béla Bollobás supplies the set-pair inequality. G. O. H. Katona supplies the uniform-permutation proof, with independent proofs by François Jaeger and Charles Payan and by T. G. Tarján. László Lovász and Péter Frankl supply the one-sided uniform version cited for comparison. [Original records](sources/SOURCES.md#ch17-bollobas-sources)
+
+**Community and archive contributions.** Mathlib has no declaration of the inequality at the pin. The pinned component files credit Mario Carneiro for the finite permutation count, Chris Hughes, Bhavik Mehta, Stuart Presnell and Antoine Chambert-Loir for the binomial identities, Leonardo de Moura, Jeremy Avigad, Minchao Wu and Mario Carneiro for finite-set cardinality and disjointness, Johannes Hölzl for the indexed-union sum, and Bhavik Mehta, Alena Gusakov and Yaël Dillies for the LYM and Kruskal–Katona files re-read at the earlier companions’ boundaries. Levent Alpöge with Claude supply the A2 permutation-probability count that uses the same component bodies. [Pinned declarations and uses](sources/SOURCES.md#ch17-bollobas-sources)
+
+**Hongmin Li with Anthropic Claude [Expository].** Wrote the relative-order count with its position-set bijection, the order-contradiction lemma, the disjoint-event proof with unequal unions, the uniform corollary and construction, the six-pair, three-pair and boundary calculations, and the one-sided harmonic counterexample. Mapped the pinned component bodies and the archive consumer. [English companion](chapters/17-bollobas-set-pairs.md)
+
 ## Chapter 9 discrete Loomis–Whitney inequality by entropy (2026-12-05)
 
 **Classical work.** Lynn H. Loomis and Hassler Whitney supply the projection inequality. Te Sun Han, and Fan Chung, Péter Frankl, Ronald Graham and James Shearer, supply the entropy inequalities among sub-tuples. Yufei Zhao’s text records the Hölder route, the special and general Shearer statements and the attributions. [References](sources/SOURCES.md#ch09-discrete-loomis-whitney-sources)

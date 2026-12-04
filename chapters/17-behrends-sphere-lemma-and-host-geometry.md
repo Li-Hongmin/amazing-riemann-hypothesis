@@ -171,6 +171,10 @@ The finite Lovász local lemma gives probabilistic existence when bad events are
 
 On a fixed finite set of integers, each forbidden triple for `NoRel` defines the event that all three of its members are selected. The Janson companion proves upper and lower bounds on the probability of avoiding all such events in an independent product sample. The sphere construction below supplies the size and range of the host witness used by the orbit argument. [Janson’s inequality](17-janson-inequality.md) · [Declaration map](../sources/SOURCES.md#ch17-janson-sources)
 
+<a id="p13-set-pair-companion"></a>
+
+The Bollobás companion selects pairs of disjoint finite sets under a two-sided cross condition and charges each pair one reciprocal binomial coefficient. A uniform random linear order of the common ground set makes the pair events disjoint, which proves the unit budget and the sharp uniform bound with pairs of different unions allowed. The host’s bounded-ratio relation exclusion keeps its separate sphere and encoding supply below. [Bollobás set-pair companion](17-bollobas-set-pairs.md) · [Declaration map](../sources/SOURCES.md#ch17-bollobas-sources)
+
 Pause and test whether a naive construction of $T_2 \subset \{1, \dots, N\}$ ($N := \lfloor n_0 / (4 L_w) \rfloor$)
 could satisfy both `NoRel T2 Lw` and $\lvert T_2 \rvert \ge x^{-\varepsilon}\,\varphi.\mathrm{ord}$ [Expository]:
 
