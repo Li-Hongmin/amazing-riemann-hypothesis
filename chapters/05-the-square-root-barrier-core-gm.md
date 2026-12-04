@@ -112,6 +112,7 @@ The [Finite abelian Fourier support and all equality cases](FINITE_ABELIAN_FOURI
 The [Finite abelian Hausdorff–Young inequality](FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md) companion uses the same character matrix to give sharp bounds on the coefficient vector in conjugate norms.
 The Shannon entropy companion differentiates that norm comparison at exponent $2$ to bound the entropy sum of the two squared-modulus distributions. [Shannon entropy and finite Fourier uncertainty](FINITE_FOURIER_SHANNON_ENTROPY_TEXTBOOK_EN.md)
 The prime cyclic companion proves Chebotarev's theorem on Fourier minors and uses it to bound the sum of the two support sizes at prime order. [Additive Fourier uncertainty on a prime cyclic group](PRIME_CYCLIC_FOURIER_UNCERTAINTY_TEXTBOOK_EN.md)
+Frenkel's descent companion reproves the minor theorem by reducing a kernel vector modulo $1-\zeta$, computes the exact valuation of each minor, and contrasts prime order with a subgroup of $\mathbb Z/6\mathbb Z$. [Chebotarev's minor theorem by descent at 1 − ζ](05-chebotarev-frenkel-descent.md)
 
 Take $o = \Lambda.o = 3$ (say $\psi$ is a cubic character of conductor $7$), and collapse $A_0 = \{0\}$
 so $H = \mathbb Z/3\mathbb Z$ (`o = 3`). Then $E_0 \times H = (\mathbb Z/2\mathbb Z \times \mathbb Z/2\mathbb Z) \times \mathbb Z/3\mathbb Z$

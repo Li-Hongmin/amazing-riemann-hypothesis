@@ -27261,3 +27261,50 @@ The external A2 archive has joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e
 - **P14 row.** Under <code>lean/src/Development/AutomorphicArithmetic/</code>, <code>Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean:6</code> gives <code>galoisLocalGlobalStrong_recParameter</code> by applying <code>galoisRepresentations_of_thetaLift</code> to <code>tLiftK</code>. <code>CharacterBoxes/MainConclusion.lean:7–14</code> feeds that row to <code>everyCharacter_of_row</code> at line 11. The companion link is a background reading link. [Mother chapter](../chapters/12-galois-representations-and-local-langlands.md#hanson-wright-probability-companion)
 
 The search covered the A2 source and fixed Mathlib tree by Hanson–Wright names and probability components. It located the listed supporting bodies and actual uses, with no matching full proof body in the two fixed trees. The full sub-Gaussian quadratic-form result, the comparison to a Gaussian singular-value determinant and the numerical constant are presented as classical [Expository] proofs. This source reading concerns local body and call-site evidence, with kernel replay and deeper arithmetic-input verification outside its scope.
+
+<a id="chebotarev-frenkel-descent-sources"></a>
+
+## Chapter 5 Chebotarev's minor theorem by descent at 1 − ζ
+
+[Companion](../chapters/05-chebotarev-frenkel-descent.md) · [Archive A2](#a2)
+
+The companion is [Expository]. Literature was read online on 2026-12-05 and PDF hashes are SHA-256.
+
+| Textbook statement | Source and use |
+| --- | --- |
+| Normalization, Fourier matrix, residue map | [Expository] Averaged negative phase of the [support companion](../chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md#definitions-and-normalization). The residue map and irreducibility are consumed from the [prime companion](../chapters/PRIME_CYCLIC_FOURIER_UNCERTAINTY_TEXTBOOK_EN.md#reduction-of-cyclotomic-integers-expository). |
+| Hand calculation on ℤ/6ℤ | [Expository] Subgroup and modulated-coset coefficients, the zero 2×2 minor and the unit 1 − ζ₆. The run's exact script confirms the three coefficient vectors and counts 36 singular 2×2 minors. |
+| Hand 3×3 minor at p = 5 | [Expository] Value 1 + 2ζ + 3ζ² + 4ζ³, factorization (q − 1)(q² + 3q + 1) and valuation 3, confirmed by exact arithmetic in ℤ[ζ₅]. |
+| Lemma 1, ℤ[ζ]/(1 − ζ) ≅ 𝔽_p | [Paper] Frenkel v3 Lemma 1, stated p. 1, proof p. 2, citing Washington Chapter 1. [Expository] The companion proves the kernel equality from the product formula for p. |
+| Lemma 2, associates and finite valuation | [Expository] Explicit inverse geometric sums, p = u(1 − ζ)^(p−1), coordinate bound and additivity from primality. Frenkel's text uses infinite descent at this point. |
+| Lemma 3, multiplicity bound | [Paper] Frenkel v3 Lemma 2, p. 2. [Expository] Same induction with the derivative factorization written out. Sharpness and the degree hypothesis are the book's examples. The run's script checks the bound exhaustively for p = 3, 5, 7. |
+| Chebotarev's theorem | [Paper] Frenkel v3, proof of the theorem, pp. 2–3. Statement credited to Chebotarev 1926 through Stevenhagen–Lenstra. [Expository] Integral and primitive kernel vector, monic division, reduction and contradiction. |
+| Exact valuation m(m − 1)/2 | [Expository] Combines Lemma 2 with the Vandermonde quotient lemma of the prime companion (Tao v6 Lemma 1.3, pp. 3–4). Confirmed for all square minors at p ≤ 7 by the run's exact script. |
+| Theorems 1 and 2 | Consumed from the [support companion](../chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) and the [prime companion](../chapters/PRIME_CYCLIC_FOURIER_UNCERTAINTY_TEXTBOOK_EN.md) and their source registers. The short derivation of Theorem 2 from the minor theorem follows Tao v6 Corollary 1.4, p. 4. |
+
+**Literature.**
+
+- [Paper] P. E. Frenkel, “Simple proof of Chebotarëv's theorem on roots of unity,” arXiv:math/0312398v3, 1 July 2004, 3 pp. PDF `1f7fcbc352b1b1ecd20514338957d46f8085ee3f9d819971bc707c42ec20f825`. The introduction on p. 1 credits Dieudonné, Evans–Isaacs, Tao, Biró (1998 Schweitzer Problem 3) and Goldstein–Guralnick–Isaacs. [Record](https://arxiv.org/abs/math/0312398v3)
+- [Paper] R. J. Evans and I. M. Isaacs, “Generalized Vandermonde determinants and roots of unity of prime order,” *Proc. Amer. Math. Soc.* **58** (1976), 51–54, DOI 10.1090/S0002-9939-1976-0412205-0. Metadata read; the proof was not consulted for this page. [Record](https://www.ams.org/journals/proc/1976-058-01/S0002-9939-1976-0412205-0)
+- [Paper] T. Tao, arXiv:math/0308286v6, PDF `244f4e79e667ee831e65d0cb0d8d42de4e354e83d576c65acaf391b0da519880`, as in the [prime register](#prime-cyclic-fourier-uncertainty-sources).
+- [Paper] R. Meshulam, “An uncertainty inequality for finite abelian groups,” *European J. Combin.* **27** (2006), 63–67, DOI 10.1016/j.ejc.2004.07.009. Theorem in the abstract of arXiv:math/0312407v1, p. 1, PDF `a28cea24ea58bb293bde26596f8fc657293a76b88ea3e98cdfdb45aec974fb69`. [Preprint](https://arxiv.org/abs/math/0312407v1)
+- [Paper] D. L. Donoho and P. B. Stark (1989), as in the [support register](#finite-abelian-fourier-support-sources).
+- [Paper] J. Bi, Q. Cheng and J. M. Rojas, “Sub-linear root detection, and new hardness results, for sparse polynomials over finite fields,” arXiv:1204.1113, pp. 1–2 for the comparison with Tao and Meshulam. PDF `0c33f73b3bf7e9d8d57e8484bbce6f0c248c3b4310b20f2825ec9f9bb574144a`. [Record](https://arxiv.org/abs/1204.1113)
+- [Paper] Z. Kelley, “Roots of sparse polynomials over a finite field,” *LMS J. Comput. Math.* **19** (Special issue A) (2016), 196–204, DOI 10.1112/S1461157016000334. Abstract and Theorem 1.1 (Canetti et al., Lemma 7), p. 196–197. PDF `72f699fecfe97120927feb79e47bdd32a3da05b44d22e161277f3e26aeaef83c`.
+- [Paper] T. Emmrich and S. Kunis, “Real and finite field versions of Chebotarev's theorem,” arXiv:2506.02947. Abstract and Theorems 1–3, pp. 1–2. PDF `5a3b29fbaf5bd6f4833de1a63272bb7510179a92dc9b855d69b8b3dcb92cd627`. [Record](https://arxiv.org/abs/2506.02947)
+- [Open] No published derivation of the support inequalities from Stepanov's method or Weil's bound was located.
+
+**Pinned Lean reading.** A2 `lean/lake-manifest.json` SHA-256 `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths start at `lean/src/`.
+
+| Declaration | File, lines, file SHA-256 and reading |
+| --- | --- |
+| `PB.conj_eq_neg`, `PB.ortho`, `colour_sum`, `ortho_coset` | `Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean:73–83, 171–211, 274–304`, `8871c7b0…a5a3`. [Lean, read] R3. Conjugation as negation, `AddChar.sum_apply_eq_ite`; colour expansion with `AddChar.sum_eq_ite` twice; exchange of character and inertia sums. |
+| `chC`, `cosetMean`, `primVal`, `ColourSum` | `Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean:21–34, 61–66, 123–125`, `0af06fb5…246d`. [Lean, read] Definitions. |
+| `Deduction.ch_balance` | `Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean:200–260`, `502b43ca…9911`. [Lean, read] R3. `hcol` at 236–244 consumes `colour_sum`. |
+| `sum_A`, `sum_Th`, calls in `core` and `Deduction.ch_core` | `Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean:28–73, 309, 332, 440`, `80ceae1e…72e0`. [Lean, read] R3 for 28–73; call sites read at 309, 332 and 440. |
+| `UpperTheory.Comparison₂.core_gm` | `Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean:12–74`, `73abeaad…bc8`. [Lean, read] Calls `Deduction.ch_core` at line 21. |
+| `eq_of_natCast_mem_rootsOfUnityField` | `GroundTheory/GlobalFields/CyclotomicCharacters/DegreeDecomposition.lean:118–143`. [Lean, read] Consumes `zeta_sub_one_prime` at 127 for uniqueness of the prime over p; off the P6 path. |
+| `IsPrimitiveRoot.zeta_sub_one_prime_of_ne_two`, `zeta_sub_one_prime`, `zeta_sub_one_prime'` | Mathlib `NumberTheory/NumberField/Cyclotomic/Basic.lean:258–313` at the pin, file `18abf3d6…ef2b`. [Lean, read] R3. Primality from the prime absolute norm of ζ − 1, a different route from Lemma 1. Authors: Riccardo Brasca. |
+| `isPrime_span_zeta_sub_one`, `zeta_sub_one_dvd_intCast_iff`, `p_mem_span_zeta_sub_one` | Mathlib `NumberTheory/NumberField/Cyclotomic/Ideal.lean:59–89` at the pin, file `46ac69c6…68c6`. [Lean, read] R3. An integer is divisible by ζ − 1 iff by p, the integer part of Lemma 1. Authors: Xavier Roblot. |
+
+**Read boundary.** Full file hashes are in the run's `evidence/a2-read-hashes.txt` and `evidence/mathlib-hashes.txt`. No A2 or Mathlib declaration states Chebotarev's minor theorem, Frenkel's multiplicity lemma or a support inequality in the searched scope. Kernel replay and compiled reachability from `Main` were not run.
