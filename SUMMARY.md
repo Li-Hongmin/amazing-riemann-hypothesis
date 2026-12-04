@@ -316,6 +316,7 @@
 # Part IV. Comparison and assessment
 
 - [14. Masullo's trace-formula route](chapters/14-masullos-trace-formula-route.md)
+  - [Wiener's inverse theorem for absolutely convergent Fourier series](chapters/14-wiener-inversion.md)
   - [The Fredholm alternative for compact operators on Banach spaces](chapters/COMPACT_BANACH_FREDHOLM_ALTERNATIVE_TEXTBOOK_EN.md)
   - [Young's convolution inequality on the real line](chapters/14-young-convolution.md)
   - [Riesz–Thorin interpolation on measure spaces](chapters/14-lp-interpolation.md)

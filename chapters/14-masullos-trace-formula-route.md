@@ -790,6 +790,8 @@ $N(\mathfrak p) \le R$ or $\varphi$ ramifies (`pp. 495–496, 520`). $\square$
 
 #### 14.4.2.1 Fourier completeness on the circle and pointwise reconstruction
 
+The [Wiener inversion companion](14-wiener-inversion.md) uses this normalization for absolutely summable two-sided coefficients. It proves that a nowhere-zero Fourier sum has an absolutely summable reciprocal and characterizes density of integer translates in the coefficient norm.
+
 The [Whittaker–Shannon sampling and aliasing](WHITTAKER_SHANNON_SAMPLING_TEXTBOOK_EN.md) companion uses this completeness on a fundamental interval in frequency.
 
 The coefficient calculation in §14.4.2 gives the same coefficients for

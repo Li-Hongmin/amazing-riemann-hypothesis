@@ -1330,3 +1330,6 @@ After optional sampling, the [maximal and closed martingale companion](../chapte
 **Chapter 4, Jordan-domain Dirichlet problem.** The classical companion transfers the continuous disk solution, constructs chart-independent harmonic measure, and computes its values for a disk arc and the diameter of an upper half-disk. [Companion](../chapters/JORDAN_DIRICHLET_AND_HARMONIC_MEASURE_TEXTBOOK_EN.md)
 
 **Chapter 4, analytic boundary arcs.** The companion complexifies a regular analytic parameter, reflects both the map and its inverse, and derives the local arclength density by real substitution. It computes a round-disk density and the corner powers of a bounded sector. [Companion](../chapters/ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
+
+
+**Chapter 14, circle Fourier companion.** [Wiener inversion](../chapters/14-wiener-inversion.md) proves the Banach algebra structure of the absolutely convergent Fourier series, identifies its characters and proves the reciprocal and translate-density theorems. [Source register](../sources/SOURCES.md#chapter-14-wiener-inversion-on-the-circle)
