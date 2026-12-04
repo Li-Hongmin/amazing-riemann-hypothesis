@@ -97,6 +97,8 @@ that `core_gm` takes as hypotheses and that are *proved* elsewhere in the archiv
 
 ## Notes on individual nodes
 
+**P16 finite-character companion (§13.4.49).** The pinned orbit–stabilizer and fixed-pair bijections supply Burnside’s orbit count. A2 uses it in the free-action specialization `card_orbits_free` for the decorated-class fiber count. The P16 pairing has its own call through `FDRep.scalar_product_char_eq_finrank_equivariant` to `CharDec.ip_char_nat` and `char_decomp`. A permutation character paired with the trivial character gives the orbit count. The Pólya coloring and inventory formulas are [Expository] and serve as background for the character average. [Companion](../chapters/13-burnside-polya-counting.md) · [Declaration map](../sources/SOURCES.md#ch13-polya-sources)
+
 **P16 and choice of coordinates.** The map in §13.4.9 takes (I1) through
 `exists_cusp_of_regular`, then compares the root sums on every invariant
 restriction in the common finite layer. The recursive transport is an

@@ -83,6 +83,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.45 Goursat’s lemma for subgroups of a finite direct product](13-goursat-lemma.md) [Expository] classifies subgroups by their two projections and an isomorphism between quotients. The external tensor background is in [§13.4.9.6](#13496-from-whittaker-dimension-to-the-twisted-base-level-sum).
 
+[§13.4.49 Burnside’s orbit count and Pólya’s color inventories](13-burnside-polya-counting.md) derives the integer fixed-point average by double counting and identifies it with the trivial-character multiplicity of a permutation representation. The same calculation gives square bracelets and prescribed color inventories. The pinned orbit-count proof and character interfaces are [Lean, read]. The coloring proof is [Expository].
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
@@ -1807,6 +1809,8 @@ $$
 $$
 
 The archive's bilinear pairing uses $h(y^{-1})$ in place of $\overline{h(y)}$. These agree for virtual $h$ by unitarizing representations using a group average. The archive's $\mathrm{ipGL}$ is the unnormalized Hermitian sum over the invertible endomorphisms, hence gives $|\mathrm{GL}_n(F)|$ times the normalized pairing in dimension $n$.
+
+For a permutation character, pairing with the trivial character counts orbits. [§13.4.49](13-burnside-polya-counting.md#why-the-character-average-is-the-same-integer) computes the projection trace on an orbit-sum basis and follows the actual Hom-pairing call that gives natural coefficients in the archived character decomposition.
 
 For $H\le G$, let $\widetilde f$ extend $f$ by zero. Finite-group induction is
 

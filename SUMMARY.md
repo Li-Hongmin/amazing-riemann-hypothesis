@@ -337,6 +337,7 @@
   - [13.4.46 Normal abelian Hall subgroups and their complements](chapters/13-abelian-hall-complements.md)
   - [13.4.47 The Frattini quotient and Burnside’s basis theorem](chapters/13-frattini-burnside-basis.md)
   - [13.4.48 Schur–Zassenhaus existence for normal Hall subgroups](chapters/13-schur-zassenhaus-existence.md)
+  - [13.4.49 Burnside’s orbit count and Pólya’s color inventories](chapters/13-burnside-polya-counting.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
   - [17 companion. Cauchy–Davenport in a prime cyclic group](chapters/17-cauchy-davenport.md)
