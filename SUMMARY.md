@@ -54,6 +54,7 @@
   - [The local ramification normal form of a holomorphic function](chapters/HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_TEXTBOOK_EN.md)
   - [Montel’s theorem for scalar holomorphic functions](chapters/SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md)
   - [Vitali’s convergence theorem for holomorphic sequences](chapters/HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md)
+  - [Riemann mapping and normalized uniqueness](chapters/RIEMANN_MAPPING_AND_NORMALIZED_UNIQUENESS_TEXTBOOK_EN.md)
   - [Runge’s polynomial approximation theorem](chapters/RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md)
   - [Phragmén–Lindelöf on a vertical strip](chapters/04-vertical-strip-phragmen-lindelof.md)
   - [Hadamard’s three-circles theorem](chapters/HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md)

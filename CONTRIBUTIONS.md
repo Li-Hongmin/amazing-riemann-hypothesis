@@ -4218,6 +4218,10 @@ Paul Montel supplies the classical normal-family theorem and Adolf Hurwitz the z
 
 **This book.** Hongmin Li with OpenAI Codex prepared the finite contour argument, the uniform error budget through the pole moves, the disk and annulus calculations, the source reading and the link to the published counterexample. [Chapter 4 companion](chapters/RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md)
 
+## Chapter 4 Riemann mapping and normalized uniqueness
+
+Jiří Lebl and Harold P. Boas supply the cited classical expositions. Yury Kudryashov and Mathlib contributors supply the pinned branch and embedding results, and Kudryashov provides the separate draft in pull request #33505. Levent Alpöge with Claude supply the fixed P13 Abel chains. Hongmin Li with OpenAI Codex wrote the companion proof, the two arbitrary-base-point calculations and the source comparison. [Textbook](chapters/RIEMANN_MAPPING_AND_NORMALIZED_UNIQUENESS_TEXTBOOK_EN.md) · [Sources and reading scope](sources/SOURCES.md#ch04-riemann-mapping-sources) · [Mathlib pull request](https://github.com/leanprover-community/mathlib4/pull/33505)
+
 ## Chapter 4 holomorphic Vitali convergence
 
 Giuseppe Vitali and M. B. Porter receive the classical attribution in Harold P. Boas’s cited notes. The ATLAS project supplies the separate Lean declaration at its recorded commit. Mathlib contributors supply the identity and local uniform limit declarations. Levent Alpöge with Claude supply the two A2 Abel chains. Hongmin Li with OpenAI Codex wrote the companion, its fixed-order Cauchy argument, calculations and source comparisons. [Textbook](chapters/HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) · [Sources and reading scope](sources/SOURCES.md#ch04-vitali-sources)

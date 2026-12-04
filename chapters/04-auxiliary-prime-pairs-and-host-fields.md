@@ -38,6 +38,8 @@ The [local ramification companion](HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_T
 
 The [Vitali companion](HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) follows Montel with the interior-accumulation test for convergence of the whole sequence and of each fixed derivative order.
 
+The [Riemann mapping and normalized uniqueness companion](RIEMANN_MAPPING_AND_NORMALIZED_UNIQUENESS_TEXTBOOK_EN.md) uses a single Montel subsequence in a derivative extremal problem. It proves the classical mapping theorem, computes the normalized half-plane and slit-plane maps, and records the local limit tools shared with P13.
+
 [§4.10.34](#p13-analytic-identity) proves analytic uniqueness and traces its use in the same Abel equality and in the even completed functional equation.
 
 [§4.10.34.1](#normed-completion-analytic-transport) constructs the linear isometry into the normed completion and follows an analytic expansion and its zero germ through that map.
@@ -6111,6 +6113,8 @@ The [scalar Montel companion](SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK
 The [Runge companion](RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md) proves the polynomial approximation used in Chapter 17’s pointwise counterexample and explains why the convergence there does not provide the compact-set control used above.
 
 The [Vitali companion](HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) uses the analytic identity theorem below to identify every holomorphic subsequential limit from the same pointwise data. A fixed compact-set error then tests convergence of the original sequence.
+
+The [Riemann mapping companion](RIEMANN_MAPPING_AND_NORMALIZED_UNIQUENESS_TEXTBOOK_EN.md) uses derivative convergence at one base point to attain a supremum over bounded univalent maps. This is a classical application of the local limit theorem and supplies no additional P13 input.
 
 ### 4.10.34 From local power series to analytic uniqueness {#p13-analytic-identity}
 
