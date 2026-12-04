@@ -190,6 +190,7 @@
   - [Closed subspaces, quotient norms, and dual distance](chapters/12-closed-subspace-quotient-and-dual-distance.md)
   - [Weak-star compactness of dual balls](chapters/12-weak-star-dual-ball-compactness.md)
   - [Weak sequential compactness of probability measures](chapters/12-weak-sequential-compactness-of-probabilities.md)
+  - [Uniform tightness and Helly selection on the real line](chapters/12-real-line-tightness.md)
   - [The Portmanteau theorem on a compact metric space](chapters/12-compact-metric-portmanteau.md)
   - [Compact convex faces and extreme-point generation](chapters/12-compact-convex-faces-and-extreme-point-generation.md)
   - [Localizing first cotangent homology (§12.4.4)](chapters/12-h1-cotangent-localization.md)

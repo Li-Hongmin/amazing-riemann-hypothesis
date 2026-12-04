@@ -648,6 +648,12 @@ Claude Code supplies the archive machine-check record [Community].
 - **Kalle Kytölä, Yoh Tanimoto, Oliver Butterley, and Sébastien Gouëzel.** Pinned Mathlib measure topologies, real representation and compactness production. **Levent Alpöge with Claude.** A2 character-space and fixed-vector spectral constructions. [Declaration map](sources/SOURCES.md#ch12-probability-weak-compactness-sources)
 - **Hongmin Li with Codex.** English exposition, countable dense family, uniform extension and mass normalization, quantitative metric estimates and worked examples. [Textbook](chapters/12-weak-sequential-compactness-of-probabilities.md)
 
+### Uniform tightness and Helly selection on the real line
+
+- **Rick Durrett and S. R. S. Varadhan.** Classical sources for Helly selection, the real-line tightness and moment criteria, and the general tightness theorem. [Classical references](sources/SOURCES.md#ch12-real-line-tightness-sources)
+- **Rémy Degenne, Johannes Hölzl, Yury Kudryashov, Sébastien Gouëzel, Kalle Kytölä, Josha Dekker, Arav Bhattacharyya and the Mathlib community.** Fixed CDF and Stieltjes measure construction, weak topology, Portmanteau and tightness. The RealRMK contributors are credited in the compact probability companion. [Pinned declarations](sources/SOURCES.md#ch12-real-line-tightness-sources)
+- **Levent Alpöge with Claude.** A2 compact Hausdorff Gelfand factorization and the fixed-vector spectral measure consumers. **Hongmin Li with Codex.** Real-line textbook proof, error budgets, worked examples and source comparison. [Textbook](chapters/12-real-line-tightness.md)
+
 ### The Portmanteau theorem on a compact metric space
 
 - **Patrick Billingsley and Adam B. Kashlak.** Classical textbook reference and course-note account, with version and page references in the source register. [Classical references](sources/SOURCES.md#ch12-compact-metric-portmanteau-sources)

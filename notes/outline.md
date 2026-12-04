@@ -1249,6 +1249,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 [Weak sequential compactness of probability measures](../chapters/12-weak-sequential-compactness-of-probabilities.md) uses a countable dense test family, diagonal extraction and real Riesz–Markov representation to construct the probability used by Portmanteau. Two examples compute distinct subsequential limits, and the dense-test metric quantifies finite truncation.
 
+[Uniform tightness and Helly selection on the real line](../chapters/12-real-line-tightness.md) gives the Chapter 12 / P12 [Expository] real-line criterion. Rational diagonal selection and right continuity give the candidate, uniform tails give total mass one, and interval partitions give weak convergence. A2 uses the compact Hausdorff character space for a separate fixed-vector representation.
+
 [The Portmanteau theorem on a compact metric space](../chapters/12-compact-metric-portmanteau.md) continues evaluation with probabilities as positive functionals. Distance cutoffs, null-boundary neighborhoods and layer sets prove the four equivalent conditions and the lower semicontinuous integral bound. The moving Dirac mass and the uniform grid show why setwise convergence is stronger.
 
 [Compact convex faces and extreme-point generation](../chapters/12-compact-convex-faces-and-extreme-point-generation.md) follows dual separation with the maximizing-face lemma, the compact chain intersection and Zorn argument, and separation from the closed convex hull. The square, simplex and product cube show how the convex combinations are formed.
