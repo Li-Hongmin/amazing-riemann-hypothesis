@@ -141,6 +141,8 @@ For classical background on how sumsets grow in prime cyclic groups, see the pro
 
 The Plünnecke–Ruzsa companion starts from an upper bound on $|A+B|/|A|$ and controls the cardinalities of repeated sums and differences. Behrend starts from a different requirement. Its large progression-free sets avoid specific triples, and the host needs the bounded-ratio exclusion `NoRel` and an integer range condition to control orbit-window hits. The periodic example in the companion has growth ratio one and still contains a three-term progression. [Plünnecke–Ruzsa companion](17-plunnecke-ruzsa.md)
 
+The small-tripling companion uses the same Ruzsa inputs to cover $4A$ by translates of $2A$ in finite abelian groups. Its subgroup example has tripling ratio one and violates the host relation condition. [Small tripling and approximate subgroups](17-small-tripling-and-approximate-subgroups.md)
+
 Pause and test whether a naive construction of $T_2 \subset \{1, \dots, N\}$ ($N := \lfloor n_0 / (4 L_w) \rfloor$)
 could satisfy both `NoRel T2 Lw` and $\lvert T_2 \rvert \ge x^{-\varepsilon}\,\varphi.\mathrm{ord}$ [Expository]:
 
