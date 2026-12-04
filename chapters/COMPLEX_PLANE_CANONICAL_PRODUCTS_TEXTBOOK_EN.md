@@ -331,7 +331,8 @@ the Laplace transform of the specified real input $g$.
 The producer <code>poleData_abstract</code> starts from a given entire
 $f$ with $f(1)\ne0$. It uses <code>logDeriv_local</code> on that
 function to get $m/(s-\rho)$ plus an analytic remainder near a zero
-$\rho$. On $s\ne0,1$, the constructed $\Phi$ is
+$\rho$. The expression for the constructed $\Phi$ off the zeros of
+$f$ and the points $0,1$ is
 $$
 -\frac{f'(s)/f(s)-s f'(1)/f(1)+k(1-s)}{s(s-1)}.
 $$
