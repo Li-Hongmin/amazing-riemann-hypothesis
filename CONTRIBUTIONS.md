@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 17 Janson’s inequality (2026-12-05)
+
+**Classical work.** T. E. Harris supplies product association. Svante Janson, Tomasz Łuczak and Andrzej Ruciński supply the no-occurrence bound. Zhao’s Fall 2022 notes give the conditional proof following Boppana–Spencer with Warnke’s modification. Moser and Tardos give the LLL statement used for comparison. [Literature and pages](sources/SOURCES.md#ch17-janson-sources)
+
+**Community and archive contributions.** Mathlib contributors supply the pinned probability proofs. The cited files credit Etienne Marion and David Ledvinka for Bernoulli measures, Rishikesh Vaishnav for conditional probability, and Yaël Dillies for subset Bernoulli, fair-cube Harris–Kleitman and the binomial random graph. The Atlas contributors supply an external Harris proof via FKG. Levent Alpöge with Claude supply the finite host weight argument, the sphere-based relation witness and the window consumer. [Declaration map](sources/SOURCES.md#ch17-janson-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the finite weighted induction and conditional proof, tracked endpoints and repeated supports, counted the ordered triangle overlaps and the 64-state example, and tied the relation-support interpretation to the published host and LLL material. [English companion](chapters/17-janson-inequality.md)
+
 ## Chapter 9 finite convex geometry (2026-12-05)
 
 **Classical work.** Constantin Carathéodory supplies the finite convex-hull bound, Johann Radon supplies the affine partition and an early published proof of Helly's intersection theorem, and Eduard Helly supplies the theorem and his own proof. [Original editions](sources/SOURCES.md#ch09-finite-convex-evidence-sources)

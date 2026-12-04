@@ -155,6 +155,10 @@ In the Boolean lattice, an antichain spends a single weight budget across all su
 
 The finite Lovász local lemma gives probabilistic existence when bad events are rare and independent of the sigma algebra of their nonneighbors. Its two-coloring application illustrates how finite lists of forbidden configurations can be avoided. The host uses a sphere layer and a carry-free integer encoding to obtain a quantitative size bound and the bounded-ratio exclusion used in its orbit estimate. [Finite Lovász local lemma](17-lovasz-local-lemma.md) · [Source map](../sources/SOURCES.md#ch17-local-lemma-sources)
 
+<a id="p13-janson-companion"></a>
+
+On a fixed finite set of integers, each forbidden triple for `NoRel` defines the event that all three of its members are selected. The Janson companion proves upper and lower bounds on the probability of avoiding all such events in an independent product sample. The sphere construction below supplies the size and range of the host witness used by the orbit argument. [Janson’s inequality](17-janson-inequality.md) · [Declaration map](../sources/SOURCES.md#ch17-janson-sources)
+
 Pause and test whether a naive construction of $T_2 \subset \{1, \dots, N\}$ ($N := \lfloor n_0 / (4 L_w) \rfloor$)
 could satisfy both `NoRel T2 Lw` and $\lvert T_2 \rvert \ge x^{-\varepsilon}\,\varphi.\mathrm{ord}$ [Expository]:
 
