@@ -4277,3 +4277,11 @@ Kiran S. Kedlaya supplies the cited classical Newton polygon exposition. Levent 
 - **Levent Alpöge with Claude** supply the A2 finite local specialization and its Step calls. Community archive maps and verification records provide separate evidence about A2. [Primary archive](sources/SOURCES.md#a2) · [LUMI project](https://github.com/aapolipponen/rh-lean-check-lumi)
 - **Mario Carneiro, Chris Hughes, Kenny Lau, Johannes Hölzl, Kim Morrison, Jens Wagemaker and the Mathlib community** supply monic division, the adjoining-root power basis and polynomial coefficient-ideal tools. **The Stacks Project Authors** supply the classical Artinian radical reference. [Pinned sources](sources/SOURCES.md#chapter-10-finite-artin-coefficient-division)
 - **Hongmin Li with OpenAI Codex** expanded the existing Step and Start calculations with explicit finite quotients, a remainder algorithm, truncation counterexamples and the actual source correspondence. [Companion](chapters/ARTIN_COEFFICIENT_DIVISION_TEXTBOOK_EN.md)
+
+
+### Chapter 14 Young's convolution inequality
+
+- **Gerald B. Folland** gives the classical inequality, its edge cases, and the direct weighted Hölder exercise in *Real Analysis*, 2nd ed., pp. 240–241, 246. [Source ledger](sources/SOURCES.md#chapter-14-youngs-convolution-inequality)
+- **Levent Alpöge with Claude** supplied the A2 fixed-kernel $L^2$ average, the class-to-section exchange and the Fourier and finite-cut applications documented in the archive source map. [A2 declarations](sources/SOURCES.md#chapter-14-bochner-production-of-convolution)
+- **Mathlib contributors.** Floris van Doorn is credited in the convolution and product-measure sources, Rémy Degenne in the integral Hölder and Minkowski source, and Degenne and Sébastien Gouëzel in the $L^p$ completeness source. The Bochner integral source lists Zhouhang Zhou, Yury Kudryashov, Gouëzel and Degenne. [Pinned declaration ledger](sources/SOURCES.md#chapter-14-youngs-convolution-inequality)
+- **This book** works out the weighted Hölder proof on $\mathbb R$, the representative and dense-class arguments including $L^\infty$, the two interval calculations, and the boundary examples. [Textbook companion](chapters/14-young-convolution.md)

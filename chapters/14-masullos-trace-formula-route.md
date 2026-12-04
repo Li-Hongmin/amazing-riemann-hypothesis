@@ -2833,6 +2833,8 @@ section. [Expository]
 
 #### 14.4.2.8 Bochner production of convolution and its representatives
 
+The [Young companion](14-young-convolution.md) develops general real-line convolution bounds on equivalence classes. The construction below gives the class-valued Bochner integral and its representative for the compactly supported kernel. [Expository]
+
 The [reflected multiplier](#fourier-convolution-and-the-reflected-mellin-multiplier)
 uses a bounded operator on $L^2$. To construct that operator, average
 the translated **classes** in the Hilbert space. To compute its values,
@@ -3056,8 +3058,7 @@ $\mathcal F_2(T_\kappa u)(\xi)=\operatorname{symb}\kappa(2\pi i\xi)
 [Archive path and pin](../sources/SOURCES.md#chapter-14-bochner-production-of-convolution)
 
 The estimates, hand calculations and their extension to step
-kernels are [Expository]. The separate `kvSpec` construction remains [Open] in this chapter. Positive-width strip trace
-class and Masullo's strip-parameter independence remain [Open].
+kernels are [Expository]. The [next subsection](#14429-kernel-vectors-and-truncated-convolution) gives the separate `kvSpec` construction. Positive-width strip trace class and Masullo's strip-parameter independence remain [Open].
 
 #### 14.4.2.9 Kernel vectors and truncated convolution
 
