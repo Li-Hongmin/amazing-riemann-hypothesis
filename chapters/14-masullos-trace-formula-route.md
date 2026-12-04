@@ -2629,6 +2629,8 @@ The [Hardy kernel companion](14-hardy-reproducing-kernel.md) uses that boundary 
 
 The [finite Nevanlinna–Pick companion](14-finite-nevanlinna-pick-interpolation.md) uses Hardy kernel vectors to test contractive holomorphic interpolation and reconstructs solutions by Möbius reduction. [Expository]
 
+The [disk Herglotz companion](14-disk-herglotz-representation.md) obtains a unique positive circle measure from radial real parts and uses its Fourier moments to give the sharp Carathéodory coefficient bound and its equality cases. [Expository]
+
 The shift $x\mapsto xe^u$ on the positive multiplicative group becomes
 translation by $+u$ in logarithmic coordinates. Averaging such translations
 gives an operator diagonalized by Fourier transformation. The direction of
