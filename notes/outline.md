@@ -1264,6 +1264,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 **Chapter 18 §18.3.47 (P18).** Use the exact sequence of each finite module, descend each cocycle to one finite stable coefficient, and shift degrees through the coinduced quotient. The primary quotient then recovers the bound for every discrete torsion coefficient. [Subsection](../chapters/18-simple-coefficient-criterion.md#simple-coefficient-criterion-for-p-dimension)
 
+**Chapter 18 §18.3.48 (P18 profinite and locally constant foundations).** Prove both Stone representations at the level of objects. Use proper-filter extension for separation and compactness, then recover all clopens by finite joins. Recover each point of a compact zero-dimensional Hausdorff space by intersecting its clopen tests. Compute the three-point and finite/cofinite algebras and factor locally constant maps through finite clopen partitions. [Textbook companion](../chapters/18-stone-representation.md) · [Pinned sources](../sources/SOURCES.md#chapter-18-stone-representation-sources)
+
 **Chapter 13, §13.4.35.** Recover the polynomial factorization over a UFD from the original content and primitive part. The constant exponents are coefficientwise minima, and the other exponents are the fraction-field multiplicities of the same primitive classes. The worked cases use integer coefficients and two independent coefficient variables. [Textbook section](../chapters/13-coefficient-primes-and-primitive-factors.md#ch13-coefficient-primes)
 
 
