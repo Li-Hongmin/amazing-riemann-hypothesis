@@ -3146,6 +3146,8 @@ A holomorphic function with zero derivative is constant here: restrict it to the
 
 4. *The two archive uses.* At `NormOneSubConjMul.lean:54–56` the quotient is made differentiable on the disk and `isExactOn_ball.with_val_at 0 0` gives the primitive. Lines 59–82 obtain the exponential identity and the real-part bound for `norm_logDeriv_le`, which the finite zero formula calls at line 233. In `LogDerivBound.lean:12–40`, `zflb_exists_log` applies the same exactness theorem and subtracts the primitive's value at the arbitrary center. The exponential identity is proved there before bounding the derivative in TailBox. [Chapter 17, §17.4.12](17-behrends-sphere-lemma-and-host-geometry.md#17412-producing-the-finite-local-zero-formula) · [Chapter 4, §4.8.8](04-auxiliary-prime-pairs-and-host-fields.md#488-local-zeros-and-the-logarithmic-derivative-in-tailbox)
 
+The [disk Jensen companion](DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md) uses the normalized logarithm above to compute the boundary log mean after finite zero extraction. It separates the order at the center and gives the closed inner-disk count behind the reflected-factor comparison.
+
 ### 3.4.2 From pointwise power windows to logarithmic integral windows
 
 Before proving `landau_window`, we record the elementary translation from pointwise bounds
