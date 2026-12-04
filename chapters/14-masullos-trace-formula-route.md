@@ -1858,6 +1858,8 @@ and its compact neighborhood control the missing mass and the closed support.
 
 The [Riesz–Thorin interpolation companion](14-lp-interpolation.md) uses this density theorem to pass two compatible endpoint bounds to an intermediate class on σ-finite measure spaces. [Expository]
 
+The [Marcinkiewicz weak-type interpolation companion](14-marcinkiewicz-interpolation.md) uses distribution functions and complementary amplitude cuts to obtain a strong intermediate bound for sublinear operators. It uses simple-class density to identify the norm extension for nonnegative outputs, including the real-line maximal average. [Expository]
+
 At $p=1$, this density theorem supplies the dense inclusion used to [extend the simple integral](./02-functional-equations-and-primitive-characters.md#banach-dense-extension).
 
 **Motivation.** Lemma E starts with an approximation procedure for indicators

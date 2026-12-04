@@ -269,6 +269,7 @@
   - [The Fredholm alternative for compact operators on Banach spaces](chapters/COMPACT_BANACH_FREDHOLM_ALTERNATIVE_TEXTBOOK_EN.md)
   - [Young's convolution inequality on the real line](chapters/14-young-convolution.md)
   - [Riesz–Thorin interpolation on measure spaces](chapters/14-lp-interpolation.md)
+  - [Marcinkiewicz weak-type interpolation](chapters/14-marcinkiewicz-interpolation.md)
   - [Weighted Schur test for integral kernels](chapters/WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md)
   - [Dini's theorem and uniform convergence of monotone limits](chapters/14-dini-monotone-limits.md)
   - [Norm-preserving Tietze extension and spectral restriction](chapters/14-norm-preserving-tietze-extension.md)

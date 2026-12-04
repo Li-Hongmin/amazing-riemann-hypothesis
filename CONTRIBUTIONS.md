@@ -4362,3 +4362,10 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 
 - **Classical literature and Mathlib community.** Gronwall supplies the exterior area theorem, and the classical coefficient and covering proofs are documented in the cited Ahlfors and Beliaev editions. Mathlib contributors supply the pinned zero-factorization, branch, circle, Cauchy, divergence and Jacobian interfaces. [Classical and community sources](sources/SOURCES.md#ch04-koebe-quarter-sources)
 - **Hongmin Li with OpenAI Codex.** Wrote the English chapter with the two exact image calculations, the exterior orientation and area argument, the second-coefficient and sharp covering proofs, and the source map connecting the local tools to the two original Abel sums. [Textbook](chapters/AREA_THEOREM_AND_KOEBE_QUARTER_TEXTBOOK_EN.md)
+
+
+### Chapter 14 Marcinkiewicz weak-type interpolation
+
+- **Classical sources.** Józef Marcinkiewicz announced the interpolation theorem. Antoni Zygmund published its proof, and Alberto P. Calderón and Zygmund treated interpolation of sublinear operations. G. H. Hardy and J. E. Littlewood supplied the original maximal theorem. Loukas Grafakos gives the modern diagonal and noncentered formulations used for comparison. [Literature and page references](sources/SOURCES.md#ch14-marcinkiewicz-sources)
+- **Archive and Mathlib.** Levent Alpöge with Claude supplied the A2 translation, convolution, cutoff and kernel-vector declarations. The pinned Mathlib files credit Rémy Degenne and Sébastien Gouëzel for the $L^p$ norm and indicator interfaces, Zhouhang Zhou, Yury Kudryashov and Heather Macbeth for simple-class density, Kudryashov for continuous measure-preserving composition, Kexing Ying for Chebyshev–Markov, Kalle Kytölä for layer cake, and Floris van Doorn for product integration. [Declaration map](sources/SOURCES.md#ch14-marcinkiewicz-sources)
+- **This book.** Hongmin Li with OpenAI Codex prepared the English exposition, the unequal-mass atomic calculation, the exact interval-indicator distribution, and the comparison with the existing source chain. [Textbook companion](chapters/14-marcinkiewicz-interpolation.md)
