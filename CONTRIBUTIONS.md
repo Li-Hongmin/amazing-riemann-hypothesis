@@ -140,6 +140,14 @@
 
 **This book.** Hongmin Li with OpenAI Codex developed the English companion, including the finite Hall induction, residual decomposition, signed exchange calculation, and exact matrix examples. The perturbation theorem is a classical proof in the companion. [Chapter](chapters/07-hoffman-wielandt.md)
 
+## Chapter 7 separated Gershgorin disk counts (2026-12-05)
+
+**Classical sources.** S. Geršgorin supplies the disk theorem. David Bindel presents the diagonal homotopy for counting by components. Bernard W. Levinger and Richard S. Varga give the related count for a matrix family. [Literature and page locators](sources/SOURCES.md#ch07-gershgorin-sources)
+
+**Formal sources [Lean, read].** Xavier Roblot supplies the pinned disk and dominance proofs. Kim Morrison, Aaron Anderson, Jalex Stark, Slava Naprienko, Mohanad Ahmed and Johan Commelin supply the cited characteristic-polynomial infrastructure. The Mathlib community supplies the spectral continuity interface. Levent Alpöge with Claude supplies the archive's characteristic coefficient continuity, separable local root branches and signed Gram determinant chain. [Declarations and consumers](sources/SOURCES.md#ch07-gershgorin-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof with a fixed grid contour, including the treatment of roots on internal grid lines, repeated roots and tangency. The companion gives the hand calculations and traces the original Gram minor estimates. [Companion](chapters/07-gershgorin-disk-count.md)
+
 ## Chapter 7 Perron–Frobenius and Collatz–Wielandt (2026-12-04)
 
 **Classical sources.** Oskar Perron supplies the positive matrix theorem, Georg Frobenius the irreducible extension and spectral-circle theory, and Lothar Collatz and Helmut Wielandt the variational precedents. Carl D. Meyer gives the modern matrix-analysis treatment. David A. Levin and Yuval Peres, with contributions by Elizabeth L. Wilmer, supply the finite-chain period and convergence references used through the existing Markov companion. [Sources](sources/SOURCES.md#ch07-perron-sources)

@@ -3504,6 +3504,8 @@ The classical [pointwise ergodic companion](07-birkhoff-pointwise-ergodic.md) fo
 
 The [finite Markov chain companion](07-finite-markov-chains.md) uses a finite transition graph to compute another algebraic fixed-space projection. It obtains the weights from entrance probabilities into closed classes and their stationary laws.
 
+The [Gershgorin companion](07-gershgorin-disk-count.md) proves the algebraic root count for separated row disks of a finite complex matrix. Its determinant notes follow the original row inclusion through the near-identity signed Gram minor estimate.
+
 The [Perron–Frobenius companion](07-perron-frobenius.md) constructs the positive eigenvectors of an irreducible nonnegative matrix, derives the Collatz–Wielandt bounds, and uses diagonal similarity to apply the finite Markov power theorem.
 
 The [Hermitian matrix companion](07-hermitian-minmax.md) uses orthogonal projection in finite dimensions to prove how compressions and perturbations change ordered eigenvalues.

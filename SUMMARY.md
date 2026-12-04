@@ -152,6 +152,7 @@
   - [Cesàro averages of a unitary operator and projection onto fixed vectors](chapters/UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md)
   - [Birkhoff’s pointwise ergodic theorem in L¹](chapters/07-birkhoff-pointwise-ergodic.md)
   - [Finite Markov chains: stationary laws, Cesàro projection, and periodicity](chapters/07-finite-markov-chains.md)
+  - [Counting eigenvalues in separated Gershgorin disks](chapters/07-gershgorin-disk-count.md)
   - [Perron–Frobenius and Collatz–Wielandt for nonnegative matrices](chapters/07-perron-frobenius.md)
   - [Hermitian matrices: Courant–Fischer and interlacing](chapters/07-hermitian-minmax.md)
   - [The numerical range and the Toeplitz–Hausdorff theorem](chapters/07-numerical-range.md)
