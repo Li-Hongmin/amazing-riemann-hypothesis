@@ -3504,6 +3504,8 @@ The classical [pointwise ergodic companion](07-birkhoff-pointwise-ergodic.md) fo
 
 The [finite Markov chain companion](07-finite-markov-chains.md) uses a finite transition graph to compute another algebraic fixed-space projection. It obtains the weights from entrance probabilities into closed classes and their stationary laws.
 
+The [electrical network companion](07-electrical-networks.md) solves the finite Poisson boundary problem for a hitting time and derives the commute-time identity from the voltage of a unit current.
+
 The [reversible-chain companion](07-reversible-markov-gap.md) develops the Poincaré constant, Cheeger bounds, and rates for ordinary powers as classical background to the chapter’s discussion of why averaging works.
 
 For a Hilbert-space comparison, the [cyclic Cesàro averages](UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md#reading-the-representation-and-averaging-in-chapter-7) give the invariant projection of a single unitary. The original coefficient projection below comes from finite quotients.

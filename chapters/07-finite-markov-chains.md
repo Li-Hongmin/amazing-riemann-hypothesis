@@ -2,6 +2,8 @@
 
 **[Expository]**
 
+For the time to hit a target and return on a weighted network, see [electrical networks, hitting times, and commute times](07-electrical-networks.md).
+
 For quantitative bounds in the irreducible reversible case, see [spectral gaps, Poincaré, and Cheeger bounds](07-reversible-markov-gap.md).
 
 ## Motivation

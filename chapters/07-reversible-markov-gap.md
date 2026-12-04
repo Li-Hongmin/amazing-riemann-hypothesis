@@ -2,6 +2,8 @@
 
 **Status [Expository].** This Chapter 7 companion develops the classical quantitative theory of finite reversible chains. The stationary law, periodic classes, and Cesàro projection come from the [finite Markov chain companion](07-finite-markov-chains.md). The [unitary mean ergodic companion](UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md) and the [pointwise Birkhoff companion](07-birkhoff-pointwise-ergodic.md) give the Hilbert-space and trajectory background.
 
+The [electrical network companion](07-electrical-networks.md) uses the same reversible energy, scaled by total conductance, to study hitting and commute times.
+
 ## Motivation
 
 A transition operator averages a function over possible next states. Reversibility gives these averages a symmetry. In stationarity the flow on a directed edge equals the flow on its reverse. The resulting weighted inner product lets us resolve the averaging operator into orthogonal modes. The Poincaré constant measures the least energy needed for a given variance. Conductance estimates that energy by asking how much stationary flow leaves a set of mass at most one half. A second spectral scale enters when we iterate the operator, because a mode near eigenvalue $-1$ decays slowly while changing sign.

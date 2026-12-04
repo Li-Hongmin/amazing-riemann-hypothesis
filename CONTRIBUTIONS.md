@@ -31,6 +31,16 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English companion, including the unramified-layer reduction, positive quotient calculation, finite double count and worked examples. Mapped the original A2 producers and the actual Artin character and fixed-field consumers. [Textbook](chapters/11-lower-ramification-groups-and-the-different.md)
 
+## Chapter 7 electrical networks and commute times (2026-12-04)
+
+**Classical sources.** Peter G. Doyle and J. Laurie Snell develop the voltage analogy and state both energy principles. Chandra, Raghavan, Ruzzo, Smolensky, and Tiwari prove the commute formula by superposition, with a weighted extension. Levin and Peres, with contributions by Wilmer, supply the occupation-measure proof and finite-chain conventions. [Original texts and editions](sources/SOURCES.md#ch07-electrical-sources)
+
+**Mathlib community [Lean, read].** Adrian Wüthrich supplies the simple-graph Laplacian. Alexander Bentkamp, Mohanad Ahmed, and Monica Omar supply Hermitian and PSD results used in the comparison. Steven Herbert supplies stochastic matrices. Kexing Ying and Rémy Degenne supply the process-level hitting times. The source ledger gives the matrix, summation, and kernel composition interfaces. [Pinned source record](sources/SOURCES.md#ch07-electrical-sources)
+
+**Levent Alpöge with Claude [Lean, read].** The A2 archive supplies the original finite-quotient averages, smooth coefficient projection, and graded Jacquet consumer. [Archive record](sources/SOURCES.md#ch07-electrical-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proofs and hand calculations, with particular attention to the boundary source, the factor from ordered edges, the two representations of holding, and the failure of commute-time monotonicity. [Textbook](chapters/07-electrical-networks.md)
+
 ## Chapter 7 reversible chains and conductance (2026-12-04)
 
 **Classical and community sources.** Sinclair and Jerrum and Lawler and Sokal give the original conductance estimates. Levin and Peres, with contributions by Wilmer, give the finite-chain normalization and spectral-to-mixing estimate. Heather Macbeth and the Mathlib contributors supply the pinned spectral theorem, finite inner products and matrix infrastructure. Levent Alpöge with Claude supply the original A2 finite averages and algebraic fixed projection consumed by the cell kernel. [Sources and declarations](sources/SOURCES.md#ch07-reversible-gap-sources)
