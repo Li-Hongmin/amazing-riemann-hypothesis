@@ -74,6 +74,7 @@
 <!-- Chapter 4 also includes §4.10.34 (#p13-analytic-identity) on analytic uniqueness and its two continuation calls. -->
 - [5. The square-root barrier as bookkeeping: `core_gm`](chapters/05-the-square-root-barrier-core-gm.md)
   - [Finite-field normal bases and their trace duals](chapters/05-finite-field-normal-bases.md)
+  - [Chevalley–Warning and nonzero common zeros](chapters/05-chevalley-warning.md)
   - [Finite abelian Fourier support and all equality cases](chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md)
   - [Finite abelian Hausdorff–Young inequality](chapters/FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md)
   - [Finite Bochner representation and the circulant Gram spectrum](chapters/FINITE_ABELIAN_BOCHNER_AND_GRAM_SPECTRUM_TEXTBOOK_EN.md)
