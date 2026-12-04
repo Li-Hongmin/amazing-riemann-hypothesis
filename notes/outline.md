@@ -1310,6 +1310,8 @@ After optional sampling, the [maximal and closed martingale companion](../chapte
 
 **Chapter 3, disk Jensen.** The normalized logarithm gives the zero-free mean. Removing the center power and then the finitely many other zero factors gives the circle-mean identity and a closed inner-disk count by multiplicity. [Companion](../chapters/DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md)
 
+**Chapter 3, §3.4.1 companion.** [Abel–Plana summation from residues](../chapters/03-abel-plana-summation.md) uses the published rectangle and local residue discussion. Oppositely oriented real paths and paired boundary arcs give the endpoint half weight. The proof bounds all contour limits under a half-plane exponential estimate and tests the critical vertical rate. [Source ledger](../sources/SOURCES.md#chapter-3-abelplana-summation)
+
 **Chapter 3, exponential-type Hadamard factorization.** [Hadamard factorization for entire functions of exponential type](../chapters/ENTIRE_EXPONENTIAL_TYPE_HADAMARD_FACTORIZATION_TEXTBOOK_EN.md) uses the disk Jensen count and the canonical-product companion. A lower bound on arbitrarily large circles and a Cauchy estimate for the entire logarithm give an affine exponent [Expository]. The named local pole and finite-disk declarations have author-level reading records. P5 uses its original Laplace and window hypotheses. [Source record](../sources/SOURCES.md#ch03-hadamard-exponential-type-sources)
 
 **Chapter 10, P11.** The [Krasner companion](../chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md) supplies the strict conjugate-distance bound and the cofinality of the selected completions used in §10.4.14.

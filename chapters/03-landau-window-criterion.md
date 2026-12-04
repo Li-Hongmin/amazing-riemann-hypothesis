@@ -728,6 +728,8 @@ The archive is A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc433
 
 #### Weighted circle integrals and the rectangle theorem
 
+The companion [Abel–Plana summation from residues](03-abel-plana-summation.md) uses indented rectangles to derive a half-weighted sum over the nonnegative integers, with explicit estimates at the origin and infinity. [Expository]
+
 The preceding value formula uses the freedom to move a positively oriented circle inward while keeping the kernel pole at its center. The region swept out by this motion is an annulus. Its two boundary circles carry opposite boundary orientations even though the two circle integrals in the invariance statement both run counterclockwise. A logarithmic rectangle computes their difference by a single application of Cauchy–Goursat.
 
 **Examples.** Write $C(c,t)$ for the counterclockwise circle $z=c+te^{i\theta}$, with $0\le\theta\le 2\pi$ and $t>0$. Then $dz/(z-c)=i\,d\theta$. For a constant $G(z)=A$, the weighted integral is $2\pi i A$. For $G(z)=(z-c)^m$ with integer $m\ge1$, the same integral is

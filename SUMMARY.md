@@ -29,6 +29,7 @@
 <!-- Chapter 2 includes §2.5.2.9 (#adelic-poisson) on the scaled adelic lattice sum and its trace dual. -->
 <!-- Chapter 2 includes §2.5.2.11 (#norm-one-idele-class-compactness) on compactness of the norm-one idele class group. -->
 - [3. Prime sums with a sign: the Landau-window criterion](chapters/03-landau-window-criterion.md)
+  - [Abel–Plana summation from residues](chapters/03-abel-plana-summation.md)
   - [Jensen’s formula on a disk and counting zeros with multiplicity](chapters/DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md)
   - [Poisson boundary values and Harnack’s inequality on a disk](chapters/DISK_POISSON_BOUNDARY_VALUES_AND_HARNACK_TEXTBOOK_EN.md)
   - [Blaschke products and zero sets of bounded holomorphic functions](chapters/DISK_BLASCHKE_ZERO_SETS_TEXTBOOK_EN.md)

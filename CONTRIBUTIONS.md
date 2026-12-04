@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 3 Abel–Plana summation (2026-12-04)
+
+**Classical attribution.** The summation formula bears the names of Niels Henrik Abel and Giovanni Plana. A. A. Saharian records the half-line identity and its boundary arcs. [Saharian, §2, (2.16)](https://arxiv.org/abs/0708.1187)
+
+**Community and archive contributions.** Mathlib supplies the circle, Cauchy, derivative and dominated-convergence infrastructure. Levent Alpöge with Claude supply the pinned interior-pole rectangle application and the P5 pole-data construction. [Declaration and authorship ledger](sources/SOURCES.md#chapter-3-abelplana-summation)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof under the stated exponential bound, with signed arc limits, explicit tail bounds, two exact evaluations and the critical growth counterexample. [Textbook](chapters/03-abel-plana-summation.md)
+
 ## Chapter 10 Smith normal form over a PID (2026-12-04)
 
 **Classical and community work.** H. J. S. Smith supplies the integer determinantal-divisor precedent. Jean-Pierre Serre supplies the ideal-valued determinant formula. The Mathlib contributors led by Anne Baanen on the PID bases and Andrew Yang on finite presentation and length supply the pinned library proofs. Levent Alpöge with Claude supply the archived determinant–length and row-generator applications. [Source ledger](sources/SOURCES.md#chapter-10-smith-normal-form-sources)
