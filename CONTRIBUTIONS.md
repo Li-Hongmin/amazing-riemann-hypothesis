@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 17 Delsarte’s binary Hamming bound (2026-12-05)
+
+**Classical work.** Philippe Delsarte supplies the association-scheme inequalities, the Hamming weight-class character sum and the LP bound. Robert J. McEliece, Eugene R. Rodemich, Howard Rumsey Jr. and Lloyd R. Welch state the binary polynomial certificate explicitly. [Published editions and pages](sources/SOURCES.md#ch17-delsarte-hamming-sources)
+
+**Community and archive contributions.** The fixed Mathlib files credit Wrenna Robson for Hamming distance, Eric Rodriguez for the modular type, Mario Carneiro for finite product and subset counts, Michael Stoll for additive characters, Yaël Dillies and Bhavik Mehta for orthogonality and duality, and Chris Hughes and Patrick Stevens for the binomial sums. Levent Alpöge with Claude supply the A2 ray-class and host calls. [Pinned declarations](sources/SOURCES.md#ch17-delsarte-hamming-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the normalized ordered-pair proof, expanded both equality conditions, computed the two code tables and traced the mother chapter’s uses of the pinned inputs. [English companion](chapters/17-delsarte-hamming-bound.md)
+
 ## Chapter 9 symmetric John ellipsoids (2026-12-05)
 
 **Classical work.** Fritz John supplies the extremal ellipsoid and contact characterization. Keith Ball develops the converse and gives the symmetric proof in his convex geometry lectures. Martin Henk records the support count and the inscribed and enclosing formulations. [References](sources/SOURCES.md#ch09-symmetric-john-sources)

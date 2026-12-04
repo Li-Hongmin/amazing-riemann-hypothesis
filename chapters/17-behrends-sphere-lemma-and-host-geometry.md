@@ -155,6 +155,10 @@ In the Boolean lattice, an antichain spends a single weight budget across all su
 
 The Erdős–Ko–Rado companion fixes one Boolean-lattice layer and asks how many of its members can meet pairwise. It uses labelled circular orders and the uniform incidence count to prove a sharp bound. The sphere construction below supplies the host’s integer relation exclusion. [Erdős–Ko–Rado companion](17-erdos-ko-rado.md) · [Declaration map](../sources/SOURCES.md#ch17-ekr-sources)
 
+<a id="p13-hamming-lp-companion"></a>
+
+A code in the binary cube excludes specified distances between pairs. Delsarte’s bound groups the finite Fourier constraints by character weight and tests the resulting distance distribution with a polynomial. The sphere witness below handles bounded integer relations among triples in the host, and §17.4.9 uses a full character sum for the principal ray class. [Delsarte companion](17-delsarte-hamming-bound.md) · [Declaration map](../sources/SOURCES.md#ch17-delsarte-hamming-sources)
+
 <a id="p13-finite-dependence-companion"></a>
 
 The finite Lovász local lemma gives probabilistic existence when bad events are rare and independent of the sigma algebra of their nonneighbors. Its two-coloring application illustrates how finite lists of forbidden configurations can be avoided. The host uses a sphere layer and a carry-free integer encoding to obtain a quantitative size bound and the bounded-ratio exclusion used in its orbit estimate. [Finite Lovász local lemma](17-lovasz-local-lemma.md) · [Source map](../sources/SOURCES.md#ch17-local-lemma-sources)
