@@ -187,6 +187,7 @@
 <!-- Chapter 10 includes the tame inertia witness in §10.4.7.3.1 (#104731-choosing-a-tame-inertia-witness-for-the-auxiliary-prime-construction). -->
   - [A Herglotz bound for lower semicontinuous lattice samples](chapters/09-herglotz-lattice-samples.md)
 - [10. From congruence modules to Tate–Shafarevich groups](chapters/10-congruence-modules-to-sha.md)
+  - [Local matrix algebra innerness and determinant invariance](chapters/10-local-matrix-algebra-innerness.md)
   - [Smith normal form over a PID](chapters/10-smith-normal-form.md)
   - [Fitting decomposition and Krull–Schmidt for finite-length modules](chapters/10-finite-length-decomposition.md)
   - [Finite Artin coefficient division in Step (§10.4.9.1)](chapters/ARTIN_COEFFICIENT_DIVISION_TEXTBOOK_EN.md)

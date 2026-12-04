@@ -4727,6 +4727,8 @@ Archive pin for this subsection (A2, joined SHA-256)
 
 ### 10.4.10 From an adjugate entry to a Frobenius witness
 
+The [local matrix algebra supplement](10-local-matrix-algebra-innerness.md) proves the innerness and determinant invariance used in the trace comparison below, including the unit cancellation in the annihilator quotient.
+
 #### Motivation
 
 In the branch of `Step` that needs an arithmetic witness, the finite local specialization has an element $\lambda t^{2B+1}\ne0$, with $\lambda=\ell^\nu$ in the coefficient ring and $B=(e+1)w$. Here $B$ is the exponent called $b$ in the expression $\lambda t^{2b+1}$, and Lean's argument named `b` is a matrix index. The goal is to choose an auxiliary prime whose Frobenius detects an original Selmer cocycle against a dual Selmer cocycle. There are three steps. Finite duality supplies a comparison of matrix kernels. Galois cohomology turns that comparison into a global dual class and a nonzero evaluation on a subgroup. Chebotarev realizes a conjugacy class in a finite quotient at a prime. The output is the nonzero scalar consumed by the determinant argument.
@@ -4826,6 +4828,7 @@ The read claims are conditional on the suppliers listed below. Neukirch, Schmidt
 - Triviality after killing the twist on the subgroup. `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TwistedRepresentationKillsSmallSubgroup.lean:10–27,29–43,45–79`.
 - Tame and conjugate-dual comparison and cyclotomic annihilation. `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/TwoMulCocycleValuesZeroOnSmallSubgroup.lean:16–47,49–122`.
 - Polarization and trace identity. `src/Development/AutomorphicArithmetic/CyclotomicBounds/ClassNumberBounds/CyclotomicTotient/PolarTraceMulVecMulVecEq.lean:8–26,28–89`.
+- The local matrix algebra producers and their determinant call. [Local matrix algebra supplement](10-local-matrix-algebra-innerness.md#the-local-matrix-algebra-theorem-lean-read).
 - Trace argument modulo the annihilator of the outer product. `src/Development/AutomorphicArithmetic/CyclotomicBounds/ClassNumberBounds/CyclotomicTotient/TwistTrace.lean:6–76,78–111`.
 - Common zero subgroup and invariance of nonvanishing. `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsOpenNormalSubgroupTwoCocycles.lean:16–48,50–66,68–91`.
 - Independent character values and transport from a Chebotarev prolongation. `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsAuxiliaryPrimesPrescribedFrobenius.lean:173–191,195–235`.
@@ -4850,7 +4853,6 @@ The read claims are conditional on the suppliers listed below. Neukirch, Schmidt
 - Residual scalar test on a finite local algebra with an ℓ-power twist. `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/FirstHalfLocalCohomologyVanishingOfLocalDualityT.lean:156`.
 - Full span of the twisted matrices. `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SpanTopOfResidue.lean:70`.
 - Cyclotomic image at the prescribed order. `src/Development/AutomorphicArithmetic/CyclotomicBounds/CyclotomicOrders/ExistsCycZPowNeOne.lean:21`.
-- Determinant invariance under a matrix algebra endomorphism over a local ring. `src/Development/AutomorphicArithmetic/CyclotomicBounds/ClassNumberBounds/CyclotomicTotient/SkolemNoether.lean:126`.
 - Degree-one Chebotarev input `Cheb`. `src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/GaloisSideTwistedSelmerAuxiliaryPrimes.lean:11–13`.
 - Closed `cheb_holds` supplier traced in §10.4.7. `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ChebotarevDegreeOne.lean:66–67`.
 - Downstream global reciprocity for the new inertia rows. `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ReciprocityRelaxedSelmerDualSelmerNewPlace.lean:190`.

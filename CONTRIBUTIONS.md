@@ -2621,6 +2621,10 @@ editorial corrections. The rational checks cover the worked examples and finite 
 
 ### Chapter 10 — Subsections in the November settlement
 
+- **Levent Alpöge with Claude** supplied the local-ring matrix-unit construction and its determinant and trace consumer in A2. **Mathlib contributors** supplied the cited local-ring and determinant lemmas. [Fixed declarations](sources/SOURCES.md#chapter-10-local-matrix-algebra-innerness)
+- **Aapo Lipponen and contributors [Community]** mapped the auxiliary-twist route, including the positive-order Step. [Pinned Frontier K, §§1.3–1.5](https://github.com/aapolipponen/rh-lean-check-lumi/blob/905943b8950179296a1ab29db5ebf03495e709f1/docs/reports/frontier-k-twist-and-frame.md)
+- **Hongmin Li with AI assistance** wrote the supplement's proof exposition, the worked calculation modulo nine and the substitution through the original annihilator quotient. [Chapter 10 supplement](chapters/10-local-matrix-algebra-innerness.md)
+
 - **Formal proof.** A2 and M0 supply the proof bodies at the linked section’s stated reading level.
 - **Classical sources.** Bloch–Kato, the local duality and cohomology references at the fixed coefficient rings, and the cited congruence sources.
 - **This book.** Hongmin Li with AI assistance contributed the exposition of the specialization, determinant, lattice lift, signed reciprocity, fixed local conditions, descent and Selmer length comparisons.
