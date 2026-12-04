@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 6 curve covers and Riemann–Hurwitz (2026-12-05)
+
+**Classical work.** The formula bears the names of Bernhard Riemann and Adolf Hurwitz. Constantin Teleman's lectures supply a modern account of the cell count, Whitehead's triangulation theorem supplies the boundary input, and Jean-Pierre Serre and classical Hodge theory supply the genus comparison over the complex numbers. The Stacks Project supplies the algebraic different reference. [Classical sources](sources/SOURCES.md#ch06-riemann-hurwitz-sources)
+
+**Community and archive contributions.** Andrew Yang, Thomas Browning and Nicolò Cavalleri are credited in the pinned Mathlib files for the function-field, ramification index, differential and different infrastructure. Levent Alpöge with Claude supply the A2 curve-chart, normalization, finite étale trace and chart compatibility proofs. ATLAS contributors independently formalized the analytic local power form, finiteness of ramification, weighted fibre degree and its degree-one application. [Declaration and consumer map](sources/SOURCES.md#ch06-riemann-hurwitz-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the local-power and weighted-fibre proofs, the relative triangulation and cell count, the characteristic-zero comparison, the hand computations and the link from local degrees to the four slopes in Chapter 12. [English companion](chapters/06-riemann-hurwitz.md)
+
 ## Chapter 12 Cramér–Wold and the multivariate iid CLT (2026-12-05)
 
 **Classical work.** Harald Cramér and Herman Wold supply the projection theorem. Christian Döbler records the multivariate Gaussian smoothing formula and the classical compactness route for comparison. [Literature](sources/SOURCES.md#ch12-cramer-wold-sources)

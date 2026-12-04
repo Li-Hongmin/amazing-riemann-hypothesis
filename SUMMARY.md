@@ -97,6 +97,7 @@
   - [Rational function fields and Lüroth’s theorem](chapters/06-rational-function-fields-and-luroth.md)
   - [Tsen’s theorem for the rational function field](chapters/06-tsen-rational-function-field.md)
   - [The Mason–Stothers polynomial abc theorem](chapters/06-mason-stothers.md)
+  - [Curve covers and the Riemann–Hurwitz formula](chapters/06-riemann-hurwitz.md)
 
 <!-- Chapter 6 includes §6.4.15.1 (#complex-polynomial-roots), linked from the host-embedding subsection. -->
 
