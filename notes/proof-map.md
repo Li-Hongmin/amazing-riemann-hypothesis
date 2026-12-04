@@ -105,6 +105,8 @@ that `core_gm` takes as hypotheses and that are *proved* elsewhere in the archiv
 
 **P16 modular comparison (§13.4.52).** The [companion](../chapters/13-p-group-algebra-in-characteristic-p.md) proves the augmentation-ideal bound and simple left module classification in characteristic $p$. The pin supplies the center, group-algebra lift, geometric inverse, and radical definitions and lemmas. A2 uses the separate orbit-span proof on the characteristic-$p$ detector branch and the complex Maschke and Schur supplies on the P16 branch. [Source map](../sources/SOURCES.md#ch13-p-group-algebra-sources)
 
+**P16 finite-group background (§13.4.53).** The [companion](../chapters/13-transfer-normal-p-complement.md) builds the transfer from one left transversal, evaluates it along coset orbits, and proves Burnside’s normal $p$-complement theorem under $P\subseteq Z(N_G(P))$, with fusion controlled by Sylow conjugacy inside a centralizer. The pin supplies `transfer`, `transfer_eq_pow`, `transferSylow`, the fusion lemma `Sylow.conj_eq_normalizer_conj_of_mem`, `IsPGroup.powEquiv'` and `ker_transferSylow_isComplement'`, all read. A2 consumes `transfer` and `transfer_eq_pow` in the $\mathrm{SL}_2(\mathbb Z/p^a)$ central-extension lemma feeding the coprime-level class-invariant descent; it does not call the complement theorem. [Source map](../sources/SOURCES.md#ch13-transfer-sources)
+
 **P16 and choice of coordinates.** The map in §13.4.9 takes (I1) through
 `exists_cusp_of_regular`, then compares the root sums on every invariant
 restriction in the common finite layer. The recursive transport is an

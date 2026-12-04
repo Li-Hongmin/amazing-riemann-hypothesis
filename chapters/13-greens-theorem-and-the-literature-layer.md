@@ -91,6 +91,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.52 The group algebra of a finite $p$-group in characteristic $p$](13-p-group-algebra-in-characteristic-p.md) [Expository] uses a central subgroup of order $p$ to bound the nilpotence of the augmentation ideal, classify the simple modules, and exhibit a nonsplit extension for $D_8$.
 
+[§13.4.53 The transfer homomorphism and Burnside’s normal $p$-complement theorem](13-transfer-normal-p-complement.md) defines the transfer from one left transversal, proves its independence and multiplicativity, evaluates it along the coset orbits of an element, and uses Sylow conjugacy inside a centralizer to control fusion when a Sylow subgroup is central in its normalizer; the kernel is the unique normal $p$-complement. The pinned Mathlib theorem and its suppliers are [Lean, read]; the archive consumes the transfer power formula, not the complement theorem.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
