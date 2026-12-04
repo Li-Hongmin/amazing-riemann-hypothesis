@@ -4514,3 +4514,10 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 **Classical sources and community.** E. B. Christoffel and H. A. Schwarz established the classical polygon mapping formulas. Driscoll and Trefethen and Beliaev provide the cited modern statements. The Mathlib contributors and A2 archive authors provide the fixed analytic declarations and their separate applications. [Source ledger](sources/SOURCES.md#ch04-convex-schwarz-christoffel-sources)
 
 **This book.** Hongmin Li with OpenAI Codex develops the corner proof with a verified logarithm branch, the reflected quotient with a separate infinity calculation, the convex converse and the side-length existence argument. The two worked examples compute the side lengths and check all corner orders in their local coordinates. [Textbook](chapters/CONVEX_POLYGON_SCHWARZ_CHRISTOFFEL_TEXTBOOK_EN.md)
+
+
+### Chapter 12 · Lévy’s conditional Borel–Cantelli counting law
+
+- **Classical literature.** Paul Lévy gives the finite and asymptotically equivalent count alternatives in 1936, §7. David Williams gives the modern martingale proof and the Kronecker interface in Chapter 12 of his 1991 textbook. [Lévy, printed p. 24](https://www.numdam.org/item/JMPA_1936_9_15__11_0.pdf#page=15) · [Sources](sources/SOURCES.md#ch12-conditional-bc-sources)
+- **Community formalization.** Kexing Ying and Mathlib contributors supply the pinned conditional limsup equivalence, convergence and the independent specialization. [Sources](sources/SOURCES.md#ch12-conditional-bc-sources)
+- **Our contribution.** The classical companion proves the relative count asymptotic via a predictable reciprocal weight and gives a finite-compensator stopping proof, two worked examples and a marginal-divergence counterexample. It records the actual spectral-measure calls at the existing A2 reading scope. [Expository] [Textbook section](chapters/12-levy-conditional-borel-cantelli.md)

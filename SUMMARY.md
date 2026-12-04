@@ -221,6 +221,7 @@
   - [Doob upcrossings and martingale convergence](chapters/12-doob-upcrossings-and-martingale-convergence.md)
   - [Optional sampling and exit times](chapters/12-optional-sampling-and-exit-times.md)
   - [Doob’s maximal inequality and closed martingales](chapters/12-doob-maximal-and-lp-convergence.md)
+  - [Lévy’s conditional Borel–Cantelli counting law](chapters/12-levy-conditional-borel-cantelli.md)
   - [Reverse martingales and Lévy’s downward theorem](chapters/12-reverse-martingales-and-levy-downward.md)
   - [The Portmanteau theorem on a compact metric space](chapters/12-compact-metric-portmanteau.md)
   - [Compact convex faces and extreme-point generation](chapters/12-compact-convex-faces-and-extreme-point-generation.md)
