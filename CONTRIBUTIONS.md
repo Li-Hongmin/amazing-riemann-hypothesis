@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 6 Mason–Stothers and polynomial Fermat (2026-12-05)
+
+**Classical work.** W. W. Stothers and R. C. Mason established the polynomial and function-field theorem. Noah Snyder supplies the short derivative proof. [Literature](sources/SOURCES.md#ch06-mason-stothers-sources)
+
+**Community and archive contributions.** Jineon Baek and Seewoo Lee formalized polynomial abc and the Fermat corollary in Lean 4 and contributed the Wronskian and radical arguments to Mathlib. The Alpöge–Claude archive supplies the function-field applications of polynomial separability and preservation of rational degree under scalar extension. [Declaration map](sources/SOURCES.md#ch06-mason-stothers-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the characteristic-zero textbook proof, the rational derivative kernel and irreducible-factor calculation, the hand checks and counterexamples, and the comparison with Stepanov’s order of vanishing. [English companion](chapters/06-mason-stothers.md)
+
 ## Chapter 10 finite-length decomposition (2026-12-05)
 
 **Classical work.** Hans Fitting supplies the endomorphism decomposition. The uniqueness theorem follows the classical Krull–Remak–Schmidt tradition. Michael Atiyah and Henning Krause supply the source comparisons for the chain, locality and exchange arguments. [Classical sources](sources/SOURCES.md#chapter-10-finite-length-decomposition-sources)

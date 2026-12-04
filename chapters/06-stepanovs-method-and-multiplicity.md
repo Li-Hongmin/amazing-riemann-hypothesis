@@ -323,6 +323,8 @@ The [rational function field companion](06-rational-function-fields-and-luroth.m
 
 The [Tsen companion](06-tsen-rational-function-field.md) proves that a form of degree $d>0$ in more than $d$ variables over $k(t)$ has a nonzero zero when $k$ is algebraically closed. Its search in bounded-degree polynomial coordinates leads to homogeneous coefficient equations, with a common zero supplied by Krull’s height theorem and the Nullstellensatz.
 
+The [Mason–Stothers companion](06-mason-stothers.md) uses the ordinary derivative in characteristic zero. The Wronskian of a given polynomial relation must absorb each repeated factor with its multiplicity lowered by one. Comparing its degree in three ways proves polynomial abc and the polynomial Fermat corollary.
+
 Why do we need Hasse–Schmidt derivations rather than repeated ordinary differentiation $(d/dx)^k$?
 Because over any field $K$ of prime characteristic $p > 0$, $(d/dx)^p(x^n) = n(n-1)\cdots(n-p+1)x^{n-p} = 0$
 for **every** $n \ge 0$, so $(d/dx)^p \equiv 0$ identically! Thus ordinary derivatives cannot detect

@@ -96,6 +96,7 @@
 - [6. Stepanov's method and multiplicity over the integers](chapters/06-stepanovs-method-and-multiplicity.md)
   - [Rational function fields and Lüroth’s theorem](chapters/06-rational-function-fields-and-luroth.md)
   - [Tsen’s theorem for the rational function field](chapters/06-tsen-rational-function-field.md)
+  - [The Mason–Stothers polynomial abc theorem](chapters/06-mason-stothers.md)
 
 <!-- Chapter 6 includes §6.4.15.1 (#complex-polynomial-roots), linked from the host-embedding subsection. -->
 
