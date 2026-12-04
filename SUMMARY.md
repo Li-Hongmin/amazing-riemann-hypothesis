@@ -134,6 +134,7 @@
   - [Cesàro averages of a unitary operator and projection onto fixed vectors](chapters/UNITARY_CESARO_AVERAGES_AND_FIXED_VECTOR_PROJECTION_TEXTBOOK_EN.md)
   - [Birkhoff’s pointwise ergodic theorem in L¹](chapters/07-birkhoff-pointwise-ergodic.md)
   - [Finite Markov chains: stationary laws, Cesàro projection, and periodicity](chapters/07-finite-markov-chains.md)
+  - [Reversible Markov chains: spectral gaps, Poincaré, and Cheeger bounds](chapters/07-reversible-markov-gap.md)
   - [Countable compact exhaustions for local groups](chapters/07-countable-compact-exhaustions.md)
   - [Local compactness and the Baire property of the double coset](chapters/07-local-compactness-baire.md)
   - [Open orbit maps for sigma-compact groups](chapters/07-sigma-compact-orbit-open-mapping.md)

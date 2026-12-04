@@ -2,6 +2,8 @@
 
 **[Expository]**
 
+For quantitative bounds in the irreducible reversible case, see [spectral gaps, Poincaré, and Cheeger bounds](07-reversible-markov-gap.md).
+
 ## Motivation
 
 A walker alternates between two states. Starting at one state tells us its location at every time, and the law at time $n$ keeps changing with the parity of $n$. Yet the average of its first $N$ laws converges to the uniform law. In a larger chain, the starting point can also determine which closed part of the graph the walker eventually enters. The average then has to remember the probabilities of these different destinations.

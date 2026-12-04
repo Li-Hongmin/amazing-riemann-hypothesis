@@ -13,6 +13,12 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English companion, including the unramified-layer reduction, positive quotient calculation, finite double count and worked examples. Mapped the original A2 producers and the actual Artin character and fixed-field consumers. [Textbook](chapters/11-lower-ramification-groups-and-the-different.md)
 
+## Chapter 7 reversible chains and conductance (2026-12-04)
+
+**Classical and community sources.** Sinclair and Jerrum and Lawler and Sokal give the original conductance estimates. Levin and Peres, with contributions by Wilmer, give the finite-chain normalization and spectral-to-mixing estimate. Heather Macbeth and the Mathlib contributors supply the pinned spectral theorem, finite inner products and matrix infrastructure. Levent Alpöge with Claude supply the original A2 finite averages and algebraic fixed projection consumed by the cell kernel. [Sources and declarations](sources/SOURCES.md#ch07-reversible-gap-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the finite weighted Rayleigh and optimal Poincaré proof, the two-truncation coarea argument with explicit constants, and the point-start total-variation bound. Worked out the lazy cycle and nonuniform example and the negative-spectrum and reducibility boundaries. Traced the A2 producers to their graded Jacquet consumer. [Textbook](chapters/07-reversible-markov-gap.md)
+
 ## Chapter 7 finite Markov chains (2026-12-04)
 
 **Classical and community sources.** Grinstead and Snell give the absorbing-chain fundamental matrix. Levin and Peres, with contributions by Wilmer, give the finite irreducible theory, period analysis and ordinary convergence. The pinned source credits Steven Herbert for stochastic matrices, Matteo Cipollina and Bryan Wang for matrix and kernel irreducibility, Johannes Hölzl and Devon Tuma for finite probability mass functions, Rémy Degenne, Étienne Marion and Lorenzo Luccioli for kernel and measure composition, and Yury Kudryashov for the Hilbert mean theorem. Levent Alpöge with Claude supply the original A2 cell and fixed-projection calculation. [Source and declaration record](sources/SOURCES.md#ch07-finite-markov-sources)
