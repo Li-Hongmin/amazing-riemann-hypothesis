@@ -350,6 +350,8 @@ and $Z \subseteq \mathbb C$. We say `PoleData g Φ Z` holds if:
    function $h$ analytic at $\rho$ — and **if $\Im\rho = 0$, then $c$ is real and strictly positive**
    ($\Re c > 0$ and $\Im c = 0$).
 
+The companion [Bernstein’s derivative inequalities](BERNSTEIN_DERIVATIVE_INEQUALITIES_TEXTBOOK_EN.md) gives sharp uniform and $L^2$ derivative bounds for entire functions of controlled exponential type. [Expository]
+
 ### 3.3.4 Cyclic character levels (`Level` and `Level.cyc`)
 
 In `Formalism.HC`, character families carry the extra group-theoretic structure needed by the

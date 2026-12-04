@@ -4489,3 +4489,9 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 
 - **Classical sources and community.** Marcel Riesz supplies the historical conjugate-function theorem. Stein and Shakarchi and Rajesh K. Srivastava supply classical half-plane precedents. Levent Alpöge with Claude supply the archived scattering and spectral-measure arguments. The pinned Mathlib contributions include Moritz Doll’s Fourier convolution and Plancherel extension and the circle and disk Poisson work credited to Mihai Iancu, Stefan Kebekus, Sebastian Schleissinger and Aristotle AI. [Sources and declaration map](sources/SOURCES.md#ch14-hardy-projection-sources)
 - **Book contribution [Expository].** Hongmin Li with OpenAI Codex wrote the projection proof from the published real-line Hilbert bounds, the two-sided contour and weak-limit proof, the non-tangential convergence argument, and the rational and frequency-window calculations. [English companion](chapters/14-hardy-boundary-and-riesz-projections.md)
+
+
+### Chapter 3 · Bernstein’s derivative inequalities
+
+- **Classical literature and community contributions.** Serge Bernstein proved the entire-function inequality. Marcel Riesz supplied its trigonometric interpolation predecessor and Ralph P. Boas Jr. the associated differentiation formula. Levent Alpöge with Claude supplied the A2 P5 Laplace and pole packages and real-line Fourier consumers. The pinned Mathlib files credit Yury Kudryashov for the complex Cauchy and quadrant supplies, David Loeffler for the real Fourier transform and Moritz Doll for the Plancherel file. [Literature and declaration record](sources/SOURCES.md#ch03-bernstein-derivative-sources)
+- **This book [Expository].** Hongmin Li with OpenAI Codex wrote the vertical-growth and square-contour arguments, the proof of the exact Hilbert-space operator norm and the sinc and modulated-band calculations. [English companion](chapters/BERNSTEIN_DERIVATIVE_INEQUALITIES_TEXTBOOK_EN.md)
