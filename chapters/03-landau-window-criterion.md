@@ -3150,6 +3150,8 @@ The [disk Jensen companion](DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md) u
 
 The [disk Poisson and Harnack companion](DISK_POISSON_BOUNDARY_VALUES_AND_HARNACK_TEXTBOOK_EN.md) starts from the Cauchy circle mean. It recovers off-center values of harmonic functions, gives sharp comparisons for a nonnegative harmonic function, and applies them to the difference between a modulus budget and the real part of the normalized logarithm above.
 
+The [Blaschke companion](DISK_BLASCHKE_ZERO_SETS_TEXTBOOK_EN.md) uses the disk Jensen formula to bound the total distance of the zeros of a bounded holomorphic function to the unit circle. It constructs the normalized product for every sequence satisfying that bound, including the prescribed order at the center.
+
 ### 3.4.2 From pointwise power windows to logarithmic integral windows
 
 Before proving `landau_window`, we record the elementary translation from pointwise bounds
