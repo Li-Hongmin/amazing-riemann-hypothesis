@@ -30,6 +30,7 @@
 <!-- Chapter 2 includes §2.5.2.11 (#norm-one-idele-class-compactness) on compactness of the norm-one idele class group. -->
 - [3. Prime sums with a sign: the Landau-window criterion](chapters/03-landau-window-criterion.md)
   - [Jensen’s formula on a disk and counting zeros with multiplicity](chapters/DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md)
+  - [Poisson boundary values and Harnack’s inequality on a disk](chapters/DISK_POISSON_BOUNDARY_VALUES_AND_HARNACK_TEXTBOOK_EN.md)
   - [Prescribed principal parts in the complex plane](chapters/COMPLEX_PLANE_PRESCRIBED_PRINCIPAL_PARTS_TEXTBOOK_EN.md)
   - [Canonical products for discrete zeros in the complex plane](chapters/COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md)
   - [The Lebesgue–Radon–Nikodym decomposition](chapters/03-lebesgue-radon-nikodym-decomposition.md)

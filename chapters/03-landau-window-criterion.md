@@ -3148,6 +3148,8 @@ A holomorphic function with zero derivative is constant here: restrict it to the
 
 The [disk Jensen companion](DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md) uses the normalized logarithm above to compute the boundary log mean after finite zero extraction. It separates the order at the center and gives the closed inner-disk count behind the reflected-factor comparison.
 
+The [disk Poisson and Harnack companion](DISK_POISSON_BOUNDARY_VALUES_AND_HARNACK_TEXTBOOK_EN.md) starts from the Cauchy circle mean. It recovers off-center values of harmonic functions, gives sharp comparisons for a nonnegative harmonic function, and applies them to the difference between a modulus budget and the real part of the normalized logarithm above.
+
 ### 3.4.2 From pointwise power windows to logarithmic integral windows
 
 Before proving `landau_window`, we record the elementary translation from pointwise bounds

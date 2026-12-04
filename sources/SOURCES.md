@@ -20729,3 +20729,108 @@ Local R3 is an author-level source reading at the indicated declarations and ran
 [circles-had-unit]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L211-L232
 [circles-had-general]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L589-L618
 [circles-bc]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/BorelCaratheodory.lean#L82-L103
+
+
+<a id="ch03-disk-poisson-sources"></a>
+
+### Chapter 3 — Disk Poisson boundary values and Harnack’s inequality
+
+[Chapter 3 companion](../chapters/DISK_POISSON_BOUNDARY_VALUES_AND_HARNACK_TEXTBOOK_EN.md) · [Primary archive entry](#a2)
+
+The Lean archive A2 is pinned by joined `lean.tar.gz` SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The archive toolchain is Lean `v4.33.1`; its manifest pins Mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`. A2 locations below are relative to its `lean/` directory. The declaration rows describe local source reading [Lean, read]; for consumers, the cited line identifies the actual use. Compiled reachability from Main, kernel replay, and independent review are [Open] for this reading.
+
+## Pinned Mathlib declarations
+
+| Declaration | File and lines | Proof role |
+| --- | --- | --- |
+| `Real.circleAverage` · `circleAverage_def` | [MeasureTheory/Integral/CircleAverage.lean:53–57](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/CircleAverage.lean#L53-L57) | Angular measure carries the factor $1/(2\pi)$. |
+| `Real.circleAverage_mono` | [MeasureTheory/Integral/CircleAverage.lean:270–275](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/CircleAverage.lean#L270-L275) | Integration on the circle preserves pointwise inequalities for integrable functions. |
+| `DiffContOnCl.circleIntegral_sub_inv_smul` · `DiffContOnCl.two_pi_i_inv_smul_circleIntegral_sub_inv_smul` | [Analysis/Complex/CauchyIntegral.lean:467–490,496–526,532–557](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/CauchyIntegral.lean#L467-L490) | The value formula uses the divided slope, the circle integral of the reciprocal kernel and continuity. Specializing to the center and parametrizing gives the scalar mean used in Lemma 1. |
+| `Complex.exists_mem_frontier_isMaxOn_norm` · `Complex.norm_le_of_forall_mem_frontier_norm_le` · `Complex.eqOn_closure_of_eqOn_frontier` | [Analysis/Complex/AbsMax.lean:387–433](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/AbsMax.lean#L387-L433) | The frontier principle and uniqueness here are for complex differentiable functions. A2 consumes the norm bound on the unit disk. The real harmonic maximum proof in the companion uses the mean property. |
+| `HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq` | [Analysis/Complex/Harmonic/Analytic.lean:31–58,70–100](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Harmonic/Analytic.lean#L31-L58) | Builds the primitive of the complex partial on the ball and identifies its real part by matching derivatives and a center value. |
+| `AnalyticAt.harmonicAt_re` | [Analysis/InnerProductSpace/Harmonic/Constructions.lean:36–53](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/InnerProductSpace/Harmonic/Constructions.lean#L36-L53) | Complex differentiability supplies harmonicity, and the real projection preserves it. |
+| `AnalyticAt.harmonicAt_log_norm` | [Analysis/InnerProductSpace/Harmonic/Constructions.lean:73–122](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/InnerProductSpace/Harmonic/Constructions.lean#L73-L122) | Local log modulus at a nonzero value. The proof uses a local slit-plane logarithm of either the function or its negative, then halves the log of the norm square. |
+| `HarmonicContOnCl` · `HarmonicContOnCl.mk_ball` | [Analysis/InnerProductSpace/Harmonic/HarmonicContOnCl.lean:32–65](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/InnerProductSpace/Harmonic/HarmonicContOnCl.lean#L32-L65) | Interior harmonicity with continuity on the closure. The boundary circle need not have a harmonic neighborhood. |
+| `HarmonicOnNhd.circleAverage_eq` · `HarmonicContOnCl.circleAverage_eq` | [Analysis/Complex/Harmonic/MeanValue.lean:67–88,95–115](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Harmonic/MeanValue.lean#L67-L88) | The first uses a larger ball and a holomorphic real-part witness after duality. The second takes the radius to the boundary. |
+| `herglotzRieszKernel` · `poissonKernel` · `poissonKernel_eq_re_herglotzRieszKernel` | [Analysis/Complex/Poisson.lean:37–78](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Poisson.lean#L37-L78) | The complex kernel and its real part give the exact unit-circle formula in Lemma 2. |
+| `re_herglotzRieszKernel_le` · `le_re_herglotzRieszKernel` | [Analysis/Complex/Poisson.lean:80–142](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Poisson.lean#L80-L142) | The exact upper and lower constants for the pointwise kernel, including the center case. Integration and the limit of radii are the Harnack argument. |
+| `re_circleAverage_herglotzRieszKernel_smul` | [Analysis/Complex/Poisson.lean:148–170](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Poisson.lean#L148-L170) | Commutes real projection with the complex integral for real circle-integrable data. |
+| `DiffContOnCl.circleAverage_re_herglotzRieszKernel_smul` · `DiffContOnCl.circleAverage_poissonKernel_smul` | [Analysis/Complex/Poisson.lean:178–288](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Poisson.lean#L178-L288) | Holomorphic representation with the real kernel, using Cauchy and vanishing of the complementary circle term. The harmonic representation first uses this holomorphic version. |
+| `hasDerivAt_circleAverage_herglotzRieszKernel_smul` · `differentiableOn_circleAverage_herglotzRieszKernel_smul` · `analyticOnNhd_circleAverage_herglotzRieszKernel_smul` | [Analysis/Complex/Poisson.lean:298–382](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Poisson.lean#L298-L382) | A locally separated interior ball bounds the differentiated kernel by an integrable majorant. This supplies interior analyticity for circle-integrable data. |
+| `HarmonicOnNhd.circleAverage_re_herglotzRieszKernel_smul` · `HarmonicContOnCl.circleAverage_re_herglotzRieszKernel_smul` | [Analysis/Complex/Harmonic/Poisson.lean:41–67,73–85](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Harmonic/Poisson.lean#L41-L67) | The first represents an existing harmonic function using a conjugate on a larger ball. The second approaches the original boundary circle from within. |
+| `HarmonicOnNhd.circleAverage_poissonKernel_smul` · `HarmonicContOnCl.circleAverage_poissonKernel_smul` | [Analysis/Complex/Harmonic/Poisson.lean:91–107](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Harmonic/Poisson.lean#L91-L107) | The real Poisson representation, both for a harmonic neighborhood and for harmonicity inside with continuity on the closure. |
+| `DiffContOnCl.circleAverage_smul_div` · `DiffContOnCl.circleAverage` | [Analysis/Complex/MeanValue.lean:40–78,111–118](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/MeanValue.lean#L40-L78) | Converts the Cauchy integral to an angular weighted mean and specializes it at the center. The harmonic mean and Poisson proofs use these forms. |
+| `hasFPowerSeriesOn_cauchy_integral` · `circleIntegral.integral_sub_inv_of_mem_ball` | [MeasureTheory/Integral/CircleIntegral.lean:672–746](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/CircleIntegral.lean#L672-L746) | A geometric majorant supplies the interior power series for circle-integrable density. The reciprocal kernel integrates to $2\pi i$. The archive calls these declarations for harmonicity and unit mass. |
+
+## Archive production and direct consumers
+
+| Declaration | File and lines | Proof role |
+| --- | --- | --- |
+| `Deduction.PoleData` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean:15–23` | Measurability, growth, Laplace normalization and analytic pole conditions. |
+| `logDeriv_local` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LogDerivLocal.lean:9–39` | Finite analytic order gives the zero-free factor and punctured logarithmic derivative with analytic remainder. |
+| `poleData_dslope` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean:17–20` | Takes the divided slope of a power series to preserve analyticity at the center. |
+| `poleData_abstract` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean:22–89` | Excludes locally zero germs using the identity theorem and the value at 1. Cancels the numerator at 1 by a divided slope, and uses the local derivative at a zero to extract the principal part. |
+| `poleData_integrable` · `poleData_change` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean:91–112,114–135` | Right-half-plane tail domination and the real exponential change of variable supply the Laplace–Mellin handoff. |
+| `poleData_char` · `poleData_inv_zero` · `poleData` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean:137–239,241–246,248–400` | The character proof splits pole-cleared zeta and the nonprincipal branch. The family proof combines the character and inverse character data, with positivity of the weighted orders furnishing a nonzero pole coefficient at a specified zero. |
+| `lemmaL` | `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/lemmaL.lean:13–22` | Consumes the produced PoleData in the Landau-window criterion. |
+| `poissonInt` · `re_herglotzRieszKernel_eq_poissonKernel` · `poissonKernel_zero_continuousOn` · `poissonKernel_zero_nonneg` · `poissonKernel_zero_le` | `src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshPoisson.lean:7–8,19–63` | The centered disk integral and kernel algebra, nonnegativity and away-from-pole bound. |
+| `circleAverage_poissonKernel_zero` | `src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshPoisson.lean:65–126` | Mean of the Poisson kernel is one, by subtracting reciprocal contour integrals with equal values. |
+| `poissonInt_eq_re` · `poissonInt_eq_re_cauchy_integral` · `poissonInt_harmonicAt` | `src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshPoisson.lean:128–156,158–200,202–229` | The real part of the integrated complex kernel is rewritten via the Cauchy integral with fixed boundary density. Interior complex differentiability implies harmonicity. |
+| `poissonInt_zero` · `poissonInt_sub` · `poissonInt_tendsto` | `src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshPoisson.lean:231–240,242–266,268–376` | Center mean, subtraction using mass one, and boundary convergence within the ball at each fixed boundary point, with a near/far estimate. |
+| `poisson_ext` | `src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshPoisson.lean:378–428` | Patches the kernel integral inside to the given values on the sphere. Its statement gives closed-ball continuity, agreement, center mean and all contained subdisk means; the separate interior harmonicity declaration is above. |
+| `smg2` | `src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshExtA.lean:175–210` | Uses the extension in a submean comparison, including its mean property. |
+| `submean_of_small` | `src/Development/WeilBound/CoreStatements/PlurisubharmonicCones/IsPshOfTangent.lean:13–56` | Uses the extension and a quadratic perturbation to transfer small-radius submeans to the full unit circle. |
+| `harmonic_punctured_eq_poissonInt` | `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/HarmonicPoissonPuncturedDisc.lean:103–197` | Uses the boundary limit and harmonicity in comparison on a punctured disk with a control on logarithmic growth. |
+| `poisson_formula_punctured` | `src/Development/AutomorphicSpectrum/Proofs/MetricProofs/PoissonIntegralPuncturedDisc.lean:86–194` | Uses the boundary limit with its boundedness hypothesis and the punctured-disk comparison. |
+| `norm_logDeriv_le` · `norm_le_of_sphere` · `main (call site)` | `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:49–106,108–115,227–233` | Builds the normalized logarithm from disk exactness. Uses Borel–Carathéodory and Cauchy for derivative control and the complex frontier maximum modulus for a sphere bound. |
+| `zflb_exists_log` · `logDerivBoundOnBall` | `src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivBound.lean:12–40,42–120` | Constructs the same normalized real-part budget at an arbitrary center and uses Borel–Carathéodory and Cauchy. |
+| `landauLocal (call site)` | `src/Formalism/ZeroFreeRegion/FinalZFR.lean:15` | Passes logDerivBoundOnBall as an input to the local zero expansion. |
+
+## Textbook correspondence
+
+| Textbook result | Evidence and status |
+| --- | --- |
+| Two worked calculations | [Expository]. Orthogonality of a single mode, the exterior-pole boundary family and its sharp limiting constants. |
+| Lemma 1 | The disk conjugate and center mean have direct [Lean, read] counterparts. The closed real one-form proof is [Expository]. |
+| Lemma 2 | The real kernel and the sharp pointwise bounds are Mathlib declarations. The archive proves mass one by contour integrals. The geometric series, angular normalization of the displayed kernel and exact angles of equality are worked out explicitly [Expository]. |
+| Theorem 3 | The archive has separate declarations for interior harmonicity, pointwise boundary limits within the ball and the continuous patched extension. Mathlib supplies interior analyticity of the complex integral. The series construction and the explicit uniform radial estimate are [Expository]. |
+| Lemma 4 | The harmonic maximum-principle proof from local means and the two-sign uniqueness argument are [Expository]. The pinned harmonic representation implies uniqueness directly for the closure-continuous class. The complex maximum-modulus result supplies the separate A2 sphere norm bound. |
+| Representation | Direct [Lean, read] counterpart for arbitrary disks in pinned Mathlib. The archive's arbitrary-data construction starts from a different hypothesis. |
+| Theorem 5 | [Expository]. Apply representation and center mean at a strictly interior radius, integrate the Mathlib kernel bounds against nonnegative data, then enlarge the radius. The two-point result uses Möbius transport. Positivity, strictness, and sharpness are justified in the text. |
+| Logarithms and P5 | [Lean, read] for the cited local producers and consumers. Harnack applied to a nonnegative difference of harmonic functions is [Expository]. For zeros, use the existing Jensen chapter, published at `0351ef5`, with its original assumptions. |
+
+The A2 and fixed-Mathlib source searches included Poisson and Harnack names and the harmonic, mean-value, and maximum-principle terminology. A2 has a half-plane frame-majorant comparison (`Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/MajorantHarnackHolomorphicHalfPlane.lean:287`) and a frame potential estimate (`Development/AbelianVarietyTheory/Proofs/DivisorProofs/OrbitSumExpPotentialUniformBound.lean:106`). These name matches concern frame data. The search did not locate a dedicated sharp disk Harnack declaration or a stand-alone harmonic Dirichlet maximum-principle declaration for the stated class. The kernel and Poisson representation declarations were found and read.
+
+## Classical references
+
+Jiří Lebl, *Guide to Cultivating Complex Analysis*, version 1.10, §§7.1–7.2. Proposition 7.1.2 gives a conjugate on simply connected domains, Proposition 7.1.7 gives harmonicity of the zero-free log modulus, Theorem 7.1.11 and Proposition 7.2.1 give the maximum principle and uniqueness, Proposition 7.2.2 and Theorem 7.2.3 give the kernel and continuous extension, and Theorem 7.2.7 gives the sharp center comparison with the boundary-pole equality example. Lebl attaches $1/(2\pi)$ to the kernel, whereas the book places it in the measure. PDF accessed 2026-12-04 Beijing time. SHA-256 `e36ed0826abe88402553dcd96230899a6b6477988e29754878d10efbe818a1b1`. [Author’s text](https://www.jirka.org/ca/ca.pdf)
+
+John K. Hunter, *Notes on Partial Differential Equations*, chapter 2, §2.3, Theorems 2.13, 2.15 and 2.18 give the mean-based maximum principle and uniqueness for continuous boundary values. Section 2.4, Theorem 2.22 gives a general compact-inner-domain Harnack comparison. PDF accessed 2026-12-04 Beijing time. SHA-256 `b2f20ce4353e9645ef160cb0b7f5d9c207346f20f5f14bb426c9aae242eff645`. [Author’s notes](https://www.math.ucdavis.edu/~hunter/pdes/ch2.pdf)
+
+## Source file SHA-256
+
+| File | SHA-256 |
+| --- | --- |
+| `Mathlib/MeasureTheory/Integral/CircleAverage.lean` | `fbfc2f893ef88e2ce7a499a221398a62024f6a9a3dbb0d698394aa9e045dfdc6` |
+| `Mathlib/Analysis/Complex/CauchyIntegral.lean` | `7a2022a8a02dbef3b5466edd2ba9e4123a898f1e0b0dc5dc320104832405f14b` |
+| `Mathlib/Analysis/Complex/AbsMax.lean` | `2cff3d160fdfc64073b6071b842772e8224a255c2aed0389d7971923cc00d4c8` |
+| `Mathlib/Analysis/Complex/Harmonic/Analytic.lean` | `c3542a21510b84ad196cda88884c3decebcced9159729fa17a097608805e886d` |
+| `Mathlib/Analysis/InnerProductSpace/Harmonic/Constructions.lean` | `f281e1c09b75f8e923cfd4fd4aca56dbae661c10a755d24cdc8c6f189d745ca1` |
+| `Mathlib/Analysis/InnerProductSpace/Harmonic/HarmonicContOnCl.lean` | `36ab60257cb9445f21571fe4400514129850d934b621a2ba3a66a14b091cd667` |
+| `Mathlib/Analysis/Complex/Harmonic/MeanValue.lean` | `3a3ed95bd0799865eb8ac08441aa6e49150e48e2c6dcd80f6e896481997a2763` |
+| `Mathlib/Analysis/Complex/Poisson.lean` | `80d9b31017a3d621205809ae2033fee82d9e9db0111be5240a52184a2635920f` |
+| `Mathlib/Analysis/Complex/Harmonic/Poisson.lean` | `83aee18cbf6e2a3914cd69dccfefa9c50fb1d6eaf8e56f753af4b800ae1f670f` |
+| `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean` | `d4c5a8ba961bb0e91121212b697217904bf0ba56c2e89c00435fb7ee416a22d7` |
+| `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LogDerivLocal.lean` | `5b7228c12addef3e12bc5665819fccaf5bdc9845bf29578614e7cfa409a515b0` |
+| `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean` | `78fb8ae795a01ad687440b035c377a9fde71088c726d1ac862ba0fd8bb1fc3c0` |
+| `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/lemmaL.lean` | `4ce94b876b46e0a3b038c4bfe9ade933c7225170bf07421109ee862fd5941e3d` |
+| `src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshPoisson.lean` | `a18b13a5ae4df9a34adcb2bde3aaf56763578be14e3e29978ff1cebba570edfe` |
+| `src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshExtA.lean` | `836a32760816bd4c5db92d6b7db3740cf8811ce631da9f9551def03241934b8f` |
+| `src/Development/WeilBound/CoreStatements/PlurisubharmonicCones/IsPshOfTangent.lean` | `461e9b63967dddbd5ffda98e6ca5e2bc369967d719c1f0ae0774d0af41cec72e` |
+| `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/HarmonicPoissonPuncturedDisc.lean` | `3842ec543726c0e3eeeae1283eee509af2978de12b4047b270fc37db70182544` |
+| `src/Development/AutomorphicSpectrum/Proofs/MetricProofs/PoissonIntegralPuncturedDisc.lean` | `dd0dae0b79b87057d8f3f7b648e780a802d8d2a60055bd0c172ae3f0d9ace44f` |
+| `src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean` | `41024947de1bae8c0a9ae00715ada3d2cb441ad82485c7ee0f01cfe430b631c5` |
+| `src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivBound.lean` | `31607eeeb241b21f7b7c906f696ad2d8ab8e2b6ed1601ebf5758596e209d3924` |
+| `src/Formalism/ZeroFreeRegion/FinalZFR.lean` | `ab03b36b98e69b38ed505423667b5378960cac012ae46a252b91b6b0d4556723` |
+| `Mathlib/Analysis/Complex/MeanValue.lean` | `75a3cfaf80ae317bd9625c4116041adf7d92f4a868d50045a4ffdaeed44378fe` |
+| `Mathlib/MeasureTheory/Integral/CircleIntegral.lean` | `b7c53c14ea891c62786102c2ab5836616762de23b9f30c094c08000569e897c6` |
