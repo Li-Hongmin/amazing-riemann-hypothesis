@@ -91,6 +91,15 @@
 
 **This book.** Hongmin Li with OpenAI Codex developed the classical finite-dimensional proof and the calculated family, with the closed pseudospectrum, normal control and defective limit. [Companion](chapters/07-bauer-fike.md)
 
+## Chapter 7 Schur–Horn and prescribed diagonals (2026-12-05)
+
+**Classical authors.** Issai Schur proved the diagonal prefix inequalities. Alfred Horn proved the real orthogonal realization. Ky Fan supplied the variational precedent for sums over orthonormal families. Terence Tao gives a finite Hermitian partial-trace formulation. The Birkhoff–von Neumann decomposition is reused from the existing Hoffman–Wielandt companion. [Source register](sources/SOURCES.md#ch07-schur-horn-sources)
+
+**Formal sources.** Heather Macbeth, Frédéric Dupuis, Alexander Bentkamp, Mohanad Ahmed, Bhavik Mehta, and the Mathlib community supplied the spectral, Rayleigh, positive Gram and doubly stochastic components recorded at the fixed pin. Levent Alpöge with Claude supplied the inverse-Gram positivity and trace consumer and the determinant-based polar-product comparison in A2. [Pinned declaration map](sources/SOURCES.md#ch07-schur-horn-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** The earlier November 22 notes contributed the equal-diagonal construction and its finite certificate. This chapter adds a self-contained textbook proof of the general classical equivalence, including the residual majorization argument, a rational two-rotation example, and the two obstructions. [Chapter](chapters/07-schur-horn.md) · [Earlier result](sources/SOURCES.md#ch07-schur-horn-equal-diagonal)
+
+
 ## Chapter 7 Hoffman–Wielandt spectral perturbation (2026-12-05)
 
 **Classical sources.** Alan J. Hoffman and Helmut W. Wielandt proved the normal-matrix perturbation inequality. Garrett Birkhoff and John von Neumann are credited for the permutation decomposition, and Philip Hall for the finite matching theorem. Djalil Chafaï gives a modern account of the spectral proof and the Jordan perturbation precedent. [Source register](sources/SOURCES.md#ch07-hoffman-wielandt-sources)

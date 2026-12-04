@@ -3512,6 +3512,8 @@ The [numerical range companion](07-numerical-range.md) uses two-dimensional orth
 
 The [Hoffman–Wielandt companion](07-hoffman-wielandt.md) uses inner-product coordinates to match the full spectra of two finite normal matrices with a squared cost bounded by the Frobenius difference.
 
+The [Schur–Horn companion](07-schur-horn.md) characterizes diagonals with a prescribed Hermitian spectrum. It proves the projection trace bound and constructs one orthogonal change of basis by successive compressions. Its source notes follow the finite inverse-Gram trace sum to the explicit spectral gap calculation.
+
 The [Bauer–Fike companion](07-bauer-fike.md) uses the resolvent to bound eigenvalue displacements and pseudospectra for a diagonalizable matrix in terms of its eigenbasis condition number.
 
 The [Jordan chains companion](07-jordan-chains-and-matrix-exponentials.md) shows how a finite matrix’s nilpotent shifts contribute polynomial factors to powers, finite sums of powers, and matrix exponentials.
