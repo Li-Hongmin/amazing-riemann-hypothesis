@@ -165,6 +165,7 @@
 <!-- Chapter 10 includes §10.4.12.3 (#finite-modules-along-the-same-ideal) on finite-module adic completion along the original ideal. -->
 <!-- Chapter 10 includes §10.4.12.4 (#hilbert-basis-for-rees) on the Hilbert basis theorem for the Rees algebra. -->
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
+  - [Finite unramified extensions and Frobenius (§11.4.3.5.1)](chapters/UNRAMIFIED_EXTENSIONS_AND_FROBENIUS_TEXTBOOK_EN.md)
   - [Ramification indices and residue degrees in towers (§11.4.3.25)](chapters/11-ramification-residue-tower.md)
   - [From finite generators to a basis of the same integer module (§11.4.3.26)](chapters/11-finite-torsion-free-pid-basis.md)
   - [Maximal independent families and fraction-field rank (§11.4.3.27)](chapters/11-maximal-independent-module-families.md)
