@@ -345,6 +345,7 @@
   - [17 companion. Plünnecke–Ruzsa via Petridis](chapters/17-plunnecke-ruzsa.md)
   - [17 companion. Small tripling and approximate subgroups](chapters/17-small-tripling-and-approximate-subgroups.md)
   - [17 companion. Finite posets, matchings, and Dilworth’s theorem](chapters/17-dilworth.md)
+  - [17 companion. The LYM inequality and Sperner’s theorem](chapters/17-lym-and-sperner.md)
   - [17 companion. The finite Lovász local lemma](chapters/17-lovasz-local-lemma.md)
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->
 <!-- Chapter 17 includes §17.4.18.3 (#174183-why-the-different-and-codifferent-quotients-have-the-same-index) on the different and codifferent quotient isomorphism. -->
