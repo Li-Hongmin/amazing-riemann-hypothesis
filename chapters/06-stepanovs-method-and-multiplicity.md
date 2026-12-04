@@ -66,6 +66,8 @@ The strong form uses finite normalization to separate a nonnilpotent class from 
 
 A bounded inverse coordinate cuts a closed annulus out of the bidisc. Eliminating the mixed powers gives bilateral Laurent series and a norm controlled by the two endpoint Gauss norms. [Closed annulus companion](CLOSED_ANNULUS_LAURENT_SERIES_AND_NORMS_TEXTBOOK_EN.md)
 
+The same Laurent monomial must strictly dominate on both boundary circles for an analytic inverse to exist. The companion proves the two extremal-index identities and computes inverse errors and finite-extension zeros. [Closed-annulus units](ANALYTIC_UNITS_ON_THE_CLOSED_ANNULUS_TEXTBOOK_EN.md)
+
 Over a complete discretely valued field, the same slope data give factors over the base field and a single-segment irreducibility test. [Newton slope factorization and single-segment irreducibility](NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
 
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation) · [Constructing the Krull topology (§6.4.42)](#group-filter-basis-to-krull-topology)
