@@ -359,6 +359,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [The Lindeberg central limit theorem for independent arrays](12-lindeberg-central-limit-theorem.md) controls the total squared tail and the product of different characteristic functions in each row. Weighted signs give the Gaussian limit, and rare Bernoulli spikes give a centered Poisson limit. [Expository]
 
+[The Berry–Esseen bound for independent sums](12-berry-esseen-normal-approximation.md) proves a uniform normal-approximation bound from the third absolute moments, with explicit constants for the smoothing window and the product comparison. [Expository]
+
 The probability companion proves almost sure convergence of first-moment-bounded real martingales and identifies the extra tail condition for convergence in $L^1$. [Expository] [Doob upcrossings and martingale convergence](12-doob-upcrossings-and-martingale-convergence.md)
 
 The next probability companion gives the stopping-event test, proves bounded and uniformly integrable optional sampling, and computes two random-walk exits. [Optional sampling and exit times](12-optional-sampling-and-exit-times.md)

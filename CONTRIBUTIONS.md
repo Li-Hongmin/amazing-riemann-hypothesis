@@ -4689,6 +4689,11 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - The Mathlib community supplies the fixed characteristic-function, Taylor, independent-sum and Lévy proofs. The iid CLT contribution credits Étienne Marion and Thomas Zhu. Levent Alpöge with Claude supplies A2's fixed-vector spectral measure and its original consumers. [Mathlib PR #36208](https://github.com/leanprover-community/mathlib4/pull/36208) · [Declaration map](sources/SOURCES.md#ch12-lindeberg-array-sources)
 - Hongmin Li with Codex assistance supplies the English variance-one array proof, the logarithm estimate for changing rows, the worked signs and Bernoulli examples, and the Gaussian counterexample and converse under Feller's condition. [Textbook companion](chapters/12-lindeberg-central-limit-theorem.md)
 
+### Chapter 12 · The Berry–Esseen bound for independent sums
+
+- Andrew C. Berry and Carl-Gustav Esseen supply the classical approximation and Fourier-smoothing precedents. Rick Durrett supplies the cited iid presentation. The Mathlib community supplies the characteristic-function, Taylor and independent-product declarations at the fixed pin. [Versions, pages and source links](sources/SOURCES.md#ch12-berry-esseen-sources)
+- Hongmin Li with Codex develops the English proof for non-identically distributed independent summands, including the two-sided smoothing estimate, the explicit constant budget and the two-point and heavy-tail calculations. [Textbook](chapters/12-berry-esseen-normal-approximation.md)
+
 ### Chapter 13, §13.4.41 — Clifford decomposition and inertia-group induction
 
 - **Classical sources.** A. H. Clifford established the normal-subgroup decomposition and induction theory. Jean-Pierre Serre gives the cited complex isotypic and induction arguments, translated into English by Leonard L. Scott. [Editions and pages](sources/SOURCES.md#chapter-13-clifford-decomposition-and-inertia-group-induction)
