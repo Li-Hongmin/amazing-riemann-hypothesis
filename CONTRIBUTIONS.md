@@ -4566,3 +4566,5 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 **This book [Expository]**
 
 - **Hongmin Li with OpenAI Codex** gives the disk Hardy multiplier proof of necessity, the scalar Schur-complement induction through singular and boundary cases, exact examples, and the Cayley comparison with the published line kernel. [English textbook companion](chapters/14-finite-nevanlinna-pick-interpolation.md)
+
+**Chapter 6, closed annulus.** Tate gives the bounded-inverse construction and Bosch gives the Laurent-domain presentation. The book derives a contractive mixed-monomial elimination, an attained quotient Gauss norm and two-ended Laurent convolution. It proves the pointwise maximum under the stated residue-field hypothesis and works out two $p$-adic products and the crossing at $a=0$ [Expository]. The A2 and Mathlib reading records identify the existing disc and general algebra bodies [Lean, read]. [Companion](chapters/CLOSED_ANNULUS_LAURENT_SERIES_AND_NORMS_TEXTBOOK_EN.md) · [Sources](sources/SOURCES.md#closed-annulus-laurent-sources)
