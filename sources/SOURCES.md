@@ -20461,3 +20461,28 @@ The polynomial roots and degree files credit Chris Hughes, Johannes Hölzl, Kim 
 | Mathlib/Algebra/Polynomial/Degree/Defs.lean | `ff616e11c821c0baac9f9f4adb43b28eb1b442ef5e4752a9f8d3469350af7ffc` |
 | Mathlib/Algebra/Polynomial/Degree/Operations.lean | `fb45e248f8215c08c732440c3c1b2d9a4836d7969af0c1a8caaf96df529877ee` |
 | Kedlaya’s Newton polygons, author-hosted PDF | `580c2589864ddd93077431a21d5dbca7affe02b8d0ad42e8ec9881cdef624cd7` |
+
+### Chapter 3 canonical products
+
+**[Expository]** The [canonical-products companion](../chapters/COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md) proves the classical Weierstrass existence theorem on the plane and the classification of solutions as $P e^g$ for a chosen product $P$ and an entire $g$. NIST DLMF §1.10(ix), equation (1.10.22) and its adjacent statement, give the fixed-order-one product under inverse-square summability. MIT 18.112, Fall 2008, Lecture 18, printed pp. 1–2, supplies a precedent for passing the finite logarithmic derivatives to the limit. The two examples, compact bounds, proof with variable orders, and termwise comparison with the [Mittag–Leffler companion](#chapter-3-prescribed-principal-parts) are the book's exposition. [DLMF](https://dlmf.nist.gov/1.10.E22) · [MIT lecture](https://ocw.mit.edu/courses/18-112-functions-of-a-complex-variable-fall-2008/2197c9db2065ba852120f62facff47d9_lecture18_long2.pdf)
+
+**[Lean, read]** The comparison uses the same [A2](#a2) archive by Levent Alpöge with Claude, SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>. Its <code>lean/lake-manifest.json:6–13</code> fixes Mathlib at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. Below, the short A2 paths are relative to <code>lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/</code>. R3 here records the named source bodies and application edges. Kernel replay and independent review are unverified for this companion.
+
+| A2 declaration | File and lines | Reading scope |
+|---|---|---|
+| <code>Deduction.PoleData</code> | <code>LandauZeroFreeCriterion.lean:15–23</code> | All seven fields, including the punctured expansion for the specified transform and the Laplace identity. |
+| <code>Deduction.logDeriv_local</code> | <code>LandauTheorems/LogDerivLocal.lean:9–39</code> | Analytic zero factor and simple pole with residue equal to the multiplicity. |
+| <code>Deduction.poleData_dslope</code> | <code>LandauTheorems/poleData.lean:17–20</code> | Power-series proof of analytic divided slope. |
+| <code>Deduction.poleData_abstract</code> | <code>LandauTheorems/poleData.lean:22–89</code> | Formula for the given function's corrected logarithmic derivative, extension at 1, simple pole and explicit analytic remainder. |
+| <code>Deduction.poleData</code> | <code>LandauTheorems/poleData.lean:248–400</code> | Character and inverse-character finite sum, Laplace identity, isolated poles and residue sign. |
+| <code>Deduction.lemmaL</code> | <code>LandauTheorems/lemmaL.lean:13–22</code> | Supplies the same transform and its package to <code>landau_window</code> at 16–17. |
+| <code>Deduction.landau_pole_asym</code>, <code>landau_coeff</code> | <code>LandauTheorems/LandauPoleAsym.lean:19–79</code>, <code>LandauTheorems/LandauCoeff.lean:10–28</code> | Single-pole subtraction and Cauchy estimate, and derivatives of the specified Laplace transform. |
+| <code>Deduction.landau_window_key</code>, <code>landau_window</code> | <code>LandauTheorems/landauWindow.lean:40–73,83–166</code> | Uses the differentiated transform at 58–59 and single-pole estimates at 113 and 153. |
+
+The P5/P4 linkage runs through <code>zeroFree_of_rpow_window</code> at <code>LandauTheorems/ZeroFreeOfRpowWindow.lean:11–14</code>, <code>Comparison₂.formB</code> at <code>Development/AutomorphicArithmetic/PrimitiveCosets/Imports.lean:8–19</code>, and the use of the level field in <code>Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean:68–81</code>. The top-level invocation is <code>Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean:26–34</code>. The last three paths are relative to <code>lean/src/</code>.
+
+| Pinned Mathlib declaration and file author | Body read |
+|---|---|
+| <code>AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero</code> and <code>eqOn_of_preconnected_of_eventuallyEq</code>, Sébastien Gouëzel | [Uniqueness.lean:204–229](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/Uniqueness.lean#L204-L229) |
+| <code>DifferentiableOn.analyticAt</code> and <code>Differentiable.analyticAt</code>, Yury Kudryashov | [CauchyIntegral.lean:622–651](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/CauchyIntegral.lean#L622-L651) |
+| <code>TendstoLocallyUniformlyOn.differentiableOn</code> and <code>TendstoLocallyUniformlyOn.deriv</code>, Vincent Beffara | [LocallyUniformLimit.lean:133–163](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L133-L163) |

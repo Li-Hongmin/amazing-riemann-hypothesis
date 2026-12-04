@@ -1009,6 +1009,8 @@ Chapter 11 [§11.4.3.19](../chapters/11-the-window-bound-vwin.md#114319-cyclic-c
 
 ### Chapter 3 reader's reference
 
+[§3.3.3](../chapters/03-landau-window-criterion.md#333-abstract-laplace-pole-packages-poledata) links the additive principal-parts companion and the multiplicative [canonical-product companion](../chapters/COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md). The latter proves existence for prescribed zeros on the plane and computes the remaining exponential factor. [Source register](../sources/SOURCES.md#chapter-3-canonical-products)
+
 [§3.7](../chapters/03-landau-window-criterion.md#local-fourier-plancherel) develops finite-quotient Fourier inversion, compatibility of levels, and local additive Plancherel for the Chapter 12 reader.
 
 [§3.7.1](../chapters/03-landau-window-criterion.md#trace-character-conductor) derives the trace-pullback conductor from Chapter 5's codifferent, then computes the standard-character kernels and self-dual masses in an unramified cubic and a wild quadratic extension of $\mathbb Q_2$.

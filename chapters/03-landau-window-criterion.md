@@ -323,6 +323,8 @@ Associated to $F$ are the following functions and predicates [Lean, read] (`src/
 
 The classical companion [Prescribed principal parts in the complex plane](COMPLEX_PLANE_PRESCRIBED_PRINCIPAL_PARTS_TEXTBOOK_EN.md) constructs a meromorphic function with arbitrary prescribed finite principal parts on a closed discrete set in the plane. It proves that the complete pole data leave an entire summand free, and explains how the Laplace identity gives additional information about the function in `PoleData`.
 
+The companion [Canonical products for discrete zeros in the complex plane](COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md) develops the multiplicative construction from prescribed zero orders. It proves convergence on compact sets and shows that the divisor leaves a factor equal to the exponential of an entire function. [Expository]
+
 Rather than tangling complex-analytic manipulations with Dirichlet series, the archive isolates the
 analytic properties of $(g_F, \Phi, Z(F))$ into a clean seven-clause structure [Lean, read]
 (`Deduction.PoleData`, `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean:15`):

@@ -2134,3 +2134,5 @@ Source reading, new kernel replay, compiled `Main` reachability, mathematical re
 ### P5/P4 pole data and prescribed principal parts
 
 The [Chapter 3 companion](../chapters/COMPLEX_PLANE_PRESCRIBED_PRINCIPAL_PARTS_TEXTBOOK_EN.md) proves the classical plane interpolation theorem. Local R3 [Lean, read] covers the original `PoleData` interface, the explicit logarithmic-derivative and family producers, and the `lemmaL` handoff of the same transform to `landau_window`. The window proof uses the punctured expansion in `landau_pole_asym` and the transform identity in `landau_coeff`. No plane interpolation call was located on this path. [Declaration map](../sources/SOURCES.md#chapter-3-prescribed-principal-parts)
+
+The [canonical-product companion](../chapters/COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md) proves interpolation of a discrete zero divisor and the ambiguity by an exponential of an entire function [Expository]. Its comparison with P5 follows the local logarithmic derivative, divided slope and Laplace-pole handoff in A2. [Declaration map](../sources/SOURCES.md#chapter-3-canonical-products)

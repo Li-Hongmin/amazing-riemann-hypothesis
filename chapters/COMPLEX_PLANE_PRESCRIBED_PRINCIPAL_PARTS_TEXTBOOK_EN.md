@@ -9,6 +9,8 @@ complete principal parts at every pole leaves room for an entire summand.
 The plane version of Mittag–Leffler's theorem says that every admissible
 list occurs and that this is exactly the remaining freedom.
 
+[Canonical products for discrete zeros in the complex plane](COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md) gives the multiplicative counterpart using prescribed zero orders.
+
 In Chapter 3, the seven clauses of [PoleData](03-landau-window-criterion.md#333-abstract-laplace-pole-packages-poledata) include
 a simple-pole expansion at each point of $Z$ and an identity with a specific
 Laplace transform on $\operatorname{Re}s>2$. The expansion is local.
