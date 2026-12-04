@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 13 Frobenius–Schur indicator and real forms (2026-12-04)
+
+**Classical and community sources.** Georg Frobenius and Issai Schur give the original classification and square average. Jean-Pierre Serre presents the bilinear-form and symmetric-square criteria. The Alpöge–Claude archive supplies the original character-decomposition and central-idempotent applications. Antoine Labelle, Stepan Nesterov, Kim Morrison, Kenny Lau, Mario Carneiro and the Mathlib community supply the pinned representation and tensor-product interfaces. [Source ledger](sources/SOURCES.md#ch13-frobenius-schur-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English companion with a coefficient calculation of the flip trace, real descent by an invariant Hermitian metric, three complete class calculations and the coefficient-field boundaries. Traced the pinned source bodies to their existing consumers. [Textbook](chapters/13-frobenius-schur-indicator.md)
+
 ## Chapter 13 Steinberg character from alternating flags (2026-12-04)
 
 **Classical and community sources.** Robert Steinberg supplies the original representation and degree theorem. Curtis, Iwahori, Kilmoyer and Solomon supply the historical parabolic-character and Weyl-group sign formulas. Jean-Pierre Serre gives the finite-group character background. Levent Alpöge with Claude supply the A2 Harish–Chandra, double-coset and signed-character interfaces. The Mathlib community supplies the pinned pairing, character and semisimplicity proofs. [Sources](sources/SOURCES.md#ch13-steinberg-flags-sources)

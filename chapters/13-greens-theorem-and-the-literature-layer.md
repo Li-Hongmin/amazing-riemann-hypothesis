@@ -67,6 +67,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.37 The Steinberg character from alternating flags](13-steinberg-alternating-flags.md) [Expository] applies the relative-position pairing of §13.4.17 to trivial flag characters. It identifies the Steinberg constituent in every dimension, with full calculations over $\mathbb F_2$ in dimensions two and three.
 
+[§13.4.38 The Frobenius–Schur indicator and real forms](13-frobenius-schur-indicator.md) [Expository] uses the trace of the flip on the fixed tensors to distinguish the non-self-dual, real and quaternionic types of irreducible complex representations. The three cases are calculated for the cyclic group of order three, the symmetric group on three letters and the quaternion group.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
