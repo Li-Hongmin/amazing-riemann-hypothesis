@@ -1,5 +1,12 @@
 # Contributions
 
+## Chapter 11 upper ramification and Herbrand (2026-12-04)
+
+**Classical and community sources.** Jacques Herbrand gives the original quotient calculation. Jean-Pierre Serre presents the real change of numbering and credits John Tate’s proof of the coset displacement formula. Levent Alpöge with Claude supply the A2 change of parameter, quotient proof bodies and consumers. The Mathlib community supplies the pinned finite sums, valuation, polynomial, Galois and real-order infrastructure. [Source ledger](sources/SOURCES.md#upper-ramification-and-herbrand-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English companion and its classical proofs, including the mixed tame calculation, the two wild layers and all three quadratic quotient checks. Mapped the A2 quotient producer and the direct jump-sum calls. [Textbook](chapters/11-upper-ramification-and-herbrand.md)
+
+
 ## Chapter 11 lower ramification groups and the different (2026-12-04)
 
 **Classical and community sources.** Serre gives the different formula and graded injections. Fesenko and Vostokov and Milne give the integer-action and uniformizer tests. Levent Alpöge with Claude supply the A2 declarations and their original consumers. The Mathlib community supplies the pinned valuation, polynomial, quotient and different-ideal infrastructure. [Source ledger](sources/SOURCES.md#lower-ramification-and-different-sources)

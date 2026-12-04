@@ -790,6 +790,7 @@ Chapter 7 [§7.4.3.22](../chapters/07-chains-of-theta-lifts.md#74322-smooth-acti
 - [§11.4.3.5.2](../chapters/11-tame-local-norm-images.md) uses the ramification filtration of the reduced integer lattice and the maximal unramified layer to compute exact tame norm images. A mixed quadratic tower shows why valuation and unit residue must be tested together.
 - [§11.4.3.5.3](../chapters/11-tame-local-extension-models.md) constructs the explicit tame generator, proves its integral power basis, and classifies models by residue power classes and Frobenius orbits.
 - [§11.4.3.5.4](../chapters/11-lower-ramification-groups-and-the-different.md) uses the maximal unramified layer to reduce lower-group membership to a uniformizer test, then counts the finite displacement levels contributing to the different.
+- [§11.4.3.5.5](../chapters/11-upper-ramification-and-herbrand.md) proves the coset displacement sum, Herbrand transitivity and upper quotient compatibility, with a tame splitting field and all three quadratic quotients of the biquadratic example. [Declaration ledger](../sources/SOURCES.md#upper-ramification-and-herbrand-sources)
 - [§11.4.3.25](../chapters/11-ramification-residue-tower.md#ramification-residue-tower) proves the two tower laws on the original integer rings and residue fields, with the flat length base change and the residue basis. It returns the ramification factor to the local-invariant restriction square.
 
 ## Chapter 6 local norm and inertia module
