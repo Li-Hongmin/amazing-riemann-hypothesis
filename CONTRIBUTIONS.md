@@ -83,6 +83,14 @@
 
 **This book.** Hongmin Li with OpenAI Codex wrote the English proof by two-dimensional compression, the proof of the exterior resolvent estimate, and the three worked examples. The argument is an exposition of classical results. [Chapter](chapters/07-numerical-range.md)
 
+## Chapter 7 Bauer–Fike spectral sensitivity (2026-12-05)
+
+**Classical sources.** F. L. Bauer and C. T. Fike established the exclusion theorem. Mark Embree and Lloyd N. Trefethen give the pseudospectral formulation. The companion uses the published Hoffman–Wielandt matching theorem and Jordan example. [Sources](sources/SOURCES.md#ch07-bauer-fike-sources)
+
+**Formal sources.** The Mathlib community supplies the checked matrix invertibility, spectrum, norm and Neumann ingredients. Levent Alpöge with Claude supply the archive's finite spectral and sign-matrix applications. The external Atlas Lean contributors provide the normal-operator comparison and the self-adjoint Hausdorff corollary. [Declarations and calls](sources/SOURCES.md#ch07-bauer-fike-sources)
+
+**This book.** Hongmin Li with OpenAI Codex developed the classical finite-dimensional proof and the calculated family, with the closed pseudospectrum, normal control and defective limit. [Companion](chapters/07-bauer-fike.md)
+
 ## Chapter 7 Hoffman–Wielandt spectral perturbation (2026-12-05)
 
 **Classical sources.** Alan J. Hoffman and Helmut W. Wielandt proved the normal-matrix perturbation inequality. Garrett Birkhoff and John von Neumann are credited for the permutation decomposition, and Philip Hall for the finite matching theorem. Djalil Chafaï gives a modern account of the spectral proof and the Jordan perturbation precedent. [Source register](sources/SOURCES.md#ch07-hoffman-wielandt-sources)
