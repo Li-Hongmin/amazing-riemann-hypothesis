@@ -164,4 +164,6 @@ $$
 
 This derivation uses the regular extension hypothesis. The pushforward definition already works with the homeomorphism alone.
 
+A regular real-analytic open boundary arc supplies that regularity locally. The proof uses two reflected charts and gives the arclength formula for every Borel subset of the arc. [Analytic boundary arcs and arclength density](ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
+
 **Source-reading scope.** The pinned formal disk development has kernel and harmonic representation declarations. The external A2 archive also constructs a continuous closed-ball extension with all contained subdisk means. Its direct consumers use those disk means or a punctured-disk comparison. In P13 the two specified Abel sums use summable majorants for holomorphy and an identity from the germ at $2$. The near-one estimate uses Cauchy on its specified interior circle. The Jordan-domain Dirichlet problem, harmonic measure, and the examples here are classical analysis. Their proofs carry no new arithmetic, zero-count, or RH claim. [P13 local limit](04-auxiliary-prime-pairs-and-host-fields.md#p13-derivative-limit) · [Source map and bibliography](../sources/SOURCES.md#ch04-jordan-harmonic-sources)

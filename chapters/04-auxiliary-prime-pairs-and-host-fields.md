@@ -46,6 +46,8 @@ The [Jordan boundary companion](CARATHEODORY_JORDAN_BOUNDARY_TEXTBOOK_EN.md) pro
 
 The Dirichlet companion uses that closure homeomorphism to transfer continuous boundary values and construct the harmonic measure at each interior point. [Dirichlet problem and harmonic measure](JORDAN_DIRICHLET_AND_HARMONIC_MEASURE_TEXTBOOK_EN.md)
 
+On a regular analytic part of the boundary the Riemann map and its inverse extend biholomorphically across the arc. The local derivative gives harmonic measure per unit arclength. [Analytic boundary arcs and harmonic measure density](ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
+
 [§4.10.34](#p13-analytic-identity) proves analytic uniqueness and traces its use in the same Abel equality and in the even completed functional equation.
 
 [§4.10.34.1](#normed-completion-analytic-transport) constructs the linear isometry into the normed completion and follows an analytic expansion and its zero germ through that map.
