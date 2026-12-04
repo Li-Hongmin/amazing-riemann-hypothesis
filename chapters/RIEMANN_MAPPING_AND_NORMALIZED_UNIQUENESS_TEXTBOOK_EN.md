@@ -162,6 +162,8 @@ Suppose $f,g:\Omega\to\mathbb D$ are biholomorphic and both normalized at $z_0$.
 
 **What extremality specifies.** The normalization fixes the phase of the derivative. Its magnitude is determined by the domain and the base point, as the two examples show. The proof constructs a holomorphic inverse on the open image and requires no regularity of the boundary of $\Omega$.
 
+**Jordan boundaries.** When the target is a bounded Jordan domain, the [boundary companion](CARATHEODORY_JORDAN_BOUNDARY_TEXTBOOK_EN.md) extends the inverse of this normalized map to a homeomorphism of closures.
+
 **Neighboring convergence tools.** The extremal sequence is chosen by its derivative norm, and a single Montel subsequence suffices. The [Vitali companion](HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) addresses convergence of an entire sequence when its pointwise values on an interior accumulation set have already been specified. The [Runge companion](RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md) concerns polynomial approximation and its use in the Chapter 17 counterexample to pointwise differentiation.
 
 ## The local limit in the actual P13 arguments

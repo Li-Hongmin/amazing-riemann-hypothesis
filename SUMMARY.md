@@ -57,6 +57,7 @@
   - [Vitali’s convergence theorem for holomorphic sequences](chapters/HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md)
   - [Riemann mapping and normalized uniqueness](chapters/RIEMANN_MAPPING_AND_NORMALIZED_UNIQUENESS_TEXTBOOK_EN.md)
   - [The area theorem and Koebe’s one-quarter theorem](chapters/AREA_THEOREM_AND_KOEBE_QUARTER_TEXTBOOK_EN.md)
+  - [Carathéodory’s boundary theorem for Jordan domains](chapters/CARATHEODORY_JORDAN_BOUNDARY_TEXTBOOK_EN.md)
   - [Runge’s polynomial approximation theorem](chapters/RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md)
   - [Phragmén–Lindelöf on a vertical strip](chapters/04-vertical-strip-phragmen-lindelof.md)
   - [Hadamard’s three-circles theorem](chapters/HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md)
