@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 13 Steinberg character from alternating flags (2026-12-04)
+
+**Classical and community sources.** Robert Steinberg supplies the original representation and degree theorem. Curtis, Iwahori, Kilmoyer and Solomon supply the historical parabolic-character and Weyl-group sign formulas. Jean-Pierre Serre gives the finite-group character background. Levent Alpöge with Claude supply the A2 Harish–Chandra, double-coset and signed-character interfaces. The Mathlib community supplies the pinned pairing, character and semisimplicity proofs. [Sources](sources/SOURCES.md#ch13-steinberg-flags-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English all-dimensions companion, including the two-sided representatives, explicit signed cancellations and complete two- and three-dimensional calculations. Traced the original pairing inputs to their actual archive callers. [Textbook](chapters/13-steinberg-alternating-flags.md)
+
 ## Chapter 11 upper ramification and Herbrand (2026-12-04)
 
 **Classical and community sources.** Jacques Herbrand gives the original quotient calculation. Jean-Pierre Serre presents the real change of numbering and credits John Tate’s proof of the coset displacement formula. Levent Alpöge with Claude supply the A2 change of parameter, quotient proof bodies and consumers. The Mathlib community supplies the pinned finite sums, valuation, polynomial, Galois and real-order infrastructure. [Source ledger](sources/SOURCES.md#upper-ramification-and-herbrand-sources)

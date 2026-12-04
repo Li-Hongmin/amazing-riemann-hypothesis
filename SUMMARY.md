@@ -275,6 +275,7 @@
   - [13.4.34 Principal ideal chains and finite irreducible factorization](chapters/13-principal-ideal-accp.md)
   - [13.4.35 Coefficient primes and primitive polynomial factors](chapters/13-coefficient-primes-and-primitive-factors.md)
   - [13.4.36 One denominator for a polynomial and its coefficient lift](chapters/13-finite-common-denominator-polynomial-lift.md)
+  - [13.4.37 The Steinberg character from alternating flags](chapters/13-steinberg-alternating-flags.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->

@@ -65,6 +65,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.28](#13428-why-the-harishchandra-product-commutes) proves the exchange of two adjacent Harish–Chandra factors by anti-diagonal transposition and transpose similarity [Lean, read].
 
+[§13.4.37 The Steinberg character from alternating flags](13-steinberg-alternating-flags.md) [Expository] applies the relative-position pairing of §13.4.17 to trivial flag characters. It identifies the Steinberg constituent in every dimension, with full calculations over $\mathbb F_2$ in dimensions two and three.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
