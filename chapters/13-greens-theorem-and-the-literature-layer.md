@@ -1063,7 +1063,7 @@ Write $1=\sum_i r_i a_i$ with $r_i$ algebraic integers and $a_i\in A$. In the ad
 
 *Proof.* Take an admissible subgroup $E$ and its prime $\ell$. An element of order prime to $\ell$ is central because it is a power of its own central $\ell^j$th power. For a Sylow $p$-subgroup $Q$ of $E$, if $\ell=p$, the index of $Z(E)Q$ divides both $[E:Z(E)]$ and $[E:Q]$, which are coprime. Thus $E=Z(E)Q$ and $Q$ is normal. If $\ell\ne p$, $Q$ is central and again normal. Schur–Zassenhaus gives a complement $H$ of order prime to $p$. The two factors commute because $H$ is central in the first case and $Q$ is central in the second. The quotient $E/Q$ identifies with $H$, giving a homomorphism $\pi:E\to H$.
 
-The finite-group companion proves Schur–Zassenhaus for abelian normal Hall kernels and constructs the conjugacy of their complements. Here the normal Sylow kernel can be nonabelian, so the complement used above comes from the general existence theorem [Lean]. [§13.4.46](13-abelian-hall-complements.md)
+The general Schur–Zassenhaus existence theorem [Lean] supplies this complement even when the normal Sylow kernel is nonabelian. [§13.4.48](13-schur-zassenhaus-existence.md) proves existence by induction on group order, using the abelian-kernel averaging theorem of [§13.4.46](13-abelian-hall-complements.md).
 
 [§13.4.47](13-frattini-burnside-basis.md) explains how prime-order quotients detect generating sets in a finite $p$-group. It uses the dihedral group from the monomial-basis example to illustrate the Frattini quotient and computes the corresponding quaternion and elementary abelian examples.
 
