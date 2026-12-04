@@ -1476,6 +1476,8 @@ limit's measurability before the scalar domination step. The Hölder product con
 
 ## Chapter 6 local period comparison (P7)
 
+The one-variable Tate algebra has a classical companion on closed ideals and finite residue fields. Its source register compares the finite-polynomial step, the Breuil–Kisin disc and the formal adic division. [Ideals in the one-variable Tate algebra](../chapters/IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md) · [Source register](../sources/SOURCES.md#one-variable-tate-ideals-sources)
+
 | Section | Local proof body and actual handoff | Review |
 |---|---|---|
 | [§6.4.24](../chapters/06-stepanovs-method-and-multiplicity.md#dpst-unramified-rank-bound) | Local R3 [Lean, read] for `linearIndepOn_of_fixed`, `rank_DpstUr_le` and the direct `isPst_of_isCrys` consumer. The finite compositum fixes periods, and the constant inclusion transfers crystalline independence. | Same-source initial review established five items within the named hypotheses. Run `ssaudit-rhbook-ch06-dpst-rank-1126a-11251209-11251333`. |

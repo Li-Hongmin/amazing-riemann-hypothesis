@@ -56,6 +56,8 @@ The polynomial calculation between exact root towers, Eisenstein and the Gauss s
 
 For a restricted series, division and preparation give a monic polynomial carrying the zeros on the closed unit disc. [Weierstrass division and preparation on the closed unit disc](WEIERSTRASS_DIVISION_AND_PREPARATION_ON_THE_CLOSED_DISC_TEXTBOOK_EN.md)
 
+Minimizing the last Gauss index gives a generator for each ideal, and the prepared polynomial describes the quotient and its residue fields. [Ideals in the one-variable Tate algebra](IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
+
 Over a complete discretely valued field, the same slope data give factors over the base field and a single-segment irreducibility test. [Newton slope factorization and single-segment irreducibility](NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
 
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation) · [Constructing the Krull topology (§6.4.42)](#group-filter-basis-to-krull-topology)

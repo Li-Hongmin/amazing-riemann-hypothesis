@@ -68,6 +68,8 @@ For uniqueness and the exact norm, consider any expression $Qg+r$ with $r\in V_d
 
 ## Weierstrass preparation
 
+For ideal generators, quotient norms and maximal ideals, apply this preparation and the preceding division theorem in the next companion. [Ideals in the one-variable Tate algebra](IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
+
 **Theorem (preparation).** With $a,d,G,p,c$ as above, there are a unique unit $u\in A^\times$ and a unique monic distinguished $P\in K[T]$ of degree $d$ such that $g=uP$. They satisfy
 $$
 \|P\|=1,\qquad \|u\|=|a|,\qquad \|u^{-1}\|=|a|^{-1},\qquad
