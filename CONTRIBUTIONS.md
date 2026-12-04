@@ -99,6 +99,14 @@
 
 **This book.** Hongmin Li with OpenAI Codex developed the classical finite-dimensional proof and the calculated family, with the closed pseudospectrum, normal control and defective limit. [Companion](chapters/07-bauer-fike.md)
 
+## Chapter 7 Davis–Kahan spectral subspaces (2026-12-05)
+
+**Classical sources.** Chandler Davis and W. M. Kahan established the sin-theta perturbation theory. Yi Yu, Tengyao Wang, and Richard J. Samworth give a finite symmetric formulation, and Nicholas J. Higham describes the Sylvester integral. [Sources](sources/SOURCES.md#ch07-davis-kahan-sources)
+
+**Formal sources.** The Mathlib community supplies the pinned Rayleigh, Hermitian spectral, orthogonal projection, singular-value, and matrix exponential components. Levent Alpöge with Claude supply the actual inverse-Gram and algebraic spectral-projector arguments. [Pinned declarations and consumers](sources/SOURCES.md#ch07-davis-kahan-sources)
+
+**This book [Expository].** Hongmin Li with OpenAI Codex wrote the finite Hermitian proof in operator norm, the equal-rank projection identity, and the worked calculations with the gap and nonnormal counterexamples. [Companion](chapters/07-davis-kahan.md)
+
 ## Chapter 7 Schur–Horn and prescribed diagonals (2026-12-05)
 
 **Classical authors.** Issai Schur proved the diagonal prefix inequalities. Alfred Horn proved the real orthogonal realization. Ky Fan supplied the variational precedent for sums over orthonormal families. Terence Tao gives a finite Hermitian partial-trace formulation. The Birkhoff–von Neumann decomposition is reused from the existing Hoffman–Wielandt companion. [Source register](sources/SOURCES.md#ch07-schur-horn-sources)

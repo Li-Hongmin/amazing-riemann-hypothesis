@@ -156,6 +156,7 @@
   - [The numerical range and the Toeplitz–Hausdorff theorem](chapters/07-numerical-range.md)
   - [The Hoffman–Wielandt inequality for normal matrices](chapters/07-hoffman-wielandt.md)
   - [Schur–Horn and diagonals with prescribed spectrum](chapters/07-schur-horn.md)
+  - [Davis–Kahan and Hermitian spectral subspaces](chapters/07-davis-kahan.md)
   - [Bauer–Fike and the sensitivity of a diagonalizable matrix](chapters/07-bauer-fike.md)
   - [Jordan chains, sums of powers, and matrix exponentials](chapters/07-jordan-chains-and-matrix-exponentials.md)
   - [Reversible Markov chains: spectral gaps, Poincaré, and Cheeger bounds](chapters/07-reversible-markov-gap.md)

@@ -3514,6 +3514,8 @@ The [Hoffman–Wielandt companion](07-hoffman-wielandt.md) uses inner-product co
 
 The [Schur–Horn companion](07-schur-horn.md) characterizes diagonals with a prescribed Hermitian spectrum. It proves the projection trace bound and constructs one orthogonal change of basis by successive compressions. Its source notes follow the finite inverse-Gram trace sum to the explicit spectral gap calculation.
 
+The [Davis–Kahan companion](07-davis-kahan.md) uses the Hermitian eigenvalue bound and an ordered Sylvester equation to control the spectral projection and the largest angle between two separated top eigenspaces. Its source notes trace the single inverse-Gram spectral projections and their finite-net consumer.
+
 The [Bauer–Fike companion](07-bauer-fike.md) uses the resolvent to bound eigenvalue displacements and pseudospectra for a diagonalizable matrix in terms of its eigenbasis condition number.
 
 The [Jordan chains companion](07-jordan-chains-and-matrix-exponentials.md) shows how a finite matrix’s nilpotent shifts contribute polynomial factors to powers, finite sums of powers, and matrix exponentials.
