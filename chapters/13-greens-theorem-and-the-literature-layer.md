@@ -81,6 +81,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.44 The Frobenius kernel theorem](13-frobenius-kernel-theorem.md) [Expository] uses induction of degree-zero virtual characters to make the fixed-point-free elements and identity into the kernel of an ordinary representation. The examples are the three-point symmetric group, the affine line over the field of five elements, and the four-point alternating group.
 
+[§13.4.45 Goursat’s lemma for subgroups of a finite direct product](13-goursat-lemma.md) [Expository] classifies subgroups by their two projections and an isomorphism between quotients. The external tensor background is in [§13.4.9.6](#13496-from-whittaker-dimension-to-the-twisted-base-level-sum).
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
