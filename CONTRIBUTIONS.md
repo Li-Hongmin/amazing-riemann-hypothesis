@@ -4721,3 +4721,8 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 
 - Harald Cramér supplies the historical fixed-deviation result, Hugo Touchette the bilingual edition, Rick Durrett the textbook half-line treatment, and David Gamarnik the modern open- and closed-set formulation in the cited lecture. The Mathlib file headers credit Rémy Degenne for the tilt and log-moment development, Etienne Marion for the infinite product measure, and Sébastien Gouëzel for the strong law. The source register identifies the community’s remaining integral, product and convergence interfaces. [Versions, pages and declarations](sources/SOURCES.md#ch12-cramer-sources)
 - Hongmin Li with OpenAI Codex gives the bounded-law exposition with the explicit finite-product change of measure, compact closed-set upper bound, open-set lower bound, boundary cases and two hand-worked examples. [Textbook](chapters/12-cramer-large-deviations-for-bounded-iid-means.md)
+
+### Chapter 12 · The lattice local central limit theorem for finite iid sums
+
+- Rick Durrett supplies the cited classical lattice theorem and Fourier proof precedent. The NIST DLMF supplies Stirling’s expansion. The Mathlib community supplies the pinned characteristic-function, independent-sum, Fubini and Fourier bodies. Levent Alpöge with Claude supplies the A2 real-line convolution and kernel proofs read at the named use sites. [Sources](sources/SOURCES.md#ch12-lattice-local-clt-sources)
+- Hongmin Li with OpenAI Codex supplies the English finite-support exposition, the arithmetic proof of maximal span, the explicit uniform Fourier error budget, worked calculations and boundary analysis, and the source and consumer cross-references. [Textbook](chapters/12-lattice-local-central-limit-theorem.md)

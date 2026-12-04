@@ -363,6 +363,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Cramér’s large-deviation principle for bounded iid means](12-cramer-large-deviations-for-bounded-iid-means.md) gives the logarithmic upper bound on closed sets and lower bound on open sets using exact exponential moments and a change to a tilted product law. [Expository]
 
+[The lattice local central limit theorem](12-lattice-local-central-limit-theorem.md) estimates single-point probabilities uniformly for finite iid sums and explains how the maximal span and moving coset enter the Gaussian approximation. [Expository]
+
 The probability companion proves almost sure convergence of first-moment-bounded real martingales and identifies the extra tail condition for convergence in $L^1$. [Expository] [Doob upcrossings and martingale convergence](12-doob-upcrossings-and-martingale-convergence.md)
 
 The next probability companion gives the stopping-event test, proves bounded and uniformly integrable optional sampling, and computes two random-walk exits. [Optional sampling and exit times](12-optional-sampling-and-exit-times.md)
