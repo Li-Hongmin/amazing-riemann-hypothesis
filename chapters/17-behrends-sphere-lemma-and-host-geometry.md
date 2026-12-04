@@ -143,6 +143,10 @@ The Plünnecke–Ruzsa companion starts from an upper bound on $|A+B|/|A|$ and c
 
 The small-tripling companion uses the same Ruzsa inputs to cover $4A$ by translates of $2A$ in finite abelian groups. Its subgroup example has tripling ratio one and violates the host relation condition. [Small tripling and approximate subgroups](17-small-tripling-and-approximate-subgroups.md)
 
+<a id="p13-finite-order-companion"></a>
+
+In a finite partial order, strict comparisons can be joined into chains. Dilworth’s theorem measures the minimum chain partition by the largest antichain, and Kőnig’s matching–cover construction produces both witnesses. The host’s `NoRel` field requires a bounded integer relation exclusion among triples. [Finite posets, matchings, and Dilworth’s theorem](17-dilworth.md) · [Declaration map](../sources/SOURCES.md#ch17-dilworth-sources)
+
 Pause and test whether a naive construction of $T_2 \subset \{1, \dots, N\}$ ($N := \lfloor n_0 / (4 L_w) \rfloor$)
 could satisfy both `NoRel T2 Lw` and $\lvert T_2 \rvert \ge x^{-\varepsilon}\,\varphi.\mathrm{ord}$ [Expository]:
 
