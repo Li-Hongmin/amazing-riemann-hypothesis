@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 17 Erdős–Ko–Rado theorem (2026-12-05)
+
+**Classical work.** Paul Erdős, Chao Ko and Richard Rado supply the sharp intersecting-family bound. G. O. H. Katona supplies the circle method. Péter Frankl and Norihide Tokushige give the rotation-quotient treatment and arc pairing. [Original editions and pages](sources/SOURCES.md#ch17-ekr-sources)
+
+**Community formalization.** Mathlib credits Bhavik Mehta and Yaël Dillies for the Kruskal–Katona file containing the EKR proof, Yaël Dillies for the intersecting-family file, and Ching-Tsun Chou, Chris Wong and Yaël Dillies for the numbering and prefix file. The Atlas contributors supply a separate wrapper that calls the Mathlib theorem. [Pinned declarations and uses](sources/SOURCES.md#ch17-ekr-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English circle proof with explicit modular exclusions, the fixed-set counting bijection and the detailed boundary examples. Read and mapped the corresponding formal upper bound and its actual suppliers, and linked the lesson to the existing finite-set background. [English companion](chapters/17-erdos-ko-rado.md)
+
 ## Chapter 17 Janson’s inequality (2026-12-05)
 
 **Classical work.** T. E. Harris supplies product association. Svante Janson, Tomasz Łuczak and Andrzej Ruciński supply the no-occurrence bound. Zhao’s Fall 2022 notes give the conditional proof following Boppana–Spencer with Warnke’s modification. Moser and Tardos give the LLL statement used for comparison. [Literature and pages](sources/SOURCES.md#ch17-janson-sources)
