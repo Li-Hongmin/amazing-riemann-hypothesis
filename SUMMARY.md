@@ -100,6 +100,7 @@
   - [Riesz’s lemma and the finite-dimensional compactness boundary (§6.4.15.2)](chapters/06-riesz-compactness-boundary.md)
   - [Eisenstein irreducibility and shifted polynomials](chapters/EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md)
   - [Lifting coprime monic factors over a complete DVR](chapters/COMPLETE_DVR_COPRIME_FACTOR_HENSEL_TEXTBOOK_EN.md)
+  - [Polynomial resultants and discriminants](chapters/06-polynomial-resultants-and-discriminants.md)
   - [Last dominant coefficients and roots in a closed ball](chapters/NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md)
   - [Newton slope factorization and single-segment irreducibility](chapters/NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
   - [Sturm chains, repeated roots, and real root isolation](chapters/STURM_CHAINS_AND_REAL_ROOT_ISOLATION_TEXTBOOK_EN.md)

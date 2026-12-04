@@ -5461,6 +5461,8 @@ by $v/1$ gives $(ax)\otimes_R y=x\otimes_R(ay)$, where on the right one first mo
 
 #### The universal coprime factorization ring and its residue points
 
+For the fixed-size determinant, its degree-drop rules and the monic quotient calculation used here, see [Chapter 6, polynomial resultants and discriminants](06-polynomial-resultants-and-discriminants.md).
+
 The [fraction construction](#how-localization-fractions-determine-the-extension-map) explains the general localization used here, including the unique extension of the same coefficient map after the Jacobian becomes a unit.
 
 **Motivation.** A monic polynomial over a ring $R$ may have two specified coprime monic factors after passage to the residue field at a prime $P$. The preceding [finiteness theorem](#why-the-universal-monic-factorization-ring-is-finite) concerns the ring of all ordered monic factorizations. To use the decomposition in a polynomial quotient over the base, we need actual polynomials whose product is the image of the original polynomial. We also need a point at which these particular factors give back the specified pair. In [idempotent lifting](#lifting-idempotents-in-finite-algebras), this point keeps the base residue field fixed while the factors give a Bézout projector. That projection is used in the simple-root construction behind [Henselian norms of fixed units](#lifting-fixed-units-as-norms-in-henselian-rings). [Pinned declarations](../sources/SOURCES.md#chapter-12-the-universal-coprime-factorization-ring)

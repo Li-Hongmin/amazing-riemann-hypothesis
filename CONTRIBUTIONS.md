@@ -4392,6 +4392,12 @@ Kiran S. Kedlaya supplies the cited classical Newton polygon exposition. Levent 
 - **Johan Commelin, Andrew Yang and the Mathlib community** supply the fixed Henselian interface and scalar completeness instance, and the universal coprime factorization and étale isolation used in Chapter 12. **Levent Alpöge with Claude** provide the A2 applications to local norms, endomorphisms and finite-algebra projectors. [Pinned source register](sources/SOURCES.md#chapter-6-coprime-factor-hensel-lifting)
 - **Hongmin Li with OpenAI Codex** wrote the complete-DVR coefficient proof and worked examples, traced the interface to the actual A2 call sites, and linked the companion to the established Chapter 6 and 12 readings. [Companion](chapters/COMPLETE_DVR_COPRIME_FACTOR_HENSEL_TEXTBOOK_EN.md)
 
+## Chapter 6 polynomial resultants and discriminants
+
+- **Classical attribution.** The Sylvester determinant, resultant root products and discriminant normalization are classical. Pablo A. Parrilo gives the companion-matrix and discriminant formulas in Lecture 6. The Stacks Project Authors give the monic coefficient Jacobian example and its étale use. [Literature and editions](sources/SOURCES.md#chapter-6-polynomial-resultants-and-discriminants)
+- **Formal and community contributions.** Kenny Lau, Anne Baanen and Andrew Yang are credited in Mathlib’s resultant file. Andrew Yang supplies the universal factorization and étale isolation used by the Chapter 12 consumer. Levent Alpöge with Claude supply the A2 algebraic call sites. [Pinned declarations and calls](sources/SOURCES.md#chapter-6-polynomial-resultants-and-discriminants)
+- **Hongmin Li with OpenAI Codex** wrote the bounded determinant proofs, the monic quotient proof and the examples, and traced the fixed-size and unit conditions into the original consumers. [Textbook](chapters/06-polynomial-resultants-and-discriminants.md)
+
 ## Chapter 4 · Hadamard’s three-circles theorem
 
 - **Jacques Hadamard and Ian Tice.** Hadamard recorded the entire-function convexity statement in 1896. Tice’s lectures give the annulus estimate and its reduction to three lines by the exponential map. [Literature](sources/SOURCES.md#ch04-three-circles-sources)
