@@ -76,6 +76,7 @@
   - [Finite-field normal bases and their trace duals](chapters/05-finite-field-normal-bases.md)
   - [Chevalley–Warning and nonzero common zeros](chapters/05-chevalley-warning.md)
   - [Finite abelian Fourier support and all equality cases](chapters/FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md)
+  - [The weighted undirected matrix-tree theorem](chapters/05-weighted-matrix-tree.md)
   - [Finite abelian Hausdorff–Young inequality](chapters/FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md)
   - [Finite Bochner representation and the circulant Gram spectrum](chapters/FINITE_ABELIAN_BOCHNER_AND_GRAM_SPECTRUM_TEXTBOOK_EN.md)
   - [Shannon entropy and finite Fourier uncertainty](chapters/FINITE_FOURIER_SHANNON_ENTROPY_TEXTBOOK_EN.md)

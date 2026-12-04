@@ -4344,6 +4344,12 @@ Kiran S. Kedlaya supplies the cited classical Newton polygon exposition. Levent 
 - **Archive and Mathlib.** Levent Alpöge with Claude supply A2's local logarithmic derivative, divided-slope construction and Laplace-pole proof chain. The pinned Mathlib file authors are Sébastien Gouëzel for analytic uniqueness, Yury Kudryashov for the complex differentiability-to-analyticity bridge, and Vincent Beffara for locally uniform limits. [Declaration map](sources/SOURCES.md#chapter-3-canonical-products)
 - **Open-book exposition.** Hongmin Li with OpenAI Codex provide the two hand calculations, compact-tail proof for variable orders, entire-factor proof, and comparison with the published principal-parts companion and the local A2 calculation. [Textbook companion](chapters/COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.md)
 
+### Chapter 5 · The weighted undirected matrix-tree theorem
+
+- Kirchhoff’s classical tree theorem, the Cayley–Borchardt count, and the exposition by David G. Wagner and by Russell Lyons and Yuval Peres are credited in the source record. The three-candidate directed tree enumeration contributes the cited finite cross-check. [Classical and finite sources](sources/SOURCES.md#chapter-5-weighted-matrix-tree)
+- The Mathlib community supplies the finite sum, determinant, unsigned incidence, simple-graph Laplacian and finite character producers read at the fixed pin. The pinned files credit Kenny Lau, Chris Hughes and Anne Baanen for determinant basics, Gabriel Moise, Yaël Dillies and Kyle Miller for unsigned incidence, and Adrian Wüthrich for the graph Laplacian. Levent Alpöge with Claude supplies the archived rectangular Cauchy–Binet proofs and applications, together with the Fourier, finite averaging and square Gram determinant consumers. [Declaration and call-site map](sources/SOURCES.md#chapter-5-weighted-matrix-tree)
+- Hongmin Li with Codex assistance supplies the English exposition of the classical proof, the finite Fourier calculation for a cycle, and the original rational examples. [Chapter](chapters/05-weighted-matrix-tree.md)
+
 ## Chapter 5 · Shannon entropy and finite Fourier uncertainty
 
 - **Classical literature.** Hans Maassen and J. B. M. Uffink give the finite-dimensional entropy bound for two bases. John Gilbert and Ziemowit Rzeszotnik give the finite Fourier norm theorem in the counting-unitary convention. [Published sources](sources/SOURCES.md#finite-fourier-shannon-entropy-sources)
