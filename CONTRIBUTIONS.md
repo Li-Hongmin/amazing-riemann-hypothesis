@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 10 finite-length decomposition (2026-12-05)
+
+**Classical work.** Hans Fitting supplies the endomorphism decomposition. The uniqueness theorem follows the classical Krull–Remak–Schmidt tradition. Michael Atiyah and Henning Krause supply the source comparisons for the chain, locality and exchange arguments. [Classical sources](sources/SOURCES.md#chapter-10-finite-length-decomposition-sources)
+
+**Community and archive contributions.** Mathlib contributors supply the kernel and image chains, Fitting complement, finite-length, projection and local-ring interfaces. The pinned file headers credit Chris Hughes in Artinian modules, Mario Carneiro and Kevin Buzzard in Noetherian modules, Junyan Xu in finite length, Yury Kudryashov in projections, Oliver Nash in nilpotents, and Kenny Lau, Chris Hughes and Mario Carneiro in local rings. Levent Alpöge with Claude supply the A2 ordinary projector and its adic use, and the P11 relation and length arguments. [Declaration ledger](sources/SOURCES.md#chapter-10-finite-length-decomposition-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the finite-length proofs, explicit exchange maps and mixed torsion and dual-number calculations, and followed the pinned declaration bodies to their call sites. [English companion](chapters/10-finite-length-decomposition.md)
+
 ## Chapter 3 Abel–Plana summation (2026-12-04)
 
 **Classical attribution.** The summation formula bears the names of Niels Henrik Abel and Giovanni Plana. A. A. Saharian records the half-line identity and its boundary arcs. [Saharian, §2, (2.16)](https://arxiv.org/abs/0708.1187)

@@ -648,6 +648,8 @@ in $\det(\varepsilon M + 1)$ is $\det M$ (Mathlib `coeff_det_X_add_C_card`,
 
 #### The Fitting-ideal step: relations force determinants into the congruence ideal
 
+The [finite-length companion](10-finite-length-decomposition.md) proves Fitting's stable-kernel and stable-image decomposition for a single endomorphism, then proves Krull–Schmidt for indecomposable summands. Here the Fitting ideals arise from minors of the relations below.
+
 Recall the objects of `CutDetOrd.main`
 (`src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LengthHeckeValueIdealLeDeterminantBound.lean:59`).
 
