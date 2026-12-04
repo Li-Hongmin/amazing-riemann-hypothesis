@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 13 modular group algebra of a finite $p$-group (2026-12-05)
+
+**Classical work.** Peter Webb gives the simple-module and radical description and poses elementary abelian and dihedral radical-layer exercises. Irving Kaplansky gives the group-algebra nilpotence proof by triangularization. [Versions and pages](sources/SOURCES.md#ch13-p-group-algebra-sources)
+
+**Community and archive contributions.** Mathlib's cited files credit Chris Hughes, Thomas Browning and Snir Broshi for the $p$-group infrastructure, Oliver Nash for the nilpotence file, Kenny Lau, Chris Hughes and Mario Carneiro for the local-ring file, and Junyan Xu for the module radical file. Levent Alpöge with Claude supply the augmentation sequence, the characteristic-$p$ fixed-vector and detection bodies, and the ordinary Green consumers. [Pinned bodies and call sites](sources/SOURCES.md#ch13-p-group-algebra-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the central-coset proof and the ordered $|P|$-factor cutoff, the unit and simple-module arguments, and the explicit Klein four and dihedral computations. Mapped the existing formal components and their consumers. [English textbook](chapters/13-p-group-algebra-in-characteristic-p.md)
+
 ## Chapter 17 Delsarte’s binary Hamming bound (2026-12-05)
 
 **Classical work.** Philippe Delsarte supplies the association-scheme inequalities, the Hamming weight-class character sum and the LP bound. Robert J. McEliece, Eugene R. Rodemich, Howard Rumsey Jr. and Lloyd R. Welch state the binary polynomial certificate explicitly. [Published editions and pages](sources/SOURCES.md#ch17-delsarte-hamming-sources)

@@ -103,6 +103,8 @@ that `core_gm` takes as hypotheses and that are *proved* elsewhere in the archiv
 
 **P16 finite-group background (§13.4.51).** Proposition 13.11 uses pinned complement existence and the quotient equivalence. The separate A2 local lift uses the abelian-kernel comparison `lu_conj` in `lu_abs`, which corrects the Frobenius lift before assembling a homomorphism. The solvable-kernel induction is [Expository] and uses the proved average of §13.4.46. [Companion](../chapters/13-schur-zassenhaus-solvable-conjugacy.md) · [Sources](../sources/SOURCES.md#ch13-solvable-conjugacy-sources)
 
+**P16 modular comparison (§13.4.52).** The [companion](../chapters/13-p-group-algebra-in-characteristic-p.md) proves the augmentation-ideal bound and simple left module classification in characteristic $p$. The pin supplies the center, group-algebra lift, geometric inverse, and radical definitions and lemmas. A2 uses the separate orbit-span proof on the characteristic-$p$ detector branch and the complex Maschke and Schur supplies on the P16 branch. [Source map](../sources/SOURCES.md#ch13-p-group-algebra-sources)
+
 **P16 and choice of coordinates.** The map in §13.4.9 takes (I1) through
 `exists_cusp_of_regular`, then compares the root sums on every invariant
 restriction in the common finite layer. The recursive transport is an
