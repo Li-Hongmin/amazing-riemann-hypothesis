@@ -26,5 +26,6 @@
 - [§6.4.39 Recovering exact root towers from their residues](06-stepanovs-method-and-multiplicity.md#perfection-exact-root-towers) proves the multiplicative reduction equivalence and identifies what the fitted core reads from each recovered tail.
 - [§6.4.40 The valuation ring and its uniformizer](06-stepanovs-method-and-multiplicity.md#discrete-valuation-ring-production) derives the local coefficient ring structure and the unit test used in Chapters 6 and 19.
 - [Eisenstein irreducibility and shifted polynomials](EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md) uses the same fraction field to prove the coefficient criterion and compute two families of examples.
+- [Last dominant coefficients and roots in a closed ball](NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md) proves the finite polynomial root count and explains the largest tie index used in [§6.4.19](06-stepanovs-method-and-multiplicity.md#acris-gauss-slope).
 
 [Chapter 6, P7](./06-stepanovs-method-and-multiplicity.md) · [Proof map](../notes/proof-map.md#chapter-6-period-comparison)

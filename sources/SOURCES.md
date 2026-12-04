@@ -20376,3 +20376,88 @@ The hypotheses `EAtH`, `CoreAtH`, `ThinScales` and `CostWindows` and imported ar
 | `src/Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean` | `8871c7b007650900936033e9d830127bdd116de6fe04ce5f567a996714eea5a3` |
 | `src/Formalism/ThickAverageLoss/PartnersToFactorsAt.lean` | `bebc91c34ad8abca4bdea86738be95217a72884c9fb7397ea73b91d723a5c39e` |
 | `src/Formalism/ThickAverageLoss/ThickAverageProofs/ThickAverage.lean` | `4fd7ef8b506a89b5d19dba160cfc74c28fcc329b05a8f6654670876c17c4bcc6` |
+
+<a id="closed-ball-root-count-source"></a>
+
+## Chapter 6 source map for last dominant coefficients and closed-ball roots
+
+The [companion](../chapters/NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md) uses [A2](#a2), Levent Alpöge with Claude, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Archive paths below are relative to `lean/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/`. The manifest at `lean/lake-manifest.json:6–13` pins Mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`, and `lean/lean-toolchain:1` pins Lean `v4.33.1`. The archive members in the fingerprint table were compared byte for byte with the external extracted files used in the reading. R3 here is author-level reading of the stated spans. Kernel replay, compiled declaration reachability from `Main` and independent review remain [Open].
+
+### A2 declarations and read ranges
+
+| Declaration | File and lines | Local reading and role |
+|---|---|---|
+| `GlobalTheory.newton_step_root_in_disc` | `NewtonPolygonLastDominantIndexMulXSubC.lean:6–87` | [Lean, read] :14–23 supplies the coefficient equations and ultrametric bound, :25–47 protects the shifted term at the new index, and :49–87 bounds all weights and gives strictness beyond it. |
+| `GlobalTheory.T.newtonPolygon_lastDominantIndex_mul_X_sub_C` | `NewtonPolygonLastDominantIndexMulXSubCStatement.lean:6–7` | [Lean, read] Forwards the body including equality at the radius. |
+| `GlobalTheory.rcout_coeff_succ`, `rcout_coeff_zero`, `rcout_ultra` | `NewtonPolygonDominantIndexXSubCMul.lean:6–8,10–12,14–17` | [Lean, read] Coefficient at a successor, coefficient at zero, and the strong inequality for a difference, respectively. |
+| `GlobalTheory.newton_step_root_outside_disc` | `NewtonPolygonDominantIndexXSubCMul.lean:19–90` | [Lean, read] :22–55 gets the global comparison, :57–70 the strict tail. At :72–89 the reverse inequality is obtained by expressing the scalar term as shifted term minus product coefficient. The textbook uses the equivalent unequal-norm rule. |
+| `GlobalTheory.T.newtonPolygon_dominant_index_X_sub_C_mul` | `NewtonPolygonDominantIndexXSubCMulStatement.lean:6–7` | [Lean, read] Forwards the outside body at the unchanged index. |
+| `GlobalTheory.dominantIndex_prod_X_sub_C` | `CardRootsClosedBallEqDominantIndex.lean:9–40` | [Lean, read] Nonzero constant base case :19–28. On the cons step :29–40, `filter_cons` and the linear-factor lemmas use the same comparison on the newly added root. |
+| `GlobalTheory.card_roots_closedBall_eq_dominantIndex` | `CardRootsClosedBallEqDominantIndex.lean:42–48` | [Lean, read] Instantiates the product lemma at the original `f.roots` and `f.leadingCoeff` and rewrites to the original polynomial over the same algebraically closed field. |
+| `GlobalTheory.T.card_roots_closedBall_dominant_coeff` | `CardRootsClosedBallEqDominantIndexStatement.lean:7–8` | [Lean, read] Public forwarding statement of the two coefficient inequalities. |
+| `GlobalTheory.card_roots_le_radius_bounds` | `CardRootsClosedBallBoundsUltrametric.lean:8–31` | [Lean, read] Direct consumption at :19 with the original `K f ρ`, after checking `f ≠ 0` via the specified nonzero coefficient. The two contradictions at :22–31 give one-sided tests. |
+| `GlobalTheory.T.card_roots_closedBall_bounds_ultrametric` | `CardRootsClosedBallBoundsUltrametricStatement.lean:7–8` | [Lean, read] Forwards both tests unchanged. |
+| `GlobalTheory.roots_taylor_eq_map_sub`, `coeff_sum_monomial_pow`, `coeff_sum_monomial_small` | `FewRootsSmallDisc.lean:9–13,15–26,28–48` | [Lean, read] Translates roots with multiplicities, identifies the coefficients at prime-power degrees, and bounds every later weight including degrees outside the support. |
+| `GlobalTheory.few_roots_small_disc` | `FewRootsSmallDisc.lean:50–96` | [Lean, read] Translates the filter at :57–60, uses the Taylor estimate at :64–71, and applies the upper test at :96 on `H = taylor W G`, the same radius `ρ`, index `l ^ M`. |
+| `GlobalTheory.T.card_roots_closedBall_le_prime_pow` | `FewRootsSmallDiscStatement.lean:7–8` | [Lean, read] Forwards the resulting count of roots of the original `G` about `W`. |
+| `GlobalTheory.onto_OC_additive_poly` | `OntoOCAdditivePoly.lean:5–46` | [Lean, read] Lower test at :35–36 for `f = G - C b`, radius one, degree `l ^ N`. Extracts a member of the filtered multiset and evaluates the original equation. |
+| `GlobalTheory.T.exists_root_additive_poly_eq_of_unit_coeff` | `OntoOCAdditivePolyStatement.lean:6–7` | [Lean, read] Forwards the unit-ball solution with its prescribed target. |
+| `GlobalTheory.separated_roots_additive_poly` | `SeparatedRootsAdditivePoly.lean:10–51` | [Lean, read] Uses the lower test at :34–35 on `G`, radius one, index `l ^ (M + h)`. At :39–44 bounds local clusters in this same unit-ball multiset using the same `G` at `ρ`. The output consists of distinct elements in a finite set. |
+| `GlobalTheory.T.exists_separated_roots_additive_poly` | `SeparatedRootsAdditivePolyStatement.lean:6–7` | [Lean, read] Forwards the separated set and its size, root, norm and distance properties. |
+| `GlobalTheory.oneVarCount_onto_independentZeros` | `UntiltFrobeniusSeriesOntoAndIndependentZeros.lean:13–82` | [Lean, read] Two calls at :32 and :40 share the original polynomial coefficients from :20–21. The first target is `t' / t`. The second branch retains `ρ` and spends the separation at :57–77 in the tilt quotient. The imported Laurent truncation, untilt laws, perturbation bound and independence selection remain named inputs. |
+| `GlobalTheory.T.norm_taylor_coeff_sub_coeff_le_norm_l` | `AdditivePolyTaylorCoeffSubNormLeStatement.lean:6–7` | [Lean] Interface and forwarding line inspected. Under integrality of the coefficients and center, bounds the difference of coefficients of positive degree by the norm of the prime. Production proof outside this reading. |
+| `GlobalTheory.T.exists_finset_separated_of_multiset_bounded_cluster` | `MultisetManySeparatedPointsStatement.lean:7–8` | [Lean] Interface and forwarding line inspected. A multiset of size at least `A * B` with clusters of size at most `B` gives at least `A` separated elements. Production proof outside this reading. |
+
+### Pinned Mathlib declarations
+
+| Declaration | File and lines | What was read |
+|---|---|---|
+| `IsUltrametricDist.norm_add_le_max`, `norm_add_eq_max_of_norm_ne_norm` | [Analysis/Normed/Group/Ultra.lean:46–49,94–99](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Normed/Group/Ultra.lean#L46-L99) | [Lean, read] The two `to_additive` source bodies use the metric maximum triangle inequality and its strict comparison. File headers credit Yakov Pechersky and David Loeffler. |
+| `Polynomial.coeff_mul_X_sub_C` | [Algebra/Polynomial/Degree/Operations.lean:123–124](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Degree/Operations.lean#L123-L124) | [Lean, read] Distributes the difference before simplifying the successor coefficient. |
+| `Polynomial.mul_coeff_zero` | [Algebra/Polynomial/Coeff.lean:112–119](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Coeff.lean#L112-L119) | [Lean, read] Degree-zero case of antidiagonal coefficient multiplication. |
+| `Polynomial.leadingCoeff_ne_zero` | [Algebra/Polynomial/Degree/Defs.lean:350–360](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Degree/Defs.lean#L350-L360) | [Lean, read] Nonzero leading coefficient exactly for nonzero polynomials. |
+| `Polynomial.roots`, `roots_zero`, `count_roots`, `mem_roots'`, `mem_roots` | [Algebra/Polynomial/Roots.lean:56–72,98–109](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Roots.lean#L56-L109) | [Lean, read] Chosen multiset specified by root multiplicities in the nonzero case, empty convention at zero, and precise membership tests. |
+| `Polynomial.roots_mul`, `roots_X_sub_C`, `roots_C`, `roots_multiset_prod_X_sub_C` | [Algebra/Polynomial/Roots.lean:171–174,187–191,199–205,307–314](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Roots.lean#L171-L205) | [Lean, read] Counts add for a nonzero product, with singleton linear and empty constant cases. The multiset product theorem recovers its factor multiset. |
+| `Polynomial.roots_comp_C_mul_X_add_C` | [Algebra/Polynomial/Roots.lean:232–248](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Roots.lean#L232-L248) | [Lean, read] Affine composition transports the root multiset by the inverse affine change, specialized at slope one in A2. |
+| `Polynomial.exists_prod_multiset_X_sub_C_mul`, `C_leadingCoeff_mul_prod_multiset_X_sub_C` | [Algebra/Polynomial/Roots.lean:821–845](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Roots.lean#L821-L845) | [Lean, read] Divide by the monic product over the root multiset, obtain the degree identity and root-free quotient, and recover the polynomial when the root cardinality equals its degree. |
+| `Polynomial.splits_iff_exists_multiset`, `Splits.natDegree_eq_card_roots`, `splits_iff_card_roots` | [Algebra/Polynomial/Splits.lean:269–273,362–375](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Polynomial/Splits.lean#L362-L375) | [Lean, read] Connects the split-factor case to the root multiset and degree. Header credits Thomas Browning and Chris Hughes. |
+| `IsAlgClosed.roots_eq_zero_iff`, `roots_eq_zero_iff_natDegree_eq_zero`, `card_roots_eq_natDegree` | [FieldTheory/IsAlgClosed/Basic.lean:94–112](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/IsAlgClosed/Basic.lean#L94-L112) | [Lean, read] A positive-degree remainder would have a root. Thus the root-free remainder has natural degree zero. Header credits Kenny Lau. |
+
+The polynomial roots and degree files credit Chris Hughes, Johannes Hölzl, Kim Morrison, Jens Wagemaker and Johan Commelin in their headers, and the coefficient file credits the first four. Foundational inputs to the listed bodies, including existence of the multiset from root multiplicities, the metric triangle theorems, the affine multiplicity theorem and algebraic-closedness instances, are used at their interfaces. The public archive checks in the book’s verification ledger retain their [Community] attribution and scope. [Verification records](#v1)
+
+### Exposition and predecessor readings
+
+- [Expository] Both worked examples, the weight notation and coefficient proofs, the split-field formulation, the zero-radius discussion, and the finite slope dictionary are textbook deductions. The examples were also checked by exact rational arithmetic. The piecewise-linear dictionary uses abscissa $j$. Kedlaya uses $-j$, so his slope reads the valuation of the root. The zero-derivation case and Corollary 3 describe the split case for nonzero roots. [Kiran S. Kedlaya, *Newton polygons*, MIT 18.787, Fall 2007, pp. 1–2](https://kskedlaya.org/18.787/newton-poly.pdf)
+- The already published simple-root lifting lesson (§6.4.17.1), the exact towers lesson (§6.4.39), the Eisenstein companion, and the Acris Gauss slope lesson (§6.4.19) are consumed for their respective premises or comparisons. The latter’s `eventually_iSup_eq_monomial` chooses the largest tied index for the Witt approximant, and its positive endpoint and denominator shift are inherited. The polynomial root count is an independent calculation in a normed field. [Chapter 6](../chapters/06-stepanovs-method-and-multiplicity.md#acris-gauss-slope) · [Exact towers](../chapters/06-stepanovs-method-and-multiplicity.md#perfection-exact-root-towers) · [Eisenstein](../chapters/EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md)
+
+### Source fingerprints
+
+| Source member | SHA-256 |
+|---|---|
+| A2 `lake-manifest.json` | `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` |
+| A2 `lean-toolchain` | `3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71` |
+| A2 `AdditivePolyTaylorCoeffSubNormLeStatement.lean` | `65beb665bb319e7e73f92d610c4744292134734e5eb88dbc56992b0ec3cd4dbe` |
+| A2 `CardRootsClosedBallBoundsUltrametric.lean` | `43f3e2486a2edcb13d4f2a9baa4c4f15b4b7b6fe78b5dd9023433ab103da1849` |
+| A2 `CardRootsClosedBallBoundsUltrametricStatement.lean` | `01ef1d9af60537015ca6d750303dc407c374bf0a153b050b638f630ad01e464a` |
+| A2 `CardRootsClosedBallEqDominantIndex.lean` | `01acfbec9a07a8c3c6539b28bce76f6002bec64dab20ab9e864b3ed3ea738b0c` |
+| A2 `CardRootsClosedBallEqDominantIndexStatement.lean` | `7f34922eec55bf6e9e473a43ca525d88c5e2b76243b022305319608722df3f52` |
+| A2 `FewRootsSmallDisc.lean` | `52c4722a4d30c60e83f5bb74d8f6d3c470bb5213cd92ebdbac2d8585d8f664f7` |
+| A2 `FewRootsSmallDiscStatement.lean` | `5377133a2243395be6c591cdf6e163a6107a747d051ee1cf30c167ca116ae478` |
+| A2 `MultisetManySeparatedPointsStatement.lean` | `c3fd71beb7bbae9bbd4fb440bdd377dfa93f9dae0f0e2fef48b86eae849ef8d7` |
+| A2 `NewtonPolygonDominantIndexXSubCMul.lean` | `0674dc86cb7e28d501bdcd8716b2227a35a4791e103720a8389b90409d4d3d7a` |
+| A2 `NewtonPolygonDominantIndexXSubCMulStatement.lean` | `d25180c192fd91ce525ee159e99b3ba199edc196641820d7816d7b9d01d5eadc` |
+| A2 `NewtonPolygonLastDominantIndexMulXSubC.lean` | `5e50dc46f9f2da47441d903005ed3abef3e9422179468c60bef9758c66016c72` |
+| A2 `NewtonPolygonLastDominantIndexMulXSubCStatement.lean` | `ee4f6c6604180a148b2c106ecb05ab92d3c168b7aa2cd25d914f0445a5be1a60` |
+| A2 `OntoOCAdditivePoly.lean` | `574f3cdd01659effff7b8d4ed090720391262771398bf21478c69678be0e84e9` |
+| A2 `OntoOCAdditivePolyStatement.lean` | `90e33637130b5609df72d68d90b5fea35af0362be18e4f1c0e7a44b0a29b2602` |
+| A2 `SeparatedRootsAdditivePoly.lean` | `c22dfad27de03a85644636625bbb0c5f916d2d26f734bcbea6c8c2806233dd2c` |
+| A2 `SeparatedRootsAdditivePolyStatement.lean` | `2c9292770264185ab6ca31911b668ea2f520306a80d45b9b5d7463571eb32422` |
+| A2 `UntiltFrobeniusSeriesOntoAndIndependentZeros.lean` | `ebfd37c97f9848c06253e1d66a14722c729b8f83cbbcedb1ae822fe2675abf47` |
+| Mathlib/Algebra/Polynomial/Roots.lean | `162d86710afc10cc3ed158236994ed020e589f7fa15d5b39a30bd3e1f153080c` |
+| Mathlib/Algebra/Polynomial/Splits.lean | `09540ced6c5feebb7f9cddc7c01f1ae7f4102a147e2242ebec12378c43701713` |
+| Mathlib/Algebra/Polynomial/Coeff.lean | `9afce0783702a4d23d7eab6cb0248845c0954b9d4c0bb0639e23d25238d604e5` |
+| Mathlib/FieldTheory/IsAlgClosed/Basic.lean | `87c1116c746be4329038b669ca67118a9e008472fb44ca4cc2ff9e7c6347e3f1` |
+| Mathlib/Analysis/Normed/Group/Ultra.lean | `b6a3942d380b406478f72b9b06d7f67dd9aa087095f26d13343f5edf34494199` |
+| Mathlib/Algebra/Polynomial/Degree/Defs.lean | `ff616e11c821c0baac9f9f4adb43b28eb1b442ef5e4752a9f8d3469350af7ffc` |
+| Mathlib/Algebra/Polynomial/Degree/Operations.lean | `fb45e248f8215c08c732440c3c1b2d9a4836d7969af0c1a8caaf96df529877ee` |
+| Kedlaya’s Newton polygons, author-hosted PDF | `580c2589864ddd93077431a21d5dbca7affe02b8d0ad42e8ec9881cdef624cd7` |

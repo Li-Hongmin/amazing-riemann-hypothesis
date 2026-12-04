@@ -52,6 +52,8 @@ The field and injection used in the ratio argument come from the principal adic 
 
 The uniformizer and the original fraction field give a coefficient test for irreducibility in the chapter’s extension examples. [Eisenstein irreducibility and shifted polynomials](EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md)
 
+The polynomial calculation between exact root towers, Eisenstein and the Gauss slope explains how the largest tie index counts roots on a closed boundary. [Last dominant coefficients and roots in a closed ball](NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md)
+
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation) · [Constructing the Krull topology (§6.4.42)](#group-filter-basis-to-krull-topology)
 
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)
@@ -2380,6 +2382,8 @@ The later tensor and stable-line conclusions retain the hypotheses of [§6.4.18]
 For a concrete ratio in the same model at $\ell=2$, take $a=1$, $b=2$ and $x=1/2$. The unital maps give $j(1)=o(1/2)j(2)$, and $N_r(2)=r>0$. The absolute value of $x$ is $2$, so $(e,s,m,n)=(1,1,1,0)$ makes $y=1$. Here $h_a=0$ and $h_b=1$, giving the same sign in the final exponent. [Source register](../sources/SOURCES.md#acris-gauss-slope-source)
 
 **Classical context.** Fontaine's construction via a completed divided-power envelope and the classical map to $B_{\mathrm{dR}}^+$ are described in the sources below. Kedlaya's Witt Gauss construction and Newton polygons explain the coefficient and weighted-maximum viewpoint. The smallness-to-kernel congruence, the separation argument in the integral quotient image, and the use of the two radii in the algebraic-ratio criterion here follow the cited A2 proof bodies. The concrete calculations are expository. [Primary references and reading status](../sources/SOURCES.md#acris-gauss-slope-source)
+
+For the finite polynomial proof of what the right endpoint counts, see [Last dominant coefficients and roots in a closed ball](NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md).
 
 [Chapter 6 module links](#crystalline-period-module) · [Tensor injectivity and stable lines (§6.4.18)](#crystalline-tensor-and-lines) · [Existence (§6.4.20)](#acris-gauss-extension)
 

@@ -2129,6 +2129,8 @@ Source reading, new kernel replay, compiled `Main` reachability, mathematical re
 
 **Chapter 6, Eisenstein irreducibility.** The [companion proof](../chapters/EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md) uses Gauss descent and the coefficient-prime reduction [Expository]. Author-level R3 covers the pinned prime-ideal producer and primitive Gauss body, plus the A2 local-field producer and direct Lubin–Tate and Witt consumers [Lean, read]. The exact-root reconstruction is linked for context. [Source record](../sources/SOURCES.md#eisenstein-irreducibility-source)
 
+**Chapter 6, local polynomial slope companion.** [Lean, read] at local R3 for the two linear-factor bodies, multiset induction, algebraically closed specialization and the actual bound consumers on the original radius and polynomial in each call. The finite slope dictionary and examples are [Expository]. [Companion](../chapters/NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md) · [Declaration map](../sources/SOURCES.md#closed-ball-root-count-source)
+
 ### P5/P4 pole data and prescribed principal parts
 
 The [Chapter 3 companion](../chapters/COMPLEX_PLANE_PRESCRIBED_PRINCIPAL_PARTS_TEXTBOOK_EN.md) proves the classical plane interpolation theorem. Local R3 [Lean, read] covers the original `PoleData` interface, the explicit logarithmic-derivative and family producers, and the `lemmaL` handoff of the same transform to `landau_window`. The window proof uses the punctured expansion in `landau_pole_asym` and the transform identity in `landau_coeff`. No plane interpolation call was located on this path. [Declaration map](../sources/SOURCES.md#chapter-3-prescribed-principal-parts)
