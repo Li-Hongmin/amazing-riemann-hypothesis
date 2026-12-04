@@ -335,6 +335,7 @@
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
   - [17 companion. Cauchy–Davenport in a prime cyclic group](chapters/17-cauchy-davenport.md)
   - [17 companion. Kneser’s addition theorem](chapters/17-kneser.md)
+  - [17 companion. Plünnecke–Ruzsa via Petridis](chapters/17-plunnecke-ruzsa.md)
 <!-- Chapter 17 includes §17.4.18.1 (#174181-why-ideal-norm-is-a-covolume-ratio). -->
 <!-- Chapter 17 includes §17.4.18.3 (#174183-why-the-different-and-codifferent-quotients-have-the-same-index) on the different and codifferent quotient isomorphism. -->
 <!-- Chapter 17 includes §17.4.18.4 (#174184-how-one-element-controls-finitely-many-prime-places) on coprime ideal powers and finite Chinese remainders. -->
