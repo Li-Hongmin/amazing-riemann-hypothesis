@@ -1278,3 +1278,5 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 **Chapter 3, disk Jensen.** The normalized logarithm gives the zero-free mean. Removing the center power and then the finitely many other zero factors gives the circle-mean identity and a closed inner-disk count by multiplicity. [Companion](../chapters/DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md)
 
 **Chapter 10, P11.** The [Krasner companion](../chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md) supplies the strict conjugate-distance bound and the cofinality of the selected completions used in §10.4.14.
+
+**Chapter 4, radial growth companion (background for P4/P13).** [Hadamard’s three-circles theorem](../chapters/HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md) uses the strip argument to transport two concentric boundary estimates to an intermediate disk. The chapter’s original arithmetic and local Landau inputs keep their existing scopes.

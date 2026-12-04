@@ -1956,6 +1956,8 @@ The [local ramification companion](HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_T
 
 For a disk count from the same local zero orders, see the [disk argument principle](04-rouche-boundary-perturbation.md#the-argument-principle-on-a-disk).
 
+[Hadamard’s three-circles theorem](HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md#transporting-the-growth-budget-in-chapter-4) interpolates two supplied growth bounds on concentric circles. The local expansion below uses its existing outer disk bound and center normalization. [Expository]
+
 #### 4.8.8.1 Motivation
 
 The numerator in the contour integral of §4.8 is $D(s)=-L'(s,\chi)/L(s,\chi)$. A bound for $L$ on a disc gives no lower bound for its values near a zero. Instead, the local Landau argument removes the poles of the logarithmic derivative and bounds the contribution of the remaining factor. An inverse bound normalizes the function at the disc center. The zero-free box then bounds the finite sum of pole terms by separating the contour from the selected zeros.

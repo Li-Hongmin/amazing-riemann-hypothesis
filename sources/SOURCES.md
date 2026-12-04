@@ -20667,3 +20667,65 @@ The imported normal-lifting, spectral-norm, semilocal tensor decomposition and W
 | `Polynomial.UniversalCoprimeFactorizationRing.homEquiv`, `Algebra.exists_etale_bijective_residueFieldMap_and_map_eq_mul_and_isCoprime` | Andrew Yang, pinned Mathlib `Mathlib/RingTheory/Polynomial/UniversalFactorizationRing.lean:591–642,649–713`. `Mathlib/RingTheory/Etale/QuasiFinite.lean:216–252,379–438` carries the ordered pair from the wrapper into the isolation result used by A2. [Chapter 12 declaration register](#chapter-12-the-universal-coprime-factorization-ring) |
 
 The local source reading covers these bodies and call sites. The lower-level library dependencies retain their recorded reading status. Independent review and Lean kernel replay remain open.
+
+<a id="ch04-three-circles-sources"></a>
+
+## Chapter 4 · Hadamard’s three-circles theorem
+
+- Jacques Hadamard, *Sur les fonctions entières*, **Bulletin de la Société Mathématique de France** 24 (1896), pp. 186–187 in the society proceedings. Page 186 describes convexity of the logarithm of the maximum modulus at radius $e^\xi$ for entire functions. Checked on 2026-12-04 at PDF pp. 4–5, SHA-256 `ad2e8503ffde6ca7cfe4acc5a2478ae5bef8ef9591f684fe2b1f32d88f5e8afe`. [Numdam scan, p. 186](https://www.numdam.org/item/BSMF_1896__24__184_1.pdf#page=4)
+- Ian Tice, *A crash course in complex analysis*, Carnegie Mellon University, April 19, 2025, Theorem 3.15, p. 42, equations (3.54)–(3.57). The radius there is $r_0^{1-s}r_1^s$ for $s\in[0,1]$. The proof pulls back by $r_0\exp(w\log(r_1/r_0))$ from the unit strip. Checked on 2026-12-04, SHA-256 `094b65e94bf7612fa6986384c78624d73ffff62dfd6d72054746c926f27a5561`. [Lecture notes, Theorem 3.15](https://www.math.cmu.edu/~iantice/notes/complex_notes.pdf#page=42)
+- [Expository] The scalar covering proof, equality classification, examples and disk budget comparison are classical exposition. The targeted source search found no dedicated three-circles declaration in the pinned A2 or Mathlib sources. [Textbook](../chapters/HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md)
+
+### Pinned declarations
+
+A2’s joined archive SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. A2’s `lean/lake-manifest.json:6–15` pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` and `lean/lean-toolchain:1` specifies `leanprover/lean4:v4.33.1`. A2 filenames below are in **D** = `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/`, **L** = `src/Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/`, **Z** = `src/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/`, and **P** = `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`.
+
+| Declaration | Source and reading scope |
+| --- | --- |
+| `Complex.norm_eqOn_of_isPreconnected_of_isMaxOn` | [AbsMax.lean:234–250][circles-max-local], [Lean, read]. Open preconnected interior maximum propagates the norm. |
+| `Complex.eqOn_of_isPreconnected_of_isMaxOn_norm` | [AbsMax.lean:283–290][circles-max-local], [Lean, read]. The strictly convex codomain case gives constant values, in particular for a scalar holomorphic function. |
+| `Complex.exists_mem_frontier_isMaxOn_norm`, `Complex.norm_le_of_forall_mem_frontier_norm_le` | [AbsMax.lean:387–424][circles-max-frontier], [Lean, read]. Transfers a bounded domain’s frontier bound to its closure. |
+| `PhragmenLindelof.vertical_strip` | [PhragmenLindelof.lean:275–292][circles-pl], [Lean, read]. Rotates to `horizontal_strip`, which applies the bounded frontier theorem at :208. |
+| `Complex.HadamardThreeLines.norm_mul_invInterpStrip_le_one_of_mem_verticalClosedStrip` | [Hadamard.lean:211–232][circles-had-unit], [Lean, read]. The normalized bounded unit-strip function uses `vertical_strip` at :215. |
+| `Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip`, `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'` | [Hadamard.lean:589–599,608–618][circles-had-general], [Lean, read] for the rescaling bodies. In the second declaration the endpoints are $l,u$ and the right weight is $(\Re z-l)/(u-l)$. The $M(0),M(1)$ notation in the neighboring docstring corresponds to the scaled unit strip. |
+| `Complex.borelCaratheodory_zero` | [BorelCaratheodory.lean:86–103][circles-bc], [Lean, read]. Uses a function vanishing at the disk center and a positive real-part budget. |
+| `IsCompletedL`, `BoundedInStrips`, `CompletedLBoundedInStrips` | `src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/CompletedLStripBounds.lean:15–24`. Definitions read. The completed witness is entire and comes with an independent strip bound. |
+| `GlobalTheory.HeckeLOneBound.pl_strip` | D + `NormCompletedHeckeLCMOneLePhragmenLindelof.lean:50–60`, [Lean, read]. Calls `vertical_strip` at :54 with $c=B=0$ and a pre-existing whole-strip bound. |
+| `GlobalTheory.HeckeLOneBound.norm_heckeL_one_le` | D + same file :99–179, [Lean, read]. Chooses the completed witness at :115, gives both lines the common bound $AFZ$ at :130–155, specializes the strip bound at :157 and evaluates at $s=1$ at :159. Lines :161–179 divide out the archimedean factor. |
+| `GlobalTheory.T.norm_completedHeckeL_CM_one_le_phragmenLindelof` | D + `NormCompletedHeckeLCMOneLePhragmenLindelofStatement.lean:10–16`, [Lean, read]. Forwards the conditional value bound. |
+| `GlobalTheory.SqTop.lBound_of` | D + `HeckeLValueUpperBoundPermutedWeightsOfFE.lean:16–17,40–83`. The $s=1$ branch is read through the call at :47–48 and logarithmic use at :70–83. The whole declaration retains its preceding [Lean] scope. |
+| `Formalism.ZF.zflb_exists_log`, `Formalism.ZF.logDerivBoundOnBall` | Z + `LogDerivBound.lean:12–40,42–120`, [Lean, read]. Normalize the zero-free logarithm, use Borel–Carathéodory at :82 and the Cauchy derivative bound at :108. |
+| `Formalism.ZeroFreeDirichlet.exists_localZeroExpansion_of_bound` | L + `ExistsLocalZeroExpansionOfBound.lean:49–180`, [Lean, read]. Uses the frontier lemma at :115 on the zero-removed factor, obtains the count at :135–145 and calls the logarithmic derivative bound at :152–153. |
+| `Formalism.ZeroFreeDirichlet.landau_local3`, `Formalism.ZeroFreeDirichlet.localZeroExpansionWithMultiplicity` | L + `LandauLocal3.lean:8–9`, `LocalZeroExpansionWithMultiplicity.lean:8–11`, [Lean, read]. Immediate consumers. The first wrapper’s interface is applied in `LandauLemmaLfunctionZeros.lean:73–74` to the nonprincipal function. |
+| `Formalism.HermitianLattices.Ext.PrimesInProgressions.ex_landau_ord_core`, `ex_landau_ord`, `ex_local` | P + `PNTExplLoc.lean:115–319`, `PNTExplLocL.lean:86–146`, [Lean, read] for the bodies listed. The core applies the frontier lemma at :226 and calls `Formalism.ZF.landauLocal` at :253 on the zero-removed factor. `ex_local` supplies the center and radius $2/5$, then uses the outputs at $2/15$ and $1/15$. Upstream growth and lower-bound inputs retain their existing reading scope. |
+
+Local R3 is an author-level source reading at the indicated declarations and ranges. Independent mathematical review, kernel replay for this slice, compiled reachability from `Main` and peer review remain [Open]. [Prior strip reading](#ch04-vertical-strip-sources)
+
+### File fingerprints
+
+| File | SHA-256 |
+| --- | --- |
+| Mathlib `AbsMax.lean` | `2cff3d160fdfc64073b6071b842772e8224a255c2aed0389d7971923cc00d4c8` |
+| Mathlib `PhragmenLindelof.lean` | `bfc7d04dc63ca19ed4545a59fba533ea80883bea0414bc6411704f0a29463c78` |
+| Mathlib `Hadamard.lean` | `fa390c823cb1159cd4e5e03807246a033236c31132b9c68724ed0f16f79ce9cc` |
+| Mathlib `BorelCaratheodory.lean` | `8d73dfb64e1847e100be626a7dfb5e1078a0f22233562dcab43d074c2e19c7a4` |
+| A2 `lake-manifest.json` | `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` |
+| A2 `lean-toolchain` | `3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71` |
+| A2 `CompletedLStripBounds.lean` | `0cfc7bdf9dcef3ac7ebe4a5373ee03f40161da0383ca612e67e59e9d2f52c139` |
+| A2 `NormCompletedHeckeLCMOneLePhragmenLindelof.lean` | `f87b55b77d1e2d98175a487b137c5b2414b5efee50c5ef19de18777c7ff52a09` |
+| A2 `NormCompletedHeckeLCMOneLePhragmenLindelofStatement.lean` | `11447a28238bd56c808951952e7845f12106234542abd7c12b3fad9f7c446bdd` |
+| A2 `HeckeLValueUpperBoundPermutedWeightsOfFE.lean` | `7bac8b6e6f1d4b1ea266e49ced5c8601c94c06ec533daef26acccd12b9520059` |
+| A2 `LogDerivBound.lean` | `31607eeeb241b21f7b7c906f696ad2d8ab8e2b6ed1601ebf5758596e209d3924` |
+| A2 `ExistsLocalZeroExpansionOfBound.lean` | `87179136a09e6f65d5cbf1b3c9cea5916df27cb16f66294411e6356f391be1e5` |
+| A2 `LandauLocal3.lean` | `7c67995c87b75cd158ad27d00c8b568ddfe4eed6a5f667ec140c1805931e9034` |
+| A2 `LocalZeroExpansionWithMultiplicity.lean` | `2e6f9a80e772120f75bcd964167782fed247b260c7db5d63b92926f35eae1eda` |
+| A2 `LandauLemmaLfunctionZeros.lean` | `bf3c0d72be5c4f673a7c210f1a39d6874120a8275b996c7eefebd772fe86a4d6` |
+| A2 `PNTExplLoc.lean` | `bafb63819375e9b2c4fbe9a14544c4016e8173961c3b24b4e106a9fe9b4f4e76` |
+| A2 `PNTExplLocL.lean` | `39d035e9ea20c2fa93163f374c8024f941db3f75f2d8e975581c12472d5c13c6` |
+
+[circles-max-local]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/AbsMax.lean#L231-L290
+[circles-max-frontier]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/AbsMax.lean#L385-L424
+[circles-pl]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/PhragmenLindelof.lean#L264-L292
+[circles-had-unit]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L211-L232
+[circles-had-general]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Hadamard.lean#L589-L618
+[circles-bc]: https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/BorelCaratheodory.lean#L82-L103
