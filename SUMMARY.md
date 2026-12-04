@@ -51,6 +51,7 @@
   - [Rouché’s theorem and zero counts under boundary perturbations](chapters/04-rouche-boundary-perturbation.md)
   - [The local ramification normal form of a holomorphic function](chapters/HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_TEXTBOOK_EN.md)
   - [Montel’s theorem for scalar holomorphic functions](chapters/SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md)
+  - [Vitali’s convergence theorem for holomorphic sequences](chapters/HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md)
   - [Phragmén–Lindelöf on a vertical strip](chapters/04-vertical-strip-phragmen-lindelof.md)
   - [Hadamard’s three-circles theorem](chapters/HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md)
   - [Finite-matrix Riesz–Thorin interpolation](chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md)

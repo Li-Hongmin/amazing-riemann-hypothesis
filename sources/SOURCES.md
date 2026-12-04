@@ -20180,6 +20180,102 @@ The A2 manifest at `lean/lake-manifest.json:10,13` fixes Mathlib `0df444a360eaa6
 
 **Reading and verification scope.** The exact name `Glb1` was unlocated in the external source tree. The two positive source paths above use `G_differentiableOn` and their respective `LFunction_eq_G`. Searches of the pinned Mathlib source and A2 did not locate a complete declaration of the scalar Montel extraction or the Hurwitz dichotomy. The compact Ascoli and locally uniform limit interfaces are present as mapped. R3 is local author-level proof-body reading. Lean kernel replay, compiled declaration-level reachability from `Main` and independent review for this increment are **[Open]**. **[Community]** The book’s existing community compilation records retain their own scope. The antecedent Rouché companion has a recorded same-source initial mathematical review, which is distinct from review of this chapter and from peer review. [Book verification policy](../notes/proof-map.md#reading-levels-used-in-this-note) · [Community check register](#a3)
 
+## Chapter 4 holomorphic Vitali convergence {#ch04-vitali-sources}
+
+### Classical sources and the book’s proof
+
+- **[Paper]** Harold P. Boas, *Class Notes, Math 618: Complex Variables II*, Spring 2016, updated April 29, 2016, §2.7, printed and PDF p. 12. The theorem gives whole-sequence compact convergence from normality and pointwise convergence on an interior accumulation set. Its proof uses the identity theorem and a subsequence with errors bounded below on a fixed compact set. Boas credits Giuseppe Vitali and M. B. Porter. Online PDF retrieved 2026-12-04 UTC, SHA-256 `a9197e062a9903125ea33508e7ebcb489eb086ddcc5c49159cbc3657f58280dc`. [Boas, §2.7](https://haroldpboas.gitlab.io/courses/618-2016a/notes2016.pdf#page=12)
+- **[Expository]** Hongmin Li with OpenAI Codex presents the scalar proof using the book’s existing Montel extraction and identity theorem, with a fixed-compact, fixed-order Cauchy estimate for the full sequence. The Euler and Laplace calculations, counterexamples and the matching of the hypotheses to the existing Abel bounds are textbook exposition. [Vitali companion](../chapters/HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) · [Montel and compact thickening](../chapters/SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md) · [Derivative limit](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-derivative-limit) · [Analytic identity](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-analytic-identity)
+
+### Mathlib at the A2 pin
+
+The lock is Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` at `lean/lake-manifest.json:10,13`, with Lean v4.33.1 at `lean/lean-toolchain:1`. The following declarations were read through their source bodies at the stated scope. The cited underlying dependencies keep their prior reading levels. [Reading levels](../notes/proof-map.md#reading-levels-used-in-this-note)
+
+| Declaration | Fixed source | Reading and use |
+|---|---|---|
+| `DifferentiableOn.analyticOnNhd` | [CauchyIntegral:625–632](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/CauchyIntegral.lean#L625-L632) | R3 for the bridge and its `analyticAt` call. Interior closed balls supply ambient analytic germs. |
+| `AnalyticAt.eventually_eq_zero_or_eventually_ne_zero` | [IsolatedZeros:125–130](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/IsolatedZeros.lean#L125-L130) | R3 for the dichotomy wrapper, with the power series test inherited. |
+| `AnalyticAt.frequently_zero_iff_eventually_zero` | [IsolatedZeros:136–139](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/IsolatedZeros.lean#L136-L139) | R3. Frequent punctured zeros force the zero-germ alternative. |
+| `AnalyticOnNhd.eqOn_zero_of_preconnected_of_frequently_eq_zero` | [IsolatedZeros:214–217](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/IsolatedZeros.lean#L214-L217) | R3. Passes from punctured zeros at an interior point to the whole-neighborhood zero theorem. |
+| `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq` | [IsolatedZeros:238–243](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/IsolatedZeros.lean#L238-L243) | R3. The difference has frequent punctured zeros. This is the accumulation-point interface for the uniqueness step in Vitali. |
+| `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero_aux` | [Uniqueness:159–198](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/Uniqueness.lean#L159-L198) | R3. The complete-target argument propagates zero germs by changing the series center and using coefficient uniqueness. |
+| `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` | [Uniqueness:204–217](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/Uniqueness.lean#L204-L217) | R3. Embeds into the target completion and descends by injectivity. |
+| `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` | [Uniqueness:223–228](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/Uniqueness.lean#L223-L228) | R3. Ordinary-neighborhood equality of the two functions gives the zero germ for their difference. This is the direct call in both A2 branches. |
+| `tendstoLocallyUniformlyOn_TFAE` and `tendstoLocallyUniformlyOn_iff_forall_isCompact` | [LocallyUniformConvergence:248–269](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean#L248-L269) | R3 for both. On open sets of locally compact spaces, compact restrictions and compact neighborhoods connect the two convergence formulations. |
+| `Complex.cderiv` and `Complex.cderiv_eq_deriv` | [LocallyUniformLimit:40–48](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L40-L48) | Definition and R3 for the comparison. The circle expression uses the inverse-square kernel and agrees with the derivative for holomorphic input on the closed disk in the open domain. |
+| `TendstoUniformlyOn.cderiv` | [LocallyUniformLimit:91–106](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L91-L106) | R3. Uniform errors on a closed thickening control the circle expressions on the original compact. The supporting subtraction and norm estimates were read at lines 50–89. |
+| `Complex.tendstoUniformlyOn_deriv_of_cthickening_subset` and `Complex.exists_cthickening_tendstoUniformlyOn` | [LocallyUniformLimit:114–131](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L114-L131) | R3 for both. Use the compact thickening to identify derivatives of the approximants before identifying the limit derivative. |
+| `hasDerivAt_of_tendsto_locally_uniformly_on'` | [UniformLimitsDeriv:489–507](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Calculus/UniformLimitsDeriv.lean#L489-L507) | R3 for the scalar wrappers. The deeper normalized increment proof is inherited from §4.10.33. |
+| `TendstoLocallyUniformlyOn.differentiableOn` | [LocallyUniformLimit:136–152](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L136-L152) | R3. For a nontrivial filter, the scalar derivative-limit call on the interior of a compact neighborhood identifies the circle expression as the derivative of the specified limit. |
+| `TendstoLocallyUniformlyOn.deriv` | [LocallyUniformLimit:154–163](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L154-L163) | R3. Once the limit is holomorphic, its Cauchy expression is its derivative. This is the first-order interface for transporting the same locally uniform limit. |
+| `DifferentiableOn.deriv` | [CauchyIntegral:644–646](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/CauchyIntegral.lean#L644-L646) | R3. Each derivative is holomorphic on the same open set, so the first-order convergence interface can be iterated. |
+| `DifferentiableOn.circleIntegral_one_div_sub_center_pow_smul` | [CauchyIntegral:719–731,744–749,759–764](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/CauchyIntegral.lean#L719-L764) | R3 for the closed-disk statement and the two underlying displayed wrappers. Gives the order-$m$ integral with kernel of degree $-(m+1)$ and factorial normalization. |
+| `circleIntegral.norm_integral_le_of_norm_le_const` | [CircleIntegral:497–514](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/CircleIntegral.lean#L497-L514) | R3 including the primed form. The factor $2\pi r$ converts the boundary bound to the integral estimate. |
+| `tendstoUniformlyOn_tsum` | [FunctionSeries:29–44](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Normed/Group/FunctionSeries.lean#L29-L44) | R3. A summable majorant bounds every finite-subset tail by the corresponding scalar tail. |
+| `Complex.differentiableOn_tsum_of_summable_norm` | [LocallyUniformLimit:169–177](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L169-L177) | R3. Applies the holomorphic limit interface to the net of finite-subset sums over inclusion. This is the direct call in both A2 holomorphy proofs. |
+
+### Two A2 production paths
+
+**[Lean, read]** Levent Alpöge with Claude. The joined archive SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The external extracted members listed below were compared byte for byte with the joined archive. J/ abbreviates `lean/src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`, L/ abbreviates `lean/src/Formalism/LFunctionBounds/LFunctionBoundsProofs/`, and E/ abbreviates `lean/src/Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/`. `EtaPartialSums` is under `Formalism.HermitianLattices.Ext.PrimesInProgressions.Dens`, and `LFunctionPartialSum` is under `Formalism.FX`. [A2 archive entry](#a2)
+
+| Declaration | Source | Reading and use |
+|---|---|---|
+| `EtaPartialSums.Ap`, `dterm` and `G` | J/`PNTDensLsA.lean:13,15,17` | Definitions of the bounded partial-sum input, Abel term and specified sum. The zero term is proved at 27–28. |
+| `EtaPartialSums.norm_dterm_le` | J/`PNTDensLsA.lean:30–74` | R3. Gives the pointwise bound used to obtain the common compact majorant. |
+| `EtaPartialSums.partial_identity` | J/`PNTDensLsA.lean:114–132` | R3. Ordered Abel sum with its terminal term. |
+| `EtaPartialSums.G_differentiableOn` | J/`PNTDensLsA.lean:134–178` | R3. Uses the ball centered at the base point and the real-part cutoff, calling the summable-majorant theorem at 145. |
+| `EtaPartialSums.partial_tendsto_G` | J/`PNTDensLsA.lean:187–199` | R3. Combines the summable Abel terms and the vanishing terminal term for the ordered sums. |
+| `EtaPartialSums.Φe`, `eps`, `Φe_sum` and `norm_Ap_eps_le` | J/`PNTDensLs.lean:10–40` | Definitions and R3 for the period and partial-sum bounds. Coefficient bound $B=1$. |
+| `EtaPartialSums.LFunction_eq_G_of_one_lt` | J/`PNTDensLs.lean:42–57` | R3. Uniqueness for two limits of the same ordered partial sums. |
+| `EtaPartialSums.LFunction_eq_G` | J/`PNTDensLs.lean:59–72` | R3. Zero period sum supplies the periodic continuation, line 65 supplies holomorphy of $G$, and line 72 propagates the germ at $2$. |
+| `EtaPartialSums.norm_G_sub_partial_le` | J/`PNTDensLsA.lean:231–251` | R3. Bounds the tail plus endpoint term for the ordered sum. |
+| `Formalism.HermitianLattices.Ext.PrimesInProgressions.Dens.eta_partial_sums` | J/`PNTDensLs.lean:133–153` | R3. Rewrites by the periodic equality at 136 and consumes the bound at $2N$ in line 138. |
+| `LFunctionPartialSum.Ap`, `dterm` and `G` | L/`LFunctionEqGOfOneLt.lean:75–91` | Definitions and zero-term proof, with the character at its original modulus. |
+| `LFunctionPartialSum.norm_dterm_le` | L/`LFunctionEqGOfOneLt.lean:97–108` | R3 at the declaration. The power difference bound and its interval input are at 15–58 and 69–73. |
+| `LFunctionPartialSum.partial_identity` | L/`LFunctionEqGOfOneLt.lean:129–139` | R3. Ordered Abel sum with its terminal term. |
+| `LFunctionPartialSum.G_differentiableOn` | L/`LFunctionEqGOfOneLt.lean:141–181` | R3. Uses the ball centered at zero of radius $|s_0|+1$ and the same real-part cutoff, calling the summable-majorant theorem at 155. |
+| `LFunctionPartialSum.partial_tendsto_G` | L/`LFunctionEqGOfOneLt.lean:191–211` | R3. The ordered sequence tends to the specified $G$. |
+| `LFunctionPartialSum.LFunction_eq_G_of_one_lt` | L/`LFunctionEqGOfOneLt.lean:213–226` | R3. Compares that sequence with the usual $L$-series on its absolute-convergence half-plane. |
+| `LFunctionPartialSum.LFunction_eq_G` | L/`LFunctionEqGOfOneLt.lean:228–244` | R3. Nonprincipality supplies holomorphy of $L(s,\chi)$. Line 233 supplies holomorphy of $G$ and line 244 propagates their germ at $2$. |
+| `LFunctionPartialSum.norm_tail_le` | L/`LPartialSum.lean:12–133` | R3. The interval-integral bound yields a telescoping tail with the original $B$ and $s$. |
+| `Formalism.FX.l_function_partial_sum` | L/`LPartialSum.lean:136–169` | R3. Rewrites at 140, splits at $N+1$, and controls both the tail and the endpoint. |
+| `Formalism.ZeroFreeDirichlet.lfunction_norm_le_near_one` | E/`LDerivNearOne.lean:89–126` | R3. Uses $B=q+1$ at 96, rewrites at 103 and bounds the same $G$ after splitting at $q+1$. Its circle-bound call is at 136–155 in `lfunction_deriv_near_one`. |
+| `Formalism.HermitianLattices.Ext.PrimitiveCharacterCasts.ZD.zero_detection` | J/`CountZDetect.lean:43,72–74` | Call-site read. Supplies the original character-sum bound and uses the partial-sum inequality at the existing cutoff. |
+| `Formalism.HermitianLattices.Ext.PrimesInProgressions.Dens.zero_detection_second` | J/`ZeroDetectionSecond.lean:16,34–36` | Call-site read. Supplies the same type of bound with the other detector’s original modulus and cutoff. |
+
+### Source file fingerprints
+
+| A2 member | SHA-256 |
+|---|---|
+| `lake-manifest.json` | `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` |
+| `lean-toolchain` | `3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71` |
+| `CountZDetect.lean` | `e59ff678e421c71682fc577679f29a048aa33aa884d1ee23711288b30c53f5ee` |
+| `PNTDensLs.lean` | `df1f38f23d6aece46f8c8607d55852773c73880964dc0a9ba79a55a3c7f347a4` |
+| `PNTDensLsA.lean` | `8fa6222d11f3959b54b8b0c2ba24dabb24484e2c6ece74da0335f094f4acc4ff` |
+| `ZeroDetectionSecond.lean` | `56475606e95773e2a89105ef924cb5a64ec4057fd29a637728604a228721e81c` |
+| `LFunctionEqGOfOneLt.lean` | `a0de79a9a1b6321a3241295dbd5125083ea6ab0172c8789f798c3413ec2007cb` |
+| `LPartialSum.lean` | `b4048c955b1c27abda40dada8a5b9f8e1eeb160f58184a3f5895f4d8714d95a5` |
+| `LDerivNearOne.lean` | `5bc0f63764cf15bc00c2c571a55c4c7e0c933fb98a90f1b77771958bfae6c1bc` |
+
+| Pinned Mathlib file | SHA-256 |
+|---|---|
+| `IsolatedZeros.lean` | `23bb70a1bad8b88c338b504532e784a33bec653fe550442925672ff7e891b2f1` |
+| `Uniqueness.lean` | `3c095cfff0c66f30905355dfe8918c74148cf462427b0b59f5322a495e002424` |
+| `UniformLimitsDeriv.lean` | `f3edd8a8a67125f333cad8281e263c526e8de0d4cd31472ccd08b64bf659ff51` |
+| `CauchyIntegral.lean` | `7a2022a8a02dbef3b5466edd2ba9e4123a898f1e0b0dc5dc320104832405f14b` |
+| `LocallyUniformLimit.lean` | `0785b6bc43b7d78c7d2ff5d5e1298a0970b8c861a2f55ceb25a4bbb2e550a5e3` |
+| `FunctionSeries.lean` | `7852e142cb21d54b365d84ed4e1e2607a041242981cb96510b10f61b30aab5ac` |
+| `CircleIntegral.lean` | `b7c53c14ea891c62786102c2ab5836616762de23b9f30c094c08000569e897c6` |
+| `LocallyUniformConvergence.lean` | `3cdd509fe465e997ebf6230dd2b05bc8f7fc36b0f496f1393445aff820885629` |
+
+### Search result and verification scope
+
+The pinned Mathlib source search found measure-theoretic convergence, covering and approximation under the Vitali name. In particular, entry Q11352023 of the pinned theorem list points to `MeasureTheory.tendstoInMeasure_iff_tendsto_Lp`. Source-name and convergence-interface searches in the pin and A2 did not locate a dedicated **holomorphic** Vitali statement. [Pinned Mathlib theorem list](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/docs/1000.yaml#L4015-L4019)
+
+**[Community]** A separate formalization appears in the ATLAS Lean library. At `035e1808ca0c8983682b74153a02628d616d77ce`, the body of `MathlibExt.Analysis.Complex.NormalFamilies.vitali` was read at lines 412–469 and the private agreement lemma `eqOn_of_agree_on_S` at 392–401. The extension uses its own Montel theorem, punctured-neighborhood uniqueness, and a further subsequence carrying witnesses to the same positive error. It concludes local uniform convergence of the functions. This external source is outside A2 and its Mathlib lock. Source retrieved 2026-12-04 UTC, SHA-256 `13d3dc5dca4d8de66035a1a112b5115d475342883ae222a375b1efac30c0018f`. [ATLAS source](https://github.com/Deicyde/atlas-lean/blob/035e1808ca0c8983682b74153a02628d616d77ce/MathlibExt/Analysis/Complex/NormalFamilies.lean#L390-L469) · [Public catalog entry](https://trough.jackmccarthy.org/roadmap/atlas/analysis-probability/analysis/complex-analysis/cauchy-theory/index.html)
+
+The classical textbook proof and fixed-order derivative estimate are **[Expository]**. For the named A2 and Mathlib bodies, local R3 describes author-level source reading. Lean kernel replay, compiled declaration-level reachability from `Main`, and independent review of this companion are **[Open]**. The published Montel, analytic identity and derivative-limit proofs have their own recorded reading and review scopes. [Montel source and review scope](#ch04-scalar-montel-sources) · [Analytic identity source map](#ch04-analytic-identity-sources) · [Derivative-limit source map](#ch04-derivative-limit-sources)
+
 ## Chapter 2 real-axis Schwarz reflection {#chapter-2-real-axis-schwarz-reflection}
 
 [Schwarz reflection across the real axis](../chapters/REAL_AXIS_SCHWARZ_REFLECTION_CONTINUATION_TEXTBOOK_EN.md) is the classical analytic continuation companion to §2.4.2.

@@ -80,6 +80,8 @@ $$
 The entire tail of the diagonal subsequence therefore lies in the good tail on $K_k$. Restriction gives $\|f_{n_j}-f\|_K<\varepsilon$.
 
 The local uniform limit theorem gives $f\in\mathcal H(U)$, and its derivative convergence theorem gives local uniform convergence of $f_{n_j}'$ to $f'$. Every derivative of a holomorphic function is holomorphic on the same open set. Induction applies the same theorem to the $(m-1)$st derivatives with the original indices $n_j$. For a quantitative cutoff, given a nonempty compact $K$, choose $\delta>0$ as in the second lemma. The higher Cauchy formula applied to $f_{n_j}-f$ gives
+
+To pass from this subsequence to the whole sequence, the [Vitali companion](HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) uses pointwise convergence on a set with an interior accumulation point.
 $$
 \|f_{n_j}^{(m)}-f^{(m)}\|_K
 \le m!\,\delta^{-m}\|f_{n_j}-f\|_{K_{2\delta}}.

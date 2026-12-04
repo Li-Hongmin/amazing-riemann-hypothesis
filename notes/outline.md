@@ -1277,6 +1277,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 **Chapter 4, scalar Montel and Hurwitz.** After §4.10.33, the companion uses a compact exhaustion and a Cauchy bound on a thicker compact set to apply the Chapter 2 Arzelà–Ascoli theorem on each layer. Nested selections give a single diagonal subsequence for every compact set and derivative order. The strict disk Rouché comparison gives the connected-domain zero-free dichotomy. Two worked families calculate errors, and the source register distinguishes the classical proof from the two original A2 Abel sums. [Companion](../chapters/SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md)
 
+**Chapter 4, holomorphic Vitali convergence.** After §§4.10.33–4.10.34 and scalar Montel, use interior-accumulation uniqueness and a bad subsequence on a fixed compact set to recover convergence of the original sequence. Cauchy transports the same indices at each fixed order. The two computations compare rates with the qualitative theorem. [Companion](../chapters/HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) · [Sources](../sources/SOURCES.md#ch04-vitali-sources)
+
 **Chapter 3, disk Jensen.** The normalized logarithm gives the zero-free mean. Removing the center power and then the finitely many other zero factors gives the circle-mean identity and a closed inner-disk count by multiplicity. [Companion](../chapters/DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md)
 
 **Chapter 10, P11.** The [Krasner companion](../chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md) supplies the strict conjugate-distance bound and the cofinality of the selected completions used in §10.4.14.

@@ -36,6 +36,8 @@ The [local ramification companion](HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_T
 
 [§4.10.32](#p13-second-zero-count) derives the second detector and the nonprincipal count at the original modulus. [§4.10.33](#p13-derivative-limit) explains why the locally uniform derivative limit differentiates the original Abel sum. The [scalar Montel companion](SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md) uses Cauchy estimates and Arzelà–Ascoli to extract one locally uniform subsequence, then applies the disk Rouché theorem to zero-free limits.
 
+The [Vitali companion](HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) follows Montel with the interior-accumulation test for convergence of the whole sequence and of each fixed derivative order.
+
 [§4.10.34](#p13-analytic-identity) proves analytic uniqueness and traces its use in the same Abel equality and in the even completed functional equation.
 
 [§4.10.34.1](#normed-completion-analytic-transport) constructs the linear isometry into the normed completion and follows an analytic expansion and its zero germ through that map.
@@ -6105,6 +6107,8 @@ For `G_differentiableOn` keep $G_f=\sum_n d_n$ from [§4.10.30](#p13-eta-tail), 
 **Reading scope.** The scalar wrapper, normalized-increment and Fréchet limit proofs, segment estimate and displayed calls have author-level R3 reading. The Cauchy formula and finite-subset summation retain the scope credited in Chapter 17. The periodic and Hurwitz continuation and analytic uniqueness supplies retain their Chapter 4 status. Independent mathematical review of this subsection, Lean kernel replay and declaration-level reachability from Main remain [Open]. [Source and review record](../sources/SOURCES.md#ch04-derivative-limit-sources)
 
 The [scalar Montel companion](SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md) supplies the preceding convergence assumption from local boundedness after a single subsequence selection. Its compactness argument is a classical use of these limit tools. The two A2 Abel arguments obtain convergence directly from summable bounds.
+
+The [Vitali companion](HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) uses the analytic identity theorem below to identify every holomorphic subsequential limit from the same pointwise data. A fixed compact-set error then tests convergence of the original sequence.
 
 ### 4.10.34 From local power series to analytic uniqueness {#p13-analytic-identity}
 
