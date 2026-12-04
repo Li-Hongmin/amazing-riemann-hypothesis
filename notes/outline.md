@@ -1445,6 +1445,8 @@ The companion bounds the $(d-1)$st power of a finite grid set by the product of 
 
 **Chapter 4, analytic boundary arcs.** The companion complexifies a regular analytic parameter, reflects both the map and its inverse, and derives the local arclength density by real substitution. It computes a round-disk density and the corner powers of a bounded sector. [Companion](../chapters/ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
 
+**Chapter 4, analytic large sieve (P13 background).** The [companion](../chapters/04-analytic-large-sieve.md) proves the duality principle, Gallagher's Sobolev-type lemma and the large sieve with constant $\pi(N-1)+\delta^{-1}$. It passes to Farey points and, through primitive Gauss sums, to the multiplicative form with constant $\pi(N-1)+Q^2$. Selberg's sharp constant $N-1+\delta^{-1}$ is cited, not proved. The remarks set it against [§4.7](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#47-zero-density-mean-squares-and-siegels-lower-bound-from-the-large-sieve-to-pairgood): `zero_density_box` uses only complete sums, and `stage` needs any zero-density exponent below $3/5$. [Textbook](../chapters/04-analytic-large-sieve.md) · [Source register](../sources/SOURCES.md#ch04-large-sieve-sources)
+
 
 **Chapter 14, circle Fourier companion.** [Wiener inversion](../chapters/14-wiener-inversion.md) proves the Banach algebra structure of the absolutely convergent Fourier series, identifies its characters and proves the reciprocal and translate-density theorems. [Source register](../sources/SOURCES.md#chapter-14-wiener-inversion-on-the-circle)
 

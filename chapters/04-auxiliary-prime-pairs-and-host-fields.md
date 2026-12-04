@@ -1596,6 +1596,8 @@ $U^{3/200}$ with $U$ up to $Q^{12}$, plus three powers of $J \asymp \log Q$. Thi
 A large-sieve treatment of the same blocks would give an exponent proportional to $1 - \sigma$. The
 archive needs neither: $Q^{1/4} \le U^{3/8}$ is already negligible against $U^{9/10}$ [Expository].
 
+**The classical inequality, proved separately.** The companion [The analytic large sieve and its multiplicative form](04-analytic-large-sieve.md) proves the large sieve with constant $\pi(N-1)+\delta^{-1}$ by duality and Gallagher's Sobolev-type lemma. It then passes to Farey points and, through primitive Gauss sums, to the multiplicative form with constant $\pi(N-1)+Q^2$, and it compares both with Lemma 4.10 and Proposition 4.14 term by term. Its last remark records why the exponent $1/4$ suffices for `stage`: any zero-density exponent below $3/5$ would do. The status of `zero_density_box` in this section is unchanged [Expository].
+
 **Effectivity.** Every constant in Theorem 4.15 is effective. $Q_0$ comes from two
 $\log$-versus-power comparisons, $C$ from the divisor bound, and the small-$Q$ case from a finite
 count of characters. Lean extracts $Q_0$ from an `IsLittleO` statement, which is existential in
