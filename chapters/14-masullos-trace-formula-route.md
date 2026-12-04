@@ -2562,6 +2562,8 @@ All these products are integrable by Cauchy–Schwarz. A general $L^2$
 transform is an equivalence class on a line. Values at a frequency and
 holomorphic dependence require further hypotheses.
 
+The real-line Plancherel and integral-compatibility results here also supply the compact-band theorem in Chapter 3. Its final remarks compare the real-line theorem with Masullo’s strip Hardy–Sobolev version. [The real-line L² Paley–Wiener theorem](REAL_LINE_L2_PALEY_WIENER_TEXTBOOK_EN.md)
+
 **Reflection and conjugation.** Inversion $If(x)=f(1/x)$ is unitary for
 $d^\times x$, since logarithmic inversion is $u\mapsto-u$. In the $dx$
 picture the corresponding involution is

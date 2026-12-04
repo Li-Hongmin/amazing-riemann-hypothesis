@@ -327,6 +327,8 @@ The companion [Canonical products for discrete zeros in the complex plane](COMPL
 
 The companion [Hadamard factorization for entire functions of exponential type](ENTIRE_EXPONENTIAL_TYPE_HADAMARD_FACTORIZATION_TEXTBOOK_EN.md) uses Jensen’s formula and the fixed genus-one product to reduce that entire exponent to an affine polynomial under a global exponential bound. [Expository]
 
+The companion [The real-line L² Paley–Wiener theorem](REAL_LINE_L2_PALEY_WIENER_TEXTBOOK_EN.md) proves how compact support of the real-line inverse Fourier transform and global exponential growth with a square-integrable real trace determine each other. The comparison explains which growth assumptions belong to the Laplace package below. [Expository]
+
 Rather than tangling complex-analytic manipulations with Dirichlet series, the archive isolates the
 analytic properties of $(g_F, \Phi, Z(F))$ into a clean seven-clause structure [Lean, read]
 (`Deduction.PoleData`, `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean:15`):

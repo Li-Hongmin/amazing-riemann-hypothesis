@@ -6,6 +6,8 @@ The [canonical-product companion](COMPLEX_PLANE_CANONICAL_PRODUCTS_TEXTBOOK_EN.m
 
 For a non-identically-zero entire function satisfying $|f(z)|\le A e^{B|z|}$, the answer is particularly concrete. The same elementary factor $E_1(w)=(1-w)e^w$ works at every noncentral zero, and $H(z)=az+b$. [Jensen’s formula](DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md) gives a linear bound on the number of factors inside a disk. That bound also lets us find arbitrarily large circles on which the product is bounded away from zero in a quantitative sense. The product can be small there, but its negative log modulus grows more slowly than the square of the radius. This is enough to determine the degree of $H$.
 
+For entire functions with square-integrable real restrictions, an upper bound on exponential type also controls inverse Fourier support. The proof uses the real-axis norm and a contour shift. [The real-line L² Paley–Wiener theorem](REAL_LINE_L2_PALEY_WIENER_TEXTBOOK_EN.md)
+
 ## Two hand calculations [Expository]
 
 ### A finite divisor with a double center zero
