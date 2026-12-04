@@ -73,6 +73,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.40 Burnside’s solvability theorem](13-burnside-solvability.md) [Expository] uses integral class scalars and ordinary character orthogonality to prove solvability for groups whose orders involve at most two primes. The calculations for $S_3$ and $A_4$ exhibit the character arithmetic and the normal series.
 
+[§13.4.41 Clifford decomposition and induction from the inertia group](13-clifford-correspondence.md) [Expository] proves the orbit and multiplicity formulas and the induction correspondence for an arbitrary normal subgroup, with a separate [Lean, read] account of the archived restriction theorem and its self-twist consumer.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
