@@ -175,6 +175,7 @@
   - [8.4.12.1 Why restriction to one place preserves the same InClass witness](chapters/08-single-place-class-restriction.md)
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
   - [Carathéodory, Radon, and Helly in finite-dimensional convex geometry](chapters/09-finite-convex-evidence.md)
+  - [Brunn–Minkowski for compact convex sets](chapters/09-brunn-minkowski.md)
   - [Hermitian congruence and singular Schur complements](chapters/09-hermitian-inertia-and-singular-schur-complements.md)
   - [Norm continuity of the positive invertible matrix logarithm](chapters/09-positive-invertible-matrix-logarithm.md)
   - [Upper hemicontinuity of the spectrum and common compact spectral sets](chapters/09-spectrum-upper-hemicontinuity.md)

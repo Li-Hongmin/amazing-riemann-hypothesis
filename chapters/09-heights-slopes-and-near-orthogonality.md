@@ -216,6 +216,10 @@ $\mathbb R \cdot L$ of rank $\operatorname{rk}(L) = \dim_{\mathbb R}(\mathbb R \
 
 The underlying real space of a finite-dimensional Hermitian lattice provides the setting for finite convex feasibility. The companion proves how to shorten a real convex combination and how to detect infeasibility from a small subfamily of convex constraints. Its Chapter 9 interface identifies the archived unit-ball and short-vector argument. [Expository companion](./09-finite-convex-evidence.md)
 
+#### Volume of Minkowski combinations
+
+The Brunn–Minkowski companion uses the same real Euclidean setting to prove concavity of the volume root and a lower bound for parallel bodies. The archived short-vector argument uses the unit ball and successive minima. This volume inequality is background to P9. [Expository companion](./09-brunn-minkowski.md)
+
 ### 9.3.2 Composite $m$-step chains (`KerChain`, `ChainTie`, `DivClauses`)
 
 **Definition 9.2 (Tied $m$-step operator chains and `DivClauses`, `src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean:248,321,553,565,641` and `src/Formalism/QuotientMetricDivisors/HermitianTwistDivisors/GlobalBoundRefinements.lean:44,63`).**

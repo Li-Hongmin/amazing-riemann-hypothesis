@@ -8,6 +8,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the finite weighted induction and conditional proof, tracked endpoints and repeated supports, counted the ordered triangle overlaps and the 64-state example, and tied the relation-support interpretation to the published host and LLL material. [English companion](chapters/17-janson-inequality.md)
 
+## Chapter 9 Brunn–Minkowski for compact convex sets (2026-12-05)
+
+**Classical work.** Hermann Brunn and Hermann Minkowski provide the convex-body inequality. R. J. Gardner documents the early history and equivalent formulations. Keith Ball gives the section and parallel-body interpretations, and Alessio Figalli and David Jerison provide a precedent for the one-dimensional transport and dimension induction. [References](sources/SOURCES.md#ch09-brunn-minkowski-sources)
+
+**Community and archive contributions.** The Mathlib file headers credit Alexander Bentkamp, Yury Kudryashov and Yaël Dillies for convexity, Floris van Doorn for product measures, and Floris van Doorn with Sébastien Gouëzel for the Haar comparison. The Atlas MathlibExt source credits Meta Platforms, Inc. and affiliates for its separate formal development. Levent Alpöge with Claude supply the A2 partial-box, short-vector and placewise slope and height bodies. [Declarations and uses](sources/SOURCES.md#ch09-brunn-minkowski-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the compact-convex slice proof with interior positivity, one-dimensional substitution and endpoint exhaustion, the outer-parallel limit for zero volume, the equality and area computations, and the comparison with the actual source calls. [English companion](chapters/09-brunn-minkowski.md)
+
 ## Chapter 9 finite convex geometry (2026-12-05)
 
 **Classical work.** Constantin Carathéodory supplies the finite convex-hull bound, Johann Radon supplies the affine partition and an early published proof of Helly's intersection theorem, and Eduard Helly supplies the theorem and his own proof. [Original editions](sources/SOURCES.md#ch09-finite-convex-evidence-sources)

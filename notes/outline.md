@@ -1352,6 +1352,10 @@ After optional sampling, the [maximal and closed martingale companion](../chapte
 
 The companion uses the real vector space underlying a Hermitian space. It proves Carathéodory by eliminating a positive weight, Radon by splitting a signed affine relation, and finite Helly by a Radon base case and merging two constraints. The lattice application uses norm-ball convexity and successive minima. [Expository companion](../chapters/09-finite-convex-evidence.md)
 
+### Chapter 9 Brunn–Minkowski volume concavity
+
+The companion takes compact convex sets in the real space behind a Hermitian lattice. It proves the volume-root inequality by matching slice masses and pays the lower-dimensional cases by Euclidean parallel approximation. The norm-ball budget connects to the existing discrete lattice threshold. [Expository companion](../chapters/09-brunn-minkowski.md)
+
 ### Chapter 9 Banach open mapping and closed graph
 
 [Banach open mapping and the closed graph of a Schur coefficient map](../chapters/09-banach-open-mapping-and-closed-graph.md) supplies the functional analysis used by the Schur coefficient argument in §9.4.8 and cited in §9.4.36. Follow the complete-metric closed cover to half-error lifts, sum the geometric corrections, then invert the first coordinate projection on the complete graph. Two finite-dimensional calculations and sequence-space counterexamples test the constants and hypotheses. The original coefficient identification and the Chapter 2 completeness theorem enter at their existing interfaces.
