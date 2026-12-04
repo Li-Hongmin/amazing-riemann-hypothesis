@@ -4637,6 +4637,12 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Proof archive and community.** Levent Alpöge with Claude provides the fixed Breuil–Kisin disc coefficient and multiplication proofs and their archive consumers. Damiano Testa and the Mathlib community supply the finite Laurent polynomial and localization interfaces. [Declaration ledger](sources/SOURCES.md#closed-annulus-unit-sources)
 - **This book [Expository].** Hongmin Li with OpenAI Codex gives the two-endpoint proof via extremal indices, the exact scalar freedom and geometric inverse estimates, and the $3$-adic calculations comparing endpoint ties, intermediate radii, and finite-extension zeros. [English companion](chapters/ANALYTIC_UNITS_ON_THE_CLOSED_ANNULUS_TEXTBOOK_EN.md)
 
+### Chapter 14 · Finite Blaschke products, model spaces and the compressed shift
+
+- **Classical literature.** Satoru Takenaka supplied the historical orthogonal functions and interpolation formula. Stephan Ramon Garcia and William T. Ross give the modern account of finite model spaces, reproducing kernels, and the compressed shift. [Editions and pages](sources/SOURCES.md#ch14-finite-model-spaces-sources)
+- **Community and archive.** Mathlib credits Zhouhang Zhou, Frédéric Dupuis and Heather Macbeth for the projection files, with Zhou, Sébastien Gouëzel and Dupuis for the orthogonal complement file. Its RKHS file credits Hampus Nyberg and Yaël Dillies, and its analytic order file credits Vincent Beffara and Stefan Kebekus. Levent Alpöge with Claude supply the cited archive calls in orthogonal approximation, Gram realization and analytic factorization. [Pinned bodies and consumers](sources/SOURCES.md#ch14-finite-model-spaces-sources)
+- **This book.** Hongmin Li with Codex wrote the finite disk derivation from direct multiplier isometry, including the closed product splitting, the normalized derivative chains, the matrix in an ordered orthonormal basis and the exact nonreal examples. [Textbook companion](chapters/14-finite-blaschke-model-spaces.md)
+
 ### Chapter 14 · Beurling’s theorem for the Hardy shift
 
 - **Classical literature.** Arne Beurling proves the cyclic-subspace theorem. Alexandru Aleman, Nathan S. Feldman, William T. Ross and Rajesh K. Srivastava supply the cited modern Hardy presentations. [Editions and pages](sources/SOURCES.md#ch14-beurling-shift-sources)

@@ -2633,6 +2633,8 @@ The [disk Herglotz companion](14-disk-herglotz-representation.md) obtains a uniq
 
 The [Beurling theorem companion](14-beurling-shift-invariant-subspaces.md) classifies closed invariant subspaces of the scalar disk Hardy shift by the wandering line and its unimodular boundary values. [Expository]
 
+The [finite Blaschke model space companion](14-finite-blaschke-model-spaces.md) builds the disk model space from closed multiplier ranges and follows zero multiplicities through the compressed shift. [Expository]
+
 The shift $x\mapsto xe^u$ on the positive multiplicative group becomes
 translation by $+u$ in logarithmic coordinates. Averaging such translations
 gives an operator diagonalized by Fourier transformation. The direction of
