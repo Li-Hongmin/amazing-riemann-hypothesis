@@ -4198,6 +4198,14 @@ The classical finite cyclic result is due to Donoho and Stark in the cited 1989 
 
 Paul Montel supplies the classical normal-family theorem and Adolf Hurwitz the zero-free limit theorem. Dragos Oprea gives the cited modern proofs, and the book uses its preceding disk comparison credited to Eugène Rouché. Mathlib contributors supply the pinned Cauchy, Ascoli and limit declarations, with file-header names in the source register. Levent Alpöge with Claude supplied the A2 Abel-sum production and its analytic consumers. Hongmin Li with OpenAI Codex prepared the scalar proof, shared tail quantifiers, explicit calculations and source reading. [Companion](chapters/SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md) · [Sources and authors](sources/SOURCES.md#ch04-scalar-montel-sources)
 
+## Chapter 4 Runge polynomial approximation
+
+**Classical analysis.** Carl Runge supplies the approximation theorem and its Cauchy-integral method. Jiří Lebl gives the cited modern compact-set proof, and Arun Debray gives the statement and circle obstruction cited here. [Literature](sources/SOURCES.md#ch04-runge-sources)
+
+**Community formalization.** Yury Kudryashov supplies the rectangle and circle Cauchy developments, Vincent Beffara the holomorphic limit proofs, Kalle Kytölä the closed-thickening development, Sébastien Gouëzel the uniform summation and local uniform convergence interfaces, and Kevin H. Wilson the derivative-limit interface. Michael Stoll supplies the strict-abscissa derivative production. Levent Alpöge with Claude supply the A2 consumers. [Fixed declarations](sources/SOURCES.md#ch04-runge-sources)
+
+**This book.** Hongmin Li with OpenAI Codex prepared the finite contour argument, the uniform error budget through the pole moves, the disk and annulus calculations, the source reading and the link to the published counterexample. [Chapter 4 companion](chapters/RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md)
+
 ## Chapter 4 holomorphic Vitali convergence
 
 Giuseppe Vitali and M. B. Porter receive the classical attribution in Harold P. Boas’s cited notes. The ATLAS project supplies the separate Lean declaration at its recorded commit. Mathlib contributors supply the identity and local uniform limit declarations. Levent Alpöge with Claude supply the two A2 Abel chains. Hongmin Li with OpenAI Codex wrote the companion, its fixed-order Cauchy argument, calculations and source comparisons. [Textbook](chapters/HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) · [Sources and reading scope](sources/SOURCES.md#ch04-vitali-sources)

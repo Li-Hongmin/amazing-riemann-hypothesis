@@ -6108,6 +6108,8 @@ For `G_differentiableOn` keep $G_f=\sum_n d_n$ from [§4.10.30](#p13-eta-tail), 
 
 The [scalar Montel companion](SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md) supplies the preceding convergence assumption from local boundedness after a single subsequence selection. Its compactness argument is a classical use of these limit tools. The two A2 Abel arguments obtain convergence directly from summable bounds.
 
+The [Runge companion](RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md) proves the polynomial approximation used in Chapter 17’s pointwise counterexample and explains why the convergence there does not provide the compact-set control used above.
+
 The [Vitali companion](HOLOMORPHIC_VITALI_CONVERGENCE_TEXTBOOK_EN.md) uses the analytic identity theorem below to identify every holomorphic subsequential limit from the same pointwise data. A fixed compact-set error then tests convergence of the original sequence.
 
 ### 4.10.34 From local power series to analytic uniqueness {#p13-analytic-identity}
