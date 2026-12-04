@@ -48,6 +48,8 @@ The Dirichlet companion uses that closure homeomorphism to transfer continuous b
 
 On a regular analytic part of the boundary the Riemann map and its inverse extend biholomorphically across the arc. The local derivative gives harmonic measure per unit arclength. [Analytic boundary arcs and harmonic measure density](ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
 
+The [Schwarz–Christoffel maps onto convex polygons](CONVEX_POLYGON_SCHWARZ_CHRISTOFFEL_TEXTBOOK_EN.md) companion derives the derivative from local corner coordinates and proves that its integral maps onto a complete convex polygon. It computes an equilateral triangle and a non-square rectangle. [Classical sources and fixed declaration reading](../sources/SOURCES.md#ch04-convex-schwarz-christoffel-sources)
+
 [§4.10.34](#p13-analytic-identity) proves analytic uniqueness and traces its use in the same Abel equality and in the even completed functional equation.
 
 [§4.10.34.1](#normed-completion-analytic-transport) constructs the linear isometry into the normed completion and follows an analytic expansion and its zero germ through that map.

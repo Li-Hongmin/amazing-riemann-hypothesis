@@ -62,6 +62,7 @@
   - [Carathéodory’s boundary theorem for Jordan domains](chapters/CARATHEODORY_JORDAN_BOUNDARY_TEXTBOOK_EN.md)
   - [The Dirichlet problem and harmonic measure on Jordan domains](chapters/JORDAN_DIRICHLET_AND_HARMONIC_MEASURE_TEXTBOOK_EN.md)
   - [Analytic boundary arcs and the arclength density of harmonic measure](chapters/ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
+  - [Schwarz–Christoffel maps onto convex polygons](chapters/CONVEX_POLYGON_SCHWARZ_CHRISTOFFEL_TEXTBOOK_EN.md)
   - [Runge’s polynomial approximation theorem](chapters/RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md)
   - [Phragmén–Lindelöf on a vertical strip](chapters/04-vertical-strip-phragmen-lindelof.md)
   - [Hadamard’s three-circles theorem](chapters/HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md)
