@@ -98,6 +98,8 @@ Chapter 8, §8.4.10.2 reads the Hasse integrality and translation-degree product
 
 **Chapter 17, P13 background.** The Cauchy–Davenport companion proves prime-cyclic sumset growth by Lagrange interpolation and translation counting, iterates it through saturation, and connects the cardinality question to the role of relation-free sets in the Behrend construction. [Companion](../chapters/17-cauchy-davenport.md) · [Declaration map](../sources/SOURCES.md#ch17-cauchy-davenport-sources)
 
+**Chapter 17, P13 background continued.** The Kneser companion proves the full stabilizer-corrected sumset bound in finite abelian groups by the intersection–union transform, the aperiodic quotient and cross-coset counts. It recovers the prime-order bound and computes examples with full, partial and singleton input cosets. [Companion](../chapters/17-kneser.md) · [Declaration map](../sources/SOURCES.md#ch17-kneser-sources)
+
 Chapter 17, §§17.4.6–9 gives the Bernoulli top-place selection, the relative deweighting theorem for rational progressions, the short-norm count and the finite projection onto the principal ray. The proofs follow the actual host calls and connect the weighted short interval to §§17.4.10–16. [Four sections](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#1746-bernoulli-selection-of-the-top-places) · [Conditional dependency diagram](../chapters/17-behrends-sphere-lemma-and-host-geometry.md#conditional-dependencies-for-the-two-host-primes)
 
 Chapter 17, §17.4.11 derives the uniform ray-class endpoint estimate used in §17.4.10, including the finite local zero sum, the avoiding rectangle, the inclusive Perron truncation and both interval endpoints.

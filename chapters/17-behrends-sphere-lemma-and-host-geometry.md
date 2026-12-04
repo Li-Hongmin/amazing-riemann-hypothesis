@@ -137,7 +137,7 @@ with delicate additive-combinatorial geometry [Expository]? Follow the two compe
 
 ### 17.1.2 Why greedy/Sidon sets fail polynomially while Behrend spheres win — and the two "Behrend" threads
 
-For classical background on how sumsets grow in prime cyclic groups, see the proof of Cauchy–Davenport and its worked examples. The construction below concerns the bounded-ratio relation condition on the integer representatives. [Cauchy–Davenport companion](17-cauchy-davenport.md)
+For classical background on how sumsets grow in prime cyclic groups, see the proof of Cauchy–Davenport and its worked examples. The construction below concerns the bounded-ratio relation condition on the integer representatives. [Cauchy–Davenport companion](17-cauchy-davenport.md) · [Kneser companion](17-kneser.md)
 
 Pause and test whether a naive construction of $T_2 \subset \{1, \dots, N\}$ ($N := \lfloor n_0 / (4 L_w) \rfloor$)
 could satisfy both `NoRel T2 Lw` and $\lvert T_2 \rvert \ge x^{-\varepsilon}\,\varphi.\mathrm{ord}$ [Expository]:
