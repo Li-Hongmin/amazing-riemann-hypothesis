@@ -99,6 +99,7 @@
   - [Tsen’s theorem for the rational function field](chapters/06-tsen-rational-function-field.md)
   - [The Mason–Stothers polynomial abc theorem](chapters/06-mason-stothers.md)
   - [Multiplicity Schwartz–Zippel on a finite grid](chapters/06-multiplicity-schwartz-zippel.md)
+  - [Artin–Schreier cyclic extensions](chapters/06-artin-schreier.md)
   - [Curve covers and the Riemann–Hurwitz formula](chapters/06-riemann-hurwitz.md)
 
 <!-- Chapter 6 includes §6.4.15.1 (#complex-polynomial-roots), linked from the host-embedding subsection. -->

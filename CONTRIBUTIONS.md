@@ -64,6 +64,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the discrete textbook proofs, the boundary and simultaneous approximation arguments, the hand calculations, and the comparison with exact P6 averages and Masullo’s continuous flow. [English companion](chapters/05-kronecker-weyl.md)
 
+## Chapter 6 Artin–Schreier cyclic extensions (2026-12-05)
+
+**Classical work.** The classification is Artin–Schreier theory. The Stacks Project and J. S. Milne supply modern accounts of the cyclic extension theorem and the Kummer comparison. Keith Conrad gives the finite-field Frobenius and trace formulas and the polynomial-degree proof of trace surjectivity. [Classical sources](sources/SOURCES.md#ch06-artin-schreier-sources)
+
+**Community and archive contributions.** Mathlib contributors supply the pinned finite-field Frobenius, separability, Galois and trace proofs. Levent Alpöge with Claude supply the A2 residue-Frobenius transport and the applications of finite trace in the trace-one lift and Gauss-sum computation. [Formal sources and calls](sources/SOURCES.md#ch06-artin-schreier-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English classification proof with explicit isomorphisms in both directions, the split case, the rank calculation over finite fields and the hand tables. Connected the generic pole and specialization tests to the existing Chapter 6 example. [English companion](chapters/06-artin-schreier.md)
+
 ## Chapter 6 curve covers and Riemann–Hurwitz (2026-12-05)
 
 **Classical work.** The formula bears the names of Bernhard Riemann and Adolf Hurwitz. Constantin Teleman's lectures supply a modern account of the cell count, Whitehead's triangulation theorem supplies the boundary input, and Jean-Pierre Serre and classical Hodge theory supply the genus comparison over the complex numbers. The Stacks Project supplies the algebraic different reference. [Classical sources](sources/SOURCES.md#ch06-riemann-hurwitz-sources)

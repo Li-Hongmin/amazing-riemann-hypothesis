@@ -327,6 +327,8 @@ The [Tsen companion](06-tsen-rational-function-field.md) proves that a form of d
 
 The [Mason–Stothers companion](06-mason-stothers.md) uses the ordinary derivative in characteristic zero. The Wronskian of a given polynomial relation must absorb each repeated factor with its multiplicity lowered by one. Comparing its degree in three ways proves polynomial abc and the polynomial Fermat corollary.
 
+The [Artin–Schreier companion](06-artin-schreier.md) classifies the cyclic degree-$p$ extensions that arise from $y^p-y=a$. Its pole test applies over the rational function field, and its trace test governs the finite-field fibres in Corollary 6.4(2).
+
 The [Riemann–Hurwitz companion](06-riemann-hurwitz.md) computes genus over the complex numbers by lifting cells and counting ramification. It compares this genus and the local indices with their function-field definitions in characteristic zero. Its two-sheeted examples explain the pole orders below, and its different calculation distinguishes the tame quadratic and wild Artin–Schreier settings of the later point-count applications.
 
 Why do we need Hasse–Schmidt derivations rather than repeated ordinary differentiation $(d/dx)^k$?
@@ -699,7 +701,8 @@ $$\Bigl\lvert \sum_{x \in \mathbb F_q} \chi_2(f(x)) \Bigr\rvert
 
 (2) Consider the Artin–Schreier curve $C / \mathbb F_q$ with affine model $y^p - y = f(x)$ (`[Schmidt1976]`,
 Ch. II, §2). Because $p \nmid d = \deg f$, $C$ is geometrically irreducible with a single totally
-ramified point $P_\infty$ at infinity and Hurwitz genus $g = \frac{(p - 1)(d - 1)}{2}$, using the wild different term. See the [characteristic boundary](06-riemann-hurwitz.md#function-fields-and-the-characteristic-boundary) for the distinction between that exponent and the local degree. For each
+ramified point $P_\infty$ at infinity and Hurwitz genus $g = \frac{(p - 1)(d - 1)}{2}$, using the wild different term. See the [characteristic boundary](06-riemann-hurwitz.md#function-fields-and-the-characteristic-boundary) for the distinction between that exponent and the local degree.
+The [finite-field trace test](06-artin-schreier.md#finite-field-trace-test) proves the fibre criterion used here. For each
 $x_0 \in \mathbb F_q$ and each nontrivial character $\psi_a(z) := \psi(a z)$ ($a \in \mathbb F_p^\times$)
 of $\mathbb F_p$, Hilbert's Theorem 90 on $\mathbb F_q / \mathbb F_p$ says $y^p - y = f(x_0)$ has $p$
 solutions $y_0 \in \mathbb F_q$ if $\operatorname{Tr}_{\mathbb F_q/\mathbb F_p}(f(x_0)) = 0$ and $0$
