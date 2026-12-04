@@ -4240,3 +4240,9 @@ Kiran S. Kedlaya supplies the cited classical Newton polygon exposition. Levent 
 - **Levent Alpöge with Claude.** A2 supplies the decomposition-group stabilizer argument and its Weil consumer, plus the selected-completion maps, cofinality and finite cochain consumers. [Source record](sources/SOURCES.md#ch10-krasner-local-sources)
 - **Jiedong Jiang, Sebastian Monnet and the Mathlib community.** The pinned files supply the normed Krasner theorem and the Krull neighbourhood theorem, respectively. The LUMI community's Frontier K report supplies context for the earlier Tate consumers. [Source record](sources/SOURCES.md#ch10-krasner-local-sources)
 - **Hongmin Li with OpenAI Codex.** The English companion gives the fixed-field and simple-root proofs, the threshold examples, the chosen-place inverse limit and the declaration correspondence. [Textbook](chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md)
+
+## Chapter 6 coprime factor Hensel lifting
+
+- **The Stacks Project Authors** document the classical factor-lifting characterization, the complete local case and lifting along inverse systems. [Henselian local rings](https://stacks.math.columbia.edu/tag/04GE) · [Henselian pairs](https://stacks.math.columbia.edu/tag/09XD)
+- **Johan Commelin, Andrew Yang and the Mathlib community** supply the fixed Henselian interface and scalar completeness instance, and the universal coprime factorization and étale isolation used in Chapter 12. **Levent Alpöge with Claude** provide the A2 applications to local norms, endomorphisms and finite-algebra projectors. [Pinned source register](sources/SOURCES.md#chapter-6-coprime-factor-hensel-lifting)
+- **Hongmin Li with OpenAI Codex** wrote the complete-DVR coefficient proof and worked examples, traced the interface to the actual A2 call sites, and linked the companion to the established Chapter 6 and 12 readings. [Companion](chapters/COMPLETE_DVR_COPRIME_FACTOR_HENSEL_TEXTBOOK_EN.md)

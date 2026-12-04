@@ -76,6 +76,7 @@
 
   - [Riesz’s lemma and the finite-dimensional compactness boundary (§6.4.15.2)](chapters/06-riesz-compactness-boundary.md)
   - [Eisenstein irreducibility and shifted polynomials](chapters/EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md)
+  - [Lifting coprime monic factors over a complete DVR](chapters/COMPLETE_DVR_COPRIME_FACTOR_HENSEL_TEXTBOOK_EN.md)
   - [Last dominant coefficients and roots in a closed ball](chapters/NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md)
   - [Local period comparison, crystalline matrices, norms, fixed field, Tate twists, Ax approximation, Teichmüller lifts and exact root towers and the Krull topology (§§6.4.24–43)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.41 on left cosets and the Hausdorff factor (#closed-subgroup-coset-separation), linked from the local period comparison reading guide. -->
