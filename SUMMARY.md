@@ -37,6 +37,7 @@
   - [Hadamard factorization for entire functions of exponential type](chapters/ENTIRE_EXPONENTIAL_TYPE_HADAMARD_FACTORIZATION_TEXTBOOK_EN.md)
   - [The real-line L² Paley–Wiener theorem](chapters/REAL_LINE_L2_PALEY_WIENER_TEXTBOOK_EN.md)
   - [Whittaker–Shannon sampling and aliasing](chapters/WHITTAKER_SHANNON_SAMPLING_TEXTBOOK_EN.md)
+  - [Smooth-window oversampling: rapid truncation and noise stability](chapters/SMOOTH_WINDOW_OVERSAMPLING_TEXTBOOK_EN.md)
   - [Bernstein’s derivative inequalities for entire functions of exponential type](chapters/BERNSTEIN_DERIVATIVE_INEQUALITIES_TEXTBOOK_EN.md)
   - [The Lebesgue–Radon–Nikodym decomposition](chapters/03-lebesgue-radon-nikodym-decomposition.md)
   - [Finite signed measures, Hahn–Jordan decomposition and total variation](chapters/03-finite-signed-measures-hahn-jordan-variation.md)

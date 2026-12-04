@@ -331,6 +331,8 @@ The companion [The real-line L² Paley–Wiener theorem](REAL_LINE_L2_PALEY_WIEN
 
 The classical follow-up on [Whittaker–Shannon sampling and aliasing](WHITTAKER_SHANNON_SAMPLING_TEXTBOOK_EN.md) determines when equally spaced samples recover a bandlimited real-line signal. [Expository]
 
+The companion on smooth-window oversampling uses the strict Nyquist gap to obtain a Schwartz reconstruction kernel, rapid local truncation and square-summable noise bounds. [Expository] [Smooth-window oversampling: rapid truncation and noise stability](SMOOTH_WINDOW_OVERSAMPLING_TEXTBOOK_EN.md)
+
 Rather than tangling complex-analytic manipulations with Dirichlet series, the archive isolates the
 analytic properties of $(g_F, \Phi, Z(F))$ into a clean seven-clause structure [Lean, read]
 (`Deduction.PoleData`, `src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauZeroFreeCriterion.lean:15`):

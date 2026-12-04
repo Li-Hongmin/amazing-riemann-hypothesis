@@ -138,3 +138,5 @@ At the critical spacing the sampling coordinates are exactly the coordinates of 
 This is a classical companion to the [Chapter 3 Landau-window discussion](03-landau-window-criterion.md). P5 uses a half-plane Laplace representation, real-input growth and local poles. The sampling theorem has the separate hypothesis of compact $L^2$ frequency support. It adds no implication to P5, changes no RH status and gives no new conclusion about zeta or $L$-function zeros.
 
 The cited A2 Fourier bodies concern almost-everywhere compatibility, a convolution multiplier and a weighted norm bound. The pinned Mathlib circle series supplies a separate comparison for the Hilbert basis step. The sampling, error, aliasing and oversampling results above are classical proofs in the book. [Sources and declaration map](../sources/SOURCES.md#ch03-bandlimited-sampling-sources)
+
+With strict bandwidth slack, a smooth frequency window gives a rapidly decaying reconstruction kernel and explicit local truncation and noise bounds. [Expository] [Smooth-window oversampling: rapid truncation and noise stability](SMOOTH_WINDOW_OVERSAMPLING_TEXTBOOK_EN.md)
