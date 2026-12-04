@@ -367,6 +367,8 @@ For square-integrable martingales, predicted squared increments give the finite-
 
 A compensated exponential gives terminal and finite first-crossing bounds for bounded martingale differences. For independent inputs, the conditional range length gives McDiarmid’s bounded differences inequality. [Expository] [Exponential tails for bounded martingale differences](12-exponential-tails-for-bounded-martingale-differences.md)
 
+The predictable-variance companion charges each step for its conditional variance and bounds the probability of reaching an upper threshold within that budget. [Expository] [Freedman's maximal inequality from predictable variance](12-freedman-predictable-variance.md)
+
 The conditional counting law compares observed occurrences with their cumulative forecast under increasing information. It gives the almost sure finite-count criterion and the relative asymptotic on paths with divergent forecasts. [Expository] [Lévy’s conditional Borel–Cantelli counting law](12-levy-conditional-borel-cantelli.md)
 
 For successively coarser observations, the conditional predictions converge to the conditional value for the intersection of the observation σ-algebras. [Expository] [Reverse martingales and Lévy’s downward theorem](12-reverse-martingales-and-levy-downward.md)
