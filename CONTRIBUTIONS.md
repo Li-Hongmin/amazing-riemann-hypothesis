@@ -654,6 +654,12 @@ Claude Code supplies the archive machine-check record [Community].
 - **Rémy Degenne, Johannes Hölzl, Yury Kudryashov, Sébastien Gouëzel, Kalle Kytölä, Josha Dekker, Arav Bhattacharyya and the Mathlib community.** Fixed CDF and Stieltjes measure construction, weak topology, Portmanteau and tightness. The RealRMK contributors are credited in the compact probability companion. [Pinned declarations](sources/SOURCES.md#ch12-real-line-tightness-sources)
 - **Levent Alpöge with Claude.** A2 compact Hausdorff Gelfand factorization and the fixed-vector spectral measure consumers. **Hongmin Li with Codex.** Real-line textbook proof, error budgets, worked examples and source comparison. [Textbook](chapters/12-real-line-tightness.md)
 
+### Characteristic functions and Lévy’s continuity theorem
+
+- **Rick Durrett** supplies the textbook continuity proof and the worked transforms. **Christian Döbler** records the classical Gaussian-smoothed density and credits **R. M. Dudley** for the Gaussian uniqueness route. [Classical sources](sources/SOURCES.md#ch12-levy-continuity-sources)
+- **Jakob Stiefel, Rémy Degenne, Thomas Zhu, David Loeffler, Sébastien Gouëzel, Lorenzo Luccioli, Alexander Bentkamp, Kalle Kytölä and the Mathlib community.** Pinned characteristic-function, Fourier, finite-measure extensionality, Gaussian and weak-topology sources. [Declaration register](sources/SOURCES.md#ch12-levy-continuity-sources)
+- **Levent Alpöge with Claude.** A2 Gelfand factorization and fixed-vector measure production and use. **Hongmin Li with Codex.** The real-line proofs, worked examples and source comparison. [Textbook](chapters/12-characteristic-functions-and-levy-continuity.md)
+
 ### The Portmanteau theorem on a compact metric space
 
 - **Patrick Billingsley and Adam B. Kashlak.** Classical textbook reference and course-note account, with version and page references in the source register. [Classical references](sources/SOURCES.md#ch12-compact-metric-portmanteau-sources)

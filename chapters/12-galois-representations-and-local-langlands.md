@@ -351,6 +351,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Uniform tightness and Helly selection on the real line](12-real-line-tightness.md) proves the subsequence criterion on the noncompact real line and uses three examples to distinguish mass escape, uniform tail bounds and moment convergence. [Expository]
 
+[Characteristic functions and Lévy’s continuity theorem](12-characteristic-functions-and-levy-continuity.md) uses an integral over frequencies near zero to control real-line tails. Gaussian smoothing determines the measure, and Helly selection gives existence and weak convergence. [Expository]
+
 Continuous evaluation also describes convergence of probability measures acting on continuous tests by integration. The [Portmanteau companion](12-compact-metric-portmanteau.md) explains what this gives for open, closed and boundary-null events.
 
 [Compact convex faces and extreme-point generation](12-compact-convex-faces-and-extreme-point-generation.md) follows Hahn–Banach separation through closed faces and extreme points to the Krein–Milman theorem for a given compact convex set.
