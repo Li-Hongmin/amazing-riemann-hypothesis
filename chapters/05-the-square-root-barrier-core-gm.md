@@ -267,6 +267,7 @@ CM-type places of $E$) evaluates at $\mathrm{partner}_t(g) \in \Phi$ for every $
 ### 5.3.1.1 Why inertia averaging recovers the primitive character
 
 The [Finite abelian Fourier support and all equality cases](FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) companion relates this inertia average to the Fourier support of a coset indicator.
+The [Finite Bochner representation and the circulant Gram spectrum](FINITE_ABELIAN_BOCHNER_AND_GRAM_SPECTRUM_TEXTBOOK_EN.md) companion shows why the average is positive definite as a function on the character group.
 
 **Motivation.** A character pulled back from the host group to units modulo $N$ is
 extended by zero at the nonunits. A prime dividing $N$ can be coprime to the conductor,
