@@ -2615,6 +2615,8 @@ complex Hilbert spaces. For the positive-width strip application see the
 
 #### 14.4.2.7 Fourier convolution and the reflected Mellin multiplier
 
+The [Hilbert transform companion](14-hilbert-transform.md) uses this additive Fourier normalization for the odd kernel $1/(\pi t)$. It identifies the symmetric truncation in $L^2$ and uses mean-zero cancellation to obtain weak $(1,1)$ and strong $L^p$ bounds. [Expository]
+
 The shift $x\mapsto xe^u$ on the positive multiplicative group becomes
 translation by $+u$ in logarithmic coordinates. Averaging such translations
 gives an operator diagonalized by Fourier transformation. The direction of

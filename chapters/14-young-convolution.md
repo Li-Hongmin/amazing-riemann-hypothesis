@@ -87,6 +87,8 @@ The approximants have bounded norms, so completeness of $L^r$, including $L^\inf
 
 ## Return to Chapter 14
 
+The [Hilbert transform companion](14-hilbert-transform.md#truncations) uses Young’s inequality for finite annular kernels and Plancherel to pass to the singular limit.
+
 At $(1,2,2)$ the scalar estimate is precisely the bound for the fixed kernel in [§14.4.2.7](14-masullos-trace-formula-route.md#fourier-convolution-and-the-reflected-mellin-multiplier). For a scalar kernel $\kappa$, use $f(y)=\kappa(-y)$ to get $\int\kappa(t)g(x+t)\,dt$ with the same $L^1$ norm. In the finite-dimensional operator-valued version, the absolute integrand is bounded by the scalar convolution of $y\mapsto\|\kappa(-y)\|$ and $z\mapsto\|g(z)\|$. With the existing Bochner measurability argument this gives the same norm estimate. The class integral and multiplier assertion are supplied by [§§14.4.2.7–8](14-masullos-trace-formula-route.md#bochner-production-of-convolution-and-its-representatives), and the kernel-vector representation of the finite cut by [§14.4.2.9](14-masullos-trace-formula-route.md#14429-kernel-vectors-and-truncated-convolution).
 
 The estimate supplies only the operator bound. For instance, convolution by $\mathbf 1_{[0,1]}$ on $L^2$ sends unit boxes translated by $3n$ to translates of the first example's triangle. These outputs have disjoint supports and all have $L^2$ norm $\sqrt{2/3}$, so their pairwise distances are $\sqrt{4/3}$. The operator is bounded and fails compactness, hence fails trace class. Trace conclusions for cuts require their own hypotheses. Trace class for Masullo's positive-width strip and independence from the strip parameter remain [Open].

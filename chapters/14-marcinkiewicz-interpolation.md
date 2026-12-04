@@ -130,6 +130,8 @@ This is the bound for the interval supremum on every $L^p$ class. In particular 
 
 ## Notes
 
+The [Hilbert transform companion](14-hilbert-transform.md#strong-bounds) applies the finite-endpoint theorem to the common linear map on $L^1+L^2$.
+
 **Classical sources.** Marcinkiewicz announced the interpolation theorem on the unit interval in *Sur l’interpolation d’opérations* (1939), pp. 1272–1273. Zygmund’s 1956 paper gives a proof. Hardy and Littlewood’s original maximal theorem uses the one-sided average in §8, p. 92 of their 1930 paper. Grafakos presents the modern diagonal theorem and the noncentered maximal estimates on pp. 33–35 and 88–89 of *Classical Fourier Analysis*, third edition. [Source ledger](../sources/SOURCES.md#ch14-marcinkiewicz-sources)
 
 **Why the same operator matters.** The superlevel inclusion compares the output of the sum to the two outputs of its parts. This requires one sublinearity inequality across the two endpoint domains. Two unrelated weak estimates give no such inequality. Even if two sublinear maps agree on the intersection, the formula $Tf=T_0 f_0+T_1 f_1$ requires justification. For example the two restrictions of $T(f)=|f|$ agree on the intersection, but a nonzero $h$ in that intersection gives the decomposition $0=h+(-h)$ with sum of outputs $2|h|$. The sum-space hypothesis gives the common map directly.
