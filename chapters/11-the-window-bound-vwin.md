@@ -1120,6 +1120,8 @@ In the table, `GL/` expands to `src/Development/AutomorphicArithmetic/Automorphi
 
 [§11.4.3.5.1](UNRAMIFIED_EXTENSIONS_AND_FROBENIUS_TEXTBOOK_EN.md) constructs these fields from their residue polynomials, identifies their rings of integers and shows how each specified residue embedding lifts.
 
+[§11.4.3.5.2](11-tame-local-norm-images.md) proves the exact unit and multiplicative norm images for tame extensions, including the unit coset attached to the norm of an upper uniformizer.
+
 **Example 1 (the residue step in the unramified quadratic extension of $\mathbb Q_3$).** [Expository] Let $K=\mathbb Q_3$ and $L=\mathbb Q_3(i)$ with $i^2=-1$. Since $-1$ is not a square modulo $3$, the polynomial $X^2+1$ is irreducible over $\mathbb F_3$, so $L/K$ is the unramified quadratic extension: $\mathcal O_L=\mathbb Z_3[i]$, the prime $3$ stays prime in $\mathcal O_L$, and the residue extension is $\mathbb F_9=\mathbb F_3(i)$ over $\mathbb F_3$. The norm is $N(a+bi)=a^2+b^2$. On residue fields,
 $$
 N(1)=1,\qquad N(i)=1,\qquad N(1+i)=2,
@@ -1151,6 +1153,8 @@ so the quotient lies in $U_K^{(3)}$.
 *Step $n=3$.* Write $-1/2888=1+27c$ with $c=-107/2888$. Both $107$ and $2888$ have residue $2$, so $\bar c=-1=2$ and $x\equiv1$. Take $g_3=1+27=28$, $N(g_3)=784$, and the quotient $-1/2264192=1-2264193/2264192$ has $v_3(2264193)=4$, so it lies in $U_K^{(4)}$.
 
 The partial products $y_j=g_1g_2\cdots g_j$ satisfy $h/N(y_j)\in U_K^{(j+1)}$ and $y_{j+1}/y_j=g_{j+1}\in U_L^{(j+1)}$, so $(y_j)$ is Cauchy for the filtration of $U_L$. Its limit $y$ has $N(y)=h$. The choice at each step is not unique: at step $1$ the choice $a=1+i$ gives $g=4+3i$, $N(g)=25$ and $-2/25=1-27/25\in U_K^{(3)}$, two steps at once, because the second-order term $9(x^2+y^2)$ happened to help. The proof only uses that this term is divisible by $9$. For comparison, since $p=3$ is odd, $-2\equiv1\bmod3$ is already a square in $\mathbb Z_3$, and $y=\sqrt{-2}=1+3+2\cdot9+\cdots\in\mathbb Z_3\subset L$ has $N(y)=y^2=-2$. Hensel's lemma shortcuts the principal units when $p$ is odd and $[L:K]$ is prime to $p$. The archive's argument does not use this. It works uniformly for every unramified extension, including degree divisible by $p$, where the principal units are not all $[L:K]$-th powers.
+
+<a id="tame-unit-norm-boundary"></a>
 
 **Example 3 (a ramified boundary case).** [Expository] Let $K=\mathbb Q_3$ and $L=\mathbb Q_3(\sqrt3)$, so $e=2$ and the residue field is still $\mathbb F_3$. Here $N(a+b\sqrt3)=a^2-3b^2$. A unit of $\mathcal O_L=\mathbb Z_3[\sqrt3]$ has $a\in\mathbb Z_3^\times$, and then $N(a+b\sqrt3)\equiv a^2\equiv1\bmod3$. So $-1$, $2$ and $5$ are units of $K$ that are not norms of units of $L$, and
 $$
