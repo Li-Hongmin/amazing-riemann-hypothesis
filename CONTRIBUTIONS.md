@@ -4323,3 +4323,9 @@ Kiran S. Kedlaya supplies the cited classical Newton polygon exposition. Levent 
 ## Chapter 5 · Additive Fourier uncertainty on a prime cyclic group
 
 Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the additive uncertainty theorem with the exact-support converse and credited independent discoveries of the inequality by András Biró and Roy Meshulam. Hongmin Li with Codex supplies the coefficient-based exposition, the two hand calculations and the source comparison. Levent Alpöge with Claude supplied the A2 orthogonality applications, and the pinned Mathlib contributors are credited in the declaration map. [Classical sources and Mathlib credit](sources/SOURCES.md#prime-cyclic-fourier-uncertainty-sources) · [Companion](chapters/PRIME_CYCLIC_FOURIER_UNCERTAINTY_TEXTBOOK_EN.md)
+
+### Chapter 6 · Newton slope factorization
+
+- **Classical sources.** Gustave Dumas gave the single-segment degree obstruction and irreducibility test. Kiran S. Kedlaya’s notes give the slope-factorization comparison, with Philippe Robba’s weighted iteration. Andrew V. Sutherland gives the independent norm-extension comparison over a complete DVR. [Literature](sources/SOURCES.md#newton-slope-factorization-sources)
+- **Archive, Mathlib and community.** Levent Alpöge with Claude supplied the archived closed-ball and untilt proofs. The Mathlib declaration register credits the contributors to the spectral norm, polynomial and fixed-field supplies. Community verification retains its recorded attribution and scope. [Declarations and verification](sources/SOURCES.md#newton-slope-factorization-sources)
+- **Open book.** Hongmin Li with OpenAI Codex developed the English proof by Galois descent, the two examples and the comparison with coprime Hensel lifting. [Companion](chapters/NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)

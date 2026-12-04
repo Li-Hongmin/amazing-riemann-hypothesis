@@ -1294,3 +1294,5 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 
 **Chapter 5, prime cyclic Fourier uncertainty.** The companion follows the finite support, Hausdorff–Young and Shannon entropy lessons. It proves nonvanishing for every square Fourier minor at prime order by evaluating an integral Vandermonde quotient modulo the prime. It then obtains the sharp support-sum bound and prescribed-support converse. [Companion](../chapters/PRIME_CYCLIC_FOURIER_UNCERTAINTY_TEXTBOOK_EN.md) · [Source register](../sources/SOURCES.md#prime-cyclic-fourier-uncertainty-sources)
+
+**Chapter 6, Newton slope factorization [Expository].** Use the published root-value dictionary and finite-extension norm uniqueness to descend each group of roots, then apply the denominator argument to any divisor of a one-segment polynomial. [Companion](../chapters/NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md) · [Source map](../sources/SOURCES.md#newton-slope-factorization-sources)

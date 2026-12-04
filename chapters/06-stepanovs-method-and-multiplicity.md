@@ -54,6 +54,8 @@ The uniformizer and the original fraction field give a coefficient test for irre
 
 The polynomial calculation between exact root towers, Eisenstein and the Gauss slope explains how the largest tie index counts roots on a closed boundary. [Last dominant coefficients and roots in a closed ball](NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md)
 
+Over a complete discretely valued field, the same slope data give factors over the base field and a single-segment irreducibility test. [Newton slope factorization and single-segment irreducibility](NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
+
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation) · [Constructing the Krull topology (§6.4.42)](#group-filter-basis-to-krull-topology)
 
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)

@@ -28,5 +28,6 @@
 - [Lifting coprime monic factors over a complete DVR](COMPLETE_DVR_COPRIME_FACTOR_HENSEL_TEXTBOOK_EN.md) follows [the simple-root argument](06-stepanovs-method-and-multiplicity.md#64171-from-adic-completeness-to-a-local-norm-solution) and solves for the coefficients of two prescribed residue factors.
 - [Eisenstein irreducibility and shifted polynomials](EISENSTEIN_IRREDUCIBILITY_AND_SHIFTED_POLYNOMIALS_TEXTBOOK_EN.md) uses the same fraction field to prove the coefficient criterion and compute two families of examples.
 - [Last dominant coefficients and roots in a closed ball](NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md) proves the finite polynomial root count and explains the largest tie index used in [§6.4.19](06-stepanovs-method-and-multiplicity.md#acris-gauss-slope).
+- Equal-valuation root groups descend over a complete discretely valued field. The horizontal length and height give a degree constraint for a single segment. [Newton slope factorization and single-segment irreducibility](NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
 
 [Chapter 6, P7](./06-stepanovs-method-and-multiplicity.md) · [Proof map](../notes/proof-map.md#chapter-6-period-comparison)

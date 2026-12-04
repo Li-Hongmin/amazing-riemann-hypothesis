@@ -2153,3 +2153,5 @@ The companion consumes the finite factor stripping and normalized disk logarithm
 
 
 **P6 and the prime cyclic Fourier companion.** [Expository] The classical Chebotarev–Tao argument gives the support-sum bound from arbitrary square Fourier minors. [Lean, read] The A2 colour, inertia and atom averages continue through the original orthogonality calls in `colour_sum`, `ch_balance` and `sum_Th`. The source register also records the pinned cyclic character, cyclotomic and ordinary Vandermonde declarations and their local consumers. [Companion](../chapters/PRIME_CYCLIC_FOURIER_UNCERTAINTY_TEXTBOOK_EN.md) · [Declaration map](../sources/SOURCES.md#prime-cyclic-fourier-uncertainty-sources)
+
+**Chapter 6 and P8, Newton slope factorization.** [Expository] The companion descends root-value factors over a complete discretely valued field. [Lean, read] In A2 the two last-index steps supply closed-ball bounds, spent over the completed algebraic closure in the finite polynomial and untilt series proofs. [Companion](../chapters/NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md) · [Source map](../sources/SOURCES.md#newton-slope-factorization-sources)
