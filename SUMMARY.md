@@ -135,6 +135,7 @@
 <!-- Chapter 10 includes the tame inertia witness in §10.4.7.3.1 (#104731-choosing-a-tame-inertia-witness-for-the-auxiliary-prime-construction). -->
   - [A Herglotz bound for lower semicontinuous lattice samples](chapters/09-herglotz-lattice-samples.md)
 - [10. From congruence modules to Tate–Shafarevich groups](chapters/10-congruence-modules-to-sha.md)
+  - [Krasner approximation and absolute decomposition groups](chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md)
   - [Noetherianity of an adically complete ring (§10.4.12.8)](chapters/10-adic-complete-ring-noetherian-lift.md)
   - [Recovering compatible ideals by intersection (§10.4.12.9)](chapters/10-adic-compatible-ideals-intersection.md)
   - [Detecting ideal sheaves on all adic reductions (§10.4.12.10)](chapters/10-proper-adic-reduction-detection.md)

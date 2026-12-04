@@ -4232,3 +4232,11 @@ Kiran S. Kedlaya supplies the cited classical Newton polygon exposition. Levent 
 - **Classical sources and community review.** Alexander Kupers gives the disk circle-mean identity in his complex analysis lectures. Montgomery and Vaughan give the reflected-factor count. The November 25 review of §17.4.12 identified the sign in the original count statement and confirmed the classical reflected-factor precedent. [Source record](sources/SOURCES.md#ch03-disk-jensen-sources) · [Review record](sources/SOURCES.md#p13-ray-class-local-zero-formula)
 - **A2 and Mathlib authors.** The A2 reflection and one-point order arguments are by Levent Alpöge with Claude. Mathlib’s cited files credit Vincent Beffara and Stefan Kebekus for vanishing orders, Stefan Kebekus for the circle-average and Jensen files, and Stefan Kebekus and Yi Yuan for the harmonic mean-value file. [Pinned declarations](sources/SOURCES.md#ch03-disk-jensen-sources)
 - **Textbook contribution.** Hongmin Li with Codex gives the center-split derivation, the two worked examples, and the comparison between the logarithmic mean and the archive’s maximum-modulus count. [Companion](chapters/DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md)
+
+
+## Chapter 10 Krasner approximation and absolute decomposition groups
+
+- **J. S. Milne.** The cited ANT edition gives Krasner's lemma, polynomial stability, realization of a prescribed completion and the finite decomposition-group isomorphism. [Source record](sources/SOURCES.md#ch10-krasner-local-sources)
+- **Levent Alpöge with Claude.** A2 supplies the decomposition-group stabilizer argument and its Weil consumer, plus the selected-completion maps, cofinality and finite cochain consumers. [Source record](sources/SOURCES.md#ch10-krasner-local-sources)
+- **Jiedong Jiang, Sebastian Monnet and the Mathlib community.** The pinned files supply the normed Krasner theorem and the Krull neighbourhood theorem, respectively. The LUMI community's Frontier K report supplies context for the earlier Tate consumers. [Source record](sources/SOURCES.md#ch10-krasner-local-sources)
+- **Hongmin Li with OpenAI Codex.** The English companion gives the fixed-field and simple-root proofs, the threshold examples, the chosen-place inverse limit and the declaration correspondence. [Textbook](chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md)

@@ -202,6 +202,10 @@ analytic inputs about auxiliary characters are zero-density and mean-value state
 classical strength — but establishing that no hidden circularity exists is exactly the kind of
 question this book is meant to make checkable. We return to it in Chapter 16 [Open].
 
+<a id="local-completion-guide"></a>
+
+For the local Tate calculations in Chapter 10, read [Krasner approximation and absolute decomposition groups](KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md) before the [compatible generator examples](10-congruence-modules-to-sha.md#10414-a-compatible-tate-generator-for-torsion-coefficients). The companion proves the comparison for the chosen prolongation of the place.
+
 ## 0.7 Masullo's draft in brief
 
 Masullo's draft works on the idele class group $C_F$ of a number field $F$. It builds spaces
