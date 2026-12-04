@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 17 Kruskal–Katona shadow theorem (2026-12-05)
+
+**Classical work.** Joseph B. Kruskal and G. O. H. Katona give the sharp shadow theorem. D. E. Daykin gives the minimum-exchange proof, and Peter Keevash and Eoin Long record the monotone sequence of generalized compressions. [Editions and pages](sources/SOURCES.md#ch17-kruskal-katona-sources)
+
+**Community formalization.** Mathlib credits Bhavik Mehta and Yaël Dillies for the comparison and UV compression, and Bhavik Mehta, Alena Gusakov and Yaël Dillies for the colex, shadow and LYM files. [Pinned bodies and consumers](sources/SOURCES.md#ch17-kruskal-katona-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the hand-checkable compression proof and greedy integer count through all lower layers, worked the examples and edge cases, and mapped the fixed production and its direct calls. [English companion](chapters/17-kruskal-katona.md)
+
 ## Chapter 13 modular group algebra of a finite $p$-group (2026-12-05)
 
 **Classical work.** Peter Webb gives the simple-module and radical description and poses elementary abelian and dihedral radical-layer exercises. Irving Kaplansky gives the group-algebra nilpotence proof by triangularization. [Versions and pages](sources/SOURCES.md#ch13-p-group-algebra-sources)
