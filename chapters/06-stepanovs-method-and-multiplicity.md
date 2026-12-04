@@ -74,6 +74,8 @@ Over a complete discretely valued field, the same slope data give factors over t
 
 Over the real numbers, signed Euclidean remainders count distinct roots between ordered endpoints. The companion separates that count from multiplicity and proves that exact rational subdivision terminates. [Sturm chains, repeated roots, and real root isolation](STURM_CHAINS_AND_REAL_ROOT_ISOLATION_TEXTBOOK_EN.md)
 
+For finite polynomial ideals over a field, S-polynomials account for leading-term cancellation. The companion proves termination, recovers exact membership identities in the original generators, and computes elimination ideals. [Buchberger’s criterion, ideal membership, and lexicographic elimination](BUCHBERGER_CRITERION_AND_LEXICOGRAPHIC_ELIMINATION_TEXTBOOK_EN.md)
+
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation) · [Constructing the Krull topology (§6.4.42)](#group-filter-basis-to-krull-topology)
 
 The local coefficient step for the prismatic datum uses the normalized Frobenius matrix of a quasi-logarithm basis. [Adapted Frobenius matrices (§6.4.21)](#6421-why-the-frobenius-matrix-in-an-adapted-basis-is-a-unit) · [First torsion group (§6.4.22)](#6422-reading-the-second-block-on-the-first-torsion-group)

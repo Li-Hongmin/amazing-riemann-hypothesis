@@ -3159,6 +3159,8 @@ $$
 
 All assertions in the two examples and in the counterexamples below are exact identities over $\mathbb Q$, $\mathbb Q(i)$ or $\mathbb Q(\sqrt3)$, with Gröbner-basis membership tests for the transversality claims. They are checked by <code>check_transv_zeros.py</code> in the run directory (162 assertions).
 
+The [Chapter 6 companion on Gröbner bases](BUCHBERGER_CRITERION_AND_LEXICOGRAPHIC_ELIMINATION_TEXTBOOK_EN.md#returning-to-chapter-12s-transverse-zeros) proves the finite polynomial membership criterion and records the original-generator coefficients for the two targets at the origin.
+
 **Definitions.**
 
 - *Complex points and their maximal ideals.* As in the [Sard step](#the-sard-step-translation-parameters-that-keep-the-jets), a complex point is a $\mathbb C$-morphism $z:\operatorname{Spec}\mathbb C\to X$ (<code>CxPts p (RingHom.id ℂ)</code>), and $U(\mathbb C)$ is the set of those landing in $U$ (<code>ptsIn</code>). Evaluation $\mathrm{ev}_z:\Gamma(X,U)\to\mathbb C$ (<code>evHom</code>) is the ring map that $z$ induces on sections, followed by the isomorphism $\Gamma(\operatorname{Spec}\mathbb C,\mathcal O)\cong\mathbb C$. A constant $c\in\mathbb C$, viewed as a section through the structure map <code>algX</code>, takes the value $c$ at every complex point (<code>evHom_algX</code>). Put $\mathfrak m_z=\ker\mathrm{ev}_z$.
