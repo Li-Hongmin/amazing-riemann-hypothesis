@@ -100,6 +100,7 @@
   - [Lifting coprime monic factors over a complete DVR](chapters/COMPLETE_DVR_COPRIME_FACTOR_HENSEL_TEXTBOOK_EN.md)
   - [Last dominant coefficients and roots in a closed ball](chapters/NONARCHIMEDEAN_CLOSED_BALL_ROOT_COUNT_TEXTBOOK_EN.md)
   - [Newton slope factorization and single-segment irreducibility](chapters/NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
+  - [Sturm chains, repeated roots, and real root isolation](chapters/STURM_CHAINS_AND_REAL_ROOT_ISOLATION_TEXTBOOK_EN.md)
   - [Weierstrass division and preparation on the closed unit disc](chapters/WEIERSTRASS_DIVISION_AND_PREPARATION_ON_THE_CLOSED_DISC_TEXTBOOK_EN.md)
   - [Ideals in the one-variable Tate algebra](chapters/IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
   - [Noetherianity of finite-variable Tate algebras](chapters/NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)
