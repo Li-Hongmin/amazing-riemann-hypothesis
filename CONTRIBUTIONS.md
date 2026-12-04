@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 9 finite convex geometry (2026-12-05)
+
+**Classical work.** Constantin Carathéodory supplies the finite convex-hull bound, Johann Radon supplies the affine partition and an early published proof of Helly's intersection theorem, and Eduard Helly supplies the theorem and his own proof. [Original editions](sources/SOURCES.md#ch09-finite-convex-evidence-sources)
+
+**Community and archive contributions.** The pinned Mathlib files credit Johan Commelin and Kim Morrison for the Carathéodory production and Vasily Nesterov for Radon and Helly. Levent Alpöge with Claude supply the archive's short-vector, slope and height-chain interfaces. [Pinned declarations and uses](sources/SOURCES.md#ch09-finite-convex-evidence-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proofs with iterative weight deletion, explicit sign normalization, the Radon base case and the two-constraint induction step. Worked out the planar and general-dimensional examples and traced the real convex and lattice interfaces. [English companion](chapters/09-finite-convex-evidence.md)
+
 ## Chapter 5 Weyl’s criterion and Kronecker–Weyl (2026-12-05)
 
 **Classical work.** Leopold Kronecker supplies the approximation antecedent and Hermann Weyl the exponential-sum criterion and equidistribution results. Peter Humphries records the discrete orbit-closure version cited by Alessandro Maria Masullo, whose Appendix B supplies the continuous-flow literature connection. [Original sources](sources/SOURCES.md#ch05-kronecker-weyl-sources)

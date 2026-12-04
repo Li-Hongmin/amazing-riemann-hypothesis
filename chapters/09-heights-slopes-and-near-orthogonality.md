@@ -212,6 +212,10 @@ $\mathbb R \cdot L$ of rank $\operatorname{rk}(L) = \dim_{\mathbb R}(\mathbb R \
    (`:148`) [Lean, read]. (Non-Archimedean fractional-ideal lattice shifting $I_u \cdot \Lambda$
    enters separately as `shiftLat Nu sg` in `src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean:555, 561`.)
 
+#### Finite convex constraints
+
+The underlying real space of a finite-dimensional Hermitian lattice provides the setting for finite convex feasibility. The companion proves how to shorten a real convex combination and how to detect infeasibility from a small subfamily of convex constraints. Its Chapter 9 interface identifies the archived unit-ball and short-vector argument. [Expository companion](./09-finite-convex-evidence.md)
+
 ### 9.3.2 Composite $m$-step chains (`KerChain`, `ChainTie`, `DivClauses`)
 
 **Definition 9.2 (Tied $m$-step operator chains and `DivClauses`, `src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean:248,321,553,565,641` and `src/Formalism/QuotientMetricDivisors/HermitianTwistDivisors/GlobalBoundRefinements.lean:44,63`).**

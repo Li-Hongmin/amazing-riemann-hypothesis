@@ -1340,6 +1340,10 @@ After optional sampling, the [maximal and closed martingale companion](../chapte
 **Chapter 4, inverse trigonometric derivatives.** The companion supplies the exact interior derivatives and exterior constant derivatives, the four endpoint asymptotics and optimal Hölder order, and the real phase differential on the established slit plane. The same inverse continuity, principal logarithm and strict power proofs supply the original calls. [Textbook](../chapters/04-inverse-trigonometric-derivatives-and-endpoints.md) · [Source register](../sources/SOURCES.md#ch04-inverse-trigonometric-sources)
 
 
+### Chapter 9 finite convex constraints
+
+The companion uses the real vector space underlying a Hermitian space. It proves Carathéodory by eliminating a positive weight, Radon by splitting a signed affine relation, and finite Helly by a Radon base case and merging two constraints. The lattice application uses norm-ball convexity and successive minima. [Expository companion](../chapters/09-finite-convex-evidence.md)
+
 ### Chapter 9 Banach open mapping and closed graph
 
 [Banach open mapping and the closed graph of a Schur coefficient map](../chapters/09-banach-open-mapping-and-closed-graph.md) supplies the functional analysis used by the Schur coefficient argument in §9.4.8 and cited in §9.4.36. Follow the complete-metric closed cover to half-error lifts, sum the geometric corrections, then invert the first coordinate projection on the complete graph. Two finite-dimensional calculations and sequence-space counterexamples test the constants and hypotheses. The original coefficient identification and the Chapter 2 completeness theorem enter at their existing interfaces.
