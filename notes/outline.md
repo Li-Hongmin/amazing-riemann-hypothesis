@@ -29,6 +29,10 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 ## Chapters
 
+<a id="ch09-p9-multiplicative-weyl"></a>
+
+**Chapter 9, P9 Hermitian norm and determinant background [Expository].** Prove the norm and full spectrum of each exterior power, then compare eigenvalue moduli with singular values by prefix products. Read this alongside the real norm-to-covolume estimate in §9.4.1. [Multiplicative Weyl inequalities and exterior volumes](../chapters/09-multiplicative-weyl.md)
+
 | # | Title | Core idea to make clear | Prerequisites | Lean nodes | Masullo | Length |
 |---|---|---|---|---|---|---|
 | 0 | Preface and reading guide | What the book is for, what is and is not established, how tags and citations work, reading paths, the argument on one page. | — | overview of P0–P18 | the draft's status and scope | 4,500 |

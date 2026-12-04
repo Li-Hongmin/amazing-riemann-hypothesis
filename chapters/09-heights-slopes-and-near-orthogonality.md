@@ -290,6 +290,8 @@ their full mathematical proofs below, followed by the local representation, pola
 
 ### 9.4.1 Haar volume, Gram determinants, and orthogonal-projection rounding (`gram_det_le`, `norm_starProjection_le`)
 
+**Hermitian matrix background [Expository].** The exterior norm of a complex matrix is the largest expansion of an orthonormal frame, and the singular values give its exact value in each degree. Schur triangularization then compares the characteristic roots with that expansion. The proof below uses real covolumes for its lattice estimates. [Multiplicative Weyl inequalities and exterior volumes](09-multiplicative-weyl.md)
+
 Bost's slope inequality rests on two gems of elementary Euclidean geometry (`GramDetLe.lean` and
 `HarderNarasimhanProofs/SlopeIneq.lean`) [Lean, read]:
 
