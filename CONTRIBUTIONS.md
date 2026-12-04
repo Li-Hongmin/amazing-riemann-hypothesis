@@ -5165,6 +5165,12 @@ Norbert Wiener proved the reciprocal theorem. Paul Lévy extended the classical 
 - **Community and archive contributions.** Mathlib files credit Floris van Doorn for product measures and integration, Rémy Degenne for independence, L² and its conditional-expectation projection, Yaël Dillies for conditional variance, and Sébastien Gouëzel and Kexing Ying for the variance file. Meta Atlas supplies the external finite-alphabet iid proof. The Alpöge–Claude archive supplies the recorded product-integration and arithmetic uses. [Bodies and consumers](sources/SOURCES.md#ch12-efron-stein-sources)
 - **Hongmin Li with OpenAI Codex [Expository].** Wrote the general finite-product proof using coordinate integration, the exact interaction gap and equality criterion, the two-bit examples and the dependence and coupling checks. [English companion](chapters/12-efron-stein-and-hoeffding-anova.md)
 
+### Chapter 12 · Hanson–Wright quadratic-form concentration
+
+- **Classical literature.** D. L. Hanson and F. T. Wright established the early quadratic-form bounds. Mark Rudelson and Roman Vershynin give the Bernoulli partition and Gaussian reduction for the operator-norm form. Roman Vershynin supplies the published sub-exponential Bernstein treatment. [Versions and pages](sources/SOURCES.md#ch12-hanson-wright-sources)
+- **Community and archive contributions.** Rémy Degenne is credited in the Mathlib independence and MGF files, Floris van Doorn in product integration, and Lorenzo Luccioli, Rémy Degenne, Alexander Bentkamp and Etienne Marion across the Gaussian files. Levent Alpöge with Claude supply the A2 finite-product and Fourier positivity uses and the arithmetic row. [Bodies and consumers](sources/SOURCES.md#ch12-hanson-wright-sources)
+- **Hongmin Li with OpenAI Codex [Expository].** Wrote the full English proof with explicit conversion constants and parameter windows, the exact Gaussian MGF, the ANOVA variance calculation and the worked examples and assumption tests. [English companion](chapters/12-hanson-wright.md)
+
 ## Chapter 9 multiplicative Weyl inequalities and exterior volumes (2026-12-05)
 
 **Classical work.** Hermann Weyl gives the compound-matrix inequalities and the terminal equality. Fumio Hiai and Dénes Petz develop the exterior inner product and the exact norm calculation. Joel A. Tropp gives the full exterior spectrum and singular-value formulas and the finite-dimensional majorant theorem. [Editions and pages](sources/SOURCES.md#ch09-multiplicative-weyl-sources)

@@ -399,6 +399,10 @@ A compensated exponential gives terminal and finite first-crossing bounds for bo
 
 [Efron–Stein variance and the Hoeffding–ANOVA decomposition](12-efron-stein-and-hoeffding-anova.md) uses commuting coordinate averages on a finite product. Each interaction counts once in total variance and by its order in the sum of expected conditional variances. A fresh replacement represents each summand, and equality is equivalent to additivity. [Expository]
 
+<a id="hanson-wright-probability-companion"></a>
+
+[The Hanson–Wright inequality for quadratic forms](12-hanson-wright.md) uses the ANOVA singleton and pair terms to explain the variance scale. The classical exponential bound comes from a diagonal Bernstein estimate and a Bernoulli partition of the interactions. The Galois representation input and its use occur in [§12.4.3](#1243-top-level-spine-of-galoislocalglobalstrong_recparameter-rowsrclean-integralstructuresdevelopmentlean). [Expository]
+
 The predictable-variance companion charges each step for its conditional variance and bounds the probability of reaching an upper threshold within that budget. [Expository] [Freedman's maximal inequality from predictable variance](12-freedman-predictable-variance.md)
 
 The conditional counting law compares observed occurrences with their cumulative forecast under increasing information. It gives the almost sure finite-count criterion and the relative asymptotic on paths with divergent forecasts. [Expository] [Lévy’s conditional Borel–Cantelli counting law](12-levy-conditional-borel-cantelli.md)
