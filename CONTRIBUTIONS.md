@@ -53,6 +53,16 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the finite weighted Rayleigh and optimal Poincaré proof, the two-truncation coarea argument with explicit constants, and the point-start total-variation bound. Worked out the lazy cycle and nonuniform example and the negative-spectrum and reducibility boundaries. Traced the A2 producers to their graded Jacquet consumer. [Textbook](chapters/07-reversible-markov-gap.md)
 
+## Chapter 7 Perron–Frobenius and Collatz–Wielandt (2026-12-04)
+
+**Classical sources.** Oskar Perron supplies the positive matrix theorem, Georg Frobenius the irreducible extension and spectral-circle theory, and Lothar Collatz and Helmut Wielandt the variational precedents. Carl D. Meyer gives the modern matrix-analysis treatment. David A. Levin and Yuval Peres, with contributions by Elizabeth L. Wilmer, supply the finite-chain period and convergence references used through the existing Markov companion. [Sources](sources/SOURCES.md#ch07-perron-sources)
+
+**Mathlib community [Lean, read].** Matteo Cipollina supplies matrix irreducibility. The matrix multiplication file credits Ellen Arlt, Blair Shi, Sean Leather, Mario Carneiro, Johan Commelin, and Lu-Ming Zhang. Mohanad Ahmed, Alexander Bentkamp, Jon Bannon, Jireh Loreaux, and Xavier Roblot supply the cited characteristic-polynomial, eigenvalue, spectral radius and Gershgorin proofs. Heather Macbeth and Eric Wieser supply the matrix norm file, and Steven Herbert supplies the row-stochastic file. [Pinned source ledger](sources/SOURCES.md#ch07-perron-sources)
+
+**Levent Alpöge with Claude [Lean, read].** The A2 archive supplies the original finite coefficient projection and graded Jacquet consumer, finite complex matrix determinant bound and signed-minor consumer, and row norm comparisons used in a local inverse bound. [Archive locations](sources/SOURCES.md#ch07-perron-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English textbook proof from compact simplex optimization through algebraic simplicity, the two variational optima and stochastic similarity. Worked out the positive two-state matrix, weighted three-cycle and reducible triangular controls. [Textbook](chapters/07-perron-frobenius.md)
+
 ## Chapter 7 finite Markov chains (2026-12-04)
 
 **Classical and community sources.** Grinstead and Snell give the absorbing-chain fundamental matrix. Levin and Peres, with contributions by Wilmer, give the finite irreducible theory, period analysis and ordinary convergence. The pinned source credits Steven Herbert for stochastic matrices, Matteo Cipollina and Bryan Wang for matrix and kernel irreducibility, Johannes Hölzl and Devon Tuma for finite probability mass functions, Rémy Degenne, Étienne Marion and Lorenzo Luccioli for kernel and measure composition, and Yury Kudryashov for the Hilbert mean theorem. Levent Alpöge with Claude supply the original A2 cell and fixed-projection calculation. [Source and declaration record](sources/SOURCES.md#ch07-finite-markov-sources)

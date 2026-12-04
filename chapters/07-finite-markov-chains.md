@@ -2,6 +2,8 @@
 
 **[Expository]**
 
+For nonnegative matrices with arbitrary row sums, see the [Perron–Frobenius and Collatz–Wielandt companion](07-perron-frobenius.md) for positive eigenvectors, spectral bounds, and the change of coordinates to a stochastic matrix.
+
 For the time to hit a target and return on a weighted network, see [electrical networks, hitting times, and commute times](07-electrical-networks.md).
 
 For quantitative bounds in the irreducible reversible case, see [spectral gaps, Poincaré, and Cheeger bounds](07-reversible-markov-gap.md).
