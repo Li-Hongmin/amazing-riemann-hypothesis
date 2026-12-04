@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 10 Smith normal form over a PID (2026-12-04)
+
+**Classical and community work.** H. J. S. Smith supplies the integer determinantal-divisor precedent. Jean-Pierre Serre supplies the ideal-valued determinant formula. The Mathlib contributors led by Anne Baanen on the PID bases and Andrew Yang on finite presentation and length supply the pinned library proofs. Levent Alpöge with Claude supply the archived determinant–length and row-generator applications. [Source ledger](sources/SOURCES.md#chapter-10-smith-normal-form-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English companion for the general rectangular Bézout reduction, ideal-chain termination and uniqueness by all minors. Computed the integer and DVR examples, gave the non-PID obstruction and traced the exact inputs of the existing applications. [Textbook](chapters/10-smith-normal-form.md)
+
 ## Chapter 13 Molien’s formula and polynomial invariants (2026-12-04)
 
 **Classical sources and community work.** Theodor Molien gave the original invariant series. Richard P. Stanley gave the modern character formulation and recorded Emmy Noether’s generator bound. Antoine Labelle and the Mathlib contributors built the representation, trace, symmetric-algebra and polynomial grading interfaces. The Alpöge–Claude archive supplies the original Lean applications of the character and grading interfaces. [Source ledger](sources/SOURCES.md#ch13-molien-sources)

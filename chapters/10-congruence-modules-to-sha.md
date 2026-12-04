@@ -476,6 +476,8 @@ of Part II — and the subject of **Chapter 11**!
 
 ### 10.4.5 The DVR determinant lemma and block cocycle lengths
 
+The [Smith normal form companion](10-smith-normal-form.md) proves the ordered rectangular theorem and explains which parts of the pinned PID construction enter the two uses of Smith bases in this section.
+
 Sections 10.4.1–10.4.2 used four imported lemmas as black boxes: a determinant–length inequality over
 a discrete valuation ring, a block-determinant identity, a "peeling" lemma for auxiliary primes, and
 a bound of cyclotomic cocycles by $Ш^1$. This section opens all four, together with the Fitting-ideal
@@ -609,7 +611,7 @@ and additivity of $v$ over finite products (`addVal_finset_prod`, `src/Developme
 proved in `src/Development/AbelianVarietyTheory/Proofs/CoherentCohomologyProofs/Imports.lean:7`). Below
 them is Mathlib (`Submodule.smithNormalForm`, `Mathlib/LinearAlgebra/FreeModule/PID.lean:538`;
 `IsDiscreteValuationRing.length_quotient_pow_maximalIdeal`, `Mathlib/RingTheory/DiscreteValuationRing/Basic.lean:555`),
-which we did not reread.
+whose production and exact inputs are described in the [Smith normal form companion](10-smith-normal-form.md#remarks-and-source-reading).
 
 #### Block determinants stay Hecke-valued
 
