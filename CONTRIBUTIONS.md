@@ -4420,3 +4420,9 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - **Classical sources.** Nicholas H. Bingham supplies the stopping-event test, bounded sampling and the UI closure precedent. Charles M. Grinstead and J. Laurie Snell supply the finite and one-sided random-walk comparisons. [Editions and pages](sources/SOURCES.md#ch12-optional-sampling-sources)
 - **Mathlib community and A2.** The pinned stopping file credits Kexing Ying and Rémy Degenne. Degenne is credited for conditional optional sampling and the restriction of conditional expectations. Ying is credited for optional stopping for submartingales. Levent Alpöge with Claude supply A2’s spectral measure and its E2 consumers. [Declaration and consumer map](sources/SOURCES.md#ch12-optional-sampling-sources)
 - **Textbook contribution [Expository].** Hongmin Li with OpenAI Codex wrote the stopping-event tests and conditional sampling proofs, the stopped-family tail and limit argument, and the two exit calculations in the book’s probability notation. [Textbook companion](chapters/12-optional-sampling-and-exit-times.md)
+
+### Chapter 4 · Jordan-domain Dirichlet problem and harmonic measure
+
+**Literature and formal contributors.** Beliaev, Lebl, Bishop, and Howell–Mathews supply the boundary, disk, centered-measure, and explicit mapping references. The pinned Mathlib harmonic and Poisson modules credit Stefan Kebekus and, for the Poisson work, Mihai Iancu, Sebastian Schleissinger and Aristotle AI. [Source register](sources/SOURCES.md#ch04-jordan-harmonic-sources)
+
+**Book contribution.** Hongmin Li with OpenAI Codex wrote the continuous Dirichlet proof, the equality of Borel measures for arbitrary chart normalizations, the indicator jump and the two probability computations. The source reading traces the disk archive and the original P13 local consumers. [Companion](chapters/JORDAN_DIRICHLET_AND_HARMONIC_MEASURE_TEXTBOOK_EN.md)

@@ -44,6 +44,8 @@ The [area theorem and Koebe’s one-quarter companion](AREA_THEOREM_AND_KOEBE_QU
 
 The [Jordan boundary companion](CARATHEODORY_JORDAN_BOUNDARY_TEXTBOOK_EN.md) proves that a conformal map onto a bounded Jordan domain extends to a homeomorphism of closures. Its short crosscuts, square corner calculation and radial slit comparison are classical conformal geometry.
 
+The Dirichlet companion uses that closure homeomorphism to transfer continuous boundary values and construct the harmonic measure at each interior point. [Dirichlet problem and harmonic measure](JORDAN_DIRICHLET_AND_HARMONIC_MEASURE_TEXTBOOK_EN.md)
+
 [§4.10.34](#p13-analytic-identity) proves analytic uniqueness and traces its use in the same Abel equality and in the even completed functional equation.
 
 [§4.10.34.1](#normed-completion-analytic-transport) constructs the linear isometry into the normed completion and follows an analytic expansion and its zero germ through that map.
