@@ -16,6 +16,8 @@ The leading coefficient is a unit, so $f$ is primitive and $\pi\nmid a_n$. Each 
 
 For example, in $\mathbb Z_5$ the coefficients of $X^3-5$ in descending order are $1,0,0,-5$. They reduce to $1,0,0,0$ modulo $5$ and $a_0=-5\equiv20\pmod{25}$. The criterion proves irreducibility in $\mathbb Q_5[X]$. In a polynomial quotient over $\mathbb Q_5$, the class of $X$ then has minimal polynomial $X^3-5$. This follows because evaluation at that class has kernel $(X^3-5)$ and the quotient by an irreducible polynomial over a field is a field.
 
+The local-field companion computes the integer basis and the normal closure of this cubic. [A tame cubic and its normal closure](11-tame-local-extension-models.md#a-tame-cubic-and-its-normal-closure)
+
 ## Definitions
 
 Let $R$ be an integral domain and put $K=\operatorname{Frac}(R)$, with its given coefficient inclusion. We use $f_K$ for the image of $f\in R[X]$ in $K[X]$. A polynomial is **primitive** if every common divisor of its coefficients is a unit of $R$. Over a UFD this means that its content, the gcd of its coefficients up to units, is a unit. In particular, a unit leading coefficient implies primitivity.

@@ -1122,6 +1122,8 @@ In the table, `GL/` expands to `src/Development/AutomorphicArithmetic/Automorphi
 
 [§11.4.3.5.2](11-tame-local-norm-images.md) proves the exact unit and multiplicative norm images for tame extensions, including the unit coset attached to the norm of an upper uniformizer.
 
+[§11.4.3.5.3](11-tame-local-extension-models.md) constructs a normalized upper uniformizer and classifies finite tame models by residue powers and Frobenius orbits.
+
 **Example 1 (the residue step in the unramified quadratic extension of $\mathbb Q_3$).** [Expository] Let $K=\mathbb Q_3$ and $L=\mathbb Q_3(i)$ with $i^2=-1$. Since $-1$ is not a square modulo $3$, the polynomial $X^2+1$ is irreducible over $\mathbb F_3$, so $L/K$ is the unramified quadratic extension: $\mathcal O_L=\mathbb Z_3[i]$, the prime $3$ stays prime in $\mathcal O_L$, and the residue extension is $\mathbb F_9=\mathbb F_3(i)$ over $\mathbb F_3$. The norm is $N(a+bi)=a^2+b^2$. On residue fields,
 $$
 N(1)=1,\qquad N(i)=1,\qquad N(1+i)=2,

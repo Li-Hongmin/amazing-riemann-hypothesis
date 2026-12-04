@@ -2,6 +2,8 @@
 
 ## Motivation
 
+The next companion constructs an upper uniformizer by a principal-unit correction and uses its equation to classify the field. [Generators and models of tame local extensions](11-tame-local-extension-models.md)
+
 For an unramified extension, every base unit has an integral unit preimage under the norm. In a tame extension, every principal unit still has such a preimage, but a unit with arbitrary nonzero residue need not have one. The norm on residue units raises the finite-field norm to the ramification index. This exponent counts the layers of the upper integer ring modulo the **base** maximal ideal. For the full multiplicative group, the norm of a chosen upper uniformizer determines which unit coset occurs at each allowed valuation. [Unramified unit norms, §11.4.3.5](11-the-window-bound-vwin.md#11435-norms-of-local-units-in-unramified-extensions)
 
 **An example to keep in mind.** In the tame degree-four extension of $\mathbb Q_3$ calculated below, $18$ is the norm of an upper uniformizer. The element $9$ has the same valuation, but its quotient by $18$ has residue $2$ and is outside the unit norm image. Over the unramified quadratic subfield, both elements are norms.
