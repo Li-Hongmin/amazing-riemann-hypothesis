@@ -62,6 +62,8 @@ A triangular coordinate change and the resulting finite free quotient give finit
 
 The finite remainders also give finite normalization of prime quotients, finite residue fields and the evaluation description of closed polydisc points. [The affinoid weak Nullstellensatz and points of the closed polydisc](AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md)
 
+For an ordinary polynomial algebra, a triangular change separates the degrees of the finitely many terms of a relation. The resulting monic equation gives a finite module over a smaller subalgebra, even over a finite field. [Noether normalization over an arbitrary field](NOETHER_NORMALIZATION_TEXTBOOK_EN.md)
+
 The strong form uses finite normalization to separate a nonnilpotent class from zero at a closed point and identifies each radical with the vanishing ideal of its zeros. [Classical algebra companion](AFFINOID_STRONG_NULLSTELLENSATZ_TEXTBOOK_EN.md)
 
 A bounded inverse coordinate cuts a closed annulus out of the bidisc. Eliminating the mixed powers gives bilateral Laurent series and a norm controlled by the two endpoint Gauss norms. [Closed annulus companion](CLOSED_ANNULUS_LAURENT_SERIES_AND_NORMS_TEXTBOOK_EN.md)

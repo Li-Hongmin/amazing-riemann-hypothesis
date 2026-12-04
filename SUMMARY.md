@@ -103,6 +103,7 @@
   - [Ideals in the one-variable Tate algebra](chapters/IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
   - [Noetherianity of finite-variable Tate algebras](chapters/NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)
   - [The affinoid weak Nullstellensatz and points of the closed polydisc](chapters/AFFINOID_WEAK_NULLSTELLENSATZ_TEXTBOOK_EN.md)
+  - [Noether normalization over an arbitrary field](chapters/NOETHER_NORMALIZATION_TEXTBOOK_EN.md)
   - [The affinoid strong Nullstellensatz and radical ideals](chapters/AFFINOID_STRONG_NULLSTELLENSATZ_TEXTBOOK_EN.md)
   - [Laurent series and norms on a closed non-Archimedean annulus](chapters/CLOSED_ANNULUS_LAURENT_SERIES_AND_NORMS_TEXTBOOK_EN.md)
   - [Analytic units on a closed non-Archimedean annulus](chapters/ANALYTIC_UNITS_ON_THE_CLOSED_ANNULUS_TEXTBOOK_EN.md)

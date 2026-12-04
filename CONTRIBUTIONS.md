@@ -4537,6 +4537,12 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 
 **Our textbook contribution.** Hongmin Li with OpenAI Codex wrote the local straightening and reflected inverse proofs, the compact-arc to Borel arclength calculation, and the explicit eccentric-disk and sector examples. The source comparison records the archived inverse and open-map producers and their actual calls. [Companion](chapters/ANALYTIC_BOUNDARY_ARCS_AND_HARMONIC_MEASURE_DENSITY_TEXTBOOK_EN.md)
 
+### Chapter 6 · Noether normalization over an arbitrary field
+
+- **Classical sources.** Emmy Noether's normalization theorem is presented in Milne's and Eisenbud's accounts. Eisenbud credits Nagata for the power substitution over an arbitrary field. [Checked editions and printed pages](sources/SOURCES.md#polynomial-noether-normalization-sources)
+- **Archive authors and formalization community [Lean, read].** Levent Alpöge with Claude supplied the A2 chart, pseudo-division and generic-freeness route. The Mathlib contributors supplied the pinned digit equivalence, polynomial regrouping and finite-module infrastructure. [Declarations and consumers](sources/SOURCES.md#polynomial-noether-normalization-sources)
+- **This book [Expository].** Hongmin Li with OpenAI Codex wrote the proof from scalar leading coefficient to finite polynomial subalgebra, including the integral tower and fraction-field arguments, and the cusp, hyperbola and finite-field direction calculations. [English companion](chapters/NOETHER_NORMALIZATION_TEXTBOOK_EN.md)
+
 ### Chapter 6 · The affinoid weak Nullstellensatz and points of the closed polydisc
 
 **Community and original sources**
