@@ -58,6 +58,8 @@ For a restricted series, division and preparation give a monic polynomial carryi
 
 Minimizing the last Gauss index gives a generator for each ideal, and the prepared polynomial describes the quotient and its residue fields. [Ideals in the one-variable Tate algebra](IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
 
+A triangular coordinate change and the resulting finite free quotient give finite generation in any finite number of variables. [Noetherianity of finite-variable Tate algebras](NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)
+
 Over a complete discretely valued field, the same slope data give factors over the base field and a single-segment irreducibility test. [Newton slope factorization and single-segment irreducibility](NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
 
 The residue arguments use algebraic Galois approximation and completion. [The de Rham fixed field (§6.4.34)](#bdr-fixed-field) · [Nonzero twists (§6.4.35)](#nonzero-tate-twist-vanishing) · [Ax approximation (§6.4.36)](#ax-nearby-fixed-points) · [Recovering a closed subgroup (§6.4.37)](#krull-closure-fixed-field) · [Separating left cosets (§6.4.41)](#closed-subgroup-coset-separation) · [Constructing the Krull topology (§6.4.42)](#group-filter-basis-to-krull-topology)

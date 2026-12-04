@@ -94,6 +94,7 @@
   - [Newton slope factorization and single-segment irreducibility](chapters/NEWTON_SLOPE_FACTORIZATION_TEXTBOOK_EN.md)
   - [Weierstrass division and preparation on the closed unit disc](chapters/WEIERSTRASS_DIVISION_AND_PREPARATION_ON_THE_CLOSED_DISC_TEXTBOOK_EN.md)
   - [Ideals in the one-variable Tate algebra](chapters/IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md)
+  - [Noetherianity of finite-variable Tate algebras](chapters/NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)
   - [Local period comparison, crystalline matrices, norms, fixed field, Tate twists, Ax approximation, Teichmüller lifts and exact root towers and the Krull topology (§§6.4.24–43)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.41 on left cosets and the Hausdorff factor (#closed-subgroup-coset-separation), linked from the local period comparison reading guide. -->
 <!-- Chapter 6 includes §6.4.42 on producing the Krull topology (#group-filter-basis-to-krull-topology), linked from the local period comparison reading guide. -->

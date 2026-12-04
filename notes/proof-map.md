@@ -1480,6 +1480,8 @@ limit's measurability before the scalar domination step. The Hölder product con
 
 The one-variable Tate algebra has a classical companion on closed ideals and finite residue fields. Its source register compares the finite-polynomial step, the Breuil–Kisin disc and the formal adic division. [Ideals in the one-variable Tate algebra](../chapters/IDEALS_IN_THE_ONE_VARIABLE_TATE_ALGEBRA_TEXTBOOK_EN.md) · [Source register](../sources/SOURCES.md#one-variable-tate-ideals-sources)
 
+The finite-variable analytic companion proves the Banach algebra regrouping and the scalar-leading-term coordinate change, then applies division over the smaller Tate algebra. The classical proof and the separate fixed archive comparison are recorded in the source register. [Noetherianity of finite-variable Tate algebras](../chapters/NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md) · [Sources](../sources/SOURCES.md#finite-variable-tate-noether-sources)
+
 | Section | Local proof body and actual handoff | Review |
 |---|---|---|
 | [§6.4.24](../chapters/06-stepanovs-method-and-multiplicity.md#dpst-unramified-rank-bound) | Local R3 [Lean, read] for `linearIndepOn_of_fixed`, `rank_DpstUr_le` and the direct `isPst_of_isCrys` consumer. The finite compositum fixes periods, and the constant inclusion transfers crystalline independence. | Same-source initial review established five items within the named hypotheses. Run `ssaudit-rhbook-ch06-dpst-rank-1126a-11251209-11251333`. |

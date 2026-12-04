@@ -119,6 +119,8 @@ Modulo $P$ one has $T^2=4T-3$ and $T^3=13T-12$. The exact identity $T^3=(T+4)P+(
 
 ## Sources and the scope of the archive comparison
 
+The next analytic division theorem works with coefficients in a smaller Tate algebra. [Noetherianity of finite-variable Tate algebras](NOETHERIANITY_OF_FINITE_VARIABLE_TATE_ALGEBRAS_TEXTBOOK_EN.md)
+
 Tate describes the restricted-series algebra as a completion in §2 of *Rigid analytic spaces*. [Tate’s text, pp. 4–5 in the Russian translation](https://www.mathnet.ru/eng/mat511)
 
 The proof follows the classical truncation and correction method in Kedlaya's *Tate algebras*, Lemmas 1(c) and 2 and Theorem 3(a)–(b), pp. 2–4. The one-variable last-index identity makes the quotient–remainder norm equality immediate and gives a direct coefficient proof of the unit criterion. The estimates above also quantify the change from truncation to preparation. [Author's lecture notes](https://kskedlaya.org/18.727/tate-algebras.pdf)
