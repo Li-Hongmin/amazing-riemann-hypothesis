@@ -3508,6 +3508,8 @@ The [Perron–Frobenius companion](07-perron-frobenius.md) constructs the positi
 
 The [Hermitian matrix companion](07-hermitian-minmax.md) uses orthogonal projection in finite dimensions to prove how compressions and perturbations change ordered eigenvalues.
 
+The [Hoffman–Wielandt companion](07-hoffman-wielandt.md) uses inner-product coordinates to match the full spectra of two finite normal matrices with a squared cost bounded by the Frobenius difference.
+
 The [Jordan chains companion](07-jordan-chains-and-matrix-exponentials.md) shows how a finite matrix’s nilpotent shifts contribute polynomial factors to powers, finite sums of powers, and matrix exponentials.
 
 The [electrical network companion](07-electrical-networks.md) solves the finite Poisson boundary problem for a hitting time and derives the commute-time identity from the voltage of a unit current.

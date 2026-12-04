@@ -75,6 +75,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the finite weighted Rayleigh and optimal Poincaré proof, the two-truncation coarea argument with explicit constants, and the point-start total-variation bound. Worked out the lazy cycle and nonuniform example and the negative-spectrum and reducibility boundaries. Traced the A2 producers to their graded Jacquet consumer. [Textbook](chapters/07-reversible-markov-gap.md)
 
+## Chapter 7 Hoffman–Wielandt spectral perturbation (2026-12-05)
+
+**Classical sources.** Alan J. Hoffman and Helmut W. Wielandt proved the normal-matrix perturbation inequality. Garrett Birkhoff and John von Neumann are credited for the permutation decomposition, and Philip Hall for the finite matching theorem. Djalil Chafaï gives a modern account of the spectral proof and the Jordan perturbation precedent. [Source register](sources/SOURCES.md#ch07-hoffman-wielandt-sources)
+
+**Formal sources.** Bhavik Mehta and the Mathlib contributors provide the doubly stochastic matrix and permutation decomposition code. The pinned Mathlib spectral code and the finite Gram and trace arguments of Levent Alpöge with Claude supply the formal comparisons and the actual calls listed in the source register. [Pinned sources](sources/SOURCES.md#ch07-hoffman-wielandt-sources)
+
+**This book.** Hongmin Li with OpenAI Codex developed the English companion, including the finite Hall induction, residual decomposition, signed exchange calculation, and exact matrix examples. The perturbation theorem is a classical proof in the companion. [Chapter](chapters/07-hoffman-wielandt.md)
+
 ## Chapter 7 Perron–Frobenius and Collatz–Wielandt (2026-12-04)
 
 **Classical sources.** Oskar Perron supplies the positive matrix theorem, Georg Frobenius the irreducible extension and spectral-circle theory, and Lothar Collatz and Helmut Wielandt the variational precedents. Carl D. Meyer gives the modern matrix-analysis treatment. David A. Levin and Yuval Peres, with contributions by Elizabeth L. Wilmer, supply the finite-chain period and convergence references used through the existing Markov companion. [Sources](sources/SOURCES.md#ch07-perron-sources)
