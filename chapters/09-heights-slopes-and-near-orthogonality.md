@@ -216,6 +216,10 @@ $\mathbb R \cdot L$ of rank $\operatorname{rk}(L) = \dim_{\mathbb R}(\mathbb R \
 
 The underlying real space of a finite-dimensional Hermitian lattice provides the setting for finite convex feasibility. The companion proves how to shorten a real convex combination and how to detect infeasibility from a small subfamily of convex constraints. Its Chapter 9 interface identifies the archived unit-ball and short-vector argument. [Expository companion](./09-finite-convex-evidence.md)
 
+#### Symmetric John ellipsoids
+
+For a general real norm ball, a maximum-volume centered ellipsoid gives an inner-product norm within a factor of the square root of the real dimension. The companion proves the contact identity by closed-cone separation, with a uniform feasibility estimate in the polar. The archive's place norms are already Euclidean in their chosen coordinates. The geometric comparison is [Expository] background. [John ellipsoid companion](./09-symmetric-john-ellipsoid.md)
+
 #### Volume of Minkowski combinations
 
 The Brunn–Minkowski companion uses the same real Euclidean setting to prove concavity of the volume root and a lower bound for parallel bodies. The archived short-vector argument uses the unit ball and successive minima. This volume inequality is background to P9. [Expository companion](./09-brunn-minkowski.md)

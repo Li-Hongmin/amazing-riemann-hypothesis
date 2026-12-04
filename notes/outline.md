@@ -1358,6 +1358,10 @@ After optional sampling, the [maximal and closed martingale companion](../chapte
 
 The companion uses the real vector space underlying a Hermitian space. It proves Carathéodory by eliminating a positive weight, Radon by splitting a signed affine relation, and finite Helly by a Radon base case and merging two constraints. The lattice application uses norm-ball convexity and successive minima. [Expository companion](../chapters/09-finite-convex-evidence.md)
 
+### Chapter 9 symmetric John ellipsoids
+
+The companion to §9.3.1 gives the maximum-volume centered ellipsoid, its unique positive shape, a bounded contact decomposition and the sharp square-root comparison for real norm balls. It uses the published Carathéodory theorem and spectral decomposition. [Expository companion](../chapters/09-symmetric-john-ellipsoid.md)
+
 ### Chapter 9 Brunn–Minkowski volume concavity
 
 The companion takes compact convex sets in the real space behind a Hermitian lattice. It proves the volume-root inequality by matching slice masses and pays the lower-dimensional cases by Euclidean parallel approximation. The norm-ball budget connects to the existing discrete lattice threshold. [Expository companion](../chapters/09-brunn-minkowski.md)

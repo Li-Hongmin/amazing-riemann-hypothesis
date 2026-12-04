@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 9 symmetric John ellipsoids (2026-12-05)
+
+**Classical work.** Fritz John supplies the extremal ellipsoid and contact characterization. Keith Ball develops the converse and gives the symmetric proof in his convex geometry lectures. Martin Henk records the support count and the inscribed and enclosing formulations. [References](sources/SOURCES.md#ch09-symmetric-john-sources)
+
+**Community and archive contributions.** Mario Ullrich supplies the separate Lean proof of maximal determinant and contact decomposition for body seminorms. Mathlib contributors supply the component proofs at the A2 pin, including Frédéric Dupuis for Riesz representation, Moritz Doll and Kalle Kytölä for polars, Bhavik Mehta and Yaël Dillies for separation, and Alexander Bentkamp and Mohanad Ahmed for spectral and positive matrix ingredients. Levent Alpöge with Claude supply the A2 norm, slope, height and short-vector bodies. [Declarations and consumers](sources/SOURCES.md#ch09-symmetric-john-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the polar squared-shape proof, the closed-cone and support-size argument, the uniform feasibility estimate, and the cube and diamond calculations. Traced the existing P9 norm estimates and the discrete branch. [English companion](chapters/09-symmetric-john-ellipsoid.md)
+
 ## Chapter 17 Erdős–Ko–Rado theorem (2026-12-05)
 
 **Classical work.** Paul Erdős, Chao Ko and Richard Rado supply the sharp intersecting-family bound. G. O. H. Katona supplies the circle method. Péter Frankl and Norihide Tokushige give the rotation-quotient treatment and arc pairing. [Original editions and pages](sources/SOURCES.md#ch17-ekr-sources)

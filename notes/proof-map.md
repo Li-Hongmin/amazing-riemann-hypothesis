@@ -2116,6 +2116,10 @@ Local R3 [Lean, read] for `upperHemicontinuous_spectrum`, its sequential criteri
 
 The pinned Mathlib bodies produce affine-support reduction, the Radon partition and finite Helly. The archived short-vector branch passes convexity of a Euclidean ball to successive minima and Minkowski, while P9 uses saturation, degree comparisons and operator-norm bounds. The companion is background to P9. [Expository companion](../chapters/09-finite-convex-evidence.md) · [Declarations and consumers](../sources/SOURCES.md#ch09-finite-convex-evidence-sources)
 
+### Chapter 9 symmetric John ellipsoids
+
+The fixed pin supplies real inner products, positive matrix and determinant calculus, separation and polar ingredients. A2's placewise coordinate estimates feed the mean slope and height clauses, and its Euclidean unit ball feeds the separate successive-minima argument. The John theorem here is [Expository] background to P9, with Mario Ullrich's independent norm-ball existence and decomposition on a different pin recorded in the source map. [Companion](../chapters/09-symmetric-john-ellipsoid.md) · [Declaration and consumer map](../sources/SOURCES.md#ch09-symmetric-john-sources)
+
 ### Chapter 9 Brunn–Minkowski volume concavity
 
 The fixed Mathlib proof bodies cover convex combinations, affine section preimages, Haar scaling and product-measure evaluation. A2 integrates partial-box fibers in the successive-minima route to short vectors. The traced P9 slope and height bodies have no direct Brunn–Minkowski call. The compact-convex transport proof is [Expository] background. [Companion](../chapters/09-brunn-minkowski.md) · [Source map](../sources/SOURCES.md#ch09-brunn-minkowski-sources)
