@@ -1013,6 +1013,10 @@ $c_{\mathrm{top}} = (3\,\Lambda.o + 1)^{-1}$) [Lean, read]:
 
 ### 5.3.1.8 Why the finite-field trace is a Frobenius sum
 
+<a id="finite-field-normal-basis-companion"></a>
+
+The Frobenius orbit supplies a second kind of basis with cyclic-shift coordinates. The companion proves its existence in every characteristic, calculates two examples, and derives the trace-dual orbit. [Finite-field normal bases and their trace duals](05-finite-field-normal-bases.md)
+
 **Motivation.** The preceding subsection evaluates a trace to obtain the exponent of an additive character. The trace starts as the matrix trace of multiplication. Changing from coefficient coordinates to values under embeddings explains why powers of Frobenius can compute the same number.
 
 **Examples [Expository].** Use column vectors throughout.
