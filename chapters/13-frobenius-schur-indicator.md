@@ -50,7 +50,7 @@ A=\rho(a)=\begin{pmatrix}i&0\\0&-i\end{pmatrix},
 \qquad
 D=\rho(b)=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
 \qquad
-\rho(z)=-I,quad \rho(c)=AD .
+\rho(z)=-I,\quad \rho(c)=AD .
 $$
 The identities $A^2=D^2=-I$ and $AD=-DA$ verify the defining relations. The two eigenlines of $A$ are exchanged by $D$, so this representation is irreducible. Each noncentral class is an opposite pair. Conjugation by a different generator exchanges the two elements, and conjugation acts trivially on the quotient by $\{1,z\}$.
 

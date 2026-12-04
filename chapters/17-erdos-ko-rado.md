@@ -28,7 +28,7 @@ Write $[n]=\{1,\ldots,n\}$ and $\binom{[n]}{k}=\{A\subseteq[n]: |A|=k\}$. A subf
 $$
 |\mathcal F|\le \binom{n-1}{k-1}.
 $$
-For every $x\in[n]$, the star $\{A\in\binom{[n]}{k}:x\in A\}$ attains the bound. [Original theorem, 1961, Theorem 1, p. 313](https://doi.org/10.1093/qmath/12.1.313)
+For every $x\in[n]$, the star $\{A\in\binom{[n]}{k}:x\in A\}$ attains the bound. [Original theorem, 1961, Theorem 1, p. 313; this is its uniform special case](https://doi.org/10.1093/qmath/12.1.313)
 
 A **circular order** is a clockwise list $(x_0,\ldots,x_{n-1})$ of the $n$ different labels, taken up to cyclic rotation. We impose no identification by reversal. The reversed list gives a different order when $n\ge 3$, since the successor of a label becomes its predecessor. For $n=2$ the reversed list is already a rotation. Each order has a unique representative starting with label $1$, so there are $(n-1)!$ orders.
 

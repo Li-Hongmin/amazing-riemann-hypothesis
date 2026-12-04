@@ -1,5 +1,11 @@
 # Contributions
 
+## Ledger and sources corrections (2026-12-05)
+
+**Classical and community work.** No new community contribution is recorded here. The corrections rest on the original publications by Joel A. Tropp, Paul Erdős, Chao Ko and Richard Rado, Jacques Hadamard, Raymond Paley and Norbert Wiener, Rajesh K. Srivastava, Christopher J. Bishop, Jean-Pierre Serre, F. Thomson Leighton and Ronald L. Rivest, and the MIT 6.436J notes, together with DataCite and Crossref metadata.
+
+**Hongmin Li with Claude (Anthropic).** Applied twelve audited bibliographic and editorial errata without changing any mathematical claim or reading level. In the source register: the Tropp edition DOI is now 10.7907/m421-yb89 (the author PDF's title page prints the DOI of the 2021 notes), the Erdős–Ko–Rado entry names the book's theorem as the uniform special case of Theorem 1, Hadamard's selected-circle sections are §§29–32, the Paley–Wiener pages 1–13 are the Introduction, the Srivastava citation is limited to Theorem 8.18(i) and Theorem 8.19(ii)–(iii) with a note on the pole half-plane in 8.19(i), Bishop's p. 34 display is noted to measure the preimage, Serre's printed pp. 21–22 are PDF pp. 29–30, the Leighton–Rivest Appendix spans pp. 740–741, and the MIT Kolmogorov proof ends on p. 6. In the chapters: the Hadamard companion now cites §§29–32, the Erdős–Ko–Rado link names the uniform special case, and two missing backslashes and one stray comma are corrected in the Beurling, Frobenius–Schur and tame-extension displays. [Source register](sources/SOURCES.md)
+
 ## Chapter 17 Kruskal–Katona shadow theorem (2026-12-05)
 
 **Classical work.** Joseph B. Kruskal and G. O. H. Katona give the sharp shadow theorem. D. E. Daykin gives the minimum-exchange proof, and Peter Keevash and Eoin Long record the monotone sequence of generalized compressions. [Editions and pages](sources/SOURCES.md#ch17-kruskal-katona-sources)

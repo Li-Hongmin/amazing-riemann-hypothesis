@@ -86,7 +86,7 @@ For every $n\ge0$, $S^nH^2=z^nH^2$ comprises exactly the series with their first
 
 **Its boundary modulus is one.** For $n\ge1$, $S^n\theta\in SM$, and consequently
 $$
- \widehat{\,|\theta^{\mathrm b}|^2\,}(n)=\langle\theta,S^n\theta\rangle=0,qquad
+ \widehat{\,|\theta^{\mathrm b}|^2\,}(n)=\langle\theta,S^n\theta\rangle=0,\qquad
  \widehat{\,|\theta^{\mathrm b}|^2\,}(-n)=\langle S^n\theta,\theta\rangle=0.
 $$
 The coefficient at zero is $\|\theta\|_2^2=1$. Lemma 1 applies to this $L^1$ function, so $|\theta^{\mathrm b}|^2=1$ a.e. By Lemma 2, $\theta$ is bounded in the disk and is an inner multiplier.
