@@ -242,6 +242,7 @@
   - [Kolmogorov extension for finite-state paths](chapters/12-finite-state-kolmogorov-extension.md)
   - [The Markov chain tree theorem](chapters/12-markov-chain-tree-theorem.md)
   - [Weak sequential compactness of probability measures](chapters/12-weak-sequential-compactness-of-probabilities.md)
+  - [De Finetti’s representation for exchangeable Bernoulli sequences](chapters/12-bernoulli-de-finetti.md)
   - [Uniform tightness and Helly selection on the real line](chapters/12-real-line-tightness.md)
   - [Characteristic functions and Lévy’s continuity theorem](chapters/12-characteristic-functions-and-levy-continuity.md)
   - [Kolmogorov’s maximal inequality and the strong law](chapters/12-kolmogorov-maximal-inequality-and-strong-law.md)

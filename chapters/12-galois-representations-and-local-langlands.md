@@ -353,6 +353,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Weak sequential compactness of probability measures](12-weak-sequential-compactness-of-probabilities.md) constructs a Borel probability limit along one subsequence on a compact metric space, using dense tests and positive real-linear representation.
 
+[De Finetti’s representation for exchangeable Bernoulli sequences](12-bernoulli-de-finetti.md) uses finite permutation invariance, a quantitative comparison of sampling with and without replacement, and weak compactness to recover one unique mixing law for all ordered binary cylinders. The converse uses the finite-state path measure theorem. [Expository]
+
 [Uniform tightness and Helly selection on the real line](12-real-line-tightness.md) proves the subsequence criterion on the noncompact real line and uses three examples to distinguish mass escape, uniform tail bounds and moment convergence. [Expository]
 
 [Characteristic functions and Lévy’s continuity theorem](12-characteristic-functions-and-levy-continuity.md) uses an integral over frequencies near zero to control real-line tails. Gaussian smoothing determines the measure, and Helly selection gives existence and weak convergence. [Expository]

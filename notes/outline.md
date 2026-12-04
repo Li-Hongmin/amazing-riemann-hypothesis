@@ -1275,6 +1275,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 [Weak sequential compactness of probability measures](../chapters/12-weak-sequential-compactness-of-probabilities.md) uses a countable dense test family, diagonal extraction and real Riesz–Markov representation to construct the probability used by Portmanteau. Two examples compute distinct subsequential limits, and the dense-test metric quantifies finite truncation.
 
+**Chapter 12, P14 probability companion (§12.4).** [De Finetti’s representation for exchangeable Bernoulli sequences](../chapters/12-bernoulli-de-finetti.md) derives a unique mixing law on the unit interval from empirical fractions and an explicit collision bound for each ordered word. The converse invokes finite-state path measure existence. The beta mixture and the two-trial obstruction are worked by hand. [Expository]
+
 [Uniform tightness and Helly selection on the real line](../chapters/12-real-line-tightness.md) gives the Chapter 12 / P12 [Expository] real-line criterion. Rational diagonal selection and right continuity give the candidate, uniform tails give total mass one, and interval partitions give weak convergence. A2 uses the compact Hausdorff character space for a separate fixed-vector representation.
 
 [Characteristic functions and Lévy’s continuity theorem](../chapters/12-characteristic-functions-and-levy-continuity.md) follows the real-line selection theorem. It computes shrinking Gaussian and expanding uniform laws, proves uniqueness by Gaussian smoothing, and derives uniform tightness from a small-frequency integral.
