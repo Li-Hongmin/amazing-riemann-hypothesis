@@ -144,6 +144,8 @@ but to **multiplicity $m \ge 1$** [Expository]:
    of order $q + O_g(\sqrt{q})$ — and pairing the upper bound over extensions $\mathbb F_{q^n}$ (or
    on quadratic twists) sharpens the constant to the exact Hasse–Weil bound $2g\sqrt{q}$!
 
+The [finite-grid multiplicity companion](06-multiplicity-schwartz-zippel.md) shows how the same translation coefficients give a degree budget on a product of finite sets. Its fiber proof recovers a nonzero one-variable slice by applying a Hasse derivative to the polynomial before specializing.
+
 ### 6.1.2 Why "multiplicity over $\mathbb Z$" needs a new mechanism
 
 Look back at Equation (5.2.2) in Chapter 5 (`proposition_size_bound`,
@@ -540,6 +542,8 @@ by `[Stepanov1969]`, `[Bombieri1973]`, `[Schmidt1976]`.)* [Expository]
 *Proof.* For $g = 0$, every smooth projective geometrically connected genus-$0$ curve over $\mathbb F_q$
 is isomorphic to $\mathbb P^1_{\mathbb F_q}$ with $\#C(\mathbb F_q) = q + 1$; assume $g \ge 1$. We
 prove the bound in three clean steps following `[Bombieri1973]` and `[Schmidt1976]`.
+
+<a id="stepanov-auxiliary-vanishing"></a>
 
 **Step 1: Stepanov upper bound $\#C(\mathbb F_Q) \le Q + C_0 Q^{1/2}$ over any large extension $\mathbb F_Q = \mathbb F_{q^n}$.**
 Fix a base extension $\mathbb F_{q_1}$ over which $C$ has at least one rational point $P_\infty \in C(\mathbb F_{q_1})$,

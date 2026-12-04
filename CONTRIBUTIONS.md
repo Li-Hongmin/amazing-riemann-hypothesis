@@ -48,6 +48,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof from coordinate tightness, compact-cube extraction and Gaussian smoothing, with the two Gaussian calculations, the coordinate-marginal obstruction and the iid consequence including singular covariance. [Companion](chapters/12-cramer-wold.md)
 
+## Chapter 6 finite-grid multiplicities (2026-12-05)
+
+**Classical literature.** Zeev Dvir, Swastik Kopparty, Shubhangi Saraf and Madhu Sudan give the multiplicity bound and the Hasse-coefficient fiber proof. [Version and pages](sources/SOURCES.md#ch06-multiplicity-schwartz-zippel-sources)
+
+**Community and archive contributions.** Bolton Bailey, Yaël Dillies and Andrew Yang supply the pinned ordinary Schwartz–Zippel proof. Johan Commelin supplies the univariate Hasse and Taylor files. The Mathlib polynomial contributors supply the coefficient, degree and root machinery. Levent Alpöge with Claude supply the A2 per-variable wrapper and the directional Hasse implementations and applications cited here. [Declaration map](sources/SOURCES.md#ch06-multiplicity-schwartz-zippel-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof with explicit local order lemmas and the identically zero slice case, the exact grid and interpolation calculations, the comparison to the curve argument, and the fixed-source reading map. [Companion](chapters/06-multiplicity-schwartz-zippel.md)
+
 ## Chapter 6 Mason–Stothers and polynomial Fermat (2026-12-05)
 
 **Classical work.** W. W. Stothers and R. C. Mason established the polynomial and function-field theorem. Noah Snyder supplies the short derivative proof. [Literature](sources/SOURCES.md#ch06-mason-stothers-sources)

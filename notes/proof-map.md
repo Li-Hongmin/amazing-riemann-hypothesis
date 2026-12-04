@@ -1453,6 +1453,8 @@ The formal order is Banach exponential and unitary spectrum → ambient real spe
 
 **Chapter 6 classical background for P7.** Local R3 for the cited Mathlib `Polynomial.abc` and `Polynomial.flt` bodies, and their named suppliers in the source register. Polynomial abc is a comparison for the auxiliary-polynomial motivation. The P7 chain obligations are recorded in the P7 row. [Companion](../chapters/06-mason-stothers.md) · [Declaration map](../sources/SOURCES.md#ch06-mason-stothers-sources)
 
+**Chapter 6 classical grid background [Expository].** The [weighted grid theorem](../chapters/06-multiplicity-schwartz-zippel.md#grid-theorem) follows Dvir–Kopparty–Saraf–Sudan, Lemma 8. The [source map](../sources/SOURCES.md#ch06-multiplicity-schwartz-zippel-sources) records the pinned ordinary proof, its A2 forwarding wrapper, and the separate directional coefficient and lattice consumers. The classical curve use is in [§6.4.2, Step 1](../chapters/06-stepanovs-method-and-multiplicity.md#stepanov-auxiliary-vanishing).
+
 ## P7 local norm lifting and the common local record
 
 **[§6.4.17.1](../chapters/06-stepanovs-method-and-multiplicity.md#64171-from-adic-completeness-to-a-local-norm-solution) [Lean, read].** Local R3 for the Mathlib Jacobson inclusion, quotient unit reflection, Taylor calculation, Newton existence and local uniqueness at the pinned commit. The arbitrary-ideal uniqueness and doubled precision are prose deductions from those identities. The two quadratic branches, finite-field supply and adelic consumer inherit the readings of [§6.4.17](../chapters/06-stepanovs-method-and-multiplicity.md#6417-producing-the-finite-adelic-element-of-norm-minus-one). [Source register](../sources/SOURCES.md#adic-completeness-and-simple-root-lifting)
