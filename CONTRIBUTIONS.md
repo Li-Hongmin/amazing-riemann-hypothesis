@@ -4670,3 +4670,9 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 - Claude Chevalley and Ewald Warning are the original authors of the 1935 existence and characteristic-divisibility results. James Ax and Nicholas M. Katz supply the later divisibility context. [Classical sources](sources/SOURCES.md#ch05-chevalley-warning)
 - The Mathlib community supplies the fixed Lean development. The Chevalley–Warning file credits Johan Commelin. The A2 archive supplies the two ternary quadratic applications and the power-sum applications recorded in the source ledger. [Mathlib and A2 source reading](sources/SOURCES.md#ch05-chevalley-warning)
 - Hongmin Li with Codex assistance supplied the self-contained English exposition, the three hand counts, the strict-boundary calculation and the declaration-level alignment with the fixed sources. [Companion](chapters/05-chevalley-warning.md)
+
+### Chapter 12 · The Lindeberg central limit theorem for independent arrays
+
+- Rick Durrett supplies the cited presentation of the Lindeberg–Feller theorem, the Lyapunov exercise and the rare-event Poisson limit in the January 2019 author version. [Printed page references](sources/SOURCES.md#ch12-lindeberg-array-sources)
+- The Mathlib community supplies the fixed characteristic-function, Taylor, independent-sum and Lévy proofs. The iid CLT contribution credits Étienne Marion and Thomas Zhu. Levent Alpöge with Claude supplies A2's fixed-vector spectral measure and its original consumers. [Mathlib PR #36208](https://github.com/leanprover-community/mathlib4/pull/36208) · [Declaration map](sources/SOURCES.md#ch12-lindeberg-array-sources)
+- Hongmin Li with Codex assistance supplies the English variance-one array proof, the logarithm estimate for changing rows, the worked signs and Bernoulli examples, and the Gaussian counterexample and converse under Feller's condition. [Textbook companion](chapters/12-lindeberg-central-limit-theorem.md)
