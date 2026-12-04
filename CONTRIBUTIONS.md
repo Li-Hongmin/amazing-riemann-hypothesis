@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 13 Molien’s formula and polynomial invariants (2026-12-04)
+
+**Classical sources and community work.** Theodor Molien gave the original invariant series. Richard P. Stanley gave the modern character formulation and recorded Emmy Noether’s generator bound. Antoine Labelle and the Mathlib contributors built the representation, trace, symmetric-algebra and polynomial grading interfaces. The Alpöge–Claude archive supplies the original Lean applications of the character and grading interfaces. [Source ledger](sources/SOURCES.md#ch13-molien-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the companion from the inverse action on coordinate functions through the degreewise determinant identity and its analytic convergence. Computed the cyclic-line and the two planar sign-action examples, including their presentations, and traced the supporting source bodies to their existing consumers. [Textbook](chapters/13-molien-invariants.md)
+
 ## Chapter 13 Frobenius–Schur indicator and real forms (2026-12-04)
 
 **Classical and community sources.** Georg Frobenius and Issai Schur give the original classification and square average. Jean-Pierre Serre presents the bilinear-form and symmetric-square criteria. The Alpöge–Claude archive supplies the original character-decomposition and central-idempotent applications. Antoine Labelle, Stepan Nesterov, Kim Morrison, Kenny Lau, Mario Carneiro and the Mathlib community supply the pinned representation and tensor-product interfaces. [Source ledger](sources/SOURCES.md#ch13-frobenius-schur-sources)

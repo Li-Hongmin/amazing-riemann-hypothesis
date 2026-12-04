@@ -69,6 +69,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.38 The Frobenius–Schur indicator and real forms](13-frobenius-schur-indicator.md) [Expository] uses the trace of the flip on the fixed tensors to distinguish the non-self-dual, real and quaternionic types of irreducible complex representations. The three cases are calculated for the cyclic group of order three, the symmetric group on three letters and the quaternion group.
 
+[§13.4.39 Molien’s formula and polynomial invariants](13-molien-invariants.md) [Expository] applies the trivial-character projector in each homogeneous degree and sums the traces into Molien’s determinant formula. Three monomial calculations give explicit generators, relations, and Hilbert series.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
