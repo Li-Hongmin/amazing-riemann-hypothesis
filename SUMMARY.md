@@ -243,6 +243,7 @@
   - [Closed subspaces, quotient norms, and dual distance](chapters/12-closed-subspace-quotient-and-dual-distance.md)
   - [Weak-star compactness of dual balls](chapters/12-weak-star-dual-ball-compactness.md)
   - [Kolmogorov extension for finite-state paths](chapters/12-finite-state-kolmogorov-extension.md)
+  - [The Hewitt–Savage zero–one law](chapters/12-hewitt-savage-zero-one-law.md)
   - [The Markov chain tree theorem](chapters/12-markov-chain-tree-theorem.md)
   - [Weak sequential compactness of probability measures](chapters/12-weak-sequential-compactness-of-probabilities.md)
   - [De Finetti’s representation for exchangeable Bernoulli sequences](chapters/12-bernoulli-de-finetti.md)

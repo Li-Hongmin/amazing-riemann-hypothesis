@@ -349,6 +349,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Kolmogorov extension for finite-state paths](12-finite-state-kolmogorov-extension.md) builds a unique probability on the path space from compatible finite prefixes. The diagonal argument for decreasing cylinders gives countable additivity. A chain with alternating transition rules gives explicit path and first-hit probabilities. [Expository]
 
+[The Hewitt–Savage zero–one law](12-hewitt-savage-zero-one-law.md) approximates a permutation-invariant event by a finite cylinder and moves the cylinder to an independent block. The proof treats invariant representatives modulo null sets and gives a Bernoulli example outside the raw tail algebra. [Expository]
+
 [The Markov chain tree theorem](12-markov-chain-tree-theorem.md) computes the stationary law of a finite irreducible chain from weighted spanning trees directed toward each root. It uses the finite Markov row convention and derives the directed cofactor identity. [Expository]
 
 [Weak sequential compactness of probability measures](12-weak-sequential-compactness-of-probabilities.md) constructs a Borel probability limit along one subsequence on a compact metric space, using dense tests and positive real-linear representation.
