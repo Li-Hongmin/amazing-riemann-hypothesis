@@ -606,6 +606,8 @@ Chapter 7, [§7.4.3.1](../chapters/07-chains-of-theta-lifts.md#7431-spherical-tr
 
 **Chapter 13, §13.4.49 (P16 finite-character companion).** The pinned Burnside count [Lean, read] gives an integer by double counting fixed pairs orbit by orbit. The permutation-character proof identifies this integer with the trivial multiplicity. The Pólya inventory proof and the square bracelet and necklace calculations are [Expository]. [Companion](../chapters/13-burnside-polya-counting.md) · [Sources](../sources/SOURCES.md#ch13-polya-sources)
 
+**Chapter 13, §13.4.50 (P16 finite-character companion).** [Expository] The regular character average gives multiplicity equal to dimension. A constant basis then gives Frobenius’s group determinant over the polynomial coefficient ring, with Dedekind’s linear factors, convolution units and explicit cyclic and symmetric examples. [Companion](../chapters/13-group-determinant.md) · [Sources](../sources/SOURCES.md#ch13-group-determinant-sources)
+
 **Chapter 13, [§13.4.16](../chapters/13-greens-theorem-and-the-literature-layer.md#13416-cuspidality-from-unipotent-radical-sums) (P16).** Standard maximal radical sums detect all proper parabolic coinvariants. The criterion supplies module cuspidality in polynomial-label realization and in character exhaustion.
 
 **Chapter 13, [§13.4.18](../chapters/13-greens-theorem-and-the-literature-layer.md#13418-whittaker-averages-and-the-degree-of-a-green-series) (P16).** Whittaker averaging and the parabolic index give the genericity and degree of a squarefree Green series.

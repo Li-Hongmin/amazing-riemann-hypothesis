@@ -85,6 +85,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.49 Burnside’s orbit count and Pólya’s color inventories](13-burnside-polya-counting.md) derives the integer fixed-point average by double counting and identifies it with the trivial-character multiplicity of a permutation representation. The same calculation gives square bracelets and prescribed color inventories. The pinned orbit-count proof and character interfaces are [Lean, read]. The coloring proof is [Expository].
 
+[§13.4.50 The group determinant and convolution](13-group-determinant.md) [Expository] evaluates the normalized character pairing on the left regular action, then uses the resulting multiplicities to factor the universal convolution determinant over a polynomial ring.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof
@@ -3704,6 +3706,8 @@ archive (SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7
 | Our check | `check_positive_sign.py`: Examples 13.24–13.25, Lemma 13.26 and the identity in Remark 13.4.10(5) in exact arithmetic | not in the repository; see `sources/SOURCES.md`, Part I §7 |
 
 ### 13.4.11 Why virtual characters have integral coefficients
+
+[§13.4.50](13-group-determinant.md#the-character-average-counts-regular-copies) explains how the regular character multiplicities of the two examples below become exponents of determinant factors.
 
 [§13.4.44](13-frobenius-kernel-theorem.md) applies the integral norm-one test to genuine representations whose common trace at full degree identifies a normal kernel.
 
