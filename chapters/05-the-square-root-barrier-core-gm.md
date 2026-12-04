@@ -102,6 +102,8 @@ $x/m + m$ vs. $x/m + m^2$ chain balance — in miniature.
 
 ### 5.2.1 Toy finite Fourier projection on $E_0 \times H$
 
+The circle companion turns a pointwise nonnegative finite Fourier sum into the squared modulus of a polynomial. Its Toeplitz test uses every matrix size. [Fejér–Riesz factorization](05-fejer-riesz-factorization.md)
+
 The weighted matrix-tree companion uses signed incidence matrices and determinant expansion to count spanning trees, then uses the finite Fourier basis to read the cycle Laplacian spectrum. [The weighted undirected matrix-tree theorem](05-weighted-matrix-tree.md)
 
 The [Finite abelian Fourier support and all equality cases](FINITE_ABELIAN_FOURIER_SUPPORT_AND_EQUALITY_TEXTBOOK_EN.md) companion explains why this coset has exactly two Fourier coefficients and classifies all extremizers of the support product.

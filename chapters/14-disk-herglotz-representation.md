@@ -4,6 +4,8 @@
 
 ## Motivation
 
+For a representing measure with a nonnegative trigonometric-polynomial density, a polynomial squared modulus gives that density. [Fejér–Riesz factorization](05-fejer-riesz-factorization.md#remarks-on-the-hypotheses-and-fourier-positivity)
+
 The disk Poisson formula recovers a harmonic function from continuous data on a circle. An analytic function with nonnegative real part is defined on the open disk, where its real part can become arbitrarily large near the boundary. On each smaller circle the real part is continuous and nonnegative, and its normalized mean is the same at every radius. Regard these circle values as densities of measures of fixed mass. A weak limit then records where the mass collects, including at individual boundary points. [Disk Poisson boundary values and Harnack’s inequality](DISK_POISSON_BOUNDARY_VALUES_AND_HARNACK_TEXTBOOK_EN.md) · [Jordan-domain harmonic measure](JORDAN_DIRICHLET_AND_HARMONIC_MEASURE_TEXTBOOK_EN.md)
 
 The simplest example is $F(z)=(1+z)/(1-z)$. Its real part at $r e^{it}$ is $(1-r^2)/|1-r e^{it}|^2$, with mean one. It tends to zero at every boundary point except $1$, where it tends to $+\infty$. The boundary measure in the theorem below is the unit mass at $1$. Its moments explain why every positive-degree coefficient of $F$ is $2$.

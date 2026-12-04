@@ -79,6 +79,7 @@
   - [The weighted undirected matrix-tree theorem](chapters/05-weighted-matrix-tree.md)
   - [Finite abelian Hausdorff–Young inequality](chapters/FINITE_ABELIAN_HAUSDORFF_YOUNG_TEXTBOOK_EN.md)
   - [Finite Bochner representation and the circulant Gram spectrum](chapters/FINITE_ABELIAN_BOCHNER_AND_GRAM_SPECTRUM_TEXTBOOK_EN.md)
+  - [Fejér–Riesz factorization of nonnegative trigonometric polynomials](chapters/05-fejer-riesz-factorization.md)
   - [Shannon entropy and finite Fourier uncertainty](chapters/FINITE_FOURIER_SHANNON_ENTROPY_TEXTBOOK_EN.md)
   - [Additive Fourier uncertainty on a prime cyclic group](chapters/PRIME_CYCLIC_FOURIER_UNCERTAINTY_TEXTBOOK_EN.md)
 <!-- Chapter 5 includes Steinitz’s criterion in §5.3.1.25 (#53125-steinitzs-criterion-for-simple-extensions), the quadratic norm branch in §5.3.1.23 (#53123-from-a-square-root-basis-to-the-quadratic-hasse-norm-principle) and the S-unit supplier in §5.3.1.24 (#53124-auxiliary-places-and-the-s-unit-norm-index), with the involution identities and their first-inequality application in §5.3.1.24.1 (#531241-two-square-index-identities-for-an-involution). -->

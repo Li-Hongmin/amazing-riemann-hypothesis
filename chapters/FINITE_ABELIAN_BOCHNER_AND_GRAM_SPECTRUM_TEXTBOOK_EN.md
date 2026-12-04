@@ -56,6 +56,8 @@ $$
 
 At $t=1/2$ the rank is three and the matrix is PSD, with nullspace spanned by the $11$ column. At $t=1/4$ the rank is four and the $11$ column gives quadratic form $4(-1/4)=-1$. Every value of $\phi$ in this second case is positive and satisfies the pointwise bound $\lvert\phi(g)\rvert\le1$. The spectrum detects the failure of positive definiteness. In both cases the trace is $4$.
 
+The [Fejér–Riesz companion](05-fejer-riesz-factorization.md#remarks-on-the-hypotheses-and-fourier-positivity) treats integer-indexed Toeplitz matrices and continuous circle symbols.
+
 ## Definitions and normalization
 
 Let $G$ be a finite abelian group written additively, $N=\lvert G\rvert$, and $\widehat G$ its unit-circle-valued characters, with pointwise multiplication. Each character has $\chi(0)=1$ and $\chi(-g)=\overline{\chi(g)}$. Use the counting Fourier convention of Hausdorff–Young:
