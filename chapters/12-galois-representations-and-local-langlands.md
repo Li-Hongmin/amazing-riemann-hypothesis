@@ -367,6 +367,8 @@ The functional-analysis companion [Closed subspaces, quotient norms, and dual di
 
 [Glivenko–Cantelli and the empirical distribution](12-glivenko-cantelli.md) applies the strong law to strict and non-strict threshold counts. Finite probability-mass brackets give one almost sure uniform CDF limit, including at atoms and in the tails. The real-line CDF criterion then gives weak convergence of the empirical measures on the original sample space. [Expository]
 
+[The uniform law of large numbers for finite VC dimension](12-vc-uniform-law.md) extends the empirical-distribution discussion to countable classes of measurable sets. A finite shattering count and a two-sample probability bound give almost sure uniform convergence. The examples cover half-lines, intervals and an infinite-dimensional class with uniform error one. [Expository]
+
 [First Wasserstein distance on the real line](12-wasserstein-distance-on-the-real-line.md) measures the mean displacement of an optimal coupling. It proves the CDF and common-quantile formulas and adds first absolute moment convergence to the weak convergence criterion. [Expository]
 
 [Kolmogorov’s three-series theorem](12-kolmogorov-three-series.md) characterizes almost sure convergence of independent random series by the exceedance probabilities, truncated means and truncated variances. The maximal inequality controls centered tails, and independent variance blocks give the converse. [Expository]

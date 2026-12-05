@@ -5256,6 +5256,13 @@ Norbert Wiener proved the reciprocal theorem. Paul Lévy extended the classical 
 - **This book [Expository].** Hongmin Li with Codex provides the finite bracket construction with duplicate cutpoints and infinite endpoints, the common-event and measurable supremum arguments, the worked examples, and the connection to the earlier strong law and weak convergence criterion. [Textbook companion](chapters/12-glivenko-cantelli.md)
 
 
+### Chapter 12 · The uniform law of large numbers for finite VC dimension
+
+- **Classical mathematics.** Sauer and Shelah with Perles provide the finite growth bound. Vapnik and Chervonenkis give the two-sample probability inequality and the almost sure uniform law. Shalev-Shwartz and Ben-David give a modern trace-count treatment. [Classical sources](sources/SOURCES.md#ch12-vc-uniform-law-sources)
+- **Community formalization.** Yaël Dillies and the Mathlib community supply the finite shattering and VC dimension declarations, the Sauer–Shelah bounds and the supporting counting and probability declarations. Levent Alpöge with Claude supplies the archived product-law calculation with the independent-coordinate call site. [Pinned declarations and uses](sources/SOURCES.md#ch12-vc-uniform-law-sources)
+- **This book [Expository].** Hongmin Li with Codex wrote the finite-trace reduction, measurable first-witness and product-fiber argument, the sign calculation with explicit constants, the common-event proof and the three countable real-line examples. [Textbook companion](chapters/12-vc-uniform-law.md)
+
+
 ### Chapter 13 §13.4.49 — Burnside’s orbit count and Pólya’s color inventories
 
 - **Classical sources.** Cauchy supplies the transitive case and Frobenius the general orbit count associated with Burnside’s name. Redfield supplies the earlier group reduction function and Pólya the independent cycle index and inventory theorem. Stanley’s Chapter 7 provides the modern proof reference and the square cycle indices. [Source ledger](sources/SOURCES.md#ch13-polya-sources)

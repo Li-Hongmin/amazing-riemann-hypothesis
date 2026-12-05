@@ -282,6 +282,7 @@
   - [Characteristic functions and Lévy’s continuity theorem](chapters/12-characteristic-functions-and-levy-continuity.md)
   - [Kolmogorov’s maximal inequality and the strong law](chapters/12-kolmogorov-maximal-inequality-and-strong-law.md)
   - [Glivenko–Cantelli and the empirical distribution](chapters/12-glivenko-cantelli.md)
+  - [The uniform law of large numbers for finite VC dimension](chapters/12-vc-uniform-law.md)
   - [First Wasserstein distance on the real line](chapters/12-wasserstein-distance-on-the-real-line.md)
   - [Kolmogorov’s three-series theorem](chapters/12-kolmogorov-three-series.md)
   - [The central limit theorem for iid real variables](chapters/12-iid-central-limit-theorem.md)
