@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 5 Erdős–Turán discrepancy companion (2026-12-05)
+
+**Classical work.** Paul Erdős and Pál Turán proved the discrepancy inequality with an absolute constant (1948). J. G. van der Corput and J. F. Koksma had an earlier finite form. Hermann Weyl’s criterion is the qualitative statement it quantifies, and van der Corput’s difference inequality handles polynomial sequences. Alexander Ostrowski and Harald Niederreiter bounded rotations through continued fractions. Lauwerens Kuipers and Harald Niederreiter’s 1974 textbook supplies the Fejér-kernel proof structure and explicit constants. [Versions and pages](sources/SOURCES.md#ch05-erdos-turan-sources)
+
+**Mathlib and archive.** Kevin Kappelmann authored the pinned continued-fraction approximation and determinant files. Heather Macbeth and David Loeffler authored the pinned circle Fourier file. Levent Alpöge with Claude supplied A2’s Fejér positivity and integral Weyl differencing, which this page reads as neighbouring components. A2 contains no discrete discrepancy statement. [Pinned declarations](sources/SOURCES.md#ch05-erdos-turan-sources)
+
+**This book.** Hongmin Li with Claude (Anthropic) [Expository] wrote the companion page. It contains a complete proof of the inequality with constants 8 and 4/π, the converse bound of an exponential sum by π|h| times the discrepancy, the block lemma and continued-fraction bound for rotations, and van der Corput’s inequality with the equidistribution of n²α. The page also works three examples and supplies the exact check script `check.py`, whose 14152 checks pass. Independent mathematical review is pending. [Textbook companion](chapters/05-erdos-turan-discrepancy.md)
+
 ## Chapter 17 Balog–Szemerédi–Gowers companion (2026-12-05)
 
 **Classical work.** Antal Balog and Endre Szemerédi proved that large additive energy forces a large subset with small doubling (1994). W. T. Gowers gave the first polynomial bounds in his 1998 proof of Szemerédi's theorem for four-term progressions. Benny Sudakov, Endre Szemerédi and Van H. Vu gave the graph presentation, and Yufei Zhao's textbook records it. [Versions and pages](sources/SOURCES.md#ch17-bsg-sources)

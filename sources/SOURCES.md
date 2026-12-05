@@ -28186,3 +28186,42 @@ The [companion](../chapters/17-balog-szemeredi-gowers.md) gives a complete class
 - **[Expository] and [Checked].** Hongmin Li with Claude (Anthropic) wrote the Gröbner-basis proof, the four examples, the three counter-controls and the declaration table; `check_examples.py` in run `rhbook-ch10-generic-free-1205ab-12050948` verifies the torsion, fibre-dimension, denominator and division claims of Examples 1–4 and counter-control (c) in exact arithmetic (12 checks).
 
 <!-- generic-freeness-sources-end -->
+
+<a id="ch05-erdos-turan-sources"></a>
+
+## Chapter 5 · The Erdős–Turán inequality and a quantitative Weyl criterion
+
+The [English companion](../chapters/05-erdos-turan-discrepancy.md) supplies classical [Expository] proofs. It covers the discrepancy inequality with constants 8 and 4/π, the converse exponential-sum bound, the continued-fraction bound for rotations and van der Corput’s inequality. The pinned source search found no Fejér kernel, discrepancy, Erdős–Turán or sequence-equidistribution declaration in Mathlib at 0df444a. It found no discrete discrepancy statement in A2. Here [Lean, read] refers only to the proof bodies and calls listed below. The page consumes the published [Kronecker–Weyl companion](#ch05-kronecker-weyl-sources) without changing it.
+
+### Classical sources
+
+- P. Erdős and P. Turán, “On a problem in the theory of uniform distribution. I, II,” *Proc. Kon. Ned. Akad. Wetensch.* **51** (1948), 1146–1154 and 1262–1269 (also *Indag. Math.* **10**, 370–378 and 406–413). Read Part I in the KNAW scan. Theorem III, printed p. 1150, bounds the error for an arc by an unspecified numerical constant C times the sum of n/(m+1) and the weighted sums of |S_k|/k. The discussion on pp. 1150–1151 compares it with the earlier finite form of van der Corput and Koksma (Koksma, *Diophantische Approximationen*, p. 101). Part II, read in the KNAW scan, continues the proof for polynomial roots. [Part I, KNAW](https://www.dwc.knaw.nl/DL/publications/PU00018587.pdf) (SHA-256 dfe58ad21ac9…bd27817) · [Part II, KNAW](https://www.dwc.knaw.nl/DL/publications/PU00018598.pdf) (SHA-256 bf3d63274777…1735316) · [Rényi Institute copy of Part I](https://users.renyi.hu/~p_erdos/1948-02.pdf) (SHA-256 48e8fdb46c1c…816c59)
+- L. Kuipers and H. Niederreiter, *Uniform Distribution of Sequences*, Wiley-Interscience, 1974. Read in the open copy hosted by Josef Dick, SHA-256 b52cc1f9a3fa…7068b98, with printed page numbers from the running heads. The sources are Chapter 1, Lemma 3.1 (van der Corput’s fundamental inequality, p. 25), Theorem 3.1 (difference theorem, p. 26) and Theorem 3.2 (polynomials, p. 27), and Chapter 2, Theorem 2.5 (Erdős–Turán with 6/(m+1) and 4/π, statement and proof pp. 112–114). From Chapter 2 §3 we also used Lemma 3.2 (the Erdős–Turán bound for rotations, pp. 122–123), Example 3.2 (order log²N/N for constant type, p. 124), Theorem 3.4 (order log N/N for bounded partial quotients, p. 125) and the notes on p. 128 crediting Ostrowski, Behnke and Zaremba. [Open copy](https://web.maths.unsw.edu.au/~josefdick/preprints/KuipersNied_book.pdf)
+- Hermann Weyl, “Über die Gleichverteilung von Zahlen mod. Eins” (1916), as recorded in the [Kronecker–Weyl entry](#ch05-kronecker-weyl-sources). It is cited here only for the qualitative criterion.
+
+### Statement-by-statement map
+
+| Companion unit | Evidence and use |
+|---|---|
+| Lemma 1, counting function and oscillation | [Expository] Textbook derivation from ceiling functions. Kuipers–Niederreiter use the same function in the proof of Theorem 2.5, pp. 112–113. |
+| Lemma 2, Fourier coefficients | [Expository] Direct integration. Compare Kuipers–Niederreiter (2.35), p. 112. The pinned definition of circle Fourier coefficients is `fourierCoeff` and its value on characters is `fourierCoeff_fourier`. [AddCircle.lean:298–300, 514–520](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/AddCircle.lean#L298-L300) |
+| Lemma 3, Fejér kernel | [Expository] Square of a geometric sum and a Jordan-type sine bound. The A2 analogue is `GlobalTheory.normSq_geomSum_le_fejer` and `fejer_re_ge`, [Lean, read], below. |
+| Theorem 1, constants 8 and 4/π | [Expository] Our tail estimate with δ = 2/(H+1), optimized over the ratio c. Kuipers–Niederreiter Theorem 2.5, p. 112, gives 6/(m+1). Erdős–Turán Theorem III, p. 1150, gives an unspecified constant. Exhaustively tested by `check.py` on 200 random rational sets and all H ≤ 40. |
+| Corollary 2, converse and equivalence | [Expository] The bound of the modulus of S_h by π·abs(h)·D_N comes from Lemma 2 and centring of R. The equivalence with equidistribution consumes Theorem 1 of the Kronecker–Weyl companion. |
+| Lemma 4 and Theorem 3, rotations | [Expository] Ostrowski greedy expansion and grid comparison. The inputs dist(q_kα, p_k) ≤ 1/q_(k+1), coprimality and Fibonacci growth are `GenContFract.abs_sub_convs_le`, `SimpContFract.determinant` and `succ_nth_fib_le_of_nth_den`. Kuipers–Niederreiter Theorem 3.4, p. 125, is the sharper published version. [Approximations.lean:248–256, 397–420](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/ContinuedFractions/Computation/Approximations.lean#L397-L420) · [Determinant.lean:79–90](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/ContinuedFractions/Determinant.lean#L79-L90) |
+| Lemma 5 and Proposition 6, squares | [Expository] Van der Corput’s inequality, Kuipers–Niederreiter Lemma 3.1, p. 25. The geometric sum is Mathlib `geom_sum_eq`. [GeomSum.lean:43–45](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/GeomSum.lean#L43-L45) |
+| Examples 1–3 | Computation certificate. `check.py` verifies the 2/5 table and D_7 = 11/35 exactly, and the golden-ratio bounds for all N ≤ 2000 with an 80-digit integer model. The ET minimum 0.0201 and the n²√2 values are floating-point and are labelled as such in the text. |
+
+### Body and consumer boundaries
+
+A2 is Levent Alpöge with Claude’s [archive](#a2), SHA-256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc, Mathlib pin 0df444a360eaa60ab8c11dca51a86af692955474. Paths start at A2’s lean/src/.
+
+| Read body or call | Use |
+|---|---|
+| Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/WeightedFejerPositivity.lean:6–62, 97–120 (SHA-256 833305315abb…988be3d) | normSq_geomSum_le_fejer bounds the squared geometric sum by Fejér weights. fejer_re_ge derives −1/2 ≤ Σ(1 − j/(J+1))·Re w^j for norm(w) ≤ 1, which is Lemma 3(a). weighted_fejer_positivity applies it at lines 104–111 to w, w·e^(iθ) and w·e^(−iθ). |
+| Same folder, WeightedFejerPositivityStatement.lean:5–7; SumIccThreeQuartersPowLe.lean:16–33, 129–133; Repulsion.lean:232–248 | The statement wrapper is consumed in powerSum_weighted_ineq at line 33. That inequality is used in powerSum_repulsion at line 133, which power_step calls at Repulsion.lean:236, and repulsion calls power_step at line 248. This is a Turán-type power-sum argument for zeros of Dirichlet L-functions. Its RH reachability was not tested in this run. |
+| Development/AutomorphicSpectrum/Proofs/BlockDecomposition/ContinuousSeminormDiffSLe.lean:194–252 (SHA-256 4f1577c01562…a32681) | enorm_sq_le squares an oscillatory Schwartz integral with quadratic phase and rewrites it as an integral over shifts y of the Fourier transform of f(x+y)·conj f(x). weyl_differencing packages the decay. This is the continuous analogue of Lemma 5. |
+| Same folder, ArchimedeanOrbitalIntegralHuaBound.lean:273–284 | core_bound calls Weyl.weyl_differencing at line 284 in a Hua-type orbital-integral bound. |
+| Mathlib Algebra/ContinuedFractions/Computation/ApproximationCorollaries.lean:74–92 | of_convergence_epsilon consumes abs_sub_convs_le at line 92. This is the in-library consumer of the approximation inequality. |
+
+**Absence.** A case-insensitive search of A2 lean/src for fejer, discrepancy, equidistrib, van der Corput, Erdős–Turán, Beurling, Vaaler and continued-fraction names returned 1042 lines. None states a discrete discrepancy bound. The equidistribution hits (ConcavityEquidistribution, GlobalTheory.T.equidistribution) concern other objects. The search log and file hashes are kept in the run directory, outside the book.
