@@ -5145,6 +5145,12 @@ Nikolai Chebotarev proved the prime Fourier minor theorem. Terence Tao gave the 
 
 Norbert Wiener proved the reciprocal theorem. Paul Lévy extended the classical statement to holomorphic composition, and Ovidiu Costin's notes give the character-space proof for the circle. The Mathlib contributors produced the pinned normed-ring, summability, quotient, spectrum and character declarations. Levent Alpöge with Claude produced the A2 consumer code. The open-book contribution is the English teaching proof with explicit completeness and ideal arguments, three reciprocal calculations and the evaluation obstruction, together with the fixed source and call-site reading. [Textbook](chapters/14-wiener-inversion.md) · [Source and attribution register](sources/SOURCES.md#chapter-14-wiener-inversion-on-the-circle)
 
+### Chapter 7 · Lyapunov matrix equations and exponential stability
+
+- **Classical sources.** Stephen Boyd supplies the cited continuous and discrete Lyapunov treatment, including the observability extension. Nicoletta Bof, Ruggero Carli and Luca Schenato supply the technical report's discrete equivalence and series proof. [Versions and pages](sources/SOURCES.md#ch07-lyapunov-stability-sources)
+- **Community and archive contributions.** Mathlib contributors supply the fixed adjoint, exponential, generalized eigenspace and positive Gram components. Levent Alpöge with Claude supply the archive's primary, trace, unitary-group, inverse-Gram and algebraic Sylvester arguments. [Declarations and direct calls](sources/SOURCES.md#ch07-lyapunov-stability-sources)
+- **Hongmin Li with OpenAI Codex [Expository].** The book develops the two complex matrix stability proofs with explicit control of defective Jordan blocks, gives energy-to-norm estimates, and works out the shear, rotation and semidefinite examples. [Companion](chapters/07-lyapunov-stability.md)
+
 ### Chapter 7 Jordan chains, sums of powers, and matrix exponentials
 
 - **Hongmin Li with OpenAI Codex [Expository].** The companion teaches the graded-kernel chain construction and its finite dynamics, supplies two explicit matrix comparisons, and connects the earlier primary-decomposition and primary-class chapters. [Book chapter](chapters/07-jordan-chains-and-matrix-exponentials.md)

@@ -175,6 +175,7 @@
   - [Davis–Kahan and Hermitian spectral subspaces](chapters/07-davis-kahan.md)
   - [Bauer–Fike and the sensitivity of a diagonalizable matrix](chapters/07-bauer-fike.md)
   - [Jordan chains, sums of powers, and matrix exponentials](chapters/07-jordan-chains-and-matrix-exponentials.md)
+  - [Lyapunov matrix equations and exponential stability](chapters/07-lyapunov-stability.md)
   - [Reversible Markov chains: spectral gaps, Poincaré, and Cheeger bounds](chapters/07-reversible-markov-gap.md)
   - [Electrical networks, hitting times, and commute times](chapters/07-electrical-networks.md)
   - [Countable compact exhaustions for local groups](chapters/07-countable-compact-exhaustions.md)

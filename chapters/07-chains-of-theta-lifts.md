@@ -3524,6 +3524,10 @@ The [Bauer–Fike companion](07-bauer-fike.md) uses the resolvent to bound eigen
 
 The [Jordan chains companion](07-jordan-chains-and-matrix-exponentials.md) shows how a finite matrix’s nilpotent shifts contribute polynomial factors to powers, finite sums of powers, and matrix exponentials.
 
+<a id="finite-dimensional-reading-for-p17"></a>
+
+The [Lyapunov companion](07-lyapunov-stability.md) follows the Jordan formulas to continuous and discrete exponential decay and constructs the corresponding quadratic energies. This is classical finite-dimensional reading for P17.
+
 The [electrical network companion](07-electrical-networks.md) solves the finite Poisson boundary problem for a hitting time and derives the commute-time identity from the voltage of a unit current.
 
 The [reversible-chain companion](07-reversible-markov-gap.md) develops the Poincaré constant, Cheeger bounds, and rates for ordinary powers as classical background to the chapter’s discussion of why averaging works.

@@ -1502,6 +1502,8 @@ The companion bounds the $(d-1)$st power of a finite grid set by the product of 
 
 **Chapter 7, finite linear algebra.** [Jordan chains, sums of powers, and matrix exponentials](../chapters/07-jordan-chains-and-matrix-exponentials.md) specializes the split primary decomposition of Chapter 9 and builds compatible nilpotent chain bases. It derives the finite block formulas and checks them by hand.
 
+**Chapter 7, P17 finite-dimensional background.** The [Lyapunov companion](../chapters/07-lyapunov-stability.md) uses the Jordan formulas and the ordered Hermitian Sylvester comparison to prove the continuous and discrete matrix stability tests, including transient growth and semidefinite dissipation examples. [Source register](../sources/SOURCES.md#ch07-lyapunov-stability-sources)
+
 **Chapter 5, P6 character-average background.** The [torus companion](../chapters/05-kronecker-weyl.md) follows finite Fourier projection with the full Weyl criterion, discrete Kronecker–Weyl, and boundary-null rectangle frequencies. Its continuous-time comparison explains the Appendix B signpost in Chapter 13.
 
 **Chapter 5, P6 character-average background, discrepancy.** [Expository] The [Erdős–Turán companion](../chapters/05-erdos-turan-discrepancy.md) proves the inequality with explicit constants 8 and 4/π by Fejér smoothing of the counting function. It also proves the converse bound of an exponential sum by the discrepancy, an Ostrowski block bound of order log N/N for rotations with bounded partial quotients, and van der Corput differencing for squares. The worked examples are the rational step 2/5, the golden ratio and the sequence of n²√2. [Source map](../sources/SOURCES.md#ch05-erdos-turan-sources)
