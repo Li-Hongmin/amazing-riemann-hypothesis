@@ -28225,3 +28225,91 @@ A2 is Levent Alpöge with Claude’s [archive](#a2), SHA-256 9631b4f020199e580ba
 | Mathlib Algebra/ContinuedFractions/Computation/ApproximationCorollaries.lean:74–92 | of_convergence_epsilon consumes abs_sub_convs_le at line 92. This is the in-library consumer of the approximation inequality. |
 
 **Absence.** A case-insensitive search of A2 lean/src for fejer, discrepancy, equidistrib, van der Corput, Erdős–Turán, Beurling, Vaaler and continued-fraction names returned 1042 lines. None states a discrete discrepancy bound. The equidistribution hits (ConcavityEquidistribution, GlobalTheory.T.equidistribution) concern other objects. The search log and file hashes are kept in the run directory, outside the book.
+
+<a id="ch04-phragmen-lindelof-convexity-sources"></a>
+
+## Chapter 4 Phragmén–Lindelöf convexity bound
+
+Companion page [Phragmén–Lindelöf and the convexity bound for Dirichlet L-functions](../chapters/04-phragmen-lindelof-convexity.md). The page proves the weighted three-lines inequality, log-convexity of maximum moduli and convexity of the Lindelöf function, the partial-summation bound, Stirling's estimate in a vertical strip with explicit remainders, the Gamma-factor ratio bound, a priori polynomial growth, and the convexity bound |L(1/2+it, χ)| ≤ C(ε)(q(1+|t|))^(1/4+ε/2) for primitive χ mod q ≥ 2, with C(ε) explicit. All proofs are classical and written for this page [Expository]. Numerical values are reproduced by `check.py` in run `rhbook-ch04-phragmen-lindelof-1205ad-12051019` (603 assertions) [Checked]. Math in this register is written in Unicode because KaTeX rendering of this file stops earlier.
+
+### Pinned Mathlib declarations [Lean]
+
+Mathlib is fixed at `0df444a360eaa60ab8c11dca51a86af692955474` by A2's `lean/lake-manifest.json:10,13`. Each file was hash-compared against the raw file at that commit on 2026-12-05. Declarations are consumed as inputs; their proof bodies are not read for this page unless stated.
+
+| Declaration | File and lines | Role |
+| --- | --- | --- |
+| `DirichletCharacter.LFunction`, `LFunction_eq_LSeries`, `differentiableAt_LFunction`, `differentiable_LFunction` | [DirichletContinuation.lean:61–99](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L61-L99) | Entire continuation of L(s, χ) for χ ≠ 1 and the Dirichlet series on Re s > 1. Used in Lemma 3 and Lemma 6. |
+| `gammaFactor`, `completedLFunction`, `LFunction_eq_completed_div_gammaFactor`, `rootNumber`, `IsPrimitive.completedLFunction_one_sub` | [DirichletContinuation.lean:207–285](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L207-L285) | Gamma factor, completed L-function, root number τ(χ)/(i^a √q) and the functional equation Λ(1−s, χ) = q^(s−1/2) ε(χ) Λ(s, χ̄). Used in identity (6). |
+| `ZMod.LFunction_one_sub` | [ZMod.lean:222–226](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/ZMod.lean#L222-L226) | The level-N functional equation in Fourier form, consumed by the archive's `norm_L_one_sub_le`. Statement read. |
+| `riemannZeta_one_sub`, `zeta_eq_tsum_one_div_nat_cpow`, `differentiableAt_riemannZeta` | [RiemannZeta.lean:139–210](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L139-L210) | Functional equation ζ(1−s) = 2(2π)^(−s) Γ(s) cos(πs/2) ζ(s), the series and continuation. Used in Examples 1 and 2. |
+| `IsPrimitive.fourierTransform_eq_inv_mul_gaussSum` | [Fourier/ZMod.lean:220–223](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/ZMod.lean#L220-L223) | Fourier transform of a primitive character. Read as the archive's input in `LGrowthFE.lean:67`. |
+| `gaussSum_mul_gaussSum_eq_card` | [GaussSum.lean:188–190](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/GaussSum.lean#L188-L190) | Mathlib's product form of the Gauss-sum modulus over a finite field. The page uses the Pólya–Vinogradov companion's Lemma 4 for general primitive χ instead. |
+| `MulChar.sum_eq_zero_of_ne_one`, `DirichletCharacter.norm_le_one` | [MulChar/Basic.lean:607](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/MulChar/Basic.lean#L607) · [Bounds.lean:33](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/DirichletCharacter/Bounds.lean#L33) | Character sum over a period vanishes; values have modulus at most one. Used in Lemma 3(2). |
+| `Complex.Gammaℝ`, `Gammaℝ_def` | [Deligne.lean:43–45](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean#L43-L45) | Γ_ℝ(s) = π^(−s/2) Γ(s/2). |
+| `Complex.GammaSeq`, `GammaSeq_tendsto_Gamma`, `Gamma_mul_Gamma_one_sub`, `Gamma_ne_zero` | [Beta.lean:230–430](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean#L230-L430) | Gauss product (the starting point of Proposition 4), reflection formula and nonvanishing (Lemma 5, hand check). |
+| `Complex.Gamma_add_one`, `Gamma_conj` | [Gamma/Basic.lean:312–357](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean#L312-L357) | Recurrence and conjugation symmetry (Proposition 4(c), Lemma 5). |
+| `Stirling.stirlingSeq`, `Stirling.tendsto_stirlingSeq_sqrt_pi` | [Stirling.lean:56–240](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Stirling.lean#L56-L240) | Stirling's formula for n!, the second input of Proposition 4(a). The pinned Mathlib has no Stirling estimate for complex Γ in strips; a search for such a declaration, for a Lindelöf function and for a convexity bound returned nothing. |
+| `PhragmenLindelof.vertical_strip` | [PhragmenLindelof.lean:264–292](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/PhragmenLindelof.lean#L264-L292) | Consumed through the published strip companion's three-lines inequality; R3 reading recorded under [ch04-vertical-strip-sources](#ch04-vertical-strip-sources). |
+| `TendstoLocallyUniformlyOn.differentiableOn`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` | [LocallyUniformLimit.lean:136](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/LocallyUniformLimit.lean#L136) · [Uniqueness.lean:223](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Analytic/Uniqueness.lean#L223) | Weierstrass limit theorem and identity theorem, cited for the continuation step in Lemma 3(2). |
+
+### Archive A2 declarations read
+
+A2 is Levent Alpöge with Claude's published Lean archive, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean v4.33.1, read from the external read-only archive. Paths are relative to `lean/`. **EF** denotes `src/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/`.
+
+| Declaration | File and lines | Role and reading level |
+| --- | --- | --- |
+| `PI.EF.norm_Gamma_le`, `norm_sq_Gamma_half`, `half_line` | EF `LGrowthGamma.lean:9–66` | R3 [Lean, read]. Modulus bound, the exact identity ‖Γ(1/2+it)‖² = π/cosh(πt) (hand check of Proposition 4), and ‖Γ(1/2+it)‖ e^(π|t|/2) ≤ 3. |
+| `PI.EF.frobeniusStickelbergerDetMulSigmaCube`, `norm_twistedGamma_le_of_re_eq_half`, `Gamma_add_five`, `norm_twistedGamma_le_of_re_eq_eleven_halves`, `diffContOnCl_twistedGamma`, `norm_twistedGamma_le`, `Gamma_decay` | EF `LGrowthGamma.lean:68–241` | R3 [Lean, read]. Phragmén–Lindelöf on 1/2 ≤ Re w ≤ 11/2 applied to Γ(w) e^(−iπw/2)/(w+1)^5 with boundary constant 3, growth witness c = 1/2 < π/5 at `:189–192`, call to `PhragmenLindelof.vertical_strip` at `:188`; conclusion ‖Γ(w)‖ e^(π|Im w|/2) ≤ 3‖w+1‖^5. The archive's substitute for Stirling. |
+| `PI.EF.norm_gaussSum_le`, `norm_L_one_sub_le` | EF `LGrowthFE.lean:18–136` | R3 [Lean, read]. Trivial Gauss-sum bound N, level-N functional equation via `ZMod.LFunction_one_sub` at `:62`, Fourier transform via `IsPrimitive.fourierTransform_eq_inv_mul_gaussSum` at `:67`, `Gamma_decay` at `:116–117`; result ‖L(1−w, χ)‖ ≤ 6N^5‖w+1‖^5‖L(w, χ⁻¹)‖ on 1/2 ≤ Re w ≤ 5. The archive's version of identity (6). |
+| `PI.LBoundRight`, `PI.ZetaBoundRight` | `src/Formalism/PeriodIntegrals/ZerosWindowIn.lean:5–10` | Definitions read [Lean, read]. Right-half-plane hypotheses in partial-summation form; they are hypotheses of the growth package, not proved in these files. |
+| `PI.EF.L_right`, `L_nontriv_growth`, `lGrowth_of` | EF `LGrowthMain.lean:15–99` | R3 [Lean, read]. Converts `LBoundRight` into 37N(|Im w|+2) on 1/2 ≤ Re w ≤ 8, reflects to −4 ≤ Re s ≤ 8 with constant 53946 and exponent 7, and packages `LGrowth 7 (max C 53946)`. |
+| `PI.EF.zeta_one_sub_le`, `zeta_right`, `zeta_left`, `zetaGrowth_of` | EF `LGrowthZeta.lean:12–134` | R3 [Lean, read]. The q = 1 case with (s−1)ζ(s), including a disc maximum-modulus step near s = 0 at `:106–134`. |
+| `PI.EF.ZetaGrowth`, `LGrowth`, `del1`, `lGrowth_of_right` | EF `LGrowthDefs.lean:7–8`, `GoodHeightExists.lean:24,139–141`, `LGrowthFinal.lean:6–9` | Definitions and final wrapper read [Lean, read]. `LGrowth A C` is the polynomial bound C(N(|Im s|+2))^A on −4 ≤ Re s ≤ 8 for primitive characters. |
+| `GlobalTheory.CompanionTheory.InvGammaStrip.norm_inv_Gamma_le_reflect`, `exists_bound_left`, `exists_bound_far`, `exists_norm_inv_Gamma_le` | `src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/NormInvGammaLeReflect.lean:10–117` | R3 [Lean, read]. Inverse-Gamma strip bounds by reflection and recurrence, the same mechanism as the small-|t| case of Lemma 5. |
+| `GlobalTheory.CompanionTheory.DigammaStrip.exists_Gamma_bound`, `norm_sin_le_exp`, `norm_inv_Gamma_le` | `src/Development/AutomorphicSpectrum/Proofs/GlobalProofs/DigammaBoundVerticalStrip.lean:8–60` | R3 [Lean, read] for these openings; the remainder of the file (digamma bounds) is outside this reading. |
+| `GlobalTheory.HeckeLOneBound.pl_strip`, `norm_heckeL_one_le` | `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/NormCompletedHeckeLCMOneLePhragmenLindelof.lean:50–179` | Inherited R3 from the strip companion; not re-read here. |
+
+Searches of the archive (Grep scoped to `Formalism/PeriodIntegrals` and `Development/AutomorphicSpectrum`) for `Stirling`, `convexity bound`, `subconvex` and `Lindelöf hypothesis` found only the real-factorial Stirling calls in `MertensLogSum/LogFactorialEqSumLog.lean:51–55` and `ChebyshevPrimeBounds/LogFactorialLe.lean:68–140`. No archive producer of the convexity bound exists. Reachability of the files above from `Main` is not asserted and not re-derived [Open].
+
+### Literature
+
+- [Paper] E. C. Titchmarsh, *The Theory of Functions*, 2nd ed. (Oxford, 1939), §5.65, pp. 180–181: the weighted three-lines theorem with the half-strip weight (−is)^(k(s)). Read from the UBC scan at PDF pages 188–189, SHA-256 `6cda7628f6f00f27387d6f28171a9d6b7bf220f17f1b9e6d16ae5c43e9820cea`. [Scan](https://personal.math.ubc.ca/~gor/ModularForms/titchmarsh.pdf#page=188)
+- [Paper] E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 3rd ed. (Cambridge, 1920), §12.33 "The asymptotic expansion of the logarithm of the Gamma-function (Stirling's series)", p. 251, from Binet's second formula. Read in the archive.org text layer. [Scan](https://archive.org/details/courseofmodernan00whit)
+- [Paper] H. Rademacher, "On the Phragmén–Lindelöf theorem and some applications", *Math. Z.* **72** (1959), pp. 192–204. Bibliographic record only. [Record](https://doi.org/10.1007/BF01162949)
+- [Paper] H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004), Chapter 5 "Classical analytic theory of L-functions", pp. 93–152. Bibliographic record only. [Record](https://doi.org/10.1090/coll/053/06)
+- [Paper] Literature pointers for the remarks (records checked, papers not read): Hardy–Littlewood, *Math. Z.* **10** (1921) 283–317, [10.1007/BF01211614](https://doi.org/10.1007/BF01211614); Bourgain, *J. Amer. Math. Soc.* **30** (2017) 205–224, [10.1090/jams/860](https://doi.org/10.1090/jams/860); Burgess, *Proc. London Math. Soc.* (3) **13** (1963) 524–536, [10.1112/plms/s3-13.1.524](https://doi.org/10.1112/plms/s3-13.1.524); Heath-Brown, *Invent. Math.* **47** (1978) 149–170, [10.1007/BF01578069](https://doi.org/10.1007/BF01578069); Conrey–Iwaniec, *Ann. of Math.* **151** (2000) 1175–1216, [10.2307/121132](https://doi.org/10.2307/121132); Petrow–Young, *Ann. of Math.* **192** (2020) 437–486, [10.4007/annals.2020.192.2.3](https://doi.org/10.4007/annals.2020.192.2.3) and *Duke Math. J.* **172** (2023) 1879–1960, [10.1215/00127094-2022-0069](https://doi.org/10.1215/00127094-2022-0069); Phragmén–Lindelöf, *Acta Math.* **31** (1908) 381–406, [10.1007/BF02415450](https://doi.org/10.1007/BF02415450).
+- [Paper] A. M. Masullo, *The Music of the Primes*, November 2026 draft, Appendix B.1, pp. 588–591, as recorded under [ch04-vertical-strip-sources](#ch04-vertical-strip-sources); not re-read for this page.
+
+### Source fingerprints (SHA-256)
+
+| File | SHA-256 |
+| --- | --- |
+| `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` | `86d3aaad83e64cb64a24167fd4ddb2eeec5ca4a19a9298459e87a57fec151040` |
+| `Mathlib/NumberTheory/LSeries/ZMod.lean` | `8b65bc72be88177c735a919cc1deba62d62397796dfb9eae24e6609e24212ea3` |
+| `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` | `db9f37f08bcce379c502549f604c0e98bf4a39b3a3440606861bbac847f2a1a9` |
+| `Mathlib/Analysis/Fourier/ZMod.lean` | `0735a2370e6a0fb62fed50660757914a01400c19b6f66a1d768c71b907d972c9` |
+| `Mathlib/NumberTheory/GaussSum.lean` | `710816aacd15b8bed8b0821bb47ae2da7f2d7b2219df487688ca7cef753b5186` |
+| `Mathlib/NumberTheory/MulChar/Basic.lean` | `67fcb540ce7bc5fd9bfafe1b6fc92ee5e4c6c96404e7baf9edbe1a24b030b9be` |
+| `Mathlib/NumberTheory/DirichletCharacter/Bounds.lean` | `e2e08cd28b91349e83c69861ac0411e2c952ad51c652b930ec34bc2623a32c73` |
+| `Mathlib/Analysis/SpecialFunctions/Gamma/Deligne.lean` | `ea87e1b821adbe190be9655314f5ab3fa299276dd413a1401faa175437726fcb` |
+| `Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean` | `a7ac57c81c4e23a96885104166140fe33905bc46ff564203d9376b96bc494c99` |
+| `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean` | `720a9a72d742fbe1c9a89601dc3a00d82c0261c7368c98cccb58307dbffe3bbf` |
+| `Mathlib/Analysis/SpecialFunctions/Stirling.lean` | `46849279daaa7b5a2800f4c3428b2c28066a235f1cb6623702312aa56ba50aac` |
+| `Mathlib/Analysis/Complex/PhragmenLindelof.lean` | `bfc7d04dc63ca19ed4545a59fba533ea80883bea0414bc6411704f0a29463c78` |
+| `Mathlib/Analysis/Complex/LocallyUniformLimit.lean` | `0785b6bc43b7d78c7d2ff5d5e1298a0970b8c861a2f55ceb25a4bbb2e550a5e3` |
+| `Mathlib/Analysis/Analytic/Uniqueness.lean` | `3c095cfff0c66f30905355dfe8918c74148cf462427b0b59f5322a495e002424` |
+| EF `LGrowthGamma.lean` | `60778226a4026264304015ff915babcdc576f1be43e87341dec1a70615347d42` |
+| EF `LGrowthFE.lean` | `b0402aaf983d1c82069deb1e75f4ec828173234e8e18df62eace7caa7a41a7f9` |
+| EF `LGrowthMain.lean` | `4909a0f4048ca8ebdc66a4dce6dcc22461963d6628fd9d0f8d9cf9e4ab08f1a3` |
+| EF `LGrowthZeta.lean` | `460192d144ee159f8153c4c5e30fe58a0a47bc50ed49085bc7062f44eec734b0` |
+| EF `LGrowthDefs.lean` | `0db8d8efd8ef411b7835016a32ebfe4760bc7cda6e7b719556716eb72adc3ebd` |
+| EF `LGrowthFinal.lean` | `77f18f0655a79cf54f8a9d18423d1ffa6058534fea48bfc145ba9a9ca0bb2704` |
+| EF `GoodHeightExists.lean` | `6021320654ad07c3c1a892b4c187c7a48fa4c79f466b97c0aa8b6b26610e5719` |
+| `src/Formalism/PeriodIntegrals/ZerosWindowIn.lean` | `cba9e0c1f790b71660fa4cc677589bed864801f19ce256cfdcd0dffd430988f9` |
+| `src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/NormInvGammaLeReflect.lean` | `87dd1c55de054500107e195119f17a1fe48ab8dcb1ec9887fba693831d4cdc36` |
+| `src/Development/AutomorphicSpectrum/Proofs/GlobalProofs/DigammaBoundVerticalStrip.lean` | `8e922129306db7e04ea7eecb06e90c87a7acaae0d6db31ce6d0976ee88d671ff` |
+| `lean/lake-manifest.json` | `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` |
+
+### Reading boundary
+
+R3 [Lean, read] is an author-level reading of the archive proof bodies listed above. The Mathlib rows are [Lean] inputs located and hash-verified at the pin; only `ZMod.LFunction_one_sub`, `IsPrimitive.fourierTransform_eq_inv_mul_gaussSum`, `GammaSeq` and `stirlingSeq` had their statements read in full. The book's proofs, examples and the numerical tables are [Expository] and [Checked]. Independent mathematical review, kernel replay, compiled reachability from `Main` and peer review are [Open].

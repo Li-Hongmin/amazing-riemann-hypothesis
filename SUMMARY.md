@@ -69,6 +69,7 @@
   - [Schwarz–Christoffel maps onto convex polygons](chapters/CONVEX_POLYGON_SCHWARZ_CHRISTOFFEL_TEXTBOOK_EN.md)
   - [Runge’s polynomial approximation theorem](chapters/RUNGE_POLYNOMIAL_APPROXIMATION_TEXTBOOK_EN.md)
   - [Phragmén–Lindelöf on a vertical strip](chapters/04-vertical-strip-phragmen-lindelof.md)
+  - [Phragmén–Lindelöf and the convexity bound for Dirichlet L-functions](chapters/04-phragmen-lindelof-convexity.md)
   - [Hadamard’s three-circles theorem](chapters/HADAMARD_THREE_CIRCLES_LOG_CONVEXITY_TEXTBOOK_EN.md)
   - [Finite-matrix Riesz–Thorin interpolation](chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md)
   - [The Pólya–Vinogradov inequality](chapters/04-polya-vinogradov.md)

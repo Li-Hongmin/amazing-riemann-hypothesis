@@ -1148,6 +1148,8 @@ argument behind the pinned `PhragmenLindelof.vertical_strip` and the growth thre
 [archive application](04-vertical-strip-phragmen-lindelof.md#where-the-archive-uses-the-theorem)
 follows A2's completed-Hecke witness through `GlobalTheory.HeckeLOneBound.pl_strip`.
 
+The [convexity-bound companion](04-phragmen-lindelof-convexity.md) consumes that strip theorem with polynomial weights and proves the classical bound $|L(\tfrac12+it,\chi)|\ll_\varepsilon(q(1+|t|))^{1/4+\varepsilon}$ for primitive $\chi$, paying for the trivial bound, the functional-equation reflection and Stirling's estimate of the Gamma-factor ratio in full. Its [archive section](04-phragmen-lindelof-convexity.md#where-the-archive-stands) reads A2's elementary polynomial-growth route `PI.EF.lGrowth_of_right` (exponent $7$, no interpolation) and the Phragmén–Lindelöf-based `Gamma_decay` that it uses in place of Stirling.
+
 The separate [Finite-matrix Riesz–Thorin interpolation lesson](FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md) uses the companion's three-lines inequality to pass from two operator endpoint estimates to an intermediate norm bound.
 
 Masullo's draft *The Music of the Primes* never introduces auxiliary prime pairs $(q, d)$, CM host
