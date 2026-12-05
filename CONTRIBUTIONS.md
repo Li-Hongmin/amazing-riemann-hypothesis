@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 3 Wiener–Ikehara Tauberian theorem (2026-12-05)
+
+**Classical work.** Shikao Ikehara and Norbert Wiener supply the Tauberian theorem. D. J. Newman and Jaap Korevaar supply the short contour comparisons, and Wen-Bin Zhang gives a related Fejér-kernel argument in a more general setting. [Versions and locations](sources/SOURCES.md#ch03-wiener-ikehara-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof from compact boundary averages to the monotone squeeze, the three worked examples, the Chebyshev prime number theorem application and the comparison with Chapter 3's Landau windows. The source record traces the shared ζ facts and the archive's independent prime-sum routes. [English companion](chapters/03-wiener-ikehara-tauberian.md)
+
 ## Ledger re-check of the 2026-12-05 companions (2026-12-05)
 
 **Classical and community work.** No new community contribution is recorded here. The repository’s issues and pull requests were re-read on 2026-12-05 (0 issues; PR #1 merged in `aa691cf`, PR #2 open, PR #3 closed with its entry applied in `ec4bd7a`; Discussions not enabled); the PR #1 and PR #3 entries were already complete and the PR #2 entry below records the 25 November editorial status.
