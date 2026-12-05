@@ -2165,6 +2165,10 @@ The fixed Mathlib proof bodies cover convex combinations, affine section preimag
 
 [Lean, read] for the mapped Gram–Schmidt, integer prefix bound, size reduction and swap factor bodies. A2's reduced-basis consumers use the infimum proof of its weaker adjacent squared-length condition. [Expository] for the exact Lovász procedure, its finite termination and first-vector estimates. The formal links to P9 background pass through the published successive-minima and reduction interfaces. [Companion](../chapters/09-lll-lattice-basis-reduction.md) · [Claim and consumer map](../sources/SOURCES.md#ch09-lll-sources)
 
+### Chapter 9 Kronecker limit formula and Chowla–Selberg
+
+[Lean, read] for Kronecker's first limit formula (`KroneckerLimit.full`) and the logarithmic Chowla–Selberg identity for prime discriminants (`ClassMean.full`) in `GroundTheory/HeightsAndTheta/Heights/ChowlaSelberg/`, with their six suppliers read at the body level. [Expository] for the Gamma-product form, the Hurwitz continuation and Lerch difference formula, and the class-group bookkeeping; [Paper] for the sign of the quadratic Gauss sum. No consumer of the assembly exists outside an aggregator import, so no P10 status changes. [Companion](../chapters/09-kronecker-chowla-selberg.md) · [Claim and consumer map](../sources/SOURCES.md#ch09-kronecker-chowla-selberg-sources)
+
 ### Chapter 9 discrete Loomis–Whitney by entropy
 
 The pinned Mathlib bodies supply $\log v\le v-1$, strict concavity of the logarithm, finite Jensen and finite Hölder; A2 consumes those real inequalities in a heights-kernel mean bound, a small-saturating-vector bound and an Arakelov upper bound, none of them in the traced P9 slope and height bodies. A2 has no entropy definition and no Loomis–Whitney or Shearer statement. The counting theorem is [Expository] background and changes no P9 status. [Companion](../chapters/09-discrete-loomis-whitney.md) · [Source map](../sources/SOURCES.md#ch09-discrete-loomis-whitney-sources)

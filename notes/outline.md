@@ -1426,6 +1426,10 @@ The P9 arithmetic companion proves the pigeonhole bound $(NA)^{M/(N-M)}$ for sma
 
 The P9 algorithmic companion starts with a full-rank integer basis. At parameter $3/4$, Gram–Schmidt data and rounding give the Lovász test, and the positive integer prefix determinant potential gives finite termination. The first vector is within $2^{(d-1)/2}$ of the shortest nonzero vector and admits the direct covolume bound. [Expository companion](../chapters/09-lll-lattice-basis-reduction.md)
 
+### Chapter 9 Kronecker limit formula and Chowla–Selberg
+
+The P10 period companion proves Kronecker's first limit formula $E(\tau,s)=\pi/(s-1)+2\pi(\gamma-\log 2-\log(\sqrt y|\eta(\tau)|^2))+o(1)$ by rows, a unimodal sum-versus-integral bound and the cotangent sum at $s=1$, then the class-group sum $\sum_C Z_{Q_C}=w\,\zeta L(\cdot,\chi_D)$, the class number formula, the logarithmic Chowla–Selberg identity for $L'/L(1,\chi_D)$ (matching the archive's `ClassMean`), and the Gamma product via the Hurwitz continuation, Bohr–Mollerup and the odd functional equation. [Companion](../chapters/09-kronecker-chowla-selberg.md)
+
 ### Chapter 9 discrete Loomis–Whitney by entropy
 
 The companion bounds the $(d-1)$st power of a finite grid set by the product of its coordinate projection sizes. It proves the chain rule, the log-sum inequality from $\log v\le v-1$, the conditioning inequality by an explicit comparison law, the uniform Shearer inequality in a fixed coordinate order and the support bound, then computes boxes, the diagonal and the even-parity set. [Expository companion](../chapters/09-discrete-loomis-whitney.md)

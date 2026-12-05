@@ -1,5 +1,14 @@
 # Contributions
 
+## Chapter 9 Kronecker limit formula and Chowla–Selberg (2026-12-05)
+
+**Classical work.** Leopold Kronecker supplies the first limit formula; Carl Ludwig Siegel's Tata lectures supply the textbook statement and the Poisson–Bessel proof cited for comparison. Mathias Lerch (1897) and Sarvadaman Chowla with Atle Selberg (1949 announcement, 1967 paper) supply the Gamma-product formula. Carl Friedrich Gauss supplies the sign of the quadratic Gauss sum, cited from Keith Conrad's notes. [Sources](sources/SOURCES.md#ch09-kronecker-chowla-selberg-sources)
+
+**Community and archive contributions.** Mathlib credits Chris Birkbeck and David Loeffler for the Dedekind eta function and Chris Birkbeck for the cotangent partial fractions; the Hurwitz zeta values, the odd functional equation, the zeta asymptotics at one and the Gamma derivatives are the pinned Mathlib files cited in the source map. Levent Alpöge with Claude supply the archived `ChowlaSelberg` directory: the row splitting, power integral, shifted-sum bound, cotangent sum, log-eta series and Gamma–zeta limit, the assembled Kronecker limit formula, the class Epstein identity, the zeta factorization and the class-mean theorem for prime discriminants. [Pinned declarations and consumers](sources/SOURCES.md#ch09-kronecker-chowla-selberg-sources)
+
+**Hongmin Li with Claude [Expository].** Wrote the English companion: the unimodal sum-versus-integral lemma, the limit-interchange proof of the first limit formula, the ideal-class bookkeeping with weights, the residue proof of the class number formula, the logarithmic Chowla–Selberg identity matched line by line against `ClassMean.proof`, the Euler–Maclaurin continuation of the Hurwitz zeta function with the convexity proof, the Bohr–Mollerup derivation of Lerch's difference formula, the functional-equation step and the final Gamma product, with hand calculations for D = −4, −3, −20, a non-fundamental control and a 21-discriminant numerical certificate. Consumed §§1.2.2.3–1.2.2.5, 1.3.2, 1.3.2.2, 2.3.2.2 and 2.5.2.3 without rewriting them. [English companion](chapters/09-kronecker-chowla-selberg.md)
+
+
 ## Chapter 4 Bombieri–Vinogradov theorem (2026-12-05)
 
 **Classical work.** Enrico Bombieri (1965) and A. I. Vinogradov (1965) proved that primes are equidistributed in progressions on average over moduli up to x^{1/2}(log x)^{−B}. R. C. Vaughan’s 1977 identity gave the short proof used here. Harold Davenport and Heini Halberstam, following M. B. Barban, proved the mean-square theorem, and P. D. T. A. Elliott and Halberstam formulated the conjecture that bears their names. Terence Tao’s 2015 lecture notes were used to check the convolution form of Vaughan’s identity and the statements cited in the remarks. [Versions and pages](sources/SOURCES.md#ch04-bombieri-vinogradov-sources)

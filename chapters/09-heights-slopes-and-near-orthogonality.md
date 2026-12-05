@@ -243,6 +243,10 @@ The arithmetic companion bounds the smallest nonzero integer solution of $M<N$ h
 
 Given a full-rank integer basis, the LLL companion uses orthogonal projections and changes of basis to compute a short first vector. An adjacent exchange at a failed Lovász test changes exactly one prefix Gram determinant and reduces their product by a fixed fraction. The lesson proves termination and both length guarantees, with a complete planar calculation. [Expository companion](./09-lll-lattice-basis-reduction.md)
 
+#### Kronecker's first limit formula and the Chowla–Selberg formula
+
+The CM-period companion proves Kronecker's first limit formula for the Epstein zeta function of a positive definite binary form, with the sum-versus-integral estimate and the limit interchange written out, and derives the Chowla–Selberg formula: the product over the class group of $\sqrt{|D|}\,y\,|\eta(\tau)|^4$ equals $(4\pi)^{-h}$ times a product of $\Gamma(a/|D|)^{w\chi_D(a)/2}$. The archive proves the limit formula and the logarithmic form with $L'/L(1,\chi_D)$ for prime discriminants ([Lean, read]); the Gamma-product step is classical ([Expository], one cited Gauss-sum sign). Worked examples give $\eta(i)$, $\eta(\rho)$ and the class-number-two case $D=-20$. [Companion](./09-kronecker-chowla-selberg.md)
+
 #### Counting grid points by projections
 
 The discrete Loomis–Whitney companion replaces volume by cardinality. For a finite set in a product of $d$ finite coordinate sets, the $(d-1)$st power of its size is at most the product of the sizes of its $d$ coordinate projections. The proof is the entropy argument of Han and Shearer, with the conditioning inequality paid in full, and boxes show equality. The archive contains no discrete entropy statement, so this is [Expository] background to the finite-dimensional geometry here. [Expository companion](./09-discrete-loomis-whitney.md)

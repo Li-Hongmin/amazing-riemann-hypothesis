@@ -195,6 +195,7 @@
   - [Mahler’s compactness criterion for unimodular lattices](chapters/09-mahler-compactness.md)
   - [Siegel’s lemma: small integer solutions of linear systems](chapters/09-siegel-lemma.md)
   - [LLL lattice basis reduction](chapters/09-lll-lattice-basis-reduction.md)
+  - [Kronecker's first limit formula and the Chowla–Selberg formula](chapters/09-kronecker-chowla-selberg.md)
   - [The discrete Loomis–Whitney inequality by entropy](chapters/09-discrete-loomis-whitney.md)
   - [Hermitian congruence and singular Schur complements](chapters/09-hermitian-inertia-and-singular-schur-complements.md)
   - [Norm continuity of the positive invertible matrix logarithm](chapters/09-positive-invertible-matrix-logarithm.md)
