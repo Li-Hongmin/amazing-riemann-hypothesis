@@ -29124,6 +29124,53 @@ The 12 queries below were run against the [V8 export](#v8) with the Chapter 19 `
 
 `verify.py` in run `rhbook-ch04-ingham-zero-density-12060351-r-12060415` (no arguments, mpmath 1.4.1 only, 52 s CPU) asserts every number on the page: the exponent table and the type I / type II balance, the grid optimisation in Remark (1), sign changes of $Z(t)$ against `nzeros` up to $T=400$, the detector identity at $0.75+20i$ (agreement $10^{-20}$), the mollifier mean squares, the short-interval prime counts by segmented sieve up to $10^{10}$, the maximal gap below $10^8$, and the Davenport–Heilbronn functional equation and zero. Script SHA-256 is recorded in the run's REPORT.md; log `verify.out`.
 
+<a id="ch04-van-der-corput-weyl-sources"></a>
+
+## Chapter 4 · Van der Corput's exponential sums and the Weyl bound for ζ(1/2+it)
+
+[English companion](../chapters/04-van-der-corput-weyl-bound.md#van-der-corput-weyl) · [Convexity companion](../chapters/04-phragmen-lindelof-convexity.md) · [Riemann–Siegel companion](../chapters/03-riemann-siegel-turing.md) · [Erdős–Turán companion](../chapters/05-erdos-turan-discrepancy.md) · [Chapter 4, §4.10.9](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#4109-uniform-polynomial-growth-in-the-half-plane-lfunction_polynomial_growth-and-exlf_growth)
+
+### Literature (checked online 2026-12-06 via Crossref, arXiv, GDZ page images and archive.org)
+
+- **[vdCorput1921]** J. G. van der Corput, "Zahlentheoretische Abschätzungen", *Mathematische Annalen* 84 (1921), 53–79, doi:10.1007/BF01458693. Read on the GDZ page images (volume PPN235181684_0084, images 57 and 65 = printed pp. 54 and 62): Voraussetzung A and inequality (5) on p. 54; Satz 2, inequality (29), on p. 62: the sum over α₀ < n < β₀ of e(f(n)) has modulus < 4(|f′(β₀) − f′(α₀)| + 1)/√ρ when the difference quotients of f′ are ≥ ρ, 0 < ρ ≤ 1.
+- **[vdCorput1922]** J. G. van der Corput, "Verschärfung der Abschätzung beim Teilerproblem", *Mathematische Annalen* 87 (1922), 39–65, doi:10.1007/BF01458035. GDZ volume PPN235181684_0087, printed page = image − 4. Satz 1 on p. 43 (image 47) is the transformation formula (B-process) quoted as Theorem 5, with error f₂^(−1/2) + log(2 + (b − a)f₂) + (b − a)(f₂f₃)^(1/5) “in bezug auf δ”; the fifth root is confirmed by the estimates ⁵√(f₃/f₂⁴) in the proof on p. 47 (image 51). A second paper with the same title is Math. Ann. 89 (1923), 161–178, not used.
+- **[vdCorput1929]** J. G. van der Corput, "Neue zahlentheoretische Abschätzungen", *Mathematische Zeitschrift* 29 (1929), 397–426, doi:10.1007/BF01180539 (Crossref). Cited through [Hiary2016, p. 1] for the bound t^(1/6) log t; not read.
+- **[Weyl1916]** H. Weyl, "Über die Gleichverteilung von Zahlen mod. Eins", *Mathematische Annalen* 77 (1916), 313–352, doi:10.1007/BF01475864 (Crossref). Cited for the origin of differencing; not read.
+- **[Weyl1921]** H. Weyl, "Zur Abschätzung von ζ(1 + ti)", *Mathematische Zeitschrift* 10 (1921), 88–101, doi:10.1007/BF02102307 (Crossref). Weyl (1) in Titchmarsh's tract; not read.
+- **[Landau1924]** E. Landau, "Über die ζ-Funktion und die L-Funktionen", *Mathematische Zeitschrift* 20 (1924), 105–125, doi:10.1007/BF01188074 (Crossref). Landau (10) in Titchmarsh's tract; not read.
+- **[Kusmin1927]** R. O. Kusmin (Kuzmin), "Sur quelques inégalités trigonométriques", Soc. Phys.-Math. Léningrade 1 (1927), 233–239, as listed in [HPY2024]; the zbMATH/JFM record (JFM 53.0326.02) gives a German title. Not read.
+- **[Landau1928]** E. Landau, "Über eine trigonometrische Summe", *Nachrichten der Gesellschaft der Wissenschaften zu Göttingen, Math.-Phys. Klasse* 1928, 21–24 (JFM 54.0197.03). The form cot(πθ/2) and its sharpness are quoted from [HPY2024, p. 1]; not read.
+- **[Phillips1933]** E. Phillips, "The zeta-function of Riemann; further developments of van der Corput's method", *Quarterly Journal of Mathematics (Oxford)* 4 (1933), 209–225, doi:10.1093/qmath/os-4.1.209 (Crossref). Origin of exponent pairs; not read.
+- **[GrahamKolesnik1991]** S. W. Graham and G. Kolesnik, *Van der Corput's Method of Exponential Sums*, London Math. Soc. Lecture Note Series 126, Cambridge University Press, 1991, doi:10.1017/CBO9780511661976. Chapter page ranges from Crossref: Ch. 2 "The simplest van der Corput estimates", pp. 6–20; Ch. 3 "The method of exponent pairs", pp. 21–37. Cited at chapter level; lemma and theorem numbers were not checked.
+- **[Titchmarsh1930]** E. C. Titchmarsh, *The Zeta-Function of Riemann*, Cambridge Tracts 26 (1930); archive.org `zetafunctionofri032076mbp` (PDF page = printed page + 12; SHA-256 91662ff2…49d617, the copy registered for the Hardy companion). Theorem 15(2), p. 25: ζ(1/2 + it) = O(t^(1/6) log^(3/2) t). §1.61 footnote, p. 20: “Weyl (1), Littlewood (2), Landau (10)”. §1.7, Theorem 16, p. 26: ζ(1/2 + it) = O(t^(163/988)), by Walfisz with van der Corput's method. Read on page images of pp. 25–26.
+- **[Bourgain2017]** J. Bourgain, "Decoupling, exponential sums and the Riemann zeta function", *Journal of the American Mathematical Society* 30 (2017), 205–224, doi:10.1090/jams/860; arXiv:1408.5794v2 (22 Feb 2016; PDF SHA-256 095de11a…93faae). arXiv v2: Theorem 5, p. 2, ζ(1/2 + it) ≪ |t|^(13/84 + ε); Huxley's 89/570 and 32/205 on the same page; Theorem 6, p. 20, (13/84 + ε, 55/84 + ε) is an exponent pair. The arXiv abstract page shows an older exponent (53/342); the PDF and the journal title page say 13/84. Journal page numbers of the theorems were not checked (ams.org returned 403).
+- **[Hiary2016]** G. A. Hiary, "An explicit van der Corput estimate for ζ(1/2 + it)", *Indagationes Mathematicae* 27 (2016), 524–533, doi:10.1016/j.indag.2015.10.011; arXiv:1507.01261v4. p. 1: the Weyl–Hardy–Littlewood method gives t^(1/6) log^(3/2) t and the van der Corput method gives t^(1/6) log t; Theorem 1.1, p. 2: |ζ(1/2 + it)| ≤ 0.63 t^(1/6) log t for t ≥ 3, and a computation showing the ratio exceeds 0.507.
+- **[HPY2024]** G. A. Hiary, D. Patel and A. Yang, "An improved explicit estimate for ζ(1/2 + it)", *Journal of Number Theory* 256 (2024), 195–217, doi:10.1016/j.jnt.2023.09.003; arXiv:2207.02366v1. p. 1: history of the Kusmin–Landau lemma (Kusmin p. 237, Landau p. 21, cot(πθ/2) with equality cases) and the 1/π versus 2/π correction, which raises Hiary's 0.63 to 0.77; Theorem 1.1, p. 2: |ζ(1/2 + it)| ≤ 0.618 t^(1/6) log t for t ≥ 3, and the 0.541 barrier for proofs through the Riemann–Siegel–Lehman bound. Pages are those of the arXiv PDF.
+- **[Elkies-vdc]** N. D. Elkies, Math 229 handout "Exponential sums III: the van der Corput inequalities", https://people.math.harvard.edu/~elkies/M229.15/vdc.pdf (3 pp.). p. 1: the Kuzmin inequality (I), the second- and third-derivative inequalities (II), (III), the theorem ζ(1/2 + it) ≪ |t|^(1/6) log |t| for |t| > 2 “due to van der Corput” with proof, and the proof of (II) from (I); p. 2: the differencing inequality (1).
+- **[Elkies-kmv]** N. D. Elkies, Math 229 handout "Exponential sums II: the Kuzmin and Montgomery–Vaughan estimates", https://people.math.harvard.edu/~elkies/M229.20/kmv.pdf. p. 1: Proposition (Kuzmin 1927), the bound cot(πλ/2) for differences in [k + λ, k + 1 − λ].
+- **[Tao2015]** T. Tao, "254A, Notes 5: Bounding exponential sums and the zeta function" (7 Feb 2015), https://terrytao.wordpress.com/2015/02/07/254a-notes-5-bounding-exponential-sums-and-the-zeta-function/. Proposition 7 is the van der Corput inequality; Theorem 2(i) is the k-th derivative estimate.
+- **Wikipedia**, "Van der Corput's method", section "Exponent pairs" (accessed 2026-12-06): the A and B maps on exponent pairs and the bound ζ(1/2 + it) ≪ t^θ log t with θ = (k + l − 1/2)/2. [Community]
+
+Hashes of the downloaded copies and page images (Elkies vdc/kmv, Bourgain v2, Hiary, HPY, Tao's page, GDZ images, Titchmarsh pages) are in `evidence/lit/SHA256SUMS` of run `rhbook-ch04-van-der-corput-weyl-12060515`.
+
+**Attribution note.** The convexity companion's remark credits μ(1/2) ≤ 1/6 to Hardy and Littlewood, *Math. Z.* 10 (1921), 283–317. That paper is “The zeros of Riemann's zeta-function on the critical line” (Hardy–Littlewood (3) in Titchmarsh's tract), and the tract does not cite it for the exponent 1/6. This page uses the attributions above; the remark there is flagged for a later correction. [Open]
+
+### Archive and Mathlib search (A2 archive SHA-256 9631b4f0…49c7fc, Mathlib pin 0df444a)
+
+`rg -i` over all `.lean` files of `lean/src` for corput, kusmin|kuzmin, subconvex, lindel(o|ö)f, exponent.?pair, weyl_differenc|weylDifferenc|weyl.?bound, exponential.?sum|expSum and second/third derivative test: 260 matching lines, 4.5 s. None is a van der Corput, Kusmin–Landau, subconvexity or exponent-pair statement; `Lindelof` matches are topological, `familyWeylBound` is a hypothesis name in `SharpRestriction`, and `ExpSum` predicates concern finite or CM-field sums. The same search over the pinned Mathlib (8852 files) has no match.
+
+| Declaration | File and line | SHA-256 | Reading |
+|---|---|---|---|
+| `ZetaGrowth` | `Formalism/ZeroFreeRegion/SmallHeightLogDeriv.lean:29–30` | <code>e7365d4e4f5d41c2…</code> | statement |
+| `growthBound` | `Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZetaGrowth.lean:78` | <code>8c778748601e6102…</code> | statement (proof read in Chapter 4 §4.10.9) |
+| `lfunction_polynomial_growth` | `Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/LGrowth.lean:53–71` | <code>cd396940bb4deab7…</code> | as read in Chapter 4 §4.10.9 |
+| `Weyl.weyl_differencing` | `Development/AutomorphicSpectrum/Proofs/BlockDecomposition/ContinuousSeminormDiffSLe.lean:240–252` | <code>4f1577c01562fe15…</code> | statement |
+| consumer of `weyl_differencing` | `…/BlockDecomposition/ArchimedeanOrbitalIntegralHuaBound.lean:284` | <code>71ff989eff4c3497…</code> | call site |
+
+### Numerics
+
+`verify.py` in run `rhbook-ch04-van-der-corput-weyl-12060515` (no arguments, mpmath 1.4.1 only, 33 s CPU, single thread) asserts 45 checks: the constant arithmetic of Theorems 2, 4 and 7, the Kusmin–Landau bound on four phases and its factor-2 sharpness for linear phases, the second-derivative test on Weyl sums and on Σ n^(it), the A-process on ten terms, the third-derivative test on Σ n^(−it) blocks and on the cubic sum, the values of ζ(1/2 + it) at t = 10², …, 10⁸ and on two windows, the two anti-controls, and the B-process fit of Example 5. Its log is `verify.log`.
+
 <a id="ch03-riemann-siegel-turing-sources"></a>
 
 ## Chapter 3 · Computing zeros on the critical line: approximate functional equation, Riemann–Siegel formula, Turing's method
