@@ -29077,3 +29077,49 @@ A search of `lean/src` (2026-12-06) for `guinand`, `weil_explicit`, `weil_positi
 | `riemannHypothesis` | `src/Main.lean:4` | <code>017645ca448f2fd1…</code> | Main theorem; does not use Hardy's theorem |
 
 No pinned Mathlib or A2 declaration states Hardy's theorem, the realness of Z, Gram points or the theta-Mellin identity on the critical line; those are textbook proofs on the page. No RH dependency edge is claimed.
+
+<a id="ch04-ingham-zero-density-sources"></a>
+## Chapter 4 · Ingham's zero-density estimate and primes in short intervals
+
+[English companion](../chapters/04-ingham-zero-density.md) · [Mean value companion](../chapters/04-mean-value-dirichlet-polynomials.md) · [Chapter 4, §4.7](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#47-zero-density-mean-squares-and-siegels-lower-bound-from-the-large-sieve-to-pairgood)
+
+### Literature (checked online 2026-12-06 via Crossref, the zbMATH API, arXiv, the Annals site and OEIS b-files)
+
+- **[Ingham1928]** A. E. Ingham, "Mean-value theorems in the theory of the Riemann zeta-function", *Proceedings of the London Mathematical Society* (2) 27 (1928), 273–300, doi:10.1112/plms/s2-27.1.273. Crossref gives 1928 and JFM 53.0313.01 gives 1927. The JFM review states $\int_0^T\lvert\zeta(\frac12+it)\rvert^4dt=\frac1{2\pi^2}T\log^4T+O(T\log^3T)$. Used as input (4M) [Paper]; the publisher page was not accessible, so no page inside the paper is cited.
+- **[Ingham1937]** A. E. Ingham, "On the difference between consecutive primes", *Quarterly Journal of Mathematics (Oxford)* 8 (1937), 255–266, doi:10.1093/qmath/os-8.1.255 (Crossref, zbMATH 0017.38904, JFM 63.0903.04). The JFM review states $N(\sigma,T)=O(T^{\lambda(1-\sigma)}\log^5T)$ with $\lambda=\min(1+2\sigma,2+4c)$ when $\zeta(\frac12+it)=O(t^c)$, and $\pi(x+x^\theta)-\pi(x)\sim x^\theta/\log x$ for $\theta>(1+4c)/(2+4c)$. The value $\frac58$ is the substitution $c=\frac16$; it is not quoted verbatim from the review.
+- **[Ingham1940]** A. E. Ingham, "On the estimation of $N(\sigma,T)$", *Quarterly Journal of Mathematics (Oxford)* 11 (1940), **291–292**, doi:10.1093/qmath/os-11.1.201. The pages are those of zbMATH 0025.02704, JFM 66.0341.02 and the bibliography of [GuthMaynard2026]. The publisher metadata and the DOI say page 201, but pages 201–202 of that volume belong to another article (193–211), and 291–292 is the unassigned gap in the Crossref listing of the 1940 volume, so we treat "201" as a metadata error. The JFM review states $N(\sigma,T)=O(T^{3(1-\sigma)/(2-\sigma)}\log^5T)$ uniformly for $\frac12\le\sigma\le1$.
+- **[Huxley1972]** as registered for Chapter 4 §4.7 (Invent. Math. 15, 164–170, doi:10.1007/BF01418933). The exponents $3(1-\sigma)/(3\sigma-1)$, $\frac{12}5$ and $\frac7{12}$ were checked only through the introduction of [GuthMaynard2026]; the paper itself was behind a login.
+- **[Hoheisel1930]** G. Hoheisel, "Primzahlprobleme in der Analysis", *Sitzungsberichte der Preußischen Akademie der Wissenschaften, Phys.-Math. Klasse* 1930, 580–588 (JFM 56.0172.02: $\psi(x+x^\vartheta)-\psi(x)\sim x^\vartheta$ for $\vartheta>1-\frac1{33000}$). Cited in the motivation only.
+- **[GuthMaynard2026]** L. Guth and J. Maynard, "New large value estimates for Dirichlet polynomials", *Annals of Mathematics* 203 (2026), no. 2, 623–675, doi:10.4007/annals.2026.203.2.6; arXiv:2405.20552 (v2, 7 April 2026). From the arXiv v2 PDF: Theorem 1.2, $N(\sigma,T)\le T^{15(1-\sigma)/(3+5\sigma)+o(1)}$; (1.4), $N(\sigma,T)\le T^{30(1-\sigma)/13+o(1)}$; Corollary 1.3, $\pi(x+y)-\pi(x)\sim y/\log x$ for $y\in[x^{17/30+\varepsilon},x^{0.99}]$.
+- **[Montgomery1971]** as registered; Chapter 12, "Distribution of zeros of L-functions", pp. 95–116, chapter doi:10.1007/BFb0060863. Cited for the detection route; the theorem number inside the chapter was not checked.
+- **[Carlson1921]** F. Carlson, "Über die Nullstellen der Dirichletschen Reihen und der Riemannschen ζ-Funktion", *Arkiv för Matematik, Astronomi och Fysik* 15 (1921), no. 20, 28 pp. (JFM 47.0282.03: $N(\frac12+\delta,T)=O(T^{1-4\delta^2+\varepsilon})$, that is $T^{4\sigma(1-\sigma)+\varepsilon}$). Used in Example 1 only.
+- **[Ford2002]** K. Ford, "Zero-free regions for the Riemann zeta function", in *Number Theory for the Millennium II* (A K Peters, 2002), 25–56 (zbMATH 1034.11045): $\zeta(\beta+it)\ne0$ for $t\ge3$ and $1-\beta\le1/(57.54(\log t)^{2/3}(\log\log t)^{1/3})$, as summarised on p. 2 of Ford's arXiv:1910.08209. The page of the statement inside the Millennium paper was not checked. Ford's *Proc. London Math. Soc.* (3) 85 (2002), 565–633 is a different paper (the bound for $\zeta$).
+- **[DavenportHeilbronn1936]** H. Davenport and H. Heilbronn, "On the zeros of certain Dirichlet series", *Journal of the London Mathematical Society* 11 (1936), 181–185, doi:10.1112/jlms/s1-11.3.181, and 307–312, doi:10.1112/jlms/s1-11.4.307.
+- **[Spira1994]** R. Spira, "Some zeros of the Titchmarsh counterexample", *Mathematics of Computation* 63 (1994), no. 208, 747–748, doi:10.1090/S0025-5718-1994-1254148-8 (zbMATH 0813.11049). The AMS page returned 403. The zero $0.808517+85.699348i$ and the definition with $\tan\theta=(\sqrt{10-2\sqrt5}-2)/(\sqrt5-1)$ are quoted from A. Ivić, arXiv:math/0311162, §3. `verify.py` recomputes the zero independently.
+- **[PlattTrudgian2021]** as registered (Bull. LMS 53 (2021), 792–797, doi:10.1112/blms.12460).
+- **Prime gaps.** OEIS b-files b005250 and b002386: the record gap $220$ starts at $47326693$, and the next record ($222$) starts at $122164747>10^8$. `verify.py` recomputes the first fact by a sieve to $10^8$.
+- **[Titchmarsh1986]** as registered. The locations of the fourth moment and of Ingham's theorem in Chapters VII and IX were not checked against a scan, so the page cites the original papers instead.
+
+### Archive declarations read (A2, read in place; paths relative to `lean/src/Formalism/GL3MeanSquares/`, `J/` = `GenusMeanAsymptotics/JacobiCharacterSums/`)
+
+| Declaration | File and lines | SHA-256 | Reading |
+|---|---|---|---|
+| `ZeroDensityBox` (namespace `…Ext.PrimitiveCharacterCasts`) | `J/CountSt.lean:7–11` | <code>8c5e4fd7618d0c52…</code> | statement |
+| `ZeroDensityBox` (namespace `…ZeroDensityInBoxes`, same body) | `ZeroDensityBox.lean:8–12` | <code>eeabc5b6a59fc072…</code> | statement; not in the V8 export |
+| `ZD.zero_density_box` | `J/CountZAll.lean:13–15` | <code>682e0fc4791a75d1…</code> | composite term read |
+| `Count1`, `Count0` | `J/PNTDensSt.lean:90–102` | <code>0598676b43460a9f…</code> | statements |
+| `zero_count_first` | `J/ZeroCountFirst.lean:90` | <code>3860fecca57c4af7…</code> | statement (proof read in §4.10.29) |
+| `zero_count_second` | `J/SecondBlockCount.lean:87` | <code>45d89f99fd96b6dc…</code> | statement (proof read in §4.10.32) |
+| `log_density_bound` | `J/PNTDens.lean:19` | <code>4e27bb2c15942e39…</code> | statement (assembly read in §4.10.28) |
+| `LogDensityM` | `J/DeuringHeilbronnM.lean:77–82` | <code>c0de0ec90621331a…</code> | statement |
+| `logDensityM_proof'`, `pnt_progressions_relative_weak_holds` | `J/PNTFinal.lean:16–24` | <code>9640f2f48b38cca2…</code> | terms read |
+
+A case-sensitive search of `lean/src` (2026-12-06) found no file containing `Ingham`, `ingham`, `fourth_moment`, `FourthMoment`, `density_hypothesis`, `DensityHypothesis`, `Hoheisel` or `Huxley`. One file contains `fourthMoment` (`SharpRestriction/CuspSpanNormBounds/CayleyDegreeNondegeneracy/RowsOneD.lean:29`, a Gram-pair bound). Eleven files contain `short_interval`, all about norms of prime ideals in imaginary quadratic fields; their statements only were looked at.
+
+### Reachability (export graph)
+
+The 12 queries below were run against the [V8 export](#v8) with the Chapter 19 `closure` program (binary SHA-256 `04427703e8ecf1d94cfe164aebc8dac35e596f5ac656411cab490cd2d65a5525`), 194.0 s user CPU, 13.5 GB peak resident memory: `ZD.zero_density_box`, both `ZeroDensityBox`, `Dens.log_density_bound`, `Dens.zero_count_first`, `Dens.zero_count_second`, `LogDensityM`, `Dens.Count0`, `Dens.Count1`, `logDensityM_proof'`, `pnt_progressions_relative_weak_holds`, `riemannHypothesis`. All are reachable from `riemannHypothesis` except `ZeroDensityInBoxes.ZeroDensityBox`, which is not in the export. Query file SHA-256 `4cb61a59a7464c1cc48f120179f1b49838c8d06506242bf92ba5dffcb4f2b713`, output SHA-256 `a024bf1125f9c63cc8509483c2f3f7a620ef7ecafd92aff697616d601d599e36`, in run `rhbook-ch04-ingham-zero-density-12060351-r-12060415/reach/`.
+
+### Numerics
+
+`verify.py` in run `rhbook-ch04-ingham-zero-density-12060351-r-12060415` (no arguments, mpmath 1.4.1 only, 52 s CPU) asserts every number on the page: the exponent table and the type I / type II balance, the grid optimisation in Remark (1), sign changes of $Z(t)$ against `nzeros` up to $T=400$, the detector identity at $0.75+20i$ (agreement $10^{-20}$), the mollifier mean squares, the short-interval prime counts by segmented sieve up to $10^{10}$, the maximal gap below $10^8$, and the Davenport–Heilbronn functional equation and zero. Script SHA-256 is recorded in the run's REPORT.md; log `verify.out`.

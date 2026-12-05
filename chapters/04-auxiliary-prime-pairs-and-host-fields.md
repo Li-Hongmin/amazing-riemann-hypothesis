@@ -1278,6 +1278,8 @@ $\sum_{q \le Q} \sum^{\ast}_{\chi \bmod q} N(\sigma, T, \chi) \ll (Q^2 T)^{5(1-\
 [Montgomery1969] and Huxley's exponent $12/5$ in place of $5/2$ [Huxley1972; Huxley1975] give,
 at $\sigma = 1 - 1/400$ and $T = Q$, the powers $Q^{3/160}$ and $Q^{9/500}$, both far below $Q^{1/4}$ [Expository].
 
+**The classical estimate for $\zeta$.** The companion [Ingham's zero-density estimate and primes in short intervals](04-ingham-zero-density.md) proves $N(\sigma,T)\ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^9$ for $\zeta$ from a mollified detector, the mean value theorem and the cited fourth moment, and deduces primes in $[x,x+x^\theta]$ for $\theta>2/3$ [Expository]. It reads `Count0` at modulus $3$ as a density bound for $\zeta$ with exponent $24$, and records that `zero_density_box` and `log_density_bound` are reachable from `riemannHypothesis` in the export graph. Neither theorem of the companion is consumed here.
+
 The archive therefore proves a deliberately weak estimate by the shortest classical route. There
 are three steps.
 
