@@ -652,6 +652,8 @@ The [Fitting ideals companion](10-fitting-ideals.md) proves presentation indepen
 
 The [finite-length companion](10-finite-length-decomposition.md) proves Fitting's stable-kernel and stable-image decomposition for a single endomorphism, then proves Krull–Schmidt for indecomposable summands. Here the Fitting ideals arise from minors of the relations below.
 
+The [generic freeness companion](10-generic-freeness.md) proves Grothendieck's lemma for a finite module over a finite-type algebra over a Noetherian domain by a Gröbner basis over the fraction field, with the standard monomials as the basis after one element is inverted, and compares it with the archive's dévissage proof `GenericFreeness.full`, whose only consumer is the generic fibre Tor statement in the complex-analytic-sets block.
+
 Recall the objects of `CutDetOrd.main`
 (`src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LengthHeckeValueIdealLeDeterminantBound.lean:59`).
 

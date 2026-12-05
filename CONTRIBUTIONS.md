@@ -233,6 +233,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the finite-length proofs, explicit exchange maps and mixed torsion and dual-number calculations, and followed the pinned declaration bodies to their call sites. [English companion](chapters/10-finite-length-decomposition.md)
 
+## Chapter 10 generic freeness (2026-12-05)
+
+**Classical work.** Alexander Grothendieck stated and proved the generic flatness theorem and the generic freeness lemma (EGA IV, Seconde partie, §6.9). The Stacks Project contributors supply the dévissage proof, the finite-presentation variant and the reduced-base version in Section 10.118. Wolmer Vasconcelos, and Harm Derksen and Gregor Kemper, supply the idea of inverting the leading coefficients of a Gröbner basis; Yairon Cid-Ruiz and Ilya Smirnov state it as a generic Macaulay theorem with the standard monomials as basis. Charles Staats records Matsumura's filtration proof; Ingo Blechschmidt gives the constructive proof for reduced rings. [Source map](sources/SOURCES.md#chapter-10-generic-freeness-sources)
+
+**Community and archive contributions.** Mathlib contributors supply the Noetherian module induction over prime quotients, finite-type presentations, localization of free and flat modules, the splitting of short exact sequences onto projective modules, the equational criterion for flatness and the Hilbert basis theorem used in the archive's closing. Levent Alpöge with Claude supply `GenericFreeness.Statement`, its dévissage closing `GenericFreeness.full`, the Noether-normalization-with-denominator statement and its Capelli-block supplier, and the consumer `GenericFibreTor.proof`. [Pinned declarations](sources/SOURCES.md#chapter-10-generic-freeness-sources)
+
+**Hongmin Li with Claude (Anthropic) [Expository].** Wrote the self-contained Gröbner-basis proof over the fraction field with both denominators paid, the leading-coefficient inversion, the terminating division over $A_f$ and the standard-monomial basis; the four examples over $\mathbb Z$; the three counter-controls without the domain hypothesis; the finite-rank corollary restricted to modules finite over $A$; and the declaration-by-declaration comparison with the archive's route, including the unused `Nagata` and `Combination` sections. [Companion](chapters/10-generic-freeness.md)
+
 ## Chapter 3 Abel–Plana summation (2026-12-04)
 
 **Classical attribution.** The summation formula bears the names of Niels Henrik Abel and Giovanni Plana. A. A. Saharian records the half-line identity and its boundary arcs. [Saharian, §2, (2.16)](https://arxiv.org/abs/0708.1187)

@@ -214,6 +214,7 @@
   - [Local matrix algebra innerness and determinant invariance](chapters/10-local-matrix-algebra-innerness.md)
   - [Smith normal form over a PID](chapters/10-smith-normal-form.md)
   - [Fitting ideals of a finite presentation](chapters/10-fitting-ideals.md)
+  - [Generic freeness over a Noetherian domain](chapters/10-generic-freeness.md)
   - [Fitting decomposition and Krull–Schmidt for finite-length modules](chapters/10-finite-length-decomposition.md)
   - [Finite Artin coefficient division in Step (§10.4.9.1)](chapters/ARTIN_COEFFICIENT_DIVISION_TEXTBOOK_EN.md)
   - [Krasner approximation and absolute decomposition groups](chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md)
