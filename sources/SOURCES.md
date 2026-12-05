@@ -27699,6 +27699,47 @@ The calls at J `CountZDetect.lean:72`, J `ExceptionalCharacterBounds/EffAbel.lea
 
 A2 is Levent Alpöge with Claude's public archive, joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>. Its `lean/lake-manifest.json` (SHA-256 <code>fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774</code>) fixes Mathlib at <code>0df444a360eaa60ab8c11dca51a86af692955474</code> in lines 6–13. The listed files were read statically in the extracted tree on 2026-12-05. A search of the A2 `src` tree for `LargeSieve`, `large_sieve`, `Gallagher` and `Farey` found no large sieve body. The page's theorems are therefore classical [Expository] proofs. The status of `zero_density_box`, its nine `CountZ*` suppliers and the R2 entries of §4.7.6 is unchanged. Kernel replay, Main reachability and independent review of this page are outside this record.
 
+<a id="ch04-selberg-brun-titchmarsh-sources"></a>
+
+## Chapter 4 · The Selberg upper-bound sieve and the Brun–Titchmarsh inequality
+
+[Companion](../chapters/04-selberg-sieve-brun-titchmarsh.md) · [P13 outline](../notes/outline.md#chapters) · [Chapter 4 candidate count](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#49-counting-enough-candidates-before-the-sieve) · [Credits](../CONTRIBUTIONS.md#ch04-selberg-brun-titchmarsh-credits)
+
+### Classical sources
+
+- **[SelbergICM1950]** Atle Selberg, “The general sieve-method and its place in prime number theory,” *Proceedings of the International Congress of Mathematicians, Cambridge, Massachusetts, U.S.A., 1950*, vol. I (AMS, 1952), pp. 286–292. Printed pp. 286–289 were read in the IMU scan on 2026-12-05. Section 1 introduces the density and remainder decomposition. Section 2, p. 288, equations (8)–(10) gives the square, its quadratic main term and the reciprocal minimum. The scan SHA-256 is <code>abda1535884357c1b3a19fd711b3f96df27027477cca7ef01005111f5c6f33b4</code>. [IMU proceedings scan, p. 288](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1950.1/ICM1950.1.ocr.pdf#page=296)
+- **[TaoSieve2015]** Terence Tao, “254A, Notes 4: Some sieve theory,” author's lecture notes, 21 January 2015, read online 2026-12-05. Section 2, equations (30)–(35) and Theorem 30, gives modern density notation, Möbius inversion, the optimized weights and the remainder. Theorem 32 and Exercise 33 discuss the interval sieve and Brun–Titchmarsh application. The final discussion of the arithmetic large sieve identifies the local-spacing refinement used to remove the error. [Author's notes](https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/)
+- **[MontgomeryVaughan1973]** H. L. Montgomery and R. C. Vaughan, “The large sieve,” *Mathematika* 20(2), 119–134 (1973). The author-hosted copy of the journal PDF was read on 2026-12-05. Printed pp. 119–120, Theorem 1, equations (1.4)–(1.6), and Corollary 1, equations (1.7)–(1.8), give the global and local-spacing bounds and the arithmetic consequence. Printed p. 121, Theorem 2, equation (1.10), gives the constant $2$ for a positive real start and interval length $y>q$. Printed p. 122 locates its proof in §§3–6. The PDF SHA-256 is <code>720058876b871e8d1fef22acb285550a227ae9e3b1bedaa042f6d62f3299e8b9</code>. [DOI](https://doi.org/10.1112/S0025579300004708) · [Author PDF, p. 121](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=3)
+
+### Statement map
+
+| Statement | Source and scope |
+| --- | --- |
+| Lemma 1, diagonalization and its inverse | [Expository]. Selberg ICM p. 288, (9), and Tao §2, (31)–(34), in the companion's divisor-sum notation. |
+| Theorem 1, square majorant, exact optimum, weights, remainder | [Expository]. Selberg ICM p. 288, (8)–(10). Tao §2, (30)–(35), Theorem 30. The page gives the pairwise absolute remainder and counts at most three assignments per prime of the lcm. |
+| General lower bound for the denominator after Theorem 1 | [Expository]. Finite Euler product and a first-moment tail estimate, proved on the page. |
+| Lemma 2, uniform lower bound for $G_q(z)$ | [Expository]. The page uses full geometric series over each squarefree-kernel fiber. The integer-cutoff statement also occurs in A2's private `sum_inv_le_mul_sum_squarefree_inv_totient`, which uses finite divisor sums over a power of $fq$. Its logarithmic consequence is used at lines 438–451 of the same file. |
+| Theorem 2, real interval finite bound and the $q=1$ optimal-weight formula | [Expository]. Theorem 1 specialized by the CRT with a unit floor discrepancy and Lemma 2. Compare Tao §2, Theorem 32 and Exercise 33. |
+| Corollary 3, uniform asymptotic in $y/q$ | [Expository]. Explicit specialization of Theorem 2. Compare Tao Exercise 33 and the Selberg-sieve historical discussion in Montgomery–Vaughan p. 120. |
+| Corollary 4, absolute witness $8$ | [Expository]. Theorem 2 with $z=(y/q)^{1/4}$. Its conclusion matches the A2 existential interface, whose own proof uses the arithmetic large sieve and witness $48$. |
+| Two examples | [Expository]. The quadratic calculation modulo $1$ and exact table modulo $3$ are book calculations. |
+| Constant $2$ comparison | Montgomery–Vaughan, Theorem 2, p. 121, (1.10), cited. The comparison uses the analytic large-sieve companion and the paper's local-spacing refinement. |
+
+### A2 comparison and consumers
+
+[A2](#a2), joined archive SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>. Paths below start in `lean/src/Development/AbelianVarietyTheory/`. The bodies and indicated call sites were read in the separate archive. These are declaration-level correspondences for the statements listed below.
+
+| Role | Source |
+| --- | --- |
+| Half-open prime finset with natural floors | `Definitions/GlobalTwisting/ZerosDisc.lean:22`. The nonnegative-start interpretation is proved by `mem_primesIoc` at `Proofs/GlobalInterpolation/PrimeMeanValueCharactersTwistIntegralLe.lean:107–114`. |
+| One missing class, arithmetic sieve interface | `Proofs/GlobalInterpolation/ArithmeticLargeSieveOneResidueClassPerPrimeStatement.lean:7–8`. Its producer's harmonic lower bound and use are in `ArithmeticLargeSieveOneResidueClassPerPrime.lean:78–146,438–451`. |
+| Large primes and witness $48$ | `Proofs/GlobalInterpolation/BrunTitchmarshExistsConst.lean:9–46,48–124`, `exists_dvd_mul_add_of_prime`, `card_large_primes_class_le`, `GlobalTheory.Lin.brun_titchmarsh_const`. |
+| Existential statement wrapper | `Proofs/GlobalInterpolation/BrunTitchmarshExistsConstStatement.lean:8–9`, `GlobalTheory.T.brunTitchmarsh_exists_const`. |
+| Direct consumer: prime mean-square estimate | `Proofs/GlobalInterpolation/PrimeMeanValueCharactersTwistIntegralLe.lean:116–177,179–258`. `prime_mean_value` obtains $B$ at line 184, passes it to `window` at line 241, and `window` applies it at line 151 with class $n$ and length $2x/T$. |
+| Immediate downstream interface | `Proofs/GlobalInterpolation/PrimeMeanValueCharactersTwistIntegralLeStatement.lean:8–9` forwards the mean-square estimate, which `LogFreeZeroDensityDirichletOneModulus.lean:158–195` uses at lines 162 and 186. |
+
+The Selberg quadratic-weight production and the asymptotic constant in this companion are expository. The concrete arithmetic large-sieve call above pertains to the archive's `GlobalInterpolation` branch. The P13 link is through the prime-counting background of §4.9.
+
 <a id="ch04-euler-maclaurin-sources"></a>
 
 ## Chapter 4 finite Euler–Maclaurin summation

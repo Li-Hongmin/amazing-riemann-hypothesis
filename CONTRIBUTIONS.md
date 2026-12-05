@@ -5288,6 +5288,14 @@ Nikolai Chebotarev proved the minor theorem. P. E. Frenkel gave the proof by red
 
 **Hongmin Li with Claude [Expository].** Wrote the English proofs of duality, Gallagher's lemma, the large sieve with the centred constant $\pi(N-1)+\delta^{-1}$, Farey spacing, primitivity, Gauss sums and the multiplicative form, together with the hand examples, the comparison with §4.7 and the exponent threshold $3/5$ for `stage`. [English companion](chapters/04-analytic-large-sieve.md)
 
+<a id="ch04-selberg-brun-titchmarsh-credits"></a>
+
+## Chapter 4 · The Selberg upper-bound sieve and the Brun–Titchmarsh inequality
+
+- **Classical mathematics.** Atle Selberg developed the quadratic upper-bound sieve. Hugh L. Montgomery and Robert C. Vaughan proved the interval bound with constant $2$ by a refinement of the analytic large sieve. Terence Tao's lectures give the modern sieve notation used for comparison. [Classical sources](sources/SOURCES.md#ch04-selberg-brun-titchmarsh-sources)
+- **Archive.** Levent Alpöge with Claude supply the interval constant, its arithmetic large-sieve input and the direct prime mean-square consumer in A2. [Declarations and calls](sources/SOURCES.md#ch04-selberg-brun-titchmarsh-sources)
+- **This book.** Hongmin Li with Codex presents the quadratic minimization, the uniform progression estimate with explicit losses, the quantified interval comparison and the worked counts. [Companion](chapters/04-selberg-sieve-brun-titchmarsh.md)
+
 <a id="ch04-euler-maclaurin-contributions"></a>
 
 ## Chapter 4 finite Euler–Maclaurin summation
