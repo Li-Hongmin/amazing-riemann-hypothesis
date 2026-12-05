@@ -142,7 +142,7 @@ So every theorem on this page is [Expository]. The chapter registers the pinned 
 
 ## References and scope
 
-- Carl Ludwig Siegel, *Über einige Anwendungen diophantischer Approximationen*, Abhandlungen der Preußischen Akademie der Wissenschaften, Physikalisch-mathematische Klasse 1929, Nr. 1; reprinted in *Gesammelte Abhandlungen* I, Springer, 1966, pp. 209–266. The lemma is stated on p. 213 of the reprint. The reprint page is taken from Evertse’s citation and the Wikipedia reference below; the original was not read for this chapter.
+- Carl Ludwig Siegel, *Über einige Anwendungen diophantischer Approximationen*, Abhandlungen der Preußischen Akademie der Wissenschaften, Physikalisch-mathematische Klasse 1929, Nr. 1; reprinted in *Gesammelte Abhandlungen* I, Springer, 1966, pp. 209–266. The lemma is stated on p. 213 of the reprint. The reprint page is taken from Evertse’s citation (p. 1, “[11, Band I, p. 213]”); the original was not read for this chapter.
 - Axel Thue, *Über Annäherungswerte algebraischer Zahlen*, J. reine angew. Math. 135 (1909), 284–305. The counting argument appears implicitly at pp. 288–289, as cited by Evertse.
 - Enrico Bombieri and Jeffrey Vaaler, *On Siegel’s lemma*, Inventiones Mathematicae 73 (1983), 11–32. The integer statement with $\sqrt{\det(AA^T)}/D$ is cited as Theorem 1 in the secondary literature; Evertse recalls Theorem 3 (the adelic Minkowski step) and Theorem 9 (the number-field version with the discriminant constant). The article body was not read for this chapter.
 - Jeffrey Vaaler, *A geometric inequality with applications to linear forms*, Pacific Journal of Mathematics 83 (1979), no. 2, 543–553. Every $k$-dimensional central section of the unit-volume cube has $k$-volume at least $1$.

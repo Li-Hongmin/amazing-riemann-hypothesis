@@ -1442,7 +1442,7 @@ For this application, `HidaSetting` is precisely the size and weight hypothesis 
 
 **Remark (the argument passed to the division proof).** At a point of the family the real-place second-layer hypothesis supplies $C$ and the finite-character proof for $S=C.\mathrm{forms}(u)$. The family bridge pairs them with the stabilizer hypothesis. `freeTT_holds` passes $S.\mathrm{to0}$ to `freeT_0`. `slopeLineT_holds` passes the same projection together with the pointwise `HidaSetting` and `chiFin0_to0S S hC` to `slopeLine_0`. The other branch of `level_lines_of_form_tie` supplies the length comparison. The resulting `hE : J.LvlF Fm` is the argument of `J.lemma_five_one_of_theorem_two Fm hTu hE`. Its pointwise specialization is the `h26 x e3 i` passed to `places_at_of` by `placesF_min'`. Thus it is the conditions proved *using* the forms that reach `adm26`; the record itself serves upstream. See `src/Formalism/SharpRestriction/GlobalSchurBounds/LinkTied.lean:31–67`, `src/Formalism/LocalToGlobal/Divisibility/DivisibilityRemainder/NoColumnCase/LvlWire.lean:15–43`, `src/Formalism/SharpRestriction/GlobalSchurBounds/LinkMin.lean:584–622`, and `src/Formalism/LocalToGlobal/GlobalTheory/PlacesMin.lean:101–105`.
 
-Lean citations in this subsection refer to the pinned [Alpöge archive](../sources/SOURCES.md#a2-alpöge-lean-archive-leantargz-14-parts), joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`.
+Lean citations in this subsection refer to the pinned [Alpöge archive](../sources/SOURCES.md#a2), joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`.
 
 ### 6.4.9 Why the split diamonds act freely
 
@@ -1528,7 +1528,7 @@ Each stabilizer element preserves $\Lambda_x$ because its conjugate by $x^{-1}$ 
 
 For a class $c$, `adms_triv` takes $x=(T_f.\mathrm{cls}(0,\ldots)).y(c)$ and rewrites membership in $xUx^{-1}$ into the hypothesis of adms_core. The range and injectivity of `stabI` transfer the identity to the original abstract stabilizer in `admissible_stabilisers_of_compatible_forms`, giving the pointwise `admS` consumed in §6.4.9. See ``src/Formalism/LocalToGlobal/GlobalTheory/GL6/DiagonalSlopes/AdmissibleStabilisersOfCompatibleForms.lean:172–195``. The pointwise wrappers `freeT_tied` and `slopeLine_tied` pass precisely this proof to `freeT_of_tied` and `slopeLine_of_tied`, respectively. The family calls discussed in §6.4.9 instead supply their stabilizer argument through the family hypothesis. See ``src/Formalism/LocalToGlobal/GlobalTheory/GL6/DiagonalSlopes/SlopeLineRamifiedFormula.lean:44–57,67–69``. The family-level `stabF` remains a supplied [Lean] input. Identification with Hida's ordinary projector remains [Open].
 
-The source is the pinned [Alpöge archive](../sources/SOURCES.md#a2-alpöge-lean-archive-leantargz-14-parts), joined SHA-256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc. The declaration ranges are in the subsection's source map.
+The source is the pinned [Alpöge archive](../sources/SOURCES.md#a2), joined SHA-256 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc. The declaration ranges are in the subsection's source map.
 
 ### 6.4.11 Level-zero stabilizers in a family
 

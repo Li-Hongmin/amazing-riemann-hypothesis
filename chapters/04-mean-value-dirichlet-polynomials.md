@@ -150,7 +150,7 @@ $$
 \Bigl\lvert\sum_{r\ne s}\frac{w_r\overline{w_s}}{\lambda_r-\lambda_s}\Bigr\rvert\le\frac{3\pi}2\sum_r\frac{\lvert w_r\rvert^2}{\delta_r}
 \tag{2}
 $$
-[MontgomeryVaughan1974, Theorem 2, (1.7), p. 74; Montgomery1978, p. 557]. We do not prove (2) [Paper]. The authors note that $\frac32$ is not known to be optimal (p. 74), and [Montgomery1978, p. 557] reports Selberg's improvement of $3\pi/2$ to $3.2$. The proof of Theorem 2 does not extend directly. If the weights $(\delta_r\delta_s)^{1/2}$ are inserted into the matrix, the $c_r$ terms still cancel. Bounding the remaining term by the same arithmetic–geometric mean step, however, leads to row sums $\sum_t\delta_t^2/(\lambda_r-\lambda_t)^2$. For $\lambda_t=2^t$ each of these terms is about $1/4$, so the row sums grow linearly with $R$.
+[MontgomeryVaughan1974, Theorem 2, (1.7), p. 74; Montgomery1978, p. 557]. We do not prove (2) [Paper]. The authors state that the constant in the corresponding circle inequality (1.3) is not best possible and that (1.3) may hold with $\frac32$ replaced by $1$ (p. 74), and [Montgomery1978, p. 557] reports Selberg's improvement of $3\pi/2$ to $3.2$. The proof of Theorem 2 does not extend directly. If the weights $(\delta_r\delta_s)^{1/2}$ are inserted into the matrix, the $c_r$ terms still cancel. Bounding the remaining term by the same arithmetic–geometric mean step, however, leads to row sums $\sum_t\delta_t^2/(\lambda_r-\lambda_t)^2$. For $\lambda_t=2^t$ each of these terms is about $1/4$, so the row sums grow linearly with $R$.
 
 ## The mean value theorem
 

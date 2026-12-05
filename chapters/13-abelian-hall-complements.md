@@ -118,7 +118,7 @@ Write $G=\mathbb Z/4\mathbb Z$ and $N=\{0,2\}$. Here $Q=\{1,x\}\cong C_2$ acts t
 
 ## Classical precedent and the Brauer call
 
-The two finite sums above are the explicit degree-two and degree-one averages for the abelian case of Schur–Zassenhaus. Kiyoshi Igusa's notes give these same low-degree averages in Theorems 13.1 and 13.4 and relate complements and sections in Lemma 13.6. [Igusa, §13, pp. 1–3](https://people.brandeis.edu/~igusa/Math131b/SZL.pdf)
+The two finite sums above are the explicit degree-two and degree-one averages for the abelian case of Schur–Zassenhaus. Kiyoshi Igusa's notes give these same low-degree averages in Theorems 13.1 and 13.4 and relate complements and sections in Lemma 13.6. [Igusa, §13, pp. 1–3](https://people.brandeis.edu/~igusa/Math131b/SZL.pdf) Two misprints on p. 2 of these notes, a sign in the proof of Theorem 13.4 and “complementary to Q” for “complementary to K” in Lemma 13.6, are recorded in the [source register](../sources/SOURCES.md#ch13-abelian-hall-sources).
 
 Thomas Browning's pinned Mathlib file constructs a complement in the abelian case as the stabilizer of a class of left transversals. The comparison of transversals uses a product over cosets and the inverse of the index-power bijection. The exported existence theorem uses that abelian auxiliary after an induction on group order. In the archive, the direct call in Proposition 13.11 is to this general existence theorem. At the next step the complement identifies with the quotient via `IsComplement'.QuotientMulEquiv`, which composed with the quotient map gives the projection onto the complement. [Pinned Mathlib and archive call sites](../sources/SOURCES.md#ch13-abelian-hall-sources)
 

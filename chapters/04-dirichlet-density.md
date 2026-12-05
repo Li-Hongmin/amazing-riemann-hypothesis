@@ -144,7 +144,7 @@ $$
 
 *Proof.* Apply (AS) to $c\equiv1$, $A(t)=\lfloor t\rfloor=t-\{t\}$, $f(t)=t^{-s}$, and let $x\to\infty$: $\zeta(s)=s\int_1^\infty\lfloor t\rfloor t^{-s-1}dt=\frac{s}{s-1}-sI(s)$ with $I(s)=\int_1^\infty\{t\}t^{-s-1}dt$. The integral $I$ converges for $s>0$, is continuously differentiable there by domination, and $0\le I(s)\le1/s$. So $Z(s)=s-s(s-1)I(s)$ is $C^1$ with $Z(1)=1$; the two-sided bound follows from $0\le sI(s)\le1$. Finally $\zeta'/\zeta=Z'/Z-1/(s-1)$, and $Z'/Z$ is bounded near $1$ because $Z(1)\ne0$. $\square$
 
-The same Euler–Maclaurin formula for $\zeta$ is [Tao2014, §2, eq. (21)]. For the principal character, the Euler product (Lemma 6 below) gives $L(s,\chi_0)=\zeta(s)\prod_{p\mid N}(1-p^{-s})$ for $s>1$, hence
+The same partial summation gives the truncated form $\sum_{n\le x}n^{-s}=\zeta(s)-\frac{x^{1-s}}{s-1}+O\bigl(\frac{|s|}{\sigma}x^{-\sigma}\bigr)$ for $\sigma>0$, which is [Tao2014, §2, eq. (21)]. For the principal character, the Euler product (Lemma 6 below) gives $L(s,\chi_0)=\zeta(s)\prod_{p\mid N}(1-p^{-s})$ for $s>1$, hence
 $$
 -\frac{L'}{L}(s,\chi_0)=-\frac{\zeta'}{\zeta}(s)-\sum_{p\mid N}\frac{\log p}{p^{s}-1}=\frac1{s-1}+O_N(1)\qquad(s\to1^+).
 \tag{1}

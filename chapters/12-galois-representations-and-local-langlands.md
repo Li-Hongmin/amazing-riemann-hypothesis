@@ -533,7 +533,7 @@ Each test removes one input and keeps the other two. [Expository]
 2. `LawsT` has no bijectivity clause and no clause on $\varepsilon$-factors of pairs. The full package `LawsMin` in `Langlands.lean:20–36` has both. The classical correspondence is characterized by such $L$- and $\varepsilon$-factor conditions ([Harris–Taylor 2001](https://doi.org/10.1515/9781400837205), the local Langlands theorem proved there, and [Henniart 2000](https://doi.org/10.1007/s002220050012), main theorem; the theorem numbers in these two works were not checked against the paywalled texts and are left uncited) [Paper].
 3. What Part II consumes is the restricted contract, quantified universally inside `Row0b` ([§12.1.2](#1212-why-weak-localglobal-compatibility-and-partial-local-langlands-are-logically-sound-together)). On `Toral` representations, Examples 12.4.1.1 and 12.4.1.2 show that `one` and `langlands` already determine `rc`.
 
-[Production map and literature](../sources/SOURCES.md#chapter-12-recTExists-assembly)
+[Production map and literature](../sources/SOURCES.md#chapter-12-rectexists-assembly)
 
 ### 12.4.2 How `AwayB.tor` upgrades weak compatibility to exact equality, and the master closure (`MainConclusion.lean`)
 
