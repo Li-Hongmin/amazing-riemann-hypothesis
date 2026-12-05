@@ -60,12 +60,12 @@ $$
 
 **Theorem 1 (Erdős–Turán, explicit constants).** For any $x_1,\ldots,x_N\in[0,1)$ and every positive integer $H$,
 $$
-D_N\le\frac{8}{H+1}+\frac4\pi\sum_{h=1}^H\Bigl(\frac1h-\frac1{H+1}\Bigr)|S_h|
-\le\frac{8}{H+1}+\frac4\pi\sum_{h=1}^H\frac{|S_h|}{h}.
+D_N\le\frac{6}{H+1}+\frac4\pi\sum_{h=1}^H\Bigl(\frac1h-\frac1{H+1}\Bigr)|S_h|
+\le\frac{6}{H+1}+\frac4\pi\sum_{h=1}^H\frac{|S_h|}{h}.
 $$
-Thus one may take $C_1=8$ and $C_2=4/\pi$.
+Thus one may take $C_1=6$ and $C_2=4/\pi$. The first version of this page had $8$ in place of $6$; see the correction note after the proof.
 
-**Proof.** Put $M=H+1$. If $M\le3$ then $8/M>1\ge D_N$, so assume $M\ge4$ and set $\delta=2/M\le\tfrac12$. Write $A=\sup R$ and $B=\inf R$, so $D_N=A-B$ by Lemma 1(b). Let $\varepsilon=\varepsilon_M(\delta)$, so $\varepsilon\le1/4$ by Lemma 3(d).
+**Proof.** Put $M=H+1$. If $M\le3$ then $6/M\ge2>1\ge D_N$, so assume $M\ge4$ and set $\delta=2/M\le\tfrac12$. Write $A=\sup R$ and $B=\inf R$, so $D_N=A-B$ by Lemma 1(b). Let $\varepsilon=\varepsilon_M(\delta)$, so $\varepsilon\le1/4$ by Lemma 3(d).
 
 *Smoothing.* $R$ is bounded and piecewise continuous, so the convolution $G(y)=\int_{-1/2}^{1/2}R(y+s)F_M(s)\,ds$ is defined. Because $F_M$ is even and a finite trigonometric sum, each frequency $h$ contributes $(1-|h|/M)\widehat R(h)e(hy)$. Lemma 2 gives
 $$
@@ -76,21 +76,31 @@ using $|S_{-h}|=|S_h|$. Hence $G(y)-G(y')\le2T$ for all $y,y'$.
 
 *The top.* Let $\eta>0$ and choose $x_0$ with $R(x_0)>A-\eta$. Put $y=x_0+\delta$. For $|s|\le\delta$ we have $y+s=x_0+(\delta+s)$ with $0\le\delta+s\le2\delta$, so Lemma 1(a) gives $R(y+s)\ge A-\eta-\delta-s$. For $\delta<|s|\le\tfrac12$ we use $R\ge B$. Since $F_M\ge0$ and $\int_{|s|\le\delta}sF_M(s)\,ds=0$ by evenness,
 $$
-G(y)\ge(A-\eta-\delta)(1-\varepsilon)+B\varepsilon\ge A-\varepsilon(A-B)-\eta-\delta .
+G(y)\ge(A-\eta-\delta)(1-\varepsilon)+B\varepsilon=A-\varepsilon(A-B)-(\eta+\delta)(1-\varepsilon) .
 $$
 
 *The bottom.* Choose $x_1$ with $R(x_1)<B+\eta$ and put $y'=x_1-\delta$. For $|s|\le\delta$, Lemma 1(a) with $t=\delta-s\in[0,2\delta]$ gives $R(x_1)\ge R(y'+s)-(\delta-s)$, so $R(y'+s)\le B+\eta+\delta-s$. Using $R\le A$ elsewhere,
 $$
-G(y')\le(B+\eta+\delta)(1-\varepsilon)+A\varepsilon\le B+\varepsilon(A-B)+\eta+\delta .
+G(y')\le(B+\eta+\delta)(1-\varepsilon)+A\varepsilon=B+\varepsilon(A-B)+(\eta+\delta)(1-\varepsilon) .
 $$
 
-*Conclusion.* Subtracting and letting $\eta\to0$,
+*Conclusion.* Subtracting, $G(y)-G(y')\ge(1-2\varepsilon)D_N-2(\eta+\delta)(1-\varepsilon)$. The smoothing step gave $G(y)-G(y')\le2T$, so letting $\eta\to0$,
 $$
-(1-2\varepsilon)D_N\le2\delta+2T .
+(1-2\varepsilon)D_N\le2\delta(1-\varepsilon)+2T .
 $$
-Since $1-2\varepsilon\ge\tfrac12$ and $\delta=2/M$, we get $D_N\le8/M+4T$, which is the first inequality. The second drops the term $-1/(H+1)$. $\square$
+On $0\le\varepsilon<\tfrac12$ the functions $(1-\varepsilon)/(1-2\varepsilon)$ and $1/(1-2\varepsilon)$ are increasing, with derivatives $1/(1-2\varepsilon)^2$ and $2/(1-2\varepsilon)^2$. At $\varepsilon=\tfrac14$ they equal $\tfrac32$ and $2$. Since $\varepsilon\le\tfrac14$ and $\delta=2/M$,
+$$
+D_N\le\frac{2\delta(1-\varepsilon)}{1-2\varepsilon}+\frac{2T}{1-2\varepsilon}\le3\delta+4T=\frac6M+4T,
+$$
+which is the first inequality. The second drops the term $-1/(H+1)$. $\square$
 
-**Where the constants come from.** With $\delta=c/M$ and the tail bound $1/(2c)$, the same argument gives $D_N\le(2c/M+2T)/(1-1/c)$ for every $c>1$. The function $2c^2/(c-1)$ is smallest at $c=2$, where it equals $8$, and the coefficient of $T$ is then $4$. So $C_1=8$ and $C_2=4/\pi$ are the best values this tail estimate allows. Kuipers and Niederreiter prove the inequality with $6/(H+1)$ and the same $4/\pi$ by a different handling of the smoothing (Theorem 2.5, p. 112). Erdős and Turán stated the theorem with an unspecified absolute constant (Theorem III, p. 1150). Sharper constants come from the Beurling–Selberg extremal functions studied by Vaaler, which this page does not prove or use.
+**Correction note (2026-12-05).** The first published version of this page (commit `30e53a3`) bounded the top estimate below by $A-\varepsilon(A-B)-\eta-\delta$ and the bottom estimate above by $B+\varepsilon(A-B)+\eta+\delta$. Those bounds are true, but they discard the factor $1-\varepsilon$ on $\eta+\delta$. The conclusion became $(1-2\varepsilon)D_N\le2\delta+2T$, and Theorem 1 was stated with $8/(H+1)$. That weaker statement is still correct. The first version also said that $8$ and $4/\pi$ were the best values the tail estimate allows. That statement was wrong, because the same tail estimate with the factor kept gives $6$. The factor-preserving step above was supplied by this book’s independent audit of the first version. This revision adopts it and updates every number that depended on $8$. It does not claim that $6$ is the best constant, either for this method or for the inequality.
+
+**Where the constants come from.** Take $\delta=c/M$ with $c>1$ and $M\ge2c$. The tail bound gives $\varepsilon\le1/(2c)$, and the conclusion above becomes
+$$
+D_N\le\frac{c}{c-1}\Bigl(\frac{2c-1}{M}+2T\Bigr).
+$$
+The choice $c=2$ gives $6/M+4T$, that is $C_1=6$ and $C_2=4/\pi$, and it is the only choice with coefficient $4$ on $T$. Larger $c$ lowers the coefficient of $T$ but raises the resolution constant above $6$. Smaller $c$ raises the coefficient of $T$. The page does not optimize further. Kuipers and Niederreiter state Theorem 2.5 with the same pair, $6/(m+1)$ and $4/\pi$ (formula (2.33), p. 112), and reach it by a different route. They first shift the points so that the counting function has mean zero. They smooth at one extremum only, with a window whose width is the discrepancy being estimated. This bounds the largest absolute value of the normalized counting function by $3/(m+1)$ plus $2/\pi$ times the weighted sum (p. 114). Doubling gives their formula (2.40) on p. 114, the bound $6/(m+1)$ plus $4/\pi$ times the weighted sum for the discrepancy over all half-open intervals mod 1. Both sides of (2.40) are unchanged by the shift, and this proves (2.33). The two arguments reach the same constants by different smoothings. Erdős and Turán stated the theorem with an unspecified absolute constant (Theorem III, p. 1150). Sharper constants come from the Beurling–Selberg extremal functions studied by Vaaler, which this page does not prove or use.
 
 **Corollary 2 (a two-sided quantitative Weyl criterion).** For every $h\ne0$,
 $$
@@ -98,15 +108,15 @@ $$
 $$
 Consequently, for an infinite sequence the following are equivalent: (i) $D_N\to0$; (ii) $S_h\to0$ for every $h\ne0$; (iii) the sequence is equidistributed in the sense of the [Kronecker–Weyl companion](05-kronecker-weyl.md#weyls-criterion).
 
-**Proof.** Let $c=(A+B)/2$. Then $|R-c|\le D_N/2$ everywhere, and $\widehat R(h)=\int_0^1(R(x)-c)e(-hx)\,dx$ for $h\ne0$. So $|\widehat R(h)|\le D_N/2$, and Lemma 2 gives $|S_h|=2\pi|h||\widehat R(h)|\le\pi|h|D_N$. This proves (i)$\Rightarrow$(ii). Conversely, given $\epsilon>0$, choose $H$ with $8/(H+1)<\epsilon/2$. The finite sum in Theorem 1 is below $\epsilon/2$ for all large $N$, so $D_N<\epsilon$. Finally (ii)$\Leftrightarrow$(iii) is Theorem 1 of the Kronecker–Weyl companion in dimension one. $\square$
+**Proof.** Let $c=(A+B)/2$. Then $|R-c|\le D_N/2$ everywhere, and $\widehat R(h)=\int_0^1(R(x)-c)e(-hx)\,dx$ for $h\ne0$. So $|\widehat R(h)|\le D_N/2$, and Lemma 2 gives $|S_h|=2\pi|h||\widehat R(h)|\le\pi|h|D_N$. This proves (i)$\Rightarrow$(ii). Conversely, given $\epsilon>0$, choose $H$ with $6/(H+1)<\epsilon/2$. The finite sum in Theorem 1 is below $\epsilon/2$ for all large $N$, so $D_N<\epsilon$. Finally (ii)$\Leftrightarrow$(iii) is Theorem 1 of the Kronecker–Weyl companion in dimension one. $\square$
 
 ## Rotations and continued fractions
 
 For $x_n=\{n\alpha\}$ the geometric sum gives $|S_h|\le1/(2N\lVert h\alpha\rVert)$, where $\lVert t\rVert$ is the distance to the nearest integer. Theorem 1 then gives
 $$
-D_N\le\frac8{H+1}+\frac2{\pi N}\sum_{h=1}^H\frac1{h\lVert h\alpha\rVert}.
+D_N\le\frac6{H+1}+\frac2{\pi N}\sum_{h=1}^H\frac1{h\lVert h\alpha\rVert}.
 $$
-The sum depends on how well $\alpha$ is approximated by rationals. For $\alpha$ with bounded partial quotients it is $O((\log H)^2)$, giving $D_N=O((\log N)^2/N)$ (Kuipers–Niederreiter, Lemma 3.2 and Example 3.2, pp. 122–124; not proved here). A direct counting argument with the continued fraction removes one logarithm, and we prove that version.
+The sum depends on how well $\alpha$ is approximated by rationals. For $\alpha$ with bounded partial quotients it is $O((\log H)^2)$, giving $D_N=O((\log N)^2/N)$ (not proved here). In Kuipers–Niederreiter the rotation bound, with an unspecified constant, is Lemma 3.2 (pp. 122–123). The bound for the sum is Lemma 3.3 (p. 123), and Example 3.2 (p. 124) applies it to $\alpha$ of constant type, which by their remark on p. 122 means bounded partial quotients. A direct counting argument with the continued fraction removes one logarithm, and we prove that version.
 
 Write $\alpha=[a_0;a_1,a_2,\ldots]$ for irrational $\alpha$, with convergents $p_k/q_k$. We use three classical facts. First, $q_{-1}=0$, $q_0=1$ and $q_{k+1}=a_{k+1}q_k+q_{k-1}$. Second, $p_kq_{k+1}-q_kp_{k+1}=(-1)^{k+1}$, so $\gcd(p_k,q_k)=1$. Third, $|q_k\alpha-p_k|\le1/q_{k+1}$. The pinned Mathlib proofs of the last two are recorded in the source map.
 
@@ -147,7 +157,7 @@ For $\alpha=2/5$ and $N=7$ the points are $2/5,4/5,1/5,3/5,0,2/5,4/5$, so the so
 | $\#\{x_n\le v\}/7-v$ | $5/35$ | $3/35$ | $6/35$ | $4/35$ | $7/35$ |
 | $\#\{x_n<v\}/7-v$ | $0$ | $-2/35$ | $-4/35$ | $-1/35$ | $-3/35$ |
 
-Thus $\sup R=7/35$ and $\inf R=-4/35$, so $D_7=11/35$. The extremal intervals are $[2/5,4/5+t)$ with $t\downarrow0$. Each contains five of the seven points, against an expected $7(2/5+t)$, so the error tends to $5/7-2/5=11/35$. For $N=10$, every grid point occurs twice and $D_{10}=1/5$. Here $S_1=\cdots=S_4=0$, while $S_5=1$. With $H=4$ Theorem 1 gives only the trivial $8/5$. With $H=5$ it gives about $1.376$. Both values are in the [check log](../sources/SOURCES.md#ch05-erdos-turan-sources).
+Thus $\sup R=7/35$ and $\inf R=-4/35$, so $D_7=11/35$. The extremal intervals are $[2/5,4/5+t)$ with $t\downarrow0$. Each contains five of the seven points, against an expected $7(2/5+t)$, so the error tends to $5/7-2/5=11/35$. For $N=10$, every grid point occurs twice and $D_{10}=1/5$. Here $S_1=\cdots=S_4=0$, while $S_5=1$. With $H=4$ Theorem 1 gives only the trivial $6/5$. With $H=5$ it gives $1+2/(15\pi)\approx1.042$, still above $1$. Both values are in the [check log](../sources/SOURCES.md#ch05-erdos-turan-sources).
 
 **Example 2: the golden ratio.** Let $\alpha=(\sqrt5-1)/2=[0;1,1,1,\ldots]$. Then $q_k=F_{k+1}$, the Fibonacci numbers $1,1,2,3,5,8,\ldots$. With all $a_k=1$, Theorem 3 gives $ND_N\le2K$, where $F_{K+1}\le N<F_{K+2}$, and therefore
 $$
@@ -155,7 +165,7 @@ D_N\le\frac{2}{N}\Bigl(1+\frac{\log N}{\log\varphi}\Bigr).
 $$
 For $N=1000$ we have $F_{16}=987\le1000<1597=F_{17}$, so $K=15$ and $D_{1000}\le30/1000=0.03$. The proof gives more. The greedy expansion is $1000=987+13$, so there are only two blocks, and the error count is at most $4$. Hence $D_{1000}\le0.004$. Similarly $100=89+8+3$ gives $D_{100}\le0.06$.
 
-The [check script](../sources/SOURCES.md#ch05-erdos-turan-sources) computes the points with an 80-digit integer model of $\alpha$, with rounding below $10^{-70}$. It finds $D_{100}\approx0.02692$ and $D_{1000}\approx0.00265$. It also confirms Lemma 4 for every Fibonacci $q\le144$ and every start $m<300$. For comparison, Theorem 1 with the computed $|S_h|$ gives its smallest value at $N=1000$ near $0.0201$, at $H=1601$. This is a floating-point computation, not a proof. The Erdős–Turán route loses roughly a factor of ten here, and the block count loses less than a factor of two.
+The [check script](../sources/SOURCES.md#ch05-erdos-turan-sources) computes the points with an 80-digit integer model of $\alpha$, with rounding below $10^{-70}$. It finds $D_{100}\approx0.02692$ and $D_{1000}\approx0.00265$. It also confirms Lemma 4 for every Fibonacci $q\le144$ and every start $m<300$. For comparison, Theorem 1 with the computed $|S_h|$ gives its smallest value at $N=1000$ near $0.0188$, at $H=1363$. With the constant $8$ of the first version the minimum was $0.0201$, at $H=1601$. These are floating-point computations, not proofs. The Erdős–Turán route loses about a factor of seven here, and the block count loses less than a factor of two.
 
 **Example 3: the quadratic sequence $\{n^2\alpha\}$ by Weyl differencing.** The geometric sum no longer applies, because the phase $hn^2\alpha$ is not linear in $n$. Squaring the sum and shifting the index replaces it by sums with the linear phases $h(2rn+r^2)\alpha$.
 
@@ -178,14 +188,14 @@ $$
 $$
 For fixed $H$ the right side tends to $1/H$ as $N\to\infty$. Thus $\limsup_N|S_h|\le H^{-1/2}$ for every $H$, so $S_h\to0$. Corollary 2 converts this into $D_N\to0$. $\square$
 
-The proof is qualitative. Its rate depends on the size of $\lVert2hr\alpha\rVert$ for $r<H$, which is a Diophantine question about $\alpha$. For $\alpha=\sqrt2$ the check script reports $|S_1|\approx0.0099$, $|S_2|\approx0.0030$ and $D_N\approx0.0122$ at $N=10^4$ (double precision). Theorem 1 with $H=30$ and these computed sums gives about $0.288$. The same differencing applies $\deg p-1$ times to any polynomial $p$ with an irrational non-constant coefficient (Kuipers–Niederreiter, Theorem 3.2, p. 27). The difference theorem behind it is their Theorem 3.1, p. 26, from Lemma 3.1, p. 25.
+The proof is qualitative. Its rate depends on the size of $\lVert2hr\alpha\rVert$ for $r<H$, which is a Diophantine question about $\alpha$. For $\alpha=\sqrt2$ the check script reports $|S_1|\approx0.0099$, $|S_2|\approx0.0030$ and $D_N\approx0.0122$ at $N=10^4$ (double precision). Theorem 1 with $H=30$ and these computed sums gives about $0.223$, against $0.288$ with the constant $8$ of the first version. The same differencing applies $\deg p-1$ times to any polynomial $p$ with an irrational non-constant coefficient (Kuipers–Niederreiter, Theorem 3.2, p. 27). The difference theorem behind it is their Theorem 3.1, p. 26, from Lemma 3.1, p. 25.
 
 ## Remarks
 
-**What the inequality measures.** Theorem 1 uses only absolute values of finitely many exponential sums, so it is a statement about one finite multiset of points. The resolution term $8/(H+1)$ cannot be removed. In Example 1 with $H=4$ every $S_h$ vanishes for $N=10$, yet $D_{10}=1/5$. A bound of the form $C_1/(H+1)$ alone must therefore be at least $1/5$ at $H=4$, which holds since $8/5>1/5$. In general, $q$ equally spaced points have $S_h=0$ for $0<h<q$ and discrepancy $1/q$. So the order $1/(H+1)$ of the resolution term is sharp, although the constant $8$ is not.
+**What the inequality measures.** Theorem 1 uses only absolute values of finitely many exponential sums, so it is a statement about one finite multiset of points. The resolution term $6/(H+1)$ cannot be removed. In Example 1 with $H=4$ every $S_h$ vanishes for $N=10$, yet $D_{10}=1/5$. A bound of the form $C_1/(H+1)$ alone must therefore be at least $1/5$ at $H=4$, which holds since $6/5>1/5$. In general, $q$ equally spaced points have $S_h=0$ for $0<h<q$ and discrepancy $1/q$. So the order $1/(H+1)$ of the resolution term is sharp. These examples force only $C_1\ge1$, and the page does not determine the best constant.
 
 **Relation to this book’s main line (remark only).** The arguments in P6 use exact averages over finite groups. There, a nontrivial character sums to zero exactly over a whole subgroup or coset, as in the [Kronecker–Weyl companion’s finite remark](05-kronecker-weyl.md#remarks-and-the-two-chapter-interfaces). No discrepancy estimate is needed. Theorem 1 describes the complementary situation, in which only partial or approximate cancellation is known. Examples include the windowed prime and character sums bounded in Chapter 4 by the [Pólya–Vinogradov](04-polya-vinogradov.md) and [large sieve](04-analytic-large-sieve.md) companions. The Frobenius classes of the host fields obey the Chebotarev density theorem, a finite-group analogue of equidistribution. Its quantitative forms require zero-free information about the corresponding L-functions. This page proves none of those statements and adds no claim about the Riemann Hypothesis or the reading levels of Chapter 5.
 
 **The archive’s versions of the two tools.** The pinned archive does not state the discrepancy inequality. It does contain the two tools used above, in other forms. The nonnegativity of the Fejér kernel appears as `GlobalTheory.fejer_re_ge`: for $|w|\le1$, $\sum_{j=1}^J(1-j/(J+1))\,\mathrm{Re}\,w^j\ge-\tfrac12$. With $w=e(s)$ this is Lemma 3(a). It enters a Turán-type power-sum inequality and, through it, a zero-repulsion statement for Dirichlet L-functions. Van der Corput’s squaring trick appears for integrals with a quadratic phase, `Weyl.weyl_differencing`, used in a Hua-type orbital-integral bound. The [source map](../sources/SOURCES.md#ch05-erdos-turan-sources) gives files, lines and call sites. Both are [Lean, read] as recorded there. The discrete statements on this page are classical [Expository] proofs.
 
-**Attribution.** Erdős and Turán proved the inequality with an unspecified constant in 1948, in a paper on the distribution of the roots of polynomials. They compared it with an earlier finite form due to van der Corput and Koksma and noted that their own statement is sharper (pp. 1150–1151). The Fejér-kernel proof with explicit constants follows the structure of Kuipers–Niederreiter’s proof of Theorem 2.5, through the counting function, its Fourier coefficients and a one-sided slope bound. The tail estimate and the constant $8$ are worked out here. The block lemma and Theorem 3 are a version of the Ostrowski–Niederreiter argument. [Versions, theorems and pages](../sources/SOURCES.md#ch05-erdos-turan-sources)
+**Attribution.** Erdős and Turán proved the inequality with an unspecified constant in 1948, in a paper on the distribution of the roots of polynomials. They compared it with an earlier finite form due to van der Corput and Koksma and noted that their own statement is sharper (pp. 1150–1151). The Fejér-kernel proof with explicit constants follows the structure of Kuipers–Niederreiter’s proof of Theorem 2.5, through the counting function, its Fourier coefficients and a one-sided slope bound. The tail estimate is worked out here. The constant $6$ comes from keeping the factor $1-\varepsilon$, a step supplied by this book’s audit of the first version, which had $8$ (see the correction note). The block lemma and Theorem 3 are a version of the Ostrowski–Niederreiter argument. [Versions, theorems and pages](../sources/SOURCES.md#ch05-erdos-turan-sources)

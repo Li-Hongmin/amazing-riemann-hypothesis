@@ -104,7 +104,7 @@ $x/m + m$ vs. $x/m + m^2$ chain balance — in miniature.
 
 The torus companion starts from the same character cancellation and proves how geometric sums control continuous averages and rectangle visits along integer-time rotations. [Weyl’s criterion and Kronecker–Weyl equidistribution](05-kronecker-weyl.md)
 
-The discrepancy companion makes the torus criterion quantitative in one dimension. It bounds the worst interval error by $8/(H+1)$ plus a $1/h$-weighted sum of the first $H$ exponential sums, and it bounds rotations by their continued fractions. [The Erdős–Turán inequality](05-erdos-turan-discrepancy.md)
+The discrepancy companion makes the torus criterion quantitative in one dimension. It bounds the worst interval error by $6/(H+1)$ plus a $1/h$-weighted sum of the first $H$ exponential sums, and it bounds rotations by their continued fractions. [The Erdős–Turán inequality](05-erdos-turan-discrepancy.md)
 
 The circle companion turns a pointwise nonnegative finite Fourier sum into the squared modulus of a polynomial. Its Toeplitz test uses every matrix size. [Fejér–Riesz factorization](05-fejer-riesz-factorization.md)
 
