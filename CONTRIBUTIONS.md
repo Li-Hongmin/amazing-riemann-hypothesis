@@ -158,6 +158,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the characteristic-zero textbook proof, the rational derivative kernel and irreducible-factor calculation, the hand checks and counterexamples, and the comparison with Stepanov’s order of vanishing. [English companion](chapters/06-mason-stothers.md)
 
+## Chapter 10 Fitting ideals (2026-12-05)
+
+**Classical reference.** The Stacks Project contributors supply the presentation argument, the basic identities and the local generation criterion in More on Algebra §15.8. [Source map](sources/SOURCES.md#chapter-10-fitting-ideals-sources)
+
+**Community and archive contributions.** Mathlib contributors Kenny Lau, Chris Hughes and Anne Baanen are credited in the determinant file, and Anne Baanen in the adjugate file. Levent Alpöge with Claude supply the pinned square comparisons, scalar transport on Selmer coefficients, and the block determinant length argument. [Declaration map](sources/SOURCES.md#chapter-10-fitting-ideals-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English finite-presentation proofs, kernel and minor calculations, nonflat and nonisomorphic examples, and the mapping to the actual Step, Grow and Hecke length calls. [Companion](chapters/10-fitting-ideals.md)
+
 ## Chapter 10 finite-length decomposition (2026-12-05)
 
 **Classical work.** Hans Fitting supplies the endomorphism decomposition. The uniqueness theorem follows the classical Krull–Remak–Schmidt tradition. Michael Atiyah and Henning Krause supply the source comparisons for the chain, locality and exchange arguments. [Classical sources](sources/SOURCES.md#chapter-10-finite-length-decomposition-sources)

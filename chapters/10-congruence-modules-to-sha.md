@@ -648,6 +648,8 @@ in $\det(\varepsilon M + 1)$ is $\det M$ (Mathlib `coeff_det_X_add_C_card`,
 
 #### The Fitting-ideal step: relations force determinants into the congruence ideal
 
+The [Fitting ideals companion](10-fitting-ideals.md) proves presentation independence for every index, arbitrary change of coefficient ring, the direct-sum formula and the local generator criterion. Its square specialization identifies the determinant and adjugate ideals used here and in Step and Grow.
+
 The [finite-length companion](10-finite-length-decomposition.md) proves Fitting's stable-kernel and stable-image decomposition for a single endomorphism, then proves Krull–Schmidt for indecomposable summands. Here the Fitting ideals arise from minors of the relations below.
 
 Recall the objects of `CutDetOrd.main`
@@ -4911,6 +4913,8 @@ Take the coefficient module $A^{a'}/W$. Its basis images give a relaxed cocycle 
 
 Apply the identity to the cocycle from $cv$ for any solution $v$ of $\bar\Phi'v=0$ in $Y$ and any $c\in A$. Balancing gives $\beta(\sum_j k_j\bar T_j v,c)=0$ for all $c$. Perfection gives zero in $Y$. The row criterion puts the combination in $\operatorname{row}(\bar\Phi')$ itself, before adjoining the inertia rows. (A2, `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ReciprocityRelaxedSelmerDualSelmerNewPlace.lean:126–184,190–315` and `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AntiOfKer.lean:117–151`.)
 
+The [finite-presentation theorem](10-fitting-ideals.md#theorem-2-presentation-independence-expository) supplies the general comparison of minor ideals when the generator lists differ.
+
 *Determinant.* Let $G$ have top rows lifting $E$ and bottom rows $\eta_jT_j$. Since $\bar\eta_j=1$, the rows generate modulo $\operatorname{row}(\Phi')$ by the comparison and Nakayama for the nilpotent ideal $(x,y)$. An equation modulo $(x,y)$ on these generators lifts to one modulo $\operatorname{row}(\Phi')$ with the prescribed reduced coefficients. Lift its coefficients, write the residual error as $xv+yw$ after subtracting a row combination of $\Phi'$, and express $v,w$ in the generators modulo $\operatorname{row}(\Phi')$ to correct the coefficients.
 
 For instance, if $(\Psi E)_b$ is congruent to $\sum_j R_{bj}\bar T_j$ modulo $\operatorname{row}(\bar\Phi')$, its coefficient row on the reduced generators is $(\Psi_b,-R_b)$. The old equations give top coefficient rows reducing to $(\Psi,C)$, where $C$ is minus the coefficients expressing $\Psi E$ in the inertia rows modulo $\bar\Phi'$. Replace row $l_0$ by a lift of $(0,k)$ using the signed relation. Lift the Frobenius comparison to rows $V_j$ with $\bar V_j=(U_j,S_j)$ for some $S_j$ and $u_j-V_jG\in\operatorname{row}(\Phi')$. Use $y(0,e_j)-xV_j$ as the new bottom coefficient rows. Their products with $G$ are relations by claim 1. The determinant of this square relation matrix belongs to the zeroth Fitting ideal of $B^{a'}/\operatorname{row}(\Phi')$, which is $(\det\Phi')$. [Stacks Project, Lemma 15.8.2 and proof](https://stacks.math.columbia.edu/tag/07Z8)
@@ -5139,6 +5143,8 @@ Let $\phi:A\to A'$ be an $O$-algebra map and let $\kappa'=\phi\kappa$. Let $Y$ b
 *Proof.* The action formulas agree term by term in $\kappa T_{\mathrm{gl}}$, since both the character and each matrix entry act through the prescribed scalar maps. Thus continuity, the cocycle equation and the set of coboundaries agree. The identity on representatives gives a bijective semilinear map on $H^1$ commuting with restrictions. Full and unramified local conditions are preserved and reflected. Above $\ell$ each generating cocycle has the same integral crystalline data and the same coefficient $b$; its underlying function is identical on both sides. The forward map carries the $A$-span into the $A'$-span. For the reverse, an $A'$-multiple $a' c(g)_j b$ can be represented in the source by taking the coefficient $a'b\in Y$. By addition every element of the target span has a preimage in the source span. Bijectivity gives reflection and hence the equivalence on global classes and cocycle representatives. $\square$
 
 [Lean, read] A2, `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SelmerCocyclesScalarChangeTransfer.lean:20–190` and `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SelmerCocyclesScalarChangeTransferStatement.lean:6–7`. There is no flatness hypothesis. For tensor extension of modules, right exactness presents $H\otimes_A A'$ by $\phi(\Phi)^{\mathsf T}$. If $A'$ is flat, tensoring also preserves a matrix kernel, by exactness at the source of the matrix map. Comparing a tensor-defined cohomology theory would require a separate comparison of its local conditions. [Stacks Project, Algebra §10.39](https://stacks.math.columbia.edu/tag/00H9)
+
+The [square comparison in the Fitting ideals companion](10-fitting-ideals.md#square-relation-matrices-in-chapter-10) identifies the two ideals after this change of coefficient ring.
 
 #### Determinant lengths and the Step/Grow consumers
 
