@@ -93,6 +93,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.53 The transfer homomorphism and Burnside’s normal $p$-complement theorem](13-transfer-normal-p-complement.md) defines the transfer from one left transversal, proves its independence and multiplicativity, evaluates it along the coset orbits of an element, and uses Sylow conjugacy inside a centralizer to control fusion when a Sylow subgroup is central in its normalizer; the kernel is the unique normal $p$-complement. The pinned Mathlib theorem and its suppliers are [Lean, read]; the archive consumes the transfer power formula, not the complement theorem.
 
+[§13.4.54 The Amitsur–Levitzki standard matrix identity](13-amitsur-levitzki.md) [Expository] uses the matrix blocks of §13.4.43 to motivate the standard identity. The proof uses odd exterior generators, trace cancellation, and Newton and Cayley–Hamilton over the even coefficient ring.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof

@@ -360,6 +360,7 @@
   - [13.4.51 Conjugacy of complements to a solvable normal Hall subgroup](chapters/13-schur-zassenhaus-solvable-conjugacy.md)
   - [13.4.52 The group algebra of a finite $p$-group in characteristic $p$](chapters/13-p-group-algebra-in-characteristic-p.md)
   - [13.4.53 The transfer homomorphism and Burnside’s normal $p$-complement theorem](chapters/13-transfer-normal-p-complement.md)
+  - [13.4.54 The Amitsur–Levitzki standard matrix identity](chapters/13-amitsur-levitzki.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
   - [17 companion. Cauchy–Davenport in a prime cyclic group](chapters/17-cauchy-davenport.md)
@@ -456,6 +457,7 @@
 # Records
 
 - [Sources](sources/SOURCES.md)
+  - [Amitsur–Levitzki source map](sources/amitsur-levitzki-source-map.md)
 - [Contributions](CONTRIBUTIONS.md)
 
 # Working notes
