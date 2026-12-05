@@ -145,7 +145,7 @@ We let $s\to1^+$ in the three pieces.
 
 *Third piece.* Lemma 6 gives the limit $2\pi(\gamma-\log 2)-\pi\log y$.
 
-*Second piece: interchange of limit and sum.* Each $R_m(s)$ is continuous in $s\in[1,2]$: the inner series in (1.2) converges uniformly on $[1,2]$ because its terms are bounded by $((n+mx)^2+m^2y^2)^{-1}$, which is summable, and $c(s)(my)^{1-2s}$ is continuous. The bound in (1.2) is uniform in $s\in(1,2)$ and summable in $m$, so by the Weierstrass test $\sum_m R_m(s)$ converges uniformly on $(1,2)$, and a uniformly convergent series of continuous functions may be evaluated termwise in the limit: $\lim_{s\to1^+}\sum_mR_m(s)=\sum_mR_m(1)$. (This is the dominated-convergence step `tendsto_tsum_of_dominated_convergence` in the formal proof.)
+*Second piece: interchange of limit and sum.* Each $R_m(s)$ is continuous in $s\in[1,2]$: the inner series in (1.2) converges uniformly on $[1,2]$ because its terms are bounded by $\max(B^{-1},B^{-2})$ with $B=(n+mx)^2+m^2y^2$, which is summable over $n$ (at most finitely many $n$ have $B<1$), and $c(s)(my)^{1-2s}$ is continuous. The bound in (1.2) is uniform in $s\in(1,2)$ and summable in $m$, so by the Weierstrass test $\sum_m R_m(s)$ converges uniformly on $(1,2)$, and a uniformly convergent series of continuous functions may be evaluated termwise in the limit: $\lim_{s\to1^+}\sum_mR_m(s)=\sum_mR_m(1)$. (This is the dominated-convergence step `tendsto_tsum_of_dominated_convergence` in the formal proof.)
 
 *Second piece: the value at $s=1$.* Lemma 4 with $a=my$, $u=mx$ gives $\sum_n((n+mx)^2+m^2y^2)^{-1}=\frac{\pi}{my}\bigl(1+2\operatorname{Re}\sum_{k\ge1}e^{2\pi ik(mx+imy)}\bigr)=\frac{\pi}{my}\bigl(1+2\operatorname{Re}\sum_{k\ge1}q^{mk}\bigr)$, while $c(1)(my)^{-1}=\pi/(my)$. Hence $R_m(1)=\frac{2\pi}{my}\operatorname{Re}\sum_{k\ge1}q^{mk}$ and, by Lemma 5,
 $$
@@ -319,7 +319,7 @@ $$
 $$
 Here $q=e^{2\pi i\rho}=-e^{-\pi\sqrt3}$ is real and negative, so the product $\prod(1-q^k)$ is positive and $\eta(\rho)=e^{-\pi i/24}\lvert\eta(\rho)\rvert$.
 
-**Example 3: $D=-20$, a class number two case.** The reduced primitive forms of discriminant $-20$ are $[1,0,5]$ and $[2,2,3]$, so $h=2$, $w=2$, $\tau_1=\sqrt5\,i$ ($y_1=\sqrt5$) and $\tau_2=(-1+\sqrt5\,i)/2$ ($y_2=\sqrt5/2$). The Kronecker symbol $(-20/a)$ is $+1$ for $a\in\{1,3,7,9\}$ and $-1$ for $a\in\{11,13,17,19\}$ (these are the residues of the primes represented by the principal genus and by the non-principal form respectively). Theorem 15 gives
+**Example 3: $D=-20$, a class number two case.** The reduced primitive forms of discriminant $-20$ are $[1,0,5]$ and $[2,2,3]$, so $h=2$, $w=2$, $\tau_1=\sqrt5\,i$ ($y_1=\sqrt5$) and $\tau_2=(-1+\sqrt5\,i)/2$ ($y_2=\sqrt5/2$). The Kronecker symbol $(-20/a)$ is $+1$ for $a\in\{1,3,7,9\}$ and $-1$ for $a\in\{11,13,17,19\}$ (the residues $1,9$ are those of the primes represented by $[1,0,5]$, the residues $3,7$ those of the primes represented by $[2,2,3]$, and $11,13,17,19$ those of the inert primes, which neither form represents). Theorem 15 gives
 $$
 \sqrt{20}\cdot\sqrt5\,\lvert\eta(\tau_1)\rvert^4\cdot\sqrt{20}\cdot\frac{\sqrt5}{2}\lvert\eta(\tau_2)\rvert^4=50\,\lvert\eta(\tau_1)\eta(\tau_2)\rvert^4=\frac{1}{16\pi^2}\cdot\frac{\Gamma(\tfrac1{20})\Gamma(\tfrac3{20})\Gamma(\tfrac7{20})\Gamma(\tfrac9{20})}{\Gamma(\tfrac{11}{20})\Gamma(\tfrac{13}{20})\Gamma(\tfrac{17}{20})\Gamma(\tfrac{19}{20})}.
 $$

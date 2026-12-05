@@ -56,7 +56,7 @@ This is the polynomial argument principle on the chosen contour. Each $p_t$ is e
 
 **Theorem 3 [Expository] (separated Gershgorin disks).** Let $J\subseteq\{1,\ldots,n\}$ have $k$ elements. If
 $$
-K=\bigcup_{i\in J}D_i,\qquad L=\bigcup_{i\notin J}D_i,qquad K\cap L=\varnothing,
+K=\bigcup_{i\in J}D_i,\qquad L=\bigcup_{i\notin J}D_i,\qquad K\cap L=\varnothing,
 $$
 then $N_K(p_A)=k$. The union $K$ may have several connected components.
 

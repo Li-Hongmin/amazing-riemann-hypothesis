@@ -32,7 +32,7 @@ Let $R$ be a discrete valuation ring with uniformizer $\pi$ and residue field $k
 
 *Free middle term.* Take $0\to R\xrightarrow{\,\pi^b\,}R\to R/\pi^b\to 0$ with $b\ge 1$ and vertical multiplication by $\pi$. The kernels are $0$, $0$, $(R/\pi^b)[\pi]=\pi^{b-1}R/\pi^bR\simeq k$. The cokernels are $k$, $k$, $(R/\pi^b)/\pi=k$. The connecting map sends the class of $\pi^{b-1}$ to the class of $1$ in $R/\pi R$: lift $\pi^{b-1}$ to $R$, multiply by $\pi$ to get $\pi^b$, and $\pi^b$ is the image of $1$ under multiplication by $\pi^b$. So $\delta$ is an isomorphism $k\to k$. The next map $R/\pi\xrightarrow{\pi^b}R/\pi$ is zero, with kernel $k=\operatorname{im}\delta$, and the last map $R/\pi\to(R/\pi^b)/\pi$ is an isomorphism. Lengths: $0-0+1-1+1-1=0$, and $\chi_\pi(R)=1$, $\chi_\pi(R/\pi^b)=0$, $1=1+0$.
 
-*Torsion rows.* Take $0\to R/\pi^a\xrightarrow{\,\pi^b\,}R/\pi^{a+b}\to R/\pi^b\to0$ with $a,b\ge1$, again with vertical multiplication by $\pi$. All six kernels and cokernels are copies of $k$. The connecting map is again an isomorphism, by the same chase, and the alternating sum is $1-1+1-1+1-1=0$. Here $\chi_\pi$ vanishes on all three modules, which is the general fact that $\chi_\pi$ vanishes on finite-length modules (Corollary 10 below). `check.py` verifies both tables in the model $R/\pi^a\simeq\mathbb Z/3^a$ for $1\le a,b\le 3$ and $1\le b\le 4$ [Checked].
+*Torsion rows.* Take $0\to R/\pi^a\xrightarrow{\,\pi^b\,}R/\pi^{a+b}\to R/\pi^b\to0$ with $a,b\ge1$, again with vertical multiplication by $\pi$. All six kernels and cokernels are copies of $k$. The connecting map is again an isomorphism, by the same chase, and the alternating sum is $1-1+1-1+1-1=0$. Here $\chi_\pi$ vanishes on all three modules, which is the general fact that $\chi_\pi$ vanishes on finite-length modules (Corollary 18 below). `check.py` verifies both tables in the model $R/\pi^a\simeq\mathbb Z/3^a$ for $1\le a,b\le 3$ and $1\le b\le 4$ [Checked].
 
 ## Definitions
 
@@ -109,7 +109,7 @@ $$
 
 ## Naturality
 
-**Definition 11 (morphism of snake diagrams).** A morphism from a snake diagram $(A,B,C,A',B',C';\alpha,\beta,\gamma)$ to a second one $(A_2,B_2,C_2,A_2',B_2',C_2';\alpha_2,\beta_2,\gamma_2)$, where the subscript $2$ marks the target, is a family of six linear maps $u:A\to A_2$, $v:B\to B_2$, $w:C\to C_2$, $u':A'\to A_2'$, $v':B'\to B_2'$, $w':C'\to C_2'$ making all twelve resulting squares commute: $f_2 u=vf$, $g_2 v=wg$, $f_2'u'=v'f'$, $g_2'v'=w'g'$, $\alpha_2 u=u'\alpha$, $\beta_2 v=v'\beta$, $\gamma_2 w=w'\gamma$. The map $w$ carries $\ker\gamma$ into $\ker\gamma_2$ because $\gamma_2 w c=w'\gamma c=0$; write $w_K$ for the restriction. The map $u'$ carries $\operatorname{im}\alpha$ into $\operatorname{im}\alpha_2$ because $u'\alpha a=\alpha_2 ua$; write $u'_C:\operatorname{coker}\alpha\to\operatorname{coker}\alpha_2$ for the induced map.
+**Definition 11 (morphism of snake diagrams).** A morphism from a snake diagram $(A,B,C,A',B',C';\alpha,\beta,\gamma)$ to a second one $(A_2,B_2,C_2,A_2',B_2',C_2';\alpha_2,\beta_2,\gamma_2)$, where the subscript $2$ marks the target, is a family of six linear maps $u:A\to A_2$, $v:B\to B_2$, $w:C\to C_2$, $u':A'\to A_2'$, $v':B'\to B_2'$, $w':C'\to C_2'$ making the seven resulting squares commute (two in each row and three vertical ones): $f_2 u=vf$, $g_2 v=wg$, $f_2'u'=v'f'$, $g_2'v'=w'g'$, $\alpha_2 u=u'\alpha$, $\beta_2 v=v'\beta$, $\gamma_2 w=w'\gamma$. The map $w$ carries $\ker\gamma$ into $\ker\gamma_2$ because $\gamma_2 w c=w'\gamma c=0$; write $w_K$ for the restriction. The map $u'$ carries $\operatorname{im}\alpha$ into $\operatorname{im}\alpha_2$ because $u'\alpha a=\alpha_2 ua$; write $u'_C:\operatorname{coker}\alpha\to\operatorname{coker}\alpha_2$ for the induced map.
 
 **Theorem 12 (naturality of $\delta$).** For a morphism of snake diagrams as in Definition 11,
 $$
@@ -120,7 +120,7 @@ $$
 
 Together with the evident naturality of $f_K,g_K,f'_C,g'_C$, Theorem 12 says that the six-term sequence of Theorem 10 is a functor from snake diagrams to exact sequences.
 
-*Reading against Lean.* The pinned module-level file has no naturality statement. The abstract version `ShortComplex.SnakeInput.naturality_δ` in `Mathlib/Algebra/Homology/ShortComplex/SnakeLemma.lean:532–534` states $S_1.\delta\circ f_3.\tau_1 = f_0.\tau_3\circ S_2.\delta$ for a morphism $f$ of snake inputs in an abelian category, which is Theorem 12 in categorical notation; it is cited at statement level only [Lean]. The argument there cancels an epimorphism from the pullback object `P` and uses `naturality_φ₁`; our proof is the element chase. No A2 declaration uses naturality of $\delta$ in the three files read for this page.
+*Reading against Lean.* The pinned module-level file has no naturality statement. The abstract version `ShortComplex.SnakeInput.naturality_δ` in `Mathlib/Algebra/Homology/ShortComplex/SnakeLemma.lean:532–534` states $S_1.\delta\gg f_3.\tau_1 = f_0.\tau_3\gg S_2.\delta$, with $\gg$ composition in diagrammatic order, that is $f_3.\tau_1\circ S_1.\delta=S_2.\delta\circ f_0.\tau_3$, for a morphism $f$ of snake inputs in an abelian category, which is Theorem 12 in categorical notation; it is cited at statement level only [Lean]. The argument there cancels an epimorphism from the pullback object `P` and uses `naturality_φ₁`; our proof is the element chase. No A2 declaration uses naturality of $\delta$ in the three files read for this page.
 
 ## Multiplication by $s$ and lengths
 
@@ -132,7 +132,7 @@ Together with the evident naturality of $f_K,g_K,f'_C,g'_C$, Theorem 12 says tha
 
 **Corollary 14 (alternating sum).** If $0\to M_1\to M_2\to\dots\to M_n\to0$ is exact and every $\ell(M_i)$ is finite, then $\sum_{i=1}^n(-1)^i\ell(M_i)=0$.
 
-*Proof.* Write $I_i$ for the image of $M_i\to M_{i+1}$, with $I_0=0$ and $I_n=0$. Lemma 13 gives $\ell(M_i)=\ell(I_{i-1})+\ell(I_i)$ for every $i$, all terms finite because $I_i\subseteq M_{i+1}$ and $I_{i-1}$ is a quotient of $M_i$. The alternating sum telescopes to $\pm\ell(I_0)\pm\ell(I_n)=0$. $\square$
+*Proof.* Write $I_i$ for the image of $M_i\to M_{i+1}$, with $I_0=0$ and $I_n=0$. Lemma 13 gives $\ell(M_i)=\ell(I_{i-1})+\ell(I_i)$ for every $i$, all terms finite because $I_{i-1}\subseteq M_i$ and $I_i\subseteq M_{i+1}$ are submodules of modules of finite length. The alternating sum telescopes to $\pm\ell(I_0)\pm\ell(I_n)=0$. $\square$
 
 **Theorem 15 (snake lemma for multiplication by $s$).** Let $0\to A\xrightarrow fB\xrightarrow gC\to0$ be short exact and $s\in R$. Then
 $$

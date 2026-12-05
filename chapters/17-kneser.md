@@ -38,7 +38,7 @@ The **stabilizer** of $X$ is $\operatorname{Stab}(X)=\{g:X+g=X\}$. A set is **ap
 
 Let $X$ be a subset of a finite abelian group $G$, and put $H=\operatorname{Stab}(X)$. Then $H$ is a subgroup, $X=X+H$, and the stabilizer of $q_H(X)$ in $G/H$ is trivial. For any subgroup $K$ and subset $Y$,
 $$
-q_K^{-1}(q_K(Y))=Y+K,qquad |Y+K|=|K|\,|q_K(Y)|.
+q_K^{-1}(q_K(Y))=Y+K,\qquad |Y+K|=|K|\,|q_K(Y)|.
 $$
 
 **Proof.** The zero translation fixes $X$. If $g,h$ fix $X$, then $X+(g+h)=(X+g)+h=X$. Translating $X+g=X$ by $-g$ shows that $-g$ fixes $X$. Hence $H$ is a subgroup. Each $x\in X$ satisfies $x+H\subseteq X$, and $0\in H$ gives the reverse inclusion $X\subseteq X+H$.
@@ -53,7 +53,7 @@ We also use two elementary facts about periods. Translating a set leaves its sta
 
 For $I=X\cap Y$ and $U=X\cup Y$ we have
 $$
-I+U\subseteq X+Y,qquad |I|+|U|=|X|+|Y|.
+I+U\subseteq X+Y,\qquad |I|+|U|=|X|+|Y|.
 $$
 For the containment, if $z\in I$ and $w\in U$, either $w\in Y$ and $z\in X$, or $w\in X$ and $z\in Y$. Commutativity puts both sums in $X+Y$. For the cardinality identity, the two differences $X\setminus Y$ and $Y\setminus X$ each contribute once on either side, while the intersection contributes twice. Taking $X=A$ and $Y=B+e$, the transformed pair $(U,I-e)$ is the Dyson $e$-transform. Its sumset lies in $A+B$ by translating the containment by $-e$. Its combined input size is conserved by the identity. $\square$
 
@@ -91,7 +91,7 @@ Also $S$ cannot be a union of $K$-cosets, as every member of $K$ would then be a
 
 **Two ways to use the same output coset.** Let $P=a+K$ and $Q=b+K$, and take the slices
 $$
-A_1=A\cap P,\quad B_1=B\cap Q,qquad
+A_1=A\cap P,\quad B_1=B\cap Q,\qquad
 A_2=A\cap Q,\quad B_2=B\cap P .
 $$
 For each $i\in\{1,2\}$ with both slices nonempty set $D_i=A_i+B_i$ and $J_i=\operatorname{Stab}(D_i)$. Both cross sums are in $S\cap L$, since $P+Q=L$. In particular $D_i$ is a proper nonempty subset of $L$. Every period of $D_i$ lies in $K$ because it shifts a chosen point of $D_i$ to another point of $L$. Moreover $J_i$ is a proper subgroup of $K$, since a nonempty $K$-invariant subset of $L$ would be all of $L$.
