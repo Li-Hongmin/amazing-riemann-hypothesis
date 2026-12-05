@@ -131,12 +131,16 @@ $2 \in \mathbb Z_\ell^\times$ is invertible, so the involution $c$ splits $Ш^1$
   **generically nonzero**! Just as Herbrand–Ribet `[Ribet1976]` and Mazur–Wiles `[MazurWiles1984]`
   relate the minus part of the ideal class group of $\mathbb Q(\zeta_\ell)$ to generalized Bernoulli
   numbers $B_{1, \chi}$, the cyclotomic Euler system of Gauss/Jacobi sums `[Rubin2000]` bounds the
-  $\psi$-component of `ShaMinus` by the $\ell$-adic valuation of $B_{e+1, \psi}$! Since the archimedean
-  size $\lvert \mathrm{den}\cdot B_{e+1, \psi} \rvert$ of a single nonzero rational algebraic integer
-  bounds $\sum_\ell \log \ell \cdot v_\ell(\dots)$ across **all** odd primes $\ell$ at once by the
-  fundamental theorem of arithmetic $\sum_{\ell \mid M} v_\ell(M)\log \ell = \log\lvert M \rvert$,
-  `ShaMinus` obeys an **unconditional, window-free polynomial bound** in $([E : \mathbb Q], \operatorname{cond}(E), t)$
-  (`ThmBcFree`)!
+  $\psi$-component of `ShaMinus` through the corresponding Bernoulli value. The cleared primitive
+  value $D(N,e+1)B^{\mathrm{prim}}_{e+1,\psi}$ is an algebraic integer, with
+  $D(N,k)=N\operatorname{primorial}(k+1)$. For good odd primes $\ell$
+  with $\ell\nmid[E:\mathbb Q]$, the budget comes from `b_prodint` and `prodVal`: take the
+  product over characters selected by their kernels and parity, obtaining one nonzero
+  integer $M$. Its factorization gives $\sum_{\ell\mid M}v_\ell(M)\log\ell=\log|M|$,
+  and $\log|M|$ is bounded by the number of selected characters times
+  $\log\bigl(16N^{e+2}(e+1)!\bigr)$. The remaining odd primes dividing the field degree use
+  the separate `stickBound` branch. Together they give the window-free minus bound
+  `ThmBcFree`. [Character product and valuation budget](11-von-staudt-clausen-and-kummer-congruences.md#generalized-bernoulli-values-and-the-character-product)
 - **On `ShaPlus` (eigenvalue $(-1)^e$ — the "Vandiver" side):** Complex conjugation acts with the
   opposite parity, where $L(-e, \psi) = 0$ vanishes trivially because of its archimedean $\Gamma$-factor!
   Over $\mathbb Q(\zeta_\ell)$, Kummer–Vandiver conjectures that $\mathrm{Cl}(\mathbb Q(\zeta_\ell)^+)[\ell] = 0$,
@@ -216,12 +220,11 @@ Let us verify the three core mechanisms of Chapter 11 by explicit hand calculati
    - Likewise, for the odd Dirichlet character $\chi_{-4}$ mod $4$ ($B_{k, \chi_{-4}} = 4^{k-1}\bigl(B_k(1/4) - B_k(3/4)\bigr)$),
      direct evaluation gives $B_{1, \chi_{-4}} = -\frac{1}{2}$, $B_{3, \chi_{-4}} = \frac{3}{2}$,
      $B_{5, \chi_{-4}} = -\frac{25}{2}$ (while $B_{2m, \chi_{-4}} = 0$ for even indices because $\chi_{-4}$
-     is odd!). For any character $\psi$ mod $N$ with $\psi(-1) = (-1)^{e+1}$, the functional equation
-     of $L(s, \psi)$ bounds $\lvert L(-e, \psi) \rvert = \frac{\lvert B_{e+1, \psi} \rvert}{e + 1}$ by
-     $(N(e + 1))^{O(N e)}$ — in fact $\log\lvert \mathrm{den}\cdot B_{e+1, \psi} \rvert \ll (e + 1)\log(N(e + 1))$!
-     That single archimedean bound on a nonzero integer is the prototype for **both** the Euler-system
-     minus bound `minusBound` (`src/Development/AutomorphicArithmetic/AutomorphicVarieties/StmtFields.lean:69`) and the $U(3)$ trace-difference integer `NN` in
-     `PropGK` (`src/Development/AutomorphicArithmetic/AutomorphicVarieties/UnitaryThreeGroups/KatoUse.lean:36`)!
+     is odd!). In general the character values need a cyclotomic coefficient field.
+     At weight $k=e+1$ the archive bounds the complex absolute value of each cleared primitive
+     factor by $16N^{k+1}k!$. The product of the selected factors gives the nonzero integer whose
+     prime valuations form the budget in §11.1.2.
+     [Von Staudt–Clausen, Kummer's congruence and the quartic example](11-von-staudt-clausen-and-kummer-congruences.md)
 
 ### 11.2.2 Toy Iwasawa root-avoidance pigeonhole on $[Y, Y^2]$ and the $\frac{\varepsilon}{4} < \frac{4\varepsilon}{5} < \varepsilon$ squeeze
 
