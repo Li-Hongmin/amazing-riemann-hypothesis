@@ -1533,6 +1533,8 @@ input `ZFRDirichlet` itself is proved by `zFRDirichlet`
 $\lvert \sum_{q \in \mathcal P} (\frac{q}{s}) \rvert \le x^{-3}\lvert \mathcal P \rvert$ for odd squarefree
 $s \ne n_*$. We read its statement and its first lines, `:25–26` [Lean].
 
+**The zeta half of `zFRDirichlet`.** The companion [The de la Vallée Poussin zero-free region for $\zeta(s)$](04-zero-free-region.md) reads the first input of `zeroFreeRegionExceptionalZeroOfBounds`, namely `Formalism.ZF.zeroFreeRegion` (`src/Formalism/ZeroFreeRegion/FinalZFR.lean:17–19`), at R3 [Lean, read]: Mertens' inequality $3+4\cos\theta+\cos2\theta\ge0$, the Möbius inverse bound $1/\lvert\zeta(s)\rvert\le\sigma/(\sigma-1)$, the Landau step on a disc of radius $1/2$ built on Lemma 4.8.8.3, compactness at small heights, and the assembly with the explicit constant $c=\min(1/200000,c_2\log2)$ for $\sigma\ge1-c/\log(\lvert t\rvert+2)$. The export-closure check of that run places `zeroFreeRegion` on the `riemannHypothesis` path through `zFRDirichlet`, `pt_zero_free` and `psi_thin`. The Dirichlet-character layer of `zFRDirichlet` stays at R2 [Lean].
+
 **Statement 4.17 (primes in progressions and the exceptional zero; `count_a`, `excBound`).**
 
 1. `ExcBound` (`src/Formalism/LandauZeroFreeBounds/LogDerivRegionChiOf.lean:50`) states:

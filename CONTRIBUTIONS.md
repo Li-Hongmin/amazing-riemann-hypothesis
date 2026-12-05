@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 4 de la Vallée Poussin zero-free region for ζ(s) (2026-12-06)
+
+**Classical work.** Jacques Hadamard and Charles-Jean de la Vallée Poussin (1896) proved ζ(1+it) ≠ 0 and the prime number theorem; de la Vallée Poussin (1899) proved the zero-free region σ ≥ 1 − c/log t and the error term x·exp(−c√log x); Franz Mertens (1898) introduced the inequality 3 + 4cos θ + cos 2θ ≥ 0. Habiba Kadiri (2005), Michael Mossinghoff and Timothy Trudgian (2015) and Mossinghoff, Trudgian and Andrew Yang (2024) give the explicit constants quoted in the remarks. [Versions and pages](sources/SOURCES.md#ch04-zero-free-region-sources)
+
+**Mathlib and archive.** Michael Stoll and David Loeffler's `riemannZeta_ne_zero_of_one_le_re` and the von Mangoldt series identity, Maksym Radziwiłł's `Complex.borelCaratheodory_zero`, and David Loeffler and Terence Tao's bounded pole-subtracted logarithmic derivative are the pinned Mathlib inputs. The A2 archive (Levent Alpöge with Claude) proves the region itself as `Formalism.ZF.zeroFreeRegion` with the explicit constant min(1/200000, c₂ log 2) and continues to `gzPNT`; its proof bodies `mertensInequality`, `zetaInvBound_statement`, `zfo_landau`, `zfo_growth_ball`, `zfo_M_bound`, `zfo_large`, `zeroFreeBoundedHeight`, `classicalZeroFreeRegionOfBounds` were read here line by line.
+
+**This book.** Hongmin Li with Claude (Anthropic) wrote the companion page [Lean, read]: textbook proofs on the archive's route and with its constants (Lemmas 1, 3, 6, 7, 8, Theorems 11–12), self-contained proofs of Borel–Carathéodory and of the 24 log M / R logarithmic-derivative bound, an elementary real-axis bound with constant 1 + 1/e that makes the height threshold t₀ ≈ 60.56 numerical [Expository], three worked examples with an exact check script (`verify.py` in run `rhbook-ch04-zero-free-region-12052351`), the statement of the route to the prime number theorem with the archive declarations identified, and the export-reachability record placing `zeroFreeRegion` and `gzPNT` on the `riemannHypothesis` path.
+
 ## Chapter 3 Hardy–Littlewood–Karamata Tauberian theorem (2026-12-06)
 
 **Classical work.** G. H. Hardy and J. E. Littlewood (1914) proved the Tauberian theorem for power series and Dirichlet series with positive coefficients; Jovan Karamata (1930) found the polynomial-approximation proof and (1931) extended it to Laplace and Stieltjes transforms. E. C. Titchmarsh's *Theory of Functions* §§7.51–7.53 and D. V. Widder's *The Laplace Transform* Chapter V §4 are the textbook presentations followed here; N. H. Bingham, C. M. Goldie and J. L. Teugels and Jacob Korevaar are cited for regular variation. [Source register](sources/SOURCES.md#ch03-karamata-tauberian-sources)

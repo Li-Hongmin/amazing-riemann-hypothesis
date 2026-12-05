@@ -28655,3 +28655,86 @@ The read-only A2 tree is <code>RH-lean-archive/lean</code> (published tarball SH
 | Pinned Mellin interface | <code>Analysis/MellinTransform.lean:45–46</code> <code>MellinConvergent</code>, <code>:91–92</code> <code>mellin</code>, <code>:259–288</code> <code>mellin_convergent_of_isBigO_scalar</code> [Lean]; used by the Perron consumer above. |
 
 The companion inherits the Wiener–Ikehara companion's zeta inputs for Example 3 and cites them there; it adds no new archive edge.
+
+<a id="ch04-zero-free-region-sources"></a>
+
+## Chapter 4 · The de la Vallée Poussin zero-free region for ζ(s)
+
+[English companion](../chapters/04-zero-free-region.md) · [Landau–Page input, §4.7.5](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#475-mean-squares-and-siegels-lower-bound-the-other-classical-inputs) · [Local Landau expansion, §4.8.8.3](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#4883-definitions-and-the-local-disc-lemma) · [Pole-subtracted logarithmic derivative, §4.10.10](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#41010-the-pole-subtracted-zeta-logarithmic-derivative)
+
+### Archive declarations read (A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`)
+
+Paths relative to `src/Formalism/ZeroFreeRegion/`. R3 = proof body read line by line on 2026-12-06; R2 = statement read.
+
+| Declaration | File and lines | Reading |
+| --- | --- | --- |
+| `ZeroFreeRegion`, `LogDerivRegion`, `GzPNT` | `Statement.lean:9–18` | R2 |
+| `LogDerivBound`, `ThreeFourOne`, `LogDerivRight`, `ZetaGrowth`, `ZetaInvBound`, `SmallHeight`, `ZeroFactor`, `LandauLocal`, `Perron`, `RectShift`, `LaurentAtOne`, `ZeroFreeOf`, `LogDerivRegionOf`, `GzPNTOf` | `SmallHeightLogDeriv.lean:13–104` | R2 |
+| `mertensInequality` and its namespace `VonMangoldtMertensInequality` | `ZetaLogDerivativeBounds/ThreeFourOne.lean:11–65` | R3 |
+| `zetaInvBound_statement` and namespace `MoebiusInverseZetaBounds` | `ZetaLogDerivativeBounds/ZetaInvBound.lean:11–108` | R3 |
+| `zflb_exists_log`, `logDerivBoundOnBall` | `ZetaLogDerivativeBounds/LogDerivBound.lean:12–120` | R3 (also §4.8.8.6) |
+| `zfo_zero_re_lt`, `zfo_term_re_nonneg`, `zfo_landau` | `ZetaLogDerivativeBounds/ZfoTermReNonneg.lean:9–63` | R3 |
+| `zfo_ball_facts`, `zfo_ball_ne_one`, `zfo_diff_ball`, `zfo_growth_ball`, `zfo_M_bound` | `ZetaLogDerivativeBounds/ZfoGrowthBall.lean:9–106` | R3 |
+| `zfo_neg_re_le_norm`, `zfo_large` | `ZetaLogDerivativeBounds/ZfoNegReLeNorm.lean:10–93` | R3 |
+| `zeroFreeBoundedHeight` | `ZetaLogDerivativeBounds/SmallHeight.lean:9–44` | R3 |
+| `classicalZeroFreeRegionOfBounds` | `ZetaLogDerivativeBounds/ZeroFreeOf.lean:10–32` | R3 |
+| `landauLocal`, `zeroFreeRegion` | `FinalZFR.lean:15–19` | R3 |
+| `logDerivRegion`, `rectShift`, `gzPNT` | `LogDerivRegion.lean:14–21` | R2 |
+| `zetaPrimeSumErrorBoundOfBounds` (assembly only) | `ZetaLogDerivativeBounds/GzPNTOf.lean:60–93` | R3 for the assembly; its two inputs `abs_zetaPrimeSumError_le_of_large`, `abs_zetaPrimeSumError_le_of_sqrt_log_lt` R2 |
+| `growthBound` | `ZetaLogDerivativeBounds/ZetaGrowth.lean:78–96` | consumed from Lemma 4.10.15 |
+| `logDerivBoundRightHalfPlane` | `ZetaLogDerivativeBounds/LogDerivRight.lean:11–42` | consumed from Theorem 4.10.21 |
+| Consumers: `zFRDirichlet` | `src/Formalism/LandauZeroFreeBounds/NoZeroComplex.lean:32–33` | call line read |
+| Consumers: `psiChiBound`, `analytic_input_conditional` | `src/Formalism/LandauZeroFreeBounds/SiegelWalfiszAPOfSiegelLower.lean:23–24`; `src/Formalism/SizeWindowBrackets/ChainSlopeWindows/PrimeCongruenceConditions.lean:984–986` | call lines read |
+| Consumer of `logDerivRegion` | `src/Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/ZetaLogDerivLandauBound.lean:122` | call line read |
+
+**Export reachability (computed 2026-12-06).** The closure tool of run `rhbook-ch19-dm-fix-r3-1123e-11231612` over the main-theorem export (1484729 declarations, 1478219 reachable from `riemannHypothesis`) reports `Formalism.ZF.zeroFreeRegion`, `Formalism.ZF.mertensInequality`, `Formalism.ZF.gzPNT` and `Formalism.ZeroFreeDirichlet.zFRDirichlet` as `export=1 RH=1`. Paths: `zeroFreeRegion ← zFRDirichlet ← pt_zero_free (MeanSquareBounds/PsiThin) ← psi_thin ← thin ← thinH ← hostOfFieldOf ← hostOfField ← supplyOfAdm ← supplyChi ← zero_free_all_of_green_v_win ← …`; `gzPNT ← psiChiBound ← psi_relative_near_range ← pnt_progressions_relative_weak_holds ← stage ← stage2 ← pair_share ← pair_exists ← pairEx ← supplyOfAdmOf ← …`. Output in the run's `evidence/closure-out.txt` (178 CPU seconds, 13.3 GB peak).
+
+### Pinned Mathlib files (commit `0df444a360eaa60ab8c11dca51a86af692955474`, local copies hash-compared with the raw tree at the pin on 2026-12-06)
+
+| File | Authors (file header) | SHA-256 |
+| --- | --- | --- |
+| `Mathlib/NumberTheory/LSeries/Nonvanishing.lean` | Michael Stoll, David Loeffler | `945a2fd23ca9ebd2d48f101d771ef9117dd9847d48fd77ea2623d8c345f4f5a9` |
+| `Mathlib/NumberTheory/LSeries/Dirichlet.lean` | Michael Stoll | `0fe7ac860e401a1fb4533ac1c6babeb586db39f9c8efb53c202c2a067d66a8cc` |
+| `Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean` | Michael Stoll | `0bf111b07e132e05a17d6f4909c4b71f215e486ba88fa7f73072e001cc100f9f` |
+| `Mathlib/Analysis/Complex/BorelCaratheodory.lean` | Maksym Radziwill | `8d73dfb64e1847e100be626a7dfb5e1078a0f22233562dcab43d074c2e19c7a4` |
+| `Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean` | David Loeffler, Terence Tao | `3eb3f0864a28c7085e7f37917e50e024e5dfa2073821e3324b3873f050dfed89` |
+| `Mathlib/NumberTheory/LSeries/RiemannZeta.lean` | David Loeffler | `db9f37f08bcce379c502549f604c0e98bf4a39b3a3440606861bbac847f2a1a9` |
+| `Mathlib/Analysis/Complex/Liouville.lean` | Yury Kudryashov | `9f4bd4ef66951f410189d2f27f1de049d588411d9b0c174c8d7c5e56da18be31` |
+
+Declarations used: `riemannZeta_ne_zero_of_one_le_re` (Nonvanishing.lean:411–415), `LFunction_ne_zero_of_one_le_re` (:398–401), `LFunction_ne_zero_of_re_eq_one` (:385), `norm_LSeries_product_ge_one` (:285), `LFunction_isBigO_horizontal` (:334); `LSeries_vonMangoldt_eq_deriv_riemannZeta_div` (Dirichlet.lean:436–442), `LSeriesSummable_vonMangoldt` (:381), `riemannZeta_ne_zero_of_one_lt_re` (:328), `LSeries_one_mul_Lseries_moebius` (:319), `LSeries_one_eq_riemannZeta` (:309); `riemannZeta_eulerProduct_hasProd`, `riemannZeta_eulerProduct_tprod`, `riemannZeta_eulerProduct` (DirichletLSeries.lean:89–105); `Complex.borelCaratheodory_zero` (BorelCaratheodory.lean:86–89); `log_deriv_riemannZeta_add_inv_sub_bounded` (ZetaAsymp.lean:644–647), `riemannZeta₀`, `riemannZeta₁` (:532–536); `riemannZeta_residue_one` (RiemannZeta.lean:242), `differentiableAt_riemannZeta` (:139); `norm_deriv_le_of_forall_mem_sphere_norm_le` (Liouville.lean:76). Statements read; the proof skeleton of `LFunction_ne_zero_of_re_eq_one` read (R2). Current docs pages for `riemannZeta_ne_zero_of_one_le_re` and `Complex.borelCaratheodory_zero` were checked online on 2026-12-06 (docstrings as quoted on the page).
+
+### Literature and versions
+
+- **[Hadamard1896]** J. Hadamard, "Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques," *Bulletin de la Société Mathématique de France* 24 (1896), 199–220, doi:10.24033/bsmf.545. Numdam record checked 2026-12-06 ([Numdam](https://www.numdam.org/item/BSMF_1896__24__199_1/)); text not read. Cited for the history only.
+- **[ValleePoussin1896]** Ch. J. de la Vallée Poussin, "Recherches analytiques sur la théorie des nombres premiers," *Annales de la Société scientifique de Bruxelles* 20 (1896), 183–256, 281–362, 363–397. zbMATH/JFM record 2675808 checked 2026-12-06 (the record prints the volume as "21 B"; the standard citation is volume 20, second part); text not read.
+- **[ValleePoussin1899]** Ch. J. de la Vallée Poussin, "Sur la fonction ζ(s) de Riemann et le nombre des nombres premiers inférieurs à une limite donnée," *Mémoires couronnés et autres mémoires publiés par l'Académie royale des Sciences, des Lettres et des Beaux-Arts de Belgique* 59 (1899), 74 pp. zbMATH/JFM record 30.0193.03 (id 2667869) checked 2026-12-06; the JFM review (Mansion) records the real-part bound; text not read. The spelled-out journal title is the standard one and was not confirmed from the record, which abbreviates it "Belg. Mém.".
+- **[Mertens1898]** F. Mertens, "Ueber eine Eigenschaft der Riemann'schen ζ-Function," *Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in Wien, Mathematisch-Naturwissenschaftliche Classe* 107 (1898), 1429–1434. zbMATH/JFM record 2667866 checked 2026-12-06; text not read. Credited for the inequality of Lemma 1.
+- **[Titchmarsh1986]** E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed., revised by D. R. Heath-Brown, Oxford Science Publications, Clarendon Press, Oxford 1986, x+412 pp. zbMATH record 3968684 checked 2026-12-06. Cited for Chapter III (the theorem of Hadamard and de la Vallée Poussin and the error term); theorem numbers and pages were not verified online and are not quoted.
+- **[MontgomeryVaughan2007]** H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I: Classical Theory*, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press (hardback 2006, print edition 2007), 572 pp., doi:10.1017/CBO9780511618314. Publisher's table of contents checked 2026-12-06: Chapter 6 "The Prime Number Theorem," pp. 168–198. Theorem numbers inside the chapter were not verified online and are not quoted.
+- **[Davenport1980]** H. Davenport, *Multiplicative Number Theory*, 2nd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer 1980, doi:10.1007/978-1-4757-5927-3. Publisher's table of contents checked 2026-12-06: Ch. 13 "A Zero-Free Region for ζ(s)," pp. 84–87; Ch. 18 "The Prime Number Theorem," pp. 111–114. The 3rd edition ([Davenport2000] above) was not paginated online.
+- **[Kadiri2005]** H. Kadiri, "Une région explicite sans zéros pour la fonction ζ de Riemann," *Acta Arithmetica* 117 (2005), no. 4, 303–339, doi:10.4064/aa117-4-1. Crossref and zbMATH (id 2203388) checked 2026-12-06; constant 1/5.69693 quoted from the title record and later literature; text not read.
+- **[MossinghoffTrudgian2015]** M. J. Mossinghoff and T. S. Trudgian, "Nonnegative trigonometric polynomials and a zero-free region for the Riemann zeta-function," *Journal of Number Theory* 157 (2015), 329–349, doi:10.1016/j.jnt.2015.05.010. Crossref checked 2026-12-06; the arXiv abstract (arXiv:1410.3926, read 2026-12-06) states the region σ ≥ 1 − 1/(5.573412 log|t|) for |t| ≥ 2.
+- **[MossinghoffTrudgianYang2024]** M. J. Mossinghoff, T. S. Trudgian and A. Yang, "Explicit zero-free regions for the Riemann zeta-function," *Research in Number Theory* 10 (2024), article 11, doi:10.1007/s40993-023-00498-y. Crossref checked 2026-12-06; the arXiv abstract (arXiv:2212.06867, read 2026-12-06) states σ ≥ 1 − 1/(5.558691 log|t|) for |t| ≥ 2 and the Vinogradov–Korobov region with constant 55.241 for |t| ≥ 3.
+- **[PlattTrudgian2021]** D. Platt and T. Trudgian, "The Riemann hypothesis is true up to 3·10¹²," *Bulletin of the London Mathematical Society* 53 (2021), 792–797, doi:10.1112/blms.12460. Crossref checked 2026-12-06; text not read. Used only in Remark 3, tagged [Community].
+- **[Odlyzko]** as in §4.10.8 above: file `zeros1`, first line 14.134725142, re-read online 2026-12-06.
+
+### Statement-by-statement map
+
+| Statement on the page | Evidence and reading scope |
+| --- | --- |
+| Example 1 (identity 3+4cos θ+cos 2θ = 2(1+cos θ)²) | [Expository]; exact polynomial identity checked on 195 rational values in `verify.py`. |
+| Example 2 (three series at σ = 2, t = γ₁) | [Expository]; truncated Dirichlet series with N = 3·10⁵ and tail bound 8(log N+1)/N in `verify.py`. |
+| Example 3 (region widths; comparison constants) | [Expository]; floats in `verify.py`; constants from [MossinghoffTrudgianYang2024]. |
+| Lemma 1 (Mertens) | [Lean, read] R3, `mertensInequality`. |
+| Lemma 2 (real-axis bound with 1 + 1/e) | [Expository]; textbook proof; numerical sanity at σ ∈ {1.5, 2, 3, 5} in `verify.py`. The archive's version is Theorem 4.10.21. |
+| Lemma 3 (inverse bound) | [Lean, read] R3, `zetaInvBound_statement`. |
+| Lemma 4 (Borel–Carathéodory) | [Expository] textbook proof; Mathlib `Complex.borelCaratheodory_zero` [Lean]. |
+| Lemma 5 (24 log M / R) | [Lean, read] `logDerivBoundOnBall` (also §4.8.8.6); constants 6A and 24A/R rechecked in `verify.py`. |
+| Lemma 6 (Landau step for ζ) | [Lean, read] R3, `zfo_landau`; consumes Lemma 4.8.8.3. |
+| Lemma 7 (disc growth, M = (T+2)¹⁰) | [Lean, read] R3, `zfo_growth_ball`, `zfo_M_bound`; consumes Lemma 4.10.15; inequalities 6T + 8.9 ≤ 6(T+2) and 120000(T+2)² ≤ (T+2)¹⁰ rechecked. |
+| Lemma 8 (small heights) | [Lean, read] R3, `zeroFreeBoundedHeight`; Mathlib `riemannZeta_ne_zero_of_one_le_re`, `riemannZeta_residue_one`. |
+| Theorem 11 (c = 1/200000 for |t| ≥ t₀) | [Lean, read] R3, `zfo_large`; rational bookkeeping (37201, 4/37201 > 21/200000, far case) rechecked in `verify.py`; the numerical t₀ ≈ 60.56 uses Lemma 2 [Expository]. |
+| Theorem 12 (assembly) | [Lean, read] R3, `classicalZeroFreeRegionOfBounds`, `zeroFreeRegion`. |
+| Route to GzPNT and ψ(x) | [Lean] statements of `LogDerivRegion`, `Perron`, `RectShift`, `LaurentAtOne`, `GzPNT`; assembly `GzPNTOf.lean:60–93` read; de-smoothing to ψ stated, not proved; textbook references [MontgomeryVaughan2007, Ch. 6], [Davenport1980, Chs. 13, 18], [Titchmarsh1986, Ch. III]. |
+| Remark 3 (effective c₂) | [Community] [PlattTrudgian2021]; not used in any proof. |
+| Consumers and RH edge | [Lean, read] call lines; export-closure record above. |
