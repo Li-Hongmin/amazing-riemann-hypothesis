@@ -380,6 +380,7 @@
   - [17 companion. Kneser’s addition theorem](chapters/17-kneser.md)
   - [17 companion. Plünnecke–Ruzsa via Petridis](chapters/17-plunnecke-ruzsa.md)
   - [17 companion. Small tripling and approximate subgroups](chapters/17-small-tripling-and-approximate-subgroups.md)
+  - [17 companion. The Balog–Szemerédi–Gowers theorem](chapters/17-balog-szemeredi-gowers.md)
   - [17 companion. Finite posets, matchings, and Dilworth’s theorem](chapters/17-dilworth.md)
   - [17 companion. The LYM inequality and Sperner’s theorem](chapters/17-lym-and-sperner.md)
   - [17 companion. The Erdős–Ko–Rado theorem](chapters/17-erdos-ko-rado.md)

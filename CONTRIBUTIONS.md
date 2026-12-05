@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 17 Balog–Szemerédi–Gowers companion (2026-12-05)
+
+**Classical work.** Antal Balog and Endre Szemerédi proved that large additive energy forces a large subset with small doubling (1994). W. T. Gowers gave the first polynomial bounds in his 1998 proof of Szemerédi's theorem for four-term progressions. Benny Sudakov, Endre Szemerédi and Van H. Vu gave the graph presentation, and Yufei Zhao's textbook records it. [Versions and pages](sources/SOURCES.md#ch17-bsg-sources)
+
+**Mathlib and archive.** Yaël Dillies and Ella Yu authored the pinned `Energy.lean` (definition of additive energy and the Cauchy–Schwarz converse). Yaël Dillies and George Shakan authored the pinned Ruzsa triangle and Plünnecke–Ruzsa declarations. Levent Alpöge with Claude supplied the A2 Behrend host witness cited as background. A2 contains no use of additive energy or BSG. [Pinned declarations](sources/SOURCES.md#ch17-bsg-sources)
+
+**This book.** Hongmin Li with Claude (Anthropic) wrote the companion page: a complete proof with explicit constants C = 27·2⁴⁵ and c = 18, written with popular differences, a deterministic averaging choice, the walk-to-triple injection and one call of the published triangle inequality. The page also gives the constant ledger, three worked examples (subgroup and interval, interval plus far noise with E = 136, and a Sidon control) and the exact check script `check.py`. Independent mathematical review of the page is pending. [Textbook companion](chapters/17-balog-szemeredi-gowers.md)
+
 ## Chapter 14 Müntz–Szász power density companion (2026-12-05)
 
 **Classical work.** Herman Müntz (1914) proved Bernstein's conjecture that span{1, x^{λ_n}} is dense in C[0,1] exactly when Σ 1/λ_n diverges, using Gram determinants and the Cauchy determinant of 1841. Otto Szász (1916) extended the theorem to complex exponents and supplied the derivative-shift argument that lifts the L² statement to the uniform norm, which is the proof given here. J. M. Almira's 2007 survey and Peter Borwein and Tamás Erdélyi's 1996 full Müntz theorem give the modern textbook form and the boundary cases; Walter Rudin's textbook gives the Blaschke-product proof, cited for the statement only. [Versions and pages](sources/SOURCES.md#chapter-14-muntz-szasz-sources)
