@@ -28751,3 +28751,51 @@ Companion page [Stirling's formula in a sector](../chapters/02-stirling-in-a-sec
 - Mathlib at the A2 manifest pin `0df444a360eaa60ab8c11dca51a86af692955474`. Five files were downloaded from raw.githubusercontent at that commit on 2026-12-05 and are byte-identical to the extracted pinned tree: `Stirling.lean` (`46849279…0aac`, `tendsto_stirlingSeq_sqrt_pi` line 239), `Gamma/Beta.lean` (`a7ac57c8…4c99`, `GammaSeq_tendsto_Gamma` 335, `Gamma_mul_Gamma_one_sub` 398, `Gamma_ne_zero` 427), `Gamma/Basic.lean` (`720a9a72…3bbf`, `Gamma_add_one` 312, `Gamma_conj` 356), `Gamma/Deriv.lean` (`c2f9dd20…b5a7`, `differentiableAt_Gamma` 65), `Gamma/Deligne.lean` (`ea87e1b8…6fcb`, `Gammaℝ` 43). Statements read; bodies not read for this page. [Lean]
 - Archive A2 (Levent Alpöge with Claude), joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. `src/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LGrowthGamma.lean` (SHA-256 `60778226…7d42`), lines 1–242 read in full: `norm_Gamma_le` 9, `norm_sq_Gamma_half` 28, `half_line` 45, `norm_twistedGamma_le_of_re_eq_eleven_halves` 118, `norm_twistedGamma_le` 187 (Phragmén–Lindelöf), `Gamma_decay` 222. Consumer `LGrowthFE.lean:116–117`. [Lean, read]
 - Computations: `check.py` in run `rhbook-ch02-gamma-stirling-12060027` (no arguments, 141 assertions, under 1 s CPU). Exact checks with `fractions.Fraction` for Lemma 1 and the facts about P and Q, and double-precision checks against an independent Lanczos evaluation of Γ for every table on the page. [Checked]
+
+<a id="ch04-dirichlet-density-sources"></a>
+
+## Chapter 4 · Dirichlet's theorem on primes in progressions, in density form
+
+[English companion](../chapters/04-dirichlet-density.md) · [§4.3.2 of Chapter 4](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#432-classical-sieve-inputs-zerodensitybox-meansq-and-arithmetic-progressions)
+
+### Archive declarations read (A2, `lean.tar.gz` SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`)
+
+Paths relative to `lean/src/`. R3 = proof body read line by line on 2026-12-06; R2 = statement read. File hashes are SHA-256 of the read-only archive files.
+
+| Declaration | File | Lines | SHA-256 | Reading |
+| --- | --- | --- | --- | --- |
+| `DirDensity`, `LogDensity`, `APLogDensity`, `LogToDir`, `HostDensityArith`, `HostDensity` | `Formalism/DirichletDensity/Statement.lean` | 10–52 | `e42ec02a…fa89` | R2 |
+| `Formalism.HF.apLogDensity` and its lemmas | `Formalism/DirichletDensity/DirichletDensityProofs/APLogDensity.lean` | 12–167 | `b5826977…3e35` | R3 |
+| `dirichlet_density_of_log_density`, `logToDir` | `Formalism/DirichletDensity/DirichletDensityProofs/LogToDir.lean` | 10–197 | `56477fa3…5645` | R3 |
+| `hda_card_qc`, `hda_log`, `hostDensityArith_of` | `Formalism/DirichletDensity/DirichletDensityProofs/HostDensityArith.lean` | 10–219 | `0a31478f…a801` | R3 |
+| `dirDensity_congr`, `frob_iff_chi`, `hostDensity_of` (uses `hostFrob`, R2) | `Formalism/DirichletDensity/DirichletDensityProofs/HostDensity.lean` | 11–67 | `93fe0ad0…8703` | R3 |
+| `Formalism.HF.Final` aggregator | `Formalism/DirichletDensity/HostDensityArith.lean` | 8–18 | `e5ab966a…a77b` | R3 |
+| `not_summable_one_div_primes_eq_neg_one` | `Development/AbelianVarietyTheory/Proofs/FoundationProofs/NotSummableInvPrimesCongrNegOne.lean` | 11–65 | `a8af384b…b167` | R3 |
+| `GlobalTheory.T.not_summable_inv_primes_congr_neg_one` | `Development/AbelianVarietyTheory/Proofs/FoundationProofs/NotSummableInvPrimesCongrNegOneStatement.lean` | 9–10 | `df3bbe57…508c` | R3 |
+| `GlobalTheory.EisM.lseries_ne_zero_edge` (consumer) | `Development/AbelianVarietyTheory/Proofs/FoundationProofs/LseriesNeZeroReGeOneOfPositivity.lean` | 21–116 (R3 for 85–116) | `ec9c2152…78d9` | R2 |
+
+Export closure (tool of run rhbook-ch19-dm-fix-r3-1123e-11231612, 2026-12-06, two runs of about 194 s CPU): `Formalism.HF.apLogDensity`, `GlobalTheory.T.not_summable_inv_primes_congr_neg_one`, `GlobalTheory.EisM.lseries_ne_zero_edge` and `DirichletCharacter.LFunction_apply_one_ne_zero` are reachable from `riemannHypothesis`; `Formalism.HF.logToDir`, `Formalism.HF.P.dirichlet_density_of_log_density` and `Formalism.HF.Final.hostDensity` are not in the export.
+
+### Pinned Mathlib (`0df444a360eaa60ab8c11dca51a86af692955474`)
+
+Each file was fetched from raw.githubusercontent.com at the pin and matched byte for byte with a local checkout.
+
+| File | Declarations cited | SHA-256 |
+| --- | --- | --- |
+| `Mathlib/NumberTheory/LSeries/PrimesInAP.lean` (Michael Stoll, 2024) | `residueClass` :88–89, `summable_residueClass_non_primes_div` :181, `LFunctionResidueClassAux` :259–262, `continuousOn_LFunctionResidueClassAux` :289, `eqOn_LFunctionResidueClassAux` :304, `not_summable_residueClass_prime_div` :379, `forall_exists_prime_gt_and_eq_mod` :443 | `0c976af9…e734` |
+| `Mathlib/NumberTheory/LSeries/Nonvanishing.lean` (Michael Stoll, David Loeffler) | `zetaMul_nonneg` :106, `F_neg_two` :190, `norm_LFunction_product_ge_one` :308, `LFunction_ne_zero_of_one_le_re` :398, `LFunction_apply_one_ne_zero` :406 | `945a2fd2…f5a9` |
+| `Mathlib/NumberTheory/LSeries/Positivity.lean` (Michael Stoll) | `LSeries_positive_of_differentiable_of_eqOn` :107 | `80ccf003…3e9c` |
+| `Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean` (Michael Stoll) | `sum_char_inv_mul_char_eq` :80 | `8c28bee6…341b` |
+
+### Classical sources [Paper]
+
+- **[Dirichlet1837]** P. G. Lejeune Dirichlet, read to the Berlin Academy on 27 July 1837 and published in *Abhandlungen der Königlich Preussischen Akademie der Wissenschaften von 1837*, pp. 45–81 (bibliographic data as given by the translator). English translation by Ralf Stephan, “There are infinitely many prime numbers in all arithmetic progressions with first term and difference coprime”, [arXiv:0808.1408v2](https://arxiv.org/abs/0808.1408v2) (2014), 22 pp., SHA-256 `11ad87a3…dad2`, read 2026-12-06. §10 (PDF pp. 19–21) treats the series of the “third class” (complex characters) by the positivity of the product of all series; §11 (PDF pp. 21–22) reduces the “second class” (real characters) to binary quadratic forms.
+- **[Serre1973]** J.-P. Serre, *A Course in Arithmetic*, GTM 7, Springer 1973, Chapter VI, read 2026-12-06 in the PDF with SHA-256 `0a3d61af…d839` (same file as the earlier entries). §2.3, Proposition 7, p. 67 (Landau's theorem for Dirichlet series with positive coefficients); §3.4, Lemma 6 and Proposition 13, p. 72 (the product of all L-functions has positive integral coefficients); Theorem 1, p. 73 (L(1, χ) ≠ 0); §4.1, definition of density and Theorem 2, p. 73, Corollary p. 74; §4.2, Lemma 8 and §4.3, Lemma 9, pp. 74–75; §4.5, p. 76 (natural density, and the primes with first digit 1, Dirichlet density log₁₀ 2, attributed there to Bombieri).
+- **[TaoNotes1]** T. Tao, “254A, Notes 1: Elementary multiplicative number theory” (23 November 2014), [blog post](https://terrytao.wordpress.com/2014/11/23/254a-notes-1-elementary-multiplicative-number-theory/), retrieved 2026-12-06, page SHA-256 `b65bb784…178d` (dynamic page). Theorems 65–67 (Dirichlet's theorem in Euclid, Euler and Mertens form), Theorem 73 (non-vanishing), Proposition 76 with the product bound (78), Corollary 77 (complex characters), and the real-character argument (79)–(83) with Remark 78.
+- **[Tao2014]** (254A Notes 2, existing entry) §2 eq. (21) for ζ(s) = s/(s − 1) − s∫₁^∞ {t} t^(−s−1) dt.
+- **[Leech1957]** J. Leech, “Note on the distribution of prime numbers”, *J. London Math. Soc.* s1-32 (1957), 56–58, doi:10.1112/jlms/s1-32.1.56. Crossref metadata checked 2026-12-06; text not read. The first prime 26861 at which π(p; 4, 1) > π(p; 4, 3) is recomputed by `check.py`.
+- **NIST DLMF §5.4**, eq. (5.4.19), Gauss's formula for ψ(p/q), retrieved 2026-12-06 (SHA-256 `178d0556…6d0a`), used in `check.py` in an equivalent form to evaluate L(1, χ) = −(1/N) Σₐ χ(a) ψ(a/N).
+
+### Computation
+
+`check.py` in run `rhbook-ch04-dirichlet-density-12060057` (no arguments, standard library, about 26 s CPU single-threaded, 324 assertions, SHA-256 `171f77ac…082a`): exact prime counts to 10⁷ modulo 4, 5 and 12; Chebyshev's first crossing 26861; L(1, χ) against closed forms; nonnegativity of Σ_(d|n) χ(d) to 10⁵ and the hyperbola bound; ∏_χ L(s, χ) ≥ 1; logarithmic and Dirichlet density at s down to 1.0001, with the slope of the logarithmic density checked against values at s = 1. [Checked]

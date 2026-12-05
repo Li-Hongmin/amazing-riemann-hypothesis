@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 4 Dirichlet's theorem in density form (2026-12-06)
+
+**Classical work.** P. G. Lejeune Dirichlet (1837) proved that every progression a + nN with gcd(a, N) = 1 contains infinitely many primes, introducing characters and L-series, the product argument for complex characters and the class-number argument for real ones; Ralf Stephan's English translation (arXiv 2008/2014) is the edition read. Jean-Pierre Serre's *Course in Arithmetic* (1970/1973) gives the density form and the Landau positivity proof; Terence Tao's 254A Notes 1 (2014) give the elementary hyperbola proof for real characters; John Leech (1957) found the first sign change 26861 of π(x; 4, 1) − π(x; 4, 3).
+
+**Mathlib and archive.** Michael Stoll's `PrimesInAP.lean` (Dirichlet's theorem and the residue-class auxiliary function) and Stoll and David Loeffler's `Nonvanishing.lean` (L(s, χ) ≠ 0 on Re s ≥ 1) are the pinned Mathlib inputs. The A2 archive (Levent Alpöge with Claude) proves `Formalism.HF.apLogDensity`, `Formalism.HF.logToDir`, the Legendre-symbol density 1/8 and its Frobenius transfer, and uses the first through `not_summable_one_div_primes_eq_neg_one` in the Eisenstein edge nonvanishing.
+
+**This book.** Hongmin Li with Claude (Anthropic) wrote the companion page [Lean, read]: self-contained real-variable proofs of orthogonality, continuation to s > 0 by Abel summation, L(1, χ) ≠ 0 for complex and real characters (with the explicit bound |Σ a_n/√n − 2√x L(1, χ)| ≤ 10N + 1), the logarithmic density and the passage to Dirichlet density on the archive's route, an R3 reading of the archive bodies and their consumer, export-closure reachability, and a 324-assertion numerical certificate (`check.py`, run `rhbook-ch04-dirichlet-density-12060057`) with counter-controls modulo 4, 5 and 12. [Checked]
+
 ## Chapter 2 Stirling's formula in a sector companion (2026-12-06)
 
 **Classical work.** James Stirling's formula for n!, Jacques Binet's integrals for log Γ, Edmund Whittaker and George Watson's Stirling series (§12.33) and its extension to the sector |arg z| ≤ π − Δ (§13.6), and Emil Artin's real-axis bound 0 < μ(x) < 1/(12x) are the classical sources. The NIST DLMF (§5.11) records the sector expansion and the vertical-line asymptotic. [Versions and locations](sources/SOURCES.md#ch02-gamma-stirling-sector-sources)

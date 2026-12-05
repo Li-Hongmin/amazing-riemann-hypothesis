@@ -396,6 +396,8 @@ Notice the dyadic lower bound $q > U^{1/2}$, which means $\frac{1}{2}\log U < \l
    \le C\,y\,\log y\,\lvert P \rvert$$
    [Lean, read].
 
+**Why these prime sets are infinite.** The companion [Dirichlet's theorem on primes in progressions, in density form](04-dirichlet-density.md) proves that every primitive class $a \bmod N$ receives the share $1/\varphi(N)$ of the primes, as a logarithmic and as a Dirichlet density, from character orthogonality and $L(1,\chi)\ne0$ (complex characters by the positivity of $\prod_\chi L(s,\chi)$, real characters by the hyperbola method). It reads the archive's `Formalism.HF.apLogDensity` and `Formalism.HF.logToDir` (`src/Formalism/DirichletDensity/DirichletDensityProofs/`) at R3, together with the Legendre-symbol corollary `HostDensityArith` for three primes $q_i\equiv3 \bmod 4$ [Lean, read]. These density statements are not used by the host-field argument of this chapter; their only archive consumer is the Eisenstein edge nonvanishing `lseries_ne_zero_edge`.
+
 ### 4.3.3 Frames, CM host fields, and the window bound interface
 
 We finally state the field-theoretic structures linking `P13` to `VWin` (`P12`) and `core_gm` (`P6`).
