@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 4 Guinand–Weil explicit formula and Weil's positivity criterion (2026-12-06)
+
+**Classical work.** A. P. Guinand studied the explicit formula in a general setting (1942) and gave a summation formula for prime numbers (1948). André Weil (1952) proved the explicit formula for Hecke L-functions and the criterion that the Riemann hypothesis is equivalent to the positivity of the zero sum on functions F₀ ∗ F₀(−·). Enrico Bombieri (2000) gave the strict form of the criterion, a proof of the converse through Li's criterion, and positivity for support shorter than log 2, following H. Yoshida (1992).
+
+**Mathlib and archive.** The Fourier inversion theorem `Continuous.fourierInv_fourier_eq` and David Loeffler's completed zeta function with its functional equation are the pinned Mathlib inputs. The A2 archive (Levent Alpöge with Claude) has no Guinand–Weil formula and no Weil positivity criterion; its explicit formula `ExplicitS` is one-sided and serves the prime number theorem in progressions. `GlobalTheory.WeilCriterion` in the archive is a different theorem with the same name. Andrew Odlyzko's table of zeros supplies the numerical data.
+
+**This book.** Hongmin Li with Claude (Anthropic) wrote the companion page [Expository]: a full proof of the Guinand–Weil formula for an explicit admissible class containing C²_c(ℝ) and all Gaussians, with the digamma bound derived from the book's Stirling page and good heights from the truncated-formula page; a full proof of Weil's criterion in both directions, where the converse uses modulated Gaussians with a centre chosen so that one off-line pair dominates and a scale chosen so that its phase is −1, followed by a continuity estimate that passes from Gaussians to C_c^∞; numerical checks of the formula to 10⁻¹¹ with 10³ and 10⁵ zeros, the truncation error in the number of zeros, Weil-functional values for Gaussian and compactly supported test functions, and anti-controls. [Page](chapters/04-guinand-weil-explicit-formula-positivity.md) · [Source register](sources/SOURCES.md#ch04-guinand-weil-sources)
+
 ## Chapter 3 Riemann–von Mangoldt formula and zero counting (2026-12-06)
 
 **Classical work.** Bernhard Riemann (1859) stated the approximate number of zeros up to height T. Hans von Mangoldt proved it in 1895 and with an O(log T) remainder in 1905. Ralf Josef Backlund (1914, 1918) gave the argument through sign changes of Re ζ and sharper constants, and Timothy Trudgian (2014) records the later constants. Harold Davenport (Chapter 15) and Terence Tao (246B Notes 4, Exercise 17) are the textbook presentations; A. M. Odlyzko's zero table supplies the numerical data. [Source register](sources/SOURCES.md#ch03-riemann-von-mangoldt-sources)

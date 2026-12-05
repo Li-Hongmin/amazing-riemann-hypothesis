@@ -28974,3 +28974,37 @@ No pinned Mathlib or A2 declaration states Landau's global theorem, the Landau�
 | `logDensityM_proof'` | `PNTFinal.lean:18` | <code>9640f2f48b38cca2…</code> | Consumer |
 
 No pinned Mathlib or A2 declaration states the Riemann–von Mangoldt formula, S(T) or Backlund's bound; those are textbook proofs on the page. No RH dependency edge is claimed.
+
+<a id="ch04-guinand-weil-sources"></a>
+
+## Chapter 4 · The Guinand–Weil explicit formula and Weil's positivity criterion
+
+[English companion](../chapters/04-guinand-weil-explicit-formula-positivity.md) · [Truncated explicit formula companion](../chapters/04-truncated-explicit-formula-pnt.md) · [Chapter 14, §14.1.2](../chapters/14-masullos-trace-formula-route.md#1412-why-weilconnes-need-positivity-whereas-masullo-tries-to-filter-by-strips)
+
+### Literature (checked 2026-12-06)
+
+- **[Guinand1942]** A. P. Guinand, "Summation formulae and self-reciprocal functions (III)", *Quarterly Journal of Mathematics* os-13 (1942), no. 1, 30–39, doi:10.1093/qmath/os-13.1.30 (Crossref record checked). Cited through Bombieri's attribution [Bombieri2000Weil, p. 183]: "In 1942, A.P. Guinand [2] studied for the first time the Explicit Formula in a general setting". Text not read.
+- **[Guinand1948]** A. P. Guinand, "A summation formula in the theory of prime numbers", *Proceedings of the London Mathematical Society* (2) 50 (1948), 107–119, doi:10.1112/plms/s2-50.2.107 (Crossref: volume s2-50, issue 1, pp. 107–119). Publisher access only (Wiley and OUP return 403; no open copy found); content not read, and no statement on the page depends on it [Open].
+- **[Weil1952]** as registered for Chapters 14–15 (Lund, Tome supplémentaire dédié à M. Riesz, 1952, pp. 252–265; Œuvres II, pp. 48–61). The transcription PDF (SHA-256 <code>1edd4a831d2fcc3a5d01d82d7bbb933b7916b84d4e87b60bbe144dd883c8ce26</code>, identical to the registered copy) has no original page numbers; transcription pages: conditions (A), (B) on p. 6 (F piecewise C¹, mean value at jumps; F, F′ = O(e^(−(1/2+b)|x|)) for some b > 0); equation (11), the explicit formula, on p. 8; the positivity lemma ("Pour que L(s) satisfasse à l'hypothèse de Riemann, il faut et il suffit que la valeur commune des deux membres de (11) soit ≥ 0 pour toute fonction F de la forme F₀(x) ∗ F₀(−x) …") on p. 9, with the converse proof on pp. 9–10 using Ψ₀(z) = P(z)e^(−Az²), P(z) = zQ(z)Q(−z). [Text](https://denisevellachemla.eu/transc-Weil-1952.pdf)
+- **[Bombieri2000Weil]** E. Bombieri, "Remarks on Weil's quadratic functional in the theory of prime numbers, I", *Atti della Accademia Nazionale dei Lincei. Rendiconti Lincei. Matematica e Applicazioni* (9) 11 (2000), no. 3, 183–233 (Zbl 1008.11034, MR1841692; no DOI). Open PDF at BDIM, SHA-256 <code>20bd544fc5297766966630092aba4c1e10c6a7e663d14be89bbe1d0c8220b7fd</code>, 53 PDF pages, printed page = PDF page + 180. Checked: Guinand attribution p. 183; Yoshida's 1992 study of the form on [−t, t] p. 184; §2 "The Guinand–Weil Explicit Formula" pp. 186–190 (test functions in C₀^∞((0, ∞)), Mellin transform ∫f(x)x^(s−1)dx); §3 Theorem 1 (strict form of Weil's criterion) p. 191 with proof pp. 191–193 (RH ⇒ positivity directly; converse sketched via Li's criterion, "can be obtained by a modification of Weil's proof"); §12 Theorem 12 (positivity for support in an interval of length < log 2) p. 226. Distinct from **[Bombieri2000]** (the Clay problem description). [BDIM record](http://www.bdim.eu/item?id=RLIN_2000_9_11_3_183_0)
+- **[PlattTrudgian2021]** as registered for the zero-free-region page. Zero ordinates from Odlyzko's `zeros1` (first 10⁵ zeros), SHA-256 <code>3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632</code>, the same file as for the truncated-formula page.
+
+### Pinned Mathlib (commit `0df444a360eaa60ab8c11dca51a86af692955474`)
+
+`Continuous.fourierInv_fourier_eq` (`Mathlib/Analysis/Fourier/Inversion.lean:174`; file SHA-256 <code>c16e758b0c905129a50059a319bedab96c3246474ef8f7ea8a9f40cda544ea01</code>, identical to raw@pin): for continuous integrable f with integrable Fourier transform 𝓕f(ξ) = ∫e^(−2πiuξ)f(u)du, the inverse transform of 𝓕f is f. Used as input (F). Inputs (I1), (I3) are the Mathlib declarations registered for the truncated-formula page.
+
+### Archive declarations read (A2; paths relative to `lean/src/`)
+
+| Declaration | File and lines | SHA-256 | Reading |
+|---|---|---|---|
+| `exLF`, `exOrd`, `exKer`, `explicitFormulaConstant` | `Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/PNTExplDefs.lean:12–20` | <code>33b835db0e53e804…</code> | definitions read in full |
+| `ExplicitS`, `ZeroSum` | `…/JacobiCharacterSums/DeuringHeilbronnM.lean:53–66, 92–103` | <code>c0de0ec90621331a…</code> | definitions read in full |
+| `smoothed_explicit_formula` | `…/JacobiCharacterSums/PNTExplMain.lean:15` | <code>266a5e952735941c…</code> | statement (R2); body read in §4.10 |
+| `explicitS_proof'`, `pnt_progressions_relative_weak_holds` | `…/JacobiCharacterSums/PNTFinal.lean:16–24` | <code>9640f2f48b38cca2…</code> | read in full (R3) |
+| `GlobalTheory.WeilCriterion` (homonym: invariant measures on G/H) | `Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/WeilCriterionInvariantMeasureHomogeneousSpace.lean:9–215` | <code>e46a44f536228617…</code> | namespace and statements read (R2) |
+
+A search of `lean/src` (2026-12-06) for `guinand`, `weil_explicit`, `weil_positiv`, `weil_criterion`, `WeilQuadratic`, `weil_distribution`, `zeroSide` and `sum_over_zeros` (case-insensitive) found no Guinand–Weil formula and no Weil positivity criterion. Note: `PNTFinal.lean:20, 24` now read `deuringHeilbronnMB_proof'`, while the truncated-formula page quotes `deuringHeilbronnM_proof'`.
+
+### Numerics
+
+`numerics.py` in run `rhbook-ch04-weil-explicit-positivity-12060303` (no arguments, pure Python, 3.9 s CPU) checks the zero-table hash, the digamma routine against three exact values, and asserts every comparison printed on the page. Log: `evidence/numerics-out.txt`.
