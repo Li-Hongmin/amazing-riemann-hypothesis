@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 3 Landau oscillation theorem (2026-12-06)
+
+**Classical work.** Edmund Landau (1905) proved that a Dirichlet series with nonnegative coefficients is singular at the real point of its line of convergence, extending G. Vivanti and A. Pringsheim's theorem for power series. Erhard Schmidt (1903) proved that ψ(x) − x is of size x^(1/2) in both directions infinitely often, and George Pólya (1930) studied the sign of the remainder and the number of its sign changes. Hugh L. Montgomery and Robert C. Vaughan (Theorems 1.7 and 15.2–15.3) and D. V. Widder (Chapter II, Theorem 5b) are the textbook presentations followed here; M. Grześkowiak, J. Kaczorowski, Ł. Pańkowski and M. Radziejewski record the history of the sign-change counts, and A. M. Odlyzko's zero table supplies the numerical data. [Source register](sources/SOURCES.md#ch03-landau-oscillation-sources)
+
+**Archive.** Levent Alpöge with Claude's A2 archive supplies the windowed replacements read in the comparison section: `PoleData`, `landau_window`, `landau_nearest`, `landau_coeff` and `mellin_ramp`. It contains no formal version of Landau's global theorem. [Declaration map](sources/SOURCES.md#ch03-landau-oscillation-sources)
+
+**Hongmin Li with Claude [Expository].** Wrote the English companion: Landau's theorem in Laplace–Stieltjes form with full proof, the Landau–Pólya continuation principle, Schmidt's oscillation theorem with the first-zero constant 1/|ρ₁| and its global one-sided corollary, the sign changes of Σ(Λ(n) − 1), two controls without positivity, and a point-by-point comparison with the windowed argument of Chapter 3. Also wrote a no-argument numerical certificate (16 checks), including the explicit formula for the Riesz remainder G checked with 10⁴ zeros. No new result is claimed. [Textbook section](chapters/03-landau-oscillation.md#landau-oscillation)
+
 ## Chapter 4 truncated explicit formula and the prime number theorem with classical error term (2026-12-06)
 
 **Classical work.** Bernhard Riemann (1859) wrote primes as a sum over zeros; Hans von Mangoldt (1895) proved the explicit formula for ψ; Charles-Jean de la Vallée Poussin (1899) derived the error term x·exp(−c√log x); Helge von Koch (1901) showed that the Riemann hypothesis gives an error of order √x log²x, which Lowell Schoenfeld (1976) made explicit with constant 1/(8π). Harold Davenport's and Terence Tao's treatments of the truncated formula were used for comparison, and Andrew Odlyzko's table of zeros, with the verification of RH to 3·10¹² by David Platt and Timothy Trudgian, for the examples. [Versions and pages](sources/SOURCES.md#ch04-truncated-explicit-formula-sources)
