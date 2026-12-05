@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 17 Erdős–Rado sunflower lemma (2026-12-05)
+
+**Classical work.** Paul Erdős and Richard Rado supply the finite delta-system argument. Ryan Alweiss, Shachar Lovett, Kewen Wu and Jiapeng Zhang supply the historical modern improvement cited in the notes. [Journal editions](sources/SOURCES.md#ch17-sunflower-sources)
+
+**Community and archive contributions.** Mathlib contributors supply the finite-set and pigeonhole bodies. The Behrend file credits Yaël Dillies and Bhavik Mehta. Levent Alpöge with Claude supply the A2 host construction that uses the sphere witness and the separate cycle-count proof that uses disjoint union cardinality. [Pinned sources and calls](sources/SOURCES.md#ch17-sunflower-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English uniform proof, layer estimate, edge examples, repeated-entry check and forbidden-pattern comparisons. Checked the journal pages and mapped the pinned finite-set proof bodies and the actual sphere and disjoint-union consumers. [English companion](chapters/17-erdos-rado-sunflower.md)
+
 ## Chapter 9 Minkowski’s second theorem (2026-12-05)
 
 **Classical work.** Hermann Minkowski supplies the product theorem and the adapted-coordinate precedent. Iskander Aliev and Martin Henk give the modern statement, the cross-polytope comparison and the lattice normalization. [Classical references](sources/SOURCES.md#ch09-successive-minima-sources)

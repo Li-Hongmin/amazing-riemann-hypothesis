@@ -371,6 +371,7 @@
   - [17 companion. The LYM inequality and Sperner’s theorem](chapters/17-lym-and-sperner.md)
   - [17 companion. The Erdős–Ko–Rado theorem](chapters/17-erdos-ko-rado.md)
   - [17 companion. Bollobás’s set-pair inequality](chapters/17-bollobas-set-pairs.md)
+  - [17 companion. The Erdős–Rado sunflower lemma](chapters/17-erdos-rado-sunflower.md)
   - [17 companion. The Kruskal–Katona shadow theorem](chapters/17-kruskal-katona.md)
   - [17 companion. Delsarte’s bound in binary Hamming space](chapters/17-delsarte-hamming-bound.md)
   - [17 companion. Janson’s inequality for no occurrences](chapters/17-janson-inequality.md)

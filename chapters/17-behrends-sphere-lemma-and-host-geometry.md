@@ -175,6 +175,10 @@ On a fixed finite set of integers, each forbidden triple for `NoRel` defines the
 
 The Bollobás companion selects pairs of disjoint finite sets under a two-sided cross condition and charges each pair one reciprocal binomial coefficient. A uniform random linear order of the common ground set makes the pair events disjoint, which proves the unit budget and the sharp uniform bound with pairs of different unions allowed. The host’s bounded-ratio relation exclusion keeps its separate sphere and encoding supply below. [Bollobás set-pair companion](17-bollobas-set-pairs.md) · [Declaration map](../sources/SOURCES.md#ch17-bollobas-sources)
 
+<a id="p13-sunflower-companion"></a>
+
+A sunflower asks for several distinct sets with the same intersection in each pair. The Erdős–Rado companion proves the classical bound by a maximal disjoint subfamily, a transversal incidence count and deletion of a common element. This is finite-family background. The encoded sphere below supplies the integer set used in the host. [Sunflower companion](17-erdos-rado-sunflower.md) · [Declaration map](../sources/SOURCES.md#ch17-sunflower-sources)
+
 Pause and test whether a naive construction of $T_2 \subset \{1, \dots, N\}$ ($N := \lfloor n_0 / (4 L_w) \rfloor$)
 could satisfy both `NoRel T2 Lw` and $\lvert T_2 \rvert \ge x^{-\varepsilon}\,\varphi.\mathrm{ord}$ [Expository]:
 
