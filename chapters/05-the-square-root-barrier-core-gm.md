@@ -1028,6 +1028,10 @@ The cyclic group also controls sums of monomials over an entire finite field. Th
 
 The Frobenius orbit supplies a second kind of basis with cyclic-shift coordinates. The companion proves its existence in every characteristic, calculates two examples, and derives the trace-dual orbit. [Finite-field normal bases and their trace duals](05-finite-field-normal-bases.md)
 
+<a id="hasse-davenport-lifting-companion"></a>
+
+Composing a multiplicative character with the norm and an additive character with the trace lifts a Gauss sum from $\mathbb F_q$ to $\mathbb F_{q^m}$. The companion proves the Hasse–Davenport relation $G_{q^m}=(-1)^{m-1}G_q^m$ by an Euler product over monic polynomials, including the sign, the case $p\mid m$ and both trivial-character conventions. [The Hasse–Davenport lifting relation](05-hasse-davenport-lifting.md)
+
 **Motivation.** The preceding subsection evaluates a trace to obtain the exponent of an additive character. The trace starts as the matrix trace of multiplication. Changing from coefficient coordinates to values under embeddings explains why powers of Frobenius can compute the same number.
 
 **Examples [Expository].** Use column vectors throughout.

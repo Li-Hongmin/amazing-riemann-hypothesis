@@ -27738,3 +27738,48 @@ The Mathlib revision in the A2 manifest is <code>0df444a360eaa60ab8c11dca51a86af
 | Modern comparison | The 2021 journal theorem gives the named historical improvement. The chapter proves the classical bound and the layer estimate. |
 
 **Search scope.** A text search of the pinned Mathlib and A2 Lean trees for sunflower, delta-system and common pair-intersection wording, together with inspection of the finite set-family module list, found no matching declaration or host call. The [Lean, read] labels mark only the listed proof bodies or local ranges. The companion’s complete proofs are [Expository]. Source reading did not include kernel replay, compiled Main reachability or an assessment of deeper RH inputs.
+
+<a id="ch05-hasse-davenport-lifting-sources"></a>
+
+## Chapter 5 The Hasse–Davenport lifting relation
+
+[Companion](../chapters/05-hasse-davenport-lifting.md) · [Archive A2](#a2)
+
+The companion's theorem and lemmas are [Expository]. Literature was read online on 2026-12-05. File hashes are SHA-256 of the copies downloaded that day.
+
+| Textbook statement | Source and use |
+| --- | --- |
+| Conventions, $\chi(0)=0$, trivial-character values | [Paper] Conrad, introduction, p. 1, gives $G=-1$, $0$, $q-1$ for the three trivial cases. [Expository] The book fixes $\chi(0)=0$ for every character, including the trivial one. |
+| First calculation $\mathbb F_3\to\mathbb F_9$ | [Expository] Norm $u^2+v^2$, trace $2u$, column sums $2,-1,-1$ and $G_K=3$. It agrees with the value at $b=1$ in [§5.3.1.7](../chapters/05-the-square-root-barrier-core-gm.md#5317-trace-pairings-and-the-additive-input-to-gauss-sums). The run's exact script confirms it. |
+| Lemma 1, norm and trace onto, lifts nontrivial | [Expository] Cyclic-group proof of norm surjectivity and the degree argument for the trace, consuming [§5.3.1.6](../chapters/05-the-square-root-barrier-core-gm.md#5316-cyclic-multiplicative-groups-of-finite-fields) and [§5.3.1.8](../chapters/05-the-square-root-barrier-core-gm.md#5318-why-the-finite-field-trace-is-a-frobenius-sum). [Lean, read] Compared with `FiniteField.norm_surjective` and `Algebra.trace_surjective` below. |
+| Lemmas 2 and 3, orbits and sorting by minimal polynomial | [Expository] Classical finite-field facts, written out with the Frobenius sum and product. |
+| Lemma 4, the function $\lambda$ and $L(t)=1+Gt$ | [Paper] Shurman, Definition 4.1, p. 4, and Proposition 4.2, pp. 4–5, with $\lambda(f)=\psi(c_1)\chi(c_d)$ for $f=X^d-c_1X^{d-1}+\cdots+(-1)^dc_d$. [Expository] The book's $s(f)$ and $n(f)$ are Shurman's $c_1$ and $c_d$. |
+| Lemma 5, Euler product and logarithmic derivative | [Paper] Shurman, Proposition 4.2 and the proof of Theorem 5.1, pp. 4–5. [Expository] Truncated proof modulo $t^{N+1}$. |
+| Theorem | [Paper] Davenport–Hasse (0.8), p. 153. Their (0.3) on p. 152 defines $\tau=-\sum_{a\ne0}\chi(a)e(a)$, so (0.8) is $-G_K=(-G)^r$. Conrad, Theorem 3.1, p. 3, proof pp. 3–4, by an $L$-function modulo $T^2$, assuming $\chi$ or $\psi$ nontrivial. Shurman, Theorem 5.1, p. 5. Conrad p. 4 compares his proof with Ireland–Rosen, Chapter 11, §4. |
+| Boundary cases | [Expository] $m=1$, the two trivial-character conventions, the failure for both characters trivial and the $\mathbb F_{27}$ sign. Davenport–Hasse footnote 2 on p. 152 records their convention $\chi^0(0)=1$ with the sum over $a\ne0$. The run's script checks 3299 nontrivial pairs and the both-trivial failure. |
+| Product formula | [Paper] Davenport–Hasse (0.9₁), p. 153. Mentioned for contrast, not proved. |
+
+**Literature.**
+
+- [Paper] H. Davenport and H. Hasse, “Die Nullstellen der Kongruenzzetafunktionen in gewissen zyklischen Fällen,” *J. reine angew. Math.* **172** (1935), 151–182, DOI 10.1515/crll.1935.172.151. Read in the Göttingen digital scan, pp. 152–153. Page images: p. 152 `6579a48c395a24d33dbabac59cd6e86af2b71614daa483bfb5ddd16ab654ffeb`, p. 153 `3f4ab8e77f0d312a2d47c9f1f7c78a83c28cb9b08a1f94c8d5c5406cabe84d7b`. The proof in their §3 was not read. [Scan](https://gdz.sub.uni-goettingen.de/id/PPN243919689_0172)
+- [Paper] K. Conrad, “$L$-functions for Gauss and Jacobi sums,” undated notes, 5 pp., PDF `0d076d8026bd0dddb1076aa955221a0f0e9d6542d71c6b7299ddaa32f404ac46`. [Notes](https://kconrad.math.uconn.edu/blurbs/gradnumthy/LfunctionGaussJacobi.pdf)
+- [Paper] J. Shurman, “The Hasse–Davenport relation,” Reed College Math 361 notes, undated, 5 pp., PDF `754c8c9dd04041ee0240b24a9b2606cfaefafbbf6e9667456ca54a3d0262a227`. [Notes](https://people.reed.edu/~jerry/361/lectures/hassedav.pdf)
+- [Community] K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., GTM 84, Springer, 1990, Chapter 11, §4. Section located through Conrad p. 4. The book's page was not read.
+- [Community] B. C. Berndt, R. J. Evans and K. S. Williams, *Gauss and Jacobi Sums*, Wiley, 1998, Theorem 11.5.2, p. 360, and A. Weil, *Bull. Amer. Math. Soc.* **55** (1949), 497–508, pp. 503–505. Both are cited by A. Hoshi and K. Kanai, arXiv:2105.14872v2, Theorem 1.1, p. 2, PDF `dbe4fb36b6ec8f97116f92138945d57d0dd72ccd81bd4caaf2a4ac8e4890e158`. Neither book page was read.
+- [Community] R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Cambridge, 1997, §5.2 on pp. 192–204 by the table of contents. The theorem number was not seen.
+
+**Pinned Lean reading.** A2 `lean/lake-manifest.json` SHA-256 `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The Mathlib tarball at that commit has SHA-256 `4906567b829fea7e354022c603aeebead7dd2f4ad1a39a91cc42ffae5de46326`. A2 paths start at `lean/src/`.
+
+| Declaration | File, lines, file SHA-256 and reading |
+| --- | --- |
+| `FiniteField.algebraMap_norm_eq_pow`, `unitsMap_norm_surjective`, `norm_surjective` | Mathlib `FieldTheory/Finite/GaloisField.lean:224–255`, `4adddf6d…c6dd`. [Lean, read] R3. Norm as the power $(|K'|-1)/(|K|-1)$, a kernel bound in the cyclic unit group, and the value $0$. Authors credited in the file: Aaron Anderson, Alex J. Best, Johan Commelin, Eric Rodriguez, Ruben Van de Velde. |
+| `FiniteField.trace_to_zmod_nondegenerate`, `algebraMap_trace_eq_sum_pow`, `algebraMap_norm_eq_prod_pow`, `algebraMap_norm_eq_pow_sum` | Mathlib `FieldTheory/Finite/Trace.lean:37–72`, `eef72988…cfd8`. [Lean, read] R3. Frobenius sum and product via the automorphism bijection. Author: Michael Stoll. |
+| `Algebra.trace_ne_zero`, `Algebra.trace_surjective` | Mathlib `RingTheory/Trace/Basic.lean:517–526`, `685fb387…e9d9`. [Lean, read] Body read; the nondegeneracy equivalence it cites remains [Lean]. Author: Anne Baanen. |
+| `gaussSum`, `gaussSum_mulShift`, `gaussSum_mulShift_eq`, `gaussSum_mul_gaussSum_eq_card` | Mathlib `NumberTheory/GaussSum.lean:72–86, 188–201`, `710816aa…5186`. [Lean, read] Definition, shift and product identity, used for the modulus remarks. Author: Michael Stoll. |
+| `FiniteField.primitiveChar` | Mathlib `NumberTheory/LegendreSymbol/AddCharacter.lean:212–230`, `19b06c19…808d`. [Lean, read] Trace composed with a primitive prime-field character. Already read in §5.3.1.7. |
+| `Formalism.HermitianLatticeCounting.P.s5a4_norm_fiber`, `s5a4_herm_rec`, `hermitian_sphere_count` | `Formalism/FlagUnipotentLattices/MinkowskiFactorialBounds/IntegerGroupLocalParametrization.lean:652–740`, `94e276d4…3cac`. [Lean, read] R3. The only A2 call of `FiniteField.norm_surjective` (line 659), used for equal fibre sizes over nonzero values in a quadratic extension. Consumed at lines 723, 735 and 740. Compiled reachability from `Main` not checked. |
+| `GaussSumUnit`, `UnitProduct` | `Formalism/LatticeLocalGlobal/Statement.lean:77–94`, `d061b817…ca4c`. [Lean, read] Proposition definitions only. A2 search finds no proof and no other occurrence of `GaussSumUnit`. |
+| `GroundTheory.LocalField.gaussSum`, `localEpsilon_eq_gaussSum` | `GroundTheory/LocalFields/LocalZetaGauss.lean:151–185`, `5716cbed…4501`. [Lean, read] Local Gauss sum over units modulo the conductor filtration. Mentioned only to separate it from $G_k$. |
+| `Cond.gs`, `sqrt_neg_in_cyclotomic_field`, the Gauss shift in `ArtinMapSecondEqJacobiSym` | `Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/EqZeroOfNegEq.lean:19–23`, `4f7fb8ac…3e4f`; `Formalism/PadicSubsetSums/StableGradedCounts/FrobeniusDifferenceDividedPower.lean:8–31`, `d3a65d99…cd50`; `Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ArtinMapSecondEqJacobiSym.lean:50–52`, `8905239e…4c9a`. [Lean, read] Prime-field Gauss sums only. |
+
+**Read boundary.** Full hashes are in the run's `evidence/a2-read-hashes.txt` and `evidence/mathlib-hashes.txt`. A text search of the whole pinned Mathlib tree for “Davenport” finds only the Cauchy–Davenport files. A search of A2 for Davenport, Stickelberger and lifted Gauss-sum names finds no declaration. Kernel replay and compiled reachability were not run.
