@@ -6,7 +6,7 @@
 
 | Claim in §13.4.55 | Source and reading limit |
 | --- | --- |
-| Quaternion and $\mathbb Q(\sqrt2)$ calculations, $\mathbb F_3$ enumeration | [Expository]. Hand calculations in the text; exact recomputation in the run's `verify.py` (1,291 assertions). |
+| Quaternion and $\mathbb Q(\sqrt2)$ calculations, $\mathbb F_3$ enumeration | [Expository]. Hand calculations in the text; exact recomputation in the run's `verify.py` (1,290 assertions). |
 | Lemma 1, opposite of a simple ring | [Expository] proof. Mathlib supplies the instance `IsSimpleRing Rᵐᵒᵖ` through the order isomorphism of two-sided ideals [Lean, read]. [`SimpleRing/Basic.lean`, line 90](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/SimpleRing/Basic.lean#L90) |
 | Lemma 2, coefficients of $(a\otimes1)x$ and $x(a\otimes1)$ | [Lean, read]. `GroundTheory.Brauer.coeff_tmul_one_mul`, `coeff_mul_tmul_one`, and the two support lemmas, `GroundTheory/Brauer/TensorSimple.lean:13–47`, SHA-256 `a8453d0ef2d67d9370a4cacebcefe562b1758ad63f4a4439f3d33dc8106770af`. Induction on tensors in a basis on the right factor. |
 | Lemma 3, commutant of $A\otimes1$ | [Lean, read]. `GroundTheory.Brauer.exists_eq_one_tmul_of_commute`, `TensorSimple.lean:55–72`. The same file derives the center of $A\otimes B$ (lines 76–114), which the chapter does not need. |
