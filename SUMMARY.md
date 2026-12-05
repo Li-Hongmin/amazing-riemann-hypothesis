@@ -10,6 +10,7 @@
 - [1. The statement and its fidelity](chapters/01-statement-and-fidelity.md)
   - [Morera’s theorem, local primitives, and countable exceptions](chapters/MORERA_LOCAL_PRIMITIVES_AND_COUNTABLE_EXCEPTION_SUPPLY_TEXTBOOK_EN.md)
   - [Schwarz–Pick contraction and rigidity on the disk](chapters/DISK_SCHWARZ_PICK_CONTRACTION_AND_RIGIDITY_TEXTBOOK_EN.md)
+  - [Robin's and Lagarias's criteria: the size of σ(n) and the Riemann hypothesis](chapters/01-robin-lagarias-criteria.md)
 <!-- Chapter 1 includes §1.2.2.16 (#12216-short-vectors-genus-covolume-and-the-finiteness-of-the-class-set). -->
 
 # Part I. The analytic endgame

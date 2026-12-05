@@ -3158,6 +3158,10 @@ the way — and there are many — is itself proved, because otherwise `allChi` 
 type `UpperTheory.EveryCharacter` with no arguments (`src/Supplements/Kernels/MainTheorems.lean:7`)
 [Lean, read].
 
+<a id="robin-lagarias-entry"></a>
+
+**Elementary equivalent forms.** The statement checked in this chapter is equivalent to inequalities about the sum of divisors: $\sigma(n)<e^\gamma n\log\log n$ for every $n>5040$ (Robin) and $\sigma(n)\le H_n+\exp(H_n)\log H_n$ for every $n\ge1$ (Lagarias). The [companion page on Robin's and Lagarias's criteria](01-robin-lagarias-criteria.md#robin-lagarias) proves Gronwall's theorem, proves in full that both inequalities fail infinitely often if RH is false, and proves Robin's inequality under RH from explicit bounds of Schoenfeld and Nicolas and a computation over all colossally abundant numbers with largest prime factor below $10^9$. The archive neither states nor consumes these forms; its only $\sigma$ is the Eisenstein coefficient $\sigma_3$, $\sigma_5$, and the unconditional divisor-sum checks of §1.6 come from the separate `Robin1984` formalization [Community].
+
 ## 1.5 What "checked by Lean" means, and what the archive does
 
 ### 1.5.1 The guarantee
