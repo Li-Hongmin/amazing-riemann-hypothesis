@@ -1034,6 +1034,10 @@ The Frobenius orbit supplies a second kind of basis with cyclic-shift coordinate
 
 Composing a multiplicative character with the norm and an additive character with the trace lifts a Gauss sum from $\mathbb F_q$ to $\mathbb F_{q^m}$. The companion proves the Hasse–Davenport relation $G_{q^m}=(-1)^{m-1}G_q^m$ by an Euler product over monic polynomials, including the sign, the case $p\mid m$ and both trivial-character conventions. [The Hasse–Davenport lifting relation](05-hasse-davenport-lifting.md)
 
+<a id="gauss-jacobi-fermat-companion"></a>
+
+The same Gauss sums count points on curves. The companion proves $\lvert g(\chi)\rvert=\sqrt q$ for nontrivial $\chi$, the Jacobi-sum identity $g(\chi)g(\lambda)=J(\chi,\lambda)g(\chi\lambda)$ with $\lvert J\rvert=\sqrt q$, and the exact count $q+1-\sum\alpha$ for $aX^n+bY^n=cZ^n$ with $(d-1)(d-2)$ terms of modulus $\sqrt q$. With the Hasse–Davenport relation it shows that the exponent $1/2$ is attained along $\mathbb F_{q^m}$. It is the finite-field prototype of the $x/m+m$ bookkeeping in §5.2.2. [Gauss sums, Jacobi sums and points on diagonal curves](05-gauss-jacobi-fermat.md)
+
 **Motivation.** The preceding subsection evaluates a trace to obtain the exponent of an additive character. The trace starts as the matrix trace of multiplication. Changing from coefficient coordinates to values under embeddings explains why powers of Frobenius can compute the same number.
 
 **Examples [Expository].** Use column vectors throughout.

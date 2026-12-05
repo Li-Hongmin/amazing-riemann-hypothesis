@@ -28027,6 +28027,42 @@ The Mathlib revision in the A2 manifest is <code>0df444a360eaa60ab8c11dca51a86af
 
 **Search scope.** A text search of the pinned Mathlib and A2 Lean trees for sunflower, delta-system and common pair-intersection wording, together with inspection of the finite set-family module list, found no matching declaration or host call. The [Lean, read] labels mark only the listed proof bodies or local ranges. The companion’s complete proofs are [Expository]. Source reading did not include kernel replay, compiled Main reachability or an assessment of deeper RH inputs.
 
+<a id="ch05-gauss-jacobi-fermat-sources"></a>
+
+## Chapter 5 Gauss sums, Jacobi sums and points on diagonal curves
+
+[Companion](../chapters/05-gauss-jacobi-fermat.md) · [Archive A2](#a2)
+
+The companion's theorems are [Expository]. Literature was read online on 2026-12-06. File hashes are SHA-256 of the copies downloaded that day. The numerical claims are reproduced by `verify.py` in run `rhbook-ch05-gauss-jacobi-fermat-12060221`.
+
+| Textbook statement | Source and use |
+| --- | --- |
+| Motivation, Gauss's cubic count | [Paper] Weil 1949, introduction (reprint p. 1): Gauss, *Disquisitiones* art. 358, determines the cubic Gaussian sums for $p=3n+1$ and the number of solutions of $ax^3-by^3\equiv1\pmod p$. |
+| Lemma 1(3), number of $n$th roots | [Paper] Weil 1949, before (2) (reprint p. 2): $N_i(u)$ is $1$ for $u=0$, and $d_i$ or $0$ otherwise, with $d_i=(n_i,q-1)$; then $N_i(u)=\sum_\alpha\chi_\alpha(u)$. Weil sets $\chi_0(0)=1$; the book keeps $\chi(0)=0$ and treats $u=0$ separately. |
+| Theorem 1 | [Paper] Weil 1949, (4) (reprint p. 4): $g(\chi)\overline{g(\chi)}=q$ for $\chi\ne\chi_0$, by the same substitution. [Expository] The product form is already proved in §5.3.1.7; the conjugation step and $g(\mathbf 1)=-1$ are added here. |
+| Theorem 2 | [Paper] Weil 1949, (3) and the display $j(\alpha)=q^{-1}g(\chi_{\alpha_0})\cdots g(\chi_{\alpha_r})$ with $j(\alpha)\overline{j(\alpha)}=q^{r-1}$ (reprint pp. 3–4), for characters with $\sum\alpha_i\equiv0$. For $r=2$ this is Theorem 2(2) after $\chi_{\alpha_2}=\overline{\chi\lambda}$ and Theorem 1. Conrad, §4, p. 5, defines $J(\chi_1,\chi_2)=\sum_c\chi_1(c)\chi_2(1-c)$ and states the modulus; his summation range is printed as $c\in\mathbb F_{q^n}$ and his hypothesis omits $\chi_1\chi_2\ne1$. [Lean, read] Mathlib identities, below. |
+| Theorem 3 | [Paper] Weil 1949, formula for $N_1$ and the bound $\lvert N_1-q^r\rvert\le M_1q^{r/2}$ with $M_1=(d_0-1)\cdots(d_r-1)$ (reprint p. 5), and the projective count before (8) (reprint p. 7). [Expository] The book's two-variable refinement $(d-1)(d-2)\sqrt q+(d-1)$, the projective form and the $\mathbb F_{37}$ counter-control. |
+| Theorem 4 | [Paper] Weil 1949, (5) (reprint p. 5) for the Davenport–Hasse relation, the lifting rule $j'(\alpha)=(-1)^{(\lambda-1)(r-1)}j(\alpha)^\lambda$ and (8) (reprint p. 7). Conrad, §4, p. 5: $-J(\chi_{1,n},\chi_{2,n})=(-J(\chi_1,\chi_2))^n$. [Expository] The sharpness argument (2). |
+| Remarks | [Expository] Comparison with Ch. 6 and with `core_gm`. |
+
+**Literature.**
+
+- [Paper] A. Weil, “Numbers of solutions of equations in finite fields,” *Bull. Amer. Math. Soc.* **55** (1949), 497–508, DOI 10.1090/S0002-9904-1949-09219-4 (journal record checked with Crossref). The AMS site returned a browser challenge, so the text was read in the AMS retypeset reprint (8 pp., “Volume 55 (1949), Pages 497–508”, ©1949 AMS) hosted by a Mainz course page, PDF `c6885e0e1972f8498342971772209db0dddcdeee5aabe86c8097474d874dc54d`. Its pagination differs from the journal's; the equation numbers (2)–(8) are Weil's, and citations above give the reprint page. [Reprint](https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Lehre/WS23.Padische.Weil.nf.pdf) · [DOI](https://doi.org/10.1090/S0002-9904-1949-09219-4)
+- [Paper] K. Conrad, “$L$-functions for Gauss and Jacobi sums,” undated notes, 5 pp., §4 on pp. 4–5, PDF `0d076d8026bd0dddb1076aa955221a0f0e9d6542d71c6b7299ddaa32f404ac46` (same file as in the Hasse–Davenport register). [Notes](https://kconrad.math.uconn.edu/blurbs/gradnumthy/LfunctionGaussJacobi.pdf)
+- [Community] K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., GTM 84, Springer, 1990, Chapter 8 (Gauss and Jacobi sums), cited by Conrad as [1]. The book's pages were not read; nothing on the companion depends on them.
+
+**Pinned Lean reading.** A2 `lean/lake-manifest.json` SHA-256 `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774` pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. A2 paths start at `lean/src/`.
+
+| Declaration | File, lines, file SHA-256 and reading |
+| --- | --- |
+| `jacobiSum`, `jacobiSum_one_one`, `jacobiSum_one_nontrivial`, `jacobiSum_nontrivial_inv`, `jacobiSum_mul_nontrivial` | Mathlib `NumberTheory/JacobiSum/Basic.lean:47, 120–188`, `3fa27d47…37a9`. [Lean, read] Bodies read: the substitution $x=tu$ via `Equiv.mulLeft₀`, the bijection $x\mapsto x/(1-x)$, and the vanishing of $\sum\chi\phi$. Author: Michael Stoll. |
+| `jacobiSum_eq_gaussSum_mul_gaussSum_div_gaussSum`, `jacobiSum_mul_jacobiSum_inv` | Same file, lines 193–203 and following. [Lean] Statements read; the second proof was not followed. |
+| `gaussSum_mul_gaussSum_eq_card` | Mathlib `NumberTheory/GaussSum.lean:188–201`, `710816aa…5186`. [Lean, read] As in §5.3.1.7. Author: Michael Stoll. |
+| `UpperTheory.Comparison₂.core_gm` | `Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean:12–74`, `73abeaad…58bc8`. [Lean, read] Proof body: `ch_core`, `large_x_eventually`, `ch_top`, `charsA`, `hostFactsS`, `gmA_eq`, `sigA_le`. No Gauss or Jacobi sum appears directly. |
+| `UpperTheory.V.Stick.jacobi` | `Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/StickelbergerTheorem/Jacobi.lean:18–21`, `a985b23b…743c`. [Lean] Statement read: a divisor $J$ of $p$ in $\mathcal O_K$ characterized by a carry condition. Other `jacobiSum` users found by text search: `JacDvd.lean`, `PrimitiveFrobeniusFixed/XCongJac.lean`, `XJacPowNe.lean`, `DiscreteGroups/GlobalIrreducibility/DzStickValSub.lean`. |
+
+**Read boundary.** A text search of the pinned Mathlib tree finds `jacobiSum` only in `JacobiSum/Basic.lean`, and no norm or absolute-value statement for `gaussSum` or `jacobiSum`. A2 is SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Reachability of the Stickelberger files from the main theorem was not computed.
+
 <a id="ch05-hasse-davenport-lifting-sources"></a>
 
 ## Chapter 5 The Hasse–Davenport lifting relation
