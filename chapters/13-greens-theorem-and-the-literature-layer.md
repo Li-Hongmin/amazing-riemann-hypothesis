@@ -95,6 +95,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.54 The Amitsur–Levitzki standard matrix identity](13-amitsur-levitzki.md) [Expository] uses the matrix blocks of §13.4.43 to motivate the standard identity. The proof uses odd exterior generators, trace cancellation, and Newton and Cayley–Hamilton over the even coefficient ring.
 
+[§13.4.55 The Skolem–Noether theorem for central simple algebras](13-skolem-noether.md) proves that two unital maps from a finite-dimensional simple algebra into a finite-dimensional central simple algebra over a field are conjugate by a unit, and that every automorphism is inner. It lets $A\otimes_K B^{\mathrm{op}}$ act on two twisted copies of $A$, proves tensor simplicity and the isotypic dimension count, and reads the unit off at $1$. A2’s `GroundTheory/Brauer/SkolemNoether.lean` and `TensorSimple.lean` and their crossed-product, double-centralizer, minimal-polynomial and reduced-norm calls are [Lean, read]. The chapter does not reprove the local matrix result of Chapter 10.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof

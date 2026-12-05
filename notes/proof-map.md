@@ -110,6 +110,8 @@ that `core_gm` takes as hypotheses and that are *proved* elsewhere in the archiv
 
 **P16 matrix-algebra background (§13.4.54).** The [standard identity](../chapters/13-amitsur-levitzki.md) is classical [Expository]. Real archive calls to ordinary trace cyclicity, Cayley–Hamilton and other suppliers are documented in the [source map](../sources/amitsur-levitzki-source-map.md). The external ATLAS proof provides a comparison outside the A2 chain.
 
+**P16/P18 central simple algebras (§13.4.55).** The [Skolem–Noether companion](../chapters/13-skolem-noether.md) proves conjugacy of unital maps from a finite-dimensional simple algebra into a finite-dimensional central simple algebra over a field. A2’s `GroundTheory.Brauer.exists_unit_conj` (`SkolemNoether.lean:126–143`), its module comparison `nonempty_linearEquiv_of_finrank_eq` (11–37) and `TensorSimple.lean`’s `isSimpleRing_tensorProduct` (200–217) are read. The read direct calls are crossed-product coboundaries and symbols, the double-centralizer module, conjugacy of units with equal irreducible minimal polynomial, and independence of the reduced norm from the splitting. No kernel replay or main-path reachability check was made. The field theorem is not used to infer innerness over non-local rings. [Source map](../sources/skolem-noether-source-map.md)
+
 **P16 and choice of coordinates.** The map in §13.4.9 takes (I1) through
 `exists_cusp_of_regular`, then compares the root sums on every invariant
 restriction in the common finite layer. The recursive transport is an
