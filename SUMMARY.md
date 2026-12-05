@@ -34,6 +34,7 @@
   - [The Hardy–Littlewood–Karamata Tauberian theorem](chapters/03-karamata-tauberian.md)
   - [Landau's theorem on nonnegative Laplace transforms and the oscillation of ψ(x) − x](chapters/03-landau-oscillation.md)
   - [Counting the zeros of ζ: the Riemann–von Mangoldt formula and short windows](chapters/03-riemann-von-mangoldt-zero-counting.md)
+  - [Hardy's theorem: infinitely many zeros on the critical line](chapters/03-hardy-critical-line.md)
   - [Abel–Plana summation from residues](chapters/03-abel-plana-summation.md)
   - [Jensen’s formula on a disk and counting zeros with multiplicity](chapters/DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md)
   - [Poisson boundary values and Harnack’s inequality on a disk](chapters/DISK_POISSON_BOUNDARY_VALUES_AND_HARNACK_TEXTBOOK_EN.md)
