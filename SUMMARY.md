@@ -370,6 +370,7 @@
   - [13.4.56 Conjugacy of complements for a solvable quotient, Gaschütz’s theorem, and the coprimality boundary](chapters/13-schur-zassenhaus-solvable-quotient.md)
 <!-- Chapter 17 includes §17.4.14.1 (#174141-why-dirichlet-series-can-be-differentiated-term-by-term). -->
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
+  - [17 companion. Roth’s theorem on three-term arithmetic progressions](chapters/17-roth-three-term-progressions.md)
   - [17 companion. Cauchy–Davenport in a prime cyclic group](chapters/17-cauchy-davenport.md)
   - [17 companion. Kneser’s addition theorem](chapters/17-kneser.md)
   - [17 companion. Plünnecke–Ruzsa via Petridis](chapters/17-plunnecke-ruzsa.md)
@@ -467,6 +468,7 @@
 - [Sources](sources/SOURCES.md)
   - [Amitsur–Levitzki source map](sources/amitsur-levitzki-source-map.md)
   - [Skolem–Noether source map](sources/skolem-noether-source-map.md)
+  - [Roth companion declaration map](sources/roth-source-map.md)
 - [Contributions](CONTRIBUTIONS.md)
 
 # Working notes

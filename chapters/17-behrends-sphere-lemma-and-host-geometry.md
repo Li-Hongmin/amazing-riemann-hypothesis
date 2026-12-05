@@ -137,6 +137,10 @@ with delicate additive-combinatorial geometry [Expository]? Follow the two compe
 
 ### 17.1.2 Why greedy/Sidon sets fail polynomially while Behrend spheres win — and the two "Behrend" threads
 
+<a id="p13-roth-companion"></a>
+
+The Roth companion asks for the largest subset of an integer interval that avoids a three-term arithmetic progression. It supplies the classical upper bound by finite Fourier analysis and a density increment on a shorter progression. Behrend’s sphere supplies the existence lower bound, and the encoded sphere below supplies the bounded-relation witness for the host. [Roth companion](17-roth-three-term-progressions.md) · [Declaration map](../sources/roth-source-map.md)
+
 For classical background on how sumsets grow in prime cyclic groups, see the proof of Cauchy–Davenport and its worked examples. The construction below concerns the bounded-ratio relation condition on the integer representatives. [Cauchy–Davenport companion](17-cauchy-davenport.md) · [Kneser companion](17-kneser.md)
 
 The Plünnecke–Ruzsa companion starts from an upper bound on $|A+B|/|A|$ and controls the cardinalities of repeated sums and differences. Behrend starts from a different requirement. Its large progression-free sets avoid specific triples, and the host needs the bounded-ratio exclusion `NoRel` and an integer range condition to control orbit-window hits. The periodic example in the companion has growth ratio one and still contains a three-term progression. [Plünnecke–Ruzsa companion](17-plunnecke-ruzsa.md)
