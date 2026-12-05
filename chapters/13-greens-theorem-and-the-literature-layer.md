@@ -97,6 +97,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.55 The Skolem–Noether theorem for central simple algebras](13-skolem-noether.md) proves that two unital maps from a finite-dimensional simple algebra into a finite-dimensional central simple algebra over a field are conjugate by a unit, and that every automorphism is inner. It lets $A\otimes_K B^{\mathrm{op}}$ act on two twisted copies of $A$, proves tensor simplicity and the isotypic dimension count, and reads the unit off at $1$. A2’s `GroundTheory/Brauer/SkolemNoether.lean` and `TensorSimple.lean` and their crossed-product, double-centralizer, minimal-polynomial and reduced-norm calls are [Lean, read]. The chapter does not reprove the local matrix result of Chapter 10.
 
+[§13.4.56 Conjugacy of complements for a solvable quotient, Gaschütz’s theorem, and the coprimality boundary](13-schur-zassenhaus-solvable-quotient.md) [Expository] proves that two complements to a normal Hall subgroup with solvable quotient are conjugate by an element of the kernel, by aligning Sylow subgroups of the preimage of a minimal normal subgroup of the quotient and descending to the normalizer or to the quotient by that Sylow subgroup. States Gaschütz’s theorem, relates both results to Sylow’s theorems, and shows by hand that $Q_8$, $S_3\times C_2$ and $A_5\times F_{21}$ violate existence or conjugacy once coprimality is dropped.
+
 ## 13.1 Motivation
 
 ### 13.1.1 Where finite $\mathrm{GL}_d(\mathbb F_g)$ characters enter an analytic number theory proof

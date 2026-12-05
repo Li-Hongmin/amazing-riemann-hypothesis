@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 13 Schur–Zassenhaus conjugacy for a solvable quotient and Gaschütz’s theorem (2026-12-05)
+
+**Classical work.** Hans Zassenhaus proved the splitting and conjugacy theorem in his 1937 Lehrbuch; Wolfgang Gaschütz proved the intermediate-subgroup complement theorem in 1952. Hans Kurzweil and Bernd Stellmacher give both with the solvability alternative and the Feit–Thompson remark; I. Martin Isaacs gives the Sylow-normalizer route used here; Keith Conrad’s note gives the existence proofs. [Versions and pages](sources/SOURCES.md#ch13-solvable-quotient-sources)
+
+**Community and archive contributions.** Mathlib’s pinned `SchurZassenhaus.lean` and `Complement.lean` credit Thomas Browning, and `Sylow.lean` credits Chris Hughes and Thomas Browning for Sylow conjugacy and the Frattini argument. Levent Alpöge with Claude consume the pinned existence export in the Brauer argument of Proposition 13.11. No formal body for conjugacy of complements with a solvable quotient was located in the pinned tree or the archive.
+
+**Hongmin Li with Claude [Expository].** Wrote the four lemmas and the strong induction on group order with the normalizer and quotient descents, the kernel-element refinement, the statement of Gaschütz’s theorem with its relation to Sylow’s theorems, and the hand examples $S_4$, $Q_8$, $S_3\times C_2$, $A_5\times C_7$ and $A_5\times F_{21}$ with an exhaustive certificate script. Consumed §§13.4.46, 13.4.48 and 13.4.51 without rewriting them. [English textbook](chapters/13-schur-zassenhaus-solvable-quotient.md)
+
 ## Chapter 9 Mahler’s compactness criterion (2026-12-05)
 
 **Classical work.** Kurt Mahler supplies the compactness criterion for lattices. Dave Witte Morris supplies the textbook statement and the two-dimensional proof cited for comparison. [Sources](sources/SOURCES.md#ch09-mahler-compactness-sources)
