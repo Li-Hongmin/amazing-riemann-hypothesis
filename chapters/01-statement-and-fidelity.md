@@ -3162,6 +3162,10 @@ type `UpperTheory.EveryCharacter` with no arguments (`src/Supplements/Kernels/Ma
 
 **Elementary equivalent forms.** The statement checked in this chapter is equivalent to inequalities about the sum of divisors: $\sigma(n)<e^\gamma n\log\log n$ for every $n>5040$ (Robin) and $\sigma(n)\le H_n+\exp(H_n)\log H_n$ for every $n\ge1$ (Lagarias). The [companion page on Robin's and Lagarias's criteria](01-robin-lagarias-criteria.md#robin-lagarias) proves Gronwall's theorem, proves in full that both inequalities fail infinitely often if RH is false, and proves Robin's inequality under RH from explicit bounds of Schoenfeld and Nicolas and a computation over all colossally abundant numbers with largest prime factor below $10^9$. The archive neither states nor consumes these forms; its only $\sigma$ is the Eisenstein coefficient $\sigma_3$, $\sigma_5$, and the unconditional divisor-sum checks of §1.6 come from the separate `Robin1984` formalization [Community].
 
+<a id="nyman-beurling-entry"></a>
+
+**A Hilbert-space equivalent form.** The statement checked in this chapter is also equivalent to an approximation problem: the indicator of $(0,1)$ lies in the closed span in $L^2(0,1)$ of the functions $\{\theta/x\}-\theta\{1/x\}$, $0<\theta\le1$ (Nyman–Beurling), and already of those with $\theta=1/n$ (Báez-Duarte). The [companion page on the Nyman–Beurling criterion](01-nyman-beurling-criterion.md#nyman-beurling) proves both directions of both theorems, states Burnol's lower bound $\liminf d_N^2\log N\ge\sum m_\rho^2/\lvert\rho\rvert^2$ and the conjectured asymptotic for the distance $d_N$, and computes $d_N$ for $N\le200$. The archive neither states nor consumes this form. It does contain two of the page's inputs, the fractional-part formula for $\zeta$ and the Plancherel identity, which it uses for other purposes on the main path.
+
 ## 1.5 What "checked by Lean" means, and what the archive does
 
 ### 1.5.1 The guarantee
