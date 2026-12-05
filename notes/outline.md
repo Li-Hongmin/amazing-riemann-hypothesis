@@ -1405,6 +1405,9 @@ This classical companion to the P9 lattice geometry derives the dual basis and r
 ### Chapter 9 Mahler’s compactness criterion
 
 The P9 geometry of “no escape to the cusp”: a separation bound gives a bounded integer basis by projection away from a shortest vector, and the quotient topology of $\mathrm{SL}_d(\mathbb R)/\mathrm{SL}_d(\mathbb Z)$ turns bounded oriented bases into Mahler’s criterion. The archived Hermitian statements are compared, not identified. [Companion](../chapters/09-mahler-compactness.md)
+### Chapter 9 Siegel’s lemma
+
+The P9 arithmetic companion proves the pigeonhole bound $(NA)^{M/(N-M)}$ for small integer solutions of underdetermined integer linear systems, the number-field versions over $\mathbb Z^N$ and $\mathcal O_K^N$ with explicit integral-basis and trace-dual constants, the chain family attaining $A^{M/(N-M)}$, and the comparison with the Bombieri–Vaaler geometric bound through the published Minkowski second theorem. [Expository companion](../chapters/09-siegel-lemma.md)
 
 ### Chapter 9 discrete Loomis–Whitney by entropy
 

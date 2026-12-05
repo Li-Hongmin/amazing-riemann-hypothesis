@@ -36,6 +36,43 @@ entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 | ReciprocityTheory criterion | `MahlerCompactnessCriterion`, `FD/CuspidalExponentialDecay.lean:22–24`; `reductionTheory_holds`, `FD/ModelNefness.lean:12–170`; `IntegralBasisReduction.reduce` statement, `FD/IntegralBasisReduction.lean:144–150`; consumer `exists_max`, `src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds/BigStatementPfB.lean:456–479` | Statement and top-level proof read. Helper bodies are [Open]. Other grep-located consumers are listed in the run’s SOURCE-MAP, unread. |
 
 **Classical sources.** K. Mahler, “On lattice points in n-dimensional star bodies I. Existence theorems”, Proc. R. Soc. Lond. A 187 (1946), no. 1009, 151–187, [DOI 10.1098/rspa.1946.0072](https://doi.org/10.1098/rspa.1946.0072). The metadata was checked through Crossref. The full text is paywalled and is cited for attribution only. D. W. Morris, *Introduction to Arithmetic Groups*, [arXiv:math/0106063](https://arxiv.org/abs/math/0106063). The PDF served on 2026-12-05 has SHA-256 `ae7e1b9bb6e820d53e13c7697691d004a157c74e760841e956343e38253ecd18` and running heads “Preliminary version (July 23, 2019)”. Prop. 5.34 on printed p. 47 states the criterion and proves the converse for ℓ = 2. Exercise 5:23 on printed p. 62 asks for general ℓ, which Theorem 5 of the lesson supplies.
+<a id="ch09-siegel-lemma-sources"></a>
+
+## Chapter 9 Siegel’s lemma
+
+[Siegel’s lemma: small integer solutions of linear systems](../chapters/09-siegel-lemma.md)
+
+Archive A2 by Levent Alpöge with Claude, joined `lean.tar.gz` SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Lean `v4.33.1` is fixed by `lean-toolchain:1` (SHA-256 `3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71`). Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` is fixed by `lake-manifest.json:6–15` (SHA-256 `fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774`). Bodies were read on 2026-12-05 (Asia/Shanghai). Archive paths start at `lean/`.
+
+**Absence.** A search of `lean/src` for Siegel’s lemma, small-solution bounds, Thue, Bombieri, Vaaler and kernel-lattice short-vector statements found no declaration of any theorem on the page. Every theorem on the page is [Expository]. The `SiegelLatticeTheory`, `SiegelMassBounds` and `Siegel–Weil` names in the archive refer to Siegel sets, Siegel’s mass formula and the Siegel–Weil formula, and the Chapter 4 Siegel runs refer to Siegel zeros; none is this lemma.
+
+## Pinned Mathlib declarations read (pigeonhole)
+
+| Declaration | What the body supplies |
+|---|---|
+| `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` | Contradiction from `card_le_card_of_injOn` when the target has fewer elements than the source. [Finset/Card.lean:456–462](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Finset/Card.lean#L456-L462) (file SHA-256 `174ec68882bf10567b17c3f4d278d6647cef92574dadfa8f7f0821b949967c8f`) |
+| `Fintype.exists_ne_map_eq_of_card_lt` | Universal-set instance of the preceding lemma. [Fintype/Pigeonhole.lean:46–49](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Fintype/Pigeonhole.lean#L46-L49) (file SHA-256 `fa4604d2b1ae480f910e6000ca8814a632299082b48a14f598314303b68cc582`) |
+
+The textbook proof of Theorem 1 uses exactly this principle, with $(B+1)^N$ pigeons and at most $(NAB+1)^M$ holes; the counting of holes and the difference step are not in Mathlib or the archive.
+
+## A2 bodies read (nearest material, not the lemma)
+
+| Declaration | File and lines | What the body supplies |
+|---|---|---|
+| `AdaptedBasisExistence.exists_nsmul_mem_span` | `src/Formalism/SuccessiveMinima/SuccessiveMinimaProofs/AdaptedBasis.lean:9–60` (SHA-256 `d9c51f10cd264da6c5844e85e15d0b6a35f7023717e1dea83199c7442821d12e`) | Calls `Fintype.exists_ne_map_eq_of_card_lt` at 33–34 on the fractional parts of multiples of a lattice vector inside a bounded fundamental parallelepiped, then takes a factorial common multiple. A pigeonhole consumer in the successive-minima companion. |
+| `PI.EF.exists_far_point` | `src/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/GoodHeight.lean:10–52` (SHA-256 `7235c4e4a0050084204d25a54577e8e75926467c39864c5bda8f53a179b30136`) | Calls `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` at 29–30 to separate a point of a unit interval from a finite set. Unrelated to linear systems; read only to record the archive’s pigeonhole uses. |
+| `MuMaxMinkowski` (statement) | `src/Formalism/MeanHeightDescent/MuMaxMinkowski.lean:78–85` (SHA-256 `f3ad39d3bf8ea1b1e77466990d0dd8fae33be206ae382b086469458a9461f430`) | Interface: a lower bound $-L$ on the average logarithm of the place norms of nonzero vectors of a finitely generated Hermitian $\mathcal O_K$-sublattice bounds its maximal slope by $2L+\log\operatorname{rk}+\log|\Delta_K|/[K:\mathbb Q]$. |
+| `max_slope_minkowski` | `src/Formalism/MeanHeightDescent/AverageDegreeBounds/MuMaxMinkowski.lean:94–163` (SHA-256 `b664545ee076f5a8e81b497277b314f3c7fd5d175958d92591d09130aa0e2367`) | Realizes the lattice at 96–98, converts the average-log hypothesis to a Euclidean minimum through `mink_am_gm` (Jensen for the exponential, 64–90) and `mink_norm_sq_realize` (20–36), applies the slope-theoretic Minkowski bound `muMaxLeMin` at 145 and compares slopes at 147–163. Consumed by `muMaxMinkowski` in `MeanHeightDescent/DivisionInequalityWithCovolume.lean:25`. A slope bound, not a small-solution statement. |
+| `HermitianLatticesTheory.normAt` | `src/Formalism/HermitianLattices/StatementMaj.lean:29–37` (SHA-256 `d56af0897f9ebd764362be86cd2803d38d08f06c33caadf2e9d3dc0f18100d2a`) | Definition of the place norm as the Euclidean norm of frame coordinates; the height notion of the archive, distinct from the sup norm on $\mathbb Z^N$ used by Siegel’s lemma. |
+
+## Classical references
+
+- Carl Ludwig Siegel, *Über einige Anwendungen diophantischer Approximationen*, Abh. Preuß. Akad. Wiss., Phys.-math. Kl. 1929, Nr. 1; *Gesammelte Abhandlungen* I, Springer, 1966, pp. 209–266; lemma at p. 213 of the reprint. Pages from Evertse’s reference list and the Bombieri–Vaaler reference list on the Springer article page; the original was not read.
+- Axel Thue, *Über Annäherungswerte algebraischer Zahlen*, J. reine angew. Math. 135 (1909), 284–305; implicit counting argument at pp. 288–289, as cited by Evertse.
+- Enrico Bombieri and Jeffrey Vaaler, *On Siegel’s lemma*, Invent. Math. 73 (1983), 11–32, [DOI 10.1007/BF01393823](https://doi.org/10.1007/BF01393823). Metadata, reference list and page range checked on the Springer page on 2026-12-05; the article body is paywalled and was not read. Theorem numbers 3 and 9 are from Evertse’s citations.
+- Jeffrey D. Vaaler, *A geometric inequality with applications to linear forms*, Pacific J. Math. 83 (1979), no. 2, 543–553. [Journal page](https://msp.org/pjm/1979/83-2/p24.xhtml), checked 2026-12-05.
+- Enrico Bombieri and Walter Gubler, *Heights in Diophantine Geometry*, New Mathematical Monographs 4, Cambridge University Press, 2006, [DOI 10.1017/CBO9780511542879](https://doi.org/10.1017/CBO9780511542879). Table of contents read from the publisher’s frontmatter PDF (SHA-256 `d94b8daa3adc57ede33ab769882e97251f2b1271a81d5b47d217fed1e77f1708`): §2.9 Siegel’s lemma pp. 72–80, §C.2 Minkowski’s second theorem p. 608, Chapter 6 Roth’s theorem pp. 150–175. Internal lemma numbers were not checked.
+- Jan-Hendrik Evertse, *A variation on Siegel’s lemma*, appendix to R. G. Ferretti, *Quantitative Diophantine approximations on projective varieties*. [PDF](https://pub.math.leidenuniv.nl/~evertsejh/02-siegel.pdf), SHA-256 `584d363336b3d9be73f46564d381c73cc39954e07971d368a72b0cf6b209ad3d`, read 2026-12-05: p. 1 for the Siegel and Thue attributions, pp. 7–8 for the recalled Bombieri–Vaaler statements.
 
 <a id="ch09-euclidean-transference-sources"></a>
 

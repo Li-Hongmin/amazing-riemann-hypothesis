@@ -2148,6 +2148,9 @@ The fixed Mathlib proof bodies cover convex combinations, affine section preimag
 ### Chapter 9 Mahler’s compactness criterion
 
 [Lean, read] for the Euclidean bounded-basis induction `ReducedBasisBound.short_basis`/`ReducedBasisBound.proof` with its `ShortGen` projection, lift and Gram-determinant lemmas, and for `MahlerCompactness.proof`, `BoundedGenerators.proof`, `BoundedInverseCompact.proof` and the wrapper `MahlerCompactness.full_of`. [Expository] for Mahler’s criterion on $\mathrm{SL}_d(\mathbb R)/\mathrm{SL}_d(\mathbb Z)$, the quotient-topology lemmas and the corollaries. [Open] for the bodies of `ArchCovolumeBound.full` and `MajorantTransport.full` that discharge the hypotheses in `MahlerCompactness.full`, the helper bodies of the ReciprocityTheory proof `reductionTheory_holds`, and kernel replay. The archived propositions give only compact representatives from a length bound, over CM Hermitian data; no equivalence with the Euclidean theorem is claimed. [Companion](../chapters/09-mahler-compactness.md) · [Declarations and pin](../sources/SOURCES.md#ch09-mahler-compactness-sources)
+### Chapter 9 Siegel’s lemma
+
+[Expository] Siegel’s lemma, its number-field versions and the sharpness family are classical background for P9 heights. The pinned Mathlib supplies the finite pigeonhole principle, which A2 consumes in the adapted-basis construction and in a real-interval separation lemma; A2 also proves a slope-theoretic height Minkowski bound `max_slope_minkowski` for Hermitian lattices. Neither is a statement about small solutions of linear systems, so no [Lean, read] claim is made for any theorem on the page, and the deep P9 slope and height entries keep their existing status. [Companion](../chapters/09-siegel-lemma.md) · [Source map](../sources/SOURCES.md#ch09-siegel-lemma-sources)
 
 ### Chapter 9 discrete Loomis–Whitney by entropy
 

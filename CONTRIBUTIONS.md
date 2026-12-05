@@ -15,6 +15,13 @@
 **Community and archive contributions.** Levent Alpöge with Claude supply the A2 Euclidean bounded-basis induction, the conditional Hermitian compact-representative proposition with its proof from bounded generators and compact frames, and the ReciprocityTheory criterion with its first-minimum maximum consumer.
 
 **Hongmin Li with Claude [Expository].** Wrote the general-dimension bounded-basis proof following the archived projection induction, the quotient-topology lemmas, both directions of Mahler’s criterion on SL_d(ℝ)/SL_d(ℤ), the corollaries, the five hand calculations and the item-by-item comparison with the archived Hermitian interfaces. [English companion](chapters/09-mahler-compactness.md)
+## Chapter 9 Siegel’s lemma (2026-12-05)
+
+**Classical work.** Axel Thue used the counting argument implicitly and Carl Ludwig Siegel stated the lemma. Enrico Bombieri and Jeffrey Vaaler supply the geometric form through the kernel lattice, and Jeffrey Vaaler the cube-slicing inequality it uses. Enrico Bombieri and Walter Gubler supply the textbook treatment cited for the number-field version. [Classical references](sources/SOURCES.md#ch09-siegel-lemma-sources)
+
+**Community and archive contributions.** The pinned Mathlib supplies the finite pigeonhole principle. Levent Alpöge with Claude supply the archive’s pigeonhole consumers and the slope-theoretic height Minkowski bound recorded as nearest material. None of these states Siegel’s lemma. [Pinned declarations](sources/SOURCES.md#ch09-siegel-lemma-sources)
+
+**Hongmin Li with Claude [Expository].** Wrote the complete pigeonhole proof with the box count, the value count and the strict inequality, the two number-field versions with explicit integral-basis, trace-dual and embedding constants, the chain family showing the exponent is necessary, the hand calculations, and the Bombieri–Vaaler comparison note identifying which step consumes the published second theorem and which steps are cited. [English companion](chapters/09-siegel-lemma.md)
 
 ## Chapter 17 Erdős–Rado sunflower lemma (2026-12-05)
 

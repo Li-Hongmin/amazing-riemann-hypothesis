@@ -235,6 +235,9 @@ Apply Minkowski’s second theorem to a full Euclidean lattice and its dual. Int
 #### Mahler’s compactness criterion
 
 A uniform lower bound for the lengths of nonzero vectors is exactly what keeps unimodular lattices in a compact set. The companion proves the bounded-basis lemma by projecting away a shortest vector, as in the archive’s `ReducedBasisBound`, then proves Mahler’s criterion on $\mathrm{SL}_d(\mathbb R)/\mathrm{SL}_d(\mathbb Z)$ and compares it with the conditional Hermitian interface `MahlerCompactness.Statement`. [Expository companion](./09-mahler-compactness.md) · [Source register](../sources/SOURCES.md#ch09-mahler-compactness-sources)
+#### Siegel’s lemma
+
+The arithmetic companion bounds the smallest nonzero integer solution of $M<N$ homogeneous linear equations with integer coefficients of size at most $A$ by $(NA)^{M/(N-M)}$, with the full pigeonhole count, a number-field version paying integral-basis, trace-dual and embedding constants, a family showing the exponent is necessary, and a note on the Bombieri–Vaaler geometric form that consumes the published second theorem for the kernel lattice. The archive has no Siegel-lemma declaration; this is [Expository] background to P9. [Siegel’s lemma](./09-siegel-lemma.md)
 
 #### Counting grid points by projections
 
