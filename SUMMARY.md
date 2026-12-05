@@ -78,6 +78,7 @@
   - [Finite-matrix Riesz–Thorin interpolation](chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md)
   - [The Pólya–Vinogradov inequality](chapters/04-polya-vinogradov.md)
   - [The analytic large sieve and its multiplicative form](chapters/04-analytic-large-sieve.md)
+  - [Mean values of Dirichlet polynomials and mean squares over character families](chapters/04-mean-value-dirichlet-polynomials.md)
   - [The Bombieri–Vinogradov theorem](chapters/04-bombieri-vinogradov.md)
   - [The de la Vallée Poussin zero-free region for ζ(s)](chapters/04-zero-free-region.md)
   - [The truncated explicit formula and the prime number theorem with classical error term](chapters/04-truncated-explicit-formula-pnt.md)

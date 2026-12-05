@@ -28868,3 +28868,40 @@ A search of `src/Formalism` for `chebyshevPsi`, `riemannHypothesis_iff` and `psi
 | `Deduction.landau_coeff` | `LandauTheorems/LandauCoeff.lean:10–28` | <code>e8bd6a4a51c2299c…</code> | The Taylor coefficients as kernel integrals, as in the proof of Theorem 1 |
 
 No pinned Mathlib or A2 declaration states Landau's global theorem, the Landau–Pólya principle or Schmidt's oscillation theorem; those are textbook proofs on the page. No RH dependency edge is claimed for them.
+
+<a id="ch04-mean-value-sources"></a>
+
+## Chapter 4 · Mean values of Dirichlet polynomials and mean squares over character families
+
+[English companion](../chapters/04-mean-value-dirichlet-polynomials.md) · [Parent chapter](../chapters/04-auxiliary-prime-pairs-and-host-fields.md) · Reference versions checked online on 2026-12-06 (Asia/Shanghai).
+
+### Literature and versions
+
+- **[MontgomeryVaughan1974]** H. L. Montgomery and R. C. Vaughan, “Hilbert's inequality,” *Journal of the London Mathematical Society* (2) 8(1), 73–82 (1974), doi:10.1112/jlms/s2-8.1.73 (Crossref and zbMATH Zbl 0281.10021 checked; the printed footer reads 73–82, while [Montgomery1978, reference 63] lists 73–81). Read from the authors' copy on R. C. Vaughan's Penn State page, SHA-256 <code>0dbcddf24bc41c65d1920c59aafe7fe85f13a7519b0edf9be9164c84d1cc6db4</code>, with the page images checked. Used: Hilbert's 2π and Schur's constant π (p. 73); Theorem 2, (1.6) with πδ⁻¹ and (1.7) with (3/2)πδᵣ⁻¹, and the remark that 3/2 may not be optimal (p. 74); Corollary 2, (1.8) T + 2πθ₁δ⁻¹ and (1.9) T + 3πθ₂δᵣ⁻¹ (p. 74); Corollary 3, (1.11) Σ|aₙ|²(T + O(n)), the earlier T + O(N) form (1.12) credited to [Montgomery1971, p. 50], and (1.13)–(1.14) for ζ (p. 75). [DOI](https://doi.org/10.1112/jlms/s2-8.1.73) · [authors' copy](https://personal.science.psu.edu/rcv4/personal/Publications/s2-8-1-73.pdf)
+- **[Montgomery1978]** (Chapter 4 large sieve sources above; same Internet Archive PDF, SHA-256 <code>96f2c52320e13874cdccdd74d5c0586b771f6582ad3a5851694de1d365472fd2</code>). Additionally used here: §6, Hilbert's inequality, Schur's constant and Toeplitz's proof (p. 554); Theorem 2 with its extremal-eigenvector proof (pp. 554–556); the weighted form with 3π/2, Selberg's 3.2, and the mean value theorem with T + O(n) (p. 557).
+- **[Gallagher1970]** P. X. Gallagher, “A large sieve density estimate near σ = 1,” *Inventiones Mathematicae* 11, 329–339 (1970), doi:10.1007/BF01403187 (already in the Chapter 4 bibliography). Read from the Göttingen digitisation (GDZ, PPN356556735_0011, LOG_0035), SHA-256 <code>9baeb2b3caf6e5def93f0aa928204d6de1334efdd87125bfc56d87c0682fba14</code>, an image scan. Used, with the page image of p. 331 checked: Theorem 1, (10), the Sobolev-type mean value bound; Lemma 2, (12), the sum over all χ mod q of |Σ aₙχ(n)|², with y < n ≤ y + z, is at most (q + z) Σ|aₙ|²; and Theorem 2, (13), the sum over χ mod q of the integral of |S(χ, t)|² over [−T, T] is ≪ Σ(qT + n)|aₙ|² for T ≥ 1. Theorem 3, (15), the hybrid large sieve ≪ Σ(Q²T + n)|aₙ|², is on p. 332. Its statement and page were read for this run by an assisting agent, and we did not view that page image ourselves. [GDZ](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0011/LOG_0035.pdf)
+- **[Montgomery1971]** H. L. Montgomery, *Topics in Multiplicative Number Theory*, Lecture Notes in Mathematics 227, Springer (1971), doi:10.1007/BFb0060851 (already in the Chapter 4 bibliography). Chapter titles and page ranges from Crossref chapter records: Ch. 6 “Classical mean value theorems,” pp. 50–57 (doi:10.1007/BFb0060857); Ch. 7 “New mean value theorems,” pp. 58–63; Ch. 10 “Mean moduli of L-functions,” pp. 74–84 (doi:10.1007/BFb0060861). The text was not read. Theorem numbers are not checked, and the page cites only chapter and page range.
+- **[Schur1911]** I. Schur, “Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen Veränderlichen,” *Journal für die reine und angewandte Mathematik* 140, 1–28 (1911), doi:10.1515/crll.1911.140.1 (Crossref and JFM 42.0367.01). §7 begins on p. 23. The norm k = π for the kernel 1/(s + t) is stated on p. 26 of the GDZ scan, as read by an assisting agent. The constant π for the sum of wᵣw̄ₛ/(r − s) over r ≠ s is attributed to Schur following [MontgomeryVaughan1974, p. 73] and [Montgomery1978, p. 554]. [DOI](https://doi.org/10.1515/crll.1911.140.1)
+- **[Gallagher1967]** (Chapter 4 large sieve sources above). Referred to only through the Sobolev-type lemma of the large sieve companion.
+
+### Statement-by-statement map
+
+| Statement in the companion | Evidence and reading scope |
+| --- | --- |
+| Theorem 1 (Hilbert, π) | [Expository] Toeplitz's finite proof as in [Montgomery1978, p. 554]. Parseval is consumed from the large sieve companion. |
+| Theorem 2 (πδ⁻¹) | [Expository] Full proof by the extremal eigenvector of a real skew-symmetric matrix, following [Montgomery1978, pp. 554–556]; statement [MontgomeryVaughan1974, (1.6), p. 74]. |
+| Inequality (2) ((3/2)πδᵣ⁻¹) | Cited, not proved: [MontgomeryVaughan1974, (1.7), p. 74]. |
+| Theorem 3; Theorem 4 | [Expository] Theorem 3 is fully proved; it is [MontgomeryVaughan1974, (1.8)] and, for Dirichlet polynomials, (1.12). Theorem 4 is deduced from the cited (2); it is (1.9) and (1.11). |
+| Proposition 5, counter-control | [Expository] Exact closed form, rechecked by `verify.py`. |
+| Theorem 6, Remark 6.1 | [Expository] Consumes Lemma 7 of the large sieve companion; [Gallagher1970, (12), p. 331]. |
+| Proposition 7 | [Expository] Consumes Proposition 11 and Theorem 3 of the large sieve companion. |
+| Theorem 8 | [Expository] [Gallagher1970, Theorem 2, (13), p. 331], with explicit constant. |
+| Lemma 9, Theorems 10–11 | [Expository] Consume Theorem 1 of the Pólya–Vinogradov companion and Lemma 3(2) of the convexity companion. The sharp order is cited at chapter level only: [Montgomery1971, Ch. 10, pp. 74–84]. |
+| `QH.S`, `MeanSq`, `GoodC`, `Box` | [Lean, read] statements, A2 `src/Development/AutomorphicArithmetic/MeanSquareBounds/PrimeSetTwoBounds.lean:13–14, 26–27, 32–33, 35–36`, SHA-256 <code>5add5a8d499ab3c7d84e64e3ea1c529d09b7ecc472a7fa82e700881196861ec2</code>. |
+| `MeanSquareHypW`, `PrimePairOfBoxAndWeakMeanSquareHypotheses` | [Lean, read] statements, A2 `src/Formalism/GL3MeanSquares/PrimePairOfBoxAndWeakMeanSquareHypotheses.lean:11–20, 25–28`, SHA-256 <code>71efd8ce3efa7d7ff1837af33434fb3b3c5375d40f1acffc25b40007721ec94b</code>. |
+| `ZeroDensityBox` | [Lean, read] statement, A2 `src/Formalism/GL3MeanSquares/ZeroDensityBox.lean:8–12`, SHA-256 <code>eeabc5b6a59fc072b60a365bc1fc4424d1b0bd8a774f631f9d8830db0a52219d</code>; same body as `GenusMeanAsymptotics/JacobiCharacterSums/CountSt.lean:7–11`. |
+| Comparison with Proposition 4.5, Lemma 4.6 and §4.7 | [Expository] Uses only the main chapter's own reading; no status changes. |
+
+### Computations
+
+`verify.py` in run `rhbook-ch04-mean-value-dirichlet-poly-12060145` (no arguments, pure Python standard library, 3.4 s CPU, 39 checks, all pass). It evaluates mean values of Dirichlet polynomials by the exact closed form and independently by a composite Simpson rule. It builds the characters modulo 101 from the primitive root 2, checks the Parseval identity of Remark 6.1 and the bounds of Theorem 6 and Proposition 7, and checks the equality case. It also computes the hybrid example of Theorem 8 exactly, evaluates L(1/2 + it, χ) modulo 101 through Hurwitz zeta values by Euler–Maclaurin, checking at s = 2 against the series, and checks Lemma 9 and Theorems 10–11 together with the counter-control of Proposition 5.
