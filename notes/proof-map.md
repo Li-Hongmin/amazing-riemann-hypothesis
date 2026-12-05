@@ -2130,6 +2130,10 @@ The fixed pin supplies real inner products, positive matrix and determinant calc
 
 The fixed Mathlib proof bodies cover convex combinations, affine section preimages, Haar scaling and product-measure evaluation. A2 integrates partial-box fibers in the successive-minima route to short vectors. The traced P9 slope and height bodies have no direct Brunn–Minkowski call. The compact-convex transport proof is [Expository] background. [Companion](../chapters/09-brunn-minkowski.md) · [Source map](../sources/SOURCES.md#ch09-brunn-minkowski-sources)
 
+### Chapter 9 Minkowski’s second theorem
+
+[Lean, read] for the cited A2 upper-bound, flag, layer-folding and fiber-scaling bodies and the archive’s two lower-bound lemmas. The complete lower bound is assembled in the textbook [Expository]. The upper theorem and independent-vector supply have direct calls in `shortVectors`, which feeds the class-set assembly. This is a lattice-geometry link for P9. The deep slope and height entries retain their existing scope. [Minkowski’s second theorem on successive minima](../chapters/09-minkowski-second-theorem.md) · [Declarations and pin](../sources/SOURCES.md#ch09-successive-minima-sources)
+
 ### Chapter 9 discrete Loomis–Whitney by entropy
 
 The pinned Mathlib bodies supply $\log v\le v-1$, strict concavity of the logarithm, finite Jensen and finite Hölder; A2 consumes those real inequalities in a heights-kernel mean bound, a small-saturating-vector bound and an Arakelov upper bound, none of them in the traced P9 slope and height bodies. A2 has no entropy definition and no Loomis–Whitney or Shearer statement. The counting theorem is [Expository] background and changes no P9 status. [Companion](../chapters/09-discrete-loomis-whitney.md) · [Source map](../sources/SOURCES.md#ch09-discrete-loomis-whitney-sources)

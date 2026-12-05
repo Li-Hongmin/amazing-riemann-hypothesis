@@ -183,6 +183,7 @@
   - [Carathéodory, Radon, and Helly in finite-dimensional convex geometry](chapters/09-finite-convex-evidence.md)
   - [The John ellipsoid of a centrally symmetric convex body](chapters/09-symmetric-john-ellipsoid.md)
   - [Brunn–Minkowski for compact convex sets](chapters/09-brunn-minkowski.md)
+  - [Minkowski’s second theorem on successive minima](chapters/09-minkowski-second-theorem.md)
   - [The discrete Loomis–Whitney inequality by entropy](chapters/09-discrete-loomis-whitney.md)
   - [Hermitian congruence and singular Schur complements](chapters/09-hermitian-inertia-and-singular-schur-complements.md)
   - [Norm continuity of the positive invertible matrix logarithm](chapters/09-positive-invertible-matrix-logarithm.md)

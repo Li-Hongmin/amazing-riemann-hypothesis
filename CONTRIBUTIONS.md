@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 9 Minkowski’s second theorem (2026-12-05)
+
+**Classical work.** Hermann Minkowski supplies the product theorem and the adapted-coordinate precedent. Iskander Aliev and Martin Henk give the modern statement, the cross-polytope comparison and the lattice normalization. [Classical references](sources/SOURCES.md#ch09-successive-minima-sources)
+
+**Community and archive contributions.** Levent Alpöge with Claude supply the A2 upper-bound chain, two lower-bound lemmas and the Hermitian short-vector application. The cited Mathlib files credit Yaël Dillies and Bhavik Mehta for the gauge, Yury Kudryashov for convex frontier measure, Xavier Roblot for lattice fundamental domains and covolume, Yury Kudryashov, Alex Kontorovich and Heather Macbeth for the periodic fundamental-domain comparison, Floris van Doorn for product measures and Floris van Doorn with Sébastien Gouëzel for the linear Haar scaling. [Pinned declarations](sources/SOURCES.md#ch09-successive-minima-sources)
+
+**Hongmin Li with Codex.** Wrote the Euclidean proof following the archived upper-bound argument, the radial approximation, the complete lower-bound assembly, the planar computations and the examples testing the hypotheses. Recorded the exact short-frame interface and the scope of the A2 lower-bound declarations. [English companion](chapters/09-minkowski-second-theorem.md)
+
 ## Chapter 17 Bollobás’s set-pair inequality (2026-12-05)
 
 **Classical work.** Béla Bollobás supplies the set-pair inequality. G. O. H. Katona supplies the uniform-permutation proof, with independent proofs by François Jaeger and Charles Payan and by T. G. Tarján. László Lovász and Péter Frankl supply the one-sided uniform version cited for comparison. [Original records](sources/SOURCES.md#ch17-bollobas-sources)

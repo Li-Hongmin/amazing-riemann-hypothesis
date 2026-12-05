@@ -2357,6 +2357,8 @@ This determinant differs from the polynomial discriminant in Example 1 by a sign
 $$
 \kappa_n\prod_{j=1}^n\lambda_j\le 2^n\operatorname{covol}(\Lambda).
 $$
+The [Chapter 9 companion](./09-minkowski-second-theorem.md) proves this upper bound for a general convex body and also proves the lower bound.
+
 Each factor is at least $c$, so each $\lambda_j c^{n-1}$ is at most the product. This proves the asserted norm bound. It also gives the Minkowski bound for the Hermite invariant,
 $$
 \frac{\lambda_1^2}{\operatorname{covol}(\Lambda)^{2/n}}

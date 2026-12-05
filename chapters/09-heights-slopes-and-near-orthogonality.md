@@ -224,6 +224,10 @@ For a general real norm ball, a maximum-volume centered ellipsoid gives an inner
 
 The Brunn–Minkowski companion uses the same real Euclidean setting to prove concavity of the volume root and a lower bound for parallel bodies. The archived short-vector argument uses the unit ball and successive minima. This volume inequality is background to P9. [Expository companion](./09-brunn-minkowski.md)
 
+#### Minkowski’s second theorem
+
+The lattice-geometry companion proves both product bounds for successive minima. The upper proof follows the archive’s adapted integer flag and partial-box argument. Its Euclidean ball application gives the independent short frame used by Chapter 1 §1.2.2.16. [Minkowski’s second theorem on successive minima](./09-minkowski-second-theorem.md)
+
 #### Counting grid points by projections
 
 The discrete Loomis–Whitney companion replaces volume by cardinality. For a finite set in a product of $d$ finite coordinate sets, the $(d-1)$st power of its size is at most the product of the sizes of its $d$ coordinate projections. The proof is the entropy argument of Han and Shearer, with the conditioning inequality paid in full, and boxes show equality. The archive contains no discrete entropy statement, so this is [Expository] background to the finite-dimensional geometry here. [Expository companion](./09-discrete-loomis-whitney.md)

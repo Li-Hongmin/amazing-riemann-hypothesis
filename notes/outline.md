@@ -1384,6 +1384,10 @@ The companion to §9.3.1 gives the maximum-volume centered ellipsoid, its unique
 
 The companion takes compact convex sets in the real space behind a Hermitian lattice. It proves the volume-root inequality by matching slice masses and pays the lower-dimensional cases by Euclidean parallel approximation. The norm-ball budget connects to the existing discrete lattice threshold. [Expository companion](../chapters/09-brunn-minkowski.md)
 
+### Chapter 9 Minkowski’s second theorem
+
+The P9 lattice-geometry companion develops attained successive minima, an adapted integer basis, successive coordinate reduction and the cross-polytope volume bound. The upper theorem supplies the short frame in Chapter 1 §1.2.2.16. [Minkowski’s second theorem on successive minima](../chapters/09-minkowski-second-theorem.md)
+
 ### Chapter 9 discrete Loomis–Whitney by entropy
 
 The companion bounds the $(d-1)$st power of a finite grid set by the product of its coordinate projection sizes. It proves the chain rule, the log-sum inequality from $\log v\le v-1$, the conditioning inequality by an explicit comparison law, the uniform Shearer inequality in a fixed coordinate order and the support bound, then computes boxes, the diagonal and the even-parity set. [Expository companion](../chapters/09-discrete-loomis-whitney.md)

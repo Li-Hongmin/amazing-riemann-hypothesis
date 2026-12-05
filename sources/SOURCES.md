@@ -15,6 +15,93 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch09-successive-minima-sources"></a>
+
+## Chapter 9 Minkowski’s second theorem
+
+[Minkowski’s second theorem on successive minima](../chapters/09-minkowski-second-theorem.md)
+
+Archive A2 by Levent Alpöge with Claude, joined `lean.tar.gz` SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Lean `v4.33.1` is fixed by `lean-toolchain:1`. Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` is fixed by `lake-manifest.json:6–15`. Source bodies were checked on 2026-12-05 (Asia/Shanghai). The archive paths start at `lean/`. [A2 publication note, p. 1 n. 1](https://alpo.ge/remark.pdf)
+
+## A2 declarations under `src/Formalism/SuccessiveMinima/`
+
+In this table `P/` means the subdirectory `SuccessiveMinimaProofs/`. All proof rows record body readings. The textbook uses Euclidean coordinates and one-based minima. Lean uses finite function spaces with zero-based indices and adds one in the call to `succMin`.
+
+| Declaration | File and lines | What the body supplies |
+|---|---|---|
+| `succMin` | `StatementMink.lean:10–12` | Definition by infimum and dimension of a span. |
+| `succMinBall`, `MinkowskiIIBall` | `StatementMink.lean:14–16,34–38` | Ball definitions, with open unit-ball measure in the proposition. The actual short-vector proof applies the general upper theorem to the closed ball. |
+| `MinkowskiIIUpper`, `MinkowskiIILower` | `StatementMink.lean:18–32` | Two proposition definitions, for additive Haar measure and a full real lattice. |
+| `latJ`, `boxJ`, `Gj` | `DefsMink.lean:10–17` | Integer translations, half-open strip and the reduced volume. |
+| `GjTop`, `GjLevel`, `GjScale`, `MinkCore` | `DefsMink.lean:19–37` | Interfaces. The level hypothesis is phrased as agreement of all remaining coordinates. Its proof needs only agreement in the coordinate being reduced. |
+| `SuccMinFacts`, `AdaptedBasis` | `DefsMink.lean:39–56` | Interfaces for minima vectors, strict flag membership and the integer flag basis. |
+| `SuccessiveMinima.mem_smul_iff_gauge` | `P/SuccMin.lean:12–31` | Handles zero by gauge positivity and a positive radius by inverse scaling and closure of the body. |
+| `SuccessiveMinima.finite_lat_inter` | `P/SuccMin.lean:33–42` | Intersects a bounded set with a closed discrete subgroup in a proper space. |
+| `SuccessiveMinima.exists_gap` | `P/SuccMin.lean:44–51` | Takes the least element of a finite gauge image with the cap inserted. |
+| `SuccessiveMinima.succMin_mem` | `P/SuccMin.lean:55–86` | For an infimum below the cap, a qualifying radius below the finite gap has the same lattice points as the infimum dilate. |
+| `SuccessiveMinima.exists_pos_bot` | `P/SuccMin.lean:88–105` | Uses a finite positive gauge gap above zero. The Euclidean proof also obtains positivity directly from attainment. |
+| `SuccessiveMinima.exists_span_top` | `P/SuccMin.lean:107–119` | Takes a finite independent spanning family in the lattice and a common gauge cap. |
+| `existsSuccessiveMinimaVectors` | `P/SuccMin.lean:124–223` | Attainment and monotonicity at 124–147,175–178, induction appending outside the current span at 149–174, strict flag membership by computing the dimension at the point’s gauge at 179–223. |
+| `AdaptedBasisExistence.exists_nsmul_mem_span` | `P/AdaptedBasis.lean:9–60` | Floors into a bounded fundamental parallelepiped, applies pigeonhole to multiples and uses a factorial common denominator. |
+| `AdaptedBasisExistence.adapted_basis_exists` | `P/AdaptedBasis.lean:68–206` | Least positive rescaled leading coordinate at 76–91, division with remainder at 92–125, integral spanning and equality of real prefixes at 126–206. |
+| `existsAdaptedBasis` | `P/AdaptedBasis.lean:210` | Direct wrapper of the preceding body. |
+| `measurableSet_boxJ` | `P/GjLevel.lean:10–17` | Coordinate inequalities make the strip Borel. |
+| `partialBoxVolumeMonotoneStep` | `P/GjLevel.lean:19–103` | Integer floor layers at 30–38, inclusion after shifting at 39–66, disjointness at 67–95 and countable measure comparison at 96–103. |
+| `GjScaling.Zv`, `Qv`, `tm` | `P/GjScale.lean:11–15` | Definitions for the section’s integer saturation and cube volume. |
+| `GjScaling.tm_mono`, `tm_empty` | `P/GjScale.lean:19–24` | Inclusion monotonicity and the empty case. |
+| `GjScaling.Zv_add`, `Zv_neg`, `mem_span_basisFun_iff`, `fundamentalDomain_eq`, `add_mem_add_intVectors_iff` | `P/GjScale.lean:26–63` | Integer vector group operations, integer span in standard coordinates, cube and periodicity. |
+| `GjScaling.tm_add_singleton` | `P/GjScale.lean:65–101` | Compares the shifted and original fundamental domains on a periodic measurable set. The textbook gives the coordinate partition proof of this comparison. |
+| `GjScaling.lintegral_scale` | `P/GjScale.lean:103–111` | Pushes volume forward by a nonzero scalar and cancels the inverse dimension power. |
+| `GjScaling.emb`, `fib`, `continuous_emb_left` | `P/GjScale.lean:116–131` | Definitions of split coordinates and section, with continuity of fixing the tail. |
+| `GjScaling.measurableSet_boxJ`, `fib_set_eq` | `P/GjScale.lean:133–175` | Measurable strip and exact section identity, using zero tails of the translation lattice. |
+| `GjScaling.measure_eq_of_measurePreserving_symm_preimage`, `Gj_eq` | `P/GjScale.lean:177–199` | Product splitting preserves measure and Tonelli evaluates the sections. |
+| `GjScaling.torusImageVolume_fib_le_smul` | `P/GjScale.lean:201–228` | In a nonempty fiber uses one point to translate the entire section into the scaled section by convexity. |
+| `GjScaling.card_compl`, `partialBoxVolumeScaling` | `P/GjScale.lean:230–264` | Counts the tail coordinates and integrates the section comparison at scale `t' / t`. Symmetry and boundedness are unused by this body. |
+| `partialBoxVolumeTopLeOne`, `gjZero` | `P/MinkCore.lean:10–38` | Full cube bound and unfurled volume at level zero. |
+| `minkCore_of` | `P/MinkCore.lean:40–123` | Truncated-product recurrence, alternating layer and scaling steps, terminal cube and empty-index case. |
+| `measure_eq_covolume_mul_volume_image` | `P/MeasureEqCovolumeMulVolumeImage.lean:10–44` | Basis-chart Haar uniqueness and the normalized cube. The textbook uses the Euclidean determinant formula for the same normalization. |
+| `minkowskiIIUpper_of` | `P/MeasureEqCovolumeMulVolumeImage.lean:46–160` | Half-interior and adapted coordinates at 48–71, congruence separation at 72–118, Haar scaling, frontier and volume comparison at 119–160. |
+| `minkowskiIIUpper` | `MinkowskiIIUpper.lean:14–16` | Supplies the proved core, minima vectors and adapted basis to `minkowskiIIUpper_of`. |
+| `LowerVolumeBound.cross_mem` | `P/MinkowskiIILowerOf.lean:10–37` | Splits signs and normalizes weights, then returns the unused weight to zero. |
+| `LowerVolumeBound.covol_le` | `P/MinkowskiIILowerOf.lean:39–73` | Integral coordinate determinant in a lattice basis, reciprocal determinant bound and covolume-to-parallelepiped comparison. |
+
+The complete lower proposition has no proving declaration in A2’s source under this name. The file named `MinkowskiIILowerOf.lean` ends after its two lemmas, with neither invoked by the upper wrapper. The simplex integration and complete lower proof are [Expository]. The elementary radial approximation also has that label. The Mathlib frontier body uses expansive homotheties and a limit in its general bounded branch. Source reading records no kernel replay.
+
+## Direct Mathlib inputs at the manifest pin
+
+The following file headers supply the credits recorded in the contributions ledger. References point to the corresponding proof bodies.
+
+| Input | Proof relation |
+|---|---|
+| Gauge homogeneity, positivity, strict interior and closed-body membership | Scaling the defining infimum, excluding zero gauge away from zero, approaching scale one from below, and comparing with the closure. [Gauge.lean:265–286](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Convex/Gauge.lean#L265-L286) · [Gauge.lean:359–387](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Convex/Gauge.lean#L359-L387) · [Gauge.lean:485–505](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Convex/Gauge.lean#L485-L505) |
+| `Convex.addHaar_frontier` | Proper affine span or bounded truncation, then dilation of the interior about a point and passage to scale one. [Measure.lean:35–82](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Convex/Measure.lean#L35-L82) |
+| `ZSpan.fract_mem_fundamentalDomain`, `ZSpan.fract_eq_fract` | Coordinate fractional parts and equality modulo the integral span. [Basic.lean:161–210](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/ZLattice/Basic.lean#L161-L210) |
+| `ZSpan.isAddFundamentalDomain`, `ZLattice.isAddFundamentalDomain`, `fundamentalDomain_ae_parallelepiped` | Measurable fundamental cell by unique fractional representatives and almost-everywhere equality of the half-open and closed cells. [Basic.lean:335–419](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/ZLattice/Basic.lean#L335-L419) |
+| `ZLattice.covolume_eq_measure_fundamentalDomain`, `covolume_pos`, `covolume_eq_det_mul_measureReal` | Fundamental-cell normalization, positivity and the general determinant comparison used by the two A2 volume arguments. [Covolume.lean:84–99](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/ZLattice/Covolume.lean#L84-L99) · [Covolume.lean:115–123](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/ZLattice/Covolume.lean#L115-L123) |
+| `IsAddFundamentalDomain.measure_set_eq` | Additive version of the measurable periodic-indicator integral comparison. [FundamentalDomain.lean:297–313](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Group/FundamentalDomain.lean#L297-L313) |
+| `measurePreserving_piEquivPiSubtypeProd`, `Measure.prod_apply_symm` | Rectangle test after partitioning the finite index set, then product swap and the section integral. [Pi.lean:715–725](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Constructions/Pi.lean#L715-L725) · [Prod.lean:684–704](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Prod.lean#L684-L704) |
+| `Measure.map_addHaar_smul`, `Measure.addHaar_smul` | Determinant of a scalar map and the corresponding measure of a dilated set. [EqHaar.lean:336–379](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean#L336-L379) |
+| `Measure.isAddLeftInvariant_eq_smul`, `volume_pi_pi`, `Real.volume_pi_Ico` | Haar uniqueness up to scalar and the product of side lengths, including the unit cube. [Unique.lean:916–924](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Haar/Unique.lean#L916-L924) · [Pi.lean:660–666](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Constructions/Pi.lean#L660-L666) · [Basic.lean:268–270](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean#L268-L270) |
+
+## A2 consumers
+
+| File and lines | Read call and use |
+|---|---|
+| `src/Formalism/HermitianLattices/HermitianLatticesProofs/ShortVectors.lean:12–34,36–80` | `shortVectors_norm_le`, `shortVectors_prod_ge` and `shortVectors_vol_pos` supply the exact frame estimate. `shortVectors` calls the vector producer at 53 and the upper bound at 54–55, and uses the upper bound at 79. |
+| `src/Formalism/HermitianLattices/HermitianLatticesProofs/ClassSetAssembly.lean:708–757` | `classSetFinite_core` produces the common bound at 725 and lifts the independent frame at 731–744. `classSetFinite_of` supplies the common trace, covolume and scale inputs and calls the core at 756–757. |
+| `src/Formalism/HermitianLattices/HermitianLatticesProofs/ClassSetFinite.lean:11–12` | `classSetFinite` passes the actual `shortVectors` producer into `classSetFinite_of`. |
+| `src/Formalism/HermitianLattices/FinalNeighbourConstruct.lean:40,45` | `final_shortVectors` and `final_classSetFinite` forward their respective bodies. |
+| `src/Formalism/ThetaLiftIndependence/ThetaOrbitSums/ClassRepsDefinite.lean:82–104` | `classRepsDefinite` calls `final_classSetFinite` at 92, deduplicates the cover at 93 and forms a common automorphism-count multiplier. |
+| `src/Formalism/SatakeDualWeyl/AdelicIwasawaHecke/ClassSetFiniteBoundedHolds.lean:24–47` | `class_set_finite_bounded_holds` supplies a positive integer scale and calls the same core with `shortVectors` at 44–46. |
+| `src/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/HermitianLatticeFiniteness/HermLatFinMain.lean:75–100` | `hermLatFin_main` calls the core with `shortVectors` and scale one at 85–92 for the admitted lattices. |
+
+The prior [Chapter 1 source register](#chapter-1-12216-short-vectors-and-class-set-finiteness) follows the arithmetic assembly. The prior [Brunn–Minkowski source register](#ch09-brunn-minkowski-sources) follows the section and norm-ball background. The direct source edges above are for the class-set branch. P9’s slope and height inputs and declaration-level reachability from `Main` retain their existing book status.
+
+## Classical references
+
+- Hermann Minkowski, *Geometrie der Zahlen*, Teubner, Leipzig, 1910 printing, Chapter V §53, printed pp. 211–219. The opening gives the upper product and the unimodular change to coordinates adapted to the independent directions. The conclusion on pp. 218–219 restates the bound in terms of the gauge and independent integral vectors. Checked against the digitized text (OCR SHA-256 `9933b9848501018f3b01d7b0a2829545baba3695f6d72e9260a4497f8ff4f09d`). [Digitized original](https://archive.org/details/geometriederzahl00minkrich)
+- Iskander Aliev and Martin Henk, *Minkowski’s successive minima in convex and discrete geometry*, Communications in Mathematics 31 (2023), no. 2, 35–59. Theorem 1.3 on printed p. 36 gives the two bounds for the integer lattice. Page 37 records the cross-polytope inclusion and sharpness, and p. 38, equation (3), gives the lattice change of variables and both covolume constants. Read arXiv v3, 17 May 2023, which carries the journal pagination. PDF SHA-256 `a94b3ac84017ceb1bca028f992bda21c69b4c1d042c54c5a04ab64d7af55a116`. [DOI](https://doi.org/10.46298/cm.11155) · [PDF](https://arxiv.org/pdf/2304.00120v3#page=2)
+
 ## Source map: what each source contributes
 
 **The Lean archive (Alpöge with Claude).** The primary object of the book: 175,187 Lean 4 files
