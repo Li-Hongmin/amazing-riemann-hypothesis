@@ -405,6 +405,10 @@ A compensated exponential gives terminal and finite first-crossing bounds for bo
 
 [The Hanson–Wright inequality for quadratic forms](12-hanson-wright.md) uses the ANOVA singleton and pair terms to explain the variance scale. The classical exponential bound comes from a diagonal Bernstein estimate and a Bernoulli partition of the interactions. The Galois representation input and its use occur in [§12.4.3](#1243-top-level-spine-of-galoislocalglobalstrong_recparameter-rowsrclean-integralstructuresdevelopmentlean). [Expository]
 
+<a id="hoeffding-bernstein-probability-companion"></a>
+
+[Hoeffding, Bernstein and Chernoff bounds for independent sums](12-hoeffding-bernstein.md) proves Hoeffding's lemma by the tilted variance, Hoeffding's inequality, Bernstein's inequality under a moment condition with its bounded and sub-exponential forms, and the relative-entropy and multiplicative Chernoff bounds. It states sampling without replacement from Hoeffding's Theorem 4. It identifies the independent-sum case of the range-length Azuma–Hoeffding bound and the symmetric-range sign bound used in symmetrization. [Expository]
+
 <a id="lie-theorem-representation-companion"></a>
 
 [Lie's theorem for solvable Lie algebras](12-lie-theorem-solvable-lie-algebras.md) proves that a finite-dimensional solvable Lie algebra over an algebraically closed field of characteristic zero has a common eigenvector on every nonzero finite-dimensional module, by induction through a codimension-one ideal, a cyclic chain and the trace identity, and then a full invariant flag. The affine algebra $[h,e]=e$ is computed by hand, and the characteristic $p$ and real counterexamples are checked relation by relation. Engel's theorem and the Lie–Kolchin theorem are stated as boundaries only. The Galois representation input and its use occur in [§12.4.3](#1243-top-level-spine-of-galoislocalglobalstrong_recparameter-rowsrclean-integralstructuresdevelopmentlean). [Expository]
