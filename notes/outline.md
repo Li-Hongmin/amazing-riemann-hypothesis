@@ -1411,6 +1411,10 @@ The P9 geometry of “no escape to the cusp”: a separation bound gives a bound
 
 The P9 arithmetic companion proves the pigeonhole bound $(NA)^{M/(N-M)}$ for small integer solutions of underdetermined integer linear systems, the number-field versions over $\mathbb Z^N$ and $\mathcal O_K^N$ with explicit integral-basis and trace-dual constants, the chain family attaining $A^{M/(N-M)}$, and the comparison with the Bombieri–Vaaler geometric bound through the published Minkowski second theorem. [Expository companion](../chapters/09-siegel-lemma.md)
 
+### Chapter 9 LLL lattice basis reduction
+
+The P9 algorithmic companion starts with a full-rank integer basis. At parameter $3/4$, Gram–Schmidt data and rounding give the Lovász test, and the positive integer prefix determinant potential gives finite termination. The first vector is within $2^{(d-1)/2}$ of the shortest nonzero vector and admits the direct covolume bound. [Expository companion](../chapters/09-lll-lattice-basis-reduction.md)
+
 ### Chapter 9 discrete Loomis–Whitney by entropy
 
 The companion bounds the $(d-1)$st power of a finite grid set by the product of its coordinate projection sizes. It proves the chain rule, the log-sum inequality from $\log v\le v-1$, the conditioning inequality by an explicit comparison law, the uniform Shearer inequality in a fixed coordinate order and the support bound, then computes boxes, the diagonal and the even-parity set. [Expository companion](../chapters/09-discrete-loomis-whitney.md)

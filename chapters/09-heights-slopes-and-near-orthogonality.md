@@ -239,6 +239,10 @@ A uniform lower bound for the lengths of nonzero vectors is exactly what keeps u
 
 The arithmetic companion bounds the smallest nonzero integer solution of $M<N$ homogeneous linear equations with integer coefficients of size at most $A$ by $(NA)^{M/(N-M)}$, with the full pigeonhole count, a number-field version paying integral-basis, trace-dual and embedding constants, a family showing the exponent is necessary, and a note on the Bombieri–Vaaler geometric form that consumes the published second theorem for the kernel lattice. The archive has no Siegel-lemma declaration; this is [Expository] background to P9. [Siegel’s lemma](./09-siegel-lemma.md)
 
+#### LLL lattice basis reduction
+
+Given a full-rank integer basis, the LLL companion uses orthogonal projections and changes of basis to compute a short first vector. An adjacent exchange at a failed Lovász test changes exactly one prefix Gram determinant and reduces their product by a fixed fraction. The lesson proves termination and both length guarantees, with a complete planar calculation. [Expository companion](./09-lll-lattice-basis-reduction.md)
+
 #### Counting grid points by projections
 
 The discrete Loomis–Whitney companion replaces volume by cardinality. For a finite set in a product of $d$ finite coordinate sets, the $(d-1)$st power of its size is at most the product of the sizes of its $d$ coordinate projections. The proof is the entropy argument of Han and Shearer, with the conditioning inequality paid in full, and boxes show equality. The archive contains no discrete entropy statement, so this is [Expository] background to the finite-dimensional geometry here. [Expository companion](./09-discrete-loomis-whitney.md)

@@ -2152,6 +2152,10 @@ The fixed Mathlib proof bodies cover convex combinations, affine section preimag
 
 [Expository] Siegel’s lemma, its number-field versions and the sharpness family are classical background for P9 heights. The pinned Mathlib supplies the finite pigeonhole principle, which A2 consumes in the adapted-basis construction and in a real-interval separation lemma; A2 also proves a slope-theoretic height Minkowski bound `max_slope_minkowski` for Hermitian lattices. Neither is a statement about small solutions of linear systems, so no [Lean, read] claim is made for any theorem on the page, and the deep P9 slope and height entries keep their existing status. [Companion](../chapters/09-siegel-lemma.md) · [Source map](../sources/SOURCES.md#ch09-siegel-lemma-sources)
 
+### Chapter 9 LLL lattice basis reduction
+
+[Lean, read] for the mapped Gram–Schmidt, integer prefix bound, size reduction and swap factor bodies. A2's reduced-basis consumers use the infimum proof of its weaker adjacent squared-length condition. [Expository] for the exact Lovász procedure, its finite termination and first-vector estimates. The formal links to P9 background pass through the published successive-minima and reduction interfaces. [Companion](../chapters/09-lll-lattice-basis-reduction.md) · [Claim and consumer map](../sources/SOURCES.md#ch09-lll-sources)
+
 ### Chapter 9 discrete Loomis–Whitney by entropy
 
 The pinned Mathlib bodies supply $\log v\le v-1$, strict concavity of the logarithm, finite Jensen and finite Hölder; A2 consumes those real inequalities in a heights-kernel mean bound, a small-saturating-vector bound and an Arakelov upper bound, none of them in the traced P9 slope and height bodies. A2 has no entropy definition and no Loomis–Whitney or Shearer statement. The counting theorem is [Expository] background and changes no P9 status. [Companion](../chapters/09-discrete-loomis-whitney.md) · [Source map](../sources/SOURCES.md#ch09-discrete-loomis-whitney-sources)

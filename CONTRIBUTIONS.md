@@ -20,6 +20,14 @@
 
 **Hongmin Li with Claude [Expository].** Wrote the four lemmas and the strong induction on group order with the normalizer and quotient descents, the kernel-element refinement, the statement of Gaschütz’s theorem with its relation to Sylow’s theorems, and the hand examples $S_4$, $Q_8$, $S_3\times C_2$, $A_5\times C_7$ and $A_5\times F_{21}$ with an exhaustive certificate script. Consumed §§13.4.46, 13.4.48 and 13.4.51 without rewriting them. [English textbook](chapters/13-schur-zassenhaus-solvable-quotient.md)
 
+## Chapter 9 LLL lattice basis reduction (2026-12-05)
+
+**Classical work.** Arjen K. Lenstra, Hendrik W. Lenstra, Jr., and László Lovász supply the reduction criterion, algorithm, potential and approximation estimates. The journal paper credits J. J. M. Cuppen for an improvement to the implementation analyzed there. [Journal version and pages](sources/SOURCES.md#ch09-lll-sources)
+
+**Community and archive contributions.** Mathlib credits Jiale Miao, Kevin Buzzard and Alexander Bentkamp for Gram–Schmidt. Levent Alpöge with Claude supply the archived size-reduction and exchange bodies, the weaker reduced-basis existence proof and its matrix consumers, and the separate successive-minima chain. [Pinned declarations and consumers](sources/SOURCES.md#ch09-lll-sources)
+
+**Hongmin Li with Codex [Expository].** Wrote the English exact-arithmetic lesson, the sweep-and-swap termination proof from all prefix determinants, the two length estimates and the planar hand calculation. Compared the original printed pages with the formal ingredients and recorded where the archived paths use them. [English companion](chapters/09-lll-lattice-basis-reduction.md)
+
 ## Chapter 9 Mahler’s compactness criterion (2026-12-05)
 
 **Classical work.** Kurt Mahler supplies the compactness criterion for lattices. Dave Witte Morris supplies the textbook statement and the two-dimensional proof cited for comparison. [Sources](sources/SOURCES.md#ch09-mahler-compactness-sources)
