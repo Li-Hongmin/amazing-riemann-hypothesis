@@ -232,6 +232,10 @@ The lattice-geometry companion proves both product bounds for successive minima.
 
 Apply Minkowski’s second theorem to a full Euclidean lattice and its dual. Integer pairings give the lower bound for reversed minima, and rounding a short frame in its integer span gives the covering bound. The archive has a separate Gaussian transference argument. [Expository companion](./09-euclidean-lattice-transference.md) · [Source register](../sources/SOURCES.md#ch09-euclidean-transference-sources)
 
+#### Mahler’s compactness criterion
+
+A uniform lower bound for the lengths of nonzero vectors is exactly what keeps unimodular lattices in a compact set. The companion proves the bounded-basis lemma by projecting away a shortest vector, as in the archive’s `ReducedBasisBound`, then proves Mahler’s criterion on $\mathrm{SL}_d(\mathbb R)/\mathrm{SL}_d(\mathbb Z)$ and compares it with the conditional Hermitian interface `MahlerCompactness.Statement`. [Expository companion](./09-mahler-compactness.md) · [Source register](../sources/SOURCES.md#ch09-mahler-compactness-sources)
+
 #### Counting grid points by projections
 
 The discrete Loomis–Whitney companion replaces volume by cardinality. For a finite set in a product of $d$ finite coordinate sets, the $(d-1)$st power of its size is at most the product of the sizes of its $d$ coordinate projections. The proof is the entropy argument of Han and Shearer, with the conditioning inequality paid in full, and boxes show equality. The archive contains no discrete entropy statement, so this is [Expository] background to the finite-dimensional geometry here. [Expository companion](./09-discrete-loomis-whitney.md)

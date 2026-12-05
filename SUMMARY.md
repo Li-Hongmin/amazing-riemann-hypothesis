@@ -187,6 +187,7 @@
   - [Brunn–Minkowski for compact convex sets](chapters/09-brunn-minkowski.md)
   - [Minkowski’s second theorem on successive minima](chapters/09-minkowski-second-theorem.md)
   - [Euclidean lattice duality and successive-minima transference](chapters/09-euclidean-lattice-transference.md)
+  - [Mahler’s compactness criterion for unimodular lattices](chapters/09-mahler-compactness.md)
   - [The discrete Loomis–Whitney inequality by entropy](chapters/09-discrete-loomis-whitney.md)
   - [Hermitian congruence and singular Schur complements](chapters/09-hermitian-inertia-and-singular-schur-complements.md)
   - [Norm continuity of the positive invertible matrix logarithm](chapters/09-positive-invertible-matrix-logarithm.md)

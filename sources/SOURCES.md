@@ -15,6 +15,28 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch09-mahler-compactness-sources"></a>
+
+## Chapter 9 Mahler’s compactness criterion
+
+[English companion](../chapters/09-mahler-compactness.md) · [Minkowski’s second theorem](../chapters/09-minkowski-second-theorem.md) · [Transference companion](../chapters/09-euclidean-lattice-transference.md)
+
+**Fixed sources.** A2 is Levent Alpöge with Claude’s archive, read from the external `RH-lean-archive/lean` tree. The joined tarball SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The 22 files cited here were byte-compared with the tar members. `lean-toolchain:1` fixes Lean `v4.33.1`, and `lake-manifest.json` fixes Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Bodies were read on 2026-12-05. No Lean kernel replay was run. Below, `FC/` is `src/GroundTheory/HeightsAndTheta/Heights/FiniteCovolume/`, `SG` is `src/GroundTheory/HeightsAndTheta/Theta/EisensteinZeta/MirabolicInduction/LinearIndependentRealOfInt.lean`, and `FD/` is `src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/FundamentalDomains/`.
+
+| Lesson item | Declaration and lines | Reading |
+|---|---|---|
+| Lemma 3, projection away from a shortest vector | `ShortGen.proj`, `norm_sq_proj_add`, `sub_round_smul`, `mem_zsmul_of_proj_eq_zero`, `half_le_norm_proj`, `exists_lift`, `SG:97–194` | [Lean, read]. The archive proves the half-length bound; the √3/2 refinement is the lesson’s. |
+| Lemma 4, Gram determinant after projection | `ShortGen.det_gram_cons_orth`, `det_gram_cons_add`, `SG:198–237` | [Lean, read] |
+| Theorem 5, bounded integer bases | `ShortGen.decompose`, `ShortGen.bounds`, `SG:239–402`; `ReducedBasisBound.short_basis`, `ReducedBasisBound.proof`, `FC/PReducedBasisBound.lean:12–97`; statement `FC/StReducedBasisBound.lean:9–12` | [Lean, read] Same induction and recursions. The archive takes the projected basis from `exists_basis_of_discrete` (`SG:40–51`, Mathlib free-module basis, not read) and basis independence from `det_gram_eq_of_span_eq` (`SG:64–95`, not read). The lesson proves both directly. |
+| Lemmas 1, 2, 6, 7, Theorem 8, Corollaries 9–10, the remarks | — | [Expository] textbook proofs. |
+| Hermitian compact representatives | `MahlerCompactness.Statement`, `FC/Statements.lean:54–59`; `MahlerCompactness.proof`, `FC/PMahlerCompactness.lean:44–95` | [Lean, read] One direction only, conditional on four inputs. |
+| Inputs | `BoundedGenerators.proof`, `FC/PBoundedGenerators.lean:20–80`; `BoundedInverseCompact.proof`, `FC/PBoundedInverseCompact.lean:99–200`; statements `LenCauchySchwarz`, `GramDetermines`, `FC/StLenCauchySchwarz.lean:15–17`, `FC/StGramDetermines.lean:15–19` | [Lean, read] for the two proofs and the statements. The proofs of `LenCauchySchwarz` and `GramDetermines` are [Open]. |
+| Assembly and discharge | `MahlerCompactness.full_of`, `FC/Assembly.lean:221–226`; `MahlerCompactness.full`, `FC/OfUnfolding.lean:77–79` | Wrappers read. The bodies of `ArchCovolumeBound.full` and `MajorantTransport.full` are [Open]. |
+| Consumers | `LatticeOrbitsFinite.proof`, `FC/PLatticeOrbitsFinite.lean:25–40` (length bound 1 at line 31); `ArithmeticCovolumeFinite.proof` hypothesis, `FC/PArithmeticCovolumeFinite.lean:26` | First read, second signature only. |
+| ReciprocityTheory criterion | `MahlerCompactnessCriterion`, `FD/CuspidalExponentialDecay.lean:22–24`; `reductionTheory_holds`, `FD/ModelNefness.lean:12–170`; `IntegralBasisReduction.reduce` statement, `FD/IntegralBasisReduction.lean:144–150`; consumer `exists_max`, `src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds/BigStatementPfB.lean:456–479` | Statement and top-level proof read. Helper bodies are [Open]. Other grep-located consumers are listed in the run’s SOURCE-MAP, unread. |
+
+**Classical sources.** K. Mahler, “On lattice points in n-dimensional star bodies I. Existence theorems”, Proc. R. Soc. Lond. A 187 (1946), no. 1009, 151–187, [DOI 10.1098/rspa.1946.0072](https://doi.org/10.1098/rspa.1946.0072). The metadata was checked through Crossref. The full text is paywalled and is cited for attribution only. D. W. Morris, *Introduction to Arithmetic Groups*, [arXiv:math/0106063](https://arxiv.org/abs/math/0106063). The PDF served on 2026-12-05 has SHA-256 `ae7e1b9bb6e820d53e13c7697691d004a157c74e760841e956343e38253ecd18` and running heads “Preliminary version (July 23, 2019)”. Prop. 5.34 on printed p. 47 states the criterion and proves the converse for ℓ = 2. Exercise 5:23 on printed p. 62 asks for general ℓ, which Theorem 5 of the lesson supplies.
+
 <a id="ch09-euclidean-transference-sources"></a>
 
 ## Chapter 9 Euclidean lattice duality and successive-minima transference

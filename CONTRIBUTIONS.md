@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 9 Mahler’s compactness criterion (2026-12-05)
+
+**Classical work.** Kurt Mahler supplies the compactness criterion for lattices. Dave Witte Morris supplies the textbook statement and the two-dimensional proof cited for comparison. [Sources](sources/SOURCES.md#ch09-mahler-compactness-sources)
+
+**Community and archive contributions.** Levent Alpöge with Claude supply the A2 Euclidean bounded-basis induction, the conditional Hermitian compact-representative proposition with its proof from bounded generators and compact frames, and the ReciprocityTheory criterion with its first-minimum maximum consumer.
+
+**Hongmin Li with Claude [Expository].** Wrote the general-dimension bounded-basis proof following the archived projection induction, the quotient-topology lemmas, both directions of Mahler’s criterion on SL_d(ℝ)/SL_d(ℤ), the corollaries, the five hand calculations and the item-by-item comparison with the archived Hermitian interfaces. [English companion](chapters/09-mahler-compactness.md)
+
 ## Chapter 17 Erdős–Rado sunflower lemma (2026-12-05)
 
 **Classical work.** Paul Erdős and Richard Rado supply the finite delta-system argument. Ryan Alweiss, Shachar Lovett, Kewen Wu and Jiapeng Zhang supply the historical modern improvement cited in the notes. [Journal editions](sources/SOURCES.md#ch17-sunflower-sources)
