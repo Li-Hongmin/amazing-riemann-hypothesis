@@ -3166,6 +3166,10 @@ type `UpperTheory.EveryCharacter` with no arguments (`src/Supplements/Kernels/Ma
 
 **A Hilbert-space equivalent form.** The statement checked in this chapter is also equivalent to an approximation problem: the indicator of $(0,1)$ lies in the closed span in $L^2(0,1)$ of the functions $\{\theta/x\}-\theta\{1/x\}$, $0<\theta\le1$ (Nyman–Beurling), and already of those with $\theta=1/n$ (Báez-Duarte). The [companion page on the Nyman–Beurling criterion](01-nyman-beurling-criterion.md#nyman-beurling) proves both directions of both theorems, states Burnol's lower bound $\liminf d_N^2\log N\ge\sum m_\rho^2/\lvert\rho\rvert^2$ and the conjectured asymptotic for the distance $d_N$, and computes $d_N$ for $N\le200$. The archive neither states nor consumes this form. It does contain two of the page's inputs, the fractional-part formula for $\zeta$ and the Plancherel identity, which it uses for other purposes on the main path.
 
+<a id="li-criterion-entry"></a>
+
+**Li's criterion.** The statement checked in this chapter is also equivalent to the positivity of the Keiper–Li coefficients λₙ = Σ_ρ [1 − (1 − 1/ρ)ⁿ], the Taylor coefficients of the logarithmic derivative of ξ(z/(z − 1)) at 0. The [companion page on Li's criterion](01-li-criterion.md#li-criterion) proves that the paired zero sum converges, proves the generating-function identity from the Hadamard product of ξ, and proves the Bombieri–Lagarias theorem for general multisets, from which RH ⇔ λₙ ≥ 0 for all n ⇔ λₙ ≥ 0 for all large n follows. The archive neither states nor consumes the coefficients or a Hadamard product for ξ; it uses `completedRiemannZeta_one_sub` only to reflect zeros across the critical line.
+
 ## 1.5 What "checked by Lean" means, and what the archive does
 
 ### 1.5.1 The guarantee
