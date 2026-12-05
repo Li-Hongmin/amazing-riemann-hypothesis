@@ -27736,7 +27736,7 @@ A2 is Levent Alpöge with Claude's public archive, joined SHA-256 <code>9631b4f0
 | Large primes and witness $48$ | `Proofs/GlobalInterpolation/BrunTitchmarshExistsConst.lean:9–46,48–124`, `exists_dvd_mul_add_of_prime`, `card_large_primes_class_le`, `GlobalTheory.Lin.brun_titchmarsh_const`. |
 | Existential statement wrapper | `Proofs/GlobalInterpolation/BrunTitchmarshExistsConstStatement.lean:8–9`, `GlobalTheory.T.brunTitchmarsh_exists_const`. |
 | Direct consumer: prime mean-square estimate | `Proofs/GlobalInterpolation/PrimeMeanValueCharactersTwistIntegralLe.lean:116–177,179–258`. `prime_mean_value` obtains $B$ at line 184, passes it to `window` at line 241, and `window` applies it at line 151 with class $n$ and length $2x/T$. |
-| Immediate downstream interface | `Proofs/GlobalInterpolation/PrimeMeanValueCharactersTwistIntegralLeStatement.lean:8–9` forwards the mean-square estimate, which `LogFreeZeroDensityDirichletOneModulus.lean:158–195` uses at lines 162 and 186. |
+| Immediate downstream interface | `Proofs/GlobalInterpolation/PrimeMeanValueCharactersTwistIntegralLeStatement.lean:8–9` forwards the mean-square estimate, which `LogFreeZeroDensityDirichletOneModulus.lean:158–195` obtains at line 162 and applies at line 185. |
 
 The Selberg quadratic-weight production and the asymptotic constant in this companion are expository. The concrete arithmetic large-sieve call above pertains to the archive's `GlobalInterpolation` branch. The P13 link is through the prime-counting background of §4.9.
 
