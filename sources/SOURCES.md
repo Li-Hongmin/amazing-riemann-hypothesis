@@ -28313,3 +28313,37 @@ Searches of the archive (Grep scoped to `Formalism/PeriodIntegrals` and `Develop
 ### Reading boundary
 
 R3 [Lean, read] is an author-level reading of the archive proof bodies listed above. The Mathlib rows are [Lean] inputs located and hash-verified at the pin; only `ZMod.LFunction_one_sub`, `IsPrimitive.fourierTransform_eq_inv_mul_gaussSum`, `GammaSeq` and `stirlingSeq` had their statements read in full. The book's proofs, examples and the numerical tables are [Expository] and [Checked]. Independent mathematical review, kernel replay, compiled reachability from `Main` and peer review are [Open].
+
+<a id="ch04-bombieri-vinogradov-sources"></a>
+
+## Chapter 4 · The Bombieri–Vinogradov theorem
+
+[English companion](../chapters/04-bombieri-vinogradov.md) · [Siegel–Walfisz input, §4.10.27](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#p13-siegel-relative-pnt) · [Large-sieve input](../chapters/04-analytic-large-sieve.md#the-multiplicative-large-sieve)
+
+### Literature and versions
+
+- **[Bombieri1965]** E. Bombieri, “On the large sieve,” *Mathematika* 12(2), 201–225 (1965), doi:10.1112/S0025579300005313. Crossref metadata checked 2026-12-05. The original statement of the mean value theorem; the companion does not rely on its text. [DOI](https://doi.org/10.1112/S0025579300005313)
+- **[Vinogradov1965]** A. I. Vinogradov, “The density hypothesis for Dirichlet L-series” (Russian), *Izv. Akad. Nauk SSSR Ser. Mat.* 29, 903–934 (1965), Zbl 0128.04205. Metadata checked in zbMATH 2026-12-05; text not read.
+- **[Vaughan1977]** R. C. Vaughan, “Sommes trigonométriques sur les nombres premiers,” *C. R. Acad. Sci. Paris Sér. A* 285, 981–983 (1977), Zbl 0374.10025. Metadata checked in zbMATH 2026-12-05; text not read. Credited for the identity of Lemma 2.
+- **[Davenport1980]** H. Davenport, *Multiplicative Number Theory*, 2nd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer (1980), doi:10.1007/978-1-4757-5927-3. Only the publisher’s table of contents was checked (2026-12-05): Ch. 24 “Further Prime Number Sums,” pp. 138–142 (the preface locates Vaughan’s method there); Ch. 27 “The Large Sieve,” pp. 151–160; Ch. 28 “Bombieri’s Theorem,” pp. 161–168. The 3rd edition (2000, ISBN 978-0-387-95097-6) has a different length and its page ranges were not verified. The chapter text was not read; it is cited as the classical textbook location only.
+- **[TaoLargeSieve2015]** T. Tao, “254A, Notes 3: The large sieve and the Bombieri–Vinogradov theorem,” 10 January 2015, read online 2026-12-05 (https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/). Used: Lemma 18 and equation (32) (Vaughan’s identity in convolution form, with U = V = x^{1/5} in the proof), Theorem 13 (weakened Barban–Davenport–Halberstam), Remark 15 (ineffectivity; effective version away from one exceptional modulus), Theorems 16–17 (general and classical Bombieri–Vinogradov), Exercise 22 (level of distribution; the Elliott–Halberstam conjecture), and the comparison with GRH in §3.
+- **[DavenportHalberstam1966]** H. Davenport and H. Halberstam, “Primes in arithmetic progressions,” *Michigan Math. J.* 13, 485–489 (1966), doi:10.1307/mmj/1028999608; corrigendum ibid. 15, 505 (1968), doi:10.1307/mmj/1029000108. Crossref metadata checked 2026-12-05; text not read.
+- **[ElliottHalberstam1970]** P. D. T. A. Elliott and H. Halberstam, “A conjecture in prime number theory,” *Symposia Mathematica* 4 (INdAM, Rome, 1968/69), 59–72 (1970), Zbl 0238.10030. Metadata checked in zbMATH 2026-12-05; text not read.
+- **[FriedlanderGranville1989]** J. Friedlander and A. Granville, “Limitations to the equi-distribution of primes I,” *Ann. of Math.* 129(2), 363– (1989), doi:10.2307/1971450. Crossref metadata checked 2026-12-05; cited bibliographically only, no result used.
+
+### Statement-by-statement map
+
+| Statement in the companion | Evidence and reading scope |
+| --- | --- |
+| Example 1 (Vaughan’s identity at x = 10⁴, U = V = 10) | [Expository] Exact check of a₁ + a₂ + a₃ + a₄ = Λ for every n ≤ 10⁴ as integer combinations of log p, pair counts and partial sums, in the run’s `verify.py`. |
+| Example 2 (range of Q; failure at Q = x) | [Expository] Proof in the text; endpoint values E(10⁴, q) computed for all q ≤ 10⁴ by `verify.py`. |
+| Example 3 (hypothetical exceptional zero) | [Expository] Model calculation, not a statement about actual zeros; log-scale evaluation in `verify.py`. |
+| Lemma 1 (ψ(z) ≤ 3z, sums of 1/φ and τ²) | [Expository] Classical; finite checks in `verify.py`. |
+| Lemma 2 (Vaughan’s identity) | [Expository] Proof by μ ∗ 1 = δ and Λ ∗ 1 = log; [Vaughan1977]; [TaoLargeSieve2015, Lemma 18]. |
+| Lemma 3 (Type I) | [Expository] From Theorem 1 of the Pólya–Vinogradov companion by partial summation. |
+| Lemma 4 (truncated discontinuous integral) | [Expository] Dirichlet’s integral and one integration by parts. |
+| Lemma 5 (bilinear large sieve with cutoff mn ≤ y) | [Expository] Lemma 4 plus Theorem 12 of the large-sieve companion (consumed, not reproved). |
+| Proposition 6 (mean value over primitive characters) | [Expository] Vaughan with U = V = x^{1/4}; [Davenport1980, Ch. 28] and [TaoLargeSieve2015, Theorem 16] organize the same estimates with other parameters. |
+| Theorem 7 (Bombieri–Vinogradov with (log x)⁵) | [Expository] Full proof; Siegel–Walfisz consumed from §4.10.27 for conductors q ≤ (log x)^A only; [Bombieri1965]; [Vinogradov1965]; [TaoLargeSieve2015, Theorem 17]. |
+| Barban–Davenport–Halberstam; Elliott–Halberstam | Cited background; the conjecture is open and is neither proved nor assumed. |
+| Archive comparison | [Lean, read] statement level at the A2 pin: `psi_thin` (`src/Development/AutomorphicArithmetic/MeanSquareBounds/PsiThin.lean:385–388`), `thin` (`Thin.lean:10–13`), `meanSqK` (`meanSqK.lean:51–54`), `meanSq_abs` (`MeanSqAbs.lean:8–14`), `MeanSq`, `G0`, `NoExc` (`PrimeSetTwoBounds.lean:26–27, 69–72`), `PI.psi0` (`src/Formalism/PeriodIntegrals/ExplicitFormula.lean:9–11`); consumers `thinH` (`GaussSumFunctionEq.lean:55–60`), `thinChoice_host` (`CharacterBoxes/ThinChoice.lean:49–53`), `stage` (`StagePow.lean:50–54`). No Bombieri–Vinogradov, Vaughan, Barban–Davenport–Halberstam or Elliott–Halberstam declaration exists in the archive’s `src` tree. |

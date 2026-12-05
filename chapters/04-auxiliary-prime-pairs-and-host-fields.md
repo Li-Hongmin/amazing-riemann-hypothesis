@@ -5377,6 +5377,9 @@ Here $\log t\ge\beta\log X$ and $1-e^{-v}\le v$ for $v\ge0$. Thus $P_b(X)$ tends
 
 The [source register](../sources/SOURCES.md#chapter-4-siegel-and-relative-pnt) identifies each body used here. The direct real-zero wrappers, Siegel–Walfisz character proof and `PNTFinal` assembly have author-level local R3. The Abel summation and proper-power supply inherit the same-source preliminary review of the original conversion manuscript. The complete `siegelLower` proof and the deeper named inputs of the density, zero-free region and character-sum packages retain their reading boundaries. The rational checks of the two examples, local source reading, independent review and Lean kernel replay have separate scopes.
 
+
+**Averaging over the modulus.** The companion [The Bombieri–Vinogradov theorem](04-bombieri-vinogradov.md) uses the Siegel–Walfisz theorem above only for conductors up to a power of $\log x$. It combines it with Vaughan's identity, the Pólya–Vinogradov bound and the [multiplicative large sieve](04-analytic-large-sieve.md#the-multiplicative-large-sieve) to prove $\sum_{q\le Q}\max_{(a,q)=1}\max_{y\le x}\lvert\psi(y;q,a)-y/\varphi(q)\rvert\ll_A x^{1/2}Q(\log x)^5$ for $x^{1/2}(\log x)^{-A}\le Q\le x^{1/2}$. Nothing on the P13 route uses this average, and the reading status of this section is unchanged [Expository].
+
 ### 4.10.28 Spaced zeros by character and the density constant {#p13-spaced-zero-density}
 
 #### Motivation

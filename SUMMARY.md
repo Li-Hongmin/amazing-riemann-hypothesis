@@ -74,6 +74,7 @@
   - [Finite-matrix Riesz–Thorin interpolation](chapters/FINITE_MATRIX_RIESZ_THORIN_INTERPOLATION_TEXTBOOK_EN.md)
   - [The Pólya–Vinogradov inequality](chapters/04-polya-vinogradov.md)
   - [The analytic large sieve and its multiplicative form](chapters/04-analytic-large-sieve.md)
+  - [The Bombieri–Vinogradov theorem](chapters/04-bombieri-vinogradov.md)
   - [The Selberg upper-bound sieve and the Brun–Titchmarsh inequality](chapters/04-selberg-sieve-brun-titchmarsh.md)
 <!-- Chapter 4 includes §4.10.34.3 (#p13-countable-punctures) on path-connected complements of countable sets. -->
 <!-- Chapter 4 includes §4.8.7.7 (#p13-twisted-von-mangoldt), §4.10.28 (#p13-spaced-zero-density), and §4.10.31 (#p13-zero-pair-kernel) on the two kernel estimates, followed by §4.10.32 (#p13-second-zero-count) on the second detector and count. -->
