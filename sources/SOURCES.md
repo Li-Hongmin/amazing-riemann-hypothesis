@@ -28027,6 +28027,43 @@ The Mathlib revision in the A2 manifest is <code>0df444a360eaa60ab8c11dca51a86af
 
 **Search scope.** A text search of the pinned Mathlib and A2 Lean trees for sunflower, delta-system and common pair-intersection wording, together with inspection of the finite set-family module list, found no matching declaration or host call. The [Lean, read] labels mark only the listed proof bodies or local ranges. The companion’s complete proofs are [Expository]. Source reading did not include kernel replay, compiled Main reachability or an assessment of deeper RH inputs.
 
+<a id="ch05-kloosterman-weil-sources"></a>
+
+## Chapter 5 Kloosterman sums and the Weil bound
+
+[Companion](../chapters/05-kloosterman-sums-and-the-weil-bound.md) · [Archive A2](#a2)
+
+The companion's theorems are [Expository]. Literature was located online on 2026-12-06; file hashes are SHA-256 of the copies downloaded that day. The numerical claims are reproduced by `verify.py` in run `rhbook-ch05-kloosterman-weil-12060351` (SHA-256 `504aee70…2b3b`).
+
+| Textbook statement | Source and use |
+| --- | --- |
+| Motivation; Weil's bound | [Paper] Weil 1948, p. 207: for a prime field with p ≠ 2, the Kloosterman sum in c x + d/x has absolute value at most 2√p; obtained from |Σ ψ(x)χ(x² − a)| ≤ 2√q by an "elementary transformation" of Davenport (footnote 4) with 4cd = a. The estimate (5) on p. 206 rests on the Riemann hypothesis for function fields (footnote 3). |
+| Lemma 1, Lemma 2 | [Expository] Standard; twisted multiplicativity proved by the Chinese remainder theorem. Salié 1932, (6) p. 92, states the factorization into prime-power moduli. |
+| Theorem 1 (Salié sums) | [Expository] Root-pairing proof written for this page. [Paper] Salié 1932, (59) p. 103: expansion of S(u,v;q) for prime q over all characters χ mod q into products of two Gauss sums, with |Σχ(h)ε^{νh}| ≤ √q. The closed form of the twisted sum was not located in Salié's paper and is not attributed to a page. |
+| Theorem 2 and Corollaries | [Expository] Exact counts for odd and even q. [Paper] Salié 1932, (8) p. 92 and footnote 4, quotes Estermann's bound |S(u,v;q)| ≤ d(q/(u,q))^{3/4} q^{3/4} (u,q)^{1/4} for all q (Estermann, Abh. Math. Sem. Hamburg 7 (1929), p. 83, not read). |
+| Theorem 3 | [Expository] Euler product over monic polynomials, following Lemmas 2, 3 and 5 of the Hasse–Davenport page; the coefficient q in degree 2 is new here. |
+| Theorem 4 | [Expository] Trace test of the Artin–Schreier page; genus by the wild Riemann–Hurwitz formula of the Riemann–Hurwitz companion with different exponent 2(p − 1) at x = 0, ∞. |
+| Theorem 5 | [Expository] Theorem 6.3 of Chapter 6 (Stepanov 1969, Bombieri 1973; see the Chapter 6 register) as a point count, Theorem 3 and the averaging Lemma 4. |
+| Theorem 6 | [Expository] Squarefree moduli. [Paper] Salié 1932, (7)–(7a) p. 92: for q = p^m, m > 1, (u,q) = (v,q) = 1, S(u,v;q) is expressed by Gauss sums and |S| < C√q. Estermann 1961 (record only, pages 83–86 not read): the divisor-function bound for all moduli. |
+| Sato–Tate | [Paper] Katz 1988, equidistribution of Kloosterman angles; the theorem's location in the book was not checked (zbMATH record only). |
+
+**Literature.**
+
+- [Paper] A. Weil, “On some exponential sums,” *Proc. Nat. Acad. Sci. USA* **34** (1948), 204–207, DOI 10.1073/pnas.34.5.204 (Crossref). Read in the PNAS PDF retrieved through the Internet Archive (`web.archive.org/web/2019id_/https://www.pnas.org/content/pnas/34/5/204.full.pdf`), 4 pp., SHA-256 `4a08c99a17ed02d1fa5162ccfe8ff65551f7b6d0b0396567763787a3c077aacc`; printed pages from the running heads. PMC record PMC1079093. [DOI](https://doi.org/10.1073/pnas.34.5.204)
+- [Paper] H. Salié, “Über die Kloostermanschen Summen S(u,v;q),” *Math. Z.* **34** (1932), 91–109, DOI 10.1007/BF01180579 (Crossref; zbMATH 0002.12801). Read in the Göttingen GDZ page images of volume 34 (METS `PPN266833020_0034`, article `LOG_0009`, scans 95–113; printed page = scan − 4), pp. 92, 103 and 108 checked visually. [GDZ](https://gdz.sub.uni-goettingen.de/id/PPN266833020_0034) · [DOI](https://doi.org/10.1007/BF01180579)
+- [Paper] H. D. Kloosterman, “On the representation of numbers in the form ax²+by²+cz²+dt²,” *Acta Math.* **49** (1926), 407–464, DOI 10.1007/BF02564120. Record checked with Crossref; the text was not read (publisher PDF not retrievable), so no statement on the page is attributed to a page of it.
+- [Paper] T. Estermann, “On Kloosterman's sum,” *Mathematika* **8** (1961), 83–86, DOI 10.1112/S0025579300002187. Record checked with Crossref; not read.
+- [Paper] N. M. Katz, *Gauss Sums, Kloosterman Sums, and Monodromy Groups*, Annals of Mathematics Studies 116, Princeton University Press, 1988, viii+246 pp., ISBN 0-691-08433-5. Record checked with zbMATH; not read.
+
+**Pinned Lean reading.** A2 paths start at `lean/src/`. Mathlib pin `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+| Declaration | File and reading |
+| --- | --- |
+| `Formalism.FourierDecayAlt.KB.KloostDens` | `Formalism/HermitianCurvature/RealInputsClosedAdmissibleSettings.lean:254`. [Lean, read] Statement read: vanishing of the orbital integral `U.PhiTop` of a smooth compactly supported Ψ on n×n matrices at every local point, given vanishing on the diagonal cell. Proof `Formalism.FourierDecayAlt.P.kloosterman_density` (`Formalism/HermitianCurvature/HermitianCurvatureProofs/KloostermanDensity.lean:7`) applies `kloosterman_density_of_parts` to four integral lemmas. |
+| `Formalism.L2.SG.RowsOther.KppDiag` | `Formalism/LocalToGlobal/SiegelLatticeTheory/CokernelGLCounts/RowsOther.lean:21`. [Lean, read] ‖X.part X.degSet‖² ≤ du·exp(−k f log k) for a family of Hilbert-space terms. Suppliers `kloostermanDiagonal_of_type` (`…/RankPointCounts/KloostermanDiagonalOfType.lean:13`), `kloostermanCosetSum_le` (`…/KloostermanCosetSumLe.lean:102`) and `kloostermanTermA_nonneg` (`…/KloostermanTermANonneg.lean:20`), namespace `Formalism.L2.SG.KappaOffDiagonal`: lattice-label sums and positivity, no character sum. |
+
+**Read boundary.** Text search of the pinned Mathlib tree: no match for Kloosterman or Salié. Text search of A2 `lean/src` for `kloosterman|salié|stepanov|artin.?schreier|hasse.?weil` (case-insensitive): 40 Kloosterman lines in 23 files (the two families above and their importers), no Stepanov, Hasse–Weil or Salié match, and Artin–Schreier matches only in Witt-vector and local-field files (`GlobalTheory.ArtinSchreierWitt`, `ArtinSchreierTilt`, `PeriodIntegrals/UnitaryGroupMassFormula/ArtinSchreierRoots`). The directory `Development/WeilBound/` is named after the automorphic program and contains no finite-field exponential sum. The export-closure tool (binary SHA-256 prefix `04427703e8ecf1d9`) aborted with “key not found” for `kloosterman_density`, `kloostermanDiagonal_of_type` and `kloostermanCosetSum_le`, i.e. these names are not in its index of the main-theorem export.
+
 <a id="ch05-gauss-jacobi-fermat-sources"></a>
 
 ## Chapter 5 Gauss sums, Jacobi sums and points on diagonal curves

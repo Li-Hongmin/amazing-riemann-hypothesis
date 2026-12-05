@@ -1038,6 +1038,10 @@ Composing a multiplicative character with the norm and an additive character wit
 
 The same Gauss sums count points on curves. The companion proves $\lvert g(\chi)\rvert=\sqrt q$ for nontrivial $\chi$, the Jacobi-sum identity $g(\chi)g(\lambda)=J(\chi,\lambda)g(\chi\lambda)$ with $\lvert J\rvert=\sqrt q$, and the exact count $q+1-\sum\alpha$ for $aX^n+bY^n=cZ^n$ with $(d-1)(d-2)$ terms of modulus $\sqrt q$. With the Hasse–Davenport relation it shows that the exponent $1/2$ is attained along $\mathbb F_{q^m}$. It is the finite-field prototype of the $x/m+m$ bookkeeping in §5.2.2. [Gauss sums, Jacobi sums and points on diagonal curves](05-gauss-jacobi-fermat.md)
 
+<a id="kloosterman-weil-companion"></a>
+
+The Kloosterman sum is the first natural sum where the square root is an inequality rather than an identity. The companion proves Salié's closed form from the Gauss sum, the exact second and fourth moments with the resulting exponent $3/4$, and the identity $K_m=-(\alpha^m+\beta^m)$ with $\alpha\beta=q$ over $\mathbb F_{q^m}$, by the Euler-product argument of the Hasse–Davenport page. Counting points on the Artin–Schreier curve $y^p-y=ax+b/x$ with Theorem 6.3 and averaging over $m$ then give Weil's bound $\lvert K\rvert\le2\sqrt q$. It also shows that $2\sqrt c$ fails for composite moduli and proves the divisor-function bound for squarefree $c$. [Kloosterman sums and the Weil bound](05-kloosterman-sums-and-the-weil-bound.md)
+
 **Motivation.** The preceding subsection evaluates a trace to obtain the exponent of an additive character. The trace starts as the matrix trace of multiplication. Changing from coefficient coordinates to values under embeddings explains why powers of Frobenius can compute the same number.
 
 **Examples [Expository].** Use column vectors throughout.

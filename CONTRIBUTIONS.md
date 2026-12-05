@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 5 Kloosterman sums and the Weil bound (2026-12-06)
+
+**Classical work.** H. D. Kloosterman introduced the sums in 1926. Hans Salié (1932) expressed them through Gauss sums for prime-power moduli and expanded them over multiplicative characters. Theodor Estermann proved bounds for all moduli, with exponent 3/4 (as quoted by Salié) and later with the divisor function (1961). André Weil (1948) derived |K| ≤ 2√p from the Riemann hypothesis for curves, via a transformation of Davenport. S. A. Stepanov and E. Bombieri gave the elementary point-count bound used here. N. M. Katz proved the Sato–Tate law for Kloosterman angles (1988). [Versions and locations](sources/SOURCES.md#ch05-kloosterman-weil-sources)
+
+**Formalization.** The A2 archive (Levent Alpöge with Claude) was searched for Kloosterman, Salié, Stepanov, Artin–Schreier and Hasse–Weil declarations; the Kloosterman-named ones are different objects. Nothing was copied.
+
+**This book.** Hongmin Li with Claude (Anthropic) wrote the companion page [Expository]. It proves the symmetries and twisted multiplicativity of Kloosterman sums, Salié's evaluation at prime-field and finite-field level by a root-pairing argument, the exact second and fourth moments in odd and even characteristic with the exponent 3/4 and a matching lower bound of order √(2q), and the identity K_m = −(α^m+β^m) with αβ = q by the Euler-product method of the Hasse–Davenport page. It computes the genus p−1 of y^p − y = ax + b/x by the wild different, counts its points by the trace test, and deduces |α| = |β| = √q from Theorem 6.3 and an averaging lemma, without the Artin L-function splitting. It proves the divisor bound for squarefree moduli and gives the counter-controls c = 671 = 11·61, c = 144 and S(7,7;49). The numbers are reproduced by `verify.py` in run `rhbook-ch05-kloosterman-weil-12060351`.
+
 ## Source register and ledger sync for the pages of 4–6 December (2026-12-06)
 
 **Classical and community work.** No new community contribution is recorded. The public repository's issues, pull requests and Discussions were re-read on 2026-12-06 for activity since 25 November: there are no issues; PR #1 (merged 25 November in `aa691cf`), PR #2 (open, editorial status of 25 November unchanged) and PR #3 (closed, entry applied in `ec4bd7a`) have no later activity and are already credited in this ledger; Discussions are not enabled.
