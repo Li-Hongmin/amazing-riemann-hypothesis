@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 3 Riemann–von Mangoldt formula and zero counting (2026-12-06)
+
+**Classical work.** Bernhard Riemann (1859) stated the approximate number of zeros up to height T. Hans von Mangoldt proved it in 1895 and with an O(log T) remainder in 1905. Ralf Josef Backlund (1914, 1918) gave the argument through sign changes of Re ζ and sharper constants, and Timothy Trudgian (2014) records the later constants. Harold Davenport (Chapter 15) and Terence Tao (246B Notes 4, Exercise 17) are the textbook presentations; A. M. Odlyzko's zero table supplies the numerical data. [Source register](sources/SOURCES.md#ch03-riemann-von-mangoldt-sources)
+
+**Archive.** Levent Alpöge with Claude's A2 archive supplies the zero counts compared on the page: the window counts `ex_local` and `exbox_window` near Re s = 1 and the zero-density counts `Count0`, `Count1` and `LogDensityM`. It contains no formal Riemann–von Mangoldt formula. [Declaration map](sources/SOURCES.md#ch03-riemann-von-mangoldt-sources)
+
+**Hongmin Li with Claude [Expository].** Wrote the English companion: the exact identity N(T) = θ(T)/π + 1 + S(T) with a complete argument-principle proof, the Riemann–von Mangoldt formula with the explicit remainder 11/(16πT), Backlund's bound with explicit constants |S(T)| ≤ 6.49 log T + 26.6, the window count, the convergence of Σ|ρ|^(−1−δ) exactly for δ > 0, the asymptotic Σ_{0<γ≤T} 1/γ = (1/4π) log²(T/2π) + C + O(log T/T) and the tail Σ_{γ>T} γ^(−2) with explicit errors, four anti-controls, and a comparison with the archive's zero counts. Also wrote a no-argument numerical certificate (62 checks), including an independent Hardy-Z recount of the zeros up to height 100. No new result is claimed. [Textbook section](chapters/03-riemann-von-mangoldt-zero-counting.md#riemann-von-mangoldt)
+
 ## Chapter 5 Gauss sums, Jacobi sums and points on diagonal curves (2026-12-06)
 
 **Classical work.** Carl Friedrich Gauss counted the solutions of $ax^3-by^3\equiv1\pmod p$ with cubic Gauss sums (*Disquisitiones*, art. 358). Carl Gustav Jacobi introduced the sums now named after him in a letter to Gauss in 1827. Harold Davenport and Helmut Hasse proved the lifting relation in 1935. André Weil (1949) wrote the counts of all diagonal equations in terms of Gauss and Jacobi sums, proved the modulus $q^{1/2}$ and the bounds with $(d_0-1)\cdots(d_r-1)$, and computed the generating series over all extensions. Keith Conrad's notes give the Jacobi-sum form of the lifting relation. [Versions and locations](sources/SOURCES.md#ch05-gauss-jacobi-fermat-sources)

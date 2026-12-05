@@ -28941,3 +28941,36 @@ No pinned Mathlib or A2 declaration states Landau's global theorem, the Landau�
 ### Computations
 
 `verify.py` in run `rhbook-ch04-mean-value-dirichlet-poly-12060145` (no arguments, pure Python standard library, 3.4 s CPU, 39 checks, all pass). It evaluates mean values of Dirichlet polynomials by the exact closed form and independently by a composite Simpson rule. It builds the characters modulo 101 from the primitive root 2, checks the Parseval identity of Remark 6.1 and the bounds of Theorem 6 and Proposition 7, and checks the equality case. It also computes the hybrid example of Theorem 8 exactly, evaluates L(1/2 + it, χ) modulo 101 through Hurwitz zeta values by Euler–Maclaurin, checking at s = 2 against the series, and checks Lemma 9 and Theorems 10–11 together with the counter-control of Proposition 5.
+
+<a id="ch03-riemann-von-mangoldt-sources"></a>
+
+## Chapter 3 · Counting the zeros of ζ: the Riemann–von Mangoldt formula and short windows
+
+[English companion](../chapters/03-riemann-von-mangoldt-zero-counting.md#riemann-von-mangoldt). Reference versions were checked online on 2026-12-06 (Asia/Tokyo); raw copies, hashes and the numerical certificate `check.py` (62 assertions, no arguments, pure Python) are in run `rhbook-ch03-riemann-von-mangoldt-12060215` (`evidence/lit/SHA256SUMS`, `evidence/lean-sha256.txt`).
+
+- **[Riemann1859]** (already registered above). The statement that the number of roots of ξ(t) = 0 with real part between 0 and T is about (T/2π) log(T/2π) − T/2π, and the sketch through the contour integral of d log ξ, were read in D. R. Wilkins's transcription, p. 3 of the PDF (German `Zeta.pdf`, SHA-256 <code>ba7fd13614b373798f9d953cee4bb7b4aa7764067edddaa7561e835a6a3331a2</code>; English `EZeta.pdf`, SHA-256 <code>6b24341e3406d165baeb7ab1e00cfa0a544d0399e2b33175dfa71480bdddd24f</code>). The transcription carries no original page numbers. [German](https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Zeta/Zeta.pdf) · [English](https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Zeta/EZeta.pdf)
+- **[Mangoldt1905]** H. von Mangoldt, “Zur Verteilung der Nullstellen der Riemannschen Funktion ξ(t),” *Mathematische Annalen* 60 (1905), pp. 1–19, doi:10.1007/BF01447494 (Crossref checked; its title field reads “γ(t)” for ξ(t)). Read from the GDZ page scans of volume 60 (IIIF images 7 and 8 of `PPN235181684_0060`, printed pp. 1–2; SHA-256 <code>ea53c4512595992e…</code> and <code>8f8e7919a1e6a4da…</code>). Page 1 quotes Riemann (Monatsberichte 1859, p. 671), recalls the bound 0.34(log T)² + 1.35 log T + 2.58 for T > 12 from von Mangoldt's 1895 paper (*J. reine angew. Math.* 114, p. 266), and announces 0.43200 log T + 1.91662 log log T + 13.07873 for T > 28.558. Page 2, §1, writes 2πN as twice the increase of Im log ξ along two segments. [GDZ](https://gdz.sub.uni-goettingen.de/id/PPN235181684_0060)
+- **[Backlund1918]** R. J. Backlund, “Über die Nullstellen der Riemannschen Zetafunktion,” *Acta Mathematica* 41 (1918), pp. 345–375, doi:10.1007/BF02422950 (Crossref gives the issue year 1916; zbMATH gives 1918). Also R. J. Backlund, “Sur les zéros de la fonction ζ(s) de Riemann,” *C. R. Acad. Sci. Paris* 158 (1914), pp. 1979–1981 (zbMATH record). Neither text was read: the Springer PDF returned a login page. The attribution of the sign-change argument rests on Trudgian below.
+- **[Trudgian2014]** T. Trudgian, “An improved upper bound for the argument of the Riemann zeta-function on the critical line II,” *Journal of Number Theory* 134 (2014), pp. 280–292, doi:10.1016/j.jnt.2013.07.017 (Crossref checked). Read in the arXiv version 1208.5846v2 (SHA-256 <code>274b3a0a14d79400f235…</code>): Table 1 (constants of von Mangoldt 1905, Grossmann 1913, Backlund 1914 and 1918, Rosser 1941), Theorem 1 (|S(T)| ≤ 0.111 log T + 0.275 log log T + 2.450 for T ≥ e) and Corollary 1, p. 1; display (1.2), |S(T)| ≤ 1 for 0 ≤ T ≤ 280 and |S(T)| ≤ 2 for 0 ≤ T ≤ 6.8·10⁶, quoted from earlier work, p. 2; “Backlund's trick,” §3, p. 4. [arXiv](https://arxiv.org/abs/1208.5846)
+- **[Davenport1980]** (already registered). Chapter 15 “The Number N(T),” pp. 97–100; chapter DOI 10.1007/978-1-4757-5927-3_15 checked through Crossref. The chapter text was not read.
+- **[Tao2021]** T. Tao, “246B, Notes 4: The Riemann zeta function and the prime number theorem,” blog lecture notes, 12 February 2021, Exercise 17 (Riemann–von Mangoldt formula, argument principle for ξ on a rectangle, functional equation and Stirling). Retrieved 2026-12-06, SHA-256 <code>8eb408f22e67cadbdccbfc5922a311932e49dcd0d8ce681727266ca8b4bba103</code> (the page is dynamic). [Notes](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/)
+- **Montgomery–Vaughan**, *Multiplicative Number Theory I*, Chapter 1, p. 16 (the entire function (1 − 2^(1−s))ζ(s)), as registered for the Landau-oscillation page.
+- **A. M. Odlyzko**, table `zeros1` (first 100,000 zeros), SHA-256 <code>3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632</code>, as registered above. [Table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+**Pinned Mathlib** (commit 0df444a): `completedRiemannZeta_one_sub` (`Mathlib/NumberTheory/LSeries/RiemannZeta.lean:106`), `riemannZeta_neg_two_mul_nat_add_one` (`:173`), `riemannZeta_conj` (`Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean:458`), `riemannZeta_two` (`Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean:226`).
+
+**A2 declarations read for the comparison section** (statements read locally, R2; not copied; directory `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`):
+
+| Declaration | File and lines | SHA-256 | Role on the page |
+|---|---|---|---|
+| `ex_local` | `PNTExplLocL.lean:86–92` | <code>39d035e9ea20c2fa…</code> | Disk count near Re s = 1 with partial fractions |
+| `exbox_window` | `PNTExplBox.lean:62–69` | <code>26fa5cadd37c852e…</code> | Window count from 15 disks |
+| `LogDensityM`, `ZeroSum` (hypothesis `hwin`) | `DeuringHeilbronnM.lean:77–82, 92–103` | <code>c0de0ec90621331a…</code> | Where a window count enters the archive's prime number theorem |
+| `Count0`, `Count1` | `PNTDensSt.lean:89–104` | <code>0598676b43460a9f…</code> | Zero-density counts of 1-separated zeros |
+| `zero_count_first` | `ZeroCountFirst.lean:90` | <code>3860fecca57c4af7…</code> | Producer of `Count0` |
+| `zero_count_second` | `SecondBlockCount.lean:87` | <code>45d89f99fd96b6dc…</code> | Producer of `Count1` |
+| `log_density_bound` | `PNTDens.lean:19` | <code>4e27bb2c15942e39…</code> | Combines the two into `LogDensityM` |
+| `trivial_bound` | `PNTDensSpace.lean:140` | <code>a893b689fe19aa6e…</code> | 1-separated zeros at most 3MT |
+| `logDensityM_proof'` | `PNTFinal.lean:18` | <code>9640f2f48b38cca2…</code> | Consumer |
+
+No pinned Mathlib or A2 declaration states the Riemann–von Mangoldt formula, S(T) or Backlund's bound; those are textbook proofs on the page. No RH dependency edge is claimed.
