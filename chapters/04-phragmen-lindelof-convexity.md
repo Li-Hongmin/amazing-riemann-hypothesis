@@ -198,6 +198,8 @@ The uniform statement (5) follows from (b) and (c) with $|y|\ge1$: the bounds $K
 
 Whittaker and Watson derive the same expansion from Binet's second formula in §12.33 of *A Course of Modern Analysis*. The route above through the Gauss product and Euler–Maclaurin at order one is the one in Ahlfors's chapter on the Gamma function and needs only the two pinned limits listed above. [Whittaker–Watson, 3rd ed. (1920), §12.33, p. 251](https://archive.org/details/courseofmodernan00whit)
 
+The [Chapter 2 sector companion](02-stirling-in-a-sector.md) extends (a) to the slit plane $\mathbb C\setminus(-\infty,0]$ with $|\mu(z)|\le1/(8|z|\cos^2(\tfrac12\operatorname{Arg}z))$, and proves the strip formula of (b) for every real $\sigma$ without the shift used in (c).
+
 ## Lemma 5. The ratio of the two Gamma factors
 
 **Lemma 5.** Let $0<\varepsilon\le1/2$ and $\mathfrak a\in\{0,1\}$. For real $t$ put

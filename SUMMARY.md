@@ -16,6 +16,7 @@
 
 - [2. One half-plane implies everything: functional equations and primitive characters](chapters/02-functional-equations-and-primitive-characters.md)
   - [Schwarz reflection across the real axis](chapters/REAL_AXIS_SCHWARZ_REFLECTION_CONTINUATION_TEXTBOOK_EN.md)
+  - [Stirling's formula in a sector](chapters/02-stirling-in-a-sector.md)
 <!-- Chapter 2 includes §2.6.4.1 (#natural-prime-factorization-for-euler-products) on natural prime factorization and the Euler insertion. -->
 <!-- Chapter 2 includes §2.3.2.7.9 (#conditional-jensen) on closed convex constraints and conditional Jensen. -->
 <!-- Chapter 2 includes §2.3.2.7.10 (#l2-increasing-observations) on the L2 limit of increasing observations. -->

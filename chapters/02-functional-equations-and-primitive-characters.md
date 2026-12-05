@@ -391,6 +391,8 @@ character, $\gamma_\chi(-2k) = 0$ in Lean, so $\Lambda(-2k,\chi)/0 = 0 = L(-2k,\
 without exception! Only at $s = 0$ for $N = 1$, where $\zeta(0) = -1/2 \neq 0$ despite
 $\Gamma_{\mathbb R}(0) = 0$, must $s = 0$ be excluded [Expository].
 
+**Companion: the size of the Gamma factor.** [Stirling's formula in a sector](02-stirling-in-a-sector.md) proves $\log\Gamma(s)=(s-\tfrac12)\log s-s+\tfrac12\log(2\pi)+O(1/|s|)$ uniformly in $|\arg s|\le\pi-\delta$ with the explicit constant $1/(8\sin^2(\delta/2))$, the next term $1/(12s)$, the asymptotic $|\Gamma(\sigma+it)|\sim\sqrt{2\pi}\,|t|^{\sigma-1/2}e^{-\pi|t|/2}$ on every vertical line, and $|\gamma_\chi(1-s)/\gamma_\chi(s)|\sim(|t|/2\pi)^{1/2-\sigma}$. It consumes the reflection formula below and the Stirling identity of the Chapter 4 convexity companion. [Expository]
+
 #### 2.3.2.1 Why Gamma has no zeros in the right half-plane
 
 The integral for $\Gamma(z)$ has a strictly positive integrand when $z$ is positive real. When $z$ is nonreal, $x^{z-1}$ has a varying phase, so the integral calls for a different argument. Even Euler's limit of nonzero finite quotients could in principle be zero. The fixed Mathlib proof pairs two Euler quotients, at $z$ and $1-z$. Their denominator becomes a finite sine product, whose limit is known explicitly. The right-half-plane result is then a specialization of the resulting zero exclusion away from the poles. [Mathlib, `Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean:374–457`](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean#L374-L457)
