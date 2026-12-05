@@ -28799,3 +28799,46 @@ Each file was fetched from raw.githubusercontent.com at the pin and matched byte
 ### Computation
 
 `check.py` in run `rhbook-ch04-dirichlet-density-12060057` (no arguments, standard library, about 26 s CPU single-threaded, 324 assertions, SHA-256 `171f77ac…082a`): exact prime counts to 10⁷ modulo 4, 5 and 12; Chebyshev's first crossing 26861; L(1, χ) against closed forms; nonnegativity of Σ_(d|n) χ(d) to 10⁵ and the hyperbola bound; ∏_χ L(s, χ) ≥ 1; logarithmic and Dirichlet density at s down to 1.0001, with the slope of the logarithmic density checked against values at s = 1. [Checked]
+
+<a id="ch04-truncated-explicit-formula-sources"></a>
+
+## Chapter 4 · The truncated explicit formula and the prime number theorem with classical error term
+
+[English companion](../chapters/04-truncated-explicit-formula-pnt.md) · [Zero-free region companion](../chapters/04-zero-free-region.md) · [Differenced explicit formula, §4.10.6](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#4106-the-differenced-explicit-formula-differenced_explicit_formula) · [Finite-height contours, §4.10.11](../chapters/04-auxiliary-prime-pairs-and-host-fields.md#41011-finite-height-contours-and-weighted-zero-sums)
+
+### Archive declarations read (A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`)
+
+Paths relative to `src/Formalism/GL3MeanSquares/GenusMeanAsymptotics/JacobiCharacterSums/`. R3 = proof body read line by line on 2026-12-06; R2 = statement read.
+
+| Declaration | File and lines | Reading |
+| --- | --- | --- |
+| `explicitS_proof'`, `logDensityM_proof'`, `deuringHeilbronnM_proof'`, `pnt_progressions_relative_weak_holds` | `PNTFinal.lean:16–24` | R3 |
+| `exLF`, `exOrd`, `exKer`, `explicitFormulaConstant` | `PNTExplDefs.lean:12–20` | R3 |
+| `ExplicitS`, `SharpenS`, `LogDensityM`, `DeuringHeilbronnM`, `ZeroSum` | `DeuringHeilbronnM.lean:53–103` | definitions read in full |
+| `smoothed_explicit_formula` (assembly; inputs `ex_choose`, `ex_box`, `exm_core` as in §§4.10.7–4.10.11) | `PNTExplMain.lean:15–97` | R3 for the assembly |
+| `sharp_zero_term`, `sharp_log_term`, `differenced_explicit_formula` | `PNTSharp.lean:13–156` | R3 |
+| `sharp_cpow_sub_one`, `differenced_kernel_bound`, `sharp_kernel` | `PNTSharpA.lean:9–81` | R3 |
+| `sharp_schi_div`, `sharp_identity` | `PNTSharpB.lean:25–69` | R3 |
+| `sharp_term`, `sharp_arith` | `PNTSharpB.lean:71–125` | R2 |
+| `zeroSum_core`; `zero_sum_bound_lossy` | `PNTZSum.lean:240`; `PNTZSumL.lean:30` | R2 |
+
+A search of `src/Formalism` for `chebyshevPsi`, `riemannHypothesis_iff` and `psi_sub_…rpow` found no declaration (2026-12-06). The page's Theorems C and D have no archive counterpart in that form.
+
+### Pinned Mathlib declarations (commit `0df444a360eaa60ab8c11dca51a86af692955474`)
+
+`completedRiemannZeta_one_sub` (`Mathlib/NumberTheory/LSeries/RiemannZeta.lean:106`), `riemannZeta_zero` (`:151`), `riemannZeta_def_of_ne_zero` (`:154`), `riemannZeta_residue_one` (`:242`). The file SHA-256 is `db9f37f08bcce379c502549f604c0e98bf4a39b3a3440606861bbac847f2a1a9`, identical to the copy registered for the zero-free-region page. `riemannZeta_ne_zero_of_one_le_re` and `LSeries_vonMangoldt_eq_deriv_riemannZeta_div` are as registered there.
+
+### Literature and versions
+
+- **[Davenport1980]** as above. Crossref chapter records checked 2026-12-06: Ch. 15 “The Number N(T)”, pp. 97–100 (doi:10.1007/978-1-4757-5927-3_15); Ch. 17 “The Explicit Formula for Ψ(x)”, pp. 104–110 (doi:10.1007/978-1-4757-5927-3_17); Ch. 18 “The Prime Number Theorem”, pp. 111–114 (doi:10.1007/978-1-4757-5927-3_18). Chapter texts were not read online. They are cited as textbook treatments only.
+- **[Tao2014]** “254A, Notes 2: Complex-analytic multiplicative number theory”, re-read online 2026-12-06 (page SHA-256 `5fb3cf7ae9c19d4a515e124d4fff9649a0b547f67d03845c64969f6159acfc6a`; the page is dynamic). Theorem 21 (truncated von Mangoldt explicit formula, error O_ε(x^ε log²T + x log²x / T), zeros with Re ρ ≥ ε), Proposition 16 (crude zero count in unit windows) and Proposition 19 (local partial fractions on a disc centred at 2 + it) were read.
+- **[Schoenfeld1976]** L. Schoenfeld, “Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II,” *Mathematics of Computation* 30 (1976), no. 134, 337–360, doi:10.1090/S0025-5718-1976-0457374-X. PDF retrieved 2026-12-06 through the Wayback copy of the AMS file (SHA-256 `aaa855855e021abc4b159644a0afd14dd3040a604857d6bfc8abd2fb542a80cb`). Theorem 10, p. 337: under RH, |ψ(x) − x| < (1/(8π)) √x log²x for x ≥ 73.2 (6.2). On the same page Schoenfeld says the result has the strength of von Koch's estimate with an unspecified constant.
+- **[Koch1901]** H. von Koch, “Sur la distribution des nombres premiers,” *Acta Mathematica* 24 (1901), 159–182, doi:10.1007/BF02403071. Crossref metadata checked 2026-12-06. The text was not read; the content is attributed through [Schoenfeld1976, p. 337].
+- **[Mangoldt1895]** H. von Mangoldt, “Zu Riemanns Abhandlung ‘Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse’,” *Journal für die reine und angewandte Mathematik* 114 (1895), 255–305, doi:10.1515/crll.1895.114.255. Crossref metadata checked 2026-12-06; text not read. Cited for the history only.
+- **[ValleePoussin1899]**, **[PlattTrudgian2021]** as registered for the zero-free-region page.
+- **[DLMF]** NIST Digital Library of Mathematical Functions, §25.6, equation 25.6.11: ζ′(0) = −½ ln(2π). Retrieved 2026-12-06 (`https://dlmf.nist.gov/25.6`, SHA-256 `b24d8175d3224e696d2c871c8c183a0d7f9e9a38b92b5687de426c9c8a0e7a4b`).
+- **[Odlyzko]** A. Odlyzko, table `zeros1` (first 100000 zeros of ζ, ordinates to about 10⁻⁹), `https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1`, retrieved 2026-12-06, SHA-256 `3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632`. The file is byte-identical to the copy used in §4.10.8. First line 14.134725142, last ordinate 74920.827499.
+
+### Computations
+
+`numerics.py` in run `rhbook-ch04-pnt-explicit-error-12060057` (no arguments, pure Python, 4.3 s CPU). It sieves to 10⁸, sums ψ exactly with `math.fsum` (ψ(10⁶) = 999586.597496, ψ(10⁸) = 99998242.796627), and evaluates the truncated zero sums at T = 100, 1000, 10⁴, 74920. It evaluates the Perron kernel by Simpson quadrature and asserts Lemma 1. It evaluates the Theorem A majorant at 21 pairs (x, T) and asserts the bound 23x log²x / T + 15 log x. It also prints the four anti-controls. `verify.py` in the same run reruns the script and checks every number quoted on the page against its output.
