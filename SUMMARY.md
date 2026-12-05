@@ -417,6 +417,7 @@
   - [Weighted Schur test for integral kernels](chapters/WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md)
   - [Dini's theorem and uniform convergence of monotone limits](chapters/14-dini-monotone-limits.md)
   - [Norm-preserving Tietze extension and spectral restriction](chapters/14-norm-preserving-tietze-extension.md)
+  - [The Müntz–Szász theorem: which powers of x span C[0,1]](chapters/14-muntz-szasz-power-density.md)
 <!-- Chapter 14 includes §14.4.2.2.1 (#144221-bernstein-polynomials-and-interval-weierstrass-approximation). -->
 <!-- Chapter 14 includes §14.4.2.10.1 (#countable-bochner-exchange) on integrating a countable sum of Bochner integrable functions. -->
 <!-- Chapter 15 includes §15.4.3.14 (#154314-integrating-nonnegative-functions-against-mixtures-of-measures). -->

@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 14 Müntz–Szász power density companion (2026-12-05)
+
+**Classical work.** Herman Müntz (1914) proved Bernstein's conjecture that span{1, x^{λ_n}} is dense in C[0,1] exactly when Σ 1/λ_n diverges, using Gram determinants and the Cauchy determinant of 1841. Otto Szász (1916) extended the theorem to complex exponents and supplied the derivative-shift argument that lifts the L² statement to the uniform norm, which is the proof given here. J. M. Almira's 2007 survey and Peter Borwein and Tamás Erdélyi's 1996 full Müntz theorem give the modern textbook form and the boundary cases; Walter Rudin's textbook gives the Blaschke-product proof, cited for the statement only. [Versions and pages](sources/SOURCES.md#chapter-14-muntz-szasz-sources)
+
+**Mathlib and archive.** Benjamin Davidson (power integrals), Peter Pfaffelhuber (Gram matrices), Zhouhang Zhou, Frédéric Dupuis and Heather Macbeth (nearest points), Jiale Miao, Kevin Buzzard and Alexander Bentkamp (Gram–Schmidt) and Kim Morrison (interval Weierstrass) authored the pinned declarations read for the source map. Levent Alpöge with Claude supplied the archive's Gram-determinant-as-product-of-distances proofs, read here as the formal counterpart of Lemma 2's remark. Neither the pinned library nor the archive contains a Müntz theorem or a Cauchy determinant.
+
+**This book.** Hongmin Li with Claude (Anthropic) wrote the companion page: complete proofs of the Cauchy determinant, the Gram-determinant distance formula, the exact L² distance of a power to a finite span of powers, the infinite-product lemma, the L² criterion and the uniform Müntz theorem with the costs of the lift itemized; hand calculations for λ_n = n, n² and 2^n with rigorous rational lower bounds; the Laplace/Mellin reading and the explicit statement that none of it bears on zeros of ζ. All displayed numbers are checked by `verify_muntz.py`. [Companion](chapters/14-muntz-szasz-power-density.md)
+
 ## Chapter 3 Wiener–Ikehara Tauberian theorem (2026-12-05)
 
 **Classical work.** Shikao Ikehara and Norbert Wiener supply the Tauberian theorem. D. J. Newman and Jaap Korevaar supply the short contour comparisons, and Wen-Bin Zhang gives a related Fejér-kernel argument in a more general setting. [Versions and locations](sources/SOURCES.md#ch03-wiener-ikehara-sources)

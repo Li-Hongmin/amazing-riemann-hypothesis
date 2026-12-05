@@ -2204,6 +2204,20 @@ from `Main`, independent mathematical review and peer review. [Textbook](../chap
 
 **Chapter 4, zero counts under boundary perturbations.** [Expository] The new disk argument principle and Rouché proof use the same analytic orders as §§4.8.8 and 4.10.8 and compose local principal logarithms along a path. In A2 the existing `ex_rect_logDeriv` supplies `ex_rect_Fchi` and `exm_core`. The separate weighted `CircleArgumentPrinciple.proof` supplies `WeierstrassPreparation.proof` on the fixed circle of each nearby slice. The local R3 register records the Mathlib bases and the actual A2 proof bodies. [Community] The compiled value-edge witnesses reach `Main.lean:8` via `exm_core` and `branchProperAtPoint`, respectively. Kernel replay and independent review of the companion are [Open]. [Textbook](../chapters/04-rouche-boundary-perturbation.md) · [Declaration register](../sources/SOURCES.md#ch04-rouche-sources)
 
+### Chapter 14, the Müntz–Szász theorem as a second density criterion
+
+[Expository] Classical complete proofs; nothing formal is claimed for the theorem itself.
+The pinned library has no Müntz theorem and no Cauchy determinant (full-tree name search at
+`0df444a`). Local author R3 [Lean, read] covers the pinned power integral `integral_rpow`
+(`Integrals/Basic.lean:147–165`), the Gram-matrix module `GramMatrix.lean:40–128`, and the
+archive's `det_gram_eq_prod_gramSchmidt` / `prod_le_re_det_gram`
+(`SemistableReduction/DetGramEqProdGramSchmidt.lean:13–79`, consumer `GramOfLinearOrder.lean:90`)
+and `det_gram_eq` (`ReducedBases/TBInjective.lean:29–63`, consumer `PrefixProdGeOne.lean:52`),
+which are the formal counterpart of the Gram-determinant-as-product-of-distances remark; their
+consumers are height and lattice bounds unrelated to power density. Consumed from the mother
+chapter: interval Weierstrass (§14.4.2.2.1) and $L^2$ density of continuous functions
+(§§14.4.2.3, 14.4.2.5). Reading levels of Chapter 14 and of P0–P18 are unchanged. [Textbook](../chapters/14-muntz-szasz-power-density.md) · [Sources](../sources/SOURCES.md#chapter-14-muntz-szasz-sources)
+
 ### Chapter 14 weighted Schur test
 
 The scalar theorem is a classical paper proof. The fixed-source search found the Mathlib ingredients below and two finite A2 relatives. The general weighted integral-kernel declaration remains [Open] as a formalization lookup. Local R3 [Lean, read] refers to the named production bodies, with their immediate inputs recorded in the source ledger. [Textbook](../chapters/WEIGHTED_SCHUR_KERNEL_BOUNDEDNESS_TEXTBOOK_EN.md) · [Fixed declarations](../sources/SOURCES.md#chapter-14-weighted-schur-test)

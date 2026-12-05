@@ -1020,6 +1020,16 @@ order and a continuous pointwise limit, compactness gives a uniform tail by
 $L^2$, supremum-norm and operator-norm convergence at the corresponding
 Chapter 14 arguments. [Expository]
 
+**Companion on a second density criterion.** Stone–Weierstrass below proves density through
+an algebra that separates points. The [Müntz–Szász companion](14-muntz-szasz-power-density.md) proves
+density of a span of powers $1,x^{\lambda_1},x^{\lambda_2},\dots$ with $\lambda_n\to\infty$,
+which is not an algebra, by an exact $L^2$ distance: a Cauchy determinant gives
+$d_2(x^q,\Pi_N)^2=(2q+1)^{-1}\prod_{n\le N}((q-\lambda_n)/(q+\lambda_n+1))^2$, so the span is dense
+exactly when $\sum 1/\lambda_n$ diverges, and Szász's derivative shift lifts the $L^2$ statement to
+the uniform norm. It consumes the interval Weierstrass theorem of §14.4.2.2.1 and the $L^2$
+density of §§14.4.2.3 and 14.4.2.5, and explains why the exponential/Mellin picture of the result
+has no bearing on zeros of $\zeta$. [Expository]
+
 #### 14.4.2.2 Stone–Weierstrass for the circle character algebra
 
 **Motivation.** The library proof behind the circle Fourier basis starts
