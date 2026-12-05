@@ -30,6 +30,7 @@
 <!-- Chapter 2 includes §2.5.2.11 (#norm-one-idele-class-compactness) on compactness of the norm-one idele class group. -->
 - [3. Prime sums with a sign: the Landau-window criterion](chapters/03-landau-window-criterion.md)
   - [The Wiener–Ikehara Tauberian theorem](chapters/03-wiener-ikehara-tauberian.md)
+  - [The Hardy–Littlewood–Karamata Tauberian theorem](chapters/03-karamata-tauberian.md)
   - [Abel–Plana summation from residues](chapters/03-abel-plana-summation.md)
   - [Jensen’s formula on a disk and counting zeros with multiplicity](chapters/DISK_JENSEN_FORMULA_AND_ZERO_COUNT_TEXTBOOK_EN.md)
   - [Poisson boundary values and Harnack’s inequality on a disk](chapters/DISK_POISSON_BOUNDARY_VALUES_AND_HARNACK_TEXTBOOK_EN.md)

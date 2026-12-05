@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 3 Hardy–Littlewood–Karamata Tauberian theorem (2026-12-06)
+
+**Classical work.** G. H. Hardy and J. E. Littlewood (1914) proved the Tauberian theorem for power series and Dirichlet series with positive coefficients; Jovan Karamata (1930) found the polynomial-approximation proof and (1931) extended it to Laplace and Stieltjes transforms. E. C. Titchmarsh's *Theory of Functions* §§7.51–7.53 and D. V. Widder's *The Laplace Transform* Chapter V §4 are the textbook presentations followed here; N. H. Bingham, C. M. Goldie and J. L. Teugels and Jacob Korevaar are cited for regular variation. [Source register](sources/SOURCES.md#ch03-karamata-tauberian-sources)
+
+**Mathlib and archive.** The pinned Mathlib supplies the Weierstrass approximation theorem, Euler's Gamma integral with its scaling, and the Stieltjes measure of a monotone function. Levent Alpöge with Claude's A2 archive calls the first two in unrelated places and supplies the Riesz-smoothed Mellin identity `mellinSgen` consumed by its Perron formula; these are recorded as parallels only. [Pinned declarations and consumers](sources/SOURCES.md#ch03-karamata-tauberian-sources)
+
+**Hongmin Li with Claude [Expository].** Wrote the English companion: the Laplace–Stieltjes theorem with the $o$-version and the Abelian converse, Karamata's proof with the Weierstrass squeeze of the one-jump test function paid in full, five worked examples including a nonmonotone counterexample and the Mertens-type consequence for the von Mangoldt function, and the notes on the boundary with Wiener–Ikehara. No new result is claimed. [Textbook section](chapters/03-karamata-tauberian.md#karamata-tauberian)
+
 ## Chapter 3 Fréchet–Kolmogorov–Riesz compactness in Lᵖ (2026-12-05)
 
 **Classical work.** A. N. Kolmogorov (1931), J. D. Tamarkin (1932), A. Tulajkov (1933) and Marcel Riesz (1933) proved the compactness criterion in Lᵖ, following Maurice Fréchet's earlier L² work. Haïm Brezis's textbook gives the mollifier proof; Harald Hanche-Olsen and Helge Holden give the cube-average proof and the history. [Source register](sources/SOURCES.md#ch03-frechet-kolmogorov-lp-sources)
