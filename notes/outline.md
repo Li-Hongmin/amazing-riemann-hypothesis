@@ -228,6 +228,8 @@ Chapter 13, §§13.4.4–13.4.8, supplies the regular-character construction and
 
 **Chapter 10, §§10.4.9–10.4.12.** The last subsection supplies the conditional square presentation, scalar transfer on the same coefficient module, and the determinant-length consumer. See the [reading boundary](../chapters/10-congruence-modules-to-sha.md#10412-a-square-presentation-of-the-global-selmer-functor).
 
+**Chapter 10, P11.** The [Ext¹ companion](../chapters/10-ext1-and-extensions.md) proves the projective-presentation classification of extensions, the Baer law and naturality in both modules. Three examples give explicit middle modules. The Yoneda lemma explains evaluation from a universal class in §10.4.12, where representability and squareness have their own hypotheses. [Source map](../sources/SOURCES.md#ch10-ext1-sources)
+
 **Chapter 10, §10.4.13.** Two worked Frobenius examples lead to degree-one selection, independent character correction in the two-batch selector, and the conjugacy-invariant Selmer test used when Step adjoins a place. [Subsection](../chapters/10-congruence-modules-to-sha.md#10413-choosing-the-auxiliary-primes-in-a-common-galois-quotient)
 
 **Chapter 10, §10.4.13.1.** Integral multiples and separation of conjugate roots give one finite exception set for every prolongation of a finite place and every inertia element acting on the same finite extension. Two quadratic calculations compare prime support with the field discriminant and the infinite multiquadratic example tests finite degree. [Subsection](../chapters/10-congruence-modules-to-sha.md#104131-only-finitely-many-places-have-inertia-moving-a-fixed-finite-extension)

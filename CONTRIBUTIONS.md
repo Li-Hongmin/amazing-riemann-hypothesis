@@ -252,6 +252,12 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the characteristic-zero textbook proof, the rational derivative kernel and irreducible-factor calculation, the hand checks and counterexamples, and the comparison with Stepanov’s order of vanishing. [English companion](chapters/06-mason-stothers.md)
 
+## Chapter 10 short exact sequences and Ext¹ (2026-12-05)
+
+**Classical and community sources.** The Stacks Project contributors give the extension, Baer sum and derived Ext references. Tom Leinster gives the Yoneda proof. Mathlib contributors supply the pinned categorical definitions and comparison proofs. Alpöge with Claude supply the A2 applications, with exact uses recorded in the ledger. [Versions and declaration map](sources/SOURCES.md#ch10-ext1-sources)
+
+**Our textbook contribution.** The companion gives a module-level proof by lifts and quotients, both naturality squares, the Baer computation, three families of middle modules and a universal-element explanation of the existing Selmer interface. [Companion](chapters/10-ext1-and-extensions.md)
+
 ## Chapter 10 Fitting ideals (2026-12-05)
 
 **Classical reference.** The Stacks Project contributors supply the presentation argument, the basic identities and the local generation criterion in More on Algebra §15.8. [Source map](sources/SOURCES.md#chapter-10-fitting-ideals-sources)

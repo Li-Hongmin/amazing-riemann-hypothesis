@@ -5054,6 +5054,8 @@ All archive references are to A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6
 
 ### 10.4.12 A square presentation of the global Selmer functor
 
+The [Ext¹ companion](10-ext1-and-extensions.md) classifies short exact sequences of modules by relation maps. Its Yoneda lemma explains how a universal class determines evaluation once the finite-level Selmer pair has been constructed.
+
 The coefficient-ring completeness supply and the intrinsic completion of the finite relation module are developed in [§10.4.12.3](#finite-modules-along-the-same-ideal). The exactness input to its tensor comparison is proved in [§10.4.12.5](#adic-completion-exactness). The resulting [flatness theorem](#adic-completion-ring-flatness) applies to scalar extension along the completion map.
 
 #### Motivation

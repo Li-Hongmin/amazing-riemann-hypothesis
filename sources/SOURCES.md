@@ -28481,3 +28481,67 @@ K. Conrad, "Gauss and Jacobi sums on finite fields and Z/mZ", expository notes, 
 Direction citations verified by Crossref only: B. H. Gross, *Invent. Math.* 45 (1978), 193–211, doi:10.1007/BF01390273; C. Deninger, *J. reine angew. Math.* 351 (1984), 171–191, doi:10.1515/crll.1984.351.171; B. Gross and D. Zagier, *J. reine angew. Math.* 355 (1985), 191–220, doi:10.1515/crll.1985.355.191. Lerch's 1897 paper and Colmez's period formula are named without a verified page.
 
 The existing bibliography entry **[ChowlaSelberg1967]** above lists the same paper under the names in the other order; the journal prints "Atle Selberg at Princeton (N. J.), and S. Chowla at State College (Pa.)" on p. 86.
+
+<a id="ch10-ext1-sources"></a>
+
+## Chapter 10 short exact sequences and Ext¹ sources
+
+[Chapter 10 companion](../chapters/10-ext1-and-extensions.md)
+
+The proofs and computations in the companion are [Expository]. A [Lean, read] row records the exact source body or call site read at the pin. The scope ends at the cited declarations and call sites.
+
+### Primary texts read online on 2026-12-05
+
+| Reference | Version and printed pages read | SHA-256 of retrieved PDF |
+|---|---|---|
+| Stacks Project, *Homological Algebra* | PDF snapshot retrieved on the stated date. §6, Definitions 6.1–6.2 and Lemma 6.3, pp. 14–15, for extension equivalence, variance and Baer sum. Lemma 6.4, p. 16, for the Hom–Ext row and pushout boundary. [Original PDF](https://stacks.math.columbia.edu/download/homology.pdf#page=14) | f3d73df1c27a6d88f9e4dd0f01697b3dd8553b88e3ea078539a9b512dc4d9576 |
+| Stacks Project, *Derived Categories* | PDF snapshot retrieved on the stated date. §27, Definition 27.1 and Lemma 27.2, pp. 87–88, for derived Ext and the projective computation. Definition 27.4 and Lemma 27.5, pp. 88–89, for Yoneda extensions and the quotient construction. [Original PDF](https://stacks.math.columbia.edu/download/derived.pdf#page=87) | 3d6c5169149c3a8556cab5bbfc5ce27ca34607fb1d5da49456277f4410ddcae3 |
+| Tom Leinster, *Basic Category Theory* | arXiv:1612.09375v2, 26 August 2025. Theorem 4.2.1, printed p. 94, with proof and naturality on pp. 95–98. The lesson uses the opposite category for the covariant form. [Original PDF](https://arxiv.org/pdf/1612.09375v2) | d9f933c65a4b5e156a0287a144fae3970466d3f4f040151ee19830aa5d139e52 |
+
+### Lesson statements
+
+| Statement | Evidence and proof boundary |
+|---|---|
+| Motivation, definitions and endpoint comparison | [Expository]. Stacks *Homological Algebra* pp. 14–15 gives the short-exact-sequence convention. The elementary injectivity and surjectivity argument for maps fixing both ends is included. |
+| Example 1 | [Expository]. Multiplication by the source modulus on Hom gives the cyclic group. A primitive direction of the relation lattice gives the middle group and the same-middle-group counter-control. |
+| Example 2 | [Expository]. Bézout computes the cokernel and tests splitting. The integral relation lattice identifies the kernel and gives the order-24 middle group. Proposition 4 gives the concrete Baer sum. |
+| Example 3 | [Expository]. Direct Hom and action calculations give one class per scalar, the regular module for every nonzero class, and a split vector-space sequence upon forgetting the action. |
+| Lemma 1 | [Expository]. Stacks *Homological Algebra* p. 15 gives pushout and pullback. The chapter proves exactness and both universal properties by the explicit quotient and submodule. |
+| Theorem 2, lift and lift difference | [Expository]. Projectivity provides the lift and exactness identifies its difference with a map to the kernel. Stacks *Homological Algebra*, Lemma 6.4, p. 16, describes the boundary by pushout. |
+| Theorem 2, quotient and inverse identities | [Expository]. Compare Stacks *Derived Categories*, Lemma 27.5, p. 89, for the quotient step. The chapter gives the change-of-representative isomorphism and the two inverse identities element by element. |
+| Proposition 3 | [Expository]. Compare Stacks *Homological Algebra* p. 15. The module proof gives the two squares, both lift differences, canonical comparison of presentations, composition and interchange. |
+| Proposition 4 and the Hom row | [Expository]. Stacks *Homological Algebra*, Lemmas 6.3–6.4, pp. 15–16, states the Baer law and the Hom–Ext sequences. The chapter calculates addition on lifts, proves the split and lift tests, and proves exactness for the projective presentation. |
+| Proposition 5 | [Expository]. Stacks *Derived Categories*, Lemma 27.2, pp. 87–88, gives the projective computation. The chapter proves the degree-one cocycle, coboundary and comparison formulas. |
+| Proposition 6 | [Expository]. Leinster Theorem 4.2.1, pp. 94–98. The chapter proves the covariant formulas, their naturality and the universal-element consequence. |
+| Selmer note | [Expository]. The finite-level minimal support, completeness and original obstruction bound supply existence and squareness. The A2 table gives actual calls. |
+
+### Pinned declarations and uses
+
+The external A2 archive SHA-256 is 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc (local tarball checked). The external lean-toolchain:1 sets Lean v4.33.1. The external lake-manifest.json:4–13 pins Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. File hashes below are SHA-256.
+
+| Pinned Mathlib declaration [Lean, read] | File and lines | Evidence and SHA-256 |
+|---|---|---|
+| ShortComplex.ShortExact and shortExact_of_iso | [ShortExact.lean:34–58](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Homology/ShortComplex/ShortExact.lean#L34-L58) | Exact, mono, epi and transport by an isomorphism. e0bb78c26b6dcf47f4f23c73206788ed462eeeb47347d51bf5a796c5a0a63095 |
+| moduleCat_exact_iff, moduleCat_exact_iff_range_eq_ker, moduleCat_injective_f, moduleCat_surjective_g | [ShortComplex/ModuleCat.lean:45–81](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.lean#L45-L81) | Range equals kernel and underlying endpoint conditions. b9ec666e876e4781fd62b4f925c790bfb57cc2089790c927ff89dd0c86fb0334 |
+| kernelCone, kernelIsLimit, isLimitKernelFork, cokernelCocone, cokernelIsColimit, isColimitCokernelCofork | [ModuleCat/Kernels.lean:32–82](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Category/ModuleCat/Kernels.lean#L32-L82) | Corestriction and quotient descent give universal properties. Exactness identifies the forks from the concrete sequence. aaa6de9260d463f2fc022849bfc8fb3a05d988e2c83eb5f062d5d9b85e44037a |
+| Abelian.Ext and addEquiv₀ | [Ext/Basic.lean:117–121, 309–324](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean#L117-L121) | Localized shifted Hom of single complexes and the additive degree-zero identification. 3273843f07b2f428846815f628c3018f1f37faa6d670a2523ccf88f53458a920 |
+| ShortExact.extClass, extClass_hom, extClass_naturality | [ExtClass.lean:76–99, 131–137](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExtClass.lean#L76-L99) | The inverse quasi-isomorphism gives the roof and the triangle map gives naturality. 18697334db4da48be484c81fdf7493c6c4e2509abd9d29fea752a3a1780c13e7 |
+| contravariant_sequence_exact₂', contravariant_sequence_exact₁', contravariant_sequence_exact₃', contravariantSequence_exact and the unprimed elementwise lemmas | [ExactSequences.lean:183–297](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.lean#L183-L297) | Preadditive Yoneda on the opposite triangle supplies exactness. Composition with the extension class gives the boundary. Degree zero is Hom. e4143856139c9b96124ec8e7c9345f4bbb0ad0526ac361d8d1e39686c48983e4 |
+| eq_zero_of_projective and subsingleton_of_projective | [EnoughProjectives.lean:71–85, 100–111](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughProjectives.lean#L100-L111) | Vanishing for a projective source and positive degree gives the cokernel route together with exactness. 0c05c6b0c22f2686b5dc263031f6a06805ec7b735acfe74a0a6d4a22fd9f2b31 |
+| yonedaEquiv, coyonedaEquiv and their naturality and composition rules, uliftYonedaEquiv and its naturality | [Yoneda.lean:724–760, 920–936, 1005–1030](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/CategoryTheory/Yoneda.lean#L1005-L1030) | Evaluation at the identity, inverse by functoriality, and the two naturalities. c335b5631dcdd803c8669502bdc226d98083ba001bce675133190ffda85ddf56 |
+
+### A2 actual producer and consumer edges
+
+Paths below start at A2's external lean/src/Development/AbelianVarietyTheory/. The Selmer files are in Proofs/InertiaEigenvalues/.
+
+| Node [Lean, read] | File, read boundary and SHA-256 | Actual supply or consumption |
+|---|---|---|
+| Concrete kernel consumer | Definitions/QuasicoherentCohomology/IsIsoTermComparisonRestrictScalars.lean:506–518. d08b8ee1bdd997b04bb81bbe7dea4976d7cf081ebe65975937fd798bd1ccb89f | cochainCyclesIsoKer and its compatibility lemma both call ModuleCat.kernelIsLimit to relate categorical cycles to the concrete kernel. |
+| Derived Ext cokernel route | Proofs/AbelianSchemeLawProofs/AcyclicityLemmaDepthDifferentialCokernelsFiniteL.lean:204–227. 8e258128addb97bbd6ec55e58163472bd2a7817882242744b5dc8b21389abe0f | The local step of length_ext_opcycles calls contravariant_sequence_exact₃ with eq_zero_of_projective for surjectivity, and contravariant_sequence_exact₁ for the image giving the kernel. |
+| Ext-class naturality | Definitions/GaloisGeometry/IsGrothendieckAbelianPresheaf.lean:123–138. ff3e5c6d5cf38052ef1dd5f9f7e1561686bbafaaa857a70fc49720a9169fd606 | Its successor case applies extClass_naturality to mapNatTrans between two exact-functor images. |
+| Yoneda node and consumer | Proofs/SatakeParameters/YonedaAddNaturalityLeft.lean:21–31,54–61,71–94. bd8505a2333da8735e2d9c499f40a4a78912e2b1f4c143b9e1dd056be8430138. Definitions/GaloisGeometry/PreservesFiniteLimitsTensorLeftSheafify.lean:344–360. 5cd2fbfdd5750327fa3fb106297aaa9d604c711287fe91ad6eb720d3f7e3ee62 | H0.yonedaAdd composes the free-module adjunction with uliftYonedaEquiv. Its naturality calls uliftYonedaEquiv_naturality. The external call in e_ofPre evaluates the presheaf map at the generator indexed by the identity in degree-zero sheaf cohomology. Its naturality e_pull is used in Definitions/NonGaloisDescent/NearbyCyclesDegreeZeroEquiv.lean:151–158, SHA-256 3c3566319e9e22966a072bd54493540e4e16f34e2892c9d9016ed9c0ccf34d5a, to test the Galois action on functions by the subsingleton base. |
+| Selmer finite level and square assembly | LeftExactFunctorRepresentableTorsionModules.lean:84–151. aaf82e29ecc4b9bfd202b3c61e0139916a0e9dea0e5ebbcf44adbe87d2a3d05c. LeftExactFunctorRepresentableTorsionModulesStatement.lean:7–16. 066049e00f54079ef413552ca5583822bb66f8802e3b6763aaa0c3d84a34fc40. TorsionLeftExactFunctorKernelSquareMatrix.lean:340–458. 22cb434bc04ed224c30b98a74ce308cdecc29f4db7786bf8bb155ff0d164e54b | Level.level obtains a maximal minimal pair. Its wrapper is called at line 354 in KRep.kernelRep, which builds the compatible tower, assembles its representation and calls few_relations at 431. |
+| Selmer specialization | SelmerTheoremOfLocalComponents.lean:204–230,286–301. 6cedb716f11014cf5a66e1a92eb1bbaaeb20af34e5cd3d5a72f5301901ebeeb9. SelmerTheoremOfLocalComponentsStatement.lean:9–10. ca370909f534f52bcd25b241d1a6cbb5125b8f3573fd9d65b804e431153725bc. TorsionLeftExactFunctorKernelSquareMatrixStatement.lean:9–10. 5c43a5266400fc895e50b6ba97fc94dc7e7e93a5f115dd6945ed8f9f12657300. SelmerPresentationMatrixOfGaloisCohomology.lean:20–35. b2a20dc72d6caf1304b50ab30c740a69f1bd6d2a6dc630420ac254b84b53349e | exists_matrix consumes the square-kernel interface and thmS_of_selmer_functor consumes exists_matrix. The arithmetic consumer at line 27 passes both wrappers, with the original inputs assembled at lines 28–35. |
+| Selmer universal solution | ExistsUniversalSelmerCocycleBaseChange.lean:18–110. 63b6345611904bf54eb1e1398cc87f40569fa8346bae9bfaee1df292a6940704. ExistsUniversalSelmerCocycleBaseChangeStatement.lean:6–7. 8b3935dcae457ad1a3ce592a2b680928d7d32831ab710da29da8ce5c9298534c. AntiOfKer.lean:188–204,293–311. 711354dd52ea4a2c7b45f701c9fcd0b88a8ace9c26d57a2f2579c59ca54aa330 | ev descends by the row relations and univ_ker tests the basis classes. UnivCocycle.main evaluates the given Computes and uses its naturality at line 81. AntiOfKer calls the wrapper at 194 and 299 for the signed determinant comparison. |
+
+The archive search located an extension class, Hom–Ext exactness and Yoneda evaluation. It did not locate an A2 theorem combining the endpoint-fixed classification, projective cokernel and Baer sum, or a direct Selmer call to the Yoneda lemma or this Ext¹ classification. The companion's Selmer link is conceptual. The previously documented proofs of the finite-support, completeness, injective-target and obstruction inputs retain their original reading scope.
