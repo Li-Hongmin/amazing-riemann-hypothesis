@@ -1394,6 +1394,10 @@ The companion takes compact convex sets in the real space behind a Hermitian lat
 
 The P9 lattice-geometry companion develops attained successive minima, an adapted integer basis, successive coordinate reduction and the cross-polytope volume bound. The upper theorem supplies the short frame in Chapter 1 §1.2.2.16. [Minkowski’s second theorem on successive minima](../chapters/09-minkowski-second-theorem.md)
 
+### Chapter 9 Euclidean lattice duality and transference
+
+This classical companion to the P9 lattice geometry derives the dual basis and reciprocal covolume, uses the two Minkowski products to bound every reversed pair of minima, and rounds in a short-frame sublattice to bound the covering radius. [Companion](../chapters/09-euclidean-lattice-transference.md) · [Source register](../sources/SOURCES.md#ch09-euclidean-transference-sources)
+
 ### Chapter 9 discrete Loomis–Whitney by entropy
 
 The companion bounds the $(d-1)$st power of a finite grid set by the product of its coordinate projection sizes. It proves the chain rule, the log-sum inequality from $\log v\le v-1$, the conditioning inequality by an explicit comparison law, the uniform Shearer inequality in a fixed coordinate order and the support bound, then computes boxes, the diagonal and the even-parity set. [Expository companion](../chapters/09-discrete-loomis-whitney.md)

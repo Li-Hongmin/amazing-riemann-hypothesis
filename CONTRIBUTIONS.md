@@ -8,6 +8,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English uniform proof, layer estimate, edge examples, repeated-entry check and forbidden-pattern comparisons. Checked the journal pages and mapped the pinned finite-set proof bodies and the actual sphere and disjoint-union consumers. [English companion](chapters/17-erdos-rado-sunflower.md)
 
+## Chapter 9 Euclidean lattice duality and transference (2026-12-05)
+
+**Classical work.** Minkowski’s second theorem supplies the upper product budget. Mahler’s paired-minimum inequalities, Jarník’s symmetric covering inequality and Banaszczyk’s Gaussian transference give the classical context. Aliev and Henk supply the modern survey and references. [Source register](sources/SOURCES.md#ch09-euclidean-transference-sources)
+
+**Community and archive contributions.** Mathlib credits Xavier Roblot for the lattice fundamental-domain and covolume files and Andrew Yang for the bilinear dual lattice file. Levent Alpöge with Claude supply the archived Euclidean duality and Gaussian transference bodies and their formal applications. [Pinned declarations](sources/SOURCES.md#ch09-euclidean-transference-sources)
+
+**Hongmin Li with Codex [Expository].** Wrote the Euclidean coordinate, paired-product and covering proofs and the hand calculations. Traced the difference between the classical proof and the actual archive calls. [English companion](chapters/09-euclidean-lattice-transference.md)
+
 ## Chapter 9 Minkowski’s second theorem (2026-12-05)
 
 **Classical work.** Hermann Minkowski supplies the product theorem and the adapted-coordinate precedent. Iskander Aliev and Martin Henk give the modern statement, the cross-polytope comparison and the lattice normalization. [Classical references](sources/SOURCES.md#ch09-successive-minima-sources)
