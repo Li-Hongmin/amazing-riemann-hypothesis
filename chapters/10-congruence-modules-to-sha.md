@@ -654,6 +654,8 @@ The [finite-length companion](10-finite-length-decomposition.md) proves Fitting'
 
 The [generic freeness companion](10-generic-freeness.md) proves Grothendieck's lemma for a finite module over a finite-type algebra over a Noetherian domain by a Gröbner basis over the fraction field, with the standard monomials as the basis after one element is inverted, and compares it with the archive's dévissage proof `GenericFreeness.full`, whose only consumer is the generic fibre Tor statement in the complex-analytic-sets block.
 
+The [snake lemma companion](10-snake-lemma-and-length.md) constructs the connecting homomorphism for two exact rows, proves the six-term exact sequence and its naturality, and specializes to multiplication by $s$: the eight-term sequence $0\to A[s]\to B[s]\to C[s]\to A/sA\to B/sB\to C/sC\to0$ gives the seven length relations of A2's `snake_len` in $\mathbb N\cup\{\infty\}$ and, once the outer lengths are finite, $\chi_s(B)=\chi_s(A)+\chi_s(C)$. This is the additivity used by the Herbrand-type length arguments cited in §10.4.7; the companion also records why the archive proves finiteness before subtracting.
+
 Recall the objects of `CutDetOrd.main`
 (`src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/LengthHeckeValueIdealLeDeterminantBound.lean:59`).
 
