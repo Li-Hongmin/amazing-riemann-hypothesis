@@ -55,6 +55,7 @@
   - [Continuity of the principal argument on the slit plane](chapters/04-principal-argument-slit-plane.md)
   - [Inverse trigonometric derivatives and square-root endpoints](chapters/04-inverse-trigonometric-derivatives-and-endpoints.md)
   - [Differentiating the principal complex power](chapters/04-principal-complex-power-differentiation.md)
+  - [Euler–Maclaurin summation to any finite order](chapters/04-euler-maclaurin.md)
   - [Rouché’s theorem and zero counts under boundary perturbations](chapters/04-rouche-boundary-perturbation.md)
   - [The local ramification normal form of a holomorphic function](chapters/HOLOMORPHIC_SCALAR_RAMIFICATION_NORMAL_FORM_TEXTBOOK_EN.md)
   - [Montel’s theorem for scalar holomorphic functions](chapters/SCALAR_HOLOMORPHIC_MONTEL_NORMAL_FAMILIES_TEXTBOOK_EN.md)

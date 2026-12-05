@@ -5234,3 +5234,11 @@ Nikolai Chebotarev proved the minor theorem. P. E. Frenkel gave the proof by red
 **Community and archive contributions.** Levent Alpöge with Claude supplied A2's `duality_inequality`, `blockCountOf_statement`, `zero_density_box`, `count_bad_core`, `count_bad` and `stage`, which the comparison remarks read. [Bodies and consumers](sources/SOURCES.md#ch04-large-sieve-sources)
 
 **Hongmin Li with Claude [Expository].** Wrote the English proofs of duality, Gallagher's lemma, the large sieve with the centred constant $\pi(N-1)+\delta^{-1}$, Farey spacing, primitivity, Gauss sums and the multiplicative form, together with the hand examples, the comparison with §4.7 and the exponent threshold $3/5$ for `stage`. [English companion](chapters/04-analytic-large-sieve.md)
+
+<a id="ch04-euler-maclaurin-contributions"></a>
+
+## Chapter 4 finite Euler–Maclaurin summation
+
+- **Classical references.** The summation formula is due to Leonhard Euler and Colin Maclaurin. Abramowitz and Stegun’s handbook and NIST DLMF record the finite formulas and Bernoulli conventions used for comparison. [Editions and pages](sources/SOURCES.md#ch04-euler-maclaurin-sources)
+- **Community and archive.** The pinned Mathlib files credit Johan Commelin, Kevin Buzzard and Seewoo Lee for Bernoulli numbers, Ashvni Narayanan and David Loeffler for Bernoulli polynomials, Loeffler for the Bernoulli Fourier and Hurwitz value proofs, Heather Macbeth and Loeffler for circle Fourier analysis, and Yury Kudryashov, Patrick Massot and Sébastien Gouëzel for interval integration by parts. Levent Alpöge with Claude supply A2’s power differences, continuation, coarse bound and applications. [Declarations and calls](sources/SOURCES.md#ch04-euler-maclaurin-sources)
+- **This book [Expository].** Hongmin Li with OpenAI Codex wrote the English proof from unit intervals, the Fejér identification and explicit remainder estimate, the hand calculations, the finite-versus-asymptotic comparison, and the alignment with the right-endpoint power difference. [Companion](chapters/04-euler-maclaurin.md)
