@@ -48,6 +48,7 @@
   - [Measurable supersets of least mass](chapters/03-measurable-mass-envelope.md)
   - [Lusin separation and injective Borel images](chapters/LUSIN_SEPARATION_AND_INJECTIVE_BOREL_IMAGES_TEXTBOOK_EN.md)
   - [Disjoint finite restrictions and the Radon–Nikodym sum](chapters/03-sigma-finite-disjoint-restrictions.md)
+  - [Compact sets in Lᵖ(ℝᵈ): the Fréchet–Kolmogorov–Riesz criterion](chapters/03-frechet-kolmogorov-lp.md)
 <!-- Chapter 3, §3.4.1 includes #almost-everywhere-differentiation-of-an-interval-integral, #vitali-disjoint-ae-covering, and #vitali-radon-nikodym-ratio. -->
 <!-- Chapter 3 includes §3.7.3, How a ramified shell integral becomes a finite Gauss sum (#ramified-gauss-sums). -->
 <!-- Chapter 3, §3.4.1 includes #from-compact-exhaustions-to-radon-inner-regularity. -->

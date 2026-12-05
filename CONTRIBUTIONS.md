@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 3 Fréchet–Kolmogorov–Riesz compactness in Lᵖ (2026-12-05)
+
+**Classical work.** A. N. Kolmogorov (1931), J. D. Tamarkin (1932), A. Tulajkov (1933) and Marcel Riesz (1933) proved the compactness criterion in Lᵖ, following Maurice Fréchet's earlier L² work. Haïm Brezis's textbook gives the mollifier proof; Harald Hanche-Olsen and Helge Holden give the cube-average proof and the history. [Source register](sources/SOURCES.md#ch03-frechet-kolmogorov-lp-sources)
+
+**Community and archive contributions.** Mathlib credits Heather Macbeth for density of continuous compactly supported functions and Yury Kudryashov for continuity of composition and of the translation action on Lᵖ. Levent Alpöge with Claude's A2 archive supplies the L² mollifier estimate and a supremum-norm total-boundedness lemma with tails, recorded as parallels only. [Source register](sources/SOURCES.md#ch03-frechet-kolmogorov-lp-sources)
+
+**Hongmin Li with Claude [Expository].** Wrote the English companion with both directions of the criterion, the cube-averaging estimate, an explicit finite net, the bounded-domain corollary, worked controls and the kernel-operator remark. No new result is claimed. [Textbook section](chapters/03-frechet-kolmogorov-lp.md#frechet-kolmogorov-lp)
+
 ## Chapter 10 snake lemma and lengths of multiplication (2026-12-05)
 
 **Classical work.** The snake lemma is classical homological algebra; Henri Cartan and Samuel Eilenberg's *Homological Algebra* (1956), III Lemma 3.3, is the reference cited by the Stacks Project. Allen Altman and Steven Kleiman, *A Term of Commutative Algebra* (2013 edition), Lemma 5.13, give the element-chase proof of well-definedness and of exactness at the third kernel that this page follows. The Stacks Project supplies the abelian-category statement with uniqueness via pullback and pushout (Tag 010H) and the abelian-group statement (Tag 07JW). [Versions and pages](sources/SOURCES.md#chapter-10-snake-lemma-and-length-sources)

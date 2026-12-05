@@ -3080,6 +3080,10 @@ For an s-finite numerator $\rho$ and a $\sigma$-finite reference $\mu$, the pinn
 
 [Finite signed measures, Hahn–Jordan decomposition and total variation](03-finite-signed-measures-hahn-jordan-variation.md#finite-signed-measures-hahn-jordan-variation) is a classical companion to the positive-measure results. It separates cancellation from nullity and proves that one measurable sign function attains the variation on every measurable set.
 
+<a id="lp-compactness-entry"></a>
+
+[Compact sets in $L^p(\mathbb R^d)$: the Fréchet–Kolmogorov–Riesz criterion](03-frechet-kolmogorov-lp.md#frechet-kolmogorov-lp) is a classical companion for the $L^p$, convolution and kernel-operator background. For $1\le p<\infty$ it proves that a family is relatively compact exactly when it is bounded, has uniformly small tails and is uniformly continuous under translation. The sufficiency proof averages over a grid of cubes and gives explicit nets. Worked controls include sliding bumps, high frequencies, a smoothed family with an explicit net, and the $p=\infty$ endpoint. A corollary treats zero extension from a bounded domain. [Expository]
+
 #### A normalized holomorphic logarithm on a zero-free disk
 
 **Motivation.** The Landau-window argument uses logarithmic derivatives to detect poles. Earlier in this chapter, a zero of order $m$ contributed $m/(z-w)$ at its location $w$. Once those factors have been accounted for, one still needs to control the logarithmic derivative of the zero-free factor $g$. An upper bound for $|g(z)/g(c)|$ is information about a modulus. To turn it into a real-part bound for a holomorphic function, we first need a logarithm of that ratio throughout the disk. [The Chapter 17 application](17-behrends-sphere-lemma-and-host-geometry.md#17412-producing-the-finite-local-zero-formula)
