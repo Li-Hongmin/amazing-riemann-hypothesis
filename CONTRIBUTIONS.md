@@ -5812,3 +5812,10 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical mathematics.** Lattice Poisson summation follows from Fourier analysis on the quotient by the lattice. The source register points to the scalar formula and to a classical lattice treatment.
 - **Formalization.** Levent Alpöge with Claude supplied the A2 periodization, unfolding and assembly. Mathlib supplies the Euclidean Fourier transform, Schwartz estimates and torus Fourier tools. [Declaration map](sources/SOURCES.md#ch17-shifted-lattice-poisson-sources)
 - **Book exposition.** Hongmin Li with Codex writes out the arbitrary-lattice proof, the passage from $L^2$ to every shift, and the rational shear calculation with two error controls. The chapter identifies the exact input to the prior ideal-lattice proof. [Companion](chapters/17-shifted-lattice-poisson.md)
+
+
+### Chapter 11 companion — Norm limitation and abelianization
+
+- **Classical mathematics and exposition.** The class field norm limitation theorem and the Artin norm index are classical. Milne gives the idèle class formulation and cites Grant and Leitzel on norm limitation. [Classical references](sources/SOURCES.md#ch11-norm-limitation-sources)
+- **Formalization and community work.** Levent Alpöge with Claude supply A2's class limit, norm comparison and norm limitation proofs, using Mathlib's finite Galois and quotient group library. [Declaration dictionary](sources/SOURCES.md#ch11-norm-limitation-sources)
+- **Book exposition.** Hongmin Li with Codex explains the kernel witness, model transport and relative-index argument and works out the two prime classes, the dihedral example and the hypothesis tests. [Companion](chapters/11-norm-limitation-and-abelianization.md)

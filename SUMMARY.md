@@ -275,6 +275,7 @@
     - [Conductors, the top-layer ideal, and the multilayer Stickelberger ideal](chapters/11-stickelberger-ideal-layers.md)
   - [The Kronecker–Weber theorem and ramification-controlled cyclotomic embeddings (§11.4.3)](chapters/11-kronecker-weber.md)
   - [Ray class fields from norm subgroups](chapters/11-ray-class-fields-from-norm-subgroups.md)
+  - [Norm limitation and abelianization](chapters/11-norm-limitation-and-abelianization.md)
   - [Modulus one, the ordinary class group, and real places](chapters/11-ray-class-modulus-one.md)
   - [Descending a class-group ℓ-rank bound from a cyclotomic field (§11.4.3)](chapters/11-class-group-rank-descent.md)
   - [Finite unramified extensions and Frobenius (§11.4.3.5.1)](chapters/UNRAMIFIED_EXTENSIONS_AND_FROBENIUS_TEXTBOOK_EN.md)
