@@ -232,6 +232,8 @@ Stable complements give an algebraic projection onto common fixed vectors. The c
 
 Given the polynomial Reynolds witness, the ClassFin argument uses Hilbert finiteness to obtain a finite list of homogeneous generators, then expresses their evaluations by invariant tensor coordinates. [Finite-generation proof and ClassFin calls](13-hilbert-finiteness-of-invariants.md#how-classfin-uses-the-generators)
 
+The [closed-image companion](13-closed-images-of-generating-invariants.md) uses these generating coordinates and the supplied Reynolds witness to prove the closed-orbit input in the usual complex topology.
+
 #### Finite convex constraints
 
 The underlying real space of a finite-dimensional Hermitian lattice provides the setting for finite convex feasibility. The companion proves how to shorten a real convex combination and how to detect infeasibility from a small subfamily of convex constraints. Its Chapter 9 interface identifies the archived unit-ball and short-vector argument. [Expository companion](./09-finite-convex-evidence.md)

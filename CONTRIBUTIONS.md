@@ -6107,3 +6107,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical sources.** William Burnside established the linear-relation criterion for groups of substitutions in finitely many variables. Pavel Etingof and coauthors give the finite-dimensional algebra representation and interpolation formulation. [Literature register](sources/SOURCES.md#ch13-matrix-density-sources)
 - **Formal sources.** Levent Alpöge with Claude supplied the complex image-span proof and diagonal tensor consumer in A2. The pinned Mathlib contributors supply scalar Schur, semisimple module complements, projections and change of basis. [Declaration register](sources/SOURCES.md#ch13-matrix-density-sources)
 - **Book exposition.** Hongmin Li with Codex develops the quotient-relation proof, gives explicit matrix units for $S_3$ and $\mathrm{SL}_2(\mathbb Z)$, and works through the real multiplication and complex Jordan examples. [Companion](chapters/13-irreducibility-and-matrix-density.md)
+
+### Chapter 13 · Closed images of generating invariants
+
+- **Formal source.** Levent Alpöge with Claude supplies the A2 fiber, closed-image, and tensor-orbit proofs. The Mathlib community supplies the maximal-ideal form of the Nullstellensatz, the polynomial algebra and the continuity lemmas. [Declaration register](sources/SOURCES.md#ch13-closed-invariant-image-sources)
+- **Classical literature.** Michel Brion gives the affine invariant quotient proof by Reynolds ideal contraction. The Stacks Project gives the residue-field statement of the weak Nullstellensatz. [Checked sources](sources/SOURCES.md#ch13-closed-invariant-image-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance gives the conditional matrix proof, the explicit trivial-action and torus calculations, and the generation and invariant-linearity checks. [Companion](chapters/13-closed-images-of-generating-invariants.md)

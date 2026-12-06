@@ -1685,3 +1685,7 @@ This P9 companion proves the existence of a common harmonic model for a finite i
 ### Chapter 13 Hilbert finiteness for matrix invariants
 
 This P18 classical companion proves finite homogeneous generation for left matrix invariants with the original `IsReynolds` witness given. It follows ambient ideal extraction, Reynolds on coefficients, and strict degree induction after taking homogeneous components. The cyclic scalar and common sign calculations illustrate generation, with modular translation and a linear projection as hypothesis checks. The Chapter 9 connection follows `exists_finite_family` through the invariant tensor to `cf_of_ss`. [Companion](../chapters/13-hilbert-finiteness-of-invariants.md) · [Sources](../sources/SOURCES.md#ch13-hilbert-finiteness-sources)
+
+### Chapter 13 closed images of generating invariants
+
+This P18 companion follows Hilbert finiteness and the Reynolds construction. It proves the proper-fiber-ideal lemma, realizes every relation point, and cuts out the determinant-one image by one additional equation. The two matrix examples compute the equations explicitly. [Companion](../chapters/13-closed-images-of-generating-invariants.md) · [Sources](../sources/SOURCES.md#ch13-closed-invariant-image-sources)
