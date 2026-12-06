@@ -6047,3 +6047,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Mathlib community.** Oliver Nash supplied the decomposition and semisimple endomorphism files. Antoine Chambert-Loir and Oliver Nash supplied the Newton file. Pierre-Alexandre Bazin supplied the PID decomposition used by the Green matrix argument. [Pinned declarations](sources/SOURCES.md#ch13-additive-jordan-chevalley-sources)
 - **Alpöge with Claude.** The A2 archive supplies the original Green primary-kernel and primary-conjugacy bodies and the distinct trace-algebra call to Mathlib's decomposition. [A2 call sites](sources/SOURCES.md#ch13-additive-jordan-chevalley-sources)
 - **This book.** Hongmin Li with OpenAI Codex give the primary-quotient presentation of the classical construction, the scalar-extension proof, the two worked matrices and the counterexamples. [Companion](chapters/13-additive-jordan-chevalley.md)
+
+### Chapter 12 · Cartan's trace criteria
+
+- **Classical literature.** Élie Cartan's 1894 thesis states both criteria in terms of a characteristic-polynomial coefficient. Pavel Etingof's MIT 18.745 notes give the modern forms and the rational interpolation proof of the trace lemma. [Printed references](sources/SOURCES.md#ch12-cartan-trace-sources)
+- **Formal sources.** Janos Wolosz authored the pinned Mathlib Cartan criterion file and its adjoint polynomial bridge. Oliver Nash authored the associated trace and Killing form files. The archive's distinct real matrix trace construction is credited to the A2 release by Levent Alpöge with Claude. [Declaration and archive references](sources/SOURCES.md#ch12-cartan-trace-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the block interpolation, scalar descent and radical arguments, with exact adjoint matrices and hypothesis checks. [English companion](chapters/12-cartan-trace-criteria.md)

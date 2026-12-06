@@ -421,6 +421,10 @@ A compensated exponential gives terminal and finite first-crossing bounds for bo
 
 [Engel's theorem for nilpotent Lie algebras](12-engel-nilpotent-lie-algebras.md) proves the common zero vector and the strict triangular flag over any field, then deduces the adjoint criterion and applies it to the Lie companion's Corollary B. [Expository] [Source register](../sources/SOURCES.md#ch12-engel-sources)
 
+<a id="cartan-trace-representation-companion"></a>
+
+As classical representation-theory background, the Cartan companion proves how mixed trace vanishing detects solvability and how the Killing kernel detects a nonzero solvable ideal. The proof uses the Lie and Engel companions' flag theorems and works over any field of characteristic zero. [Expository] [Cartan's trace criteria](12-cartan-trace-criteria.md) · [Source register](../sources/SOURCES.md#ch12-cartan-trace-sources)
+
 The predictable-variance companion charges each step for its conditional variance and bounds the probability of reaching an upper threshold within that budget. [Expository] [Freedman's maximal inequality from predictable variance](12-freedman-predictable-variance.md)
 
 The conditional counting law compares observed occurrences with their cumulative forecast under increasing information. It gives the almost sure finite-count criterion and the relative asymptotic on paths with divergent forecasts. [Expository] [Lévy’s conditional Borel–Cantelli counting law](12-levy-conditional-borel-cantelli.md)
