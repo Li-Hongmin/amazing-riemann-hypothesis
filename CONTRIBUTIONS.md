@@ -3985,6 +3985,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Classical sources.** John R. Parker supplies the comparison with complex hyperbolic isometries using the opposite signature convention. The Stacks Project documents the derivative test for irreducible polynomials. [Parker](https://www.maths.dur.ac.uk/users/j.r.parker/img/NCHG.pdf#page=16) · [Stacks](https://stacks.math.columbia.edu/tag/09H0)
 - **This book.** Hongmin Li with OpenAI Codex gives the textbook proofs, the rational worked example and deleted-hypothesis example, and the local source reading at the marked-count interface. [Companion](chapters/12-positive-similitudes-and-separability.md)
 
+### Chapter 12 companion — denominator bounds and finite fixing elements
+
+- **Levent Alpöge with Claude.** Archive A2 supplies the two local denominator estimates, the fixed-vector square bound, the simultaneous real-independence bridge, and the finite-fixing and count proofs. [Source register](sources/SOURCES.md#chapter-12-denominator-bounds-and-finite-fixing-elements)
+- **Classical and community sources.** William Stein gives the scalar lattice comparison. Mathlib contributors supply the pinned factorization, rational arithmetic, scalar extension, and finiteness interfaces. [Stein](https://wstein.org/books/ant/ant.pdf#page=69) · [Pinned factorization](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Factorization/Defs.lean#L155-L165)
+- **This book.** Hongmin Li with OpenAI Codex wrote the textbook argument with the original quantifiers, the two exact lattice calculations, and the examples showing where the hypotheses are used. It also traces the two count callbacks at author-level source reading. [Companion](chapters/12-denominator-bounds-and-finite-fixing-elements.md)
+
 ### Chapter 12 §12.4.4, finite marked orbital support
 
 - **Levent Alpöge with Claude.** Archive A2 supplies the five production lemmas in `FiniteMarkedPairClassesDegreeOneTermNeZero.lean`, the public dispatch, and the auxiliary root and coefficient arguments. [Lean, read] [Source register](sources/SOURCES.md#chapter-12-finite-marked-orbital-support)
