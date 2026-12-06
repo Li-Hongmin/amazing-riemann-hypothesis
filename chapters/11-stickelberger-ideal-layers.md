@@ -160,7 +160,7 @@ Thus the floor rows lie in the kernel modulo $3$, which itself has index $3$. Th
 
 ## Notes on the scope of the index theorems
 
-**Iwasawa [Paper].** For $K=\mathbb Q(\zeta_{p^n})$ with $p$ an odd prime and $n\ge1$, the index $[R^-:I(p^n)^-]$ equals the relative class number $h^-(K)=h(K)/h(K^+)$, where $K^+$ is the maximal real subfield. Washington states this in Theorem 6.19 and identifies the larger ideal in the remark immediately following it. [Washington, 2nd ed., `6.4, p. 102](../sources/SOURCES.md#ch11-stickelberger-ideal-layers-sources)
+**Iwasawa [Paper].** For $K=\mathbb Q(\zeta_{p^n})$ with $p$ an odd prime and $n\ge1$, the index $[R^-:I(p^n)^-]$ equals the relative class number $h^-(K)=h(K)/h(K^+)$, where $K^+$ is the maximal real subfield. Washington states this in Theorem 6.19 and identifies the larger ideal in the remark immediately following it. [Washington, 2nd ed., §6.4, p. 102](../sources/SOURCES.md#ch11-stickelberger-ideal-layers-sources)
 
 **Sinnott [Paper].** For the full imaginary cyclotomic field $K=\mathbb Q(\zeta_M)$ of conductor $M>2$, $M\not\equiv2\pmod4$, use $S(M)$ from Definition 2. If $r$ is the number of distinct primes dividing $M$, the cyclotomic formula is
 
