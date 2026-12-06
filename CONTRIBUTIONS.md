@@ -1,5 +1,15 @@
 # Contributions
 
+<a id="ch09-rational-descent-contributions"></a>
+
+## Chapter 9 rational descent of invariant spaces (2026-12-07)
+
+**Original formalization.** Levent Alpöge with Claude supplies the A2 fixed-field, two support inductions, Kronecker row theorem and actual ClassFin calls. [Pinned declarations](sources/SOURCES.md#ch09-rational-descent-sources)
+
+**Classical and community sources.** J. S. Milne gives the classical fixed-field theorem and the extension lemmas. Mathlib contributors supply algebraic and transcendence basis tools, fixed-field lemmas and finite-support coordinates. [Sources](sources/SOURCES.md#ch09-rational-descent-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook proofs, the rational plane and three-matrix calculations, and the conjugation-only counterexample. Traced the unchanged Hilbert consumer and performed the local kernel replay. [Companion](chapters/09-rational-descent-of-invariant-spaces.md)
+
 ## Chapter 9 finite-orbit Hecke operators and Cartan spans (2026-12-07)
 
 **Original formalization.** Levent Alpöge with Claude supplies the A2 orbit operator, augmentation, Cartan span and their two calls in local admissibility. [Declaration register](sources/SOURCES.md#ch09-finite-orbit-hecke-sources)

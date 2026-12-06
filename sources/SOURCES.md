@@ -15,6 +15,26 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch09-rational-descent-sources"></a>
+
+## Chapter 9 rational descent of invariant spaces
+
+**Pinned formal source [Lean, read].** A2 by Levent Alpöge with Claude. Joined tarball SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean v4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Read 2026-12-07 in Shanghai. Paths start at `lean/src/Development/AbelianVarietyTheory/`. [A2 provenance](#a2) · [Companion](../chapters/09-rational-descent-of-invariant-spaces.md) · [Contributions](../CONTRIBUTIONS.md#ch09-rational-descent-contributions)
+
+| File under `Proofs/AdelicLatticeProofs/` unless specified | Declarations read and their roles |
+| --- | --- |
+| `ExistsRatOfForallComplexRingEquivFixed.lean:13–22` and its `Statement.lean:7–8` | `exists_rat_of_forall_ringEquiv_fixed` and `GlobalTheory.T.exists_rat_of_forall_complex_ringEquiv_fixed` reduce common fixedness to the two moving-automorphism suppliers. |
+| `ExistsRingEquivApplyNeOfIsAlgebraic.lean:9–15` and `ExistsRingEquivNeOfTranscendental.lean:8–41` | `exists_ringEquiv_apply_ne_of_isAlgebraic` invokes the general fixed-field theorem, while `exists_ringEquiv_ne_of_transcendental` negates a transcendence variable and extends the map to the algebraic closure. |
+| `Proofs/HomogeneousIdeals/ExistsRingEquivOfIsTranscendenceBasis.lean:9–36,69–110` | `exists_ringEquiv_of_isTranscendenceBasis`, `mem_range_algebraMap_of_forall_algEquiv` and `complex_mem_range_of_forall_algEquiv` supply extension and the fixed field. The algebraic branch invokes the Mathlib algebraic-closure fixed-field theorem. |
+| `GaloisStableSubmoduleLeSpanRational.lean:10–120` and its `Statement.lean:7–8` | `exists_rational_support_subset_of_galois_stable` and its public wrapper find a nonzero rational vector within the support. `mem_span_rational_of_galois_stable_of_support_card` eliminates a coordinate, `le_span_rational` takes the support size of the given vector and `GlobalTheory.T.galoisStable_submodule_le_span_rational` forwards it. |
+| `Definitions/AdelicHermitianForms/AdelicPair.lean:20–25,57–58` | The matrix automorphism clause `IsPre.aut_mem` and the product-entry definition `tpow`. |
+| `MemSpanRationalKroneckerInvariants.lean:9–35` and its `Statement.lean:7–8` | `invSub`, `RationalInvariants.mem_span_rational` and the public wrapper `GlobalTheory.T.mem_span_rational_kroneckerInvariants`. Apply the fixed-row equation to the inverse automorphism's matrix before transporting the coefficients. |
+| `ExistsRationalInvariantTensor.lean:14–84` | `coordAlg`, `AllFixed`, `Good` and their closure lemmas lead to `RatInvTensor.good_coord`, which consumes the rational span at 52, and `good_homog`, which consumes it at 84. The [Hilbert finiteness companion](../chapters/13-hilbert-finiteness-of-invariants.md#how-classfin-uses-the-generators) gives the next call at 86–113. |
+
+**Classical source [Paper].** J. S. Milne, *Fields and Galois Theory*, v5.10 (September 2022), Theorems 6.6, 9.13 and 9.29, pp. 90, 116 and 121. These give algebraic embedding extension, transcendence basis extension and the fixed-field theorem over a perfect base. The fixed-field proof here uses the same distinct-root argument and follows A2 for the sign substitution. Author-hosted edition retrieved 2026-12-07 Shanghai, SHA-256 `5c43ea0bf4ec190b819727fe720414a80e09f9e762533d08bad5b8a0b6de7273`. [Milne PDF](https://www.jmilne.org/math/CourseNotes/FT.pdf)
+
+**Verification scope.** The chapter gives the classical proofs and exact worked calculations. Local kernel replay covers the ten A2 modules for the fixed-field and fixed-row chain, and the two consumers were read in source. [Open] Deeper Mathlib bodies are used at the interfaces `InfiniteGalois.mem_range_algebraMap_iff_fixed`, `IsAlgClosure.equivOfEquiv`, `IsAlgClosed.isAlgClosure_of_transcendence_basis`, `exists_isTranscendenceBasis_superset` and `Pi.basisFun_repr`. The separate ClassFin inputs `GlobalTheory.T.invariant_form_eq_sum_invariant_tensors'` and `GlobalTheory.T.exists_leftTranslation_reynoldsOperator` keep their inherited reading boundaries. Independent review and a full Main kernel replay remain open.
+
 <a id="ch09-harmonic-conjugation-sources"></a>
 
 ### Chapter 9 · Harmonic conjugation and logarithmic energy
