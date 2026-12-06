@@ -30987,6 +30987,133 @@ Mathlib's determinant, calculus, Haar/volume, Fubini, dominated convergence and 
 - The published Green and arithmetic companions supply the inherited proofs. The printed off-diagonal deletion formula for all $(a,b)$ is an elementary textbook derivation, while the archive’s coordinate call requires the explicit principal-minor case and the matrix-unit expansion. The two examples and the two support controls are [Expository]. Exact finite checks and the book build certify their tested values and rendering. Independent mathematical audit, kernel replay and Main reachability remain outside this author-level reading.
 
 
+<a id="ch11-local-completion-sources"></a>
+
+## Chapter 11 — Finite completions and the local degree formula
+
+**Archive pin.** A2 is Levent Alpöge with Claude, joined lean.tar.gz, SHA-256 **9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc**. Lean v4.33.1 and Mathlib commit **0df444a360eaa60ab8c11dca51a86af692955474** come from the archived toolchain and manifest. In the tables, archive paths start at lean/src/GroundTheory/GlobalFields/ and Mathlib paths start at Mathlib/ in the pinned tree. Every A2 row uses this archive pin. [A2 provenance](#a2) · [Pinned Mathlib tree](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib)
+
+| A2 file | SHA-256 of extracted file |
+|---|---|
+| SemilocalAlgebras/Finite.lean | 28d8504f54cd75af8cb8033615bddd50c634efacb27960e946fef10f9cfa479a |
+| SemilocalAlgebras/Approximation.lean | 4ce67a3610343e0aa5e0b0a10bbcd2c966d8d22f82a407168e45b56027eb2c8d |
+| SemilocalAlgebras/LocalDegree.lean | 611166276ee4843266088b1896a9578d63a3a5ee297595be1e51ff2154235d75 |
+| SemilocalAlgebras/ContinuousCompletionMap.lean | ae2e6af20571dacb78e68389f6339c9aaca02e9bbf040eca12af3b6f2dff80e2 |
+| Adele/BaseChange/FiniteCoord.lean | 0a101c54b064d92d2a0c11ed5def898b47f5282a391e5ccc979bf457cbc72446 |
+| Adele/BaseChange/FiniteTensor.lean | fdb0266338ec487edf3c31fd3b81649fa08ac2a472e376344d1a4e7d975e451e |
+| CompletionAtPlace/Integers.lean | ae026a99b66b52b687d1e06960afeca020f6ee049da701e41f2dd94e9c6a88e9 |
+| LocalFieldAtPlace.lean | dee636d9397df796f8e61ec73530633ef54f980598811429ad78d9ab5889e231 |
+
+[Lean, read] below is local author R3 source correspondence for the designated bodies. Each place is finite and every row about a particular completion embedding uses its original lies-over hypothesis.
+
+| A2 declaration | File and lines | Reading and actual supply |
+|---|---|---|
+| PlacesOver and lies-over instance | SemilocalAlgebras/ContinuousCompletionMap.lean:15–19 | [Lean, read] Subtype and inherited proof of lies-over. |
+| placesOverEquiv | SemilocalAlgebras/ContinuousCompletionMap.lean:23–28 | [Lean, read] Forward map takes the defining ideal. Reverse map uses Ideal.ne_bot_of_liesOver_of_ne_bot. |
+| Fintype (PlacesOver L v) | SemilocalAlgebras/ContinuousCompletionMap.lean:30–31 | [Lean, read] Transport the finite primes-over index type. |
+| completionMap | SemilocalAlgebras/ContinuousCompletionMap.lean:38–43 | [Lean, read] Extend the compatible uniformly continuous ring homomorphism. |
+| continuous_completionMap | SemilocalAlgebras/ContinuousCompletionMap.lean:45–48 | [Lean, read] Continuity of the two completion comparisons and the map between them. |
+| completionMap_algebraMap | SemilocalAlgebras/ContinuousCompletionMap.lean:50–61 | [Lean, read] The map agrees with the original inclusion on the dense field. |
+| valued_completionMap | SemilocalAlgebras/ContinuousCompletionMap.lean:63–91 | [Lean, read] Global power formula on the dense image and closedness of the two-value equality. Uses positive ramification and local constancy of nonzero values. |
+| algebraCompletion, algebraMap_completion_eq, IsScalarTower, ContinuousSMul | SemilocalAlgebras/ContinuousCompletionMap.lean:93–103 | [Lean, read] Use the very same embedding, with tower compatibility and continuous scalar action. |
+| CompletionsOver | SemilocalAlgebras/Finite.lean:17 | [Lean, read] Product indexed by PlacesOver. |
+| tensorMap | SemilocalAlgebras/Finite.lean:19–21 | [Lean, read] Tensor lift of commuting maps over K, with K_v-scalar structure on the left. |
+| tensorMap_tmul | SemilocalAlgebras/Finite.lean:23–26 | [Lean, read] Pure tensor evaluates as a product in every component. |
+| denseRange_algebraMap_completionsOver | SemilocalAlgebras/Finite.lean:28–30 | [Lean, read] Calls denseRange_algebraMap_pi on the distinct underlying places of the subtype. |
+| tensorMap_surjective | SemilocalAlgebras/Finite.lean:33–43 | [Lean, read] Submodule.closed_of_finiteDimensional for the range. Pure tensors 1 ⊗ x contain the dense diagonal. |
+| sum_finrank_le | SemilocalAlgebras/Finite.lean:45–51 | [Lean, read] Product finrank and the surjection bound, then finrank of scalar extension. |
+| sum_ramificationIdx_mul_inertiaDeg | SemilocalAlgebras/Finite.lean:53–59 | [Lean, read] Apply the finite flat prime-layer formula, compare ranks of fraction fields, and reindex with placesOverEquiv. |
+| sum_finrank_eq | SemilocalAlgebras/Finite.lean:61–65 | [Lean, read] The local lower bounds and the prime-layer sum reverse the upper bound. |
+| finrank_eq_ramificationIdx_mul_inertiaDeg | SemilocalAlgebras/Finite.lean:67–74 | [Lean, read] Equality of sums, with all terms bounded in the same direction, forces equality at the chosen place. |
+| tensorMap_injective | SemilocalAlgebras/Finite.lean:76–80 | [Lean, read] Uses the total dimension equality and the already established surjectivity. |
+| tensorEquiv | SemilocalAlgebras/Finite.lean:82–83 | [Lean, read] Build AlgEquiv.ofBijective from those two proofs for tensorMap itself. |
+| tensorEquiv_tmul, tensorEquiv_one_tmul | SemilocalAlgebras/Finite.lean:85–92 | [Lean, read] Same evaluation and the diagonal via 1 ⊗ x. |
+| tensorMap', tensorMap'_tmul, tensorMap'_eq_comp | SemilocalAlgebras/Finite.lean:94–109 | [Lean, read] Flipped tensor order. Equality with tensorEquiv after the tensor swap follows on pure tensors. |
+| tensorEquiv', tensorEquiv'_tmul | SemilocalAlgebras/Finite.lean:111–119 | [Lean, read] Compose bijections for the flip and recover the coordinate evaluation on pure tensors. |
+
+<a id="ch11-local-completion-approximation"></a>
+
+### The finite-place approximation supply
+
+| A2 declaration | File and lines | Reading and actual supply |
+|---|---|---|
+| exists_sub_mem_pow_of_injective | SemilocalAlgebras/Approximation.lean:13–20 | [Lean, read] Invoke the finite CRT for powers of distinct prime ideals with the Kronecker delta as prescribed residues. |
+| norm_algebraMap_le_of_mem_pow | SemilocalAlgebras/Approximation.lean:22–32 | [Lean, read] Convert prime-power membership to an upper valuation bound, then to the real norm via norm_embedding_int. |
+| toNNReal_exp_neg_one_lt_one | SemilocalAlgebras/Approximation.lean:34–39 | [Lean, read] The norm of order one is strictly below one since the prime's absolute norm exceeds one. |
+| denseRange_algebraMap_pi | SemilocalAlgebras/Approximation.lean:41–85 | [Lean, read] Approximate each coordinate idempotent by integral diagonal values, combine those idempotents with arbitrary global values, then use individual completion density. |
+
+<a id="ch11-local-completion-degree"></a>
+
+### The lower bound supply
+
+| A2 declaration | File and lines | Reading and actual supply |
+|---|---|---|
+| valued_algebraMap_int | SemilocalAlgebras/LocalDegree.lean:16–21 | [Lean, read] Embed global integers into the place completion through the fraction field, preserving their values. |
+| valued_algebraMap_int_le_one | SemilocalAlgebras/LocalDegree.lean:23–26 | [Lean, read] Global integers have nonnegative additive order. |
+| valued_algebraMap_int_lt_one_iff | SemilocalAlgebras/LocalDegree.lean:28–31 | [Lean, read] Strictly positive additive order detects the original prime. |
+| valued_algebraMap_field | SemilocalAlgebras/LocalDegree.lean:33–36 | [Lean, read] The completed valuation restricts to the original one. |
+| exists_int_valued_sub_lt_one | SemilocalAlgebras/LocalDegree.lean:38–68 | [Lean, read] Approximate an integral completed element by a field element in the radius-one ball. It has nonnegative order. Approximate that field element by a global integer using exists_valuation_sub_lt_of_integer at threshold 1. The ultrametric bound combines both approximations. |
+| algebraMap_completion_algebraMap_int | SemilocalAlgebras/LocalDegree.lean:76–82 | [Lean, read] Integer images agree through the two completion embeddings by the scalar tower. |
+| valued_algebraMap_completion | SemilocalAlgebras/LocalDegree.lean:84–87 | [Lean, read] Calls valued_completionMap, with the same global e. |
+| valued_sum_le | SemilocalAlgebras/LocalDegree.lean:91–100 | [Lean, read] The ultrametric upper bound on the multiplicative valuation follows from integral lifts and the power formula. |
+| valued_sum_eq_one | SemilocalAlgebras/LocalDegree.lean:102–146 | [Lean, read] Normalize to integral coefficients with one unit. Replace by global integer representatives modulo the maximal ideal. Strict inequality would yield a residue dependence, forcing the unit's residue to vanish. |
+| valued_sum_eq | SemilocalAlgebras/LocalDegree.lean:149–181 | [Lean, read] Divide by a coefficient of largest multiplicative value. Handle the all-zero case separately. |
+| eq_of_exp_mul_pow_eq | SemilocalAlgebras/LocalDegree.lean:183–189 | [Lean, read] Equality of two nonzero weighted values implies divisibility of the index difference by e. The indices lie between 0 and e−1. |
+| linearIndependent_uniformizer_pow_mul | SemilocalAlgebras/LocalDegree.lean:193–260 | [Lean, read] Group by uniformizer power, evaluate every group with valued_sum_eq, then isolate the unique nonzero largest multiplicative value. |
+| ramificationIdx_mul_inertiaDeg_le_finrank | SemilocalAlgebras/LocalDegree.lean:262–276 | [Lean, read] Lift a basis of the upper prime quotient, choose a global uniformizer, and compare the cardinality of that independent family with local finrank. |
+
+### Pinned library inputs
+
+The library rows retain [Lean] here, with declaration locations and direct uses checked. The source boundary is the cited interface, including proof inputs of the wrappers. The text supplies the finite-place CRT proof and the normalized residue calculation. It uses the existing Chapter 18 prime-layer proof for the global sum.
+
+| Mathlib declaration or input | File and lines | Use and retained boundary |
+|---|---|---|
+| Ideal.ne_bot_of_liesOver_of_ne_bot | RingTheory/Ideal/Over.lean:270–273 | Upper prime is nonzero. |
+| Ideal.primesOver_finite and Fintype instance | RingTheory/DedekindDomain/Ideal/Lemmas.lean:1233–1244 | Finiteness of primes above the specified nonzero prime in the Dedekind extension. |
+| IsDedekindDomain.exists_forall_sub_mem_ideal | RingTheory/DedekindDomain/Ideal/Lemmas.lean:974–984 | Simultaneous remainder theorem at powers of distinct primes, including their comaximality. |
+| HeightOneSpectrum.intValuation_le_pow_iff_mem | RingTheory/DedekindDomain/AdicValuation.lean:253–254 | Bridge from ideal powers to values for global integers. |
+| FinitePlace.norm_embedding_int | NumberTheory/NumberField/Completion/FinitePlace.lean:279–281 | Norm normalization for the completion image of an integer. The norm proof also uses HeightOneSpectrum.absNorm_ne_zero, HeightOneSpectrum.one_lt_absNorm_nnreal and toNNReal_strictMono and toNNReal_lt_one_iff. |
+| HeightOneSpectrum.denseRange_algebraMap | RingTheory/DedekindDomain/AdicValuation.lean:883–887 | Individual completion density. DenseRange.piMap and topological closure of a subring supply the product and closure operations. |
+| HeightOneSpectrum.intValuation_le_one, intValuation_lt_one_iff_mem, valuedAdicCompletion_eq_valuation' | RingTheory/DedekindDomain/AdicValuation.lean:212,231,945 | Values of integral representatives, detection of the upper prime and restriction to the dense field. The scalar-tower comparison uses valuation_of_algebraMap and algebraMap_adicCompletion. |
+| HeightOneSpectrum.exists_valuation_sub_lt_of_integer | RingTheory/DedekindDomain/AdicValuation.lean:561–574 | Approximate a nonnegative-order field element. Its direct supplies exists_primeCompl_mul_eq_of_integer (523) and exists_intValuation_mul_sub_lt (535) retain interface scope. |
+| HeightOneSpectrum.valuation_exists_uniformizer | RingTheory/DedekindDomain/AdicValuation.lean:396–399 | A uniformizer from the global field, using valuation_exists_uniformizer' and intValuation_exists_uniformizer. |
+| HeightOneSpectrum.valuation_liesOver, uniformContinuous_algebraMap_liesOver | NumberTheory/RamificationInertia/Valuation.lean:57–75 | Global valuation identity and uniform continuity before completing. The wrappers also use Ideal.ramificationIdx'_eq_ramificationIdx, UniformSpace.Completion.mapRingHom, Valued.locally_const and the fixed completion equivalences. |
+| Ideal.ramificationIdx_pos | RingTheory/RamificationInertia/Ramification.lean:70–75 | Positive exponent at an upper prime. |
+| Ideal.inertiaDeg_eq_of_isMaximal, Ideal.Quotient.algebraMap_mk_of_liesOver | RingTheory/RamificationInertia/Inertia.lean:110–114 and RingTheory/Ideal/Over.lean:291–294 | Identify inertia degree with quotient-field dimension and use the actual residue algebra map. Module.finBasis, Ideal.Quotient.mk_surjective and LinearIndependent.fintype_card_le_finrank (LinearAlgebra/Dimension/Finite.lean:161) supply the choice and dimension step. |
+| Valuation.map_sub, map_add, map_sum_le, map_sum_lt, map_sum_eq_of_lt | RingTheory/Valuation/Basic.lean:160,175,182,269,314 | The ultrametric facts called by LocalDegree. The discrete value group calculation uses exp_log, exp_nsmul, exp_inj and Int.eq_zero_of_abs_lt_dvd. |
+| Submodule.closed_of_finiteDimensional | Topology/Algebra/Module/FiniteDimension.lean:530–535 | Complete nontrivially normed scalar field, Hausdorff topological additive group and continuous scalar multiplication. The library uses completeness of the induced finite-dimensional topology. The book gives a compact coefficient-sphere proof in the present metric setting. |
+| Module.Finite for the single completion | NumberTheory/NumberField/Completion/FinitePlace.lean:499–508 | The pinned instance already derives factor finiteness by density and closedness of the single-place image. The textbook obtains factor finiteness from the product surjection. |
+| Module.finrank_pi_fintype, Module.finrank_baseChange | LinearAlgebra/Dimension/Constructions.lean:298–304,379 | Add product dimensions and keep the rank under scalar extension. LinearMap.finrank_le_finrank_of_surjective and Finset.sum_eq_sum_iff_of_le perform the two ensuing dimension comparisons. |
+| Ideal.sum_ramification_inertia_eq_finrank | RingTheory/RamificationInertia/Basic.lean:69–75 | Domain, finite flat algebra, prime, and finite primes over it. The proof consumes sum_ramification_inertia_eq_finrank_fiber and Ideal.finrank_fiber_eq_finrank. These and the finite flat scaffolding are covered by the existing Chapter 18 prime-layer section. The Dedekind flat instance uses torsion-freeness (RingTheory/Flat/TorsionFree.lean:143–147). |
+| IsFractionRing.finrank_eq | LinearAlgebra/Dimension/Localization.lean:146–150 | Transport rank over the global integers to degree of the fraction fields. |
+| LinearMap.injective_iff_surjective_of_finrank_eq_finrank | LinearAlgebra/FiniteDimensional/Lemmas.lean:197–202 | Equal dimensions and the actual surjectivity yield injectivity. |
+| Algebra.TensorProduct.basis | RingTheory/TensorProduct/Free.lean:67–81 | The scalar-extended basis and its pure tensors. The tensor lift, swap, and AlgEquiv.ofBijective are used at their library interfaces. |
+
+<a id="ch11-local-completion-consumers"></a>
+
+### Consumer call sites
+
+| A2 declaration | File and lines | Reading and scope |
+|---|---|---|
+| localCoord | Adele/BaseChange/FiniteCoord.lean:40–43 | [Lean, read] Direct inverse of tensorEquiv followed by the coordinate in Algebra.TensorProduct.basis. |
+| sum_localCoord, localCoord_algebraMap | Adele/BaseChange/FiniteCoord.lean:47–57,61–69 | [Lean, read] Reconstruction in exactly that basis and coefficients on the diagonal, already covered by the finite adèle chapter. |
+| eventually_localCoord_mem | Adele/BaseChange/FiniteTensor.lean:24–34 | [Lean, read, inherited] Separate cofinite membership argument by projecting the bad upper places of the product with a trace-dual element. |
+| finiteCoord, finiteCoord_apply | Adele/BaseChange/FiniteTensor.lean:36–44 | [Lean, read] Local coordinate on the original tuple of all upper-place evaluations at v. |
+| finiteTensorEquiv_tmul_apply | Adele/BaseChange/FiniteTensor.lean:149–154 | [Lean, read, inherited] Forward pointwise formula uses the flipped equivalence tensorEquiv'. |
+| trace_mem_adicCompletionIntegers | Adele/BaseChange/FiniteCoord.lean:17–28 | [Lean, read, inherited] Calls isIntegral_of_mem_integer with mem_valuationInteger_iff, then uses integral trace. |
+| isIntegral_of_mem_integer, mem_valuationInteger_iff | CompletionAtPlace/Integers.lean:120–129 and LocalFieldAtPlace.lean:98–101 | [Lean] Named Chapter 6 local-integer comparison, with adicCompletionIntegers_subset_closure_ringOfIntegers (16–53), isIntegral_algebraMap_ringOfIntegers (74–82) and isClosed_integralClosure (94–118) below it. |
+
+The earliest idelic norm companion read the statement of tensorEquiv at Finite.lean:82–83. The finite adèle chapter read how it is applied to the tensor basis and inherited both bijectivity producers. The present body reading stops at the scoped inputs above. It records author-level reading with no new independent mathematical audit or Lean kernel replay. [Earlier norm use](../chapters/11-the-window-bound-vwin.md#11436-the-idelic-norm-as-a-restricted-product-from-local-norms-to-one-idele) · [Finite adèle source map](#ch11-finite-tensor-sources) · [Chapter 18 prime-layer proof](../chapters/18-auditing-the-published-layer-case-studies.md#18337-how-the-prime-layers-add-up-to-the-extension-degree)
+
+<a id="ch11-local-completion-classical"></a>
+
+### Classical literature
+
+- [Paper] J. S. Milne, *Algebraic Number Theory*, v3.08 (2020), Theorem 3.34 pp. 59–60 (prime-layer count), Example 3.45 p. 64 (Gaussian splitting), Theorem 7.20 pp. 113–114 (weak approximation), Proposition 7.31 p. 120 (simple-root Hensel lifting), Proposition 7.46 p. 126 (compact valuation ring), and Propositions 8.1–8.2 pp. 135–136 (identifying factors and their canonical maps). SHA-256 **24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847**. [Author PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- [Paper] Jürgen Neukirch, *Algebraic Number Theory*, trans. N. Schappacher, Springer 1999, II §8 Proposition (8.3) and Corollary (8.4), p. 164. The canonical map is proved by primitive-element factorization and the Chinese remainder theorem. SHA-256 **a6d883b38fa7adc661248219d8611cc18dd22a1e6dd4ac3646be0aa6e6f4607c**. [Online PDF](https://web.math.ucsb.edu/~agboola/teaching/2021/fall/225A/neukirch.pdf)
+
+Online copies and passages checked on 2026-12-07 (Asia/Shanghai). [Companion](../chapters/11-local-completion-decomposition.md) · [Contributions](../CONTRIBUTIONS.md#ch11-local-completion-contributions)
+
 <a id="ch11-finite-tensor-sources"></a>
 
 ## Chapter 11 — Finite adèles and tensor base change
@@ -31055,7 +31182,7 @@ All rows use the inherited number field structures and the specified algebra $K\
 
 ### Inherited interfaces and consumer boundaries
 
-- [Lean] Finite completion decomposition **tensorEquiv** uses **tensorMap_surjective** and **tensorMap_injective** (*SemilocalAlgebras/Finite.lean:33–43,76–80*). Its arithmetic and dimension supply includes **denseRange_algebraMap_completionsOver**, **sum_finrank_le**, **sum_ramificationIdx_mul_inertiaDeg**, **sum_finrank_eq**, **finrank_eq_ramificationIdx_mul_inertiaDeg** in that file at 28–31,45–74, **denseRange_algebraMap_pi** (*SemilocalAlgebras/Approximation.lean:41*) and **ramificationIdx_mul_inertiaDeg_le_finrank** (*SemilocalAlgebras/LocalDegree.lean:262*). These interfaces are inherited. The textbook proof assumes the completion product and does not supply the local dimension theorem.
+- The finite adèle proof uses **tensorEquiv** as a local input. The proof of its surjectivity and injectivity and the underlying local degree statements are covered by the companion. [Finite completion declarations and inherited inputs](#ch11-local-completion-sources)
 - [Lean] The local-integer argument inherits **adicCompletionIntegers_subset_closure_ringOfIntegers**, **isIntegral_algebraMap_ringOfIntegers**, **isClosed_integralClosure** (*CompletionAtPlace/Integers.lean:16–53,74–82,94–118*). The textbook uses the classical integral-closure property of local integer rings. The completion map interfaces inherit **HeightOneSpectrum.uniformContinuous_algebraMap_liesOver**, **HeightOneSpectrum.valuation_liesOver**, **Ideal.under_ne_bot** and finiteness of **Ideal.primesOver** from Mathlib.
 - [Lean] Mathlib interfaces at the pinned commit include **FiniteAdeleRing.algebraMap** and **FiniteAdeleRing.ext** (*RingTheory/DedekindDomain/FiniteAdeleRing.lean:120–142*), **mapAlongRingHom** (*Topology/Algebra/RestrictedProduct/Basic.lean:458–465*), **continuous_eval**, **continuous_inclusion**, **continuous_rng_of_principal_iff_forall**, **continuous_dom**, **mapAlong_continuous** (*Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:158–170,228–233,303–307,655–670*) and **IsModuleTopology.continuous_of_linearMap** (*Topology/Algebra/Module/ModuleTopology.lean:340–341*). These give the actual diagonal, evaluations and continuity APIs. The prose proves the open-stage argument specialized to valuation rings.
 - [Lean] The remaining library ingredients include **Algebra.traceForm**, **traceForm_nondegenerate**, **LinearMap.BilinForm.dualBasis**, **LinearMap.BilinForm.apply_dualBasis_left**, **Algebra.isIntegral_trace**, **Valuation.integer.integers**, **LinearMap.trace_baseChange**, **Algebra.trace_eq_of_algEquiv**, **Algebra.TensorProduct.basis**, **Algebra.TensorProduct.basis_repr_tmul**, **Basis.sum_repr**, **Algebra.TensorProduct.lift**, **TensorProduct.induction_on**, **TensorProduct.tmul_smul**, **TensorProduct.smul_tmul'**, **AlgEquiv.ofBijective**, **Module.finBasis**, **Filter.eventually_cofinite**, **Filter.eventually_principal**, and **Filter.Tendsto.cofinite_of_finite_preimage_singleton**. Their uses are identified in the body rows. They retain library-interface scope.

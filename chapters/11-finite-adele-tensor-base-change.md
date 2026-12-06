@@ -39,7 +39,7 @@ A_F(S)=\prod_{v\in S} F_v\times\prod_{v\notin S}\mathcal O_v
 $$
 has the product topology with the indicated factors. In the restricted-product topology these stages cover $A_F$ and are open. Equivalently, the basic boxes are products of local opens with the full valuation ring at almost every place. Each $\mathcal O_v$ is open in $F_v$, which also gives the asserted subspace topology on every stage. A map out of $A_F$ is continuous if its restrictions to all these stages are continuous.
 
-Let $\rho:P_L\to P_K$ send a place to its restriction, and write $\iota_{w/v}:K_v\to L_w$ for the completion embedding when $v=\rho(w)$. It is continuous and preserves integrality, since the normalized additive valuations satisfy $\operatorname{ord}_w(\iota_{w/v}(k))=e(w/v)\operatorname{ord}_v(k)$ for $k\ne0$, with $e(w/v)>0$. We inherit the finite completion decomposition, with its specified embeddings,
+Let $\rho:P_L\to P_K$ send a place to its restriction, and write $\iota_{w/v}:K_v\to L_w$ for the completion embedding when $v=\rho(w)$. It is continuous and preserves integrality, since the normalized additive valuations satisfy $\operatorname{ord}_w(\iota_{w/v}(k))=e(w/v)\operatorname{ord}_v(k)$ for $k\ne0$, with $e(w/v)>0$. The [finite completion companion](11-local-completion-decomposition.md) proves the local decomposition with its specified embeddings
 $$
 \theta_v:K_v\otimes_K L \xrightarrow{\;\sim\;} B_v=\prod_{w\mid v}L_w,\qquad
      a\otimes l\longmapsto (\iota_{w/v}(a)l_w)_{w\mid v}.

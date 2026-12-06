@@ -1369,6 +1369,8 @@ $$
 $$
 (`ideleNorm`, `src/GroundTheory/GlobalFields/IdeleGroups/IdeleNorms/BaseChange.lean:170–176`). This makes sense because $\mathbb A_L\cong\mathbb A_K\otimes_KL$ is a free $\mathbb A_K$-module with basis the image of any $K$-basis $b$ of $L$ (`adeleBasis`, `:51–52`; the identification `adeleTensorEquiv` is a named input), and the coordinates of $y\in\mathbb A_L$ in this basis are the coordinate functions `coord` (`adeleBasis_repr`, `:60–68`). On diagonal ideles the idelic norm is the diagonal of the field norm (`ideleNorm_diagonal`, `:181–184`, from `norm_adeleRing_algebraMap`, `:109`).
 
+The local completion companion proves the algebra isomorphism used in the finite part of Lemma 1 and gives the degree at each prime above $v$. [Finite completions and the local degree formula](11-local-completion-decomposition.md)
+
 **Lemma 1 (components of the norm of an idele; `ideleNorm_snd`, `ideleNorm_fst`, `finiteProj_ideleNorm`, `infiniteProj_ideleNorm`).** [Lean, read; the semilocal decomposition `tensorEquiv` is a named input] For $y\in I_L$ and a finite place $v$ of $K$,
 $$
 \mathrm{pr}_v(\mathrm{Nm}\,y)=\mathrm{Nm}_v\bigl((y_w)_{w\in P_v}\bigr)=\prod_{w\in P_v}\mathrm{Nm}_{L_w/K_v}(y_w),

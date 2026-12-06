@@ -5931,6 +5931,15 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Book exposition.** Hongmin Li with OpenAI Codex explains the restricted-product trace formula and its correspondence with the archive, works through the Gaussian and cubic completions, and gives the class comparisons and principalization example. [Companion](chapters/11-normalized-traces-and-idele-class-injectivity.md)
 
 
+<a id="ch11-local-completion-contributions"></a>
+
+### Chapter 11. Finite completions and the local degree formula
+
+- **Classical sources.** J. S. Milne and Jürgen Neukirch give the canonical decomposition through polynomial factorization. Milne also presents the global prime-layer count and weak approximation. [Classical references](sources/SOURCES.md#ch11-local-completion-classical)
+- **Archive authors.** Levent Alpöge with Claude supply the A2 completion embeddings, the CRT approximation of the diagonal, the uniformizer and residue-basis lower bound, and the algebra isomorphism by surjectivity and degree comparison. [Declaration register](sources/SOURCES.md#ch11-local-completion-sources)
+- **Mathlib community.** The pinned headers credit María Inés de Frutos-Fernández for the adic valuation file, Salvatore Mercuri for the lies-over valuation comparison, Fabrizio Barroero for the finite-place completion file, Kenji Nakagawa, Anne Baanen and Filippo A. E. Nuccio for the Dedekind ideal lemmas, Thomas Browning for the finite-flat ramification and inertia comparison, and Sébastien Gouëzel and Anatole Dedecker for the finite-dimensional topology file. [Pinned library](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib)
+- **Book exposition.** Hongmin Li with OpenAI Codex developed the finite-place proof with a compact coefficient sphere and normalized residue calculation, reused the prime-layer count from Chapter 18, worked through Gaussian and cubic inverse coordinates and two failure examples, and traced the inverse to the existing finite adèle coordinates. [Companion](chapters/11-local-completion-decomposition.md)
+
 <a id="ch11-finite-tensor-contributions"></a>
 
 ### Chapter 11. Finite adèles and tensor base change
