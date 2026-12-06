@@ -3542,6 +3542,10 @@ The same theorem already serves the jet producer at <code>ExistsFormsVanishingCo
 
 The reduced origin fibre feeds the trace sum used in the [local Lefschetz weight](#from-a-finite-étale-chart-to-the-local-lefschetz-weight).
 
+#### Cayley coordinates for form-preserving matrices
+
+The isometry group of a Hermitian form has algebraic coordinates near the identity. The Cayley transform identifies the principal open where $I+g$ is invertible with the corresponding open in the skew-Hermitian space. [The Cayley transform and unitary charts](12-cayley-transform-and-unitary-charts.md)
+
 #### From marked fixed-point counts to root weights on definite pairs
 
 The marking comparison applies uniqueness to a positive eigenline supplied by the mark. [Positive fixed-line companion](12-positive-fixed-lines.md#remarks)

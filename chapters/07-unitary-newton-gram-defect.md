@@ -6,6 +6,8 @@
 
 **First example [Expository].** On a Hermitian line with $J=1$, an integral scalar $F$ with norm $1+sE$ is changed to $F(1-sE/2)$. The quotient $E$ is fixed by conjugation. The square of the correction factor in the new norm contributes $-sE$ at first order. The line calculation below evaluates the full remaining error.
 
+The surrounding family step uses a Cayley supplier with its own integral and modulo-uniformizer premises. The general form-preserving matrix calculation is in the [Chapter 12 Cayley companion](12-cayley-transform-and-unitary-charts.md#boundaries-and-the-archived-use).
+
 ## Definitions and hypotheses
 
 Let $L$ be a field with a multiplicative valuation $v$ in the multiplicative copy of $\mathbb Z$ with zero adjoined. Write $\mathcal O=\{x\in L:v(x)\le 1\}$ for the archive's `intL`. The original `IsUnramInv` on $\varpi\in L$, $\sigma:L\to L$ a ring endomorphism, and $q\in\mathbb N$ asserts all seven conditions.

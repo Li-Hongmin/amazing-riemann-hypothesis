@@ -325,6 +325,7 @@
 - [12. Galois representations and partial local Langlands](chapters/12-galois-representations-and-local-langlands.md)
   - [Positive fixed lines of Hermitian similitudes (§12.4.4)](chapters/12-positive-fixed-lines.md)
   - [Commutative centralizers and full-degree minimal polynomials (§12.4.4)](chapters/12-regular-centralizer-minimal-polynomial.md)
+  - [The Cayley transform and unitary charts (§12.4.4)](chapters/12-cayley-transform-and-unitary-charts.md)
   - [Positive Hermitian similitudes and separable minimal polynomials (§12.4.4)](chapters/12-positive-similitudes-and-separability.md)
   - [Denominator bounds and finite fixing elements (§12.4.4)](chapters/12-denominator-bounds-and-finite-fixing-elements.md)
   - [Compact adelic support and denominators (§12.4.4)](chapters/12-compact-adelic-support-and-denominators.md)
