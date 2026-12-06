@@ -5736,6 +5736,13 @@ Norbert Wiener proved the reciprocal theorem. Paul Lévy extended the classical 
 - **Community and archive contributions.** Rémy Degenne and Etienne Marion are credited in Mathlib's multivariate Gaussian file. The pinned library supplies Gaussian pushforwards, covariance, integration rules and smooth transitions. Levent Alpöge with Claude supply separately recorded A2 calculus uses. [Bodies and consumers](sources/SOURCES.md#ch12-gaussian-comparison-sources)
 - **Hongmin Li with OpenAI Codex [Expository].** Wrote the finite English proofs with explicit integrable bounds, noise removal before the closed-threshold limit, the increment contraction with unequal variances, and four worked examples and counterexamples. [English companion](chapters/12-gaussian-comparison.md)
 
+### Chapter 12 · Engel's theorem for nilpotent Lie algebras
+
+- **Classical literature.** Engel's theorem is classical. Pavel Etingof's MIT 18.745 notes give the maximal-subalgebra proof and the adjoint criterion. [Classical source](sources/SOURCES.md#ch12-engel-sources)
+- **Mathlib community.** Oliver Nash is credited in the pinned Engel, nilpotency, normalizer and weight files. Janos Wolosz is credited in the adjoint-action file supplying nilpotency of the commutator action. [Pinned declarations](sources/SOURCES.md#ch12-engel-sources)
+- **Archive authors.** Levent Alpöge with Claude supplies the archive whose manifest pins these Mathlib sources. [Archive provenance](sources/SOURCES.md#ch12-engel-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the arbitrary-field proof, computes both matrix models and the generator-only counterexample, and applies the adjoint criterion to the existing Corollary B. [Engel companion](chapters/12-engel-nilpotent-lie-algebras.md)
+
 ### Chapter 12 · Lie's theorem for solvable Lie algebras
 
 - **Classical literature.** Sophus Lie's theorem on solvable Lie algebras is textbook material. James E. Humphreys' GTM 9 gives the common-eigenvector form with Corollaries A–C in Chapter II §4.1, and Nathan Jacobson's *Lie Algebras* treats it in Chapter II. Pavel Etingof's MIT 18.745 lecture 15 notes supply the cyclic-chain lemma, the characteristic $p$ counterexample and the flag corollary that the companion follows. The Lie–Kolchin theorem is in Humphreys' GTM 21 §17.6. [Versions and pages](sources/SOURCES.md#ch12-lie-theorem-sources)

@@ -359,6 +359,7 @@
   - [Hoeffding, Bernstein and Chernoff bounds for independent sums](chapters/12-hoeffding-bernstein.md)
   - [Slepian and Sudakov–Fernique for finite Gaussian vectors](chapters/12-gaussian-comparison.md)
   - [Lie's theorem for solvable Lie algebras](chapters/12-lie-theorem-solvable-lie-algebras.md)
+  - [Engel's theorem for nilpotent Lie algebras](chapters/12-engel-nilpotent-lie-algebras.md)
   - [Freedman's maximal inequality from predictable variance](chapters/12-freedman-predictable-variance.md)
   - [Lévy’s conditional Borel–Cantelli counting law](chapters/12-levy-conditional-borel-cantelli.md)
   - [Reverse martingales and Lévy’s downward theorem](chapters/12-reverse-martingales-and-levy-downward.md)

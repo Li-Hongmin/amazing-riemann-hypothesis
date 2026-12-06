@@ -417,6 +417,10 @@ A compensated exponential gives terminal and finite first-crossing bounds for bo
 
 [Lie's theorem for solvable Lie algebras](12-lie-theorem-solvable-lie-algebras.md) proves that a finite-dimensional solvable Lie algebra over an algebraically closed field of characteristic zero has a common eigenvector on every nonzero finite-dimensional module, by induction through a codimension-one ideal, a cyclic chain and the trace identity, and then a full invariant flag. The affine algebra $[h,e]=e$ is computed by hand, and the characteristic $p$ and real counterexamples are checked relation by relation. Engel's theorem and the Lie–Kolchin theorem are stated as boundaries only. The Galois representation input and its use occur in [§12.4.3](#1243-top-level-spine-of-galoislocalglobalstrong_recparameter-rowsrclean-integralstructuresdevelopmentlean). [Expository]
 
+<a id="engel-representation-companion"></a>
+
+[Engel's theorem for nilpotent Lie algebras](12-engel-nilpotent-lie-algebras.md) proves the common zero vector and the strict triangular flag over any field, then deduces the adjoint criterion and applies it to the Lie companion's Corollary B. [Expository] [Source register](../sources/SOURCES.md#ch12-engel-sources)
+
 The predictable-variance companion charges each step for its conditional variance and bounds the probability of reaching an upper threshold within that budget. [Expository] [Freedman's maximal inequality from predictable variance](12-freedman-predictable-variance.md)
 
 The conditional counting law compares observed occurrences with their cumulative forecast under increasing information. It gives the almost sure finite-count criterion and the relative asymptotic on paths with divergent forecasts. [Expository] [Lévy’s conditional Borel–Cantelli counting law](12-levy-conditional-borel-cantelli.md)
