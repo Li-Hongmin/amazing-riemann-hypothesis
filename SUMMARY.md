@@ -264,6 +264,7 @@
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
   - [Von Staudt–Clausen, Kummer congruences and the character product (§11.2.1.1)](chapters/11-von-staudt-clausen-and-kummer-congruences.md)
   - [Stickelberger's theorem: Gauss–Jacobi factorizations, digit carries, and ideal annihilation (§11.4.3.2)](chapters/11-stickelberger-theorem.md)
+  - [The Kronecker–Weber theorem and ramification-controlled cyclotomic embeddings (§11.4.3)](chapters/11-kronecker-weber.md)
   - [Finite unramified extensions and Frobenius (§11.4.3.5.1)](chapters/UNRAMIFIED_EXTENSIONS_AND_FROBENIUS_TEXTBOOK_EN.md)
   - [Exact norm images in tame local extensions (§11.4.3.5.2)](chapters/11-tame-local-norm-images.md)
   - [Generators and models of tame local extensions (§11.4.3.5.3)](chapters/11-tame-local-extension-models.md)
