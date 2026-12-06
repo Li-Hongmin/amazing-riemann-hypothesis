@@ -22,6 +22,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Explains the local finite-root and inverse-limit arguments, the same-subgroup application, the two prime calculations and the deletion controls. [Companion](chapters/11-infinite-cyclotomic-inertia.md)
 
+## Chapter 12 normalized cover charts and localization (2026-12-07)
+
+**Original formalization.** Levent Alpöge with Claude supplies the A2 coordinate-ratio and integral-closure localization proofs and the assembly of finiteness, fraction field and smoothness. [Declaration register](sources/SOURCES.md#ch12-normalized-cover-chart-sources)
+
+**Classical and community sources.** Mathlib contributors supply the finite-normalization, fraction-ring and smooth-localization tools. The Stacks Project contributors supply the classical references, and Aapo Lipponen’s LUMI guide documents the broader Lefschetz proof context. [Source register](sources/SOURCES.md#ch12-normalized-cover-chart-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the fixed-data textbook proof, explained the use of one denominator on the base and cover, and worked out the two projective-line calculations and the singular normalized-overlap control. [Companion](chapters/12-normalized-cover-charts-and-localization.md)
+
 ## Chapter 12 miracle flatness and projective chart closures (2026-12-07)
 
 **Formalization and classical references.** Levent Alpöge with Claude supplies A2's local regular-sequence and flatness proofs and their application to chart closures. Mathlib contributors supply the depth, ideal-tensor, filtration and finite projectivity results. The Stacks Project contributors give the classical comparisons. [Declaration and reference register](sources/SOURCES.md#ch12-miracle-flatness-sources)
