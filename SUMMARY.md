@@ -153,6 +153,7 @@
   - [The affinoid strong Nullstellensatz and radical ideals](chapters/AFFINOID_STRONG_NULLSTELLENSATZ_TEXTBOOK_EN.md)
   - [Laurent series and norms on a closed non-Archimedean annulus](chapters/CLOSED_ANNULUS_LAURENT_SERIES_AND_NORMS_TEXTBOOK_EN.md)
   - [Analytic units on a closed non-Archimedean annulus](chapters/ANALYTIC_UNITS_ON_THE_CLOSED_ANNULUS_TEXTBOOK_EN.md)
+  - [Local stabilizers and conjugate roots](chapters/06-local-stabilizers-and-conjugate-roots.md)
   - [Local period comparison, crystalline matrices, norms, fixed field, Tate twists, Ax approximation, Teichmüller lifts and exact root towers and the Krull topology (§§6.4.24–43)](chapters/06-period-comparison-reading-guide.md)
 <!-- Chapter 6 includes §6.4.41 on left cosets and the Hausdorff factor (#closed-subgroup-coset-separation), linked from the local period comparison reading guide. -->
 <!-- Chapter 6 includes §6.4.42 on producing the Krull topology (#group-filter-basis-to-krull-topology), linked from the local period comparison reading guide. -->

@@ -6,6 +6,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook derivation over the original local hypotheses, traced the arithmetic consumer, and computed the two Hermitian examples and the boundary controls. [Companion](chapters/18-cofactor-reduction-and-mixed-logarithmic-density.md)
 
+## Chapter 6 local stabilizers and conjugate roots (2026-12-07)
+
+**Original formalization.** Levent Alpöge with Claude supplies the norm transfer, local root and stabilizer comparison, primitive-element restriction, and dimension count through A2's LocStab and loc_onto. [Pinned declarations](sources/SOURCES.md#ch06-local-stabilizers-sources)
+
+**Classical and community sources.** J. S. Milne records the absolute-value and decomposition-group comparisons. Mathlib contributors supply the valuation ring, minimal-polynomial and normal-extension interfaces. María Inés de Frutos-Fernández authored the Mathlib module identifying the p-adic algebraic closure and its spectral norm. [Source register](sources/SOURCES.md#ch06-local-stabilizers-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the norm-to-root and restriction proofs, worked out the three marked completions of the same quadratic field, tested the local-factor and primitive-element hypotheses, and checked which outputs the original cyclotomic caller uses. [Companion](chapters/06-local-stabilizers-and-conjugate-roots.md)
+
 ## Chapter 11 infinite cyclotomic inertia (2026-12-07)
 
 **Original formalization.** Levent Alpöge with Claude supplies the A2 finite-root bridge, compactness lift and open-subgroup witness. [Declaration register](sources/SOURCES.md#ch11-infinite-cyclotomic-inertia-sources)

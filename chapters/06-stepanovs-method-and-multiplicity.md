@@ -5150,6 +5150,8 @@ Write $G_D=\{\sigma\in\operatorname{Aut}_K(L):\sigma(d)=d\text{ for all }d\in D\
 
 In A2, `PicInf.exists_normal_level` applies the Krull equivalence to an identity neighbourhood $V$ on which right multiplication preserves a locally constant function $\phi$. The resulting finite normal field has its fixer contained in $V$, so $\phi(xu)=\phi(x)$ for every group element $x$ and every $u$ in that fixer. The separate A2 theorem `exists_finiteGalois_le` starts with a specified finite $E$ in a Galois extension and packages its normal closure together with $E\subseteq N$. Both calls use the field and inclusions just constructed. [A2 calls and classical references](../sources/SOURCES.md#normal-closure-from-conjugate-images-source)
 
+The [local stabilizers companion](06-local-stabilizers-and-conjugate-roots.md) uses the valuation-ring and specified-root inputs above to prove the local minimal-polynomial test for a chosen prime, then traces the restriction of automorphisms in A2.
+
 ## 6.5 Remarks and formalization notes
 
 ### 6.5.1 The dictionary: Stepanov over $\mathbb F_q(x)$ versus the theta-lift chain over $\mathbb Z$

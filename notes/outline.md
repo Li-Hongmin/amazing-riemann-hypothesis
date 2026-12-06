@@ -927,6 +927,8 @@ Chapter 7 [§7.4.3.22](../chapters/07-chains-of-theta-lifts.md#74322-smooth-acti
 
 ## Chapter 6 local norm and inertia module
 
+- [Local stabilizers and conjugate roots](../chapters/06-local-stabilizers-and-conjugate-roots.md) gives the norm-to-root criterion in both directions, recovers the unique global restriction on a primitive element, and reads the dimension count and the call into the cyclotomic layer. Local R3 for the specified LocStab bodies and their immediate A2 bridge.
+
 - [§6.4.17.1](../chapters/06-stepanovs-method-and-multiplicity.md#64171-from-adic-completeness-to-a-local-norm-solution) opens the local R3 Newton proof behind the norm solver in §6.4.17. The examples show the choice of a unit derivative in odd and even residue characteristic.
 - [§6.4.23](../chapters/06-stepanovs-method-and-multiplicity.md#local-record-inertia-polynomial) follows one record through coefficient comparison, the potentially semistable model, Frobenius transport and pullback. It connects [§12.5.1](../chapters/12-galois-representations-and-local-langlands.md#1251-comparison-with-harristaylor-henniart-shin-and-caraiani) to the concrete uses of the tied data and [§19.3.11](../chapters/19-published-layer-case-studies-ii.md#19311-the-layer-host-of-the-second-constructor) to the example's empty local index. See the proof map for the local reading boundary.
 

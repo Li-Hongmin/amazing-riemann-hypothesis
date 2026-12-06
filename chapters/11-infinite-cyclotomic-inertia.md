@@ -30,6 +30,8 @@ For each $n\ge1$, action on the cyclic group $\mu_{\ell^n}$ of $\ell^n$th roots 
 
 *The production route in A2.* The body of `UpperTheory.HF.loc_roots` uses an embedding of the rational cyclotomic field of conductor $M$ in $\overline K$. The localization bridge `loc_onto` selects the prime defined by the induced norm and identifies its stabilizer with the rational automorphisms that lift to $\overline K$. The stabilizer criterion `stab_iff` says exactly that the exponent modulo $M'$ is a power of $\ell$. It obtains this by writing a stabilizer element as inertia times a power of an arithmetic Frobenius lift. In the reverse direction multiplying by the inverse Frobenius power leaves an exponent congruent to $1$ modulo $M'$, so the finite inertia criterion puts it in the stabilizer. The helper `act_of` transfers action on a primitive rational root through the embedding and takes its powers to cover every $M$th root. The call in `ci_fin` uses the reverse direction of `loc_roots` with Frobenius exponent zero. This gives the finite witness of Lemma 1. The class-field declaration `CF.cycIne` has a separate role in the [Kronecker–Weber chapter](11-kronecker-weber.md).
 
+The [Chapter 6 local stabilizers companion](06-local-stabilizers-and-conjugate-roots.md) proves the norm-to-root criterion and follows the stabilizer and restriction clauses through the actual LocStab bodies into this call.
+
 ## From finite constraints to surjectivity
 
 **Lemma 2 (simultaneous finite witnesses and a single lift).** For each $a\in\mathbb Z_\ell^\times$ there is $g\in I$ such that $\chi(g)=a$.
