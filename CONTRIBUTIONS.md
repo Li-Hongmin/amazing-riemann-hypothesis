@@ -5814,6 +5814,11 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Book exposition.** Hongmin Li with Codex writes out the arbitrary-lattice proof, the passage from $L^2$ to every shift, and the rational shear calculation with two error controls. The chapter identifies the exact input to the prior ideal-lattice proof. [Companion](chapters/17-shifted-lattice-poisson.md)
 
 
+## Chapter 17 companion · Fundamental domains and covolume integration
+
+- **Formalization and community work.** Levent Alpöge with Claude supplied A2's half-open basis-cell integral and the basis-to-torus coefficient calculation. Mathlib contributors supplied Haar transport and uniqueness, measurable restriction and integral transport, and normalized unit-torus Fourier analysis. [Declaration map](sources/SOURCES.md#ch17-fundamental-domain-integration-sources)
+- **Book exposition.** Hongmin Li with Codex explains the two measures and the Bochner convention, traces the actual coefficient arguments, and gives exact calculations for the sheared cell, its translated integer rebase and the limiting cases. [Companion](chapters/17-fundamental-domains-and-covolume-integration.md)
+
 ### Chapter 11 companion — Norm limitation and abelianization
 
 - **Classical mathematics and exposition.** The class field norm limitation theorem and the Artin norm index are classical. Milne gives the idèle class formulation and cites Grant and Leitzel on norm limitation. [Classical references](sources/SOURCES.md#ch11-norm-limitation-sources)

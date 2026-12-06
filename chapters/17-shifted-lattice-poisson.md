@@ -75,6 +75,8 @@ follows by the triangle inequality. Therefore $|f(\ell+x)|\le C(1+R)^b(1+\|\ell\
 
 ## Unfolding a Fourier coefficient
 
+The basis-coordinate integral and its covolume factor are proved in the coordinate integration companion, which follows the exact restricted-measure and torus coefficient rewrites. [Fundamental domains and covolume integration](17-fundamental-domains-and-covolume-integration.md)
+
 On $V/L$, use probability Haar measure, represented by $dy/v_L$ on $D$. In coordinates $y=Bt$ this is ordinary probability volume on the unit cube with opposite faces identified. The character $\chi_\xi(y)=e(\langle \xi,y\rangle)$ descends to $V/L$ precisely when $\xi\in L^\vee$. Its conjugate appears in the coefficient $c_\xi$.
 
 **Lemma (unfolding).** For $\xi\in L^\vee$,
