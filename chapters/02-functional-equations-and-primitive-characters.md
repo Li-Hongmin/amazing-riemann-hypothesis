@@ -3167,6 +3167,8 @@ In `SeriesEuler.lean:26–50`, `artinL_one` uses the constant inertia average $1
 
 #### 2.5.2.7 Removing the singularity at zero in Dedekind zeta
 
+The entire pole numerator supplied here also enters the [Chapter 18 nonvanishing proof](18-ray-class-l-nonvanishing.md). An assumed zero of the twist and its conjugate absorbs both possible zeta poles in that argument. The separately identified residue governs the principal-character branch.
+
 The regular Artin identity in [§2.5.2.6](#artin-regular-dedekind-zeta) identifies two convergent series on $\Re s>1$. To use that identity in the quadratic factorization outside this half-plane, we need a continuation of the ideal-counting series. Tate's completed function has singularities at $0$ and $1$. Dividing out the completion introduces an inverse Gamma factor that vanishes at $0$. At $1$ the inverse factor is nonzero, so the pole survives. [Source ledger](../sources/SOURCES.md#ch02-dedekind-zeta-continuation-sources)
 
 **Example 1 ($\mathbb Q$).** The signature is $(1,0)$ and the absolute discriminant is $1$. On $\Re s>1$ the completed function is $C(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$. The Gamma recurrence gives

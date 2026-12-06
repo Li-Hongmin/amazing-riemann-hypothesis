@@ -29715,3 +29715,29 @@ The DOI records were checked with Crossref on 2026-12-06 and the cited locators 
 - B. Totaro, *Tensor products of semistables are semistable*, in *Geometry and Analysis on Complex Manifolds*, World Scientific (1994), 242–250. The introduction, printed p. 243, explains the curve result over the complex numbers via projectively flat metrics and the passage from polystability to semistability. [Author's scan](https://www.math.ucla.edu/~totaro/papers/public_html/tensorprod.pdf)
 - J.-B. Bost and H. Chen, *Concerning the semistability of tensor products in Arakelov geometry*, J. Math. Pures Appl. **99** (2013), 436–488. Theorem 1.1 and its characteristic-zero descent argument are on printed p. 437. Theorems A and B and the operator versus Hilbert–Schmidt norm comparison are on printed p. 452. [DOI](https://doi.org/10.1016/j.matpur.2012.09.009) · [Author's copy](https://webusers.imj-prg.fr/~huayi.chen/Recherche/bost_chen.pdf)
 - H. Chen and Y. Yuan, *On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve*, arXiv:2611.28474v1 (2026-11-21). Theorem 1.2, printed p. 6, states tensor semistability and the zero-error maximal-slope identity for proper adelic curves over countable characteristic-zero fields. Cited as a preprint statement. [Versioned preprint](https://arxiv.org/abs/2611.28474v1)
+
+<a id="ch18-ray-class-l-nonvanishing-sources"></a>
+
+## Chapter 18 companion · Ray-class L-functions at one
+
+Levent Alpöge with Claude's [A2 archive](#a2) supplies the Lean proofs. The joined archive SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, with Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The chapter's declaration table records local source reading. The proof and examples are the book's exposition. Independent review and kernel replay are pending. [Companion and declaration table](../chapters/18-ray-class-l-nonvanishing.md#lean-declarations-and-reading-boundary)
+
+| Local archive path under `lean/src/Development/AbelianVarietyTheory/Proofs/` | SHA-256 |
+|---|---|
+| `AdelicLatticeProofs/IdealCharacterLContinuationNeZeroOne.lean` | `e841119dbaedd2491cec9e44e6a195f377658e22ad8f245090ef0c7c3ee9dff9` |
+| `AdelicLatticeProofs/EulerProductNeZeroOneOfEntire.lean` | `130a2f9d37ccccc552faa0cec831cc4ba62b48769630f47bef6fbf8ee5c81edf` |
+| `AdelicLatticeProofs/LandauSummableOfExpDirichletSeriesEntire.lean` | `09a9818d3921f33109f3c0312e9c91f773fae2a488644e4f75cb0fc99462e04f` |
+| `AdelicLatticeProofs/HasSumLogZetaSqMul.lean` | `43ad2a76a914e67d4c136b00465d7e319db7f5e9c45779402b76bafa8381cc91` |
+| `AdelicLatticeProofs/IdealCharacterLSeriesContinuation.lean` | `e444d2828e8512d86ab9808403339e94ebb2c8ba8e52aac30b70370407d97b42` |
+| `AdelicLatticeProofs/DedekindZetaEulerProductMulSubOneEntire.lean` | `2c241a2d3ed0f52c9be9a65c3d4b48f6533b1e815523751bb38261cb22356447` |
+| `InertiaEigenvalues/ExistsContinuousNormCharLFunctionNeZeroOne.lean` | `b95d2018f92434b343e9af1be452b0babdee9f778311fbcc83228d7935091792` |
+| `InertiaEigenvalues/ExistsContinuousNormCharLFunctionNeZeroOneStatement.lean` | `4e4bcde17770a68bc1773cd26a4d6ce55b90e5636f2c0c1748dce0b7fb289693` |
+| `InertiaEigenvalues/ExistsPrimeAbsNormEqOfIrreducibleCyclotomic.lean` | `668fe9a84c3d1c1ff05a136101f40831136d868f7e03afccbdb9a4aabdc887ed` |
+
+The smoothed-lattice estimate and coprime representatives, archive Mellin integral, summability and helper Euler-product producers, norm-sign and prime-witness producers, separate positive zeta residue, and downstream summability retain [Lean]. For the classical pole and residue the companion uses Chapter 2. [Dedekind zeta continuation](../chapters/02-functional-equations-and-primitive-characters.md#dedekind-zeta-continuation)
+
+Classical references were checked online on 2026-12-06.
+
+- Kiran S. Kedlaya, *Notes on analytic number theory*, Theorem 3.4 and its proof. The Taylor argument concerns the real singularity at the abscissa of convergence for nonnegative coefficients. The companion applies the principle after expanding an exponential over tuples and evaluates at zero. [Author's notes](https://kskedlaya.org/ant/chapter-3.html)
+- Andrew V. Sutherland, MIT 18.785, Fall 2018, Lecture 22, Definition 22.17 and Proposition 22.19, printed p. 6. The lecture defines the ray-class Euler products and continues them near one using equal partial-zeta residues. Its prime theorem takes a separate route. [Lecture notes](https://math.mit.edu/classes/18.785/2018fa/LectureNotes22.pdf#page=6)
+- NIST DLMF §25.15(i), equations 25.15.1–2 and the principal-character residue immediately after 25.15.1. These record the rational-field conventions. The companion computes the examples directly. [DLMF](https://dlmf.nist.gov/25.15)

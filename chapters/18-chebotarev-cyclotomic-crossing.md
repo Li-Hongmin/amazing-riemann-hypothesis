@@ -62,6 +62,8 @@ In the language of restriction, a degree-one prime $\mathfrak q$ of $Z$ with lab
 
 ### Norm classes in a cyclotomic extension
 
+The analytic input to the archive selector is treated in the [ray-class companion](18-ray-class-l-nonvanishing.md). It proves an entire continuation and nonvanishing at one from the named continuation inputs, including the finite factors for the default norm label.
+
 Let $E$ be any number field, $D=E(\zeta_m)$, and identify $\operatorname{Gal}(D/E)$ with its image $B$ in $A$. The extension $D/E$ is unramified at primes $\mathfrak q\nmid m$. Over the local residue field $X^m-1$ is separable and all its roots lift by Hensel's lemma from a finite unramified extension of the completion. There the arithmetic Frobenius is $N\mathfrak q\bmod m$ in $B$, by the preceding root-of-unity calculation. We prove, for each $b\in B$,
 $$
 \sum_{\substack{\mathfrak q\nmid m\\N\mathfrak q\equiv b\bmod m}}(N\mathfrak q)^{-s}
