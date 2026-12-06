@@ -5841,6 +5841,8 @@ The same matrix tests the same residues before and after extension. Any solution
 
 ### 10.4.13 Choosing the auxiliary primes in a common Galois quotient
 
+The [prime selection companion](18-prime-interfaces.md#finite-avoidance-interface) derives the absolute ramification condition in the quotient selector by enlarging the forbidden set. It also follows the Frobenius representative from the prolongation chosen by the selector to the one used in this argument.
+
 #### Motivation
 
 The two order bounds in §10.4.8 start with left and right places. A left Frobenius must resemble the designated tame element $z$. A right Frobenius with index $a$ must resemble the preselected element $h_a$ and have left-character coordinates equal to the $a$-th basis vector. The construction uses left inertia to make these requirements compatible before asking Chebotarev for a right prime.

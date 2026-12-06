@@ -1,6 +1,6 @@
 # Stickelberger's theorem: Gauss–Jacobi factorizations, digit carries, and ideal annihilation
 
-**[Lean, read] for the sixteen files of `GaloisLibrary/StickelbergerTheorem/` (`Stick.coef` and its fifteen supporting lemmas and definitions, modulo the Hilbert-class-field Chebotarev input `chebotarevDegreeOne'` read in the [cyclotomic crossing companion](18-chebotarev-cyclotomic-crossing.md) and Artin reciprocity `artFrob` cited at `[Lean]` in Lemma 2) and for both downstream class-group consumers `FW.stickH` and `Odd.clKill`. [Expository] for the telescoping Gauss-sum $M$-th power corollary, the characterization $I(M)=I'(M)\theta(M)$, the worked cyclotomic tables and counter-controls, and the literature comparisons.**
+**[Lean, read] for the sixteen files of `GaloisLibrary/StickelbergerTheorem/` (`Stick.coef` and its fifteen supporting lemmas and definitions, modulo the Hilbert-class-field Chebotarev input `chebotarevDegreeOne'` read in the [cyclotomic crossing companion](18-chebotarev-cyclotomic-crossing.md) and the local `artFrob` proof read in the [prime selection companion](18-prime-interfaces.md#prime-norm-ideal-classes)) and for both downstream class-group consumers `FW.stickH` and `Odd.clKill`. [Expository] for the telescoping Gauss-sum $M$-th power corollary, the characterization $I(M)=I'(M)\theta(M)$, the worked cyclotomic tables and counter-controls, and the literature comparisons.**
 
 This companion to [§11.4.3.2](11-the-window-bound-vwin.md#11432-from-the-stickelberger-membership-to-a-uniform-class-group-rank-bound) upgrades `UpperTheory.V.Stick.coef` (`GaloisLibrary/StickelbergerTheorem/ImportsAlt.lean:9–16`) from statement level (`[Lean]`) to a complete formal-source reading (`[Lean, read]`), consuming the finite-field character-sum identities of [Gauss sums, Jacobi sums and points on diagonal curves](05-gauss-jacobi-fermat.md).
 
@@ -34,7 +34,7 @@ $$
 
 over $k$ shows that every floor-quotient vector $t \mapsto \lfloor k\langle t \rangle / M \rfloor$ annihilates $\mathrm{Cl}(\mathcal O_K)$, and Euclidean division rewrites every integral multiple of $\theta(M)$ as an integer linear combination of these floor vectors.
 
-**Status and scope.** Every definition, lemma, and proof in `GaloisLibrary/StickelbergerTheorem/` (`StickelbergerAt.lean` through `ImportsAlt.lean`, 16 files, 795 lines) and both downstream consumers `UpperTheory.V.FW.stickH` (`FerreroWashingtonIndex/StickH.lean:8–44`) and `UpperTheory.V.Odd.clKill` (`OddResidueBounds/ClKill.lean:17–55`) have been read line by line and are presented at `[Lean, read]`. Within that chain, Lemma 2 (`Stick.degOne`) calls `GlobalTheory.Published.chebotarevDegreeOne'` and `UpperTheory.V.Kum.artFrob`, with the former read in the [cyclotomic crossing companion](18-chebotarev-cyclotomic-crossing.md) and the latter cited at `[Lean]`. Lemma 3(1) (`Stick.jacDvd`) calls Mathlib's `jacobiSum_mul_jacobiSum_inv` (read in [the Gauss–Jacobi companion](05-gauss-jacobi-fermat.md#reading-the-formal-sources-lean-read)). Corollary 4 (the telescoping Gauss-sum $M$-th power factorization inside $\mathcal O_K$), Lemma 8 ($I(M) = I'(M)\theta(M)$), and the worked examples and counter-controls are `[Expository]`, verified by exact cyclotomic polynomial and Hermite normal form arithmetic in the run's `verify.py`. [Declaration map and literature](../sources/SOURCES.md#ch11-stickelberger-theorem-sources)
+**Status and scope.** Every definition, lemma, and proof in `GaloisLibrary/StickelbergerTheorem/` (`StickelbergerAt.lean` through `ImportsAlt.lean`, 16 files, 795 lines) and both downstream consumers `UpperTheory.V.FW.stickH` (`FerreroWashingtonIndex/StickH.lean:8–44`) and `UpperTheory.V.Odd.clKill` (`OddResidueBounds/ClKill.lean:17–55`) have been read line by line and are presented at `[Lean, read]`. Within that chain, Lemma 2 (`Stick.degOne`) calls `GlobalTheory.Published.chebotarevDegreeOne'` and `UpperTheory.V.Kum.artFrob`, with the former read in the [cyclotomic crossing companion](18-chebotarev-cyclotomic-crossing.md) and the latter read in the [prime selection companion](18-prime-interfaces.md#prime-norm-ideal-classes). Lemma 3(1) (`Stick.jacDvd`) calls Mathlib's `jacobiSum_mul_jacobiSum_inv` (read in [the Gauss–Jacobi companion](05-gauss-jacobi-fermat.md#reading-the-formal-sources-lean-read)). Corollary 4 (the telescoping Gauss-sum $M$-th power factorization inside $\mathcal O_K$), Lemma 8 ($I(M) = I'(M)\theta(M)$), and the worked examples and counter-controls are `[Expository]`, verified by exact cyclotomic polynomial and Hermite normal form arithmetic in the run's `verify.py`. [Declaration map and literature](../sources/SOURCES.md#ch11-stickelberger-theorem-sources)
 
 ---
 
@@ -252,11 +252,13 @@ Cancelling $p^{\varphi(M)} > 0$ gives $N(Q) = 1$, hence $Q = \mathcal O_K$.
 
 ---
 
-### Step 2: Choosing a degree-one unramified prime in every ideal class
+<a id="step-2-choosing-a-degree-one-unramified-prime-in-every-ideal-class"></a>
+
+### Step 2: Choosing a prime of rational prime norm in every ideal class
 
 **Lemma 2 (Existence of degree-one primes outside a finite set; `DegOne.lean:8–21`, `Stick.degOne`).** [Lean, read] Let $K$ be a number field and let $S$ be a finite set of nonzero prime ideals of $\mathcal O_K$. For every ideal class $c \in \mathrm{Cl}(\mathcal O_K)$, there exists a nonzero prime ideal $v \notin S$ of $\mathcal O_K$ such that $N(v)$ is a rational prime and $[v] = c$.
 
-**Proof.** Fix an algebraic closure $\Omega$ of $K$, let $H = \operatorname{hilbertClassField}(K, \Omega)$ be the Hilbert class field of $K$ inside $\Omega$, and let $\operatorname{Art}_{H/K} : \mathrm{Cl}(\mathcal O_K) \xrightarrow{\sim} \mathrm{Gal}(H/K)$ be the Artin reciprocity isomorphism (`hilbertClassFieldArtinEquiv`). Applying the archive's degree-one Chebotarev theorem `GlobalTheory.Published.chebotarevDegreeOne'` (`InertiaEigenvalues/ChebotarevDegreeOne.lean`) to $H/K$, the automorphism $\tau = \operatorname{Art}_{H/K}(c) \in \mathrm{Gal}(H/K)$, and the finite excluded set $S$ produces a prime $v \notin S$ of $K$ of absolute inertia degree $1$ and unramified over $\mathbb Q$ (equivalently, $N(v)$ is prime by `absNorm_prime_iff_inertiaDeg_eq_one_and_finite_ramified`), a prime $B$ of $\Omega$ above $v$, and a Frobenius element $\sigma \in \mathrm{Gal}(\Omega/K)$ at $B \mid v$ whose restriction to $H$ equals $\tau$. By `artFrob` (`KummerTheory/ArtFrob.lean`), the inverse Artin map sends $\sigma|_H$ back to $[v]$ (`primeCl v`), so $[v] = \operatorname{Art}_{H/K}^{-1}(\tau) = c$. $\square$
+**Proof.** Fix an algebraic closure $\Omega$ of $K$ and let $H$ be the Hilbert class field of $K$ in $\Omega$. Write $\operatorname{Art}_{H/K}$ for the arithmetic Artin isomorphism from $\mathrm{Cl}(\mathcal O_K)$ to $\mathrm{Gal}(H/K)$. Apply `chebotarevDegreeOne'` to $H/K$ with target $\operatorname{Art}_{H/K}(c)$ and the given finite set $S$. It gives $v\notin S$ of absolute residue degree one and a lift $\sigma$ of arithmetic Frobenius at a prolongation $B$ of $v$, with $\sigma|_H=\operatorname{Art}_{H/K}(c)$. If $v\cap\mathbb Z=(p)$ then $N(v)=p^{f(v/p)}=p$. The first conjunct of `absNorm_prime_iff_inertiaDeg_eq_one_and_finite_ramified` gives this implication in Lean. The prime of $H$ contracted from $B$ is unramified over $v$ by the Hilbert class field theorem. At that prime the restriction agrees with $\operatorname{Art}_{H/K}([v])$, since both induce the $N(v)$-power map and inertia is trivial. Thus `artFrob` (`KummerTheory/ArtFrob.lean:81–97`) gives $[v]=\operatorname{Art}_{H/K}^{-1}(\sigma|_H)=c$. Absolute unramifiedness would require a separate exclusion before selection. [Chapter 18, prime selection and the ideal-class consumer](18-prime-interfaces.md#prime-norm-ideal-classes) $\square$
 
 ---
 
@@ -486,7 +488,7 @@ $$
 
 ### Step 6: Stickelberger's theorem (`Stick.coef`) and its two Chapter 11 consumers
 
-**Theorem 9 (Stickelberger's theorem for cyclotomic fields; `ImportsAlt.lean:9–16`, `Stick.coef`).** [Lean, read, over the Chebotarev and Artin inputs of Lemma 2 [Lean]] Let $M \ge 1$, $K = \mathbb Q(\zeta_M)$, and $c \in \mathrm{Cl}(\mathcal O_K)$.
+**Theorem 9 (Stickelberger's theorem for cyclotomic fields; `ImportsAlt.lean:9–16`, `Stick.coef`).** [Lean, read, using the inputs of Lemma 2] Let $M \ge 1$, $K = \mathbb Q(\zeta_M)$, and $c \in \mathrm{Cl}(\mathcal O_K)$.
 
 1. For every integer $k \ge 0$,
 
@@ -570,7 +572,7 @@ so `(Stick.coef M L y).2` (`StickH.lean:21`) gives $\prod_{t \in G} \operatornam
 | `GL/StickelbergerTheorem/SplitInj.lean:7–25` | `Stick.splitInj` | Distinctness of the $\varphi(M)$ conjugate primes $\mathfrak p_t$ (Lemma 1(3)) | [Lean, read] |
 | `GL/StickelbergerTheorem/SplitProd.lean:8–48` | `Stick.splitProd` | Coprime divisibility and norm comparison $\prod_t \mathfrak p_t = (p)$ (Lemma 1(3)) | [Lean, read] |
 | `GL/StickelbergerTheorem/ImportsTer.lean:6–91` | `Stick.teich` | Teichmüller lift $\chi : \mathbb Z/p\mathbb Z \to R$ of exact order $M$ (Lemma 1(4)) | [Lean, read] |
-| `GL/StickelbergerTheorem/DegOne.lean:8–21` | `Stick.degOne` | Degree-one prime outside $S$ in every class $c \in \mathrm{Cl}(\mathcal O_K)$ (Lemma 2) | [Lean, read]; Chebotarev in the [cyclotomic crossing companion](18-chebotarev-cyclotomic-crossing.md); `artFrob` [Lean] |
+| `GL/StickelbergerTheorem/DegOne.lean:8–21` | `Stick.degOne` | Degree-one prime outside $S$ in every class $c \in \mathrm{Cl}(\mathcal O_K)$ (Lemma 2) | [Lean, read]; Chebotarev in the [cyclotomic crossing companion](18-chebotarev-cyclotomic-crossing.md); `artFrob` in the [prime selection companion](18-prime-interfaces.md#prime-norm-ideal-classes) |
 | `GL/StickelbergerTheorem/JacDvd.lean:6–25` | `Stick.jacDvd` | $J(\chi, \varphi) \mid p$ via fraction field and `jacobiSum_mul_jacobiSum_inv` (Lemma 3(1)) | [Lean, read] |
 | `GL/StickelbergerTheorem/Sqfree.lean:6–50` | `sub_prod`, `Stick.sqfree` | Unique subset factorization for divisors of squarefree prime products (Lemma 3(2)) | [Lean, read] |
 | `GL/StickelbergerTheorem/FfsumPow.lean:7–91` | `ffsum_pow`, `Stick.ffsum` | Power sums on $\mathbb F_p$ and binomial carry criterion $i + j < p - 1$ (Lemma 3(3)) | [Lean, read] |

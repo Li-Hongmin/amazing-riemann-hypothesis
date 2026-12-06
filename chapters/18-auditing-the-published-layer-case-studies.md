@@ -117,6 +117,8 @@ The [ideal-norm companion](18-ideal-norm-absolute-convergence.md) gives the abso
 
 The [cyclotomic crossing companion](18-chebotarev-cyclotomic-crossing.md) reads the degree-one prime supplier, proves the Dirichlet density theorem, and traces how the norm label supplies the Frobenius condition without global Artin reciprocity.
 
+The [prime selection companion](18-prime-interfaces.md) derives the open normal quotient interface and the ideal-class selector from that theorem. It explains the finite exclusion that supplies absolute unramifiedness and proves restriction of arithmetic Frobenius at the chosen prolongation.
+
 ### 18.2.1 Motivation: separating proof wrappers from `Prop` definitions
 
 In Chapters 10, 13, and 16 we flagged an easy trap for newcomers navigating the archive: the 17-line

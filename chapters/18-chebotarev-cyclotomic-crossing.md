@@ -127,6 +127,8 @@ A degree-seven example uses $G=\operatorname{GL}_3(\mathbb F_2)$, with $H_1$ the
 
 ## Reading the two Lean proofs
 
+The [prime selection companion](18-prime-interfaces.md) follows the finite-avoidance outputs into the quotient and ideal-class consumers, including the separate absolute ramification exclusion for the quotient interface.
+
 Paths below are relative to `lean/src` in the book's [pinned Alpöge–Claude archive](../sources/SOURCES.md#a2). The first group of files is under `Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/`. The second is under `ReciprocityTheory/Chebotarev/`.
 
 ### The published degree-one supplier [Lean, read]
