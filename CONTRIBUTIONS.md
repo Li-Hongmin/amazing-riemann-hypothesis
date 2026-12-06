@@ -5850,3 +5850,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical mathematics and exposition.** The class field norm limitation theorem and the Artin norm index are classical. Milne gives the idèle class formulation and cites Grant and Leitzel on norm limitation. [Classical references](sources/SOURCES.md#ch11-norm-limitation-sources)
 - **Formalization and community work.** Levent Alpöge with Claude supply A2's class limit, norm comparison and norm limitation proofs, using Mathlib's finite Galois and quotient group library. [Declaration dictionary](sources/SOURCES.md#ch11-norm-limitation-sources)
 - **Book exposition.** Hongmin Li with Codex explains the kernel witness, model transport and relative-index argument and works out the two prime classes, the dihedral example and the hypothesis tests. [Companion](chapters/11-norm-limitation-and-abelianization.md)
+
+## Chapter 18 companion · Planar Green identities and logarithmic mass
+
+- **Classical exposition.** Demailly gives the scalar logarithmic current computation and its convention within the Lelong–Poincaré theorem. [Classical source](sources/SOURCES.md#ch18-planar-green-sources)
+- **Formalization and community work.** Levent Alpöge with Claude supply A2’s polar proof, planar logarithm estimate and test-function wrappers. Mathlib contributors supply the polar change of variables, real logarithm and integration infrastructure used in those bodies. [Declaration map](sources/SOURCES.md#ch18-planar-green-sources)
+- **Book exposition.** Hongmin Li with Codex gives the annulus proof and matches its endpoint terms with A2’s radial primitive, explains the uniform support radius and works out the radial, translated and parameter tests with the normalization comparison. [Companion](chapters/18-planar-green-and-logarithmic-mass.md)

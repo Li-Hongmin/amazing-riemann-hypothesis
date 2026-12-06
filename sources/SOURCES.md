@@ -30464,3 +30464,21 @@ Levent Alpöge with Claude, A2 joined *lean.tar.gz*, SHA-256 **9631b4f020199e580
 **Classical precedent.** J. S. Milne, *Class Field Theory*, v4.03 (2020), V §4, pp. 176–177 (idèle norms), V §5, pp. 178–179 (global reciprocity), VII Lemma 4.1, p. 210 (fixed classes), and **VIII Theorem 4.8**, pp. 242–243 (norm limitation). The last theorem allows arbitrary finite extensions and uses a corestriction square. The archive body followed here uses the Galois argument and obtains the normal-closure inclusion for the arbitrary finite extension. Author PDF retrieved 2026-12-06, SHA-256 **50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5**. The historical precedent cited by Milne in V §3 is Grant and Leitzel (1969), *Norm limitation theorems of class field theory*, pp. 105–111. Its bibliographic record was checked separately. [Milne](https://www.jmilne.org/math/CourseNotes/CFT.pdf) [Grant and Leitzel DOI](https://doi.org/10.1515/crll.1969.238.105)
 
 **Book consumer and evidence.** The preceding ray-field companion uses the norm equality only at its $X^3-X-1$ example. Substitute $K=\mathbb Q$, $M$ its splitting field, and $E=\mathbb Q(\sqrt{-23})$ for the output of **maxAbelian** in **range_ideleClassNorm_maxAbelian**. Then the abelian index gives $2$. The two prime classes and the $D_4$ example are textbook computations. The source reading and finite checks support this companion at author level. Independent audit, kernel replay, and reachability from **Main** are [Open]. [Earlier consumer](../chapters/11-ray-class-fields-from-norm-subgroups.md#ray-field-s3-test)
+
+<a id="ch18-planar-green-sources"></a>
+
+## Chapter 18 companion · Planar Green identities and logarithmic mass
+
+- **[Lean, read]** Levent Alpöge with Claude, [A2 archive](#a2), joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Read 2026-12-07 (Asia/Shanghai). The files below are under `lean/src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/`. The reading records the named local proof bodies and their statements. [Companion](../chapters/18-planar-green-and-logarithmic-mass.md)
+- **[Paper]** Jean-Pierre Demailly, *Complex Analytic and Differential Geometry*, 21 June 2012, Chapter III §2.C, equation (2.15), pp. 143–144. The scalar computation gives $i\partial\bar\partial\log|z|^2=2\pi[0]$. Retrieved 2026-12-07. PDF SHA-256 `d7c7654a7417e8322e5dcf8fe8ec818b4c1a18cf280b41f2df5a871b776d89a1`. [Author PDF](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf)
+
+| Declaration | A2 location | Role |
+| --- | --- | --- |
+| `ddcDens`, `GreenOriginStatement`, `GreenDdcOriginStatement`, `GreenPointStatement`, `GreenParamFiberStatement` | `GreenSt.lean:11–12,22–41` | Density and four real $C^2$ test statements. |
+| `exists_R_of_compact` | `LeviOneEqLaplacianThm.lean:12–18` | Origin-centered bound on topological support. |
+| `greenOrigin_main`, `greenDdcOrigin_main`, `greenPoint_main`, `greenParamFiber_main` and their `_thm` aliases | `LeviOneEqLaplacianThm.lean:39–77,190–196` | Support radius at zero, density rescaling, translated radius and a common slice radius. |
+| `decomp`, `integral_Arad`, `integral_Bang_eq_zero`, `integrableOn_log_mul` | `GreenPolar.lean:105–115,132–220` | Polar split, radial endpoints, angular periodicity and absolute integrability for Fubini. |
+| `integrable_log_norm_ball`, `green_at` | `GreenPolar.lean:233–309` | Ball estimate with radial weight, then global integrability and the $2\pi$ formula. |
+| `LogNormLocIntCStatement`, `norm_log_norm_le`, `logNormLocIntC_thm` | `LogIntSt.lean:12–13` and `LogInt.lean:43–141` | Cartesian domination by integrable coordinate functions and measure-preserving transport. |
+
+The broader parameter theorem `greenParam_thm` (`LeviOneEqLaplacianThm.lean:198`) and the cofactor reduction have their inherited source status. The published coordinate and arithmetic reading is in the [arithmetic Poincaré–Lelong source record](#ch18-arithmetic-poincare-lelong-sources).

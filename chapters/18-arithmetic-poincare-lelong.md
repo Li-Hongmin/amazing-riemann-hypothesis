@@ -361,8 +361,11 @@ and coordinate powers and calls the individual coordinate formula.
 $\Delta/(2\pi)$ and applies the planar Green identity along the
 normal fibre. The coordinate-integral bridge in
 `HasCompactSupportCompHypInclAt.lean:191–212`
-uses the tangential mixed density on the resulting slice. Deeper archive lemmas for the plane, partitions, chart
-changes and integrability remain inherited.
+uses the tangential mixed density on the resulting slice. The
+[planar Green companion](18-planar-green-and-logarithmic-mass.md)
+reads the polar proof, its integrability inputs and the parameter-slice
+radius. The cofactor reduction, partitions, chart changes and further
+integrability inputs retain their inherited status here.
 
 **Reducing the supply list.** `InterRedE.lean:21–25` fixes
 `goodProjExists`, leaving five explicit supplies.
