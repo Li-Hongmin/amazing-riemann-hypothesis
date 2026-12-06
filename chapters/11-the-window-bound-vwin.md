@@ -560,11 +560,10 @@ $$\exists r \in \mathbb N,\ \forall n \in \mathbb N,\quad \bigl\lvert \mathrm{Cl
      $\bigl(2^{\varphi(f \cdot 2^{\mathrm{ee}\,2}) N} B^N\bigr)^2$. Both bounds are **independent of
      $n \ge n_0$**. Section 11.4.3.2 proves them, together with `core`, `stickH` and `ambCyc`, from their
      named inputs.
-2. **Descent from $\mathbb Q(\zeta_{f \ell^m})$ to general abelian $K_n / K$ (`FW.ferreroWashington`, `:104–119`):**
-   By Kronecker–Weber (`embed l K`, `:107`, read with `embCyc` and the `CF.kwHom` chain down to `exists_le_rayClassField` `[Lean]` in the [Kronecker–Weber companion](11-kronecker-weber.md) `[Lean, read]`), $K$ embeds into $\mathbb Q(\zeta_{f \ell^{m_0}})$
-   with $f > 1$ coprime to $\ell$ and bounded relative degree $D$, embedding each $K_n$ into
-   $L = \mathbb Q(\zeta_{f \ell^m})$ ($m \ge n_0$) of relative degree $[L : K_n] \le D \ell^{n_0}$ (`:111`).
-   Norm/transfer descent on class groups (`desc`, `:113` `[Lean]`) gives
+2. <a id="class-group-rank-descent-call"></a>
+   **Descent from $\mathbb Q(\zeta_{f \ell^m})$ to general abelian $K_n / K$ (`FW.ferreroWashington`, `:104–119`):**
+   First choose the tame conductor $f$ and the degree constant $D$ by `embed` (`:107`), then take $B,n_0$ from `cyc` for this $f$ (`:108`). For each $K_n$, the embedding chooses the full layer $L=\mathbb Q(\zeta_{f\ell^m})$ at $m=n+e+n_0\ge n_0$ with $[L:K_n]\le D\ell^{n_0}$ (`:111`). Thus the eventual bound of `cyc` applies to $L$ (`:112`), including when $n=0$. The class-character restriction theorem `FW.desc` (`:113`) bounds the kernel by the relative degree and injects the image into the upper class-character group. [Descent theorem and tower call](11-class-group-rank-descent.md) · [Cyclotomic embedding](11-kronecker-weber.md)
+
    $$\bigl[\mathrm{Cl}(K_n) : \mathrm{Cl}(K_n)^\ell\bigr] \le [L : K_n] \cdot \bigl[\mathrm{Cl}(L) : \mathrm{Cl}(L)^\ell\bigr]
    \le D \ell^{n_0} B < \ell^{D \ell^{n_0} B}$$
    (using $k < \ell^k$ for $\ell \ge 2$, `Nat.lt_pow_self`, `:119`), proving `FerreroWashington` with

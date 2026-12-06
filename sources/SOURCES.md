@@ -29492,3 +29492,37 @@ Prefix `GL/` = `src/Development/AutomorphicArithmetic/AutomorphicVarieties/Galoi
 | `exists_le_rayClassField`, `splitsCompletely_rayClassField_iff`, `isAbelianGalois_rayClassField` | `src/GroundTheory/GlobalFields/ClassFieldConsequences/RayClassField.lean:86–88, 147–163` | <code>abcbe42d6fbce859…</code> | Upstream global ray-class-field existence and splitting interface `[Lean]` |
 
 **Export closure (`[Community]`) and exact computation certificate.** Checked against James Shore's `v0.2.1` `cone-decls.txt.gz` (`b0c968a99cd89ab1aa8db9d4af2f69722810903181d6f6094553e3420b02f297`, $804{,}912$ declarations): every exported theorem and private helper in the table above (`FW.embCyc`, `FW.embed`, all $21$ theorems of the `CF.kw` / `CF.kwRam` / `CF.minkGen` / `CF.cycIne` chain and their $10$ private helpers, `CF.gauss`, `KStar.Ram.map_inertia_eq`, `map_stabilizer_eq`, `exists_le_rayClassField`, `splitsCompletely_rayClassField_iff`, and `Padic.exists_le_adjoin_rootsOfUnity` / `maximalAbelianExtension_eq_adjoin_rootsOfUnity`) is present (`True`) in `cone-decls.txt.gz`. No-argument `verify.py` in run `rhbook-ch11-kronecker-weber-12061322` reruns `scripts/kw_calc.py` (pure Python standard-library exact arithmetic, $< 0.1\text{ s}$ CPU, $676$ algebraic checks) and verifies all cyclotomic embeddings, Gauss sums, CRT inertia-unit generation, odd-$p$ Kummer eigenspace dimensions in $\mathbb Z_p[\zeta_p]/(\pi^{p+1})$, $2$-adic square classes and subgroup-lifting criteria, $\mathbb Q(i, \sqrt{1+2i})$ / $y^2=x^3-x$ $[1+2i]$-torsion and $X^3-X-1$ ($S_3$) counter-controls, Minkowski discriminant bounds, Lean SHA-256 digests, KaTeX hygiene, and compiled HTML fragment links.
+
+<a id="ch11-classrank-descent-sources"></a>
+
+### Chapter 11 — Class-group rank descent
+
+[Companion](../chapters/11-class-group-rank-descent.md) · [Main chapter, §11.4.3](../chapters/11-the-window-bound-vwin.md#class-group-rank-descent-call)
+
+**Fixed source.** [A2](#a2), the external archive by Levent Alpöge with Claude, joined tarball SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The path prefix `GL/` denotes `src/Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/` and `FW/` denotes its `FerreroWashingtonIndex/` subdirectory. The archive's pinned Mathlib revision is `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+| File and lines | Declaration and use | Reading scope |
+| --- | --- | --- |
+| `FW/CycRepApply.lean:10` | `Cl F := ClassGroup (𝓞 F)` | Definition read |
+| `FW/TwSingle.lean:50–60` | `powR` is the range and `torK` the kernel of `powMonoidHom` | Definitions read |
+| `FW/CardTors.lean:5–20,22–60` | `card_dual`, `card_addHom_mod`, `card_addHom_zmod`, `FW.cardTors` count the two power indices | [Lean, read] |
+| `FW/HomLe.lean:5–97` | `FW.homLe` counts characters vanishing on a finite-index subgroup via evaluation on cosets | [Lean, read] |
+| `GL/SelmerTransport/GalEmbTop.lean:5–30,32–69` | Neighborhood basis and `UpperTheory.V.Base.galEmbTop` identify the embedding, openness and degree index | [Lean, read] |
+| `GL/SelmerTransport/ConjStableShaFam.lean:43–49,65–69` | `galOf`, `galEmb` and fixing membership | Definitions and local lemmas read |
+| `GL/KummerTheory/Mk0IdMapCongr.lean:56–61,90–99,126–129` | `ClDual`, `XDual`, `toGal` | Definitions read |
+| `GL/KummerTheory/ClPullApply.lean:10–24`; `ArtSurj.lean:5–42` | `artCl`, `artU`, `clPull`, `clPull_apply` and `artSurj` set up the inverse Artin pullback and its open fibers | [Lean, read] over the Hilbert class-field Artin isomorphism |
+| `GL/KummerTheory/ToGalDict.lean:7–32`; `PullMem.lean:10–35` | `toGalDict` compares inertia, decomposition and topology. `pullMem` gives forward membership and injectivity for the full fixing subgroup | [Lean, read] over the named Artin and place inputs |
+| `GL/KummerTheory/PullOnto.lean:11–57` | `UpperTheory.V.Kum.pullOnto` gives the reverse factorization through upper ideal classes. The real-place test is at :30–46 | [Lean, read] over `artKer` and the general-modulus Frobenius and place inputs |
+| `FW/CardClDualOne.lean:10–94` | `UpperTheory.V.FW.desc` rewrites both indices (:18–22), restricts (:23–39), counts the kernel (:40–56), lifts the image (:57–92) and multiplies (:93–94) | [Lean, read] |
+| `FW/FerreroWashington.lean:18–102,104–119` | `FW.cyc` returns an eventual full-layer bound. `FW.ferreroWashington` combines `embed`, `cyc` and `desc` and takes $r=D\ell^{n_0}B$ | [Lean, read for the assembly] over the existing cyclotomic bound |
+| `FW/EmbedDeg.lean:16–78` | `FW.embed` chooses $f,D$, constructs $m=n+e+n_0$, and bounds $[L:K']$ | [Lean, read] for `embed`, using the earlier [Kronecker–Weber and EmbCyc reading](#ch11-kronecker-weber-sources) |
+| `src/Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/FerreroWashington.lean:7–11` | `UpperTheory.V.Published.FerreroWashington` states the interface with a root-of-unity premise | Statement read |
+
+**Imported inputs.** The companion consumes `ArtIne.lean:64–74` and `ArtKer.lean:99–106`, the latter over `hilbert_le` (:61–97). It uses `ArtFrob.lean:81–97`, `ArtDec.lean:9` and `PlaceDict.lean:45–48` through the general-modulus pullback lemmas. The deeper bodies for the Hilbert class field (`src/GroundTheory/GlobalFields/ClassFieldConsequences/HilbertClassField.lean:16–81`), its reciprocity inputs and the finite inertia and Frobenius suppliers remain inputs in this companion. The Stickelberger and independence arguments are inherited from the [Stickelberger companion](#ch11-stickelberger-theorem-sources) and §11.4.3.1–2. In particular the separate `FW.descZ` body (`FW/DescZRetr.lean:43–61`) retains its earlier reading record. The companion's reading tags refer to source bodies and use sites. Its checks concern exact examples, artifact identity and rendering.
+
+**Original pages checked online.**
+
+- J. S. Milne, *Class Field Theory*, v4.03, Theorem 0.4 and its example, p. 4, and Example V.3.9, p. 159. These give the ordinary class group, the real-place condition, and the Hilbert class field of $\mathbb Q(\sqrt{-5})$. PDF SHA-256 `50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5`. [Author PDF](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+- J. S. Milne, *Algebraic Number Theory*, v3.08, Theorem 4.3, p. 70, and Remark 4.11, p. 72. These give the Minkowski representative bound and the class-field example used in the sharpness calculation. PDF SHA-256 `24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847`. [Author PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- Bruce Ferrero and Lawrence C. Washington, *Ann. of Math.* (2) 109 (1979), no. 2, pp. 377–395, DOI 10.2307/1971116. The journal record verifies bibliographic details for the historical result. [Journal record](https://annals.math.princeton.edu/1979/190-2/p05)
+- Warren Sinnott, *Invent. Math.* 75 (1984), pp. 273–282, DOI 10.1007/BF01388565. Theorem 1 on p. 276 concerns the $\Gamma$-transform. Section 4, pp. 279–282, applies it to Ferrero–Washington. [Original printing](https://gdz.sub.uni-goettingen.de/id/PPN356556735_0075?tify=%7B%22pages%22%3A%5B282%5D%7D)
