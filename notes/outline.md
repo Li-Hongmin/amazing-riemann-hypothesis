@@ -752,6 +752,8 @@ remain outside this reading. [Subsection](../chapters/09-heights-slopes-and-near
 
 **Chapter 6 §6.4.22.** Local R3 for the actual tangent-coordinate production proof, Lie linearity, first Cartier pairing and same-object call in `SmallSecond.small_second`. The height-two and product examples realize both clauses of `Chart.IsLie` in all layers. The basis existence for the original lifted family, dimension–height and both nilpotence calls are named inputs. [Subsection](../chapters/06-stepanovs-method-and-multiplicity.md#6422-reading-the-second-block-on-the-first-torsion-group)
 
+**Chapter 11, infinite cyclotomic inertia.** The [companion](../chapters/11-infinite-cyclotomic-inertia.md) reads finite-root action via `loc_roots`, the simultaneous compact lift and the open-subgroup power argument in `UpperTheory.V.Loc.cycInertia`. It gives calculations at $3$ and $2$ and returns the witness on the very subgroup used in §11.4.9.5. [Source register](../sources/SOURCES.md#ch11-infinite-cyclotomic-inertia-sources)
+
 **Chapter 11, local cup-pairing supply.** [§11.4.5](../chapters/11-the-window-bound-vwin.md#1145-from-two-zero-annihilators-to-a-perfect-local-cup-pairing) takes the cyclic Kummer cup and its two zero annihilators as named inputs. The principal-unit filtration, power quotient and finite Kummer cohomology feed the character-count argument for both adjoint surjections. The listed bodies and bundle assignment are read at author-level local R3. General coefficient local duality and global assembly retain their named status.
 
 

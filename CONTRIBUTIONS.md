@@ -6,6 +6,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook derivation over the original local hypotheses, traced the arithmetic consumer, and computed the two Hermitian examples and the boundary controls. [Companion](chapters/18-cofactor-reduction-and-mixed-logarithmic-density.md)
 
+## Chapter 11 infinite cyclotomic inertia (2026-12-07)
+
+**Original formalization.** Levent Alpöge with Claude supplies the A2 finite-root bridge, compactness lift and open-subgroup witness. [Declaration register](sources/SOURCES.md#ch11-infinite-cyclotomic-inertia-sources)
+
+**Classical and community references.** J. S. Milne records the local-field background. Mathlib contributors supply the formal Krull topology, nested closed-set lemma, cyclotomic character and subgroup index tools. [Source register](sources/SOURCES.md#ch11-infinite-cyclotomic-inertia-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Explains the local finite-root and inverse-limit arguments, the same-subgroup application, the two prime calculations and the deletion controls. [Companion](chapters/11-infinite-cyclotomic-inertia.md)
+
 ## Chapter 12 miracle flatness and projective chart closures (2026-12-07)
 
 **Formalization and classical references.** Levent Alpöge with Claude supplies A2's local regular-sequence and flatness proofs and their application to chart closures. Mathlib contributors supply the depth, ideal-tensor, filtration and finite projectivity results. The Stacks Project contributors give the classical comparisons. [Declaration and reference register](sources/SOURCES.md#ch12-miracle-flatness-sources)

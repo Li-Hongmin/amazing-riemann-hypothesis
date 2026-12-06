@@ -15,6 +15,58 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch11-infinite-cyclotomic-inertia-sources"></a>
+
+## Chapter 11 infinite cyclotomic inertia
+
+[English companion](../chapters/11-infinite-cyclotomic-inertia.md). A2 by Levent Alpöge with Claude is pinned by joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` per `lean-toolchain:1` and `lake-manifest.json:6–13`. Read 2026-12-07 (Asia/Shanghai). A2 paths are relative to `lean/src/`. Write A = `Development/AutomorphicArithmetic/`, V = A + `AutomorphicVarieties/`, P = V + `PadicHodgeTheory/`, F = A + `FrobeniusLocalisation/`, and R = `Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/InertiaGaloisSymmetry/`.
+
+| Declaration | Pinned location | Actual consumer and boundary |
+|---|---|---|
+| `Om`, `GQ`, `MaximalUnramifiedExtension` | `Formalism/SharpRestriction/LevelLetterCocycles/DataNLoc.lean:454–459` | Definitions. The root-adjoin body is unfolded in `ci_surj:112–120`. |
+| `Iq`, `cyc`, `cycA`, `HasWeight` | P/`FiniteCohomology.lean:18,24–28,37–39` | Definitions. The first two enter the target, the latter two give the weight identity consumed at `ExistsNeOne:35,41`. |
+| `ci_closed` | P/`CycInertia.lean:5–21` | [Lean, read]. `ci_surj:98–105` takes intersections of fibres. Open simple-extension fixing subgroup. |
+| `ci_dvd_sub_iff` | same, 23–25 | [Lean, read]. `ci_crt:50–53` descends congruences using divisibility. |
+| `ci_pow_congr` | same, 27–29 | [Lean, read]. `ci_fin:77,83,89` reduces exponents using the given root order. |
+| `ci_crt` | same, 31–53 | [Lean, read]. `ci_fin:66` chooses a coprime integer for the prime-to-prime identity and all prime-power exponents. |
+| `ci_fin` | same, 55–91 | [Lean, read]. `ci_surj:109` uses its common finite witness. At :71–72 the second direction of `loc_roots` is applied with Frobenius exponent zero and modulus `n.factorial * l ^ n`. |
+| `ci_surj` | same, 93–131 | [Lean, read]. `cycInertia:149,156,168` consumes the surjection. Closed nested sets, one common automorphism, adjoin induction and primitive-root comparison. |
+| `ci_inf` | same, 133–144 | [Lean, read]. `cycInertia:167` consumes the infinite order of the unit with value `l+1`. |
+| `UpperTheory.V.Loc.cycInertia` | same, 146–173 | [Lean, read]. Open subgroup gives finite coset set, its inertia intersection has closed image by compactness and finite index by surjectivity, and a positive power of an inertia lift lies in that same subgroup. |
+| `stab_iff` | F/`locRoots.lean:13–43` | [Lean, read]. `loc_roots:76,79` uses the finite stabilizer criterion both ways. Uses CRT unit extension, finite inertia and arithmetic Frobenius. |
+| `act_of` | same, 45–58 | [Lean, read]. `loc_roots:77,80` transfers the rational cyclotomic exponent to all local roots. Uses a mapped primitive root and the rational cyclotomic Galois equivalence. |
+| `UpperTheory.HF.loc_roots` | same, 62–80 | [Lean, read]. `ci_fin:71` uses only the reverse direction, through the prime stabilizer. |
+| `UpperTheory.HF.loc_onto` | F/`locOnto.lean:9–91` | [Lean, read] for the bridge body. `loc_roots:68` takes the prime, stabilizer equivalence and restriction surjectivity. The bridge constructs the prime by norm $<1$, uses equality of minimal polynomials and normality to lift, then extends equality off a primitive generator. The dimension clause is discarded. |
+
+## Inherited inputs and community code
+
+| Input | Location | Consumption and scope |
+|---|---|---|
+| `LocStab.norm_int_le`, `root_of_stab`, `stab_of_root`, `exists_aut_of_root`, `ringHom_ext`, `finrank_adjoin_range_eq_card_stabilizer` | F/`LocStab.lean:36–45,155–190,191–210,229–248,141–147,249–279` | [Lean], named. At `locOnto:32,72,82,86,78/88,91` respectively. The norm bound, valuation-to-root comparison and its converse, lifting a root, extension off the generator and dimension identity sit below the reading boundary. |
+| `exists_unit_modEq`, `zO_prim`, `tauN_inertia_iff`, `tauN_frob` | R/`RootEqOfSubMem.lean:53,64,151,170` | [Lean], named. Used at `locRoots:19,47,29/38,20` respectively. The finite inertia statement concerns the prime above the rational prime in `Cond.Cyc N`. |
+| `tauN`, `cyc_isGalois` | R/`CycBasic.lean:35–36,41` | Definition and [Lean] named wrapper. Used in `locRoots:26/51/74,66`. |
+| `Decomp.stab_eq_inertia_mul` | `Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/Decomp.lean:89` | [Lean], named at `locRoots:25`. |
+| `IntermediateField.fixingSubgroup_isOpen`, `InfiniteGalois.fixingSubgroup_isClosed`, Krull compactness | Mathlib `FieldTheory/KrullTopology.lean:169–176` and `FieldTheory/Galois/Infinite.lean:64–89` | Community input at `CycInertia:9,166,109/151`. Closedness is from the fixing subgroup lemma; compactness is for the full Galois group. [Infinite Galois theory](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/FieldTheory/Galois/Infinite.lean#L64) |
+| `IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed` | Mathlib `Topology/Compactness/Compact.lean:340–347` | Used at `CycInertia:107–109` with all sets closed and the first compact. [Pinned proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Compactness/Compact.lean#L340-L347) |
+| `cyclotomicCharacter.spec`, `cyclotomicCharacter.continuous` | Mathlib `NumberTheory/Cyclotomic/CyclotomicCharacter.lean:323–334,336 onward` | Gives the action formula at `CycInertia:127–131` and continuity at :153. [Pinned source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Cyclotomic/CyclotomicCharacter.lean#L323) |
+| `PadicInt.ker_toZModPow`, `PadicInt.ext_of_toZModPow`, `HasEnoughRootsOfUnity.exists_primitiveRoot` | Mathlib `NumberTheory/Padics/RingHoms.lean:459,713` and roots-of-unity API | Named at `CycInertia:25,124,126`. `Nat.chineseRemainder` is used at :38 and the norm/unit criterion at :135–137. [Pinned reductions](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Padics/RingHoms.lean#L459) |
+| `Subgroup.quotient_finite_of_isOpen`, `Subgroup.index_map_dvd`, `Subgroup.isOpen_of_isClosed_of_finiteIndex`, `Subgroup.exists_pow_mem_of_index_ne_zero` | Mathlib `Topology/Algebra/OpenSubgroup.lean:287–291`, `GroupTheory/Index.lean:314,566`, and `Topology/Algebra/Group/ClosedSubgroup.lean:109–114` | Applied respectively at `CycInertia:151,162,163,169–170`. [Pinned finite-index source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/GroupTheory/Index.lean#L566) |
+
+## Actual downstream calls
+
+| A2 location | What is consumed |
+|---|---|
+| P/`ExistsNeOne.lean:31–47` (call at :36) | The witness for `U.map φ` gives an element in the original weight subgroup whose image lies in inertia. The openness of the image in the units is discarded. |
+| P/`FrobCyc.lean:10` | The surjectivity clause gives an inertia correction with inverse cyclotomic value. |
+| P/`DualInclUnit.lean:195`, `CommutingUpperTriangularDistinct.lean:88`, `ExistsContinuousIsGamOfTorusCocycle.lean:26` | The witness clause, on the mapped subgroup, the sign kernel, and the indicated open subgroup respectively. Call-level reading. |
+| V/`HeckeAlgebras/OrdinaryHeckeCharacters/DenseU.lean:375`, `WeakShimuraTheory/EigenbasisLifts/PsiInj.lean:15`, `ModularityArgument/ThresholdArguments/DenseThresholdCases/TDenseU.lean:339` | Witness on an open embedding's range, followed by cyclotomic comparison. Call-level reading. |
+| V/`ModularityArgument/CrystallineOrdinaryIdeals/SpanCharacterSubCyclotomicEqOfPositiveWeight.lean:53`, `GaloisSubgroupLBasicProperties.lean:17` and `DiagonalizeOfDistinctEigenvalues.lean:77` in the same directory | Witness on the open range, the intersection of the two open kernels, and the open range respectively. Call-level reading. |
+| V/`ModularityArgument/LinkedUnramifiedChains/CrystallineCardinalities/UnitOf.lean:272` | Witness on the open range, then transport to the required inertia condition. Call-level reading. |
+
+**Classical references.** J. S. Milne, *Algebraic Number Theory*, v3.08 (19 July 2020), §6 Theorem 6.4, pp. 99–100, and §7 Proposition 7.50 and Corollary 7.51, pp. 127–128 (unramified extensions and roots of unity), and Proposition 7.55, p. 129 (Eisenstein and total ramification). PDF retrieved 2026-12-07 local time, SHA-256 `24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847`. The Eisenstein argument in this chapter is a classical comparison for the finite witness. [Author's PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+**Scope.** The local source reading is author-level R3 for the specified bodies. The Hensel/Eisenstein explanation, handwritten calculations and deletion controls are Hongmin Li's expository work with OpenAI Codex. The previous finite-cocycle dimensions, finite relative inertia and class-field results are cited at their existing scope. Finite arithmetic replay, independent mathematical review, Lean kernel replay and book publication are separate evidence.
+
 <a id="ch12-miracle-flatness-sources"></a>
 
 ## Chapter 12 miracle flatness and projective chart closures
@@ -16209,7 +16261,7 @@ The local R3 status applies to the bodies identified as read. It records an auth
 | `z1fMap` | P/`Z1fMap.lean:4–26` | R3. Continuous action for the inclusion of boundaries. Continuous linear maps for transporting arbitrary witnesses. Induction on tensors proves commutation. No published bundle parameter. |
 | `ptCont`, `QCont` | P/`PtCont.lean:130–150`, P/`LocalPublishedTheorems.lean:72–73` | First conclusion consumed at statement and immediate proof-interface level; deeper adic-image lemmas retain their existing boundary. |
 | `sandwich`, `exists_ne_one`, `finrank_ddr`, `z1fChar` | P/`ExistsNeOne.lean:8–29,31–47,49–61,63–106` | R3 rank-one argument. Finite rank = quotient plus kernel, detection by infinite cyclotomic order and injective scalar maps, scalar tower rank cancellation, filtration-sign cases. |
-| `charFil`, `cycInertia` | P/`CharFil.lean:193–194`, P/`CycInertia.lean:146–147` | Named supplies. For exponent $m$, filtration break at $-m$. Open subgroup images meet inertia in an element of infinite cyclotomic order, used at `ExistsNeOne.lean:36`. No proof of the deeper period or inertia ingredients claimed. |
+| `charFil`, `cycInertia` | P/`CharFil.lean:193–194`, P/`CycInertia.lean:146–147` | Named supplies. For exponent $m$, filtration break at $-m$. Open subgroup images meet inertia in an element of infinite cyclotomic order, used at `ExistsNeOne.lean:36`. The local inertia body is read in the [companion and its source map](#ch11-infinite-cyclotomic-inertia-sources). The deeper period inputs retain their original scope. |
 | `LocalPublishedTheorems`, `bkDim`, `BlochKatoLocal` | P/`LocalPublishedTheorems.lean:12–19`, P/`CocycleTransportH1fSurjective.lean:133–170`, `lean/src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/RationalDualityOfAllCoefficients.lean:60–62` | All seven fields retained. Direct proof-interface reading of `bkDim`, including the `bk` first clause and the scalar rank transport. Deeper identified-period and cohomology transports retain named status. |
 | `z1fUnr`, `rat_case`, `extRep` | P/`ExistsIntBasis.lean:255–269,335–375` | Direct comparison skeleton read. Rational restriction of scalars, continuous triangular extension, `crExt`, the filtration/nonramification implication via `crWt0`, and the converse via `crUnr`. The published bundle is present and unused here. The deeper comparison proofs retain their boundaries. |
 | `iqBasic`, `frobDense`, `frobFree` | P/`IqBasic.lean:29–41,76–80`, P/`FrobDense.lean:51–69`, P/`FrobFree.lean:136–139` | Named group inputs for Frobenius existence, density with inertia, and homomorphism with prescribed value to a profinite target. Only the necessary interface is used. |

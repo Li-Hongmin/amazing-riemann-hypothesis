@@ -290,6 +290,7 @@
   - [Maximal independent families and fraction-field rank (§11.4.3.27)](chapters/11-maximal-independent-module-families.md)
   - [Arbitrary bases have equal cardinality (§11.4.3.28)](chapters/11-arbitrary-bases-and-fraction-rank.md)
   - [Cofinality and the infinite pigeonhole principle (§11.4.3.29)](chapters/11-cofinality-infinite-pigeonhole.md)
+  - [Infinite cyclotomic inertia](chapters/11-infinite-cyclotomic-inertia.md)
   - [Units in formal power series (§11.4.9.13)](chapters/11-formal-series-unit-inverse.md)
 <!-- Chapter 11 includes §11.4.3.19 (#114319-cyclic-cup-products-and-the-norm-criterion). -->
 <!-- Chapter 11 includes §11.4.3.24 (#114324-finitely-many-galois-characters-of-bounded-exponent-and-fixed-ramification-support). -->
