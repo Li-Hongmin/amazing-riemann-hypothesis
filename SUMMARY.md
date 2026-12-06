@@ -268,6 +268,7 @@
   - [Von Staudt–Clausen, Kummer congruences and the character product (§11.2.1.1)](chapters/11-von-staudt-clausen-and-kummer-congruences.md)
   - [Stickelberger's theorem: Gauss–Jacobi factorizations, digit carries, and ideal annihilation (§11.4.3.2)](chapters/11-stickelberger-theorem.md)
   - [The Kronecker–Weber theorem and ramification-controlled cyclotomic embeddings (§11.4.3)](chapters/11-kronecker-weber.md)
+  - [Modulus one, the ordinary class group, and real places](chapters/11-ray-class-modulus-one.md)
   - [Descending a class-group ℓ-rank bound from a cyclotomic field (§11.4.3)](chapters/11-class-group-rank-descent.md)
   - [Finite unramified extensions and Frobenius (§11.4.3.5.1)](chapters/UNRAMIFIED_EXTENSIONS_AND_FROBENIUS_TEXTBOOK_EN.md)
   - [Exact norm images in tame local extensions (§11.4.3.5.2)](chapters/11-tame-local-norm-images.md)

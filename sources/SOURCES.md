@@ -29649,6 +29649,81 @@ Prefix `GL/` = `src/Development/AutomorphicArithmetic/AutomorphicVarieties/Galoi
 
 **Export closure (`[Community]`) and exact computation certificate.** Checked against James Shore's `v0.2.1` `cone-decls.txt.gz` (`b0c968a99cd89ab1aa8db9d4af2f69722810903181d6f6094553e3420b02f297`, $804{,}912$ declarations): every exported theorem and private helper in the table above (`FW.embCyc`, `FW.embed`, all $21$ theorems of the `CF.kw` / `CF.kwRam` / `CF.minkGen` / `CF.cycIne` chain and their $10$ private helpers, `CF.gauss`, `KStar.Ram.map_inertia_eq`, `map_stabilizer_eq`, `exists_le_rayClassField`, `splitsCompletely_rayClassField_iff`, and `Padic.exists_le_adjoin_rootsOfUnity` / `maximalAbelianExtension_eq_adjoin_rootsOfUnity`) is present (`True`) in `cone-decls.txt.gz`. No-argument `verify.py` in run `rhbook-ch11-kronecker-weber-12061322` reruns `scripts/kw_calc.py` (pure Python standard-library exact arithmetic, $< 0.1\text{ s}$ CPU, $676$ algebraic checks) and verifies all cyclotomic embeddings, Gauss sums, CRT inertia-unit generation, odd-$p$ Kummer eigenspace dimensions in $\mathbb Z_p[\zeta_p]/(\pi^{p+1})$, $2$-adic square classes and subgroup-lifting criteria, $\mathbb Q(i, \sqrt{1+2i})$ / $y^2=x^3-x$ $[1+2i]$-torsion and $X^3-X-1$ ($S_3$) counter-controls, Minkowski discriminant bounds, Lean SHA-256 digests, KaTeX hygiene, and compiled HTML fragment links.
 
+<a id="ch11-modulus-one-sources"></a>
+
+## Chapter 11 companion — Modulus one and real places
+
+[Chapter](../chapters/11-ray-class-modulus-one.md) · [Artin pullback consumer](../chapters/11-the-window-bound-vwin.md#114323-artin-pullback-preserves-unramified-split-and-equivariant-characters)
+
+**Fixed archive.** [A2](#a2), Levent Alpöge with Claude, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The `TrivialModulus.lean` file has SHA-256 `956472bf8fa19b77ae1dbeecc739d7e5b4f29338eda4c788a11531b21c377055`. Paths start at `lean/src/`. The prefix `GF/` stands for `GroundTheory/GlobalFields/`, `CF/` for `GF/ClassFieldConsequences/`, and `KT/` for `Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/KummerTheory/`. The Mathlib pin is `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+### Modulus-one production
+
+All rows below have newly read bodies or definitions [Lean, read] at `CF/TrivialModulus.lean`. Names are in `GroundTheory.Global`, with the `Modulus` namespace on rows starting at line 119.
+
+| Declaration | Lines | Proof and use |
+| --- | --- | --- |
+| `IsUnramifiedEverywhere` | 19–21 | Pair the finite ideal tests with unramifiedness at every infinite place. |
+| `isUnramifiedIn_iff_ramificationIdx` | 25–34 | Apply the prime-ideal index-one API. In the converse obtain nonzero upstairs prime from lying over a nonzero prime and package it in the height-one spectrum. |
+| `infiniteLocalSymbol_eq_one_iff` | 38–66 | Real forward direction uses $-1$ at any purported ramified place and `conjAt_ne_one`. Real reverse chooses a place above, rules out complex base and rewrites `conjAt_of_isReal`. Complex base makes the symbol trivial and supplies the second disjunct in the unramified criterion. Lemma 3. |
+| `units_le_ker_localSymbol_of_isUnramifiedIn` | 68–72 | Take a finite place above and pass its index-one equality to the finite unit lemma. |
+| `ideleSymbol_eq_one_of_isUnramifiedEverywhere` | 74–85 | Kill finite unit projections and all infinite projections separately, then collapse the two products. Used in Hilbert maximality. |
+| `IsUnramifiedEverywhere.of_le` | 93–111 | Finite descent via the named theorem. Build the scalar tower and finite-dimensional instances, extend the intermediate place, and contract its real embedding in the real case. Complex base remains automatic. |
+| `one` | 119–120 | Top integral ideal, nonzero proof, empty real set. |
+| `not_dvd_one_ideal` | 122–125 | Divisibility would give the reverse inclusion of the unit ideal, contradicting primeness. |
+| `idelesOneMod_one` | 127–129 | Both conditions are vacuous. |
+| `congruenceSubgroup_one` | 131–132 | Intersect the top subgroup with the standard subgroup. |
+| `coprimeIdeals_one` | 134–135 | The valuation-exponent test has empty support. |
+| `rayUnits_one` | 137–138 | Comap the top subgroup along the diagonal $K^\times\to J_K$. |
+| `classGroup_mk_eq_one_iff` | 140–144 | Transport to the model over $K$ and identify the trivial coset with principal-ideal range membership. |
+| `toClassGroup` | 146–147 | Forget the coprimality witness and apply `ClassGroup.mk`. |
+| `toClassGroup_surjective` | 149–153 | Lift a nonzero integral ideal representative by `FractionalIdeal.mk0`, give it the trivial coprimality witness and use `ClassGroup.mk_mk0`. |
+| `ker_toClassGroup` | 155–159 | The kernel and the principal ray subgroup each assert existence of the same principal generator. `rayUnits_one` removes the extra membership. |
+| `classGroupEquiv` | 161–163 | Rewrite the quotient subgroup and apply the surjective quotient-by-kernel equivalence. Lemma 1 gives the two explicit representative maps. |
+| `classGroupEquiv_mk` | 165–167 | The forward representative formula is reflexive. |
+| `classGroupEquiv_primeClass` | 169–173 | Unfold prime class and compare the two nonzero fractional ideal lifts of the same prime via `ClassGroup.mk_mk0`. |
+
+### Direct supplies
+
+The following spans are [Lean, read] at the stated local scope. Their imports beyond the listed windows are inherited.
+
+| Declaration or group of declarations | File and span | Substance |
+| --- | --- | --- |
+| `Modulus`, `positiveAt`, `mem_positiveAt`, `isOpen_positiveAt` | `CF/CongruenceSubgroupLeStandardOpenSubgroup.lean:13–18,24–50` | Real places are indexed by the real subtype. A finite intersection of strict positivity conditions is open. |
+| `exponent`, `exponent_eq_zero_iff`, `one_le_exponent_iff`, `congruenceSubgroup`, `mem_congruenceSubgroup`, `mem_congruenceSubgroup_iff` | Same file :60–71,87–118 | Translate finite ideal multiplicity to a local level and take the meet with real positivity. |
+| `idelesOneMod`, `mem_idelesOneMod`, `congruenceSubgroup_eq_inf`, `rayUnits`, `mem_rayUnits` | Same file :130–155,161–178 | Away from finite support, the standard subgroup supplies level zero. The diagonal comap tests the element of $K$ itself. |
+| `coprimeIdeals`, `mem_coprimeIdeals`, `ord_eq_zero_of_mem_idelesOneMod`, `toFractionalIdeal_mem_coprimeIdeals`, `toPrincipalIdeal_mem_coprimeIdeals`, `principalRay`, `mem_principalRay`, `IdealRayClassGroup` | `CF/IdealRayClass.lean:21–59` | Vanishing exponents, diagonal-to-principal compatibility, subgroup image and quotient. |
+| `primeClass`, `primeIdealUnit_mem_coprimeIdeals`, `primeIdealUnit`, `coe_primeIdealUnit` | `CF/RayClassField.lean:66–73`; `GF/IdeleGroups/ClassGroup.lean:13–20` | Take the prime ideal as a unit fractional ideal with its coprimality proof. |
+| `unitsLevel`, `mem_unitsLevel`, `mem_unitsLevel_of_one_le`, `unitsLevel_zero`, `unitsLevel_antitone` | `GF/TateThesis/LocalConductor.lean:26–90` | Level zero asks for a unit. For positive level the strict inequality on the difference from one forces unit valuation. |
+| `finiteLevel`, `mem_finiteLevel`; `mem_standardOpenSubgroup_iff_toFinite_mem` | `GF/TateThesis/Conductor.lean:51–56`; `GF/TateThesis/ConductorIdeal.lean:143–148` | Assemble local level zero on every finite projection. |
+| `infiniteAdeleSingle`, `infiniteEmbedding`, `infiniteProj`, `coe_infiniteEmbedding`, `coe_infiniteProj_diagonal`, `integralAtFinite`, `mem_integralAtFinite`, `isOpen_integralAtFinite`, `standardOpenSubgroup`, `mem_standardOpenSubgroup`, `isOpen_standardOpenSubgroup` | `GF/IdeleGroups/InfiniteProjInfiniteEmbeddingOfNe.lean:194–201,209–222,250–281` | The finite factor of each archimedean singleton is one. The subgroup requires integrality for a finite coordinate and its inverse, with no infinite restriction. |
+| `finiteProj_infiniteEmbedding`, `infiniteEmbedding_mem_standardOpenSubgroup` | `GF/IdeleGroups/LocalConditionIndex.lean:48–51,58–64` | Check both finite coordinates of the singleton and its inverse are one. |
+| `realSignHom`, `realSignHom_apply` | `GF/InfiniteNormIndex/LocalSymbol.lean:25–39` | Check all four sign products using the square-one condition. |
+| `isConj_iff_forall`, `isConj_conjugate_iff`, `isConj_iff_of_mk_eq`, `isConj_comp_iff` | `GF/NormResidueSymbol/Infinite.lean:18–51` | Embedding equality, complex conjugate representative and abelian transport by change of embedding. |
+| `conjOfEmbedding`, `conjOfEmbedding_eq`, `conjOfEmbedding_of_not`, `conjOfEmbedding_congr`, `conjOfEmbedding_mul_self` | Same file :55–83 | Choose the unique witness or the identity, transport existence, and square to the identity. |
+| `conjAt`, `conjAt_mul_self`, `conjAt_of_isReal`, `isConj_conjAt`, `conjAt_ne_one`, `conjAt_smul`, `conjAt_eq` | Same file :87–118 | Real embedding yields identity, ramification yields a nontrivial conjugation, and transitivity plus commutativity gives independence of the place. |
+| `infiniteLocalSymbol`, `infiniteLocalSymbol_apply`, `infiniteLocalSymbol_of_not_isReal` | Same file :153–170 | Select by base place, compose the sign with the real completion embedding on units, and evaluate with any place above. |
+| `nonempty_infinitePlacesOver` | `GF/IdeleGroups/LocalNormGroups.lean:43–47` | Lift the base place by surjectivity of comap. |
+| `ideleSymbol`, `ideleSymbol_apply`, `ideleSymbol_finiteEmbedding`, `ideleSymbol_infiniteEmbedding` | `GF/NormResidueSymbol/RangeIdeleNormLeKerIdeleSymbol.lean:21–31,38–48` | Instantiate the restricted product map and project onto the unique nontrivial coordinate of a singleton. |
+| `ker_localSymbol`, `units_le_ker_localSymbol` | `GF/NormResidueSymbol/RangeFiniteLocalNormLeKerLocalSymbol.lean:236–252` | Local kernel is norm range by completion comparison. Use an integral unit preimage in the unramified completion. |
+| `exists_norm_eq_of_ramificationIdx_eq_one` | `GF/IdeleGroups/LocalNormGroups.lean:122–141` | Transport index one to the completion and apply `normIntegerUnits_surjective`. The deeper norm theorem is inherited. |
+| Mathlib `toPrincipalIdeal`, `ClassGroup`, `ClassGroup.mk`, `ClassGroup.equiv`, `ClassGroup.equiv_mk`, `ClassGroup.mk0`, `ClassGroup.mk_mk0`, `ClassGroup.integralRep`, `ClassGroup.mk0_integralRep`, `ClassGroup.mk0_surjective` | `Mathlib/RingTheory/ClassGroup/Basic.lean:48–67,87–107,181–218,250–263,327–352` | Move principal ideals through the canonical fraction-field equivalence and clear a denominator to lift an integral representative. |
+| `liesOver_iff_comap_eq`, `comap_smul_algebraMap`, places-over action and pretransitivity, `coe_smul_placesOver`, `exists_smul_eq_of_liesOver` | `GF/SemilocalAlgebras/Infinite.lean:294–323` | Preserve the base on the action and obtain transitivity from the common-contraction embedding comparison. |
+| Mathlib `mk_eq_iff`, `isReal_iff`, `isComplex_iff`, `not_isReal_iff_isComplex`, `not_isComplex_iff_isReal` | `Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.lean:144–176,194–226` | Embeddings defining the same place differ by complex conjugation or coincide; reality and complexity are complementary. |
+| Mathlib `lift`, `lift_comp_algebraMap`, `exists_comp_symm_eq_of_comp_eq` | `Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.lean:173–182,243–252` | Extend an embedding, and compare two embeddings by normal restriction when they agree at the base. |
+| Mathlib `IsConj`, `IsConj.eq`, `IsConj.ext`, `isConj_one_iff`, `isConj_ne_one_iff`, `isConj_apply_apply` | `Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.lean:259–293` | Injection of the embedding, exact identity criterion and complex conjugation squared. |
+| Mathlib `comap_surjective`, `IsReal.comap`, `isUnramified_iff`, `isRamified_iff`, `exists_isConj_of_isRamified` | `Mathlib/NumberTheory/NumberField/InfinitePlace/Ramification.lean:72–90,136–154,180–189,229–246,322–410` | Embedding lift, preservation of reality under restriction, multiplicity test, and existence of a stabilizer element other than identity at a ramified place. |
+| Mathlib `extensionEmbeddingOfIsReal`, `extensionEmbeddingOfIsReal_coe`, `isometry_extensionEmbeddingOfIsReal` | `Mathlib/NumberTheory/NumberField/Completion/InfinitePlace.lean:229–250` | Extend a real embedding continuously to the completion, respecting the original element. In particular the ring homomorphism sends $-1$ to $-1$. |
+
+### Inherited results, consumers, and review
+
+- **Hilbert field assembly.** `CF/HilbertClassField.lean:16–47`, including `range_ideleClassNorm_hilbertClassField:25–29`, and `:69–81` are inherited from the completed degreeone-artin late draft (see the earlier degree-one Artin reading). The two unramifiedness branches use, respectively, `not_dvd_one_ideal` and `infiniteLocalSymbol_eq_one_iff`. The Artin equivalence uses `classGroupEquiv.symm`; the prime identity rewrites by `classGroupEquiv_primeClass`. `le_hilbertClassField_iff:49–67` is used at the interface with the new product and descent lemmas. The earlier degree-one audit was same-model-family preliminary review.
+- **Actual Chapter 11 call sites.** `KT/ClPullApply.lean:10–12` composes restriction with inverse Artin. `KT/ArtIne.lean:18–41,44–62,64–74` applies the finite and infinite branches on restriction, with the zero-contraction finite case treated separately. `KT/ArtKer.lean:61–109` uses `le_hilbertClassField_iff` at :83, then passes the fixing condition through the inverse equivalence at :106. `KT/ArtFrob.lean:81–97` uses the prime label at :96. `KT/PullMem.lean:24` and `KT/PullOnto.lean:27` consume the forward and reverse tests in §11.4.3.23. `FW.desc`, in sibling `FerreroWashingtonIndex/CardClDualOne.lean:10–94`, remains inherited from the class-rank companion with its prior scoped second-stage audit.
+- **Named [Lean] inputs.** `CF/RayClassField.lean:77–109,118–145` (field existence, norm image, ray Artin and ramification); `GF/ExistenceTheorem/ExistsIsAbelianGaloisRangeIdeleClassNormEqOfFini.lean:149–151,220–226` (order reversal); `GF/GlobalReciprocity/General.lean:190–196,201–219,236–238` (global norm kernel and reciprocity equivalence); `CF/RayClassFieldLocal.lean:154–162` (finite unit-kernel ramification criterion); `GroundTheory/ProfiniteCohomology/RestrictedRamification/Unramified.lean:16–21` (finite descent interface). General prime decomposition, norm multiplicativity, Dedekind ideal theory, class group and group-quotient API are used at their stated boundaries. The general local norm kernel, unramified norm lifting, and the deeper completion and conjugation API remain inputs.
+- **Classical sources checked online.** Milne, *Class Field Theory* v4.03, Thms. 0.4–0.5 (printed pp. 4–5, PDF pp. 13–14), Ch. I local reciprocity (p. 25, PDF p. 34), V Example 1.8 (pp. 151–152, PDF pp. 160–161), and V Example 3.9 (p. 159, PDF p. 168). [Author PDF](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+- **Minkowski and discriminants.** Milne, *Algebraic Number Theory* v3.08, Thm. 4.3 (p. 70, PDF p. 72) and Thm. 3.35 with preceding index/discriminant comparison (pp. 59–60, PDF pp. 61–62). [Author PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- **Evidence level.** New source reading and expository proofs are author-level. The hand examples use the displayed arithmetic and named Minkowski and class field inputs. The run’s finite replay checks small ring and sign calculations and manuscript links. The new chapter's independent review and kernel replay remain pending.
+
 <a id="ch11-classrank-descent-sources"></a>
 
 ### Chapter 11 — Class-group rank descent

@@ -3113,6 +3113,8 @@ For a valuation ring $A$ of $\Omega$, denote its multiplicatively written valuat
 
 Let $H_K\subseteq\Omega$ be the ordinary Hilbert class field. The class-field inputs are finiteness, maximality among abelian extensions unramified at finite primes with every real place split, and the isomorphism $\alpha_K:C\xrightarrow{\sim}\mathrm{Gal}(H_K/K)$ carrying $[v]$ to arithmetic Frobenius. The narrow class group $C^+$ uses totally positive principal generators. Its class field has modulus consisting of all real places with finite part $1$, and allows those places to become complex. The examples also use the classical degree and maximality for this modulus. [Milne, Class Field Theory, Theorem 0.4, §V.3 and Example V.3.9](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
 
+The modulus-one companion constructs the ordinary quotient by explicit inverse maps and traces the two local tests used by `artIne` and `artKer` through the Hilbert class field norm subgroup. [Modulus one and the Artin consumers](11-ray-class-modulus-one.md#hilbert-field-and-artin-consumers)
+
 Define $a_K=\alpha_K^{-1}\circ\mathrm{res}_{H_K}:G_K\to C$ and $P_U\theta=\theta\circ a_K\circ j_U$. These are `artCl` and `clPull`, with `artU` the composite before evaluating $\theta$. An arithmetic Frobenius lift $\mathrm{Fr}_A$ acts on the residue field by $x\mapsto x^{|\mathcal O_K/v|}$ and satisfies $a_K(\mathrm{Fr}_A)=[v]$. The inverse in “inverse Artin” refers to the inverse isomorphism $\alpha_K^{-1}$. A geometric Frobenius lift gives $[v]^{-1}$.
 
 The submodule $\mathrm{ClDual}$ consists of homomorphisms $\theta:C\to(M,+)$ with $\theta([v])=0$ for every $v\mid N$. The submodule $\mathrm{XDual}$ consists of locally constant homomorphisms $\phi:U\to(M,+)$ with both properties below.
