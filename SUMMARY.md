@@ -234,6 +234,7 @@
   - [The discrete Loomis–Whitney inequality by entropy](chapters/09-discrete-loomis-whitney.md)
   - [Hermitian congruence and singular Schur complements](chapters/09-hermitian-inertia-and-singular-schur-complements.md)
   - [Norm continuity of the positive invertible matrix logarithm](chapters/09-positive-invertible-matrix-logarithm.md)
+  - [Logarithms and compression](chapters/09-logarithms-and-compression.md)
   - [Upper hemicontinuity of the spectrum and common compact spectral sets](chapters/09-spectrum-upper-hemicontinuity.md)
   - [9.4.49 Detecting the original map at maximal ideals](chapters/09-maximal-localization-detection.md)
   - [9.4.50 Detecting the original maps on a principal-open cover](chapters/09-principal-cover-exactness-detection.md)

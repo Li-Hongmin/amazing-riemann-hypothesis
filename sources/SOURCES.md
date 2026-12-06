@@ -15,6 +15,16 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch09-log-compression-sources"></a>
+
+### Chapter 9 · Logarithms and compression
+
+[English companion](../chapters/09-logarithms-and-compression.md) · [Contributions](../CONTRIBUTIONS.md#ch09-log-compression-contributions)
+
+- **Chandler Davis [Paper].** “A Schwarz Inequality for Convex Operator Functions,” *Proceedings of the American Mathematical Society* 8(1) (1957), 42–44. Original printed p. 42 states the projection inequality (A), and p. 43 proves the implication from operator convexity. These pages give an operator-level antecedent. [DOI](https://doi.org/10.1090/S0002-9939-1957-0084120-4) · [Original pages](https://scispace.com/pdf/a-schwarz-inequality-for-convex-operator-functions-37d63all85.pdf#page=1)
+- **Frank Hansen and Gert K. Pedersen [Paper].** “Jensen's Operator Inequality,” *Bulletin of the London Mathematical Society* 35(4) (2003), 553–564. Author preprint arXiv:math/0204049v1 (3 April 2002), printed p. 3, Theorem 2.4, and pp. 8–9, proof and equations (27)–(29), give the trace inequality by spectral weights. These locations refer to the version read online. [Journal record](https://doi.org/10.1112/S0024609303002200) · [Preprint theorem](https://arxiv.org/pdf/math/0204049v1#page=3) · [Preprint proof](https://arxiv.org/pdf/math/0204049v1#page=8)
+- **Archive [Lean, read].** The companion expands the existing A2 entry for `trace_log_le_log_det` with the three local bodies `jensen_exp`, `compress_diag` and `exists_diag` in `TraceLogLeLogDet.lean:8–45,47–54,56–62`. It checks the original simultaneous spectral witness at `AdelicPair.lean:50–52` and the equality call in `ExistsIsometryMatrixRange.lean:85–100`. The Chapter 12 entry records the archive pin and inherited V8 export evidence. The converse and worked cases are [Expository]. Independent review and local kernel replay remain [Open]. [Existing A2 and reachability entry](#ch12-diagonal-tensor-sources)
+
 <a id="ch12-diagonal-tensor-sources"></a>
 
 ### Chapter 12 · Finite spans and diagonal tensors

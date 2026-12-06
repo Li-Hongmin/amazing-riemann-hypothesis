@@ -6080,3 +6080,10 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical sources.** Arthur Cayley's 1846 paper gives the rational orthogonal formulas and credits Rodrigues for the three-dimensional half-angle variables. Nicole Lemire, Vladimir L. Popov and Zinovy Reichstein give the modern matrix formula and its inverse. [Original pages and versions](sources/SOURCES.md#ch12-cayley-chart-sources)
 - **Archive.** Levent Alpöge with Claude supplies the commutative-ring proof, the skew difference and their formal applications. [Declaration locations](sources/SOURCES.md#ch12-cayley-chart-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the ordered calculations, the projection, two examples and the characteristic-two and integral boundaries. [English companion](chapters/12-cayley-transform-and-unitary-charts.md)
+
+<a id="ch09-log-compression-contributions"></a>
+
+### Chapter 9 · Logarithms and compression
+
+- **Classical precedents.** Chandler Davis gives the projection inequality for operator convex functions. Frank Hansen and Gert K. Pedersen give the trace Jensen argument using spectral weights. [Printed sources](sources/SOURCES.md#ch09-log-compression-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance expands the existing Chapter 12 compression argument into a standalone reading of the A2 proof by Levent Alpöge with Claude. It adds the tangent-gap calculation, the equal-eigenvalue support example, the nonisometric counterexample and the classical converse. [English companion](chapters/09-logarithms-and-compression.md)
