@@ -29598,3 +29598,17 @@ Prefix `GL/` = `src/Development/AutomorphicArithmetic/AutomorphicVarieties/Galoi
 - J. S. Milne, *Algebraic Number Theory*, v3.08, Theorem 4.3, p. 70, and Remark 4.11, p. 72. These give the Minkowski representative bound and the class-field example used in the sharpness calculation. PDF SHA-256 `24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847`. [Author PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 - Bruce Ferrero and Lawrence C. Washington, *Ann. of Math.* (2) 109 (1979), no. 2, pp. 377–395, DOI 10.2307/1971116. The journal record verifies bibliographic details for the historical result. [Journal record](https://annals.math.princeton.edu/1979/190-2/p05)
 - Warren Sinnott, *Invent. Math.* 75 (1984), pp. 273–282, DOI 10.1007/BF01388565. Theorem 1 on p. 276 concerns the $\Gamma$-transform. Section 4, pp. 279–282, applies it to Ferrero–Washington. [Original printing](https://gdz.sub.uni-goettingen.de/id/PPN356556735_0075?tify=%7B%22pages%22%3A%5B282%5D%7D)
+
+<a id="ch18-cyclotomic-crossing-sources"></a>
+
+## Chapter 18 companion · Cyclotomic crossing and Chebotarev
+
+The [companion](../chapters/18-chebotarev-cyclotomic-crossing.md) uses the read-only [A2 archive](#a2). The file and declaration map is in its [Lean reading](../chapters/18-chebotarev-cyclotomic-crossing.md#reading-the-two-lean-proofs). [Lean, read] covers the five \`InertiaEigenvalues\` bodies and their forwarding files, the parallel finite crossing and the indicated CRT, prime-asymptotic, logarithm and norm-class proofs. [Lean] covers the indicated underlying analytic and Dedekind zeta suppliers. The archive statements provide finite avoidance. The proof of the full Dirichlet density by summing good labels is [Expository].
+
+- **[Tschebotareff1926] [Paper].** *Math. Ann.* 95 (1926), pp. 191–228. The scanned opening and closing pages fix the page range, and the closing argument on p. 228 upgrades congruences of roots of unity to equality. [DOI](https://doi.org/10.1007/BF01206606)
+- **[Deuring1935] [Paper].** M. Deuring, “Über den Tschebotareffschen Dichtigkeitssatz,” *Math. Ann.* 110 (1935), pp. 414–415. The note applies Artin reciprocity over the fixed field of the target cyclic subgroup and counts primes via the centralizer. [DOI](https://doi.org/10.1007/BF01448036)
+- **[StevenhagenLenstra1996] [Paper].** P. Stevenhagen and H. W. Lenstra, Jr., “Chebotarëv and his density theorem,” *Math. Intelligencer* 18 (1996), pp. 26–37, Appendix, printed pp. 35–36. The reconstruction reduces to a cyclic base and lets the auxiliary modulus vary along high-power progressions. The chapter counts fixed cosets directly in the product group. [DOI](https://doi.org/10.1007/BF03027290)
+- **[Neukirch1999] [Paper].** *Algebraic Number Theory*, Chapter VII, §13, Theorem (13.4), printed pp. 545–546 in Schappacher's English translation. The proof uses the cyclic residue-degree-one reduction and the centralizer ratio after identifying a congruence ideal class by reciprocity. [DOI](https://doi.org/10.1007/978-3-662-03983-0)
+- **[BosmaDeSmit2002] [Paper].** W. Bosma and B. de Smit, “On Arithmetically Equivalent Number Fields of Small Degree,” in *Algorithmic Number Theory*, LNCS 2369 (2002), pp. 67–79. Section 2, printed pp. 69–70, gives the Gassmann criterion and the point–line example. Section 4, Proposition 2, printed p. 75, gives degree-seven field pairs. [DOI](https://doi.org/10.1007/3-540-45455-1_6)
+
+The DOI records were checked with Crossref on 2026-12-06 and the cited locators checked against the scans or published PDF.

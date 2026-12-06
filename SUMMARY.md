@@ -469,6 +469,7 @@
 - [16. Open problems and what remains to be checked](chapters/16-open-problems-and-what-remains.md)
 <!-- Chapter 16 includes §16.6.5 (#1665-which-pairing-reaches-the-divisor-bounds) on the pairing used by the divisor bounds. -->
 - [18. Auditing `GlobalTheory.Published`: worked statement-fidelity case studies (`P18`)](chapters/18-auditing-the-published-layer-case-studies.md)
+  - [The Chebotarev density theorem via Tschebotareff's cyclotomic crossing](chapters/18-chebotarev-cyclotomic-crossing.md)
   - [18.3.43 The same local ring on a localized spectrum](chapters/18-localization-stalk-isomorphism.md)
   - [18.3.44 The fraction field of a DVR by inverting one element](chapters/18-dvr-fraction-field-away.md)
   - [18.3.45 Pro-Sylow subgroups from finite quotients](chapters/18-pro-sylow-existence.md)
