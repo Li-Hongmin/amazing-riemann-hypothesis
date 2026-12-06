@@ -2702,6 +2702,8 @@ The same cover can violate the inner-content inequality for a genuine compact co
 
 #### 15.4.3.9 Why concentrating kernels recover a point value
 
+The [Gaussian frequency cutoff companion](17-gaussian-frequency-cutoffs-and-fourier-exchange.md) derives the exact spatial kernel of the damped Fourier integral and proves its frequency-side limit. This section supplies the spatial-side limit at a continuity point.
+
 **Motivation.** The Gaussian in the [pinned additive inversion proof][ch15-peak-consumer] becomes taller and narrower in the physical variable as the frequency damping is removed. On the physical side a positive kernel of mass one is an average. Continuity at the point controls the values it samples nearby. For an integrable input that may be unbounded elsewhere, we also need to control the kernel uniformly away from that point. The dilation formula in [§15.4.3.2](#15432-from-real-linear-haar-determinants-to-density-weighted-l2-transport) supplies the Jacobian behind the average.
 
 **Example 1 (the normalized Gaussian on the line).** With Lebesgue measure put

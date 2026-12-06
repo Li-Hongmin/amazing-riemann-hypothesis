@@ -1919,6 +1919,8 @@ No boundary summability follows from the uniform witnesses on $\Re z>1$. Continu
 
 The [periodic ideal-lattice companion](17-periodic-ideal-lattice-sums.md) proves the translated lattice estimate with periodic weights, using the covolume comparison in §17.4.18.1. Its Euclidean Fourier input is proved in the [shifted lattice Poisson companion](17-shifted-lattice-poisson.md#shifted-poisson-theorem). The [Schwartz Fourier companion](17-schwartz-fourier-seminorms.md) proves the weighted derivative estimates that supply decay of the window and its Fourier integral.
 
+The Euclidean [Gaussian frequency cutoff companion](17-gaussian-frequency-cutoffs-and-fourier-exchange.md) follows the separate Bochner exchange and limit for an integrable input and integrable Fourier transform, such as a Schwartz window.
+
 The input to §17.4.13 is a count **in each ray class**. A finite quotient bounds the number of classes. A different calculation counts the ideals of each norm inside a class. In the imaginary quadratic construction the latter is a count of points in a translated planar lattice. The covolume changes with the chosen ideal representative, and the conversion from generator norm to ideal norm cancels that change. This yields one density for the entire family.
 
 **Examples. [Expository]** All norm fibres in the following examples are given by the formulas below, including empty fibres.

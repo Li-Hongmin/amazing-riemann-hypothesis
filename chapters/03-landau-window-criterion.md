@@ -3772,6 +3772,8 @@ at scale $\lambda = 3/2$ (Theorem 3.7) [Lean, read]. Chapters 4 and 5 show how t
 
 ## 3.7 Local Fourier inversion and Plancherel
 
+For the real inner-product-space comparison, the [Gaussian frequency cutoff companion](17-gaussian-frequency-cutoffs-and-fourier-exchange.md) follows the Banach-valued exchange and the frequency-side limit. Here the corresponding finite Fourier calculation uses local Haar volumes.
+
 ### Motivation
 
 A locally constant, compactly supported function on a non-Archimedean
