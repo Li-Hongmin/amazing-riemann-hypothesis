@@ -15,6 +15,115 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch07-jacquet-adjunction-sources"></a>
+
+## Chapter 7 normalized Jacquet modules and Frobenius reciprocity
+
+[English companion](../chapters/07-normalized-jacquet-frobenius-adjunction.md). A2 by Levent Alpöge with Claude, joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Read on 2026-12-07 in Asia/Shanghai. The pin is Lean v4.33.1 (`lean-toolchain:1`) and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` (`lake-manifest.json:6–15`). Paths start at the extracted `lean/` directory. Each A2 row uses this same pin. [Archive provenance](#a2) · [Author’s release announcement](https://alpo.ge/remark.pdf)
+
+- **B/** = `src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/`
+- **T/** = `src/Development/AbelianVarietyTheory/Definitions/TwistedInnerProducts/`
+- **D/** = `src/Development/AbelianVarietyTheory/Definitions/Foundations/`
+- **P/** = `src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/`
+- **G/** = `src/GroundTheory/AutomorphicForms/`
+- **U/** = `src/Development/WeilBound/RepresentationTheoryGL/ArchimedeanBaseChange/ArchimedeanBaseChangeProof/IwahoriFactorisation/StrictDominance/UnitaryExtremality/`
+
+**[Lean, read]** marks a definition or proof checked at the specified lines. A call-site row covers the displayed branch only. R3 describes local author-level proof-body reading. **[Lean]** marks a named supplier at its interface. **[Expository]** marks the English proof and hand calculations. **[Paper]** marks the classical sources. Independent review and Lean kernel replay for the chapter remain **[Open]**.
+
+### Block induction and reconstruction
+
+| Declaration | File and actual read | Role and inherited inputs |
+|---|---|---|
+| `twKer`, `TwJacquet`, `Jacquet` | D/`SmoothPartStable.lean:21–26` | **[Lean, read]** Defines the relation span and quotient, specializing the character to one. |
+| `twKer_le_comap`, `jacquet` | D/`SmoothPartStable.lean:28–48` | **[Lean, read]** Conjugates the radical generators, then maps the quotient. Uses the normalizer condition and Mathlib quotient operations. |
+| `IsSmooth`, `IsAdmissible` | D/`SmoothPartStable.lean:73–76` | **[Lean, read]** Open vector stabilizers. Admissibility additionally requires finite-dimensional compact-open fixed spaces. |
+| `rightReg`, `indSpace`, `ind` | D/`SmoothPartStable.lean:82–108` | **[Lean, read]** Right translation and left covariance, using the function-space action and its subrepresentation. |
+| `smoothPart`, `smoothPart_stable`, `smoothRep`, `smInd` | D/`SmoothPartStable.lean:113–158` | **[Lean, read]** Open stabilizers form a stable subspace. On translates the stabilizer is pulled back by conjugation. |
+| `diagBlock`, `leviProj`, `leviProj_apply`, `leviEmb` | T/`LeviEmbMemNormalizerLower.lean:76–115` | **[Lean, read]** Extracts invertible diagonal blocks and embeds the tuple by reindexed block diagonal. Inherits the block entry equations. |
+| `leviEmb_mem_parab`, `leviProj_leviEmb` | T/`LeviEmbMemNormalizerLower.lean:149–167` | **[Lean, read]** The off-block entries vanish and block extraction is a left inverse. |
+| `unipRad_le_parab`, `coe_mem_unipRad` | T/`LeviEmbMemNormalizerLower.lean:261–276` | **[Lean, read]** The radical lies in the parabolic and has trivial Levi projection. |
+| `parab_le_normalizer`, `leviEmb_mem_normalizer` | T/`LeviEmbMemNormalizerLower.lean:305–330` | **[Lean, read]** Uses conjugation and inverse conjugation in the parabolic. |
+| `exists_levi_mul_unip` | T/`LeviEmbMemNormalizerLower.lean:340–351` | **[Lean, read]** Multiplies by the inverse embedded Levi factor on the left and checks the projection is one. |
+| `stdBlocks` | T/`LeviEmbMemNormalizerLower.lean:470–471` | **[Lean, read]** Consecutive blocks using the sum of their ranks. |
+| `nabs` | D/`MatrixMeasurableSpace.lean:20` | **[Lean, read]** Additive Haar character on field units. Inherits the Mathlib Haar API. |
+| `absPow`, `val_absPow_ofReal` | T/`IsSubquotientDetRepParInd.lean:47–58` | **[Lean, read]** Powers of `nabs` using positivity and the real-to-complex power identity. |
+| `modExp`, `modulus`, `deltaHalf`, `deltaHalf_apply`, `val_deltaHalf`, `isSmoothChar_deltaHalf` | T/`IsSubquotientDetRepParInd.lean:197–224` | **[Lean, read]** Later minus earlier block ranks give the determinant exponents. The square root uses multiplication of positive real powers, and smoothness follows from the unramified determinant characters. |
+| `IndSp`, `parInd`, `parInd_law`, `parInd_apply`, `parIndMap` | T/`IsSubquotientDetRepParInd.lean:228–251` | **[Lean, read]** Inflates the positively twisted Levi action, takes the smooth part and translates on the right. Coefficient maps act pointwise via `smIndMap`. |
+| `jacU`, `jac`, `jac_mk`, `isSmooth_jacU`, `isSmooth_jac`, `jacMap` | T/`IsSubquotientDetRepParInd.lean:253–275` | **[Lean, read]** The inverse half-character twists the quotient action. Inherits ordinary quotient smoothness, the smooth half-character and the quotient map on arrows. |
+| `twist`, `twist_apply` | T/`IsUnitarisableOfCharIff.lean:17–25` | **[Lean, read]** Multiplies each operator by the character value. |
+| `piTensor`, `piTensor_tprod` | T/`IsUnitarisableOfCharIff.lean:139–149` | **[Lean, read]** The product group acts factorwise. Inherits Mathlib's tensor functor. |
+| `jacquetMap`, `jacquet_mk` | T/`IsUnitarisableOfCharIff.lean:151–164` | **[Lean, read]** A morphism preserves the relation span and commutes with transport of quotient representatives. |
+| `mem_smoothPart_of_nhds`, `smIndMap` | T/`IsUnitarisableOfCharIff.lean:189–202,288–301` | **[Lean, read]** A stabilizer containing an identity neighborhood is open. Pointwise postcomposition preserves the same right stabilizer and the covariance. |
+| `multiProd`, `prodIrr` | T/`IsSubquotientDetRepParInd.lean:321–323`, `src/Development/AbelianVarietyTheory/Definitions/NonGaloisDescent/NonemptyEquivMultiProdOne.lean:335–337` | **[Lean, read]** Induces the exterior tensor on the specified blocks. Inherits the tensor action and rank data. |
+| `FrobInv.mk_parab` | B/`FrobeniusReciprocityNonzero.lean:16–34` | **[Lean, read]** Expands the Levi–radical product. The radical difference is a span generator. The two rewrites through `jac_mk` let the proof apply the action to the equality of classes. |
+| `FrobInv.frobFun` | B/`FrobeniusReciprocityNonzero.lean:36–38` | **[Lean, read]** Applies the Jacquet map to the class of the translated vector. |
+| `FrobInv.frobFun_law` | B/`FrobeniusReciprocityNonzero.lean:40–53` | **[Lean, read]** Uses `mk_parab`, Levi equivariance and cancellation in `jac_mk`. |
+| `FrobInv.frobFun_mem` | B/`FrobeniusReciprocityNonzero.lean:55–61` | **[Lean, read]** Uses covariance to inhabit the algebraic induced space. |
+| `FrobInv.frobFun_translate` | B/`FrobeniusReciprocityNonzero.lean:63–69` | **[Lean, read]** The action law identifies right translation with translation of the input vector. |
+| `FrobInv.frobFun_smooth` | B/`FrobeniusReciprocityNonzero.lean:71–100` | **[Lean, read]** Translates an open stabilizer of the vector around each point of the function stabilizer. Inherits `IsSmooth τ`. |
+| `FrobInv.frobInv` | B/`FrobeniusReciprocityNonzero.lean:102–117` | **[Lean, read]** Packages membership, linearity in the vector and equivariance into a map to `parInd`. |
+| `FrobInv.frobInv_one` | B/`FrobeniusReciprocityNonzero.lean:119–125` | **[Lean, read]** Evaluating at one gives the input map on a representative. |
+| `FrobInv.exists_frobInv_ne_zero` | B/`FrobeniusReciprocityNonzero.lean:127–135` | **[Lean, read]** Lifts a class with nonzero image by quotient surjectivity and tests the function at one. |
+| `FrobInv.exists_map_prodIrr` | B/`FrobeniusReciprocityNonzero.lean:137–142` | **[Lean, read]** Specializes to `stdBlocks` and `piTensor` with smoothness and a nonvanishing witness. |
+| `GlobalTheory.T.frobenius_reciprocity_nonzero` | B/`FrobeniusReciprocityNonzeroStatement.lean:8–9` | **[Lean, read]** Forwards to the specialization. |
+
+### Evaluation and the local consumers
+
+| Declaration | File and actual read | Role and inherited inputs |
+|---|---|---|
+| `GlobalTheory.SmGL.Model.evalOne` | T/`NotInSupportOfSubsingleton.lean:17–44` | **[Lean, read]** Uses `liftQ`, radical covariance at one and cancellation on Levi translates. Direct evaluation supplier in the same block model. |
+| `GlobalTheory.SmGL.Model.evalOne_bijective` | T/`NotInSupportOfSubsingleton.lean:46–84` | **[Lean, read]** Injectivity recovers every value by translation. Surjectivity uses the same reconstruction with an open stabilizer and evaluation at one. |
+| `injective_of_jacquet_surjective` | P/`ExistsEmbeddingParIndOfJacquetNontrivial.lean:13–36` | **[Lean, read]** Uses surjectivity of `Model.evalOne` and excludes the top kernel by testing a preimage of a nonzero target vector. Inherits irreducibility and the onto Levi map. |
+| `FrobJm.eval_map`, `FrobJm.eval_unipRad`, `FrobJm.evalOne`, `FrobJm.twKer_le_ker_evalOne` | B/`JacquetMultiplicityPos.lean:98–129` | **[Lean, read]** Right translation moves evaluation to any argument. Radical covariance makes each difference lie in the kernel. |
+| `FrobJm.frobMap`, `FrobJm.frobMap_mk`, `FrobJm.frobMap_ne_zero` | B/`JacquetMultiplicityPos.lean:131–163` | **[Lean, read]** Descends the map and cancels the half-powers. Vanishing on every class would give zero at each point of each image section. |
+| `FrobJm.surjective_of_ne_zero`, `FrobJm.one_le_jm`, `GlobalTheory.T.jacquet_multiplicity_pos` | B/`JacquetMultiplicityPos.lean:165–182`, B/`JacquetMultiplicityPosStatement.lean:7–8` | **[Lean, read]** The nonzero map onto an irreducible tensor gives a subquotient and hence positive multiplicity. Inherits tensor irreducibility via `hA` and the multiplicity criterion. |
+| `SegUniq.isLSeg_of_dec` | B/`IrreducibleSubSegmentProduct.lean:117–172` | **[Lean, read]** Transports a simple quotient to the Levi tensor. At 160 calls the nonzero wrapper. At 166–172 the irreducible source embeds and socle uniqueness identifies it with the given irreducible. Inherits `hA`, `hZ`, segment existence, finite length, tensor decomposition and socle uniqueness. The preceding refinement at lines 89–98 uses `FrobJm.one_le_jm` in the forward direction. |
+| `GlobalTheory.T.irreducible_sub_segment_product`, `occurs_topCut` call | B/`IrreducibleSubSegmentProductStatement.lean:8–9`, B/`SegmentJacquetAll.lean:66–71` | **[Lean, read]** Identifies each top-cut constituent using its descending embedding. |
+| `GlFrob.embedding_of_exponent`, `LocGL.expSat` | B/`EmbeddingOfExponent.lean:15–66`, B/`ExpSat.lean:11–22` | **[Lean, read]** At 54–55 converts the form to a Jacquet map and calls `exists_map_prodIrr`. The witness excludes full kernel. The next theorem identifies a socle constituent and uses its Satake bound. Inherits the generalized eigenspace, deep fixed-space admissibility, functional, unramified socle and bound inputs. |
+
+### GroundTheory and the finite-length call
+
+All the GroundTheory names below are in `GroundTheory.Automorphic` or its `Parabolic` namespace.
+
+| Declaration | File and actual read | Role and inherited inputs |
+|---|---|---|
+| `rightTranslation`, `rightTranslation_apply`, `indSpace`, `mem_indSpace`, `indRep`, `coe_indRep_apply`, `isSmooth_indRep` | G/`Induction.lean:14–25,34–52,111–117,127–132` | **[Lean, read]** GroundTheory stores the open right-invariance subgroup in the induced space. |
+| `evalOne`, `evalOne_apply`, `evalOne_indRep`, `frobeniusFun` | G/`Induction.lean:142–160` | **[Lean, read]** Evaluation at one with subgroup equivariance by covariance. |
+| `frobeniusInv`, `frobeniusInv_apply`, `frobenius`, `frobenius_apply`, `frobenius_symm_apply` | G/`Induction.lean:164–206` | **[Lean, read]** Reconstructs the section with an open stabilizer and verifies the two inverses as a linear equivalence. Inherits the right-translation model. |
+| `sqrtModular`, `invSqrtModular`, `sqrtModular_mul_invSqrtModular`, `sqrtModular_of_mem`, `sqrtModular_leviProj` | G/`InductionParabolic.lean:44–73` | **[Lean, read]** Positive half-modulus and inverse. Inherits `modularCharacter`, radical triviality and the block projection split. |
+| `modularCharacter_eq_one_of_mem` | G/`InductionParabolicLocal.lean:169–184` | **[Lean, read]** Contracts the radical element into the integral compact subgroup and uses conjugation invariance of the character. Inherits the contraction and integral-group modulus supplies. |
+| `inflateTwist`, `inflateTwist_apply`, `parabolicIndSpace`, `parabolicInd` | G/`InductionParabolic.lean:81–104` | **[Lean, read]** Defines the positively twisted covariance and the model with open right stabilizers. |
+| `JacquetModule`, `jacquetAction`, `jacquetAction_mk`, `jacquetRep`, `jacquetRep_mk`, `mk_apply_levi` | G/`InductionParabolic.lean:118–148,170–173` | **[Lean, read]** Coinvariants for restriction to the radical. Uses the normalizer and inverse positive half-power. |
+| `jacquetAdjunction`, `frobeniusParabolic` | G/`InductionParabolic.lean:218–261` | **[Lean, read]** Quotient descent is a linear equivalence, inverted by precomposition with the quotient. Composes with smooth subgroup reciprocity. Inherits Mathlib `Representation.Coinvariants.lift` and the displayed modulus identities. |
+| `exists_embedding_parabolicInd` call | G/`JacquetAdmissible.lean:413–417,439–463` | **[Lean, read]** The inverse equivalence takes the simple quotient map to the induced map. The inverse identity excludes zero. Inherits maximal-block and admissibility supplies from the existing chapter. |
+| `surjective_frobeniusParabolic`, `hasFiniteLength_parabolicInd_of_isCuspidal` call | G/`FiniteLengthJacquet.lean:113–123`, G/`FiniteLengthCuspidal.lean:82–99` | **[Lean, read]** The forward equivalence and irreducibility turn an embedding into a quotient onto the inducing representation. Used on a simple subquotient in the finite test. |
+| `leviJacquetAdjunction`, `leviFrobenius`, `exists_embedding_leviParabolicInd` call, `surjective_leviFrobenius` | G/`LeviStagesInduction.lean:337–396`, G/`FiniteLengthLeviJacquet.lean:291–314`, G/`FiniteLength.lean:47–56,85–93` | **[Lean, read]** Relative equivalence and its use in both directions inside a Levi. Inherits refinement and the relative modulus and radical identities. |
+| `hasFiniteLength_jacquetRep_of_isIrreducible`, `hasFiniteLength_jacquetRep`, `JacquetBridge.jacquetFiniteLength` call | G/`FiniteLength.lean:112–124`, `src/Development/AutomorphicSpectrum/Proofs/GlobalProofs/JacquetModuleFiniteLength.lean:100–132` | **[Lean, read]** Traces the embedding to the simple case and the finite-length bridge. The filtration and length transport retain the existing chapter's read limits. |
+
+### The algebraic unitary-group result
+
+| Declaration | File and actual read | Role and inherited inputs |
+|---|---|---|
+| `IsUnramInv`, `GU`, `chiDeltaU` | `src/Formalism/SatakeDualWeyl/StatementF.lean:14–24,40–46` | **[Lean, read]** Valued-field involution datum and matrix group preserving the antidiagonal form. The covariance scalar uses diagonal valuations and powers of $q$. |
+| `jacSub` | U/`IsStrictDom.lean:35–37` | **[Lean, read]** Spans the unipotent differences in the hypothesis of `FrobU`. |
+| `jacU`, `BorelSplitU`, `FrobU` | U/`SatPowNonvan.lean:10–12,68–79` | **[Lean, read]** Radical relation submodule, factorization contract and algebraic embedding contract. The hypotheses include completeness of the field, unramified involution, admissibility, irreducibility, Satake data and the conditions on the nonzero linear form. |
+| `psSpaceU`, `psFunU` | D/`IsSatVecUOfIsSphericalU.lean:275–285` | **[Lean, read]** Covariant function space and right translation. |
+| `FrobRec.coeffMap`, `FrobRec.coeffMap_apply`, `FrobRec.coeffMap_equivariant`, `FrobRec.coeffMap_injective` | B/`UnitaryFrobeniusReciprocity.lean:16–50` | **[Lean, read]** Coefficients of an algebraic linear form. The invariant kernel is proper by evaluation at one, so irreducibility makes it zero. |
+| `FrobRec.chiDeltaU_mul_uni`, `FrobRec.form_uni`, `FrobRec.coeffMap_mem` | B/`UnitaryFrobeniusReciprocity.lean:58–93` | **[Lean, read]** Diagonal entries survive right unipotent multiplication. Radical vanishing fixes the form. Borel splitting and diagonal covariance give membership in `psSpaceU`. |
+| `FrobRec.frobU_of_split`, `FrobRec.frobU`, `GlobalTheory.T.unitary_frobenius_reciprocity` | B/`UnitaryFrobeniusReciprocity.lean:97–118`, B/`UnitaryFrobeniusReciprocityStatement.lean:7–8` | **[Lean, read]** Restricts the target, transports a Satake vector and compares its parameters by uniqueness. |
+| `GlobalTheory.T.unitary_borel_splitting` | B/`UnitaryBorelSplittingStatement.lean:7–8` | **[Lean, read]** Forwards to the checked Borel splitting below. |
+| `BorelSplit.borelSplitU` | B/`UnitaryBorelSplitting.lean:11–42` | **[Lean, read]** The block projection stays in the unitary group. Dividing by it leaves the upper unipotent part. Inherits `blockProj_mem_GU` and the triangular matrix formulas. |
+| `HasSatU.exists_vec`, `IsSatVecU.map`, `isSatVecU_of_isSphericalU`, `IsSatVecU.unique` | D/`IsSatVecUOfIsSphericalU.lean:224–251,265–271`, `src/Development/AbelianVarietyTheory/Proofs/FoundationProofs/BcParamEqOfSatUEq.lean:66–69` | **[Lean]** Satake existence, transport, eigenvalue and uniqueness inputs. The call sites and the covariance-to-eigenvalue bridge at 265–271 were read. The deeper Satake proofs are inherited. |
+| `extremeU` | U/`ExtremeU.lean:22–30` | **[Lean, read]** Produces the form and diagonal coefficient, then passes the Weyl relation, injective map and equivariance to chamber decomposition. |
+
+### Classical text, attribution and verification
+
+**[Paper]** W. Casselman, *Introduction to the Theory of Admissible Representations of p-adic Reductive Groups*, draft of 1 May 1995. Theorem 2.4.1(e) and its proof (pp. 26–27) give evaluation and its inverse. Proposition 3.2.1 (p. 33) identifies the span. Corollary 3.2.2 and Theorem 3.2.4 (p. 34) give quotient descent and the positively twisted target. Moving the twist across Hom gives the displayed normalized Jacquet convention. PDF SHA-256 `78b921fc6331ad2b75389f37d15bd5ac3399e6cfc2d7555e1a4d666e0d42612a`. [UBC draft](https://www.math.ubc.ca/~cass/research/pdf/p-adic-book.pdf)
+
+**[Paper]** I. N. Bernstein and A. V. Zelevinsky, *Induced representations of reductive $p$-adic groups. I*, Annales scientifiques de l'École Normale Supérieure, 4th series, 10 (1977), 441–472. §§1.7–1.8 (p. 444) specify the automorphism module and the two normalizations. Propositions 1.9(b) (p. 445) and 2.3(b) (p. 446) give left adjointness, with the trivial radical character in the parabolic case. PDF SHA-256 `8424600228ab72c5937e45edceefcae410a2a0b8f5ebf282185691542aa89092`. [Numdam original](https://www.numdam.org/item/ASENS_1977_4_10_4_441_0.pdf) · [DOI](https://doi.org/10.24033/asens.1333)
+
+**[Lean, read]** The archive proofs are credited to Levent Alpöge with Claude at archive level. Mathlib contributes the representation, linear map and quotient API. **[Expository]** Hongmin Li with OpenAI Codex gives the textbook proof, two hand calculations and the source comparison. **[Open]** Independent mathematical review, Lean kernel replay and Main proof-term reachability for this chapter are outstanding. The finite arithmetic check covers the specified matrices and signs. [Companion](../chapters/07-normalized-jacquet-frobenius-adjunction.md) · [Contributions](../CONTRIBUTIONS.md#ch07-jacquet-adjunction-contributions)
+
 <a id="ch06-local-stabilizers-sources"></a>
 
 ## Chapter 6 local stabilizers and conjugate roots

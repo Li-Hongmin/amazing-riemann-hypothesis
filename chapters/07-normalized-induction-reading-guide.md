@@ -1,5 +1,7 @@
 # Normalized induction and Jacquet modules
 
+The [Frobenius reciprocity companion](07-normalized-jacquet-frobenius-adjunction.md) proves the first adjunction by evaluation at the identity and reconstruction from a Levi map.
+
 The [Bruhat filtration](07-chains-of-theta-lifts.md#7434-from-one-cell-to-the-full-bruhat-filtration) and [cell multiplicity formula](07-chains-of-theta-lifts.md#7436-composition-factors-of-a-cell-module) use three local supplies.
 
 - [§7.4.3.8](07-chains-of-theta-lifts.md#7438-jacquet-modules-and-induction-of-exterior-tensors) Jacquet and induction exchange for exterior tensors.

@@ -8,6 +8,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Developed the paper proofs, the three-point and integer-shift calculations, and the fixed-vector explanation of the two multiplication conventions. [Companion](chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md)
 
+<a id="ch07-jacquet-adjunction-contributions"></a>
+
+## Chapter 7 normalized Jacquet modules and Frobenius reciprocity (2026-12-07)
+
+- **I. N. Bernstein and A. V. Zelevinsky, and W. Casselman** give the classical normalized adjunction and the evaluation and reconstruction proof in the conventions cited here. [Classical sources](sources/SOURCES.md#ch07-jacquet-adjunction-sources)
+- **Levent Alpöge with Claude** supply the A2 block construction and its nonzero witness, the parallel block evaluation and GroundTheory equivalences, and the algebraic unitary-group application. **Mathlib contributors** supply the community representation, linear map and quotient infrastructure. [Declaration map and archive pin](sources/SOURCES.md#ch07-jacquet-adjunction-sources)
+- **Hongmin Li with OpenAI Codex** wrote the complete textbook proof with naturality, the two hand calculations and the sign checks, and traced the concrete consumers at the recorded local reading limits. Independent mathematical review and Lean kernel replay are open. [Chapter](chapters/07-normalized-jacquet-frobenius-adjunction.md)
+
 ## Chapter 18 cofactor reduction and mixed logarithmic density (2026-12-07)
 
 **Formalization and classical references.** Levent Alpöge with Claude supplies the A2 mixed discriminant, cofactor and coordinate integral proofs. Mathlib contributors supply determinant, differential and integration tools. Jean-Pierre Demailly records the normalized Lelong–Poincaré identity and integration by parts, and R. B. Bapat is cited for classical mixed discriminants. [Source register](sources/SOURCES.md#ch18-mixed-log-cofactor-sources)

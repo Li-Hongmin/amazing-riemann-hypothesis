@@ -2516,6 +2516,8 @@ The [mirabolic quotient comparison supply](#mirabolic-quotient-comparison-supply
 
 #### 7.4.3.19 Why normalized Jacquet modules have finite length
 
+The [first adjunction companion](07-normalized-jacquet-frobenius-adjunction.md) proves the full natural Hom isomorphism behind the nonzero map used in Step 1.
+
 **Motivation.** A Bruhat filtration has finitely many cells. The representation attached to one cell can still have many subquotients. In Theorem 7.3z the row modules are Jacquet modules of the original factors, and the expansion requires a finite set of their irreducible classes. In a cuspidally induced representation, particular Jacquet modules have only simple or zero layers. Those modules together detect every strict inclusion in the module whose length we want to bound.
 
 **Example 1. The upper Borel of $\mathrm{GL}_2$.** Let $\nu=|\cdot|_F$ and write $I(\chi_1,\chi_2)$ for normalized induction of two smooth characters. For $t=\operatorname{diag}(a,d)$, conjugation on the radical sends $x\mapsto(a/d)x$, giving $\delta_B(t)=|a/d|_F$. Evaluation at $1$ on the closed cell gives the quotient $\chi_1\boxtimes\chi_2$ after normalized coinvariants. It is onto because a section supported on $BK$ with value $1$ at $1$ exists for a sufficiently small compact open $K$ on whose intersection with $B$ the inducing character times $\delta_B^{1/2}$ is trivial.
