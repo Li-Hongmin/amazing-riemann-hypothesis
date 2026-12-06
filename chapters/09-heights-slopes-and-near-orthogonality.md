@@ -91,6 +91,9 @@ quotient slope** $\mu_{\min}(L) := \inf_{Q \neq 0} \mu(Q)$:
 
 ## 9.2 Worked examples
 
+For skew rank-two and rank-three lattices, a stable hexagonal plane, and the construction of the
+canonical flag over a number field, see the [Harder–Narasimhan companion](09-harder-narasimhan-slope-filtration.md#worked-examples).
+
 Let us work out two concrete rank-$2$ examples by hand, directly mirroring two explicit `example` /
 test constructions built inside the Lean archive itself [Lean, read]!
 

@@ -974,10 +974,15 @@ bases is block diagonal. $\square$
 
 The saturated case of (2) is the archive input `DegQuot`
 (`src/Formalism/LatticeSlopes/Statement.lean:83–86`). It is supplied as `degQuot`
-(`src/Formalism/LatticeSlopes/ExistsSaturatedSlopeEqMuMax.lean:26`), whose proof we have not read,
-and used through `deg_eq_deg_add_deg_quot` (`:45–47`) [Lean]. The torsion-free quotients of the
-canonical filtration appear in [Bost1996, Prop. A.1, p. 148]. Example 6.8(c) shows that the
-hypothesis `IsSaturated` cannot be dropped.
+(`src/Formalism/LatticeSlopes/ExistsSaturatedSlopeEqMuMax.lean:26`)
+and used through `deg_eq_deg_add_deg_quot` (`:45–47`). The proof body
+`LatticeSlopesProofs/DegQuot.lean:76–298` constructs a basis from the kernel and quotient lifts,
+proves discreteness of the projection, and factors the Gram determinant [Lean, read]. The companion
+follows the same quotient construction through maximal-slope attainment and the canonical filtration.
+[The Harder–Narasimhan filtration](09-harder-narasimhan-slope-filtration.md#degree-additivity-and-the-seesaw)
+
+The torsion-free quotients of the canonical filtration appear in [Bost1996, Prop. A.1, p. 148].
+Example 6.8(c) shows what changes when `IsSaturated` fails.
 
 **Proposition 6.10 (`s_lower5`, with its full hypotheses).** *Let `D : Data U0 W Top m f`,
 `C : Consts` and $X'' \in \mathbb R$, with every $W(u_0)$ finite and nonempty. Assume*
