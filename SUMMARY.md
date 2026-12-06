@@ -441,6 +441,7 @@
   - [17 companion. Poisson summation on a shifted lattice](chapters/17-shifted-lattice-poisson.md)
   - [17 companion. Schwartz seminorms and the Fourier transform](chapters/17-schwartz-fourier-seminorms.md)
   - [17 companion. Gaussian frequency cutoffs and Fourier exchange](chapters/17-gaussian-frequency-cutoffs-and-fourier-exchange.md)
+  - [17 companion. Bochner Fubini from L¹](chapters/17-bochner-fubini-from-l1.md)
   - [17 companion. Fundamental domains and covolume integration](chapters/17-fundamental-domains-and-covolume-integration.md)
   - [17 companion. Roth’s theorem on three-term arithmetic progressions](chapters/17-roth-three-term-progressions.md)
   - [17 companion. Cauchy–Davenport in a prime cyclic group](chapters/17-cauchy-davenport.md)

@@ -64,6 +64,8 @@ $$
 $$
 Both transforms in (2) use the negative phase. The exchange transposes the pairing and is bilinear. $\square$
 
+The [Bochner Fubini companion](17-bochner-fubini-from-l1.md#theorem-bochner-fubini) proves the section and $L^1$ assertions used in this exchange, and gives the continuous-linear-map rule for the two fixed slots.
+
 ### Lemma 2. Removing the Gaussian multiplier
 
 If $h\in L^1(V;E)$, then $\int_V m_c(\xi)h(\xi)\,d\xi\to\int_V h(\xi)\,d\xi$ as $c\to+\infty$.

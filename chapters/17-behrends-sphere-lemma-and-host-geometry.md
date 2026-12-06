@@ -1921,6 +1921,8 @@ The [periodic ideal-lattice companion](17-periodic-ideal-lattice-sums.md) proves
 
 The Euclidean [Gaussian frequency cutoff companion](17-gaussian-frequency-cutoffs-and-fourier-exchange.md) follows the separate Bochner exchange and limit for an integrable input and integrable Fourier transform, such as a Schwartz window.
 
+The [Bochner Fubini companion](17-bochner-fubini-from-l1.md) proves the integration theorem and the continuous-linear-map rule used in that exchange.
+
 The input to §17.4.13 is a count **in each ray class**. A finite quotient bounds the number of classes. A different calculation counts the ideals of each norm inside a class. In the imaginary quadratic construction the latter is a count of points in a translated planar lattice. The covolume changes with the chosen ideal representative, and the conversion from generator norm to ideal norm cancels that change. This yields one density for the entire family.
 
 **Examples. [Expository]** All norm fibres in the following examples are given by the formulas below, including empty fibres.
