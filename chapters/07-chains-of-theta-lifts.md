@@ -2013,6 +2013,8 @@ In A2, `DualAverage.exists_invariant_form` averages a scalar linear functional a
 
 #### 7.4.3.13 Invariant complements of admissible smooth representations
 
+The [orthogonal splitting companion](07-unitary-admissible-splitting.md) uses the same fixed-space argument with an abstract subgroup family, computes the layers of a character sum over $\mathbb Z_p$, and follows the separate matched-plane theta-lift application.
+
 A nonzero submodule of an induced representation can contribute an irreducible constituent to a Jacquet module. To turn a multiplicity-one bound into irreducibility, one needs a second contribution whenever the original submodule is proper. An invariant complement provides that second submodule. The positive form supplied by normalized induction in §§7.4.3.11–12 gives orthogonality. Finite-dimensional fixed spaces ensure that the orthogonal projection lands in the original smooth module.
 
 **Example 1. A compact open subgroup that moves vectors of the submodule.** Give $G=S_3$ the discrete topology. It acts on $V=\mathbb C^3$ by permuting coordinates and preserves the standard Hermitian form. Take $K=\langle(12)\rangle$ and $W=\{(x,y,z):x+y+z=0\}$. Then $V^K=\{(a,a,b):a,b\in\mathbb C\}$ and $W^K=\mathbb C(1,1,-2)$. For $v=(2,2,-1)$ and $b=(1,1,-2)$, the projection coefficient is $B(v,b)/B(b,b)=6/6=1$. Hence $v=b+(1,1,1)$. The vector $y=(1,0,-1)$ is in $W$ and is moved by $K$. Its orbit sum is $y+(12)y=(1,1,-2)$. The residual pairs equally with both orbit vectors, so the zero pairing with their sum gives the zero pairing with $y$. For any $v=(x_1,x_2,x_3)$, the complementary component is $((x_1+x_2+x_3)/3)(1,1,1)$. This formula is equivariant even under $(23)$, which does not normalize $K$.

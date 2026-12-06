@@ -184,6 +184,7 @@
   - [7.4.3.37.1. Quadratic cancellation of the Gram defect](chapters/07-unitary-newton-gram-defect.md)
   - [Normalized induction and Jacquet modules](chapters/07-normalized-induction-reading-guide.md)
   - [Normalized Jacquet modules and Frobenius reciprocity](chapters/07-normalized-jacquet-frobenius-adjunction.md)
+  - [Orthogonal splitting of smooth admissible unitary representations](chapters/07-unitary-admissible-splitting.md)
   - [Finite character projection and the original Gram class](chapters/07-finite-character-projector.md)
   - [The self-dual lattice attached to an integral Gram matrix](chapters/07-integral-gram-self-dual-lattice.md)
   - [Finite Gram-class representatives and separating characters](chapters/07-finite-gram-class-representatives.md)

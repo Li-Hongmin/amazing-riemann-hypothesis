@@ -6053,3 +6053,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical literature.** Élie Cartan's 1894 thesis states both criteria in terms of a characteristic-polynomial coefficient. Pavel Etingof's MIT 18.745 notes give the modern forms and the rational interpolation proof of the trace lemma. [Printed references](sources/SOURCES.md#ch12-cartan-trace-sources)
 - **Formal sources.** Janos Wolosz authored the pinned Mathlib Cartan criterion file and its adjoint polynomial bridge. Oliver Nash authored the associated trace and Killing form files. The archive's distinct real matrix trace construction is credited to the A2 release by Levent Alpöge with Claude. [Declaration and archive references](sources/SOURCES.md#ch12-cartan-trace-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the block interpolation, scalar descent and radical arguments, with exact adjoint matrices and hypothesis checks. [English companion](chapters/12-cartan-trace-criteria.md)
+
+### Chapter 7 · Orthogonal splitting at finite fixed levels
+
+- **Classical source.** William Casselman's 1 May 1995 draft records finite compact-open orbits and the orthogonal splitting of an admissible unitary representation. [Source register](sources/SOURCES.md#ch07-unitary-admissible-splitting-sources)
+- **Archive.** Levent Alpöge with Claude formalizes the finite-index subgroup-family argument and uses it in the matched-plane invariance proof. [Declarations](sources/SOURCES.md#ch07-unitary-admissible-splitting-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance adapts the fixed-space argument of §7.4.3.13 to this subgroup family and gives the non-diagonal Gram system, conductor filtration and explicit admissibility boundary. [Companion](chapters/07-unitary-admissible-splitting.md)
