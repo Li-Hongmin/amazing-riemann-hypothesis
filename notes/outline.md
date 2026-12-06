@@ -1678,6 +1678,10 @@ Artin independence gives spanning by embedding columns. Specializing the group d
 
 **P9 Hermitian metric background [Expository].** The [companion](../chapters/09-logarithms-and-compression.md) takes an orthonormal frame, diagonalizes the compressed positive form and proves the exponential tangent gap column by column. Equality gives the invariant image used by `ss_of_harm`. The chapter follows that call and gives worked strict, equality and nonisometric cases. [Sources](../sources/SOURCES.md#ch09-log-compression-sources)
 
+### Chapter 9 · Harmonic conjugation and logarithmic energy
+
+This P9 companion proves the existence of a common harmonic model for a finite inverse-paired family with full linear span. It follows the A2 determinant-one compact sublevel, spectral trace estimate and square-zero variations through to the two model calls in Chapter 12. [Companion](../chapters/09-harmonic-conjugation-and-energy.md) · [Sources](../sources/SOURCES.md#ch09-harmonic-conjugation-sources)
+
 ### Chapter 13 Hilbert finiteness for matrix invariants
 
 This P18 classical companion proves finite homogeneous generation for left matrix invariants with the original `IsReynolds` witness given. It follows ambient ideal extraction, Reynolds on coefficients, and strict degree induction after taking homogeneous components. The cyclic scalar and common sign calculations illustrate generation, with modular translation and a linear projection as hypothesis checks. The Chapter 9 connection follows `exists_finite_family` through the invariant tensor to `cf_of_ss`. [Companion](../chapters/13-hilbert-finiteness-of-invariants.md) · [Sources](../sources/SOURCES.md#ch13-hilbert-finiteness-sources)

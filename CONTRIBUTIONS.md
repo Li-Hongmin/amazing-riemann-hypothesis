@@ -6081,6 +6081,14 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Archive.** Levent Alpöge with Claude supplies the commutative-ring proof, the skew difference and their formal applications. [Declaration locations](sources/SOURCES.md#ch12-cayley-chart-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the ordered calculations, the projection, two examples and the characteristic-two and integral boundaries. [English companion](chapters/12-cayley-transform-and-unitary-charts.md)
 
+<a id="ch09-harmonic-conjugation-contributions"></a>
+
+### Chapter 9 · Harmonic conjugation and logarithmic energy
+
+- **Formal source.** Levent Alpöge with Claude supplies the A2 compact minimum and square-zero variation proof and its two uses in the diagonal-tensor argument. [Pinned declarations](sources/SOURCES.md#ch09-harmonic-conjugation-sources)
+- **Classical and community sources.** Nicholas J. Higham and Lijing Lin give the matrix-function and similarity background. Mathlib contributors supply the formal spectral, determinant, interpolation and compactness infrastructure. [Source register](sources/SOURCES.md#ch09-harmonic-conjugation-sources)
+- **Book exposition [Expository].** Hongmin Li with OpenAI Codex assistance gives the full hand proof of the A2 existence theorem, the two worked planar families and the hypothesis tests. [English companion](chapters/09-harmonic-conjugation-and-energy.md)
+
 <a id="ch09-log-compression-contributions"></a>
 
 ### Chapter 9 · Logarithms and compression

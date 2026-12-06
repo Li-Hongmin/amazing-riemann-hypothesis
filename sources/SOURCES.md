@@ -15,6 +15,26 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch09-harmonic-conjugation-sources"></a>
+
+### Chapter 9 · Harmonic conjugation and logarithmic energy
+
+A2 by Levent Alpöge with Claude, joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Read on 2026-12-07. Paths below refer to `lean/src/Development/AbelianVarietyTheory/`, with proof files under `Proofs/AdelicLatticeProofs/`. [Archive provenance](#a2) · [English companion](../chapters/09-harmonic-conjugation-and-energy.md) · [Contributions](../CONTRIBUTIONS.md#ch09-harmonic-conjugation-contributions)
+
+| Declaration | Pinned body and its use |
+| --- | --- |
+| `IsLog`, `Harm` | `Definitions/AdelicHermitianForms/AdelicPair.lean:50–55`. A simultaneous unitary spectral witness and a zero sum on the original finite index set. |
+| `exists_isLog_gram`, `isClosed_isLog` | `ExistsIsHermitianLogOfPosDefGram.lean:8–21`, `IsClosedIsHermitianLogOfPosDef.lean:8–64`. Positive Gram spectra give logarithms, and compact unitary coordinates give a closed relation. |
+| `entries_le_of_energy_le`, `entries_bounded_of_conj_spanning_bounded` | `MatrixEntriesBoundedOfHermitianLogTraceSqLe.lean:8–66`, `EntriesBoundedOfConjSpanningBounded.lean:8–51`. Bound conjugated matrices by the trace energy, then express matrix units and bound the determinant of a scalar multiple of the inverse conjugator. |
+| `exists_energy_min` | `ExistsEnergyMin.lean:14–116`. Scalar determinant normalization, adjugate coordinates and a compact sublevel in the joint conjugator/log space. |
+| `log_sq_le_tangent_add_sq`, `LogSqVar.first_variation` | `LogSqLeTangentAddSq.lean:9–65`, `HermitianLogTraceSqFirstVariationBound.lean:13–293`. A positive lower bound on both spectra permits the scalar estimate, and squared overlaps transfer it to a matrix trace. |
+| `exists_conj_harm_of_span`, `GlobalTheory.T.exists_conj_harm_of_span'` | `ExistsConjHarmOfSpan.lean:12–421`, `ExistsConjHarmOfSpanStatement.lean:7–8`. Polynomial logarithm transport gives trace cancellation. The quartic Gram expansion along square-zero paths and the two real signs of the parameter force all the required trace tests. |
+| `ss_kronecker_of_span_top` | `IsCompletelyReducibleKroneckerOfSpanEqTop.lean:24–83`, with the two model calls at 53–54. The same inverse-closed index set is used in both factors, and the diagonal tensor has its own finite span witness. [Existing tensor proof](../chapters/12-finite-spans-diagonal-tensors.md) |
+
+**Classical matrix functions.** Nicholas J. Higham and Lijing Lin, *Matrix Functions: A Short Course*, MIMS EPrint 2013.73 (2013). Definition 3.2 on printed p. 5 (PDF p. 6) gives polynomial interpolation, and §3.1.6 and Theorem 3.4(a) on printed p. 7 (PDF p. 8) give the principal-log convention and similarity law. These references give the matrix-function background for the finite spectral calculation. The compact minimum and square-zero tests above are read from A2. Retrieved 2026-12-06 UTC, PDF SHA-256 `0fc0db739c9cda7f9b7d914dcd953f221c6593a269fc0ac7dfb8b6998155af0a`. [Manchester record](https://eprints.maths.manchester.ac.uk/2067/) · [Interpolation](https://eprints.maths.manchester.ac.uk/2067/1/paper.pdf#page=6) · [Logarithm and similarity](https://eprints.maths.manchester.ac.uk/2067/1/paper.pdf#page=8)
+
+**Evidence.** The chapter proves the finite-dimensional theorem by hand [Expository], with the named A2 bodies [Lean, read]. The finite example checks [Checked] and inherited V8 reachability [Checked] concern their respective objects. The existing single-root export reaches the main existence theorem, its wrapper, the minimum, the first variation and the tensor consumer. The book uses the standard Hermitian spectral theorem and finite-dimensional compactness. A line-by-line reading of the deeper Mathlib dependency chain, local Lean kernel replay and independent review of this companion remain [Open]. [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) · [Inherited export](#ch12-diagonal-tensor-sources)
+
 <a id="ch09-log-compression-sources"></a>
 
 ### Chapter 9 · Logarithms and compression

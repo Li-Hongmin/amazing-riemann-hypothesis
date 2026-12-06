@@ -94,6 +94,10 @@ quotient slope** $\mu_{\min}(L) := \inf_{Q \neq 0} \mu(Q)$:
 For skew rank-two and rank-three lattices, a stable hexagonal plane, and the construction of the
 canonical flag over a number field, see the [Harder–Narasimhan companion](09-harder-narasimhan-slope-filtration.md#worked-examples).
 
+<a id="harmonic-conjugation-of-matrices"></a>
+
+A common Hermitian metric can balance the Gram logarithms of a finite inverse-paired matrix family with full linear span. The existence proof attains a logarithmic energy minimum and tests it along square-zero variations. [Harmonic conjugation and logarithmic energy](09-harmonic-conjugation-and-energy.md)
+
 <a id="finite-dimensional-logarithmic-compression"></a>
 
 The [logarithmic compression companion](09-logarithms-and-compression.md) compares the
