@@ -2,7 +2,7 @@
 
 # Ingham's zero-density estimate and primes in short intervals
 
-> **[Expository]** Classical companion to [Chapter 4](04-auxiliary-prime-pairs-and-host-fields.md). Let $N(\sigma,T)$ count the zeros of $\zeta$ with real part at least $\sigma$ and height at most $T$. This page proves Ingham's estimate $N(\sigma,T)\ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^{9}$. The proof combines a mollified zero detector, the Montgomery–Vaughan mean value theorem and the fourth moment of $\zeta$ on the critical line. The fourth moment is cited, not proved. Ingham's own power of the logarithm is $5$, and we cite it. The page then proves that a density bound $T^{A(1-\sigma)}$, together with a zero-free region wider than de la Vallée Poussin's, puts primes in every interval $[x,x+x^\theta]$ with $\theta>1-1/A$. It states the exponents $5/8$ (Ingham), $7/12$ (Huxley) and $17/30$ (Guth–Maynard) with their sources. The last section compares the classical theorem with the zero-density statements in the archive: the box count `ZeroDensityBox` of Definition 4.3 and the spaced counts `Count0`, `Count1` and `LogDensityM` of §§4.10.28–4.10.29.
+> **[Expository]** Classical companion to [Chapter 4](04-auxiliary-prime-pairs-and-host-fields.md). Let $N(\sigma,T)$ count the zeros of $\zeta$ with real part at least $\sigma$ and height at most $T$. This page proves Ingham's estimate $N(\sigma,T)\ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^{9}$. The proof combines a mollified zero detector, the Montgomery–Vaughan mean value theorem and the fourth moment of $\zeta$ on the critical line. The bound comes from [Theorem 5 of the critical-line moments companion](04-moments-on-the-critical-line.md#critical-line-fourth-moment). Ingham's own power of the logarithm is $5$, and we cite it. The page then proves that a density bound $T^{A(1-\sigma)}$, together with a zero-free region wider than de la Vallée Poussin's, puts primes in every interval $[x,x+x^\theta]$ with $\theta>1-1/A$. It states the exponents $5/8$ (Ingham), $7/12$ (Huxley) and $17/30$ (Guth–Maynard) with their sources. The last section compares the classical theorem with the zero-density statements in the archive: the box count `ZeroDensityBox` of Definition 4.3 and the spaced counts `Count0`, `Count1` and `LogDensityM` of §§4.10.28–4.10.29.
 
 ## Motivation
 
@@ -109,7 +109,7 @@ M_X(s)=\sum_{n\le X}\mu(n)n^{-s},\qquad a_n=\sum_{d\mid n,\ d\le X}\mu(d).
 $$
 Then $a_1=1$, $a_n=\sum_{d\mid n}\mu(d)=0$ for $2\le n\le X$, and $\lvert a_n\rvert\le d(n)$. For $\Re s>1$ the product of two absolutely convergent series gives $\zeta(s)M_X(s)=\sum_{n\ge1}a_nn^{-s}$. Constants $C,C_1,\ldots$ and the threshold $T_0$ are absolute.
 
-**Inputs consumed.** Each is proved or cited elsewhere in the book, except (4M), which is cited here.
+**Inputs consumed from the indicated pages.**
 
 - **(W) Zero windows.** For $t\ge3$ the zeros with $t\le\gamma\le t+1$ number at most $m(t)=13.3\log(t+2)+54$, with multiplicity. [Corollary 4(a) of the zero-counting page](03-riemann-von-mangoldt-zero-counting.md#corollary-4-short-windows-and-the-size-of-nt) [Expository].
 - **(G) Growth.** For $\Re s>0$, $s\ne1$: $\lvert\zeta(s)\rvert\le1+1/\lvert s-1\rvert+\lvert s\rvert(1+1/\Re s)$. Input (I4) of the [truncated-formula page](04-truncated-explicit-formula-pnt.md#definitions-and-inputs), from Lemma 4.10.15 [Lean, read]. On $\Re s=\frac12$ it gives $\lvert\zeta(\frac12+it)\rvert\le3\lvert t\rvert+5$.
@@ -117,7 +117,7 @@ Then $a_1=1$, $a_n=\sum_{d\mid n}\mu(d)=0$ for $2\le n\le X$, and $\lvert a_n\rv
 - **(S) Stirling.** For $\sigma\in[a,b]$, $\lvert\Gamma(\sigma+it)\rvert=\sqrt{2\pi}\lvert t\rvert^{\sigma-1/2}e^{-\pi\lvert t\rvert/2}(1+O_{a,b}(1/\lvert t\rvert))$ as $\lvert t\rvert\to\infty$. [Corollary 6 of the Stirling page](02-stirling-in-a-sector.md#corollary-6-every-vertical-strip) [Expository].
 - **(MV) Mean value theorem.** For $a_n$ supported on $M<n\le M+N$, $\int_{T_0}^{T_0+T}\lvert\sum a_nn^{-it}\rvert^2dt\le(T+2\pi(M+N))\sum\lvert a_n\rvert^2$. [Theorem 3 of the mean value page](04-mean-value-dirichlet-polynomials.md#mvt-theorem) [Expository].
 - **(Ga) Gallagher's lemma.** For $f$ continuously differentiable on $I=[x-\frac12,x+\frac12]$, $\lvert f(x)\rvert\le\int_I\lvert f\rvert+\frac12\int_I\lvert f'\rvert$. [Lemma 2 of the large sieve page](04-analytic-large-sieve.md#large-sieve-gallagher-lemma) with $\delta=1$ [Expository].
-- **(4M) The fourth moment.** There is $C_4$ with $\int_0^T\lvert\zeta(\frac12+it)\rvert^4dt\le C_4T\log^4T$ for $T\ge2$. Ingham proved the asymptotic $\frac1{2\pi^2}T\log^4T+O(T\log^3T)$ [Ingham1928]. The book does not prove it [Paper].
+- <a id="ingham-fourth-moment-input"></a>**(4M) The fourth moment.** [Theorem 5 of the critical-line moments companion](04-moments-on-the-critical-line.md#critical-line-fourth-moment) gives $\int_0^T\lvert\zeta(\tfrac12+it)\rvert^4\,dt\le C_4T(\log T)^4$ for every $T\ge2$ [Expository]. The type II estimate uses this inequality. Ingham’s asymptotic is recorded there [Paper].
 
 ## Lemmas
 
@@ -377,7 +377,7 @@ This is a zero-density estimate for $\zeta$ of the same shape as Theorem 1 with 
 
 All reachable paths continue `QH.stage2` ← `QH.pair_share` ← `QH.pair_exists` ← `QH.pairEx` ← … ← `allChi` ← `rhOfAll` ← `riemannHypothesis`. So both the box count and the spaced counts are used by the auxiliary-prime-pair step `PairEx` of Chapter 4. Reachability shows that a declaration is used, not which instance is used.
 
-Theorem 1, Theorem 2 and the fourth moment (4M) have no counterpart in the archive. A search of the A2 source tree (2026-12-06) for `Ingham`, `fourth_moment`, `FourthMoment`, `density_hypothesis`, `Hoheisel` and `Huxley` found nothing. The one hit for `fourthMoment` is `fourthMomentBound_nonneg`, a bound on Gram-pair quadruples in `SharpRestriction/CuspSpanNormBounds`, unrelated to $\zeta$. The identifier `short_interval` occurs only in statements about norms of prime ideals of imaginary quadratic fields, such as `GlobalTheory.T.normPrimesImagQuad_short_interval_lower_bound`; we read their statements only. The main proof therefore uses zero-density estimates of exponent $24$ for its progression theorem and never a short-interval theorem of Hoheisel–Ingham type for $\zeta$. No statement of the main chapter changes status.
+The P13 progression argument uses the exponent-$24$ density estimate described above. The archive also contains the rational progression specialization in `FirstClaimLemmaTwoFourOfLemmaTwoThree.lean:1551` and the general interval-difference estimate in `GlobalBoundRefinements.lean:473`, both with an error-size hypothesis. The critical-line fourth moment enters Proposition 7 of this companion through (4M). [Scope of the archive comparison](../sources/SOURCES.md#ch04-ingham-zero-density-sources)
 
 ## Sources and reading boundary
 
@@ -389,8 +389,8 @@ Theorem 1, Theorem 2 and the fourth moment (4M) have no counterpart in the archi
 | Lemma 4 | (Ga) and (MV) | [Expository] |
 | Lemma 5 | proof here | [Expository] |
 | Lemma 6 | (W) and Lemma 1 | [Expository] |
-| Proposition 7, Theorem 1 with $(\log T)^9$ | proof here; route of [Montgomery1971, Ch. 12] | [Expository], given (4M) |
-| (4M) fourth moment | [Ingham1928] | [Paper] |
+| Proposition 7, Theorem 1 with $(\log T)^9$ | proof here; route of [Montgomery1971, Ch. 12] | [Expository], using the listed inputs |
+| (4M) fourth-moment bound | [Theorem 5 of the critical-line moments companion](04-moments-on-the-critical-line.md#critical-line-fourth-moment) | [Expository] |
 | Theorem 1 with $(\log T)^5$ | [Ingham1940, pp. 291–292] | [Paper] |
 | Remark (2) | [Ingham1937] | [Paper] |
 | Remark (3), Corollary 3(b) | [Huxley1972]; [GuthMaynard2026] | [Paper] |
