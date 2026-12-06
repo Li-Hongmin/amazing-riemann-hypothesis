@@ -477,6 +477,7 @@
 - [18. Auditing `GlobalTheory.Published`: worked statement-fidelity case studies (`P18`)](chapters/18-auditing-the-published-layer-case-studies.md)
   - [The Chebotarev density theorem via Tschebotareff's cyclotomic crossing](chapters/18-chebotarev-cyclotomic-crossing.md)
   - [Ray-class L-functions at one](chapters/18-ray-class-l-nonvanishing.md)
+  - [Absolute convergence for ideal norms](chapters/18-ideal-norm-absolute-convergence.md)
   - [18.3.43 The same local ring on a localized spectrum](chapters/18-localization-stalk-isomorphism.md)
   - [18.3.44 The fraction field of a DVR by inverting one element](chapters/18-dvr-fraction-field-away.md)
   - [18.3.45 Pro-Sylow subgroups from finite quotients](chapters/18-pro-sylow-existence.md)

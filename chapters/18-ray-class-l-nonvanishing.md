@@ -35,6 +35,8 @@ For an integral $\beta\ne0$ with $\beta\equiv1\pmod{\mathfrak m}$, its principal
 
 Write $D_X(s)=\sum_{\mathfrak a\ne0} X(\mathfrak a)(N\mathfrak a)^{-s}$ initially on $\Re s>1$. Its absolute convergence follows from $\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-\sigma}\le\zeta(\sigma)^{[K:\mathbb Q]}$ for real $\sigma>1$. Over each rational prime $p$ there are at most $[K:\mathbb Q]$ prime ideals, all of norm $p^f$ with $f\ge1$. For finite sets of rational primes, unique factorization makes the untwisted ideal sum supported on those primes the product of the corresponding geometric factors. Each factor is at most $(1-p^{-\sigma})^{-1}$. Exhaust the primes by monotone convergence. In particular $\sum_P(NP)^{-\sigma}<\infty$.
 
+The [ideal-norm companion](18-ideal-norm-absolute-convergence.md) reads the archive’s count-and-Abel proof of this input and supplies the compact-uniform majorants for the Euler logarithm and Mellin exchange.
+
 The two analytic interfaces used in the nonvanishing proof are as follows.
 
 - **Character pole numerator.** There is an entire $Z_X$ agreeing with $(s-1)D_X(s)$ on $\Re s>1$. If $X(J)\ne1$ for a witness $J$ as above, then $Z_X(1)=0$. The next section derives this interface from the named smoothed-lattice input.

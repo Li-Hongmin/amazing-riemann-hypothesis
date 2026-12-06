@@ -113,6 +113,8 @@ Every single row of this polarity table occurs naturally among the 14 declaratio
 
 The [ray-class companion](18-ray-class-l-nonvanishing.md) reads the analytic supplier to the norm-class selector, including continuation and the value at one for nonprincipal characters.
 
+The [ideal-norm companion](18-ideal-norm-absolute-convergence.md) gives the absolute convergence and Mellin majorants used to start that argument and follows their production through Mathlib’s ideal count and Abel estimate.
+
 The [cyclotomic crossing companion](18-chebotarev-cyclotomic-crossing.md) reads the degree-one prime supplier, proves the Dirichlet density theorem, and traces how the norm label supplies the Frobenius condition without global Artin reciprocity.
 
 ### 18.2.1 Motivation: separating proof wrappers from `Prop` definitions
