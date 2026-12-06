@@ -504,6 +504,7 @@
   - [Resolution fibres and sheet-sum comparison](chapters/18-resolution-fibres-and-sheet-sum-comparison.md)
   - [Weighted area formula and integrable sheet sums](chapters/18-weighted-area-formula-and-integrable-sheet-sums.md)
   - [Ray-class L-functions at one](chapters/18-ray-class-l-nonvanishing.md)
+  - [The entire Mellin numerator of a smoothed sum](chapters/18-smoothed-mellin-entire-numerator.md)
   - [Absolute convergence for ideal norms](chapters/18-ideal-norm-absolute-convergence.md)
   - [18.3.43 The same local ring on a localized spectrum](chapters/18-localization-stalk-isomorphism.md)
   - [18.3.44 The fraction field of a DVR by inverting one element](chapters/18-dvr-fraction-field-away.md)

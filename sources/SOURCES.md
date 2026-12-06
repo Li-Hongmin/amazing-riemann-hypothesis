@@ -11301,6 +11301,7 @@ Source IDs A2 (Levent Alpöge with Claude, 2026, joined archive) and M0 (Mathlib
 ### Chapter 18
 <a id="publication-sources-chapter-18"></a>
 
+- [Chapter 18 fixed-weight Mellin numerator](../chapters/18-smoothed-mellin-entire-numerator.md) · [Source record](#ch18-smoothed-mellin-entire-sources)
 - [Chapter 18, §18.3.5](../chapters/18-auditing-the-published-layer-case-studies.md#1835-local-conditions-and-the-selmer-exact-sequence) · [Chapter 18 §18.3.5 Selmer exactness and Greenberg–Wiles](#chapter-18-1835-selmer-exactness-and-greenbergwiles)
 - [Chapter 18, §18.3.6](../chapters/18-auditing-the-published-layer-case-studies.md#1836-the-unramified-local-condition-and-its-dual) · [Chapter 18 §18.3.6 Local Tate duality and the unramified condition](#chapter-18-1836-local-tate-duality-and-the-unramified-condition)
 - [Chapter 18, §18.3.7](../chapters/18-auditing-the-published-layer-case-studies.md#1837-local-euler-characteristics-away-from-the-residue-prime) · [Chapter 18 §18.3.7, local Euler characteristic](#chapter-18-1837-local-euler-characteristic)
@@ -30127,7 +30128,7 @@ Levent Alpöge with Claude's [A2 archive](#a2) supplies the Lean proofs. The joi
 | `InertiaEigenvalues/ExistsContinuousNormCharLFunctionNeZeroOneStatement.lean` | `4e4bcde17770a68bc1773cd26a4d6ce55b90e5636f2c0c1748dce0b7fb289693` |
 | `InertiaEigenvalues/ExistsPrimeAbsNormEqOfIrreducibleCyclotomic.lean` | `668fe9a84c3d1c1ff05a136101f40831136d868f7e03afccbdb9a4aabdc887ed` |
 
-The [Chapter 17 declaration map](#ch17-coprime-class-representatives-sources) records the later source reading of the coprime-representative producer and its use in the smoothed estimate. The underlying lattice estimate, archive Mellin integral, summability and helper Euler-product producers, norm-sign and prime-witness producers, separate positive zeta residue, and downstream summability retain [Lean]. For the classical pole and residue the companion uses Chapter 2. [Dedekind zeta continuation](../chapters/02-functional-equations-and-primitive-characters.md#dedekind-zeta-continuation)
+The [Chapter 17 declaration map](#ch17-coprime-class-representatives-sources) records the later source reading of the coprime-representative producer and its use in the smoothed estimate. The [fixed-weight Mellin source record](#ch18-smoothed-mellin-entire-sources) gives the later reading of the archive integral and its direct consumer. The lattice estimate and norm summability have their own companion readings. The helper Euler-product producers, norm-sign and prime-witness producers, separate positive zeta residue, and downstream summability retain their stated scope. For the classical pole and residue the companion uses Chapter 2. [Dedekind zeta continuation](../chapters/02-functional-equations-and-primitive-characters.md#dedekind-zeta-continuation)
 
 Classical references were checked online on 2026-12-06.
 
@@ -30204,6 +30205,23 @@ Classical references checked online on 2026-12-06.
 - Andrew V. Sutherland, MIT 18.785 Fall 2018, Lecture 18, printed pp. 3–4, gives the rational-prime comparison and the Gaussian Euler factors. Lecture 19, Corollary 19.6 and Theorem 19.8, gives the geometric ideal count. Lemma 19.9 records the partial-summation integral. [Lecture 18](https://math.mit.edu/classes/18.785/2018fa/LectureNotes18.pdf#page=4) · [Lecture 19](https://math.mit.edu/classes/18.785/2018fa/LectureNotes19.pdf#page=7)
 - J. S. Milne, *Algebraic Number Theory*, Theorem 3.41 and Example 3.44, printed pp. 62–64, gives the monogenic prime-ideal factorization test and the quadratic cases. [Author PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=64)
 - Alessandro Masullo, *The Music of the Primes*, Chapter 3, §§3.2–3.3, gives the global and local idelic zeta context. [Pinned draft](#a4)
+
+<a id="ch18-smoothed-mellin-entire-sources"></a>
+
+## Chapter 18 companion · The entire Mellin numerator of a smoothed sum
+
+The [A2 archive](#a2) by Levent Alpöge with Claude is pinned by joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The following paths are relative to `lean/src/Development/AbelianVarietyTheory/Proofs/AdelicLatticeProofs/`. [Companion and declaration table](../chapters/18-smoothed-mellin-entire-numerator.md#lean-declarations-and-reading-boundary)
+
+| File and fixed locator | SHA-256 and reading |
+|---|---|
+| `ExistsEntireMellinSmoothedDirichletSum.lean:9–245` | `7f45fa9f6e26ea8af9c3439f3f74b25cb8af3148b037bfdc9e56090b3b104083`. [Lean, read] All six production bodies, including the finite-scale majorant, absolute integral exchange, local integrability at the cutoff and numerator construction. |
+| `IdealCharacterLSeriesContinuation.lean:148–238` | `e444d2828e8512d86ab9808403339e94ebb2c8ba8e52aac30b70370407d97b42`. [Lean, read] Rechecked the fixed-weight specialization at 150–192. The representative change and quotient gluing retain the ray-class companion's prior reading. |
+
+- **Mathlib [Lean, read].** David Loeffler's `MellinTransform.lean` gives the integrability predicate and kernel at 44–46 and 89–92, dilation at 62–73 and 133–152, additivity and scalar compatibility at 108–111 and 163–166, the strip criterion and logarithmic derivative at 188–283 and 290–406, and the cutoff power at 438–459. SHA-256 `81851086004a6e5424da555061a4b2f9d2e7cece148d9d49c3537a05adba73ff`. [Pinned Mathlib Mellin module](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/MellinTransform.lean)
+- **Mathlib [Lean, read] locally.** `continuousOn_tsum` at 116, `integral_tsum_of_summable_integral_norm` at 111 and `integral_comp_mul_right_Ioi` at 1201 give the M-test, the integrable norm sum and the positive dilation. `hasDerivAt_integral_of_dominated_loc_of_deriv_le` supplies the dominated differentiation interface used by the Mellin module. The underlying uniform convergence, Bochner integration and parameter integral machinery are named library inputs. [FunctionSeries](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Normed/Group/FunctionSeries.lean#L116) · [DominatedConvergence](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean#L111) · [IntegralEqImproper](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntegralEqImproper.lean#L1201) · [ParametricIntegral](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Calculus/ParametricIntegral.lean#L288)
+- **Classical references.** The NIST DLMF records the Mellin convention and analytic strip in §1.14(iv), splitting at the endpoints and extension in §2.5(i)–(ii), and the zeta value used in the lattice example in §25.6(i). These entries were checked online on 2026-12-07 (UTC+8). [Mellin definition and strip](https://dlmf.nist.gov/1.14#iv) · [Endpoint splitting](https://dlmf.nist.gov/2.5) · [Zeta values](https://dlmf.nist.gov/25.6.E1)
+
+The ideal norm and periodic lattice chapters supply the two hypotheses for the application. The fixed-weight proof, two hand calculations and finite-order counterexample are the book's exposition. The source reading is author-level. Independent mathematics review and kernel replay remain pending. [Ideal norms](../chapters/18-ideal-norm-absolute-convergence.md) · [Periodic ideal lattices](../chapters/17-periodic-ideal-lattice-sums.md) · [Ray-class continuation](../chapters/18-ray-class-l-nonvanishing.md)
 
 <a id="ch18-prime-interfaces-sources"></a>
 

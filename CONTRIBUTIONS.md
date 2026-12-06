@@ -5802,6 +5802,13 @@ Harder and Narasimhan supply the curve filtration, Stuhler and Grayson the latti
 
 Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs, the real relative maximization path, and the arithmetic exact-sequence and conditional canonical-filtration proofs. Hongmin Li with AI assistance (OpenAI Codex) supplies the hand proofs of the two arithmetic input statements, the polygon argument, and the skew, hexagonal, Gaussian-integer, torsion and tensor calculations [Expository]. [Companion](chapters/09-harder-narasimhan-slope-filtration.md) · [Source register](sources/SOURCES.md#ch09-harder-narasimhan-sources)
 
+### Chapter 18 companion · The entire Mellin numerator of a smoothed sum
+
+- **Classical sources.** The NIST DLMF editors record the Mellin convention, strip of analyticity and endpoint splitting. [Classical references](sources/SOURCES.md#ch18-smoothed-mellin-entire-sources)
+- **Archive authors.** Levent Alpöge with Claude supply the fixed-weight Lean construction and its application to ideal characters. [Declaration table](chapters/18-smoothed-mellin-entire-numerator.md#lean-declarations-and-reading-boundary)
+- **Mathlib contributors.** David Loeffler authored the Mellin module supplying the dilation, strip and cutoff lemmas. Other Mathlib contributors supply the analytic library interfaces listed in the source register. [Pinned sources](sources/SOURCES.md#ch18-smoothed-mellin-entire-sources)
+- **Hongmin Li with OpenAI Codex assistance [Expository].** The companion writes out the compact-uniform estimates, computes two examples and a finite-order obstruction, and matches the fixed-weight proof to its actual Lean consumer. [Companion](chapters/18-smoothed-mellin-entire-numerator.md)
+
 ### Chapter 18 companion — Ray-class L-functions at one
 
 - **Classical sources.** Edmund Landau supplies the nonnegative-coefficient principle. Kiran Kedlaya gives the Taylor-series proof for Dirichlet series. Andrew V. Sutherland gives the ray class setup and the continuation near one. The DLMF editors record the Dirichlet normalization. [Classical references](sources/SOURCES.md#ch18-ray-class-l-nonvanishing-sources)
