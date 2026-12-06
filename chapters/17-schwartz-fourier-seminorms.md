@@ -101,6 +101,16 @@ p_{r,\gamma}(f).
 $$
 Lemma 1 gives smoothness and this estimate gives Schwartz membership. Complex linearity follows from the absolute integrals. For finitely many output seminorms with assigned positive tolerances, take the union of their finite sets of input seminorms. Making all the latter smaller than a common positive bound ensures all the output tolerances. Thus the map is continuous at zero and, by linearity, everywhere. The equivalent radial family gives continuity for the Mathlib topology. $\square$
 
+**Absolute integrals of the output derivatives.** For any integer $R>d$, apply the moment estimate of Lemma 1 to $\widehat f$, which is now known to be Schwartz. The theorem bounds the seminorm on the right by a finite collection from the original input. In particular, for all $r\ge0$ integral and every $\beta$,
+$$
+\int_V\|\xi\|^r|\partial^\beta_\xi\widehat f(\xi)|\,d\xi
+\le J_R p_{R+r,\beta}(\widehat f)
+\le J_R C_{d,M,R+r,\beta}
+\max_{\substack{0\le j\le M+|\beta|\\|\gamma|\le R+r}}
+p_{j,\gamma}(f).
+$$
+At $r=0$ this gives an $L^1$ estimate for each transform derivative, in addition to the uniform bound in Lemma 1.
+
 ### The estimate in the pinned implementation
 
 The source treats all $n$ frequency derivatives as a continuous $n$-linear map. In direction slots $h_1,\ldots,h_n$ the integrand multiplier at $x$ is $(-2\pi i)^n\prod_j\langle x,h_j\rangle$. Multiplying by $f(x)$ gives a map with norm at most $(2\pi)^n\|x\|^n|f(x)|$. Spatial differentiation distributes among the linear factors and $f$. The estimate uses the falling factorial of $n$ for derivatives of the linear factors and the bilinear product rule for the remaining factor. After integration by parts, it bounds the frequency seminorm by a constant times the finite sum of
