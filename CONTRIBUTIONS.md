@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 10 tame cup products and the inertia–Frobenius pairing (2026-12-06)
+
+**Classical sources.** J. S. Milne's *Class Field Theory* gives the arithmetic reciprocity convention, the valuation-boundary invariant and the character–Kummer cup. His *Arithmetic Duality Theorems* records the classical local duality used for context. [Sources and original pages](sources/SOURCES.md#ch10-tame-cup-pairing-sources)
+
+**Archive and existing book readings.** The Alpöge–Claude A2 archive supplies the tame quotient, scalar invariant comparison and arbitrary-pairing producer. Earlier book contributors traced the tame quotient, local-invariant transport and the global invariant sum. This companion consumes those established inputs. [Source register](sources/SOURCES.md#ch10-tame-cup-pairing-sources)
+
+**Hongmin Li with Codex [Expository].** Wrote the companion proof from the finite cocycle through the local invariant. The cubic and quartic calculations test the order of the cup, the two invariant coordinates and the even-modulus coboundary. The chapter follows the same unit through the direct consumer and clarifies the signs in the older examples. The archive reading is author-level and conditional on the named local and global inputs. [Companion](chapters/10-tame-cup-product-pairing.md)
+
 ## Chapter 1 Li criterion (2026-12-06)
 
 **Classical work.** J. B. Keiper (1992) computed the power series of log ξ(1/s) at s = 1, noted that RH makes its coefficients positive and proposed their main terms. Xian-Jin Li (1997) proved that RH holds if and only if λₙ = Σ_ρ [1 − (1 − 1/ρ)ⁿ] ≥ 0 for every n. Enrico Bombieri and Jeffrey Lagarias (1999) extended the criterion to multisets of complex numbers and gave an arithmetic formula for λₙ. Krzysztof Maślanka (2004) computed thousands of λₙ, Mark Coffey (2005) studied the archimedean and arithmetic parts, André Voros (2006) described the two asymptotic regimes, and Lagarias (2007) proved λₙ = (n/2) log n + c n + O(√n log n) under RH. A. M. Odlyzko's table of zeta zeros supplies the zeros used in the examples. [Source register](sources/SOURCES.md#ch01-li-criterion-sources)
