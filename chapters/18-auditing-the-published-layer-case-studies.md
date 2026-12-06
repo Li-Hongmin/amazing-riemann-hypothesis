@@ -4368,6 +4368,11 @@ step inside `G3.proof` that it consumes, and the unit approximation `UnitApprox.
 The order is motivation, examples, definitions, lemmas with proofs, the conditional
 comparison with its proof, and remarks on producers, consumers and reading levels.
 
+The companion [Arithmetic Poincaré–Lelong](18-arithmetic-poincare-lelong.md)
+explains the current identity behind the metric-change comparison and traces
+its use in constructing the intersection system. It gives the conditional
+resolution bridge and distinguishes its horizontal terms from finite-fibre degrees.
+
 ### 18.7.1 Motivation and two exact counts
 
 A section must pass two tests. Its coefficients must be integral in each chart, and its
@@ -4699,7 +4704,9 @@ divisor-dimension chain (`ReciprocityTheory/CommutativeAlgebra/CohenMacaulay/`,
 `BirationalGeometry/InterDivSuppAB.lean` $\to$ `InterDivSuppA.mvPolynomialInt_dimFormula`
 behind `DivSuppArithStatement`), which is read end to end at local R3 [Lean, read] in
 the Chapter 10 companion [Regular sequences, Cohen–Macaulay modules, unmixedness, and regular local rings](10-regular-sequences-and-cohen-macaulay-rings.md).
-Their remaining analytic and intersection-cycle proof bodies remain [Open]. The classical arithmetic
+The [Poincaré–Lelong companion](18-arithmetic-poincare-lelong.md) reads the local
+conditional comparison and its use in intersection existence. The deeper
+resolution and intersection-cycle inputs retain their reading boundaries. The classical arithmetic
 Hilbert–Samuel formula is cited as [Paper]. Moriwaki's theorem and Yuan's limit are
 background and do not replace the archive's named suppliers. A same-source first
 review checked five load-bearing points: the lattice model, the unit approximation,

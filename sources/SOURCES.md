@@ -30046,3 +30046,32 @@ The proof, worked examples and coprimality control are author exposition. Source
 - **[Lean, read]** [A2](#a2), Levent Alpöge with Claude. Joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The local reading covers `PurityFree.lean:8–12`, `FreeOfEtalePunctured.lean:18–80`, the completion and nonzero-scalar comparisons, the depth-three production body and the free-quotient proof. The declaration dictionary gives producer lines and the boundaries of inherited inputs for the hull, the discriminant, the two lifts and the cokernel. Read 2026-12-06 (Asia/Shanghai). [Declaration dictionary](../chapters/10-punctured-etale-algebras-and-purity.md#source-line-dictionary)
 - **[Paper]** Stacks Project, Lemma 58.21.4, Tag 0BMB, for the precise pointwise Zariski–Nagata purity statement. Lemma 58.21.3, Tag 0BMA, supplies the cover-extension comparison. Its online comment flags the need to account for components supported over the closed point when speaking of a given normal finite algebra. Lemma 10.106.6, Tag 00NT, supplies the regular local maximal Cohen–Macaulay comparison. Statements checked online on 2026-12-06 (Asia/Shanghai). [0BMB](https://stacks.math.columbia.edu/tag/0BMB) · [0BMA](https://stacks.math.columbia.edu/tag/0BMA) · [00NT](https://stacks.math.columbia.edu/tag/00NT)
 - **[Expository]** The book gives the conditional induction, two power series calculations and the depth-one counterexample. [Companion](../chapters/10-punctured-etale-algebras-and-purity.md)
+
+<a id="ch18-arithmetic-poincare-lelong-sources"></a>
+
+### Chapter 18 · Arithmetic Poincaré–Lelong
+
+- **Classical current convention [Paper].** Jean-Pierre Demailly, *Complex Analytic and Differential Geometry*, version 21 June 2012, Chapter III, (2.15), and Chapter V, (13.2), gives the scalar logarithm and the line-bundle equations. Retrieved 2026-12-06, PDF SHA-256 `d7c7654a7417e8322e5dcf8fe8ec818b4c1a18cf280b41f2df5a871b776d89a1`. [Author's PDF](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf)
+- **Arithmetic intersection precedent [Paper].** Henri Gillet and Christophe Soulé, “Arithmetic intersection theory,” *Publications Mathématiques de l’IHÉS* 72 (1990), pp. 93–174, §1.3.1, p. 103, gives the Green current of a metrized divisor in the squared-norm convention. Retrieved 2026-12-06, PDF SHA-256 `fa663fadd299576dcaaa5ba54efd10cf6a7f52ae02ff53d787956816b92f169f`. [NUMDAM original](https://www.numdam.org/item/PMIHES_1990__72__93_0/) · [DOI record](https://doi.org/10.1007/BF02699132)
+
+**A2.** Levent Alpöge with Claude, joined `lean.tar.gz` SHA-256
+`9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`.
+Paths in the following table start at `lean/src/`. Here `BG` is
+`ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry`,
+`AF` is `ReciprocityTheory/AnalyticForms`, `HI` is
+`GroundTheory/HeightsAndTheta/Heights/Intersections`, and `MP` is
+`Development/AutomorphicSpectrum/Proofs/MetricProofs`.
+[Archive publication note](https://alpo.ge/remark.pdf)
+
+| Role | Pinned archive references and reading scope |
+|---|---|
+| Statements and coordinates | `BG/InterSt.lean:9–15,60–84` reads the section, potential, degree, Stokes and arithmetic Poincaré–Lelong definitions. `BG/IsIntersectionFamily.lean:25–77,83–98,116–151,180–186` gives algebraic lengths, degree, metrics, sheet integrals and the recurrence's finite term. |
+| Density and log norm | `AF/MaIntEmpty.lean:22–41` and `BG/IsSemipositiveOn.lean:206–222` give the same polarized coefficient. `AF/PotentialTheory/IsPotentialOfFun.lean:109–161` gives atlas integration, section log norm and SNC. `AF/PlurisubharmonicFunctions/GreenCoord.lean:87–121` shows the coefficient $\Delta/(2\pi)$ and its use in normal slicing. |
+| Analytic producer route | `AF/PotentialTheory/IsPotentialPullbackStatement.lean:196–204` states the analytic supply. `AF/PotentialTheory/PLLocalStatement.lean:27` calls `PLAux.pl_global` in `IsCompatChartRestrOpen.lean:79–134`. The read assembly follows `MIntSumCont.lean:155–205`, `IsCompatChartChart.lean:20–249` and `AF/PlurisubharmonicFunctions/ProjectiveLineZeroFormHolds.lean:41–75`. Deeper analytic supplies remain [Open] for reading. |
+| Conditional arithmetic proof [Lean, read] | `BG/InterRed.lean:24–58,60–79,115–183` compares the integrals and proves `arithmeticPoincareLelong_of`. The lift, log-norm and degree-zero interfaces are in `BG/InterRes.lean:24–78`, `BG/InterRedA.lean:12–41,101–140`, and `BG/InterRedC.lean:48–80`. |
+| Supply wrappers | `BG/InterRedE.lean:21–25`, `BG/InterRedZ.lean:12–21`, `BG/InterHironaka.lean:7–21`, `BG/InterDivPush.lean:6–9` and `HI/ImportsTail.lean:10–13`. The resolution, induced atlas and weighted pushforward constructions retain their inherited status. |
+| Published and direct consumers | `Development/AutomorphicSpectrum/PublishedTheorems/Metrics₂/PoincareLelong.lean:6–7` is a definition. `HI/PDeLeSemiPos.lean:79–135` applies the identity. `HI/Assembly.lean:752–759,785–792` passes the resolution package to that consumer. `MP/IntersectionExistsOfPoincareLelong.lean:142–164` and `MP/ArithIntersectionSystemOfPoincareLelong.lean:42–48` show the subsequent conditional uses. |
+
+The book's current calculation and model examples are [Expository].
+The source readings apply at their stated local scope.
+[Chapter](../chapters/18-arithmetic-poincare-lelong.md)

@@ -1,5 +1,25 @@
 # Contributions
 
+## Chapter 18 arithmetic Poincaré–Lelong (2026-12-06)
+
+**Classical work.** Demailly presents the scalar current equation and
+its first Chern form version. Gillet and Soulé use the squared-norm
+Green current of a divisor in arithmetic intersection theory.
+[Sources and original pages](sources/SOURCES.md#ch18-arithmetic-poincare-lelong-sources)
+
+**Formalization and prior book work.** The Alpöge–Claude A2 archive
+provides the analytic atlas identity, the conditional arithmetic
+comparison and the intersection consumers. The book's existing
+§18.7 supplies the arithmetic intersection context. The Chapter 10
+Cohen–Macaulay companion identifies the adjacent divisor-dimension input.
+[Declaration map](sources/SOURCES.md#ch18-arithmetic-poincare-lelong-sources)
+
+**Hongmin Li with Codex [Expository].** Wrote the classical current
+proof, the conditional arithmetic proof commentary, the normalization
+dictionary and the projective and finite-fibre examples. The A2 reading
+is local and author-level. [Companion](chapters/18-arithmetic-poincare-lelong.md)
+
+
 ## Chapter 10 tame cup products and the inertia–Frobenius pairing (2026-12-06)
 
 **Classical sources.** J. S. Milne's *Class Field Theory* gives the arithmetic reciprocity convention, the valuation-boundary invariant and the character–Kummer cup. His *Arithmetic Duality Theorems* records the classical local duality used for context. [Sources and original pages](sources/SOURCES.md#ch10-tame-cup-pairing-sources)
