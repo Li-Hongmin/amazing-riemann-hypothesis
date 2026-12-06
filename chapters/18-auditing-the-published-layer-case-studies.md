@@ -4372,6 +4372,9 @@ The companion [Arithmetic Poincaré–Lelong](18-arithmetic-poincare-lelong.md)
 explains the current identity behind the metric-change comparison and traces
 its use in constructing the intersection system. It gives the conditional
 resolution bridge and distinguishes its horizontal terms from finite-fibre degrees.
+The [divisor pushforward companion](18-divisor-pushforward-and-fibre-densities.md)
+follows the common projection and the passage from weighted fibre
+densities to the horizontal divisor integral.
 
 ### 18.7.1 Motivation and two exact counts
 

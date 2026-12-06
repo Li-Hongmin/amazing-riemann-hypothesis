@@ -488,6 +488,7 @@
   - [The Chebotarev density theorem via Tschebotareff's cyclotomic crossing](chapters/18-chebotarev-cyclotomic-crossing.md)
   - [Degree-one prime ideals, ramification, and Frobenius selection](chapters/18-prime-interfaces.md)
   - [Arithmetic Poincaré–Lelong](chapters/18-arithmetic-poincare-lelong.md)
+  - [Divisor pushforward and fibre densities](chapters/18-divisor-pushforward-and-fibre-densities.md)
   - [Ray-class L-functions at one](chapters/18-ray-class-l-nonvanishing.md)
   - [Absolute convergence for ideal norms](chapters/18-ideal-norm-absolute-convergence.md)
   - [18.3.43 The same local ring on a localized spectrum](chapters/18-localization-stalk-isomorphism.md)

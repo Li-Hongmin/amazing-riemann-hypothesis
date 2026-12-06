@@ -1,5 +1,21 @@
 # Contributions
 
+## Chapter 18 divisor pushforward and fibre densities (2026-12-06)
+
+**Formalization.** Levent Alpöge with Claude supplies the common
+projection, the SNC checks and the assembly of the weighted divisor
+identity in A2. The existing arithmetic Poincaré–Lelong companion
+supplies the analytic identity and its arithmetic consumer.
+[Declaration register](sources/SOURCES.md#ch18-divisor-pushforward-sources)
+
+**Hongmin Li with Codex [Expository].** Wrote the proof commentary, the
+finite flat curve calculation and the integrability counterexample.
+The companion uses the Stacks Project's conventions for generic lengths,
+finite locally free rank and proper pushforward. The source reading is
+local and author-level.
+[Companion](chapters/18-divisor-pushforward-and-fibre-densities.md) ·
+[Classical references](sources/SOURCES.md#ch18-divisor-pushforward-sources)
+
 ## Chapter 18 arithmetic Poincaré–Lelong (2026-12-06)
 
 **Classical work.** Demailly presents the scalar current equation and

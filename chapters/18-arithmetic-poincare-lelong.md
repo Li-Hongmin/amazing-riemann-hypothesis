@@ -374,7 +374,9 @@ The intersection-side `PoincareLelongAlt.proof` supplies that slot
 through `resDivPush_of` with `PtsIntegrableStatement`,
 `DivPushResSideStatement` and `DivPushPointStatement`. The latter two
 compare resolved component integrals with fibre integrals and identify
-the weighted fibre densities almost everywhere.
+the weighted fibre densities almost everywhere. The [divisor pushforward
+companion](18-divisor-pushforward-and-fibre-densities.md) follows
+the common projection and the proof that assembles these inputs.
 See `InterDivPush.lean:6–9`, `InterDivPushA.lean:47–70` and
 `Heights/Intersections/ImportsTail.lean:10–13`.
 
@@ -408,8 +410,10 @@ The `BirationalGeometry/` references expand under
 Theorem 3 has a local author-level proof-body reading. The wrappers and
 the specified analytic and consumer call sites were read at their stated
 scope. Resolution construction, projection and bridge producers,
-the component-atlas producer, deeper analytic supplies, and the full
-divisor pushforward remain inherited [Open] for source review. The
+the component-atlas producer and deeper analytic supplies retain their
+reading boundaries. The [divisor pushforward companion](18-divisor-pushforward-and-fibre-densities.md) reads
+the common divisor projection and the assembly. Its resolution-side
+integral and weighted point-density inputs remain [Open] for full source review. The
 classical proofs and examples are [Expository]. Kernel replay,
 `Main` reachability, and proof-wide assessment are separate questions.
 [Source register](../sources/SOURCES.md#ch18-arithmetic-poincare-lelong-sources) ·

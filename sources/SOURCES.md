@@ -30148,3 +30148,59 @@ The companion reads Levent Alpöge and Claude's [A2 archive](#a2), joined SHA-25
 **Mathlib and the call in Chapter 17.** `Real.fourier_eq'` at pinned `Mathlib/Analysis/Fourier/FourierTransform.lean:438–440` expands the negative $2\pi i$ phase with ambient volume. The underlying torus Fourier theorem, fundamental-domain integration, lattice majorants and Schwartz Fourier construction retain their named [Lean] status. The ideal-lattice chapter's Euclidean producer calls `poissonSchwartz` on the dilated Schwartz map at `lean/src/Development/AbelianVarietyTheory/Proofs/AdelicLatticeProofs/ZlatticeTsumDilateSubIntegralLeRapid.lean:40–53`, line 46. The subsequent rapid remainder, Haar transport and common coefficient are inherited. [Mathlib interface](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/FourierTransform.html#Real.fourier_eq%27) · [Chapter 9](#ch09-euclidean-transference-sources) · [Chapter 17 ideal-lattice register](#ch17-periodic-ideal-lattice-sources)
 
 **Classical sources.** DLMF §1.8(iv), (1.8.14) gives the translated scalar formula. Koji Imamura's *An Introduction to Lattices and Theta Functions through the MacWilliams Identity*, §5 and its appendix, gives a parallel full-lattice treatment. Both were checked online on 2026-12-06. Independent mathematical review, kernel replay and Main reachability remain [Open]. [DLMF](https://dlmf.nist.gov/1.8.E14) · [Imamura](https://www.koji-imamura.org/en/resources/notes/macwilliams-11#summary-of-the-fourier-transform-and-poisson-summation-formula)
+
+## Chapter 18 companion · Divisor pushforward and fibre densities
+
+<a id="ch18-divisor-pushforward-sources"></a>
+
+Levent Alpöge with Claude, [A2](#a2), joined `lean.tar.gz` SHA-256
+`9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`.
+Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`
+are pinned by `lean/lean-toolchain:1` and `lean/lake-manifest.json:6–13`.
+Paths start at `lean/src/`. **BG** is
+`ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/`.
+**AF** is `ReciprocityTheory/AnalyticForms/`.
+**H** is `GroundTheory/HeightsAndTheta/Heights/`.
+[Companion](../chapters/18-divisor-pushforward-and-fibre-densities.md) ·
+[Arithmetic Poincaré–Lelong sources](#ch18-arithmetic-poincare-lelong-sources)
+
+| Declaration | Pinned location and reading |
+| --- | --- |
+| `IsSNC`, `HoloMap`, `locDens`, `integralWith`, `mInt`, `chartIdx`, `pushDens` | AF/`PotentialTheory/IsPotentialOfFun.lean:109–137,152–168`. Definitions read. |
+| `IsRelevant`, `IsHorizontal`, `IsArithVar`, `divSupp`, `multAt`, `divSupp_finite`, `mcPts`, `segre`, `fibre`, `IsSheet`, `sheetDensity`, `ptsIntegralAt`, `IsGoodProj`, `ptsIntegral` | BG/`IsIntersectionFamily.lean:25–50,83–84,111–145`. Definitions and finite support proof read. |
+| `DivPushCommonProjStatement`, `DivPushFibreStatement`, `projCoord`, `divFib`, `DivPushResSideStatement`, `DivPushPointStatement` | BG/`InterDivPushA.lean:10–70`. Interfaces and definitions read. The resolution-side and point-density assertions are inputs. |
+| `projOfForms`, `isGoodProj_of_intOver`, `evalAlgHom_comp_aeval_forms`, `divPushCommonProj` | BG/`InterDivPushC.lean:12–125` [Lean, read]. Normalization in the product of all horizontal rational coordinate rings. Specialization and scaling rule out a common zero on every factor. |
+| `scaleBlock_mem_zeroLocus`, `evQ`, `evQ_mk` | BG/`InterGood.lean:12–65` [Lean, read]. One-block scaling and rational evaluation. The separate single-variety `goodProjExists` at :67–147 is inherited in the earlier PL comparison. |
+| `IntOver`, `exists_isIntegralElem_linear`, `intOver_trans`, `exists_linear_normalization` | BG/`InterGoodD.lean:13–146`, BG/`InterGoodE.lean:11–89` [Lean, read] for the displayed substitution, leading-coefficient argument and descent. The two imported polynomial identities used at D:37,84 retain their inherited reading scope. |
+| `segQ`, `algebraicIndependent_sumElim`, `forms_not_algebraicIndependent`, `succ_le_ringKrullDim_of_algebraicIndependent` | BG/`InterGoodG.lean:15–127`, BG/`InterGoodC.lean:7–56` [Lean, read]. The displayed multidegree and dimension arguments use the lower rational localization, weighted-homogeneous transport and prime-chain inputs. |
+| `divSuppArith` | BG/`InterDivSupp.lean:160–173` [Lean, read] for the dimension and relevant-prime assembly. Lower divisor-dimension proof inherited from the Chapter 10 reading. |
+| `snc_eval_zero`, `exists_divSupp_of_eval`, `proj_ne_zero_of_snc`, `divPushFibre_of` | BG/`InterDivPushB.lean:10–124` [Lean, read]. Closedness, projective nonvanishing for positive coefficients, weighted integrability and integral congruence. |
+| `finsum_divSupp_eq`, `resDivPush_of_fibre`, `resDivPush_of` | BG/`InterDivPushA.lean:72–102`, BG/`InterDivPush.lean:6–9` [Lean, read]. Finset support rewrite, termwise integrability and common-projection comparison. |
+| `exists_anLogRes`, `ptsIndep_of`, `ptsIntegral_eq_at`; inverse metric and section | BG/`InterRed.lean:24–47`, BG/`InterRedA.lean:12–41` [Lean, read]. The same resolving object compares two projections, using the constant section of the inverse test metric. |
+| `ResExistsStatement`, `ResBridgeStatement`, `PtsIntegrableStatement` | BG/`InterRes.lean:66–78`, BG/`InterSt.lean:26–32`. The local bodies of `resBridge` (BG/`InterBridge.lean:7–24`) and `PtsIntegrable.of_resExists` (H/`SemipositiveHeights/PtsIntegrable.lean:74–79`) use inherited resolution, area, potential and sheet-comparison results. These are the inputs used for the downstairs integral. |
+| `isClosed_projFibre`, `ProjRegularFibre.of_found` | H/`OrbitLimits/PProjRegularFibre.lean:19–136` [Lean, read]. Local lifts, closed affine fibres, null critical images and finite regular fibres. `ProjRegular.proof` in `PProjRegular.lean:146–169` and the critical-image lemma are lower inputs. |
+| `ProjRankDropDens.proof`, `ProjRegularNull.proof`, `ProjRegularDens.Statement` | H/`OrbitLimits/PProjRankDropDens.lean:16–97` [Lean, read], using Hessian invariance and the mixed density rank lemma. H/`OrbitLimits/PProjRegularNull.lean:37–86` supplies nullity with its density-of-regular-points hypothesis. The general density-vanishing goal is H/`OrbitLimits/StatementsProjRegularDens.lean:11–18`. |
+| `ResAboveCover.proof` | H/`OrbitLimits/PResAboveCover.lean:16–171` [Lean, read]. Conditional neighbourhood covering using compactness and the named `HilbertSamuel.NonvanishingDense.Statement`. |
+| `DivPushSheetSum.Statement`, `DivPushBranchCount.Statement`, `DivPushResOrderSum.Statement`, `DivPushResBranches.Statement`, `DivPushResFibreGerms.Statement`, `DivPushMultComplex.Statement`, `ConeBranchLength.Statement` | H/`OrbitLimits/StatementsDivPushSheetSum.lean:21–43`, `StatementsDivPushBranchCount.lean:12–22`, `StatementsDivPushResOrderSum.lean:15–30`, `StatementsDivPushResBranches.lean:12–25`, `StatementsDivPushResFibreGerms.lean:11–42`, `StatementsDivPushMultComplex.lean:12–17`, `StatementsConeBranchLength.lean:18–60`. Named goals for the refined comparison [Open] at the production boundary. |
+| `ResDivPushStatement`, `PoincareLelongAlt.proof`, `arithmeticPoincareLelong_of` | BG/`InterRed.lean:115–127,157,183`, H/`Intersections/ImportsTail.lean:10–13`. Pushforward output interface and precise PL call sites. The resolution construction `resExists_of_hironaka` (BG/`InterHironaka.lean:7–10`) uses `GFLogStC`, `FinTypeQE` and BG/`InterResExists.lean`. Its deeper construction and the analytic PL proof retain the earlier reading boundary. |
+
+**Classical references checked online on 2026-12-06.** The Stacks
+Project, Morphisms §29.49, Definition 29.49.1 and Lemma 29.49.2 on finite
+locally free rank and finite flatness over a locally Noetherian base.
+Chow Homology §42.10 on the generic-length cycle, and Definition
+42.12.1 on the degree coefficient in proper pushforward.
+[Finite locally free morphisms](https://stacks.math.columbia.edu/tag/02K9) ·
+[Cycle associated to a coherent sheaf](https://stacks.math.columbia.edu/tag/02QV) ·
+[Proper pushforward](https://stacks.math.columbia.edu/tag/02R4)
+
+**Integral convention.** Pinned Mathlib
+`Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:202–204,246–249,299–302`
+gives `integral_undef`, `integral_finsetSum` and `integral_congr_ae`.
+The chapter's finite flat example and nonintegrable control are
+classical calculations. [Pinned Mathlib source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L202)
+
+**Review boundary.** The assembly uses `DivPushResSideStatement` and
+`DivPushPointStatement` as hypotheses. The sub-results identified above
+give specific lower inputs. Full production of both statements,
+independent chapter review, kernel replay and Main reachability remain
+[Open].

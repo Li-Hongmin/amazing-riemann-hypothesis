@@ -78,7 +78,7 @@ Chapters 1 and 3, while Chapter 18 builds on Chapters 11–13 and 16.
 
 ## What each chapter needs from the archive before it can be written
 
-**Chapter 18, arithmetic Poincaré–Lelong.** Local R3 for the arithmetic comparison in `InterRed.lean:129–183` over named resolution, atlas, analytic and pushforward supplies. The companion follows the analytic normalization and the direct intersection consumers. The complete source boundary is in the [source register](../sources/SOURCES.md#ch18-arithmetic-poincare-lelong-sources).
+**Chapter 18, arithmetic Poincaré–Lelong.** Local R3 for the arithmetic comparison in `InterRed.lean:129–183` over named resolution, atlas, analytic and pushforward supplies. The companion follows the analytic normalization and the direct intersection consumers. The complete source boundary is in the [source register](../sources/SOURCES.md#ch18-arithmetic-poincare-lelong-sources). The [divisor pushforward companion](../chapters/18-divisor-pushforward-and-fibre-densities.md) reads the common projection construction and both finite integral exchanges, with the resolution-side and pointwise density supplies named separately.
 
 **Chapter 18, Published prime selection.** The [companion](../chapters/18-prime-interfaces.md) consumes the completed cyclotomic crossing theorem and reads the finite-exclusion conversion to the open normal quotient selector. It proves the same-prolongation restriction and the Hilbert class field application used in Chapter 11, with split, inert and ramified Gaussian examples.
 
