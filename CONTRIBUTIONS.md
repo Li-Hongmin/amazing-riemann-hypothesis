@@ -5740,3 +5740,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 **Formalization.** Levent Alpöge with Claude supplied A2's residue decomposition, ideal-lattice assembly, Haar comparison and uniform translated remainder. Pinned Mathlib supplies the structure and covolumes of ideal lattices and summability on the dual lattice. [Declaration map](sources/SOURCES.md#ch17-periodic-ideal-lattice-sources)
 
 **Hongmin Li with Codex [Expository].** The companion writes out the classical proof through the named Poisson input, including the order of the constants, rational and Gaussian hand calculations and an example of the reduction map when coprimality fails. This is an author-level source reading and a living draft. [Companion](chapters/17-periodic-ideal-lattice-sums.md)
+
+### Chapter 9 companion — Arithmetic degree products
+
+- **Classical background.** Jean-Benoît Bost gives the Hermitian module and Arakelov degree conventions. The preceding HN companion gives the book’s short exact sequence argument and credits the lattice filtration literature. [Source register](sources/SOURCES.md#ch09-degree-products-sources)
+- **Formalization.** Levent Alpöge with Claude supply the A2 frame, finite quotient, Gram and degree proofs and their lattice consumers. Mathlib supplies the modular quotient cardinality identity used in the index calculation. [Source register](sources/SOURCES.md#ch09-degree-products-sources)
+- **Book exposition.** Hongmin Li with AI assistance expands the finite-quotient and fibre arguments, explains the embedding weights, and gives the rational and Gaussian frame computations and an unprojected-metric counterexample. [Companion](chapters/09-arithmetic-degree-product-identities.md)

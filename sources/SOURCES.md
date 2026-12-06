@@ -30026,3 +30026,15 @@ The Mathlib comparisons for the ideal lattice and mixed dimension are inherited 
 Classical references checked online on 2026-12-06. The shifted scalar Poisson formula is DLMF §1.8(iv), (1.8.14). J. S. Milne, *Algebraic Number Theory*, v3.08, Proposition 4.26, printed pp. 79–80, gives the full ideal lattice and its covolume in the same real coordinates. [DLMF](https://dlmf.nist.gov/1.8.E14) · [Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
 
 The proof, worked examples and coprimality control are author exposition. Source reading is local. Independent mathematical review, kernel replay and Main reachability remain open at this scope.
+
+<a id="ch09-degree-products-sources"></a>
+
+## Chapter 9 companion · Arithmetic degree products
+
+[Paper] Jean-Benoît Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*, Astérisque 237 (1996), pp. 115–161, Appendix A.1–A.2, printed pp. 146–147. These pages define Hermitian projective modules over the integers of a number field, give the determinant-line definition of degree, and divide by the field degree for the normalized version. The arithmetic companion expands the short exact sequence argument from the already published HN chapter. [Numdam scan](https://www.numdam.org/item/SB_1994-1995__37__115_0/) · [Inherited HN sources](#ch09-harder-narasimhan-sources)
+
+[Lean, read] In the external [A2 archive](#a2) by Levent Alpöge with Claude, the joined archive SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Under `lean/src/GroundTheory/HeightsAndTheta/Heights/`, `ArithDegreeExact.lean:68–96,127–215,224–286` gives the determinant-one change of columns, frame independence under concatenation, the finite quotient cardinality product and the Gram product. At `:290–313` the proof combines their logarithms. The normalized quotient and chain consumers are in `LatticeLemmas/PExactSequence.lean:17–67` and `LatticeLemmas/PChainSum.lean:17–78`. [Companion and declaration map](../chapters/09-arithmetic-degree-product-identities.md#notes-and-lean-declaration-map) · [A2 publication note, p. 1 n. 1](https://alpo.ge/remark.pdf)
+
+[Lean, read] At the Mathlib pin `0df444a360eaa60ab8c11dca51a86af692955474`, `Submodule.card_quotient_mul_card_quotient` identifies the iterated quotient by the third isomorphism theorem and uses the coset cardinality formula. [Mathlib/LinearAlgebra/Isomorphisms.lean:179–201](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Isomorphisms.lean#L179-L201) · [Mathlib/LinearAlgebra/Quotient/Card.lean:22–25](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Quotient/Card.lean#L22-L25)
+
+[Open] The deeper degree and tensor suppliers retain their inherited status in this reading. Kernel replay and reachability from `Main` remain open for the chapter.
