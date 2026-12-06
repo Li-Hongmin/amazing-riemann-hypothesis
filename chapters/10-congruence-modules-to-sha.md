@@ -80,6 +80,8 @@ Node **P11** of the Lean archive solves this congruence-loss problem in three de
 
 ## 10.1 Motivation: why congruences between eigenforms cost denominators
 
+The [normal bases companion](10-normal-bases-over-infinite-fields.md) proves existence over infinite base fields. It supplies the orbit basis used by the [normal-basis lattice in Chapter 11](11-the-window-bound-vwin.md#11439-the-herbrand-quotient-of-a-finite-local-extension).
+
 Why does projecting onto a Hecke eigenform ever create $\ell$-adic denominators [Expository]?
 
 Suppose an integral lattice $M \cong \mathbb Z_\ell^2$ carries a commuting family of self-adjoint

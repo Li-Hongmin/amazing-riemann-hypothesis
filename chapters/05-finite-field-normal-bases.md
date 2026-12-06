@@ -103,6 +103,8 @@ If $\deg m=d$, a dependence on $v,Av,\ldots,A^{d-1}v$ would give a nonzero polyn
 
 ## Finite-field normal basis theorem [Expository]
 
+The [infinite-base companion](10-normal-bases-over-infinite-fields.md) gives the determinant proof used for infinite fields and its application to the local normal-basis lattice.
+
 For every $q$ and $n$ as above, there is an $\alpha\in E$ for which $(\alpha,\sigma\alpha,\ldots,\sigma^{n-1}\alpha)$ is an $F$-basis.
 
 **Proof.** Lemma 1 gives $\deg m_\sigma=n=\dim_F E$. Lemma 2 applied to $A=\sigma$ gives the required $\alpha$. The same proof works when $p\mid n$. In fact, if $n=p^s m$ with $p\nmid m$, then $T^n-1=(T^m-1)^{p^s}$. Lemma 1 forces the whole polynomial, and Lemma 2 retains the exponent $p^s$ of each irreducible factor of $T^m-1$. $\square$ [Lidl and Niederreiter, 2nd ed., Lemma 2.34 and Theorem 2.35, p. 60](https://api.pageplace.de/preview/DT0400.9780511832468_A23680063/preview-9780511832468_A23680063.pdf#page=76) · [Milne, v5.10, Theorem 5.18 and cyclic proof, pp. 68–70](https://www.jmilne.org/math/CourseNotes/FT.pdf#page=68)

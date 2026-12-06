@@ -1643,6 +1643,8 @@ The fixed archive is **lean.tar.gz**, SHA-256 **9631b4f020199e580ba86178cb56c6e9
 
 #### 11.4.3.9 The Herbrand quotient of a finite local extension
 
+The [normal bases companion](10-normal-bases-over-infinite-fields.md#the-input-to-the-local-normal-basis-lattice) proves the infinite-base normal basis theorem used in Lemma 1 and follows its output into the archive’s lattice constructor.
+
 A finite place in the chosen set of [§11.4.3.8](#11438-the-two-arithmetic-suppliers-of-the-herbrand-quotient) contributes its local degree. To locate that factor, first remove the valuation and study integral units. Deep enough inside the unit group there is an open subgroup on which both Tate groups vanish. The remaining unit quotient is finite and contributes a Herbrand quotient of one. The local degree comes from the valuation.
 
 **Examples to keep in view.** For both $\mathbb Q_5(\sqrt2)$ and $\mathbb Q_5(\sqrt5)$ over $\mathbb Q_5$, the full multiplicative group has Tate orders $(2,1)$. On integral units the respective orders are $(1,1)$ and $(2,2)$. The calculations below identify the classes.
