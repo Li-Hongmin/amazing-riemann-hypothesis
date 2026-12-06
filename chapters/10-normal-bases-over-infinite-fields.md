@@ -40,22 +40,15 @@ Fix a basis $e_1,\ldots,e_n$ of $L$ over $K$. The embedding matrix $B=(\sigma(e_
 
 ## Artin independence and the identity specialization
 
-**Lemma 1 (Artin independence).** Distinct field homomorphisms from a field to a common field are linearly independent over the target field as functions.
+**Inherited lemma (Artin independence).** Distinct automorphisms of $L$ are linearly independent over $L$ as functions. This is the Artin independence lemma proved in the cyclic Hilbert 90 section. It applies to relations with coefficients in $L$ and with a variable input ranging over the whole field. [Chapter 11 proof](11-the-window-bound-vwin.md#114310-cyclic-hilbert-90-and-the-local-norm-index)
 
-**Proof.** If some nonzero linear relation holds at every input, choose one $\sum_{j=1}^m c_j\sigma_j(x)=0$ with the fewest nonzero coefficients, all $c_j\ne0$. The case $m=1$ fails at $x=1$. For $m>1$, choose $y$ with $\sigma_1(y)\ne\sigma_m(y)$. Evaluate the relation at $yx$ and subtract $\sigma_m(y)$ times the relation at $x$. Multiplicativity gives
-$$
-\sum_{j=1}^{m-1}c_j\bigl(\sigma_j(y)-\sigma_m(y)\bigr)\sigma_j(x)=0
-\qquad\text{for every }x.
-$$
-The first coefficient is nonzero. This contradicts minimality. $\square$
-
-**Lemma 2 (spanning by embedding columns).** There is a tuple $c=(c_i)_i\in L^n$ such that
+**Lemma (spanning by embedding columns).** There is a tuple $c=(c_i)_i\in L^n$ such that
 $$
 \sum_{i=1}^n c_i\,\sigma(e_i)=
 \begin{cases}1 & \sigma=1,\\0 & \sigma\ne1.\end{cases}
 $$
 
-**Proof.** If the columns span a proper subspace of $L^G$, there is a nonzero functional vanishing on it. Extend a basis of the subspace to a basis of $L^G$ and use an extra coordinate functional. In the original coordinates the functional has the form $v\mapsto\sum_\sigma d_\sigma v_\sigma$, with some $d_\sigma\ne0$. Vanishing on the columns gives $\sum_\sigma d_\sigma\sigma(e_i)=0$ for each $i$. Expanding any $x\in L$ in the $K$-basis and using $K$-linearity gives $\sum_\sigma d_\sigma\sigma(x)=0$ for every $x$. Lemma 1 rules this out. The columns therefore span $L^G$, including the vector supported at $1$ with value $1$. $\square$
+**Proof.** If the columns span a proper subspace of $L^G$, there is a nonzero functional vanishing on it. Extend a basis of the subspace to a basis of $L^G$ and use an extra coordinate functional. In the original coordinates the functional has the form $v\mapsto\sum_\sigma d_\sigma v_\sigma$, with some $d_\sigma\ne0$. Vanishing on the columns gives $\sum_\sigma d_\sigma\sigma(e_i)=0$ for each $i$. Expanding any $x\in L$ in the $K$-basis and using $K$-linearity gives $\sum_\sigma d_\sigma\sigma(x)=0$ for every $x$. Artin independence rules this out. The columns therefore span $L^G$, including the vector supported at $1$ with value $1$. $\square$
 
 Introduce independent variables $X_1,\ldots,X_n$ and form
 $$
@@ -63,13 +56,11 @@ Y_\gamma(X)=\sum_{i=1}^n\gamma(e_i)X_i,\qquad
 M(X)_{\sigma,\tau}=Y_{\sigma^{-1}\tau}(X),\qquad
 D(X)=\det M(X)\in L[X_1,\ldots,X_n].
 $$
-Inverting both indices of the left convolution matrix $(Y_{\sigma\tau^{-1}})_{\sigma,\tau}$ gives $M(X)$. Simultaneous row and column permutation preserves the determinant. This identifies $D$ as the specialization of the group determinant with group variables $Y_\gamma$. Lemma 2 gives $M(c)=I$, since $\sigma^{-1}\tau=1$ exactly when $\sigma=\tau$. Evaluation commutes with the sums and products in a determinant, so $D(c)=1$. This proves formal nonvanishing. For that purpose the $c_i$ can lie anywhere in $L$. To recover actual conjugates by evaluating the $Y_\gamma$, we need coordinates fixed by $G$. [Chapter 13 convention for the group determinant](13-group-determinant.md#definitions-and-the-left-regular-convention)
+Inverting both indices of the left convolution matrix $(Y_{\sigma\tau^{-1}})_{\sigma,\tau}$ gives $M(X)$. Simultaneous row and column permutation preserves the determinant. This identifies $D$ as the specialization of the group determinant with group variables $Y_\gamma$. The lemma gives $M(c)=I$, since $\sigma^{-1}\tau=1$ exactly when $\sigma=\tau$. Evaluation commutes with the sums and products in a determinant, so $D(c)=1$. This proves formal nonvanishing. For that purpose the $c_i$ can lie anywhere in $L$. To recover actual conjugates by evaluating the $Y_\gamma$, we need coordinates fixed by $G$. [Chapter 13 convention for the group determinant](13-group-determinant.md#definitions-and-the-left-regular-convention)
 
 ## Specialization on an infinite grid
 
-**Lemma 3.** If $K\subseteq L$ is an infinite subfield and $P\in L[X_1,\ldots,X_n]$ is nonzero, there is $b\in K^n$ with $P(b)\ne0$.
-
-**Proof.** Induct on $n$. For $n=0$ the polynomial is a nonzero constant. For $n>0$, write $P=\sum_{j=0}^d P_j(X_1,\ldots,X_{n-1})X_n^j$ with $P_d\ne0$. By induction choose the first $n-1$ coordinates in $K$ so that $P_d$ stays nonzero. The specialized polynomial in $X_n$ over $L$ has degree $d$ and at most $d$ roots by the factor theorem. Choose $b_n$ outside this finite set in $K$. $\square$
+**Inherited lemma (the infinite grid).** If $K\subseteq L$ is an infinite subfield and $P\in L[X_1,\ldots,X_n]$ is nonzero, some $b\in K^n$ has $P(b)\ne0$. Apply the published polynomial-vanishing argument with the grid $K^n$ inside $L^n$. In one variable the roots form a finite set in $L$, hence also in $K$. In several variables, vanishing on the grid forces every coefficient in the last variable to vanish on the smaller grid. [Chapter 6, §6.4.25.2, Lemma 2](06-stepanovs-method-and-multiplicity.md#norm-selection-equivariance)
 
 The coefficients may lie in $L$ while the specializing point lies in $K^n$. Over $K=\mathbb F_q$, the nonzero polynomial $X^q-X$ vanishes on every base-field point, even when considered over $L$. The finite-field proof instead uses Frobenius and a vector with its full annihilator, including when the characteristic divides the extension degree. The same companion constructs the trace-dual normal basis. [Finite-field normal basis theorem and trace dual](05-finite-field-normal-bases.md#finite-field-normal-basis-theorem-expository)
 
@@ -82,7 +73,7 @@ $$
 $$
 is an isomorphism of left $K[G]$-modules.
 
-**Proof.** By Lemma 3 choose $b\in K^n$ with $D(b)\ne0$ and let $\theta=\sum_i b_i e_i$. As the automorphisms fix $K$, we have $M(b)_{\sigma,\tau}=(\sigma^{-1}\tau)(\theta)$. Given a relation $\sum_\tau a_\tau\tau(\theta)=0$ with $a_\tau\in K$, apply $\sigma^{-1}$ for every $\sigma\in G$ to get
+**Proof.** Using the infinite-grid lemma, choose $b\in K^n$ with $D(b)\ne0$ and let $\theta=\sum_i b_i e_i$. As the automorphisms fix $K$, we have $M(b)_{\sigma,\tau}=(\sigma^{-1}\tau)(\theta)$. Given a relation $\sum_\tau a_\tau\tau(\theta)=0$ with $a_\tau\in K$, apply $\sigma^{-1}$ for every $\sigma\in G$ to get
 $$
 \sum_\tau a_\tau(\sigma^{-1}\tau)(\theta)=0
 \qquad(\sigma\in G).
