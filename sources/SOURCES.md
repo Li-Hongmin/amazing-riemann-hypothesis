@@ -14672,6 +14672,59 @@ Levent Alpöge with Claude's [A2 archive](#a2) supplies the Lean declarations. T
 
 **Scope.** The textbook proofs and the two rational matrix calculations are [Expository]. The calculations illustrate the hypotheses in finite dimension. Independent review of the new chapter, the full dependency cone, Lean kernel replay, and compiled reachability from `Main` remain [Open].
 
+### Chapter 12, compact adelic support and denominators
+
+[Textbook companion](../chapters/12-compact-adelic-support-and-denominators.md) · [Inherited finite-fixing argument](#chapter-12-denominator-bounds-and-finite-fixing-elements) · [Earlier full finite-place clearing](../chapters/06-stepanovs-method-and-multiplicity.md#6412-rational-finite-order-on-a-fixed-host)
+
+**Archive.** Levent Alpöge with Claude, [A2](#a2), joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. The archive selects Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths are relative to `lean/`. `DV/` means `src/Development/AbelianVarietyTheory/Definitions/Divisors/` and `DP/` means `src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/`.
+
+**Compact images [Lean, read].** The topology and group definitions are read at the indicated slices. The four declarations in `FundamentalCharacterIdealPowers.lean` are read through their proof bodies.
+
+| Declaration | Fixed A2 location | Consumer and input |
+|---|---|---|
+| `AwayP`, `AfP` | `DV/IsCyclotomicExtensionQI.lean:162,166–178` | `DenAway.exists_nat_adele:41–42` uses the cofinite member proof. The ring topology comes from the restricted product of the open local valuation rings. |
+| `AfP.restr`, `AfP.diag` | `DV/IsCyclotomicExtensionQI.lean:180–187` | The rational algebra map in both main producers. It starts with Mathlib's finite-adèle diagonal and restricts the index set. |
+| `AfP.eval` | `DV/IsCyclotomicExtensionQI.lean:189–193` | `DenAway.eval_natCast_mul:36–37` and the `AlgHom.commutes` step at `HopfOrderPullbackAlongHom.lean:95`. |
+| `uGroup`, `starT`, `starT_tmul`, `UPts` | `DV/IsCyclotomicExtensionQI.lean:243–244,305–317` | `HTGroup.GAf:486` and the transport of the group identity at `DV/PointsNonemptyUnitaryRankOne.lean:60–70`. |
+| `UPts.instTop`, `UPts.instTopGrp`, `HTGroup.finQ`, `HTGroup.GAf` | `DV/IsCyclotomicExtensionQI.lean:363–373,478,486` | The two continuity proofs and the continuous double-coset map. Uses the finite scalar-extension module, the module topology and the product unit/subgroup instances. |
+| `HTGroup.Level` | `DV/IsCyclotomicExtensionQI.lean:561–564` | `exists_compact_of_isTest:27` uses the field `L.compact`. The construction of the original compact open level is supplied. |
+| `IsTest` | `DV/ExistsRootSelectionUnitaryRankOne.lean:104–106` | `exists_compact_of_isTest:26,30` extracts the last conjunct for the identity twist and the same subgroup in both slots. |
+| `sh`, `inC`, `Triv` | `DV/ExistsRootSelectionUnitaryRankOne.lean:50–56` | `toAfF:55–70` uses the supplied witnesses `x,t,hx` and the base-changed group equation. |
+| `conj_mul_star` | `DV/ExistsRootSelectionUnitaryRankOne.lean:21–44` | `toAfF:69–70` lands in `UPts` after cancellation of the central scalar. |
+| `grp`, `toAfF` | `DV/PointsNonemptyUnitaryRankOne.lean:13–14,55–70` | `exists_compact_toAfF:39–40,50–58` uses the group subtype and both actual components of this map. The group-closure fields are inherited. |
+| `continuous_gAf_fst` | `DP/FundamentalCharacterIdealPowers.lean:12–16` | `exists_compact_toAfF:49`. Subtype inclusion, product projection and `Units.continuous_val`. |
+| `continuous_gAf_snd_inv` | `DP/FundamentalCharacterIdealPowers.lean:18–21` | `exists_compact_toAfF:50`. Subtype inclusion, second projection, unit inversion and `Units.continuous_val`. |
+| `exists_compact_of_isTest` | `DP/FundamentalCharacterIdealPowers.lean:23–33` | `exists_compact_toAfF:45`. Compact `K × K`, finite union and conjugation by the one fixed `h₁`. |
+| `exists_compact_toAfF` | `DP/FundamentalCharacterIdealPowers.lean:35–58` | `BoundedDen.main:37` passes `p G L f hf β x t hx h₁`. The two image memberships at `BoundedDen.main:51,57` come from the same supported element and the same `Q`. |
+
+**Denominator clearing [Lean, read].** The following bodies lie in `DP/HopfOrderPullbackAlongHom.lean` under `GlobalTheory.DenAway`.
+
+| Declaration | Lines | Consumer and input |
+|---|---|---|
+| `intAfP` | 13–14 | `isOpen_intAfP:16` and `exists_nat_adele:39` use the set cut out by integrality at every retained place. |
+| `isOpen_intAfP` | 16–17 | `den_bounded_of_isCompact:80` takes the inverse image under constant multiplication. |
+| `natCast_mem` | 19–21 | `exists_nat_adele:48,52` and `den_bounded_of_isCompact:94` multiply by the integral natural factor. Inherits natural-cast closure in the local ring. |
+| `exists_nat_local` | 23–33 | `exists_nat_adele:40` chooses local factors. Uses the Mathlib nonzero divisor and closure under negation to pass to a positive natural. |
+| `eval_natCast_mul` | 35–37 | `exists_nat_adele:44` and `den_bounded_of_isCompact:93` evaluate multiplication using the rational algebra homomorphism. |
+| `exists_nat_adele` | 39–52 | `den_bounded_of_isCompact:77` chooses pointwise factors. Also used at `CompactFiniteAdelesAwayPBoundedDenominators.lean:16` in the integrality-only version and `ExistsCoprimeNsmulEndomorphismPreservesCompletio.lean:58`. |
+| `exists_pow_of_integral_away` | 54–72 | `den_bounded_of_isCompact:98` consumes rational valuations of the already rescaled rational. Uses `Rat.valuation_le_one_iff_den`, a height-one ideal for each hypothetical other prime divisor, and uniqueness of the remaining prime in `Rat.den`. |
+| `den_bounded_of_isCompact` | 74–99 | `BoundedDen.main:44–45` consumes compactness of the basis-coordinate images and of the inverse-multiplier image. `CompactRationalBoundedDenominators.lean:8–9` also forwards to it, and `FundamentalIdealFrobeniusProduct.lean:22` uses that wrapper for arbitrary finite basis coordinates. |
+
+**Original handoff.** `DP/FormGroupTestFunctionSupportBoundedDenominators.lean:35–61` is the already published `BoundedDen.main`. At lines 37–43 it gets the two compact sets and takes continuous coordinate images in the base change of `Module.finBasis ℚ G.C`. At lines 44 and 47–51 the scalar lemma takes the coordinate image and the rational coordinate of the first unit. At lines 45 and 56–57 it takes the reciprocal image and the rational inverse multiplier. Lines 46 and 52–61 use `BoundedDen.den_factorization_le:12–29` and the product of the witness integers with the reciprocal witness. The statement wrapper at `DP/FormGroupTestFunctionSupportBoundedDenominatorsStatement.lean:8–9` is called with `h.1` at `DP/ExistsIntOfDenLe.lean:61`. The different definite local-part call at `DP/DefiniteFormStabilizerFiniteAwayFromP.lean:98–110` uses `B.β,xx,tt,hx,L,fK,hf,x.1`, with the level indicator `fK`. These are source-level call sites.
+
+**Inputs retained at the handoff.** In `finite_fix_core`, the $p$-side `p_adic_denominator_bound` takes its own `K',f',hf',h.2`, and inherits the local entry estimate and the simultaneous matrix-to-coordinate estimate. `fixed_vector_squared_bound` takes `hG,v,hv,β,hsym,hR,z,hz` and retains the Hermitian majorants and the entry-square supply. The real independence dispatch takes rational independence for the actual generating family, and inherits injectivity of the simultaneous observations after real scalar extension. The common-denominator merge, lattice argument, finite count, and positive-line results retain the reading scope in their existing companion. [Inherited declarations and scopes](#chapter-12-denominator-bounds-and-finite-fixing-elements)
+
+**Classical reference [Paper].** J. S. Milne, *Class Field Theory*, v4.03, 6 August 2020, Chapter V, printed p. 172 (PDF p. 181) gives the restricted-product convention and the open integral product. PDF retrieved on 2026-12-07, SHA-256 `50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5`. [Milne's PDF](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=181)
+
+**Mathlib community work.** These library interfaces were checked at the manifest pin on 2026-12-07. They supply the definitions, continuity and local arithmetic used by the A2 proofs.
+
+- `RestrictedProduct` with the cofinite default, the restricted-product topology, `isOpen_forall_mem` and `isTopologicalRing`. [Basic, lines 73–91](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/RestrictedProduct/Basic.lean#L73-L91) · [Topology, lines 147–149, 368–371 and 610–612](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean#L147-L149)
+- `moduleTopology`, `IsModuleTopology.continuous_of_linearMap` and `IsModuleTopology.isTopologicalRing`. [ModuleTopology, lines 123–136](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Module/ModuleTopology.lean#L123-L136) · [Linear continuity, lines 337–341](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Module/ModuleTopology.lean#L337-L341) · [Ring topology, lines 683–698](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Module/ModuleTopology.lean#L683-L698)
+- The topology on units and the unit-group operations. [Monoid, lines 883–906](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Monoid.lean#L883-L906) · [Group, lines 1410–1419](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Group/Basic.lean#L1410-L1419)
+- The diagonal map, valuation-ring openness, local integer clearing, and comparison of completion valuations and reduced denominators. [Finite adèles, lines 118–132](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/DedekindDomain/FiniteAdeleRing.lean#L118-L132) · [Valuation topology, lines 322–327](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Valued/ValuationTopology.lean#L322-L327) · [Local clearing, lines 975–990](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/DedekindDomain/AdicValuation.lean#L975-L990) · [Rational denominator, lines 1110–1115](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/DedekindDomain/AdicValuation.lean#L1110-L1115)
+
+**Textbook scope.** The examples, the product versus least-common-multiple comparison and the two topology tests are the book's exposition. The main proof reading is author-level local R3 for the displayed A2 productions, with library and downstream inputs at the stated scope. Independent review, kernel replay and compiled reachability from `Main` remain [Open].
+
 ### Chapter 12, denominator bounds and finite fixing elements
 
 [Textbook companion](../chapters/12-denominator-bounds-and-finite-fixing-elements.md) · [Marked-count consumer](../chapters/12-galois-representations-and-local-langlands.md#why-regular-fixed-line-counts-become-marked-pair-sums)
@@ -14694,8 +14747,8 @@ Levent Alpöge with Claude's [A2 archive](#a2) supplies the Lean declarations. T
 | `formGroup_testFunction_support_bounded_denominators` | `DP/FormGroupTestFunctionSupportBoundedDenominatorsStatement.lean:8–9` | [Lean, read] body read | Dispatch at line 61. |
 | `BoundedDen.den_factorization_le` | `DP/FormGroupTestFunctionSupportBoundedDenominators.lean:12–29` | [Lean, read] body read | Clearing by M times a power of p controls each other exponent. |
 | `BoundedDen.main` | `DP/FormGroupTestFunctionSupportBoundedDenominators.lean:35–61` | [Lean, read] body read | Base-change the rational basis, extract compact coordinate images and multiply the bounds including the reciprocal. |
-| `exists_compact_toAfF` | `DP/FundamentalCharacterIdealPowers.lean:35–40` | [Lean] interface | Compact sets containing the included first unit value and reciprocal multiplier on supported tests. |
-| `den_bounded_of_isCompact` | `DP/HopfOrderPullbackAlongHom.lean:74–75` | [Lean] interface | Away compact denominator clearing with a variable power of p. |
+| `exists_compact_toAfF` | `DP/FundamentalCharacterIdealPowers.lean:35–58` | [Lean, read] in the [compact-support companion](#chapter-12-compact-adelic-support-and-denominators) | Compact sets containing the included first unit value and reciprocal multiplier on supported tests. |
+| `den_bounded_of_isCompact` | `DP/HopfOrderPullbackAlongHom.lean:74–99` | [Lean, read] in the [compact-support companion](#chapter-12-compact-adelic-support-and-denominators) | Away compact denominator clearing with a variable power of p. |
 | `p_adic_denominator_bound` | `DP/PAdicDenominatorBound.lean:8–9` | [Lean, read] body read | Dispatch at line 62. |
 | `AtP.den_factorization_le` | `DP/RootFlatPushforwardGeoFun.lean:10–27` | [Lean, read] body read | Denominator at p through an integer divided by a p-prime denominator. |
 | `AtP.main` | `DP/RootFlatPushforwardGeoFun.lean:33–44` | [Lean, read] body read | Use maximum of reciprocal and matrix-coordinate exponents. |

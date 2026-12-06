@@ -4017,6 +4017,13 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Classical sources.** John R. Parker supplies the comparison with complex hyperbolic isometries using the opposite signature convention. The Stacks Project documents the derivative test for irreducible polynomials. [Parker](https://www.maths.dur.ac.uk/users/j.r.parker/img/NCHG.pdf#page=16) · [Stacks](https://stacks.math.columbia.edu/tag/09H0)
 - **This book.** Hongmin Li with OpenAI Codex gives the textbook proofs, the rational worked example and deleted-hypothesis example, and the local source reading at the marked-count interface. [Companion](chapters/12-positive-similitudes-and-separability.md)
 
+### Compact adelic support and denominators (Chapter 12)
+
+- **Classical background.** J. S. Milne gives the restricted-product topology of adèles in his class-field-theory notes. [Course notes, printed p. 172](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=181)
+- **Levent Alpöge with Claude.** A2 constructs both compact images from the same support cover and clears rational denominators away from the distinguished prime. [Source register](sources/SOURCES.md#chapter-12-compact-adelic-support-and-denominators)
+- **Mathlib contributors.** The pinned library supplies the restricted-product and module topologies, operations on units, and the valuation and completion lemmas. [Library references](sources/SOURCES.md#chapter-12-compact-adelic-support-and-denominators)
+- **This book.** Hongmin Li with OpenAI Codex traces the original limited-place arguments, gives the two exact examples and the hypothesis tests, and identifies the actual coordinate and reciprocal inputs to the published producer. [Companion](chapters/12-compact-adelic-support-and-denominators.md)
+
 ### Chapter 12 companion — denominator bounds and finite fixing elements
 
 - **Levent Alpöge with Claude.** Archive A2 supplies the two local denominator estimates, the fixed-vector square bound, the simultaneous real-independence bridge, and the finite-fixing and count proofs. [Source register](sources/SOURCES.md#chapter-12-denominator-bounds-and-finite-fixing-elements)

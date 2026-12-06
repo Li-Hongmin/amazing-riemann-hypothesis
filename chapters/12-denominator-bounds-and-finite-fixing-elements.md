@@ -4,6 +4,8 @@
 
 In the [marked fixed-line count](12-galois-representations-and-local-langlands.md#why-regular-fixed-line-counts-become-marked-pair-sums), fix a pair of finite-place representatives and a positive vector $z$ at one infinite place. Which rational similitudes preserve the line of $z$ and give a nonzero value in both tests? The finite-place tests control denominators. An estimate at the infinite places controls matrix entries in terms of the similitude multiplier. The link is that the tests control the denominator of the **inverse** multiplier. Together, these estimates put the algebra values of the fixing elements in a single lattice and a single bounded region.
 
+The [compact-support companion](12-compact-adelic-support-and-denominators.md) reads the two underlying away-from-$p$ production proofs.
+
 ## Two worked examples
 
 ### A rational plane at $p=3$

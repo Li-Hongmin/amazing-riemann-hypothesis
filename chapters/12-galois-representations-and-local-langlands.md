@@ -3602,6 +3602,8 @@ Here `RegAf` (`PointsNonemptyUnitaryRankOne.lean:134–137`) asks for a finite p
 
 #### Why regular fixed-line counts become marked pair sums
 
+The compact-support companion follows the away-from-$p$ test through the original trivialization to compact sets for the rational value and the reciprocal multiplier. The fixed-vector estimate has its own $p$-adic and real inputs. [Compact adelic support and denominators](12-compact-adelic-support-and-denominators.md)
+
 The Hermitian similitude companion proves the positive fixed-line input and follows both of its calls in the marked count. The line has to exist before uniqueness can identify its eigenvalue. [Positive fixed lines](12-positive-fixed-lines.md#remarks)
 
 **Motivation.** At a fixed point of a projective similitude transformation, a positive complex line carries both its position in the level-quotient space and the eigenvalue by which the group element rescales a spanning vector. The [preceding subsection](#from-marked-fixed-point-counts-to-root-weights-on-definite-pairs) uses that eigenvalue to select a root of the pair's minimal polynomial and reduces `MarkWeightedFixedPointEqDefinitePairOdd` to three named inputs: `CxCountRegMark`, `FinitelyManyMarkedClassesTermDegreeOne`, and `MoveDefInv`. Supplying those three producers requires three distinct steps: collapsing the stabilizer-weighted projective fixed-line count into a sum over marked similarity classes under away-from-$p$ centralizer commutativity (`RegAf`), restricting an arbitrary degree-one away-from-$p$ test function to its regular locus without altering any pair's orbital term so that finite support holds unconditionally, and reindexing each root-selected irreducible class sum along the odd-rank equivalence to definite pairs.

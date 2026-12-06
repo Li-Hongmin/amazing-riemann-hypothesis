@@ -315,6 +315,7 @@
   - [Commutative centralizers and full-degree minimal polynomials (§12.4.4)](chapters/12-regular-centralizer-minimal-polynomial.md)
   - [Positive Hermitian similitudes and separable minimal polynomials (§12.4.4)](chapters/12-positive-similitudes-and-separability.md)
   - [Denominator bounds and finite fixing elements (§12.4.4)](chapters/12-denominator-bounds-and-finite-fixing-elements.md)
+  - [Compact adelic support and denominators (§12.4.4)](chapters/12-compact-adelic-support-and-denominators.md)
   - [From complex differentiability to a power series on a polydisc (§12.4.4)](chapters/12-polydisc-cauchy-analyticity.md)
   - [Higher-order Schwarz estimates for Banach-valued maps (§12.4.4)](chapters/12-higher-order-banach-schwarz-estimates.md)
   - [Real and complex Hahn–Banach extension (§12.4.4)](chapters/12-real-complex-hahn-banach.md)
