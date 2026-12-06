@@ -61,6 +61,8 @@ The polynomial and degree are selected after the data and hypotheses are fixed, 
 
 The coefficient map $S_{\mathbb Q}\to S_{\mathbb C}$ is flat. Indeed the target is the scalar base change by the flat $\mathbb Q$-module $\mathbb C$. Take a prime $Q$ minimal over $P_{\mathbb C}$. Its contraction to $S_{\mathbb Q}$ contains $P_{\mathbb Q}$. Flat going down gives a prime $Q'\subseteq Q$ contracting exactly to $P_{\mathbb Q}$. Because $P_{\mathbb Q} S_{\mathbb C}\subseteq Q'$, minimality gives $Q'=Q$. The composed contraction to $S_{\mathbb Z}$ is therefore $P$.
 
+The [integer primes companion](18-integer-primes-and-generic-fibre-dimension.md) develops the separate dimension conclusion of `extQ_spec`.
+
 This is the route of <code>pcMinContract</code> [Lean, read]. <code>extQ_spec</code> provides the prime and its integer contraction. <code>comap_of_mem_minimalPrimes_extC</code> uses flat going down and minimality for the second contraction. The extension of the **whole** rational ideal contracts by <code>comap_extC</code>, whose proof projects coefficients with a $\mathbb Q$-linear map $\ell:\mathbb C\to\mathbb Q$ satisfying $\ell(1)=1$. That supplies the ordinary contraction used by <code>pcContract</code>. The argument for <code>pcMinContract</code> instead supplies the contraction of each individual minimal prime, as needed below. [Pinned contraction bodies and classical going down](../sources/SOURCES.md#ch18-homogeneous-elimination-sources)
 
 ## Lemma 2. One integer factor cancels on the whole block-nonzero locus

@@ -4378,6 +4378,7 @@ The [mixed logarithmic density companion](18-cofactor-reduction-and-mixed-logari
 The [divisor pushforward companion](18-divisor-pushforward-and-fibre-densities.md)
 follows the common projection and the passage from weighted fibre
 densities to the horizontal divisor integral.
+The [integer primes companion](18-integer-primes-and-generic-fibre-dimension.md) proves primality, contraction and the one-step dimension drop from the integer quotient to the rational generic fibre.
 The [geometric reducedness companion](18-geometric-reducedness-and-complex-components.md) proves that the complex extension of a rational prime is radical and that each minimal complex component retains the rational dimension.
 The [homogeneous elimination companion](18-homogeneous-elimination-and-component-contraction.md) proves the polynomial bound for the first exceptional base set using contraction on each complex component and the monic Segre relation.
 The [resolution fibres companion](18-resolution-fibres-and-sheet-sum-comparison.md) proves the fibre bijection and the a.e. equality of weighted sheet sums for the ordinary resolution comparison.

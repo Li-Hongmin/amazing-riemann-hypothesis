@@ -340,7 +340,5 @@ to give a rational prime $\mathfrak p$.
   via `withBot_eq_of_add_one` leaves $\dim(S/Q)=e+b$.
   This is the affine coordinate-ring dimension in `PCEquidimStatement`.
 
-The integer coheight comparison in `extQ_spec` and the deeper
-polynomial and local dimension inputs are recorded by name in the
-source register. [Previously proved contraction and elimination](18-homogeneous-elimination-and-component-contraction.md) ·
+The [integer primes companion](18-integer-primes-and-generic-fibre-dimension.md) proves the coheight comparison used by `extQ_spec`. The source register identifies the shared polynomial and local dimension inputs. [Previously proved contraction and elimination](18-homogeneous-elimination-and-component-contraction.md) ·
 [Pinned declarations, prerequisites and reading scope](../sources/SOURCES.md#ch18-geometric-reducedness-sources)
