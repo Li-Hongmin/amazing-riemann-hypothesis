@@ -8,6 +8,8 @@ This companion to [§11.4.3](11-the-window-bound-vwin.md#11432-from-the-stickelb
 
 ## Motivation
 
+The general norm-subgroup construction and the proof of the two ray-field interfaces used below are developed in the Chapter 11 companion. [Ray class fields from norm subgroups](11-ray-class-fields-from-norm-subgroups.md)
+
 Two major arguments in this book rest on the **Kronecker–Weber theorem**—the theorem that every finite abelian Galois extension $K / \mathbb Q$ is contained in a cyclotomic field $\mathbb Q(\zeta_N)$:
 
 1. **Analytic endgame in Chapter 2 ([§2.5.2](02-functional-equations-and-primitive-characters.md#2523-the-abelian-theorem)).** Once $K \subseteq \mathbb Q(\zeta_N)$, Galois duality identifies $\mathrm{Gal}(K / \mathbb Q)$ with a quotient $(\mathbb Z / N\mathbb Z)^\times / H$, decomposing the Dedekind zeta function $\zeta_K(s)$ up to finitely many Euler factors into Dirichlet $L$-functions $L(s, \chi)$ modulo $N$ ([Theorem 2.5.2c](02-functional-equations-and-primitive-characters.md#2523-the-abelian-theorem)). Thus Generalized Riemann Hypothesis control on Dirichlet characters over $\mathbb Q$ (`EveryCharacter`) automatically transfers to $\zeta_K(s)$ for every finite abelian extension $K / \mathbb Q$ ([Corollary 2.5.2d](02-functional-equations-and-primitive-characters.md#2523-the-abelian-theorem)).
