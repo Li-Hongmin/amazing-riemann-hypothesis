@@ -4,6 +4,8 @@ A resolution can identify points over a projected value only after excluding val
 
 The [resolution fibres companion](18-resolution-fibres-and-sheet-sum-comparison.md) proves the fibre bijection off two base sets and gives the almost-everywhere independence of the weighted sheet density. The first base set is the one treated here. For the general finite-free determinant norm and its polynomial, see [Chapter 6, §§6.4.25.1–2](06-stepanovs-method-and-multiplicity.md#determinant-norm-units). The algebra used here is a finite module of polynomial functions. Finite generation gives a monic relation, and the surviving coefficient and its homogeneous component are the outputs of the elimination.
 
+The [geometric reducedness companion](18-geometric-reducedness-and-complex-components.md) proves radicality and dimension preservation on the minimal complex components. The contraction lemma below supplies the base prime in its height argument.
+
 ## Two calculations
 
 **Example 1 (one rational component, two complex components).** [Expository] Use one block $(X,Y)$ and the ideal $P=(X^2-2Y^2)$ over $\mathbb Z$. The quotient has unique representatives $a(Y)+Xb(Y)$ with integral coefficients because the equation is monic in $X$. Over $\mathbb Q(Y)$ the equation is irreducible, since $\sqrt{2}$ is irrational and a rational function in $Y$ whose square is $2$ must be constant. The quotient over $\mathbb Z$ embeds into the resulting field over $\mathbb Q(Y)$, so $P$ is prime and horizontal. Both coordinates survive. The quotient is finite integral over $\mathbb Z[Y]$ and has dimension $2$, as required for $e=0$ and one block.

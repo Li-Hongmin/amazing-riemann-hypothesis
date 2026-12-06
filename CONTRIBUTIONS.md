@@ -42,6 +42,12 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook proofs, the unit-Jacobian and inseparability calculations, and the cusp tests for the two local inequalities. Traced the existing smoothness input over the field to projectivity over the base chart. [Companion](chapters/12-smooth-algebras-and-regular-local-rings.md)
 
+## Chapter 18 geometric reducedness and complex components (2026-12-07)
+
+- **Stacks Project and Mathlib contributors.** The Stacks Project gives the geometric reducedness and dimension references. Mathlib supplies the formal tensor, flatness, unramifiedness and height interfaces. [Source register](sources/SOURCES.md#ch18-geometric-reducedness-sources)
+- **Levent Alpöge with Claude.** A2 supplies the two-step tensor proof, the height calculation and the arithmetic callers. [Pinned declarations](sources/SOURCES.md#ch18-geometric-reducedness-sources)
+- **This book [Expository].** Hongmin Li with OpenAI Codex wrote the two classical proofs, the two quadratic hand calculations and the tests of inseparability and nonminimal fibre height. [Companion](chapters/18-geometric-reducedness-and-complex-components.md)
+
 ## Chapter 18 homogeneous elimination and component contraction (2026-12-07)
 
 - **Stacks Project and Mathlib contributors.** The classical references give flat going down and the finite-module monic annihilator. Mathlib supplies their formal counterparts, the Nullstellensatz and the minimal-prime description of the radical. [Source register](sources/SOURCES.md#ch18-homogeneous-elimination-sources)
