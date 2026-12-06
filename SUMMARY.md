@@ -424,6 +424,7 @@
 - [17. Host-field geometry and Behrend's sphere lemma: inside `P5` and `HostOfField`](chapters/17-behrends-sphere-lemma-and-host-geometry.md)
   - [17 companion. Choosing integral ideal representatives away from a modulus](chapters/17-coprime-class-representatives.md)
   - [17 companion. Periodic weights and rapidly decaying ideal-lattice remainders](chapters/17-periodic-ideal-lattice-sums.md)
+  - [17 companion. Poisson summation on a shifted lattice](chapters/17-shifted-lattice-poisson.md)
   - [17 companion. Roth’s theorem on three-term arithmetic progressions](chapters/17-roth-three-term-progressions.md)
   - [17 companion. Cauchy–Davenport in a prime cyclic group](chapters/17-cauchy-davenport.md)
   - [17 companion. Kneser’s addition theorem](chapters/17-kneser.md)

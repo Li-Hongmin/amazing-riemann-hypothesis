@@ -1917,7 +1917,7 @@ No boundary summability follows from the uniform witnesses on $\Re z>1$. Continu
 
 [Companion on the ordinary-class choice and its Chapter 18 consumer](17-coprime-class-representatives.md)
 
-The [periodic ideal-lattice companion](17-periodic-ideal-lattice-sums.md) proves the translated lattice estimate with periodic weights, using the covolume comparison in §17.4.18.1.
+The [periodic ideal-lattice companion](17-periodic-ideal-lattice-sums.md) proves the translated lattice estimate with periodic weights, using the covolume comparison in §17.4.18.1. Its Euclidean Fourier input is proved in the [shifted lattice Poisson companion](17-shifted-lattice-poisson.md#shifted-poisson-theorem).
 
 The input to §17.4.13 is a count **in each ray class**. A finite quotient bounds the number of classes. A different calculation counts the ideals of each norm inside a class. In the imaginary quadratic construction the latter is a count of points in a translated planar lattice. The covolume changes with the chosen ideal representative, and the conversion from generator norm to ideal norm cancels that change. This yields one density for the entire family.
 

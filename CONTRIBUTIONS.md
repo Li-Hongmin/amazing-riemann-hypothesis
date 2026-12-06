@@ -5778,3 +5778,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical mathematics.** Global Artin reciprocity, the global existence theorem and norm limitation supply the class field inputs. Milne gives the idèle class statements and Sutherland gives the two modulus-five examples in the ideal formulation. [Classical references](sources/SOURCES.md#ch11-ray-norm-sources)
 - **Formalization.** Levent Alpöge with Claude supplied the A2 congruence neighborhood, norm correspondence and ray class field declarations, using Mathlib's topology, quotient and Galois infrastructure. [Declaration map](sources/SOURCES.md#ch11-ray-norm-sources)
 - **Hongmin Li with AI assistance (OpenAI Codex) [Expository].** Wrote the conditional ray-field construction and exact containment proof, worked out the two modulo-five ray quotients with an explicit idèle norm test, and used norm limitation to exhibit the lost splitting information in the Galois $S_3$ example. The specified production bodies were read locally [Lean, read]. [Companion](chapters/11-ray-class-fields-from-norm-subgroups.md)
+
+## Chapter 17 companion · Poisson summation on a shifted lattice
+
+- **Classical mathematics.** Lattice Poisson summation follows from Fourier analysis on the quotient by the lattice. The source register points to the scalar formula and to a classical lattice treatment.
+- **Formalization.** Levent Alpöge with Claude supplied the A2 periodization, unfolding and assembly. Mathlib supplies the Euclidean Fourier transform, Schwartz estimates and torus Fourier tools. [Declaration map](sources/SOURCES.md#ch17-shifted-lattice-poisson-sources)
+- **Book exposition.** Hongmin Li with Codex writes out the arbitrary-lattice proof, the passage from $L^2$ to every shift, and the rational shear calculation with two error controls. The chapter identifies the exact input to the prior ideal-lattice proof. [Companion](chapters/17-shifted-lattice-poisson.md)
