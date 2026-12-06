@@ -157,6 +157,7 @@
   - [Local integers and closed integral closure](chapters/06-local-integers-and-closed-integral-closure.md)
   - [Compact valuation rings force discreteness](chapters/06-compact-valuation-rings-force-discreteness.md)
   - [Local period comparison, crystalline matrices, norms, fixed field, Tate twists, Ax approximation, Teichmüller lifts and exact root towers and the Krull topology (§§6.4.24–43)](chapters/06-period-comparison-reading-guide.md)
+  - [Finite Galois descent for semilinear vector spaces](chapters/06-finite-galois-semilinear-descent.md)
 <!-- Chapter 6 includes §6.4.41 on left cosets and the Hausdorff factor (#closed-subgroup-coset-separation), linked from the local period comparison reading guide. -->
 <!-- Chapter 6 includes §6.4.42 on producing the Krull topology (#group-filter-basis-to-krull-topology), linked from the local period comparison reading guide. -->
 <!-- Chapter 6 includes §6.4.43 on the normal closure (#normal-closure-from-conjugate-images), linked from the local period comparison reading guide. -->

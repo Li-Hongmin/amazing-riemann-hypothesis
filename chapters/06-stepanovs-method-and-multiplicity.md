@@ -3498,6 +3498,8 @@ There is a second direct call at `MemClosureMulVOfFinrankEq.lean:76–86`. It st
 
 **Relation to Galois descent.** For a finite Galois extension $E/k$ and a genuine semilinear action of $\operatorname{Gal}(E/k)$ on an $E$-vector space $W$, the classical theorem supplies the full $k$-form $W^G$, with $E\otimes_k W^G\to W$ an isomorphism. In particular it gives a basis of fixed vectors over $E$. The coordinate lemma assumes an already fixed independent family and answers a question within its span. Its hypotheses on the family are narrower and its hypotheses on the scalar map and acting group are weaker. The archive chooses columns from a specified space of fixed periods, with precisely the span needed for the dimension inequality. See Keith Conrad, *Galois Descent*, Definition 2.1, Example 2.6 and Theorem 2.14, pp. 4–6. [Author's notes](https://kconrad.math.uconn.edu/blurbs/galoistheory/galoisdescent.pdf)
 
+The [finite Galois descent companion](06-finite-galois-semilinear-descent.md) proves the classical theorem and gives its matrix and tensor inverse formulas.
+
 **Reading boundary.** The additional inputs are local period data and the inherited upper bound. The comparison isomorphism and stable-line unit arguments are separate. `PcRes.main`, `FontaineBcris.regular`, and `FontaineBcris.tensorInj` remain named [Lean] interfaces here; `PcRes.main` is read in [§6.4.27](#potentially-crystalline-restriction). The proof-body readings use archive A2, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. [Source and declaration map](../sources/SOURCES.md#semilinear-coordinate-descent-source)
 
 <a id="potentially-crystalline-restriction"></a>
