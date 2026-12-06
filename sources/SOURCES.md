@@ -29316,3 +29316,54 @@ A case-insensitive search of `src/` for `keiper`, `li_criterion`, `LiCriterion`,
 ### Numerics
 
 `verify.py` in run `rhbook-ch01-li-criterion-12060633` (no arguments, pure Python with mpmath, one thread) checks the hash of `zeros1`, reruns `scripts/numerics.py` (Routes A–D, the fit, the toy multiset, the anti-control and the comparison with Maślanka's table; about 7 s CPU) and makes 44 checks of the numbers quoted on the page. The computations are floating-point, not interval arithmetic.
+
+<a id="ch11-stickelberger-theorem-sources"></a>
+
+## Chapter 11 · Stickelberger's theorem: Gauss–Jacobi factorizations, digit carries, and ideal annihilation
+
+[Companion chapter](../chapters/11-stickelberger-theorem.md) · [§11.4.3.2 main-chapter call site](../chapters/11-the-window-bound-vwin.md#11432-from-the-stickelberger-membership-to-a-uniform-class-group-rank-bound). Bibliographic records were checked against Crossref on 2026-12-06 CST; raw Crossref JSON records, cached Mathlib files, and exact cyclotomic calculations are stored in run `rhbook-ch11-stickelberger-theorem-12060916-r-12061128` (`evidence/lit/`, `evidence/mathlib/`, `scripts/stickelberger_calc.py`, `results/stickelberger_data.json`, `SOURCE-MAP.md`).
+
+### Classical literature
+
+- **[Kummer1847]** E. E. Kummer, “Über die Zerlegung der aus Wurzeln der Einheit gebildeten complexen Zahlen in ihre Primfactoren,” *J. reine angew. Math.* 35 (1847), pp. 327–367, doi:10.1515/crll.1847.35.327 (Crossref checked). Introduces ideal prime factors in prime cyclotomic fields and determines the prime-ideal factorization of Jacobi resolvents by base-$p$ carries. [DOI](https://doi.org/10.1515/crll.1847.35.327)
+- **[Stickelberger1890]** L. Stickelberger, “Ueber eine Verallgemeinerung der Kreistheilung,” *Math. Ann.* 37 (1890), no. 3, pp. 321–367, doi:10.1007/BF01721360 (Crossref and EuDML 157521 checked). Proves the prime-ideal factorization of Gauss sums and ideal-class annihilation over arbitrary abelian extensions of $\mathbb Q$. [DOI](https://doi.org/10.1007/BF01721360) · [EuDML](https://eudml.org/doc/157521)
+- **[Sinnott1980]** W. Sinnott, “On the Stickelberger ideal and the circular units of an abelian field,” *Invent. Math.* 62 (1980), no. 2, pp. 181–234, doi:10.1007/BF01389158 (Crossref checked). Computes the index of the minus Stickelberger ideal in $\mathbb Z[G]^-$ for arbitrary abelian fields in terms of $h^-$ and an explicit power of $2$. [DOI](https://doi.org/10.1007/BF01389158)
+- **[Lang1990]** S. Lang, *Cyclotomic Fields I and II*, combined 2nd ed., Graduate Texts in Mathematics 121, Springer, New York, 1990, ISBN 978-1-4612-6972-4 / 978-1-4612-0987-4, doi:10.1007/978-1-4612-0987-4 (Crossref checked). Chapter 1, §§1–2 give the classical Gauss-sum prime factorization and Stickelberger ideal relations. [DOI](https://doi.org/10.1007/978-1-4612-0987-4)
+- **[Washington1997]** L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Graduate Texts in Mathematics 83, Springer, New York, 1997, ISBN 978-1-4612-73462 / 978-1-4612-1934-7, doi:10.1007/978-1-4612-1934-7 (Crossref checked). Read directly in the cached 2nd-edition PDF (SHA-256 <code>fb5c0ac2774f16da875af31c6f0a0c22746000a656de7421c6389d0ec7404c2c</code>; printed pages verified from running heads): §6.1, pp. 87–93, Gauss and Jacobi sums (Lemmas 6.1–6.5); §6.2, pp. 93–99, Stickelberger's theorem — definition of $\theta(M)$ and $I(M)$ (p. 93), Lemma 6.9 characterizing $I(M)=I'(M)\theta(M)$ for $M=\mathbb Q(\zeta_m)$ (pp. 93–94), the proper-subfield counterexample $F=\mathbb Q(\sqrt{12})\subset\mathbb Q(\zeta_{12})$ where $\theta(F)=1+\sigma\in\mathbb Z[G]$ while $I'(F)=(2,1+\sigma)$ omits $1$ (p. 94), Theorem 6.10 and Examples (a)–(b) (pp. 94–95), base-$p$ digit-sum valuation Proposition 6.13 and descent Lemma 6.15 (pp. 96–99); §15.1, Theorem 15.1, pp. 332–334, the short degree-one prime and Gauss-sum inertia proof for full cyclotomic fields. [DOI](https://doi.org/10.1007/978-1-4612-1934-7)
+
+### Pinned Mathlib inputs (commit `0df444a360eaa60ab8c11dca51a86af692955474`)
+
+- `Mathlib/NumberTheory/JacobiSum/Basic.lean` (SHA-256 <code>3fa27d4724df81d3…</code>): `jacobiSum` (`:47`), `jacobiSum_ringHomComp`, `jacobiSum_mul_jacobiSum_inv` (`:203`, consumed by `Stick.jacDvd`).
+- `Mathlib/FieldTheory/Finite/Basic.lean` (SHA-256 <code>536872e588f1ed90…</code>): `FiniteField.sum_pow_lt_card_sub_one`, `FiniteField.sum_pow_units` (consumed by `Stick.ffsum`).
+- `Mathlib/NumberTheory/Cyclotomic/Basic.lean` (<code>4a342f77c87361d4…</code>), `Cyclotomic/Gal.lean` (<code>ab987d23de31f27b…</code>), `Cyclotomic/PrimitiveRoots.lean` (<code>3981089ca12533c2…</code>), and `RingTheory/Polynomial/Cyclotomic/Roots.lean` (<code>10f63e7b0c3061d1…</code>): `IsCyclotomicExtension.Rat.galEquivZMod`, `zeta_spec`, `Polynomial.cyclotomic.irreducible_rat`, and `Polynomial.isRoot_cyclotomic_iff`.
+
+### Archive A2 declarations read (`lean.tar.gz` SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`)
+
+All sixteen files of `src/Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/StickelbergerTheorem/` (`GL/StickelbergerTheorem/`, 795 lines total) and both class-group consumers (`FW.stickH`, `Odd.clKill`) were read line by line locally without copying archive code into the repository.
+
+| Declaration(s) | Archive file and lines | SHA-256 | Role and status |
+| --- | --- | --- | --- |
+| `clMap_refl`, `clMap_trans`, `clRep`, `clRep_apply`, `toQ`, `sg`, `sg_apply`, `sgO`, `sgO_apply`, `theta`, `conjI`, `mem_conjI`, `idMap_inv`, `carry`, `StickelbergerAt` | `GL/StickelbergerTheorem/StickelbergerAt.lean:14–38, 43–71` | <code>5b9d96e3d4e5289a…</code> | Module action, Galois indexing, preimage conjugates, carry `[Lean, read]` |
+| `Stick.red` | `GL/StickelbergerTheorem/ImportsBis.lean:6–35` | <code>8fedd424d51a0f50…</code> | Norm-$p$ ideals $\leftrightarrow$ homomorphisms $\mathcal O_K\to\mathbb Z/p\mathbb Z$ `[Lean, read]` |
+| `Stick.redRoot` | `GL/StickelbergerTheorem/RedRoot.lean:6–25` | <code>f29d21eb77af2e8c…</code> | $\gcd(p,M)=1\implies \pi(\zeta_M)$ primitive $M$-th root and $M\mid p-1$ `[Lean, read]` |
+| `Stick.splitInj` | `GL/StickelbergerTheorem/SplitInj.lean:7–25` | <code>404b9b4edf2bab3c…</code> | Injectivity of $t\mapsto\operatorname{conjI}(\ker\pi,t)$ `[Lean, read]` |
+| `Stick.splitProd` | `GL/StickelbergerTheorem/SplitProd.lean:8–48` | <code>21b8ebd3fd1cf72f…</code> | Complete splitting $\prod_t \mathfrak p_t = p\mathcal O_K$ `[Lean, read]` |
+| `Stick.teich` | `GL/StickelbergerTheorem/ImportsTer.lean:6–91` | <code>59850855533f89d2…</code> | Exact order-$M$ Teichmüller lift $\chi:\mathbb Z/p\mathbb Z\to R$ `[Lean, read]` |
+| `Stick.degOne` | `GL/StickelbergerTheorem/DegOne.lean:8–21` | <code>9455c90e774a7e02…</code> | Degree-one prime outside $S$ in class $c$ `[Lean, read]` over `chebotarevDegreeOne'`, `artFrob` `[Lean]` |
+| `Stick.jacDvd` | `GL/StickelbergerTheorem/JacDvd.lean:6–25` | <code>77d4f066d2945e8a…</code> | $J(\chi,\varphi)\mid p$ in integral domains of char $0$ `[Lean, read]` |
+| `sub_prod`, `Stick.sqfree` | `GL/StickelbergerTheorem/Sqfree.lean:6–31, 33–50` | <code>3769edf2665e984a…</code> | Unique subset product for divisors of squarefree prime products `[Lean, read]` |
+| `ffsum_pow`, `Stick.ffsum` | `GL/StickelbergerTheorem/FfsumPow.lean:7–40, 42–91` | <code>7f7d077821e21542…</code> | $\sum_{x\in\mathbb F_p}x^i(1-x)^j=0\iff i+j<p-1$ via binomial residue `[Lean, read]` |
+| `zmod_pow_mul_eq_pow_mul_mod`, `Stick.jacobi` | `GL/StickelbergerTheorem/Jacobi.lean:10–16, 18–77` | <code>a985b23bc8d8c9b4…</code> | $J(\chi^{\langle a\rangle},\chi^{\langle b\rangle})\in\mathfrak p_t\iff\operatorname{carry}_M(at,bt)=0$ `[Lean, read]` |
+| `Stick.carryPrime` | `GL/StickelbergerTheorem/CarryPrime.lean:10–78` | <code>7e80072e242da81a…</code> | Carry-product class triviality at a degree-one prime `[Lean, read]` |
+| `Stick.carryAll` | `GL/StickelbergerTheorem/CarryAll.lean:9–30` | <code>a316eabc71e093e3…</code> | Carry-product class triviality on every $c\in\mathrm{Cl}(\mathcal O_K)$ `[Lean, read]` |
+| `combFloor_step`, `Stick.combFloor` | `GL/StickelbergerTheorem/CombFloor.lean:6–20, 22–31` | <code>1c249e8b9b333fa8…</code> | Floor-carry recurrence and floor-power annihilation `[Lean, read]` |
+| `Stick.comb` | `GL/StickelbergerTheorem/ZpowSumEqProd.lean:6–78` | <code>3d65bbaf07889cb9…</code> | $t=1$ extraction $M\mid B$ and floor decomposition `[Lean, read]` |
+| `Stick.coef` | `GL/StickelbergerTheorem/ImportsAlt.lean:9–16` | <code>3a74886b908bbb96…</code> | Cyclotomic Stickelberger theorem (Theorem 9) `[Lean, read]` |
+| `FW.stickH` | `GL/FerreroWashingtonIndex/StickH.lean:8–44` | <code>77117a51af766c14…</code> | Three-point specialization killing $\theta_{\mathrm{half}}(1-[-1])$ (Corollary 10(1)) `[Lean, read]` |
+| `FW.cyc`, `FW.ferreroWashington` | `GL/FerreroWashingtonIndex/FerreroWashington.lean:18–102, 104–119` | <code>425bd4e7cef263fd…</code> | Calls `stickH` at `:50, :86` to prove `Published.FerreroWashington` `[Lean, read]` |
+| `jv_eq`, `Odd.clKill` | `src/.../OddResidueBounds/ClKill.lean:7–15, 17–55` | <code>5c4397bfd3f24e98…</code> | Second caller of `Stick.coef` (`:44`), killing $E_1(M,a,\cdot)$ (Corollary 10(2)) `[Lean, read]` |
+| `idMap`, `clMap`, `class_map_mk0`, `primeCl` | `GL/KummerTheory/Mk0IdMapCongr.lean:16–52` | <code>087733e315e76bbc…</code> | Ideal and class-group functoriality interface `[Lean, read]` |
+| `artFrob` | `GL/KummerTheory/ArtFrob.lean:10` | <code>cef6730d538c6346…</code> | Inverse Artin value on Frobenius, called by `Stick.degOne` `[Lean]` |
+| `chebotarevDegreeOne'` | `src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ChebotarevDegreeOne.lean:17` | <code>bdd3eaee4029a24d…</code> | Degree-one Chebotarev supply for `Stick.degOne` `[Lean]` |
+
+**Export closure (`[Community]`) and exact computation certificate.** Checked against James Shore's `v0.2.1` `cone-decls.txt.gz` (`b0c968a99cd89ab1aa8db9d4af2f69722810903181d6f6094553e3420b02f297`, $804{,}912$ declarations): $31$ of the $34$ declarations in `GL/StickelbergerTheorem/` are present (`True`), with only `toQ`, `theta`, and `StickelbergerAt` absent (`False`); both `FW.stickH` and `Odd.clKill` are present (`True`), as are `ML.xCongJac` (`XCongJac.lean`) and the private helpers of `XJacPowNe.lean`, while `DiscreteGroups.sglob.Stick` (`DzStickValSub.lean`) is absent (`False`). No-argument `verify.py` in the run directory reruns `scripts/stickelberger_calc.py` (pure Python exact arithmetic in $\mathbb Z[X]/(\Phi_M(X))$ and Hermite normal form, $\approx 0.11\text{ s}$ CPU) and verifies all cyclotomic polynomials, Teichmüller tables, Jacobi sums, telescoping Gauss-sum $M$-th powers, floor recurrences, compact principal-ideal generators, counter-controls, Lean SHA-256 digests, and HTML fragment links.
