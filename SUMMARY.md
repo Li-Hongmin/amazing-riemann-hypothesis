@@ -496,6 +496,7 @@
   - [Degree-one prime ideals, ramification, and Frobenius selection](chapters/18-prime-interfaces.md)
   - [Arithmetic Poincaré–Lelong](chapters/18-arithmetic-poincare-lelong.md)
   - [Planar Green identities and logarithmic mass](chapters/18-planar-green-and-logarithmic-mass.md)
+  - [Cofactor reduction and mixed logarithmic density](chapters/18-cofactor-reduction-and-mixed-logarithmic-density.md)
   - [Divisor pushforward and fibre densities](chapters/18-divisor-pushforward-and-fibre-densities.md)
   - [Regular projections and null critical loci](chapters/18-regular-projections-and-null-critical-loci.md)
   - [Resolution fibres and sheet-sum comparison](chapters/18-resolution-fibres-and-sheet-sum-comparison.md)

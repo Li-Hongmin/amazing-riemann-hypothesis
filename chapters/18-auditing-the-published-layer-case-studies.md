@@ -4372,6 +4372,7 @@ The companion [Arithmetic Poincaré–Lelong](18-arithmetic-poincare-lelong.md)
 explains the current identity behind the metric-change comparison and traces
 its use in constructing the intersection system. It gives the conditional
 resolution bridge and distinguishes its horizontal terms from finite-fibre degrees.
+The [mixed logarithmic density companion](18-cofactor-reduction-and-mixed-logarithmic-density.md) derives the polarized normal cofactor and follows the coordinate integral into that arithmetic formula.
 The [divisor pushforward companion](18-divisor-pushforward-and-fibre-densities.md)
 follows the common projection and the passage from weighted fibre
 densities to the horizontal divisor integral.

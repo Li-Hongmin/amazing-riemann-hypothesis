@@ -30571,7 +30571,7 @@ Levent Alpöge with Claude, A2 joined *lean.tar.gz*, SHA-256 **9631b4f020199e580
 | `integrable_log_norm_ball`, `green_at` | `GreenPolar.lean:233–309` | Ball estimate with radial weight, then global integrability and the $2\pi$ formula. |
 | `LogNormLocIntCStatement`, `norm_log_norm_le`, `logNormLocIntC_thm` | `LogIntSt.lean:12–13` and `LogInt.lean:43–141` | Cartesian domination by integrable coordinate functions and measure-preserving transport. |
 
-The broader parameter theorem `greenParam_thm` (`LeviOneEqLaplacianThm.lean:198`) and the cofactor reduction have their inherited source status. The published coordinate and arithmetic reading is in the [arithmetic Poincaré–Lelong source record](#ch18-arithmetic-poincare-lelong-sources).
+The [cofactor source record](#ch18-mixed-log-cofactor-sources) now records the joint parameter theorem and the mixed-density path. The published coordinate and arithmetic reading is in the [arithmetic Poincaré–Lelong source record](#ch18-arithmetic-poincare-lelong-sources).
 
 <a id="ch11-trace-descent-sources"></a>
 
@@ -30636,3 +30636,102 @@ The broader parameter theorem `greenParam_thm` (`LeviOneEqLaplacianThm.lean:198`
 - J. S. Milne, *Class Field Theory* v4.03 (2020), V §4, (4.2) and Aside 4.5, pp. 170–171 for the class quotient and ideal projection. VII Lemma 4.1 p. 210 gives Galois fixed classes. V §3, (3.19) and Remark 3.20, p. 163 give the classical principal ideal theorem and an elementary principalization construction. The chapter's explicit ideal uses the displayed arithmetic alone. SHA-256 **50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5**. [Author PDF](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
 
 Online versions retrieved and passages checked on 2026-12-07 (Asia/Shanghai). The cubic strict-image example, the explicit principalization and the two primary calculations are author exposition. Exact arithmetic checks certify the finite computations. The new text has author-level proof and local source correspondence. Independent mathematical audit, Lean kernel replay and **Main** reachability are unverified.
+
+<a id="ch18-mixed-log-cofactor-sources"></a>
+
+## Chapter 18 companion · Cofactor reduction and mixed logarithmic density
+
+[Companion](../chapters/18-cofactor-reduction-and-mixed-logarithmic-density.md) · [Published Green companion](../chapters/18-planar-green-and-logarithmic-mass.md) · [Arithmetic source record](#ch18-arithmetic-poincare-lelong-sources)
+
+Edition A2 by Levent Alpöge with Claude. Joined archive SHA-256
+**9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc**.
+Lean v4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+are pinned by lean-toolchain:1 and lake-manifest.json:6–15. Paths below
+are from lean/src/ in the external archive, read 2026-12-07 Asia/Shanghai.
+The archive is kept outside the book. “Body” means local author-level
+source reading. “Call” means the indicated use was read and the prior
+proof supplies retain their inherited scope.
+
+- AF = ReciprocityTheory/AnalyticForms/
+- PS = ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/
+- PT = ReciprocityTheory/AnalyticForms/PotentialTheory/
+- BG = ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/
+- HI = GroundTheory/HeightsAndTheta/Heights/Intersections/
+- MP = Development/AutomorphicSpectrum/Proofs/MetricProofs/
+- WC = Development/WeilBound/CoreStatements/PluriharmonicCharts/
+
+### Density and algebra
+
+| Declaration | Pinned file and lines | Scope, status and supply |
+| --- | --- | --- |
+| levi, hessC | AF/MaIntEmpty.lean:13–14,22–28 | Definitions read. Real second derivatives and the quarter with the displayed imaginary sign. |
+| mdisc, maDens, maInt, mdisc_zero | AF/MaIntEmpty.lean:30–41 | Definitions read, empty case body [Lean, read]. Subsets, factorial, real part and restriction measure. |
+| dz, dzb, gradMat, gradDens, mixedCof, hessCof | PS/PartsSt.lean:14–23,31–46 | Definitions read. Matrix unit goes in slot zero. d/dz takes the minus sign on the imaginary directional derivative. |
+| det_finsetSum_eq_sum_fun, polCoef, mdisc_eq_sum_polCoef, polCoef_eq_zero | PS/PartsSt.lean:52–115 | Bodies and definition read [Lean, read]. Determinant row multilinearity, exchange of finite sums and the missing-slot subset involution. |
+| mdisc_cons_eq_sum', mdisc_cons_eq_sum | PS/PartsSt.lean:117–173,252–255 | Bodies [Lean, read]. In each surviving assignment the unique row carrying slot zero is expanded in matrix units. |
+| sum_finset_fin_succ, det_single_add, submatrix_finsetSum, mixedCof_diag', mixedCof_diag | PS/PartsSt.lean:175–244,320–323 | Bodies [Lean, read]. Pair subsets omitting and containing slot zero, use the principal determinant minor and divide by the successor factorial. Mathlib row expansion and the order-preserving skip map are inherited. |
+| det_sum_eq_pi, sum_sign_indicator, mdisc_eq_sum_perm, mdisc_comp_perm | PS/MdiscSt.lean:11–88 | Bodies [Lean, read]. Column assignment by transpose, inclusion–exclusion on unused labels and permutation reindexing. |
+| colMap, mdiscML, mdiscML_apply, mdisc_update_add, mdisc_update_smul, exists_multilinearMap_eq_mdisc, mdisc_const | PS/MdiscSt.lean:90–133 | Definitions and bodies [Lean, read]. Reindex and average multilinear determinants, then specialize to repeated matrices. |
+| PiolaStatement, PartsHyp, PartsStatement, MaDensCofStatement, HessCRestrictStatement | PS/PartsSt.lean:261–279,314–330 | Statements read. Both cofactor divergences, smooth exchange with the first test supported compactly inside the open set, and the principal minor of a restricted Hessian. |
+
+### Green inputs and tangential cancellation
+
+| Declaration | Pinned file and lines | Scope, status and supply |
+| --- | --- | --- |
+| ddcCoordDens, GreenParamStatement, GreenCoordStatement, GreenMixedStatement | PS/GreenSt.lean:14–15,43–56,75–79 | Definitions read. Unit area normalization, product integrability, and ordered pair different from the normal pair. |
+| greenParamFiber_main, greenParamFiber_thm, logNormLocIntC_thm | PS/LeviOneEqLaplacianThm.lean:67–77,196 and PS/LogInt.lean:119–141 | Inherited [Lean, read] from ddd14a0 and its source map. Planar proofs and fixed-parameter estimates are cited. |
+| lap_fiber, greenParam_main, greenParam_thm | PS/LeviOneEqLaplacianThm.lean:79–145,198 | Direct supply bodies [Lean, read]. Affine-slice Hessian, support in two balls and product majorant, then Fubini with inherited fixed-parameter Green. |
+| logCoordLocInt_thm | PS/LogInt.lean:143 | Body [Lean, read]. Pull back the inherited plane local integrability by a coordinate evaluation. |
+| levi_insertNth, uPair, contDiff_insertNth_pair, uPair_contDiff, uPair_hasCompactSupport | PS/GreenCoord.lean:20–85 | Bodies and definition [Lean, read]. Real-linear insertion plus translation, Hessian trace, and preservation of smoothness and compact support. |
+| ddcCoordDens_insertNth, greenCoord_thm | PS/GreenCoord.lean:87–121 | Bodies [Lean, read], previously read in the arithmetic companion. Product-measure transport and cancellation of the planar mass factor. |
+| integrable_log_coord_mul, integral_log_coord_mul_fderiv | PS/GreenCoord.lean:123–190 | Bodies [Lean, read]. Local log integrability and compact support, invariant tangential translations, and dominated differentiation on a common compact enlargement. |
+| log_coord_mul_hess, greenMixed_thm | PS/GreenCoord.lean:192–256 | Bodies [Lean, read]. First derivative as the compact test, real Hessian symmetry, four absolute and zero-integral statements, then complex linear combination. |
+
+### Smooth exchange, regularization, and assembly
+
+| Declaration | Pinned file and lines | Scope, status and supply |
+| --- | --- | --- |
+| PoincareLelongData, densV, hypInclAt, densHypAt, PoincareLelongNormalCrossing | PS/GreenOfPoincareLelongHyperplane.lean:17–24,43–55 | Definitions read. Original test, smooth background and support-in-open hypotheses. Two different dimensions of volume. |
+| hessCof_hasDeriv, mdisc_update_comb, mdisc_update_expand | PS/PartsCalc.lean:132–229 | Bodies [Lean, read]. Continuous multilinearity differentiates by updating one nonconstant background slot. |
+| mdisc_swap_row, mdisc_sum_row, mdisc_sum_col | PS/PartsCalc.lean:49–90,231–263 | Bodies [Lean, read]. Swap the two distinct unit columns for the sign, then pair symmetric rows. Transpose supplies the column identity. |
+| piolaStatement_statement | PS/PartsPiola.lean:9–123 | Body and direct third derivative symmetry supplies [Lean, read]. Holomorphic and antiholomorphic divergences vanish separately by slotwise alternation. |
+| mixedDisc_cons_eq_sum, maDens_cons_eq, monge_ampere_density_cofactor | PS/PartsPiola.lean:195–419 | Bodies [Lean, read]. The smooth exchange has this additional expansion via signed determinant products, filtering slot assignments for surjectivity and expanding the unique slot-zero factor. Real derivatives are converted to the two Wirtinger derivatives. |
+| integral_fderiv_apply_of_cs, integral_dz_formula | PS/PartsCalc.lean:11–40 | Bodies [Lean, read]. Mathlib's integrable directional integration by parts against 1 gives zero. |
+| gradDensSymm_thm | PS/PartsAlg.lean:232–238 | Body [Lean, read]. Swapped gradient matrix is the adjoint. Hessian symmetry makes the other slots Hermitian, and the real discriminant is invariant under taking adjoints together. These algebraic calls are inherited. |
+| integration_by_parts_complex, vanish_outside_tsupport, mulVec_one_sub_idempotent_of_split_sum_identity, parts_thm | PS/PartsIbp.lean:48–266 and PS/HessCRestrictThm.lean:5 | Bodies [Lean, read]. Product rule, zero extension on a compact set inside U, integral of the total derivative, Piola cancellation, and two applications with swapped tests. The last declaration is the alias used in the coordinate reduction. |
+| hessCRestrict_thm | PS/HessCRestrictThm.lean:69–117 | Body [Lean, read]. Real-linear insertion also transports the i-multiplied basis vectors, yielding exactly the principal submatrix. |
+| fderiv2_comp_clm, gReg, gReg_hasFDerivAt, fderiv_gReg, second_fderiv_regularized_log, gReg_contDiff, cReg, hessC_gReg | PS/ContDiffOfContDiffOnZeroOff.lean:13–97 | Definitions and bodies [Lean, read]. Second derivative chain rule and regularization Hessian supported in just the normal matrix entry. |
+| contDiff_of_contDiffOn_zero_off, hessC_eq_zero_of_notMem, hessC_contDiffOn, mdisc_contDiffOn | PS/ContDiffOfContDiffOnZeroOff.lean:99–139 | Bodies [Lean, read]. Local equality to zero on the open complement, second derivative orders, and polynomial regularity. |
+| ae_coord_ne_zero, gReg_abs_le, tendsto_gReg, tendsto_integral_gReg | PS/ContDiffOfContDiffOnZeroOff.lean:141–204 | Bodies [Lean, read]. Coordinate hyperplane nullity from product measure, logarithmic domination on compact support and a.e. dominated convergence along the positive sequence. |
+| hessC_cons, mdisc_cons_smul_single, mdisc_cons_zero, kDens, minorDens, maDens_cons_gReg | PS/ContDiffOfContDiffOnZeroOff.lean:208–250 | Definitions and bodies [Lean, read]. Multilinearity and the principal cofactor turn the normal scalar into the lower-dimensional density. |
+| maDens_cons_eq_zero, psiRef, psiRef_contDiff, minorDens_psiRef | PS/ContDiffOfContDiffOnZeroOff.lean:251–268 | Definition and bodies [Lean, read]. Support controlled by first slot, and repeated identity minors give one. |
+| hessC_sum_normSq, complexHessian_sum_normSq_coord | PS/LintegralImageEqLintegralNormSqDetMul.lean:153–155 and PS/ComplexHessianIsHermitianOfContDiffAt.lean:214–257 | Call and supplier body [Lean, read]. Differentiate the real bilinear norm square, then evaluate its Hessian on the coordinate basis. |
+| minorDens_contDiffOn, maDens_cons_continuous, maDens_cons_hasCompactSupport, hDens, hDens_props | PS/ContDiffOfContDiffOnZeroOff.lean:284–322 | Bodies and definition [Lean, read]. The test is multiplied by the unscaled real mixed minor. Its C³ regularity uses fifth derivatives of the backgrounds on U. |
+| integral_gReg_eq, integral_log_densV_eq | PS/HasCompactSupportCompHypInclAt.lean:16–60 | Bodies [Lean, read]. Two applications of smooth exchange. The same normal scalar pairs the original test and minor with the reference test. Dominated convergence is applied to each side. |
+| maDens_cons_psiRef, mixedCof_one_diag, re_hessC_diag, fTerm, fTerm_props | PS/HasCompactSupportCompHypInclAt.lean:62–128 | Bodies and definition [Lean, read]. The coefficient held fixed while applying greenMixed_thm is from repeated identity matrices. Integrability allows complex multiplication by a constant and commuting the real-part map with the integral. The normal branch gets π/(2m). |
+| integral_log_maDens_psiRef, v_densHypAt_eq | PS/HasCompactSupportCompHypInclAt.lean:130–165 | Bodies [Lean, read]. Both finite sums commute with the integral using integrability of each term. The complex-linear restriction identifies the target product inside U, and the test vanishes outside. |
+| continuous_hypInclAt, hasCompactSupport_comp_hypInclAt, kDens_mul, log_norm_integral_at_coordinate | PS/HasCompactSupportCompHypInclAt.lean:167–212 | Bodies [Lean, read]. Project the compact support, simplify the factorial and the power, and return both integrability conjuncts and the original identity. |
+
+The direct imports from the coordinate assembly are PS/HasCompactSupportCompHypInclAt.lean:1–4.
+The algebraic and smooth suppliers are reached through PS/ContDiffOfContDiffOnZeroOff.lean:1–3 and
+PS/HessCRestrictThm.lean:1 → PS/PartsIbp.lean:1 → PS/PartsPiola.lean:1 → PS/PartsCalc.lean:1–3 → PS/PartsAlg.lean:1–3 → PS/PartsSt.lean:1–2.
+The normal and angular-log inputs come through PS/GreenCoord.lean:1–2.
+Mathlib's determinant, calculus, Haar/volume, Fubini, dominated convergence and Bochner integration theorems are inherited at these calls.
+
+### Parallel algebra and downstream consumers
+
+| Declaration | Pinned file and lines | Scope, status and supply |
+| --- | --- | --- |
+| mixed_discriminant_cofactor_expansion, mdisc_split_fibre_direction | MP/MixedDiscriminantCofactorExpansionStatement.lean:1–12 and MP/MixedDiscriminantCofactorExpansion.lean:1–14 | Calls [Lean, read]. Block-diagonal identities plus symmetric multilinearity. These wrappers are outside the analytic supplier path described above. |
+| PositivityTheory.Xgp.fib_mdisc.fac_cancel, det_block, phi, phi_zero, phi_succ, phi_bijective, part1, PositivityTheory.Xgp.t_fib_mdisc | WC/XFibMdisc.lean:15–77 | Definition and bodies [Lean, read]. Extract the normal first column, reindex a permutation by its first slot and the permutation of remaining slots, then use the same column-sum discriminant. |
+| unit_part, log_norm_integral_formula_snc | PS/HasCompactSupportCompHypInclAt.lean:227–258 and PS/ProjectiveLineZeroFormHolds.lean:41–75 | Inherited bodies [Lean, read] from the arithmetic companion. Unit integrability and vanishing, then a.e. splitting of coordinate powers and addition of the finite integrable terms. |
+| PLAux.pl_chart, PLAux.pl_good, PLAux.pl_global, poincareLelong | PT/IsCompatChartChart.lean:20–249 (coordinate call at 163), PT/MIntSumCont.lean:155–205 (chart call at 177), PT/IsCompatChartRestrOpen.lean:32–134, PT/PLLocalStatement.lean:27 | Inherited reading [Lean, read]. Calls through the chart-extended compact test, regrouping of exponents and partition of unity. Curvature, charts and partitions retain the source scope in the arithmetic record. |
+| poincareLelong_of_resolution_pushforward, poincareLelong_of_resolution, poincareLelong_of_resolution_atlas, arithmeticPoincareLelong_of | BG/InterRedZ.lean:12–21, BG/InterRedE.lean:21–25, BG/InterRed.lean:129–183 (analytic application at 156) | Inherited calls [Lean, read]. The analytic supplier enters over six inputs (resolution existence, resolution comparison, choice of good projection, analytic PL, induced SNC atlas and divisor pushforward). |
+| ResExistsStatement, ResBridgeStatement, ResDivPushStatement, DivPushResSideStatement, DivPushPointStatement | BG/InterRes.lean:66–78, BG/InterRed.lean:115–127, BG/InterDivPushA.lean:47–70 | Inherited definitions and [Open] boundary for the complete arithmetic supplies at issue. |
+| poincareLelong_of_hironaka, PoincareLelongAlt.proof, PoincareLelongAlt.of_remaining | BG/InterHironaka.lean:7–21, HI/ImportsTail.lean:10–13, HI/Assembly.lean:752–759 | Inherited calls [Lean, read]. Log resolution and quasi-excellence, point-integrability, both full divisor supplies and global assembly stay at their named interfaces. |
+
+### Classical sources and verification
+
+- Jean-Pierre Demailly, *Complex Analytic and Differential Geometry*, 21 June 2012, Chapter III, §2.C (2.15) and §3 (3.1), pp. 143–144. The retrieved manuscript gives the scalar/hyperplane Lelong–Poincaré formula and normalized smooth integration by parts. PDF SHA-256 d7c7654a7417e8322e5dcf8fe8ec818b4c1a18cf280b41f2df5a871b776d89a1. [Author PDF](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf)
+- R. B. Bapat, “Mixed discriminants of positive semidefinite matrices,” *Linear Algebra and its Applications* 126 (1989), 107–124. Crossref metadata checked as a precedent for the subject. The chapter derives the polarization by determinant expansion. [DOI](https://doi.org/10.1016/0024-3795(89)90009-8)
+- The published Green and arithmetic companions supply the inherited proofs. The printed off-diagonal deletion formula for all $(a,b)$ is an elementary textbook derivation, while the archive’s coordinate call requires the explicit principal-minor case and the matrix-unit expansion. The two examples and the two support controls are [Expository]. Exact finite checks and the book build certify their tested values and rendering. Independent mathematical audit, kernel replay and Main reachability remain outside this author-level reading.

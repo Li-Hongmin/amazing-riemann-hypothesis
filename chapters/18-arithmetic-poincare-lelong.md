@@ -364,8 +364,7 @@ normal fibre. The coordinate-integral bridge in
 uses the tangential mixed density on the resulting slice. The
 [planar Green companion](18-planar-green-and-logarithmic-mass.md)
 reads the polar proof, its integrability inputs and the parameter-slice
-radius. The cofactor reduction, partitions, chart changes and further
-integrability inputs retain their inherited status here.
+radius. The [cofactor companion](18-cofactor-reduction-and-mixed-logarithmic-density.md) reads the smooth exchange, the polarized minor and the constant-coefficient tangential cancellation. Partitions, chart changes and further integrability inputs retain their inherited status here.
 
 **Reducing the supply list.** `InterRedE.lean:21–25` fixes
 `goodProjExists`, leaving five explicit supplies.
