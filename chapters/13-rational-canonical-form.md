@@ -71,6 +71,8 @@ Taking determinants of $L B_A H=D$ shows $\chi_T$ is a unit times $\prod_i f_i$.
 
 ## Elementary divisors and Jordan blocks
 
+The [additive Jordan–Chevalley companion](13-additive-jordan-chevalley.md) uses the same irreducible powers to construct the two additive parts as polynomials over the ground field.
+
 **Lemma 3.** For each monic irreducible $p$ dividing $\chi_T$, write $e_{i,p}=v_p(f_i)$, allowing zero. The elementary divisors of $T$ are the multiset of $p^{e_{i,p}}$ with $e_{i,p}>0$. They determine the same classification as the invariant factors.
 
 **Proof.** Factor each $f_i$. For $e_{i,p}>0$, the polynomials $m_p=f_i/p^{e_{i,p}}$ and $p^{e_{i,p}}$ are coprime, so choose $u_p$ with $u_pm_p\equiv1\bmod p^{e_{i,p}}$. Sending a class modulo $f_i$ to its classes modulo all the $p^{e_{i,p}}$ has inverse sending $(h_p)_p$ to $\sum_p h_pu_pm_p\bmod f_i$. Changing a representative $h_p$ changes this sum by a multiple of $f_i$. Reduction gives back every entry, and divisibility by all the coprime powers implies divisibility by their product. This proves the direct sum decomposition into modules $R/(p^{e_{i,p}})$.

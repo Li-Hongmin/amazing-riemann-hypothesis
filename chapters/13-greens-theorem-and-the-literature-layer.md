@@ -177,6 +177,8 @@ restriction (`res`), cuspidality (`IsCusp`), and Schur orthonormality (`ip`) com
 
 The rational canonical form used in this class table follows from the characteristic-matrix presentation and Smith normal form over the original field. The companion proves the classification and works out two different primary partitions with the same characteristic polynomial. [Rational canonical form](13-rational-canonical-form.md)
 
+The [additive Jordan–Chevalley companion](13-additive-jordan-chevalley.md) lifts a separable root in each primary quotient, then uses the Chinese remainder theorem to compute the commuting semisimple and nilpotent parts over the original field. It includes rational and finite-field computations and the inseparable boundary.
+
 The [Jordan chains companion](07-jordan-chains-and-matrix-exponentials.md) uses the scalar and shear cases below to illustrate the kernel dimensions at a linear factor.
 
 1. **The four conjugacy-class types of $\mathrm{GL}_2(\mathbb F_q)$:** Every matrix $x \in \mathrm{GL}_2(\mathbb F_q)$
