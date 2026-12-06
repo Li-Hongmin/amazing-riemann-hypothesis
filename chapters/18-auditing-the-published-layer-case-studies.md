@@ -4378,6 +4378,7 @@ The [mixed logarithmic density companion](18-cofactor-reduction-and-mixed-logari
 The [divisor pushforward companion](18-divisor-pushforward-and-fibre-densities.md)
 follows the common projection and the passage from weighted fibre
 densities to the horizontal divisor integral.
+The [homogeneous elimination companion](18-homogeneous-elimination-and-component-contraction.md) proves the polynomial bound for the first exceptional base set using contraction on each complex component and the monic Segre relation.
 The [resolution fibres companion](18-resolution-fibres-and-sheet-sum-comparison.md) proves the fibre bijection and the a.e. equality of weighted sheet sums for the ordinary resolution comparison.
 The [weighted area companion](18-weighted-area-formula-and-integrable-sheet-sums.md) develops the lower change of variables and the integrable sheet sum for the ordinary resolution comparison.
 

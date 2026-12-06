@@ -26,6 +26,12 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook proofs, the unit-Jacobian and inseparability calculations, and the cusp tests for the two local inequalities. Traced the existing smoothness input over the field to projectivity over the base chart. [Companion](chapters/12-smooth-algebras-and-regular-local-rings.md)
 
+## Chapter 18 homogeneous elimination and component contraction (2026-12-07)
+
+- **Stacks Project and Mathlib contributors.** The classical references give flat going down and the finite-module monic annihilator. Mathlib supplies their formal counterparts, the Nullstellensatz and the minimal-prime description of the radical. [Source register](sources/SOURCES.md#ch18-homogeneous-elimination-sources)
+- **Levent Alpöge with Claude.** A2 provides the original component contraction, the bounded-degree Segre relations, the elimination and the exceptional-set consumer. [Pinned declarations](sources/SOURCES.md#ch18-homogeneous-elimination-sources)
+- **This book.** Hongmin Li with AI assistance writes the classical proof for the original hypotheses, the split quadratic and two-block calculations, the deletion controls and the reading map to the ordinary fibre comparison. [Companion](chapters/18-homogeneous-elimination-and-component-contraction.md)
+
 ## Chapter 18 resolution fibres and sheet-sum comparison (2026-12-07)
 
 **Formalization and classical references.** Levent Alpöge with Claude supplies A2's ordinary resolution comparison of weighted sheet sums. Mathlib contributors supply local inverse and measure-theoretic facts. The Stacks Project contributors record the normalization and split-node conventions. [Declarations and references](sources/SOURCES.md#ch18-resolution-fibre-sources)

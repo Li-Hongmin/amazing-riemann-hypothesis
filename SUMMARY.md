@@ -502,6 +502,7 @@
   - [Cofactor reduction and mixed logarithmic density](chapters/18-cofactor-reduction-and-mixed-logarithmic-density.md)
   - [Divisor pushforward and fibre densities](chapters/18-divisor-pushforward-and-fibre-densities.md)
   - [Regular projections and null critical loci](chapters/18-regular-projections-and-null-critical-loci.md)
+  - [Homogeneous elimination and component contraction](chapters/18-homogeneous-elimination-and-component-contraction.md)
   - [Resolution fibres and sheet-sum comparison](chapters/18-resolution-fibres-and-sheet-sum-comparison.md)
   - [Weighted area formula and integrable sheet sums](chapters/18-weighted-area-formula-and-integrable-sheet-sums.md)
   - [Ray-class L-functions at one](chapters/18-ray-class-l-nonvanishing.md)
