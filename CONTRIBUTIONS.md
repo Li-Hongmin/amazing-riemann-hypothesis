@@ -6101,3 +6101,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical literature.** David Hilbert gives finite ideal extraction and the original invariant-theory finiteness argument. Michel Brion gives a modern use of invariant-linearity of the Reynolds operator in reductive invariant theory. [Verified editions and pages](sources/SOURCES.md#ch13-hilbert-finiteness-sources)
 - **Formal source.** Levent Alpöge with Claude supplies the A2 proof for matrix polynomials with a given Reynolds operator and its use in ClassFin. [Source declarations](sources/SOURCES.md#ch13-hilbert-finiteness-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance gives the conditional hand proof following the archive’s order of operations, the cyclic scalar and sign-change calculations, and the modular and projection hypothesis checks. [Companion](chapters/13-hilbert-finiteness-of-invariants.md)
+
+### Chapter 13 · Irreducibility and matrix density
+
+- **Classical sources.** William Burnside established the linear-relation criterion for groups of substitutions in finitely many variables. Pavel Etingof and coauthors give the finite-dimensional algebra representation and interpolation formulation. [Literature register](sources/SOURCES.md#ch13-matrix-density-sources)
+- **Formal sources.** Levent Alpöge with Claude supplied the complex image-span proof and diagonal tensor consumer in A2. The pinned Mathlib contributors supply scalar Schur, semisimple module complements, projections and change of basis. [Declaration register](sources/SOURCES.md#ch13-matrix-density-sources)
+- **Book exposition.** Hongmin Li with Codex develops the quotient-relation proof, gives explicit matrix units for $S_3$ and $\mathrm{SL}_2(\mathbb Z)$, and works through the real multiplication and complex Jordan examples. [Companion](chapters/13-irreducibility-and-matrix-density.md)

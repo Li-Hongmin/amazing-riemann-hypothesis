@@ -4,6 +4,8 @@
 
 ## Motivation
 
+The full span of each finite-dimensional irreducible complex factor follows from simultaneous interpolation. [Chapter 13 matrix density](13-irreducibility-and-matrix-density.md)
+
 Given two representations of one group $G$, the diagonal tensor sends $g$ to $\rho(g)\otimes\eta(g)$. In the exterior tensor for $G\times G$ the two variables vary independently. Restriction along $g\mapsto(g,g)$ can turn an irreducible representation into several summands. The block-Levi classification uses exterior tensors, while the question here is whether the diagonal action admits invariant complements. [Chapter 7](07-chains-of-theta-lifts.md#7437-exterior-tensor-classification-on-a-block-levi)
 
 The matrices carrying the diagonal action lie in a finite-dimensional vector space, even for an infinite group. A finite sample can therefore remember every invariant subspace of the full action. The sample must remember the **diagonal matrix span itself**. The two factor spans describe the span of independent tensors and can lose the relation between the two occurrences of $g$.
