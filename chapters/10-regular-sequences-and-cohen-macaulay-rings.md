@@ -724,6 +724,8 @@ IsCM R  ◄──►  IsCMMod R R   (ModDepthGE + Bridge: list witness rs in m, 
 
 ### Remark 2 (Full archive consumer census and two archive namesakes) [Lean, read]
 
+The [punctured étale companion](10-punctured-etale-algebras-and-purity.md) follows one of these consumer chains, from `PurityFree` to `free_of_etale_punctured`.
+
 A full scan of the $175{,}187$ `.lean` files in `src/` shows that, beyond the three geometric consumers of Corollary 10, `ReciprocityTheory/CommutativeAlgebra/CohenMacaulay/` is imported by five further clusters:
 
 - `CommutativeAlgebra/PolynomialHeights/PolyCM.lean` (`isCM_localization_mvPolynomial` and `height_eq_add_of_isCM_localization`, read in Corollary 10(1)–(2));

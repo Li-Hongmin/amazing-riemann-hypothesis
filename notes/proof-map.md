@@ -69,6 +69,8 @@ that `core_gm` takes as hypotheses and that are *proved* elsewhere in the archiv
 
 ## Node table
 
+[Chapter 10’s local freeness companion](../chapters/10-punctured-etale-algebras-and-purity.md#source-line-dictionary) reads the `PurityFree`–`free_of_etale_punctured` chain at local R3, with the deeper suppliers explicitly inherited at their cited boundaries.
+
 | ID | Block | Main Lean declarations (file:line) | What it does, in one sentence | We read | Import cone | Masullo counterpart |
 |---|---|---|---|---|---|---|
 | P0 | Target statements | `riemannHypothesis` … `LFunction_eq_zero_re_of_isPrimitive` (`src/Main.lean:4,6,8,10,12`); four Props (`src/Statements.lean:3,6,10,14`); Mathlib `RiemannHypothesis` (`Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185`) | RH for ζ, non-vanishing of every Dirichlet $L(s,\chi)$ on $\Re s>1/2$, and zeros of every Dirichlet $L(s,\chi)$ in $0<\Re s<1$ on the line, stated with Mathlib objects only. | R3 | Statements: 0 (Mathlib only) | Ch. 13 §13.3 (pp. 521–522): the GRH statement for Hecke L-functions of every number field is announced there but not yet stated as a theorem. Masullo's target is strictly larger. |

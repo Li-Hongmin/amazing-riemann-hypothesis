@@ -6400,6 +6400,8 @@ The local count and the finite global exact-sequence tail are classical Tate and
 
 ## 10.5 Remarks, formalization notes, and Masullo's counterpart
 
+**Local algebra companion.** [Punctured étale algebras and local freeness](10-punctured-etale-algebras-and-purity.md) follows the depth and completion arguments for finite algebras over a regular local base.
+
 ### 10.5.1 Import-cone anatomy of node P11
 
 Our exact transitive import-cone audit (`notes/proof-map.md`) reveals a clean three-tier split inside
