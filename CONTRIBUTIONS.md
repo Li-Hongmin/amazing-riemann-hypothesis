@@ -6,6 +6,12 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook proofs, the unit-Jacobian and inseparability calculations, and the cusp tests for the two local inequalities. Traced the existing smoothness input over the field to projectivity over the base chart. [Companion](chapters/12-smooth-algebras-and-regular-local-rings.md)
 
+## Chapter 18 resolution fibres and sheet-sum comparison (2026-12-07)
+
+**Formalization and classical references.** Levent Alpöge with Claude supplies A2's ordinary resolution comparison of weighted sheet sums. Mathlib contributors supply local inverse and measure-theoretic facts. The Stacks Project contributors record the normalization and split-node conventions. [Declarations and references](sources/SOURCES.md#ch18-resolution-fibre-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the fibre bijection and local density explanations, traced the common a.e. choice-independence event, and worked out the smooth power and two-branch models in alternate local coordinates. [Companion](chapters/18-resolution-fibres-and-sheet-sum-comparison.md)
+
 ## Chapter 18 weighted area formula and integrable sheet sums (2026-12-06)
 
 **Formalization and classical references.** Levent Alpöge with Claude supplies A2's weighted chart area and finite atlas pushforward proofs. Mathlib contributors supply the injective change-of-variables, null-image and integrability machinery. Steven G. Krantz and Harold R. Parks provide the classical area-formula reference. [Declarations and references](sources/SOURCES.md#ch18-weighted-area-sources)

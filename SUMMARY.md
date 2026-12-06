@@ -496,6 +496,7 @@
   - [Planar Green identities and logarithmic mass](chapters/18-planar-green-and-logarithmic-mass.md)
   - [Divisor pushforward and fibre densities](chapters/18-divisor-pushforward-and-fibre-densities.md)
   - [Regular projections and null critical loci](chapters/18-regular-projections-and-null-critical-loci.md)
+  - [Resolution fibres and sheet-sum comparison](chapters/18-resolution-fibres-and-sheet-sum-comparison.md)
   - [Weighted area formula and integrable sheet sums](chapters/18-weighted-area-formula-and-integrable-sheet-sums.md)
   - [Ray-class L-functions at one](chapters/18-ray-class-l-nonvanishing.md)
   - [Absolute convergence for ideal norms](chapters/18-ideal-norm-absolute-convergence.md)
