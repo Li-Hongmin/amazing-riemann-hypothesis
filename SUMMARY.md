@@ -269,6 +269,7 @@
 - [11. The window bound `VWin`](chapters/11-the-window-bound-vwin.md)
   - [Von Staudt–Clausen, Kummer congruences and the character product (§11.2.1.1)](chapters/11-von-staudt-clausen-and-kummer-congruences.md)
   - [Stickelberger's theorem: Gauss–Jacobi factorizations, digit carries, and ideal annihilation (§11.4.3.2)](chapters/11-stickelberger-theorem.md)
+    - [Conductors, the top-layer ideal, and the multilayer Stickelberger ideal](chapters/11-stickelberger-ideal-layers.md)
   - [The Kronecker–Weber theorem and ramification-controlled cyclotomic embeddings (§11.4.3)](chapters/11-kronecker-weber.md)
   - [Modulus one, the ordinary class group, and real places](chapters/11-ray-class-modulus-one.md)
   - [Descending a class-group ℓ-rank bound from a cyclotomic field (§11.4.3)](chapters/11-class-group-rank-descent.md)
