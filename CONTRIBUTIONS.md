@@ -6,6 +6,12 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook proofs, the unit-Jacobian and inseparability calculations, and the cusp tests for the two local inequalities. Traced the existing smoothness input over the field to projectivity over the base chart. [Companion](chapters/12-smooth-algebras-and-regular-local-rings.md)
 
+## Chapter 18 weighted area formula and integrable sheet sums (2026-12-06)
+
+**Formalization and classical references.** Levent Alpöge with Claude supplies A2's weighted chart area and finite atlas pushforward proofs. Mathlib contributors supply the injective change-of-variables, null-image and integrability machinery. Steven G. Krantz and Harold R. Parks provide the classical area-formula reference. [Declarations and references](sources/SOURCES.md#ch18-weighted-area-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook derivation of the signed and absolute integrals, the radial and overlapping-atlas calculations, and the tests for the original hypotheses. Traced the existing integrability wrapper with its supplied resolution and weight-comparison statements. [Companion](chapters/18-weighted-area-formula-and-integrable-sheet-sums.md)
+
 ## Chapter 18 regular projections and null critical loci (2026-12-06)
 
 **Formalization and community sources.** Levent Alpöge with Claude

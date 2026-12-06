@@ -30262,6 +30262,54 @@ The general Haar and determinant proofs, the sibling measure-of-image comparison
 
 Koji Imamura's *An Introduction to Lattices and Theta Functions through the MacWilliams Identity*, §5 and Appendix §17, gives a classical parallel for the factor from the fundamental-cell volume (Theorem 5.5, Corollary 5.6 and Lemma 17.2). Checked online on 2026-12-06. [Imamura](https://www.koji-imamura.org/en/resources/notes/macwilliams-11#summary-of-the-fourier-transform-and-poisson-summation-formula)
 
+## Chapter 18 companion · Weighted area formula and integrable sheet sums
+
+<a id="ch18-weighted-area-sources"></a>
+
+[Companion](../chapters/18-weighted-area-formula-and-integrable-sheet-sums.md) · [Divisor pushforward source chain](#ch18-divisor-pushforward-sources) · [Projection-chart source chain](#ch18-regular-projection-sources)
+
+**Pin.** Levent Alpöge with Claude, [A2](#a2), joined archive SHA-256 **9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc**. Lean **v4.33.1** in **lean/lean-toolchain:1**, Mathlib **0df444a360eaa60ab8c11dca51a86af692955474** in **lean/lake-manifest.json:6–13**. Source read on 2026-12-06, Asia/Shanghai. A2 paths in the table start at **lean/src/**.
+
+- **BG** = **ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/**
+- **AF** = **ReciprocityTheory/AnalyticForms/**
+- **H** = **GroundTheory/HeightsAndTheta/Heights/**
+
+| Declaration | Pinned location and contribution |
+| --- | --- |
+| Actual import path | H/**SemipositiveHeights/PtsIntegrable.lean:2** → BG/**InterHironaka.lean:2** → **InterBridge.lean:1** → **InterBridgeA.lean:2** → **InterBridgeI.lean:1** → **InterBridgeH.lean:1** → **InterBridgeG.lean:1**. **InterBridgeH.lean:2–3** directly imports the partition and density modules. |
+| **FinHolAtlas**, **IsPotential**, **locDens**, **ChartPartition**, **integralWith**, **mInt**, **MIntegrable**, **chartIdx**, **pushDens** | AF/**PotentialTheory/IsPotentialOfFun.lean:10–19,96–99,109–110,112–118,120–123,125–128,130–132,163,165–168**, respectively. Definitions read. **MIntegrable** is on every compact subset of every chart target. |
+| **hessC**, **mdisc**, **maDens** | AF/**MaIntEmpty.lean:22–35**. Definitions read. The mixed determinant uses the alternating subset sum and **maDens** fixes the factorial and volume normalization. |
+| **jacN**, **fibSum**, **abs_det_restrictScalars** | BG/**InterBridgeG.lean:11–12,14–16,18–24**. Definitions and determinant proof read. The proof uses the complex-to-real field norm through **LinearMap.det_restrictScalars** and **Algebra.norm_complex_apply**. |
+| **piece_change** | BG/**InterBridgeG.lean:26–73** [Lean, read]. For an injectivity set, evaluate the singleton fibre and extend by zero off the image. The positive Jacobian cancels in the signed and norm integrals. |
+| **exists_inj_cover** | BG/**InterBridgeG.lean:75–115** [Lean, read]. Local inverse theorem for the strict derivative, then a countable basis subordinate to injectivity neighbourhoods. |
+| **integrable_tsum_of_summable** | BG/**InterBridgeG.lean:117–139** [Lean, read]. Integrated norms give an a.e. summable series and integrable norm domination. |
+| **tsum_finsum_disjointed** | BG/**InterBridgeG.lean:141–171** [Lean, read]. Rewrite over the same finite fibre, then each point is supported at its unique piece index. |
+| **area_open** | BG/**InterBridgeG.lean:173–205** [Lean, read]. Disjointed cover, single-piece signed and norm equalities, absolute norm budget, a.e. fibre finiteness, and signed integral identity. |
+| **pa_holoSmooth**, **existsPartition**, **exists_chart_partition** | AF/**PotentialTheory/Partition.lean:11–13,52–56** and AF/**AnalyticCharts/Partition.lean:8–126** [Lean, read]. Pull back and extend bumps, take a finite subcover, group and normalize by their positive sum. The predicate **ExistsPartitionStatement** is in AF/**PotentialTheory/IsPotentialPullbackStatement.lean:51–53**. |
+| **det_jacC**, **hessC_comp**, **maDens_comp**, **det_restrictScalars_real**, **det_fderiv_real_eq_normSq** | AF/**PlurisubharmonicFunctions/LintegralImageEqLintegralNormSqDetMul.lean:33–35,46–49,51–59,79–88** [Lean, read]. The last two are a parallel conversion. The weighted area proof directly uses **abs_det_restrictScalars** above. |
+| **complexHessian_comp_holomorphic_matrix**, **mdisc_transpose_mul_mul_conj** | AF/**PlurisubharmonicFunctions/ComplexHessianIsHermitianOfContDiffAt.lean:143–170** and **MdiscSt.lean:226–251** [Lean, read at the matrix statements and their displayed steps]. Holomorphic composition transports the Hessian by transpose and conjugate, then each determinant supplies the same squared modulus. |
+| **LocDensChartStatement**, **locDensChart** | AF/**PotentialTheory/IsPotentialPullbackStatement.lean:65–71** and **LocDens.lean:109–134** [Lean, read at the proof]. Keep the same potential centre, identify the germs on an open overlap and apply **maDens_comp**. |
+| **goodT**, **isOpen_goodT**, **target_diff_goodT_subset** | BG/**InterBridgeH.lean:13–16,17–28,30–44**. Definition and proofs read. This is the open regular domain of an arbitrary coordinate map under the input regularity hypothesis. |
+| **integrableOn_chart** | BG/**InterBridgeH.lean:46–75** [Lean, read]. Local integrability on the compact coordinate image of closed support, bounded continuous multiplier, then extension by zero. |
+| **goodT_fibre_eq** | BG/**InterBridgeH.lean:77–97** [Lean, read]. Both directions use chart inverses, with target exclusion only for the regular image of the source null set. |
+| **fib_term** | BG/**InterBridgeH.lean:99–161** [Lean, read]. Compare the chosen chart and the contributing chart on an open germ, factor the projection derivative and cancel the same transition determinant in the density law. |
+| **pushForward_integrable** | H/**SemipositiveHeights/PtsIntegrable.lean:15–23** gives the exact all-target fibre input and the source hypotheses. At **25–37** choose the partition and take the null images. At **38–48** transfer finiteness to a.e. chart fibres and use **area_open**. At **49–64** rewrite each term, using support. At **65–70** apply the real finite sums and the partition identity [Lean, read]. |
+| **pushForward_null'**, **pushForward_null** | BG/**InterBridgeI.lean:11–90** and **InterBridgeA.lean:29–38** [Lean, read]. Parallel signed integral proof. **InterBridgeI.lean:42–48** drops the null complement of **goodT** in the chart integral; **71–90** proves the integral exchange and fibre equality. |
+| **PtsIntegrableStatement**, **PtsIntegrable.of_resExists** | BG/**InterSt.lean:26–32** gives the universal interface. H/**SemipositiveHeights/PtsIntegrable.lean:74–79** [Lean, read] selects the resolution, calls the resolved integrability theorem and uses the reversed a.e. sheet equality. |
+| **pot**, **IsSectionOn**, **fibre**, **sheetDensity**, **logNorm** | BG/**InterSt.lean:9–15**, **IsIntersectionFamily.lean:116–119,125–133,147–148**. Original target objects at the wrapper interface. The parent map supplies the underlying definitions and their reading scope. |
+| **AnLogRes**, **potOf**, **ResExistsStatement**, **exists_anLogRes** | BG/**InterRes.lean:18–58,60–64,66–69**, **InterRed.lean:24–31**. Resolution definitions and wrapper call site. **resExists_of_hironaka**, BG/**InterHironaka.lean:7–10**, retains **GFLogStC** and **FinTypeQE** through the inherited construction. |
+| **brQ**, **brBad**, **brGood**, **brFib_finite** | BG/**InterBridgeD.lean:13–22,30–36,78**. Map, exceptional set, regularity and all-target finiteness suppliers for the wrapper. Their inherited production scopes remain in force. |
+| **brBad_null**, **potOf_isPotential**, **brIntegrable**, **brFibreSum_ae** | BG/**InterBridgeA.lean:61–79,81–83,87–91,105–136**. The last two supply the original log-norm integrability and comparison with the normalized Segre-fibre sum. The wrapper uses the equality in the reverse direction. These are named inherited supplies. |
+| **DivPushResSideStatement**, **DivPushPointStatement**, **ProjRegularDens.Statement** | BG/**InterDivPushA.lean:47–70**, H/**OrbitLimits/StatementsProjRegularDens.lean:11–18**. Separate interfaces whose full supply remains [Open] in this reading. |
+
+**Mathlib interfaces.** At the pin above, the equal-dimensional null-image theorem is **Jacobian.lean:555–592**, **addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero**. The injective restricted-set integrability equivalence and integral substitution are **Jacobian.lean:1195–1223**, **integrableOn_image_iff_integrableOn_abs_det_fderiv_smul** and **integral_image_eq_integral_abs_det_fderiv_smul**. Their top-level proofs were read. The change-of-variables and null-image machinery below those proofs remains an imported supply. [Null-image body](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Function/Jacobian.lean#L555-L592) · [Injective change of variables](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Function/Jacobian.lean#L1195-L1223)
+
+**Conventions checked at the same pin.** **finsum** in **Algebra/BigOperators/Finprod.lean:100–104** uses zero for infinite support. **integral_undef** in **MeasureTheory/Integral/Bochner/Basic.lean:202** gives the zero value for a nonintegrable function. [Finite-support sum](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Finprod.lean#L100-L104) · [Bochner default](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L202)
+
+**Classical context.** Steven G. Krantz and Harold R. Parks, *Geometric Integration Theory*, §5.1, Theorem 5.1.1 (p. 121) and Corollary 5.1.13, formula (5.16) (p. 135), checked online 2026-12-06. The source is the authors' hosted text, PDF SHA-256 **b08e807ab478af7be1c94515d1874d75d33189862f3a116c00164e0f7e11625c**. Its area formula integrates **Jacobian times weight** against source volume and adds the weights on target fibres. In the regular equal-dimensional case use the weight **source density divided by Jacobian**. The companion proves that case by ordinary injective change of variables. [Authors' copy, §5.1](https://www.math.wustl.edu/~sk/books/root.pdf#page=129) · [DOI](https://doi.org/10.1007/978-0-8176-4679-0)
+
+**Textbook work.** The absolute sheet-mass identities, both hand computations and the counterexamples explain the original analytic supply. The review is author-level source reading. Independent mathematical review, Lean kernel replay and reachability from Main remain [Open].
+
 ## Chapter 18 companion · Regular projections and null critical loci
 
 <a id="ch18-regular-projection-sources"></a>

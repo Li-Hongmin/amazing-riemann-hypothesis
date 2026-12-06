@@ -494,6 +494,7 @@
   - [Arithmetic Poincaré–Lelong](chapters/18-arithmetic-poincare-lelong.md)
   - [Divisor pushforward and fibre densities](chapters/18-divisor-pushforward-and-fibre-densities.md)
   - [Regular projections and null critical loci](chapters/18-regular-projections-and-null-critical-loci.md)
+  - [Weighted area formula and integrable sheet sums](chapters/18-weighted-area-formula-and-integrable-sheet-sums.md)
   - [Ray-class L-functions at one](chapters/18-ray-class-l-nonvanishing.md)
   - [Absolute convergence for ideal norms](chapters/18-ideal-norm-absolute-convergence.md)
   - [18.3.43 The same local ring on a localized spectrum](chapters/18-localization-stalk-isomorphism.md)

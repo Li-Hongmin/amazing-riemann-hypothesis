@@ -4375,6 +4375,7 @@ resolution bridge and distinguishes its horizontal terms from finite-fibre degre
 The [divisor pushforward companion](18-divisor-pushforward-and-fibre-densities.md)
 follows the common projection and the passage from weighted fibre
 densities to the horizontal divisor integral.
+The [weighted area companion](18-weighted-area-formula-and-integrable-sheet-sums.md) develops the lower change of variables and the integrable sheet sum for the ordinary resolution comparison.
 
 ### 18.7.1 Motivation and two exact counts
 
