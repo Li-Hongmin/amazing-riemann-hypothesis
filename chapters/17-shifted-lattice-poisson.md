@@ -107,6 +107,8 @@ By the decay lemma on $L^\vee$, $\sum_\xi|c_\xi|<\infty$. The series $\sum_\xi c
 
 For Schwartz $f$, one can obtain the two decay bounds by integration by parts. Choose an integer $k$ with $2k>d$ and write $\Delta$ for the Euclidean Laplacian. Then $(1+4\pi^2\|\xi\|^2)^k\widehat f(\xi)=\widehat{(1-\Delta)^k f}(\xi)$. All the derivatives in this identity are integrable by rapid decay, and in each coordinate the boundary terms vanish by the same decay. The right side is bounded by $\|(1-\Delta)^k f\|_1$. This gives order $2k$ for both $f$ and $\widehat f$. The archive uses the Schwartz Fourier map for these estimates and takes $b=d+1$. $\square$
 
+The Schwartz Fourier companion proves the weighted estimates for every output derivative, follows the continuous linear map in Mathlib, and identifies the integral transform with the coercion used here. [Schwartz seminorms and the Fourier transform](17-schwartz-fourier-seminorms.md)
+
 **Why the shift has a positive sign.** Fourier coefficients test against the conjugate character and the series evaluates against the character itself. The same sign follows independently from a change of variables. If $f_x(y)=f(y+x)$, substituting $z=y+x$ in its forward transform gives $\widehat{f_x}(\xi)=e(\langle\xi,x\rangle)\widehat f(\xi)$. Moving the centre of a fixed function to $a$ uses $f(y-a)$, which gives the negative factor seen in the Gaussian example.
 
 ## From the archive to the ideal-lattice sum

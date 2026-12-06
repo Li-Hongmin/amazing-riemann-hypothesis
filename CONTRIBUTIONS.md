@@ -5852,6 +5852,11 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Book exposition.** Hongmin Li with Codex writes out the arbitrary-lattice proof, the passage from $L^2$ to every shift, and the rational shear calculation with two error controls. The chapter identifies the exact input to the prior ideal-lattice proof. [Companion](chapters/17-shifted-lattice-poisson.md)
 
 
+## Chapter 17 companion · Schwartz seminorms and the Fourier transform
+
+- **Formalization and community exposition.** Levent Alpöge with Claude supply the A2 decay wrapper. Mathlib credits Moritz Doll for the basic Schwartz space, Sébastien Gouëzel and Moritz Doll for its Fourier map, Alex Kontorovich, David Loeffler, Heather Macbeth and Sébastien Gouëzel for the Fourier derivative source, and Sébastien Gouëzel for the directional integration by parts source. Terence Tao treats the Schwartz topology and the forward transform in his Fourier notes. [Sources and pinned declarations](sources/SOURCES.md#ch17-schwartz-fourier-sources)
+- **Book exposition.** Hongmin Li with Codex gives the coordinate proof and the explicit finite seminorm bounds, follows the Mathlib construction and coercion, and works out the translated modulated Gaussian, the sheared Gaussian and two failures for continuous integrable inputs. [Companion](chapters/17-schwartz-fourier-seminorms.md)
+
 ## Chapter 17 companion · Fundamental domains and covolume integration
 
 - **Formalization and community work.** Levent Alpöge with Claude supplied A2's half-open basis-cell integral and the basis-to-torus coefficient calculation. Mathlib contributors supplied Haar transport and uniqueness, measurable restriction and integral transport, and normalized unit-torus Fourier analysis. [Declaration map](sources/SOURCES.md#ch17-fundamental-domain-integration-sources)
