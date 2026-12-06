@@ -99,6 +99,7 @@
 
 <!-- Chapter 4 also includes §4.10.34 (#p13-analytic-identity) on analytic uniqueness and its two continuation calls. -->
 - [5. The square-root barrier as bookkeeping: `core_gm`](chapters/05-the-square-root-barrier-core-gm.md)
+  - [Kronecker’s criterion for torsion units](chapters/05-kronecker-torsion-units.md)
   - [Finite-field normal bases and their trace duals](chapters/05-finite-field-normal-bases.md)
   - [The Hasse–Davenport lifting relation](chapters/05-hasse-davenport-lifting.md)
   - [Gauss sums, Jacobi sums and points on diagonal curves](chapters/05-gauss-jacobi-fermat.md)
