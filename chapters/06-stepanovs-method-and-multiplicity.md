@@ -46,6 +46,8 @@ The host geometry supplies the pure signatures used by `gram0Def` and the finite
 
 At a chosen finite place, global integers are dense in the upper completed valuation ring. A compactness argument identifies that ring with the integral closure of the lower completed integers for the trace calculation in Chapter 11. [Local integers and closed integral closure](06-local-integers-and-closed-integral-closure.md)
 
+The compact integer ball also forces the first positive valuation depth. The companion links the existing general proof to the finite-place instances and gives a complete dense-value example with finite residue field. [Compact valuation rings force discreteness](06-compact-valuation-rings-force-discreteness.md)
+
 <a id="crystalline-period-module"></a>
 
 The crystalline period module follows the fixed-ratio and stable-line inputs to the local comparison. [Tensor injectivity and stable lines (§6.4.18)](#crystalline-tensor-and-lines) · [Gauss endpoint and slope (§6.4.19)](#acris-gauss-slope) · [Localization and completion (§6.4.20)](#acris-gauss-extension)
