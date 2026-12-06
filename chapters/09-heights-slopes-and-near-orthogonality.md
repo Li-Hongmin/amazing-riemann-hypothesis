@@ -226,6 +226,8 @@ $\mathbb R \cdot L$ of rank $\operatorname{rk}(L) = \dim_{\mathbb R}(\mathbb R \
 
 Stable complements give an algebraic projection onto common fixed vectors. The companion proves the direct sum with the span of differences for arbitrary complex vector spaces, and follows its use on matrix polynomials in the archive's class-finiteness development. This is invariant theory background for the Hermitian lattice discussion. [Reynolds operator companion](09-reynolds-from-complements.md)
 
+Given the polynomial Reynolds witness, the ClassFin argument uses Hilbert finiteness to obtain a finite list of homogeneous generators, then expresses their evaluations by invariant tensor coordinates. [Finite-generation proof and ClassFin calls](13-hilbert-finiteness-of-invariants.md#how-classfin-uses-the-generators)
+
 #### Finite convex constraints
 
 The underlying real space of a finite-dimensional Hermitian lattice provides the setting for finite convex feasibility. The companion proves how to shorten a real convex combination and how to detect infeasibility from a small subfamily of convex constraints. Its Chapter 9 interface identifies the archived unit-ball and short-vector argument. [Expository companion](./09-finite-convex-evidence.md)

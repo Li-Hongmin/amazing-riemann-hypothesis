@@ -6087,3 +6087,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 
 - **Classical precedents.** Chandler Davis gives the projection inequality for operator convex functions. Frank Hansen and Gert K. Pedersen give the trace Jensen argument using spectral weights. [Printed sources](sources/SOURCES.md#ch09-log-compression-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance expands the existing Chapter 12 compression argument into a standalone reading of the A2 proof by Levent Alpöge with Claude. It adds the tangent-gap calculation, the equal-eigenvalue support example, the nonisometric counterexample and the classical converse. [English companion](chapters/09-logarithms-and-compression.md)
+
+### Chapter 13 · Hilbert finiteness for matrix invariants
+
+- **Classical literature.** David Hilbert gives finite ideal extraction and the original invariant-theory finiteness argument. Michel Brion gives a modern use of invariant-linearity of the Reynolds operator in reductive invariant theory. [Verified editions and pages](sources/SOURCES.md#ch13-hilbert-finiteness-sources)
+- **Formal source.** Levent Alpöge with Claude supplies the A2 proof for matrix polynomials with a given Reynolds operator and its use in ClassFin. [Source declarations](sources/SOURCES.md#ch13-hilbert-finiteness-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance gives the conditional hand proof following the archive’s order of operations, the cyclic scalar and sign-change calculations, and the modular and projection hypothesis checks. [Companion](chapters/13-hilbert-finiteness-of-invariants.md)

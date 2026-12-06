@@ -431,6 +431,7 @@
   - [13.4.37 The Steinberg character from alternating flags](chapters/13-steinberg-alternating-flags.md)
   - [13.4.38 The Frobenius–Schur indicator and real forms](chapters/13-frobenius-schur-indicator.md)
   - [13.4.39 Molien’s formula and polynomial invariants](chapters/13-molien-invariants.md)
+  - [Hilbert finiteness for matrix invariants](chapters/13-hilbert-finiteness-of-invariants.md)
   - [13.4.40 Burnside’s solvability theorem](chapters/13-burnside-solvability.md)
   - [13.4.41 Clifford decomposition and induction from the inertia group](chapters/13-clifford-correspondence.md)
   - [13.4.42 Artin cyclic induction for rational-valued characters](chapters/13-artin-cyclic-induction.md)
