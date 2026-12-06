@@ -15,6 +15,39 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch12-diagonal-tensor-sources"></a>
+
+### Chapter 12 · Finite spans and diagonal tensors
+
+[English companion](../chapters/12-finite-spans-diagonal-tensors.md) · [Contributions](../CONTRIBUTIONS.md#ch12-diagonal-tensor-contributions)
+
+**Classical sources.** Pages were checked online on 2026-12-07 (Asia/Shanghai).
+
+| Source | Checked page and role |
+| --- | --- |
+| J. S. Milne, *Algebraic Groups*, corrected 5 October 2021, marked “As published by CUP, 2022” | Printed p. 479, Corollaries 22.44–22.45 (PDF p. 490), proves the characteristic-zero result first for algebraic groups and then for an abstract group using the closure of the simultaneous image. Printed p. 480, §22.47, records the positive-characteristic boundary. This is the classical general theorem, with an algebraic-group proof. [Author's text](https://www.jmilne.org/math/Books/iAG2022.pdf#page=490) |
+| Claude Chevalley, *Théorie des groupes de Lie*, Tome III, *Théorèmes généraux sur les algèbres de Lie*, Hermann, Paris, 1955, ASI 1226 | Milne p. 479 attributes Corollary 22.45 to Chevalley p. 88. The volume and edition were checked, and the original p. 88 remains uninspected. [Catalogue](https://ci.nii.ac.jp/ncid/BA87739055) · [Milne's attribution](https://www.jmilne.org/math/Books/iAG2022.pdf#page=490) |
+| Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex Schwendner, Dmitry Vaintrob and Elena Yudovina, *Introduction to Representation Theory*, AMS Student Mathematical Library 59 (2011) | Author-hosted book PDF, Theorem 3.2.2(i), printed p. 46 (PDF p. 54), states density in the finite-dimensional simple case over an algebraically closed field. §4.3(2), printed p. 65 (PDF p. 73), gives the triangle matrices. §4.6, pp. 71–72, gives a unitary structure for a finite complex group representation and invariant orthogonal complements for unitary actions. [Author-hosted pages](https://math.mit.edu/~etingof/reprbook.pdf#page=54) · [Publisher](https://doi.org/10.1090/stml/059) |
+| Pavel Etingof, MIT 18.745, Fall 2020, Lecture 11 | Printed p. 68 (PDF p. 7), Theorem 11.18, gives the Clebsch–Gordan rule for $\mathfrak{sl}_2$ modules. Its case of two highest weights $1$ gives the degrees $2$ and $0$. The companion computes the corresponding group matrices and their spans directly. [MIT OpenCourseWare](https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec11.pdf#page=7) |
+
+**Pinned archive [Lean, read].** A2 by Levent Alpöge with Claude, joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Paths in the table are under `lean/src/Development/AbelianVarietyTheory/`, with proof files under `Proofs/AdelicLatticeProofs/`. [Archive provenance](#a2)
+
+| Declaration | Location and role |
+| --- | --- |
+| `SS`, `IsLog`, `Harm` | `Definitions/AdelicHermitianForms/AdelicPair.lean:30–32,50–55`. Common invariant complements, simultaneous unitary spectral witnesses for a Hermitian logarithm, and a zero sum of log Gram matrices. |
+| `exists_finset_span_image_eq`, `ss_kronecker_of_span_top` | `IsCompletelyReducibleKroneckerOfSpanEqTop.lean:12–22,24–83`. Finite span witnesses for three images, union and inversion, separate full-span calls for each factor, tensor similarity and transfer. |
+| `isLog_kronecker`, `harm_kronecker` | `IsLogKronecker.lean:8–32,34–48`. The spectral eigenvalues add for logs and multiply for Grams. The family sum uses a single index set. |
+| `exists_isometry_matrix_range`, `ss_of_harm` | `ExistsIsometryMatrixRange.lean:9–37,39–115`. Orthonormal coordinate columns, restricted inverses and log determinants, equality and the stable adjoint kernel. |
+| `trace_log_le_log_det` | `TraceLogLeLogDet.lean:64–119`. Strict Jensen for the exponential after diagonalizing the compression, with equality forcing the image of the isometry to be invariant under the positive matrix. The hand proof uses strict concavity of the scalar logarithm with the same weights and equality criterion. |
+| `ss_transfer` | `SsTransfer.lean:8–40`. Pullback of complements by similarity and extension by span induction. |
+| `GlobalTheory.T.exists_conj_harm_of_span'`, `exists_conj_harm_of_span` | `ExistsConjHarmOfSpanStatement.lean:7–8` and `ExistsConjHarmOfSpan.lean:294–421`. Model existence for inverse-paired families whose linear span is the whole matrix algebra. The producer calls `exists_energy_min` and carries out its own square-zero first variation. |
+| `exists_energy_min`, `LogSqVar.first_variation` | `ExistsEnergyMin.lean:63–116` and `HermitianLogTraceSqFirstVariationBound.lean:163–293`. Determinant-one compact sublevels and a local quadratic remainder bound for the trace-square logarithm. Full span enters the conjugator bound in `EntriesBoundedOfConjSpanningBounded.lean:8–51`. |
+| `GlobalTheory.T.isCompletelyReducible_kronecker_of_span_eq_top`, `isSemisimpleRepresentation_tprod_of_isIrreducible`, `isSemisimpleRepresentation_tprod` | `IsCompletelyReducibleKroneckerOfSpanEqTopStatement.lean:7–8`, `IsSemisimpleRepresentationTprodOfIsIrreducibleAl.lean:24–34`, and `IsSemisimpleRepresentationTprodChevalley.lean:123–163`. The first is a wrapper. The next uses the full spans in matrix coordinates for irreducible factors. The last assembles the semisimple-factor theorem from the spanning images of simple-factor tensors. |
+
+**Proof-term reachability [Checked].** A single-root traversal of the pinned V8 export from `riemannHypothesis` found the queried finite-span, harmonicity, compression, model-existence, transfer and tensor semisimplicity declarations. The path from the semisimple-factor theorem runs through `GlobalTheory.T.isSemisimpleRepresentation_tprod_chevalley` into `GlobalTheory.ClassFin.exists_semisimple_rep_tpow`. The traversal examines declaration dependencies in the export. [Export provenance](#v8)
+
+**Scope.** The textbook proof is conditional on harmonic models [Expository]. The named existence result has a body in A2 and is inherited as an input in the hand proof. Independent textbook review and formal kernel replay remain [Open]. Existing community reports retain their prior status.
+
 <a id="ch07-jacquet-adjunction-sources"></a>
 
 ## Chapter 7 normalized Jacquet modules and Frobenius reciprocity

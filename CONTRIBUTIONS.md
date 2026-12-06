@@ -6059,3 +6059,11 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical source.** William Casselman's 1 May 1995 draft records finite compact-open orbits and the orthogonal splitting of an admissible unitary representation. [Source register](sources/SOURCES.md#ch07-unitary-admissible-splitting-sources)
 - **Archive.** Levent Alpöge with Claude formalizes the finite-index subgroup-family argument and uses it in the matched-plane invariance proof. [Declarations](sources/SOURCES.md#ch07-unitary-admissible-splitting-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance adapts the fixed-space argument of §7.4.3.13 to this subgroup family and gives the non-diagonal Gram system, conductor filtration and explicit admissibility boundary. [Companion](chapters/07-unitary-admissible-splitting.md)
+
+<a id="ch12-diagonal-tensor-contributions"></a>
+
+### Chapter 12 · Finite spans and diagonal tensors
+
+- **Classical attribution.** Claude Chevalley's characteristic-zero tensor theorem is attributed by J. S. Milne, whose Corollary 22.45 supplies the checked modern statement and proof. Etingof and coauthors supply the checked finite-dimensional density theorem and the standard triangle representation. Pavel Etingof's MIT 18.745 notes give the classical $\mathfrak{sl}_2$ decomposition. [Printed sources and access boundaries](sources/SOURCES.md#ch12-diagonal-tensor-sources)
+- **Formal source.** The A2 archive is credited at release level to Levent Alpöge with Claude. The body-level reading covers the finite-span reduction, harmonicity and splitting arguments, the harmonic-model producer, and the immediate representation consumers. [Declaration register](sources/SOURCES.md#ch12-diagonal-tensor-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the conditional hand proof and the matrix calculations and controls. The archive and classical sources supply the underlying mathematics. [English companion](chapters/12-finite-spans-diagonal-tensors.md)

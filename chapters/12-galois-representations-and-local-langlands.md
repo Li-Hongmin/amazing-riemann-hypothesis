@@ -425,6 +425,11 @@ A compensated exponential gives terminal and finite first-crossing bounds for bo
 
 As classical representation-theory background, the Cartan companion proves how mixed trace vanishing detects solvability and how the Killing kernel detects a nonzero solvable ideal. The proof uses the Lie and Engel companions' flag theorems and works over any field of characteristic zero. [Expository] [Cartan's trace criteria](12-cartan-trace-criteria.md) · [Source register](../sources/SOURCES.md#ch12-cartan-trace-sources)
 
+#### Finite spans and diagonal tensors
+
+For P14 representation-theory background, the diagonal tensor companion uses three finite matrix spans on one inverse-closed set of group elements. It proves complete reducibility given harmonic models by compressing the positive Gram matrices and using the equality case of the logarithmic trace inequality. The archive's existence theorem for full factor spans is a named input. [Expository] [Finite spans and diagonal tensors](12-finite-spans-diagonal-tensors.md) · [Source register](../sources/SOURCES.md#ch12-diagonal-tensor-sources)
+
+
 The predictable-variance companion charges each step for its conditional variance and bounds the probability of reaching an upper threshold within that budget. [Expository] [Freedman's maximal inequality from predictable variance](12-freedman-predictable-variance.md)
 
 The conditional counting law compares observed occurrences with their cumulative forecast under increasing information. It gives the almost sure finite-count criterion and the relative asymptotic on paths with divergent forecasts. [Expository] [Lévy’s conditional Borel–Cantelli counting law](12-levy-conditional-borel-cantelli.md)
