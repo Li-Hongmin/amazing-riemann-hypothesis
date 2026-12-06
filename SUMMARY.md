@@ -13,6 +13,7 @@
   - [Robin's and Lagarias's criteria: the size of σ(n) and the Riemann hypothesis](chapters/01-robin-lagarias-criteria.md)
   - [Li's criterion: the Keiper–Li coefficients and the Bombieri–Lagarias theorem](chapters/01-li-criterion.md)
   - [The Nyman–Beurling criterion and Báez-Duarte's discrete form](chapters/01-nyman-beurling-criterion.md)
+  - [Littlewood's reciprocal-zeta bound under RH](chapters/01-reciprocal-zeta-under-rh.md)
 <!-- Chapter 1 includes §1.2.2.16 (#12216-short-vectors-genus-covolume-and-the-finiteness-of-the-class-set). -->
 
 # Part I. The analytic endgame
