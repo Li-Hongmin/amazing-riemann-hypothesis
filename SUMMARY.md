@@ -211,6 +211,7 @@
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
   - [The Harder–Narasimhan filtration and slopes of Hermitian vector bundles](chapters/09-harder-narasimhan-slope-filtration.md)
     - [Why arithmetic degrees add in a Hermitian exact sequence](chapters/09-arithmetic-degree-product-identities.md)
+    - [Integral frames and arithmetic degree](chapters/09-integral-frames-and-arithmetic-degree.md)
   - [Multiplicative Weyl inequalities and exterior volumes](chapters/09-multiplicative-weyl.md)
   - [Carathéodory, Radon, and Helly in finite-dimensional convex geometry](chapters/09-finite-convex-evidence.md)
   - [The John ellipsoid of a centrally symmetric convex body](chapters/09-symmetric-john-ellipsoid.md)

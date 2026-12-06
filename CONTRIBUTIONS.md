@@ -5767,6 +5767,12 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Formalization.** Levent Alpöge with Claude supply the A2 frame, finite quotient, Gram and degree proofs and their lattice consumers. Mathlib supplies the modular quotient cardinality identity used in the index calculation. [Source register](sources/SOURCES.md#ch09-degree-products-sources)
 - **Book exposition.** Hongmin Li with AI assistance expands the finite-quotient and fibre arguments, explains the embedding weights, and gives the rational and Gaussian frame computations and an unprojected-metric counterexample. [Companion](chapters/09-arithmetic-degree-product-identities.md)
 
+### Chapter 9 companion · Integral frames and arithmetic degree
+
+- **Classical background.** Jean-Benoît Bost records the Hermitian bundle and Arakelov degree conventions. The HN companion already gives the book's classical frame-independence argument. [Sources](sources/SOURCES.md#ch09-integral-frames-sources)
+- **Formalization and community work.** Levent Alpöge with Claude supply A2's integral-frame and degree proofs. Mathlib contributors supply the integer determinant-index calculation, norm comparison and embedding product. [Sources](sources/SOURCES.md#ch09-integral-frames-sources)
+- **Book exposition.** Hongmin Li with Codex expands the archived proof and its direct connection to degree additivity, and works out the nonprincipal ideal, empty-frame case and normalization examples. [Companion](chapters/09-integral-frames-and-arithmetic-degree.md)
+
 ### Chapter 10 · Punctured étale algebras and local freeness
 
 - **Classical mathematics and exposition.** Oscar Zariski and Masayoshi Nagata are credited for branch purity in the Stacks Project section. The Stacks Project contributors supply the precise pointwise statement and the regular local freeness comparison. [Sources](sources/SOURCES.md#ch10-punctured-purity-sources)

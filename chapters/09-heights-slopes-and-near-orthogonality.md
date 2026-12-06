@@ -93,7 +93,7 @@ quotient slope** $\mu_{\min}(L) := \inf_{Q \neq 0} \mu(Q)$:
 
 For skew rank-two and rank-three lattices, a stable hexagonal plane, and the construction of the
 canonical flag over a number field, see the [Harder–Narasimhan companion](09-harder-narasimhan-slope-filtration.md#worked-examples).
-The [arithmetic degree companion](09-arithmetic-degree-product-identities.md) shows how finite indices and fibre Gram determinants multiply in a saturated short exact sequence.
+The [arithmetic degree companion](09-arithmetic-degree-product-identities.md) shows how finite indices and fibre Gram determinants multiply in a saturated short exact sequence. [Integral frames and arithmetic degree](09-integral-frames-and-arithmetic-degree.md) explains how to choose a finite-index frame on a projective module and evaluate the same degree in any full frame.
 
 Let us work out two concrete rank-$2$ examples by hand, directly mirroring two explicit `example` /
 test constructions built inside the Lean archive itself [Lean, read]!

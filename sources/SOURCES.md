@@ -30037,7 +30037,17 @@ The proof, worked examples and coprimality control are author exposition. Source
 
 [Lean, read] At the Mathlib pin `0df444a360eaa60ab8c11dca51a86af692955474`, `Submodule.card_quotient_mul_card_quotient` identifies the iterated quotient by the third isomorphism theorem and uses the coset cardinality formula. [Mathlib/LinearAlgebra/Isomorphisms.lean:179–201](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Isomorphisms.lean#L179-L201) · [Mathlib/LinearAlgebra/Quotient/Card.lean:22–25](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Quotient/Card.lean#L22-L25)
 
-[Open] The deeper degree and tensor suppliers retain their inherited status in this reading. Kernel replay and reachability from `Main` remain open for the chapter.
+[Lean, read] The integral-frame and degree suppliers now have their own local reading below. [Lean] The deeper tensor suppliers retain their inherited scope. [Open] Kernel replay and reachability from `Main`.
+
+<a id="ch09-integral-frames-sources"></a>
+
+## Chapter 9 companion · Integral frames and arithmetic degree
+
+[Paper] Jean-Benoît Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*, Astérisque 237 (1996), Appendix A.1–A.2, pp. 146–147. The rank-one formula sums log norms over all embeddings. The next page passes to the determinant line and normalizes by the field degree. The scan was checked on 2026-12-06. SHA-256 `13d2911a3b4460552d2ba649609f626a0342beae85966929940ab7df205b0edb`. [Numdam scan](https://www.numdam.org/item/SB_1994-1995__37__115_0/) · [Published HN conventions](../chapters/09-harder-narasimhan-slope-filtration.md#definitions-and-conventions)
+
+[Lean, read] In the external [A2 archive](#a2), joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, `src/GroundTheory/HeightsAndTheta/Heights/ArithDegree.lean:29–58,60–155,161–212,220–318` supplies the frame quotient, Gram calculation, integer norm and common-frame comparison. `ArithDegreeExact.lean:290–313` consumes these bodies. The reading records the direct suppliers without extending the audit status of deeper tensor, kernel or Main paths. [Declaration dictionary](../chapters/09-integral-frames-and-arithmetic-degree.md#lean-declaration-dictionary) · [A2 publication note, p. 1 n. 1](https://alpo.ge/remark.pdf)
+
+[Lean, read] Pinned Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` provides the Smith-form quotient calculation, determinant under restriction of scalars, scalar norm comparison and norm product. The principal ideal norm supplies the nonzero integer annihilator at the earlier torsion step. [CardQuotient:35–80](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FreeModule/Finite/CardQuotient.lean#L35-L80) · [Norm/Transitivity:160–198](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Norm/Transitivity.lean#L160-L198) · [Norm/Transitivity:263–270](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Norm/Transitivity.lean#L263-L270) · [NumberField/Norm:38–39](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/NumberField/Norm.lean#L38-L39) · [Ideal/Norm/AbsNorm:254–256](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean#L254-L256)
 
 <a id="ch10-punctured-purity-sources"></a>
 
