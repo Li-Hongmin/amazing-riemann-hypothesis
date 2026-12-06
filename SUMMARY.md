@@ -363,6 +363,7 @@
   - [Compact convex faces and extreme-point generation](chapters/12-compact-convex-faces-and-extreme-point-generation.md)
   - [Smooth algebras and regular local rings (§12.4.4)](chapters/12-smooth-algebras-and-regular-local-rings.md)
   - [Normalized cover charts and localization (§12.4.4)](chapters/12-normalized-cover-charts-and-localization.md)
+  - [Finite integral closure by the trace pairing (§12.4.4)](chapters/12-finite-integral-closure-by-trace.md)
   - [Miracle flatness and projective chart closures (§12.4.4)](chapters/12-miracle-flatness-and-projective-chart-closures.md)
   - [Localizing first cotangent homology (§12.4.4)](chapters/12-h1-cotangent-localization.md)
   - [Going up and incomparability in integral extensions (§12.4.4)](chapters/12-going-up-and-incomparability.md)

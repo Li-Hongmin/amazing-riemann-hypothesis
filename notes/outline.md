@@ -29,6 +29,8 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 ## Chapters
 
+**Chapter 12, P14 finite integral closure.** A field basis of integral elements gives an integral trace matrix. Its dual lattice and a single determinant denominator bound the integral closure, and Noetherianity gives finite generation. The companion computes the two quadratic closures and traces the supply to the chart's finiteness assertion. [Finite integral closure by the trace pairing](../chapters/12-finite-integral-closure-by-trace.md)
+
 **Chapter 12, P14 normalized charts.** The companion uses a fixed product of coordinate ratios to localize both the base and its integral closure. It proves finiteness, the fraction-field identification and transport of single-chart smoothness on nonempty overlaps, and follows both inputs used by chart projectivity. [Normalized cover charts and localization](../chapters/12-normalized-cover-charts-and-localization.md)
 
 **Chapter 12, P14 chart projectivity.** The companion follows the local Cohen–Macaulay dimension test, the regular sequence criterion for flatness, and maximal localization. It explains why the finite chart closure is projective over the chart base and supplies the already published fibre-trace step. [Miracle flatness and projective chart closures](../chapters/12-miracle-flatness-and-projective-chart-closures.md)

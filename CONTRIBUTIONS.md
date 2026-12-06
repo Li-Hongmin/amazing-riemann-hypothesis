@@ -22,6 +22,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Explains the local finite-root and inverse-limit arguments, the same-subgroup application, the two prime calculations and the deletion controls. [Companion](chapters/11-infinite-cyclotomic-inertia.md)
 
+## Chapter 12 finite integral closure by the trace pairing (2026-12-07)
+
+**Original formalization.** Levent Alpöge with Claude supplies the A2 overlap-ring finiteness call and its assembly with the fraction-field and singleton smoothness inputs. [Declaration map](sources/SOURCES.md#ch12-finite-integral-closure-by-trace)
+
+**Classical and community sources.** The Stacks Project contributors supply the classical finite-normalization theorem. Kenji Nakagawa, Anne Baanen and Filippo A. E. Nuccio are credited in Mathlib's integral-closure file. Anne Baanen supplies the trace infrastructure, Andrew Yang the dual-lattice file, and Johan Commelin the algebraic scaling file. [Pinned library and references](sources/SOURCES.md#ch12-finite-integral-closure-by-trace)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the finite integral closure proof, including its characteristic-polynomial argument and determinant denominator, computed the quadratic closures and inseparable trace, and traced the chart consumer. [Companion](chapters/12-finite-integral-closure-by-trace.md)
+
 ## Chapter 12 normalized cover charts and localization (2026-12-07)
 
 **Original formalization.** Levent Alpöge with Claude supplies the A2 coordinate-ratio and integral-closure localization proofs and the assembly of finiteness, fraction field and smoothness. [Declaration register](sources/SOURCES.md#ch12-normalized-cover-chart-sources)
