@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 12 miracle flatness and projective chart closures (2026-12-07)
+
+**Formalization and classical references.** Levent Alpöge with Claude supplies A2's local regular-sequence and flatness proofs and their application to chart closures. Mathlib contributors supply the depth, ideal-tensor, filtration and finite projectivity results. The Stacks Project contributors give the classical comparisons. [Declaration and reference register](sources/SOURCES.md#ch12-miracle-flatness-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the proof connecting the parameter list, the Artin–Rees step and the finite projective chart closure. Worked out the two-variable ramified and singular covers, the finite torsion-free nonflat domain and the tests of the dimension and regular-base premises. [Companion](chapters/12-miracle-flatness-and-projective-chart-closures.md)
+
 ## Chapter 12 smooth algebras and regular local rings (2026-12-06)
 
 **Formalization and community references.** Levent Alpöge with Claude supplies the A2 regularity proofs and their chart-to-trace application. Mathlib contributors supply the standard étale chart, height, localization and polynomial regularity arguments. The Stacks Project contributors provide the classical references for these steps. [Declaration and reference register](sources/SOURCES.md#ch12-smooth-regular-sources)

@@ -29,6 +29,8 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 ## Chapters
 
+**Chapter 12, P14 chart projectivity.** The companion follows the local Cohen–Macaulay dimension test, the regular sequence criterion for flatness, and maximal localization. It explains why the finite chart closure is projective over the chart base and supplies the already published fibre-trace step. [Miracle flatness and projective chart closures](../chapters/12-miracle-flatness-and-projective-chart-closures.md)
+
 **Chapter 12, P14 chart regularity.** The pointwise standard étale factorization, regularity of the polynomial base, and the generator–height comparison show that each smooth chart ring is regular. The companion follows the resulting input to the reduced-fibre trace. [Smooth algebras and regular local rings](../chapters/12-smooth-algebras-and-regular-local-rings.md)
 
 **Chapter 10, local algebra companion.** [Punctured étale algebras and local freeness](../chapters/10-punctured-etale-algebras-and-purity.md) uses the Cohen–Macaulay companion to explain the depth-two criterion, completion, the depth-three slice step and the final free module. Its conditional proof names the hull and lifting supplies and tests the depth premise with a depth-one finite algebra.
