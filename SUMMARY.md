@@ -242,6 +242,7 @@
   - [Generic freeness over a Noetherian domain](chapters/10-generic-freeness.md)
   - [Fitting decomposition and Krull–Schmidt for finite-length modules](chapters/10-finite-length-decomposition.md)
   - [The snake lemma: connecting homomorphism, naturality and lengths](chapters/10-snake-lemma-and-length.md)
+  - [Regular sequences, Cohen–Macaulay modules, unmixedness, and regular local rings](chapters/10-regular-sequences-and-cohen-macaulay-rings.md)
   - [Finite Artin coefficient division in Step (§10.4.9.1)](chapters/ARTIN_COEFFICIENT_DIVISION_TEXTBOOK_EN.md)
   - [Krasner approximation and absolute decomposition groups](chapters/KRASNER_APPROXIMATION_AND_LOCAL_DECOMPOSITION_TEXTBOOK_EN.md)
   - [Noetherianity of an adically complete ring (§10.4.12.8)](chapters/10-adic-complete-ring-noetherian-lift.md)

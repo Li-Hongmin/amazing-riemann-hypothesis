@@ -4684,7 +4684,14 @@ comparison bodies are local R3 source readings [Lean, read]. Dirichlet's full la
 is read separately in §5.3.1.26. The deeper suppliers of intersection, resolution,
 embedding weights, twist, constant regularity, local representation, packing, big
 lower bound and G7 upper bound remain named [Lean] inputs where furnished by the
-archive. Their deeper proof reading remains [Open]. The classical arithmetic
+archive, except for the local regular-sequence, Cohen–Macaulay prime-localization,
+Kleiman hypersurface-cut (`KH.dimPIT`), and mixed-characteristic catenary
+divisor-dimension chain (`ReciprocityTheory/CommutativeAlgebra/CohenMacaulay/`,
+`SaturatedChains/RingKrullDimLocalizationQuotientEqHeight.lean`, and
+`BirationalGeometry/InterDivSuppAB.lean` $\to$ `InterDivSuppA.mvPolynomialInt_dimFormula`
+behind `DivSuppArithStatement`), which is read end to end at local R3 [Lean, read] in
+the Chapter 10 companion [Regular sequences, Cohen–Macaulay modules, unmixedness, and regular local rings](10-regular-sequences-and-cohen-macaulay-rings.md).
+Their remaining analytic and intersection-cycle proof bodies remain [Open]. The classical arithmetic
 Hilbert–Samuel formula is cited as [Paper]. Moriwaki's theorem and Yuan's limit are
 background and do not replace the archive's named suppliers. A same-source first
 review checked five load-bearing points: the lattice model, the unit approximation,
