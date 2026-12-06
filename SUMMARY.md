@@ -212,6 +212,7 @@
   - [8.4.10.3 Hasse iteration, prime-power generators, and common kernels](chapters/08-hasse-iteration-p-typical-generators-and-kernels.md)
   - [8.4.12.1 Why restriction to one place preserves the same InClass witness](chapters/08-single-place-class-restriction.md)
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
+  - [Finite-orbit Hecke operators and Cartan spans](chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md)
   - [The Harder–Narasimhan filtration and slopes of Hermitian vector bundles](chapters/09-harder-narasimhan-slope-filtration.md)
     - [Why arithmetic degrees add in a Hermitian exact sequence](chapters/09-arithmetic-degree-product-identities.md)
     - [Integral frames and arithmetic degree](chapters/09-integral-frames-and-arithmetic-degree.md)

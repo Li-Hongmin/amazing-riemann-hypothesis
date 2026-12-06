@@ -31521,3 +31521,122 @@ The companion uses A2 (joined SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2
 **Classical references [Paper].** The Stacks Project, Lemmas 10.116.1 and 10.35.18, checked online on 2026-12-07. The former proves dimension equals transcendence degree for a finite-type domain over a field. The latter gives field descent and a finite field extension for a field of finite type over an embedded Jacobson base. [Tag 00P0](https://stacks.math.columbia.edu/tag/00P0) · [Tag 0CY7](https://stacks.math.columbia.edu/tag/0CY7)
 
 **Textbook contribution [Expository].** The English text gives a classical proof relative to the stated field-base and elementary chain inputs. It treats the first positive-characteristic step in an arbitrary chain, proves that each contracted endpoint admits a strict successor and gives two hand calculations and the vertical boundary. This is author-level reading of the named local source bodies. Independent mathematical review and Lean kernel replay for this companion remain [Open].
+
+
+<a id="ch09-finite-orbit-hecke-sources"></a>
+
+## Chapter 9 finite-orbit Hecke operators and Cartan spans
+
+[English companion](../chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md)
+
+A2 is the external Lean archive of Levent Alpöge with Claude. The joined tarball SHA-256 is
+<code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>.
+The archive is read in place from <code>RH-lean-archive/lean</code>.
+Its <code>lean-toolchain:1</code> specifies Lean v4.33.1 and
+<code>lake-manifest.json:5–15</code> pins Mathlib at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>.
+The following file prefixes are relative to that archive's <code>lean/</code> directory.
+
+- **SL** refers to <code>src/CompanionTheory/SpectralGeometry/LocalGlobalProofs/StableLattices/</code>.
+- **AU** refers to <code>src/CompanionTheory/RealGroups/UnitaryAdmissibility/ArchimedeanUnitaryDual/</code>.
+- **AS** refers to <code>src/CompanionTheory/HarishChandraModules/KFiniteAnalyticVectors/AdmissibleSmoothVectors/</code>.
+- **DL** refers to <code>src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/</code>.
+
+### Definitions and direct hypotheses
+
+| Declaration and actual read range | What it supplies |
+|---|---|
+| AU <code>InhabitedFinite.lean:15</code> <code>IsHeckePair</code> | [Lean, read] Finite orbit for each group representative, which reaches every left coset. |
+| AU <code>InhabitedFinite.lean:17–21</code> <code>IsCartan</code> | [Lean, read] Two finite lists, two-way preservation of subgroup membership under conjugation, pairwise commuting middle generators, coverage by the two lists and the submonoid, and one-double-coset support for every ordered pair from that submonoid. |
+| AU <code>InhabitedFinite.lean:23–25</code> <code>IsSep</code> | [Lean, read] Inherited by the polynomial-identity application. The existence of the separating subgroups for the concrete local model lies outside this lesson. |
+| AU <code>InhabitedFinite.lean:27</code> <code>lam</code> | [Lean, read] Pushforward of finitely supported vectors by the left action on the quotient. |
+| AU <code>InhabitedFinite.lean:29</code> <code>Hk</code> | [Lean, read] Centralizer of the translation image in the complex endomorphism algebra, with multiplication by composition. |
+| AU <code>InhabitedFinite.lean:33–35</code> <code>IsBern</code> | [Lean, read] Two lists of size indexed by <code>Fin d</code>, <code>Fin l</code> commuting operators and complex linear span of the two-sided products with an element of the generated unital algebra. |
+| AU <code>InhabitedFinite.lean:74–75</code> <code>StHecke</code> | [Lean, read] For every <code>G : Type</code>, <code>[Group G]</code>, <code>K : Subgroup G</code> and <code>d l : ℕ</code>, <code>IsHeckePair K → IsCartan K d l → IsBern (Hk K) d l</code>. |
+| SL <code>PairingStatement.lean:8–18</code> <code>stPair</code> and <code>PairingStatementStatement.lean:6–7</code> <code>PairingStatement</code> | [Lean, read] The compact-open case uses the discrete quotient and the compact orbit image. |
+
+### Orbit basis and evaluation
+
+Every row refers to SL <code>HeckeOperatorsSpanAndFaithful.lean</code> in namespace <code>GlobalTheory.CompanionTheory.HeckeBasis</code> [Lean, read]. The whole file was read (1–217).
+
+| Declaration | Actual read range | Input or operation |
+|---|---|---|
+| <code>lam_single</code> | :12–14 | <code>lam</code> pushes a singleton to the translated coset. |
+| <code>lam_mul</code> | :16–21 | Linear induction from the group action on a singleton. |
+| <code>lam_one</code> | :23–27 | Identity acts trivially on each singleton. |
+| <code>lam_apply_smul</code> | :29–31 | Injectivity of translation identifies the corresponding coefficient. |
+| <code>IsFixed</code> | :33 | Fixedness under every member of the subgroup. |
+| <code>lam_congr</code> | :37–41 | For equal left cosets, the representatives differ by a right factor in $K$. |
+| <code>op</code> | :45–46 | Linear extension of the representative-translation rule on singletons. |
+| <code>op_single_out</code> | :48–50 | Evaluation on the basis using the chosen quotient representative. |
+| <code>op_single</code> | :54–56 | Quotient-out equality and fixedness permit any representative. |
+| <code>op_mem</code> | :58–67 | Checks commutation on singletons. |
+| <code>delta</code> | :71 | The singleton at the identity coset. |
+| <code>lam_delta</code> | :73–77 | Translates of that singleton are all basis vectors. |
+| <code>delta_fixed_eval</code> | :79–89 | Commutation and $K$-fixedness of the initial singleton. |
+| <code>op_delta</code> | :93–94 | The operator constructed from a fixed vector recovers it by evaluation. |
+| <code>eq_zero_of_delta</code> | :96–107 | Equivariance propagates the zero evaluation to every singleton. |
+| <code>orbitVec</code> | :109–110 | Sum of singletons over the finite orbit. |
+| <code>orbitVec_apply</code> | :112–116 | Its coefficients are the orbit indicator. |
+| <code>lam_apply</code> | :118–121 | Pullback by inverse translation on values. |
+| <code>orbitVec_fixed</code> | :123–132 | Membership in the orbit is unchanged by translating by $K$. |
+| <code>IsFixed.apply_of_mem_orbit</code> | :134–139 | A fixed vector takes constant values on each orbit. |
+| <code>heckeOp</code> | :141–142 | Forms the equivariant operator of the fixed orbit vector. |
+| <code>heckeOp_delta</code> | :144–146 | The resulting value at the identity coset is the orbit vector. |
+| <code>exists_mem_span_delta</code> | :148–193 | Subtracts a weighted orbit vector at a nonzero coefficient and decreases the support. The paper proof sums the disjoint supported orbits directly. |
+| <code>heckeBasis</code> | :195–215 | Every <code>G : Type</code>, group structure on $G$, and subgroup $K$ with finite orbits admits <code>T : G → Hk K</code>. Its evaluation formula holds for every $g$ and every finite set with underlying orbit $O_g$. Its range spans, and the zero test holds for every $h:Hk\,K$. |
+
+SL <code>HeckeOperatorsSpanAndFaithfulStatement.lean:6–7</code> [Lean, read] exports that full existential as <code>GlobalTheory.T.hecke_operators_span_and_faithful</code>. Theorem 1 in the companion [Expository] includes independence after indexing by distinct double cosets.
+
+### Conditional product and Cartan span
+
+Every row refers to SL <code>HeckeAlgebraStatement.lean</code> in namespace <code>GlobalTheory.CompanionTheory.HeckeBern</code> [Lean, read]. The whole file was read (1–251). Under the section variables at :70–85 and :94, let <code>hp</code> certify a finite orbit for every $g$, let <code>h1</code> give the orbit-vector evaluation for every $g$ and every finite set representing its orbit, and let <code>h3</code> give the zero test for every $A$ in the algebra. The source explicitly includes <code>h1</code> before <code>ext_dd</code>, as well as <code>h3</code>. The proof of extensionality uses the latter.
+
+| Declaration | Actual read range | Input or operation |
+|---|---|---|
+| <code>dd</code> | :13 | Singleton at the identity coset. |
+| <code>eps</code> | :15 | Linear combination with all coefficients $1$. |
+| <code>smul_mk</code> | :17 | Left action on representatives. |
+| <code>lam_single</code> | :19–21 | Pushforward on the singleton. |
+| <code>eps_single</code> | :23–24 | Augmentation returns the singleton coefficient. |
+| <code>eps_lam</code> | :26–30 | Invariance by linear induction. |
+| <code>hk_comm</code> | :32–35 | Evaluates the centralizer equation for arbitrary $A,g,v$. |
+| <code>lam_out_dd</code> | :37–38 | Translates by the representative selected by the quotient. |
+| <code>lam_dd</code> | :40–43 | Members of $K$ fix the unit coset. |
+| <code>hk_fixed</code> | :45–46 | Equivariance makes $A\delta$ fixed. |
+| <code>fixed_eq_smul</code> | :48–66 | Given fixedness and support in a specified finite orbit of $u$, reads the common coefficient at $uK$. |
+| <code>q</code> | :72 | Complex cast of the finite-orbit cardinality. |
+| <code>q_ne</code> | :74–76 | Uses the orbit representative itself for nonemptiness. |
+| <code>R</code> | :78 | Scale $T(g)$ by the inverse cardinality. |
+| <code>T_dd</code> | :87–88 | Instantiates <code>h1</code> at the orbit finset. |
+| <code>augmentation_of_hecke_operator</code> | :90–92 | Applies <code>eps_single</code> to the orbit sum. |
+| <code>ext_dd</code> | :96–100 | Evaluates the difference and uses <code>h3</code>. |
+| <code>mul_of</code> | :102–154 | For arbitrary $g,h,u$ with $\forall k\in K\ \exists a,b\in K,\ hkg=aub$, computes the double sum, confines support to $O_u$, reads its constant coefficient by fixedness, and counts total mass in two ways. Uses <code>hp</code>, <code>h1</code> and <code>h3</code>. |
+| <code>R_mul</code> | :156–163 | Same quantified premise and inputs. Cancels the three nonzero orbit sizes. |
+| <code>T_congr</code> | :165–176 | For $k,k'\in K$, identifies both $T(kgk')=T(g)$ and $q(kgk')=q(g)$ by the common orbit. |
+| <code>R_congr</code> | :178–180 | Uses both equalities in <code>T_congr</code>. |
+| <code>R_one</code> | :182–194 | The unit orbit is a singleton. Applies extensionality with <code>h1</code> and <code>h3</code>. |
+| <code>stHecke</code> | :198–247 | Introduces the quantified <code>StHecke</code> data, obtains <code>T,h1,h2,h3</code> from <code>heckeBasis</code> (:199–201), checks inverse conjugation and monoid multiplication (:202–209), commutation and membership in the adjoined algebra (:210–226), both normalizer products (:227–236), and spans using <code>h2</code>, congruence and reversed outer indices (:237–247). |
+
+SL <code>HeckeAlgebraStatementStatement.lean:6–7</code> [Lean, read] exports <code>stHecke</code> as <code>GlobalTheory.T.HeckeAlgebraTheorem</code>. Theorems 2–3 and the exact support converse in the companion are paper derivations [Expository]. The archive proves support inclusion in the one-orbit case. The outer factors are normalizers, and the commutative algebra is the middle algebra.
+
+### Fixed-vector interfaces and actual consumers
+
+| Declaration and actual read range | Scope and inherited inputs |
+|---|---|
+| SL <code>TransferStatementBis.lean:70–81</code> <code>phi</code>, <code>dlt</code> and <code>phi_single</code> | [Lean, read] The map from the permutation module sends $\delta_{xK}$ to $\sigma(x)v$ when $v$ is fixed. |
+| SL <code>TransferStatementBis.lean:83–107</code> <code>lam_single</code>, <code>phi_lam</code>, <code>lam_dlt</code> and <code>hk_comm</code> | [Lean, read] Left translation, equivariance, unit-coset fixedness and the centralizer equation. |
+| SL <code>TransferStatementBis.lean:109–127</code> <code>phi_fixed</code> and <code>phi_phi</code> | [Lean, read] Fixedness and precomposition establish the right-action order. |
+| SL <code>TransferStatementBis.lean:129–153</code> <code>avg_sigma</code> | [Lean, read] The number of distinct orbit points normalizes the sum. Inherits an <code>IsAvg</code> projection, fixedness of the vector and the orbit-vector formula for the chosen finite set. |
+| SL <code>TransferStatementBis.lean:155–169</code> <code>word_apply</code> | [Lean, read] A word of compressed operators on fixed vectors uses the reversed list of normalized orbit operators. |
+| SL <code>TransferStatementBis.lean:16–64</code> <code>word_one</code>, <code>word_mul_idem</code>, <code>sum_reverse_eq_zero</code> and AS <code>MapStdPoly.lean:16–23</code> <code>word</code>, <code>stdPoly</code> | [Lean, read] The inserted projection sits between factors and at the two ends. Reversal of each word reindexes the signed permutation sum by the reversal permutation, multiplying the sum by its sign. |
+| SL <code>TransferStatementBis.lean:171–218</code> <code>stTransfer</code> | [Lean, read] The direct wrapper call at :173 selects only the orbit evaluation from the three properties. The uncompressed standard-polynomial identity is inherited, then the fixed-vector computation and the rightmost projection yield the compressed identity on the whole representation. |
+| AU <code>InhabitedFinite.lean:37–38,44–49,53–55,62–72,77–82,89–91,98–99,118–135</code> | [Lean, read] Definitions of the adjoint and projection predicates, <code>HasPI</code>, <code>StSimple</code>, <code>StStar</code>, <code>StMod</code>, <code>StTransfer</code>, <code>StPair</code>, <code>HasCartan</code>, the Cartan/move interfaces, and the full <code>hasPI_of</code> body. The call at :135 uses the Cartan span in <code>StSimple</code>, then uses <code>StStar</code> and elementwise detection by a finite-dimensional model from <code>StMod</code> before transferring the identity. The existence proofs for those bounds and models are inherited [Lean]. |
+| AU <code>AdmissibleOf.lean:13–31</code> <code>LocPI</code>, <code>locPI_of</code> | [Lean, read] Inside each original open $U$, a compact open Cartan level $K\le U$ is chosen using local dictionary, Cartan and movement hypotheses. The call inherits the definite comparison and separation to get <code>HasPI</code> on $K$. Concrete local Cartan data and the deep upstream bodies are inherited [Lean]. |
+| AU <code>AdmissibleOf.lean:33–41,43–70</code> <code>admissible_of</code>, <code>flath_of</code> | [Lean, read] The first invokes the inherited finite-rank theorem after constructing the averaging projection. The second obtains the finite-place projection inputs and later passes <code>admissible_of</code> to its tensor input. The underlying finite-rank theorem, operator algebra and tensor factorization are inherited [Lean]. |
+| AU <code>FinalB.lean:45–56</code> <code>stCartanU</code>, <code>locPI</code>, <code>unitaryIrreducibleAdmissible</code>, <code>flathTensorProduct</code> | [Lean, read] Inspected assembly and supplied interfaces. <code>locPI</code> uses both <code>HeckeAlgebraTheorem</code> and <code>TransferStatementBis</code> at :50. |
+| DL <code>ThetaChainUpwardLiftHeckeParamTransferred.lean:46–67</code> | Chapter 7's previously published [Lean, read] call at :65 uses <code>thetaIntegral_conjCuspForm_parameterTransfer</code> and <code>sphericalParameterTransfer_all_finitePlaces</code>. This is the existing companion's source boundary. The new Chapter 7 link uses the paper fixed-vector formula [Expository]. |
+| Chapter 9 operator link | The new mother-chapter link is background [Expository]. The actual A2 call is the local PI and admissibility chain above [Lean, read]. The archimedean period and norm arguments retain their own sources. |
+
+For the classical comparison, W. Casselman's *Introduction to the Theory of Admissible Representations of p-adic Reductive Groups*, draft dated 1 May 1995, §2.2, printed pp. 23–24, defines the compact-open convolution algebra and the action of its functions on fixed vectors [Paper]. The text inspected was the author's online PDF, SHA-256 <code>78b921fc6331ad2b75389f37d15bd5ac3399e6cfc2d7555e1a4d666e0d42612a</code>, retrieved 2026-12-07 in Asia/Shanghai. For the underlying operation the paper proof uses only quotient actions, finite sums, linear extension and the centralizer definition. Mathlib supplies their Lean interfaces, including <code>Finsupp.lmapDomain</code>, <code>Finsupp.lsum</code>, <code>QuotientGroup.eq</code>, <code>Subalgebra.mem_centralizer_iff</code> and <code>Algebra.adjoin</code>. [Casselman PDF](https://personal.math.ubc.ca/~cass/research/pdf/p-adic-book.pdf)
+
+**Verification status.** Body reading and source correspondence [Lean, read]. Paper theorems and hand calculations [Expository]. Exact finite arithmetic checked by this run [Checked]. Independent mathematical review [Open]. Fresh Lean kernel replay [Open]. Each status applies to the specified local scope.

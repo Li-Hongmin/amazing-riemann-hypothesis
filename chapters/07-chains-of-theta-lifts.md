@@ -623,6 +623,8 @@ transfers the spherical Hecke parameter!
 
 #### 7.4.3.1 Spherical transfer at a split place
 
+For the double-coset basis and the sum of translates on a spherical fixed vector, see the [finite-orbit Hecke companion](09-finite-orbit-hecke-operators-and-cartan-spans.md#fixed-vectors-and-the-archives-uses). Its orbit-cardinality average and the Satake normalization used below serve different purposes. [Expository]
+
 A full-rank rectangular matrix records an $r$-plane inside a space of dimension $r+t$. The stabilizer of that plane acts on a quotient of dimension $t$. Extracting a coefficient of the Schwartz pairing at this matrix reveals the quotient's determinant character. The spherical Hecke algebra then measures that character as a string of $t$ entries.
 
 For orientation, in the smallest positive-rank case $r=1$, $t=2$, the added determinant character has a one-dimensional representation space. Its first Hecke eigenvalue comes from $q+1$ lattice neighbors. After normalization, the eigenvalue encodes two Satake entries.

@@ -745,6 +745,8 @@ Chapter 13 [§13.4.25](../chapters/13-greens-theorem-and-the-literature-layer.md
 
 **Chapter 9, §§9.4.6–7 (P9/P10).** Global polar coordinates, determinant and Haar invariance, rank-one and rank-two model integrals, and the named ordinary square-integral handoff. On the same Haar, conditional Schur degree ratios, center quotient, unit and subset shifts, and the actual `AllHyp.s47` supply to the family unit bound. Local author-level R3, inherited same-source polar review and the different-source ratio verdict within their reported scopes. §§9.4.26–29 give the separate large-gap calibration, measure identification, tensor comparison and weighted seed. [Polar Haar](../chapters/09-heights-slopes-and-near-orthogonality.md#946-polar-haar-measure-and-the-discrete-series-integrability-bound) · [Degree ratio](../chapters/09-heights-slopes-and-near-orthogonality.md#947-formal-degree-ratios-under-a-shift-of-the-parameter)
 
+**Chapter 9 operator companion.** [Finite-orbit Hecke operators and Cartan spans](../chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md) proves the double-coset basis, the single-double-coset multiplication law and the Cartan span, with the three-point permutation module and integer shifts. It connects the fixed-space formula to §7.4.3.1 and traces the archive's local polynomial-identity call.
+
 **Chapter 9, §9.4.26 (P10 local degree).** Local R3 for `FdStep`,
 `ThmFD`, `FdPointwise`, the two integral bounds and `FdConst`, their
 `FdCons` assembly, the compact-dual transfer and the direct `D.dsig`

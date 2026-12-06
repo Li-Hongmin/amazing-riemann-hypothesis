@@ -1,5 +1,13 @@
 # Contributions
 
+## Chapter 9 finite-orbit Hecke operators and Cartan spans (2026-12-07)
+
+**Original formalization.** Levent Alpöge with Claude supplies the A2 orbit operator, augmentation, Cartan span and their two calls in local admissibility. [Declaration register](sources/SOURCES.md#ch09-finite-orbit-hecke-sources)
+
+**Classical and community sources.** W. Casselman records the compact-open convolution algebra and its smooth action. Mathlib contributors supply finite support, quotient actions, centralizers and algebra generation. [Source register](sources/SOURCES.md#ch09-finite-orbit-hecke-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Developed the paper proofs, the three-point and integer-shift calculations, and the fixed-vector explanation of the two multiplication conventions. [Companion](chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md)
+
 ## Chapter 18 cofactor reduction and mixed logarithmic density (2026-12-07)
 
 **Formalization and classical references.** Levent Alpöge with Claude supplies the A2 mixed discriminant, cofactor and coordinate integral proofs. Mathlib contributors supply determinant, differential and integration tools. Jean-Pierre Demailly records the normalized Lelong–Poincaré identity and integration by parts, and R. B. Bapat is cited for classical mixed discriminants. [Source register](sources/SOURCES.md#ch18-mixed-log-cofactor-sources)
