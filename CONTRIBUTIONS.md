@@ -5907,3 +5907,13 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical mathematics.** Neukirch records the arbitrary-extension principal descent and the class embedding, along with Galois fixed-idèle descent. Milne supplies the local completion and trace comparison and the ideal-class context. [Sources](sources/SOURCES.md#ch11-trace-descent-sources)
 - **Formalization and community work.** Levent Alpöge with Claude supplied the A2 normalized trace, principal descent, class injection and fixed-idèle bodies. Mathlib contributors supply the trace, tensor, unit and quotient library used by those bodies. [Declaration map](sources/SOURCES.md#ch11-trace-descent-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex explains the restricted-product trace formula and its correspondence with the archive, works through the Gaussian and cubic completions, and gives the class comparisons and principalization example. [Companion](chapters/11-normalized-traces-and-idele-class-injectivity.md)
+
+
+<a id="ch11-finite-tensor-contributions"></a>
+
+### Chapter 11. Finite adèles and tensor base change
+
+- **Classical sources.** Jürgen Neukirch records the canonical completion product and the all-place adèle scalar-extension identification. J. S. Milne supplies the restricted-product topology and the completion and trace comparisons. [References](sources/SOURCES.md#ch11-finite-tensor-sources)
+- **Archive authors.** Levent Alpöge with Claude supply the A2 finite-place maps, trace-dual coordinate construction, and two tensor inverse identities. [Declaration map](sources/SOURCES.md#ch11-finite-tensor-sources)
+- **Mathlib community.** María Inés de Frutos-Fernández is credited for the finite-adèle infrastructure, and Anatole Dedecker for the restricted-product files. Mathlib contributors also supply the tensor, trace and module-topology interfaces. [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+- **Book exposition.** Hongmin Li with OpenAI Codex wrote the finite denominator and topology arguments, the two quadratic calculations and the counterchecks, and connected the finite inverse to the already published trace retraction. [Companion](chapters/11-finite-adele-tensor-base-change.md)

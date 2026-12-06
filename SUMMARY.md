@@ -276,6 +276,7 @@
   - [The Kronecker–Weber theorem and ramification-controlled cyclotomic embeddings (§11.4.3)](chapters/11-kronecker-weber.md)
   - [Ray class fields from norm subgroups](chapters/11-ray-class-fields-from-norm-subgroups.md)
   - [Norm limitation and abelianization](chapters/11-norm-limitation-and-abelianization.md)
+  - [Finite adèles and tensor base change](chapters/11-finite-adele-tensor-base-change.md)
   - [Normalized traces and idèle class injectivity](chapters/11-normalized-traces-and-idele-class-injectivity.md)
   - [Modulus one, the ordinary class group, and real places](chapters/11-ray-class-modulus-one.md)
   - [Descending a class-group ℓ-rank bound from a cyclotomic field (§11.4.3)](chapters/11-class-group-rank-descent.md)
