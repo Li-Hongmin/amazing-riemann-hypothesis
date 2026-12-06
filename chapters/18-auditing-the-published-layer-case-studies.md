@@ -111,7 +111,7 @@ Every single row of this polarity table occurs naturally among the 14 declaratio
 
 ## 18.2 Cluster I — Class field theory, finite-order Hecke characters, and Chebotarev
 
-The [ray-class companion](18-ray-class-l-nonvanishing.md) reads the analytic supplier to the norm-class selector, including continuation and the value at one for nonprincipal characters.
+The [ray-class companion](18-ray-class-l-nonvanishing.md) reads the analytic supplier to the norm-class selector, including continuation and the value at one for nonprincipal characters. The [periodic ideal-lattice companion](17-periodic-ideal-lattice-sums.md) proves the rapidly decaying lattice remainder used in its continuation input.
 
 The [ideal-norm companion](18-ideal-norm-absolute-convergence.md) gives the absolute convergence and Mellin majorants used to start that argument and follows their production through Mathlib’s ideal count and Abel estimate.
 

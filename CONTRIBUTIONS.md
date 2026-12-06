@@ -5726,3 +5726,11 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical mathematics and exposition.** Nikolai Tschebotareff supplied the density theorem and the cyclotomic crossing used in the preceding companion. Hilbert's class-field theorem was proved by Philipp Furtwängler, and Emil Artin supplied the arithmetic reciprocity map identifying prime classes with Frobenius. J. S. Milne gives the cited textbook accounts of the local and global statements. [Source ledger](sources/SOURCES.md#ch18-prime-interfaces-sources)
 - **Formalization.** Levent Alpöge with Claude supplied the pinned finite-avoidance producer, open normal quotient conversion, same-place Artin calculation and Stickelberger consumer. [Declaration map](chapters/18-prime-interfaces.md#notes-on-sources-and-scope)
 - **Hongmin Li with AI assistance.** The companion explains which hypotheses each consumer uses, works the Gaussian prime examples and corrects the transport of absolute unramifiedness in Chapter 11, Lemma 2. The chapter inherits the earlier crossing proof and the scope of its same-source review. [Companion](chapters/18-prime-interfaces.md)
+
+## Chapter 17 companion · Periodic ideal-lattice dilation
+
+**Classical mathematics.** The estimate uses Poisson summation and the mixed ideal-lattice covolume formula. DLMF records the scalar Poisson formula, and Milne gives the covolume formula with ordinary area at the complex places. [Classical sources](sources/SOURCES.md#ch17-periodic-ideal-lattice-sources)
+
+**Formalization.** Levent Alpöge with Claude supplied A2's residue decomposition, ideal-lattice assembly, Haar comparison and uniform translated remainder. Pinned Mathlib supplies the structure and covolumes of ideal lattices and summability on the dual lattice. [Declaration map](sources/SOURCES.md#ch17-periodic-ideal-lattice-sources)
+
+**Hongmin Li with Codex [Expository].** The companion writes out the classical proof through the named Poisson input, including the order of the constants, rational and Gaussian hand calculations and an example of the reduction map when coprimality fails. This is an author-level source reading and a living draft. [Companion](chapters/17-periodic-ideal-lattice-sums.md)
