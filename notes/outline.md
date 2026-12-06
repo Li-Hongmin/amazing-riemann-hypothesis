@@ -929,6 +929,8 @@ Chapter 7 [§7.4.3.22](../chapters/07-chains-of-theta-lifts.md#74322-smooth-acti
 
 ## Chapter 6 local norm and inertia module
 
+- [Local integers and closed integral closure](../chapters/06-local-integers-and-closed-integral-closure.md) proves one-place density of the global integers, identifies the upper valuation ring with the integral closure through a compact image, and connects it to the local trace in Chapter 11. Author-level local R3 for the named A2 bodies. [Declaration ledger](../sources/SOURCES.md#ch06-local-integers-sources)
+
 - [Local stabilizers and conjugate roots](../chapters/06-local-stabilizers-and-conjugate-roots.md) gives the norm-to-root criterion in both directions, recovers the unique global restriction on a primitive element, and reads the dimension count and the call into the cyclotomic layer. Local R3 for the specified LocStab bodies and their immediate A2 bridge.
 
 - [§6.4.17.1](../chapters/06-stepanovs-method-and-multiplicity.md#64171-from-adic-completeness-to-a-local-norm-solution) opens the local R3 Newton proof behind the norm solver in §6.4.17. The examples show the choice of a unit derivative in odd and even residue characteristic.

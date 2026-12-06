@@ -44,6 +44,8 @@ This chapter does two jobs:
 
 The host geometry supplies the pure signatures used by `gram0Def` and the finite adelic sign change. [Pure host signatures (§6.4.16)](#6416-producing-pure-signatures-from-the-host-spaces) · [Finite adelic norm minus one (§6.4.17)](#6417-producing-the-finite-adelic-element-of-norm-minus-one)
 
+At a chosen finite place, global integers are dense in the upper completed valuation ring. A compactness argument identifies that ring with the integral closure of the lower completed integers for the trace calculation in Chapter 11. [Local integers and closed integral closure](06-local-integers-and-closed-integral-closure.md)
+
 <a id="crystalline-period-module"></a>
 
 The crystalline period module follows the fixed-ratio and stable-line inputs to the local comparison. [Tensor injectivity and stable lines (§6.4.18)](#crystalline-tensor-and-lines) · [Gauss endpoint and slope (§6.4.19)](#acris-gauss-slope) · [Localization and completion (§6.4.20)](#acris-gauss-extension)

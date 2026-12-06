@@ -65,6 +65,8 @@ Its $L$-algebra structure on the source is through $l\mapsto l\otimes1$. The for
 
 ## Trace-dual coordinates and their finite exceptions
 
+The [Chapter 6 integer-ring companion](06-local-integers-and-closed-integral-closure.md#the-input-to-the-integral-trace) proves the integral-closure assertion used in Lemma 2 and follows its call into the trace at each upper place.
+
 Fix a $K$-basis $b_1,\ldots,b_n$ of $L$ and let $d_1,\ldots,d_n$ be its trace-dual basis, characterized by
 $$
 \operatorname{Tr}_{L/K}(b_j d_i)=\delta_{ij}.
