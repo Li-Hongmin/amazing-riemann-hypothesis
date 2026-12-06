@@ -303,6 +303,7 @@
 
 - [12. Galois representations and partial local Langlands](chapters/12-galois-representations-and-local-langlands.md)
   - [Positive fixed lines of Hermitian similitudes (§12.4.4)](chapters/12-positive-fixed-lines.md)
+  - [Commutative centralizers and full-degree minimal polynomials (§12.4.4)](chapters/12-regular-centralizer-minimal-polynomial.md)
   - [From complex differentiability to a power series on a polydisc (§12.4.4)](chapters/12-polydisc-cauchy-analyticity.md)
   - [Higher-order Schwarz estimates for Banach-valued maps (§12.4.4)](chapters/12-higher-order-banach-schwarz-estimates.md)
   - [Real and complex Hahn–Banach extension (§12.4.4)](chapters/12-real-complex-hahn-banach.md)

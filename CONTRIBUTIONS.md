@@ -3910,6 +3910,11 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Classical and community sources.** John R. Parker gives the rank-three complex hyperbolic comparison. Mathlib contributors supply the pinned spectral, eigenspace, matrix polynomial and scalar extension interfaces. [Original notes](https://www.maths.dur.ac.uk/users/j.r.parker/img/NCHG.pdf#page=16) · [Pinned interfaces](sources/SOURCES.md#chapter-12-positive-fixed-lines)
 - **This book.** Hongmin Li with OpenAI Codex wrote the companion, with two exact hand calculations, two deleted-hypothesis controls, a zero-existence model and local author-level A2 reading. Independent review and Lean kernel replay remain open. [Companion](chapters/12-positive-fixed-lines.md)
 
+### Chapter 12 §12.4.4, commutative centralizers and full degree
+
+- **Archive and community.** Levent Alpöge with Claude supplied the A2 central-simple degree proof, its flat-centralizer and separable-commutant proofs, and the call in the fixed-line count. Mathlib contributors supply the pinned matrix splitting, flatness, eigenspace and polynomial declarations. The Stacks Project gives the classical simple-algebra and Brauer-group arguments. [Source register](sources/SOURCES.md#chapter-12-commutative-centralizers-and-full-degree)
+- **This book.** Hongmin Li with OpenAI Codex wrote the classical teaching proof, the exact matrix examples and hypothesis comparisons, and the declaration-by-declaration account of the actual production path. [Companion](chapters/12-regular-centralizer-minimal-polynomial.md)
+
 ### Chapter 12 §12.4.4, finite marked orbital support
 
 - **Levent Alpöge with Claude.** Archive A2 supplies the five production lemmas in `FiniteMarkedPairClassesDegreeOneTermNeZero.lean`, the public dispatch, and the auxiliary root and coefficient arguments. [Lean, read] [Source register](sources/SOURCES.md#chapter-12-finite-marked-orbital-support)
