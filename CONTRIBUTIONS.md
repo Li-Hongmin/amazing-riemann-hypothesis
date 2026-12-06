@@ -3923,6 +3923,12 @@ Levent Alpöge with Claude supplies `bkOf`, `numsOf`/`buSec`, `perOf`, `BuRation
 - **Archive and community.** Levent Alpöge with Claude supplied the A2 central-simple degree proof, its flat-centralizer and separable-commutant proofs, and the call in the fixed-line count. Mathlib contributors supply the pinned matrix splitting, flatness, eigenspace and polynomial declarations. The Stacks Project gives the classical simple-algebra and Brauer-group arguments. [Source register](sources/SOURCES.md#chapter-12-commutative-centralizers-and-full-degree)
 - **This book.** Hongmin Li with OpenAI Codex wrote the classical teaching proof, the exact matrix examples and hypothesis comparisons, and the declaration-by-declaration account of the actual production path. [Companion](chapters/12-regular-centralizer-minimal-polynomial.md)
 
+### Chapter 12 companion — positive similitudes and separability
+
+- **Levent Alpöge with Claude.** A2 supplies the positive-definite construction, the Gram-matrix proof for square-zero images, and the descent to a separable minimal polynomial. Mathlib contributors supply the underlying matrix and polynomial interfaces. [Source register](sources/SOURCES.md#chapter-12-positive-similitudes-and-separability)
+- **Classical sources.** John R. Parker supplies the comparison with complex hyperbolic isometries using the opposite signature convention. The Stacks Project documents the derivative test for irreducible polynomials. [Parker](https://www.maths.dur.ac.uk/users/j.r.parker/img/NCHG.pdf#page=16) · [Stacks](https://stacks.math.columbia.edu/tag/09H0)
+- **This book.** Hongmin Li with OpenAI Codex gives the textbook proofs, the rational worked example and deleted-hypothesis example, and the local source reading at the marked-count interface. [Companion](chapters/12-positive-similitudes-and-separability.md)
+
 ### Chapter 12 §12.4.4, finite marked orbital support
 
 - **Levent Alpöge with Claude.** Archive A2 supplies the five production lemmas in `FiniteMarkedPairClassesDegreeOneTermNeZero.lean`, the public dispatch, and the auxiliary root and coefficient arguments. [Lean, read] [Source register](sources/SOURCES.md#chapter-12-finite-marked-orbital-support)
