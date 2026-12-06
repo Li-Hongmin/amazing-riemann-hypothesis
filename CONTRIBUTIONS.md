@@ -193,9 +193,11 @@
 
 **Classical work.** Enrico Bombieri (1965) and A. I. Vinogradov (1965) proved that primes are equidistributed in progressions on average over moduli up to x^{1/2}(log x)^{−B}. R. C. Vaughan’s 1977 identity gave the short proof used here. Harold Davenport and Heini Halberstam, following M. B. Barban, proved the mean-square theorem, and P. D. T. A. Elliott and Halberstam formulated the conjecture that bears their names. Terence Tao’s 2015 lecture notes were used to check the convolution form of Vaughan’s identity and the statements cited in the remarks. [Versions and pages](sources/SOURCES.md#ch04-bombieri-vinogradov-sources)
 
-**Mathlib and archive.** No community formalization of these results is used. The A2 archive’s nearest relatives (`psi_thin`, `thin`, `meanSqK`) were read at statement level only; the page credits them as context, not as inputs.
+**Archive contribution.** Levent Alpöge with Claude authored the pinned A2 Lean archive, which uses Mathlib. Its thin-set bounds, sharp-to-smoothed estimates and three local consumers are credited in the declaration map. The classical BV proof draws on the classical sources and the companion inputs. [Source register](sources/SOURCES.md#ch04-bombieri-vinogradov-sources)
 
 **This book.** Hongmin Li with Claude (Anthropic) wrote the companion page [Expository]: Vaughan’s identity with ranges, Type I bounds from the published Pólya–Vinogradov page, a truncated discontinuous integral and a bilinear large sieve with the cutoff mn ≤ y built on the published multiplicative large sieve, the mean-value estimate over primitive characters, and the full proof of the theorem with the factor (log x)⁵, using Siegel–Walfisz from §4.10.27 only for conductors up to a power of log x. Also three worked examples with an exact check script (`verify.py` in run `rhbook-ch04-bombieri-vinogradov-1205ae-12051037`).
+
+**Thin-set exposition (2026-12-06).** Hongmin Li with OpenAI Codex read the local A2 producer and consumer bodies, reconstructed the finite kernel and analytic arguments over named inputs, and added two worked calculations and a maximum/average counterexample. [Textbook section](chapters/04-bombieri-vinogradov.md#from-average-distribution-to-the-archives-thin-set-inputs)
 
 <a id="ch04-phragmen-lindelof-convexity-credits"></a>
 

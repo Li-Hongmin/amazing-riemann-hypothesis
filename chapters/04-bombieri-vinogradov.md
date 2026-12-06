@@ -8,7 +8,7 @@ This companion to Chapter 4 proves the Bombieri–Vinogradov theorem: primes are
 - The bound $\sqrt q\log q$ for interval sums of a primitive character is [Theorem 1 of the Pólya–Vinogradov companion](04-polya-vinogradov.md#the-theorem-for-primitive-characters).
 - The Siegel–Walfisz theorem, with its relative normalization, is the theorem of [§4.10.27](04-auxiliary-prime-pairs-and-host-fields.md#p13-siegel-relative-pnt). It rests on Siegel's lower bound from [§4.10.25](04-auxiliary-prime-pairs-and-host-fields.md#41025-the-siegel-lower-bound-from-biquadratic-product-series).
 
-The new material is Vaughan's identity, a large sieve inequality for bilinear forms cut off by the hyperbolic condition $mn\le y$, and the assembly of the theorem. All proofs on this page are classical and written out for this book [Expository]. The pinned archive contains no statement of this kind; the reading boundary is recorded in the last section.
+The new material is Vaughan's identity, a large sieve inequality for bilinear forms cut off by the hyperbolic condition $mn\le y$, and the assembly of the theorem. The classical proofs are written out for this book [Expository]. The final teaching section follows the pinned archive’s separate thin-set estimates to their direct consumers.
 
 ## Motivation: the generalized Riemann hypothesis on average
 
@@ -296,6 +296,176 @@ Theorem 7 shows that every $\theta<1/2$ is a level of distribution. The Elliott�
 
 **Why the large sieve is the right tool here.** The large-sieve companion compares the multiplicative large sieve with §4.7, which bounds off-diagonal character sums by complete periods. In Proposition 6 the same comparison is decisive. Replacing the large sieve in Lemma 5 by Schur's test with trivial off-diagonal bounds would give a factor $Q^2\lvert T\rvert$ in place of $Q^2$, with $\lvert T\rvert\asymp Q^2$ characters. The term $Q^2x^{1/2}$ of Proposition 6 would become $Q^4x^{1/2}$. After division by $q\asymp Q$ this is $o(x)$ only for $Q<x^{1/6}$, far short of $x^{1/2}$.
 
+## From average distribution to the archive’s thin-set inputs
+
+Theorem 7 serves problems that use many progressions and may choose a different residue class and stopping point in each. The archive begins with one progression and seeks auxiliary primes that pass a finite list of character tests throughout a window. It also needs decay for each primitive character of a chosen host at later scales. The first task uses a mean square of Jacobi twists. The second uses a single-character explicit formula and a tail integral.
+
+### Two small calculations
+
+**Example 4 (BV indices and weights).** At $y=x=5$ and $Q=3$, the BV sum has one term each for $q=1,2,3$, with weight $1$. At this endpoint the discrepancies for $q=1,2$ have absolute values $5-\log 60$ and $5-\log 15$. For $q=3$, class $1$ receives the prime power $4$, while class $2$ receives $2,5$. The endpoint maximum is $5/2-\log 2$, since $0<5/2-\log 10<5/2-\log 2$. These endpoint values are lower bounds for the terms with a supremum over $y$. In the intermediate sum of Proposition 6, modulus $2$ has no primitive character. Modulus $3$ contributes its one primitive character with weight $3/2$ and endpoint twisted sum $\log 2-\log 10=-\log 5$.
+
+**Example 5 (a thin row and its correlation).** Take $U=64$, $m_0=8$, $a_0=3$, $Z=3$, $y=2$ and $\kappa(n)=1$. The prime indices satisfying $8<q\le64$ and $q\equiv3\bmod 8$ are $11,19,43,59$. The coefficient of $2$ is $a=\log 2$, that of $3$ is $b=(2/3)\log 3$, and that of $1$ is zero. On this progression $(2/q)=-1$, and $(3/q)=-(q/3)$ takes values $+1,-1,-1,+1$ in the displayed order. The four sums are $-a+b,-a-b,-a-b,-a+b$. The unnormalized mean square is $4(a^2+b^2)$ because the correlation between $2$ and $3$ sums to zero. Here $q>Z^2$ for each index. The calculation exhibits the finite algebra. The asymptotic theorem below fixes $Z$ as a power of $Y^K$ and requires a large-$Y$ threshold.
+
+### Definitions and quantifiers
+
+- **BV.** At fixed $x,Q$ the indices are the integer moduli $1\le q\le Q$. Each summand is the absolute discrepancy of the hard-cutoff $\Lambda(n)$ sum from $y/\varphi(q)$, maximized over the reduced classes and $1\le y\le x$. Theorem 7 bounds the unnormalized sum by $C_A\sqrt x\,Q(\log x)^5$ for $\sqrt x/(\log x)^A\le Q\le\sqrt x$, giving arbitrary logarithmic savings for $Q\le\sqrt x/(\log x)^{B+5}$ by positivity. Its conclusion includes every modulus. The cited effective variant can omit multiples of an exceptional conductor. Proposition 6 is an intermediate sum over pairs $(q,\chi)$ with $2\le q\le Q$ and primitive $\chi$, weighted by $q/\varphi(q)$, with a separate supremum for each pair.
+- **The thin mean square.** Fix $0<\varepsilon\le1$, $K\ge1$ and a sufficiently large base scale $Y$. Choose $U>0$, $m_0>0$ divisible by $8$, and $(a_0,m_0)=1$ subject to
+  $$
+  \tfrac14(\log Y)^2\log m_0\le\log U,\qquad
+  Y^{\varepsilon/6}\le\log U\le Y^{\varepsilon/5}(\log Y)^2 .
+  $$
+  These are the conditions of `admitted` at positive scales. Write $Z=(Y^K)^{400}$, $L_Z=\lfloor Z\rfloor$ and let $P$ be the `PPset` of primes $\sqrt U<q\le U$ in the class $a_0\bmod m_0$. Put
+  $$
+  c_y(n)=\Lambda(n)\min(1,y/n),\qquad S_q(y;\kappa)=\sum_{1\le n\le L_Z}c_y(n)\kappa(n)\Bigl(\frac n q\Bigr).
+  $$
+  Only the quadratic character occurs at each $q$. The input $\kappa:\mathbb N\to\mathbb C$ is common to all $q$ and satisfies $|\kappa(n)|\le1$. It may be chosen independently at each $y$ and need not be multiplicative. `MeanSq` bounds $\sum_{q\in P}|S_q(y;\kappa)|^2$ by $Cy\log y\,|P|$ at each $y\in[Y,Y^K]$. Division by $|P|$ is possible when $P$ is nonempty. The exceptional index $n_*$ is a possible **denominator** $s$ in the auxiliary sum of $(q/s)$. Every $q\in P$ remains in the mean square.
+- **The single-character input.** For $N\ge1$, `PI.psi0` is exactly $\Psi(u,\chi)$ defined above. Write $\operatorname{NoExc}(b,\chi)$ for $L(\beta,\chi)\ne0$ throughout $1-b<\beta<1$ on the real axis. The premise is demanded when $\chi^2=1$ and $\chi\ne1$. With $\ell_\chi=L'(1,\chi)/L(1,\chi)$ in the nonprincipal branch and $\gamma$ Euler's constant, put
+  $$
+  G_0(\chi,y)=\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)+y\ell_\chi\quad(\chi\ne1).
+  $$
+  In the principal branch use $\sum_{n\le y}\Lambda(n)(y/n-1)-y(\log y-1-\gamma)$. A primitive principal character has level $1$. The smoothed estimate is pointwise in $\chi$, with $y\ge e^{x^{\varepsilon/3}}/3$ and $\log N\le A x^{\varepsilon/5}(\log x)^2$.
+
+The definitions are `MeanSquareBounds/PrimeSetTwoBounds.lean:13–27,69–72`, `Formalism/GL3MeanSquares/SecondEstimateOfIntervalHypothesis.lean:14–26,50–51` and `Formalism/PeriodIntegrals/ExplicitFormula.lean:9–11`. The source register gives the A2 pin and directory prefixes for the shorter paths below.
+
+### The thin mean square
+
+**Lemma 8 (reciprocity separates the pair indices) [Lean, read].** Suppose $8\mid m_0$, $(a_0,m_0)=1$, and each prime $q\in P$ lies in the class $a_0\bmod m_0$ and exceeds $L_Z^2$. For $1\le n,n'\le L_Z$, put
+$$
+s(n,n')=\prod_{\substack{p\nmid m_0\\v_p(nn')\ \mathrm{odd}}}p .
+$$
+The absolute correlation $\big|\sum_{q\in P}(n/q)(n'/q)\big|$ equals $\big|\sum_{q\in P}(q/s(n,n'))\big|$.
+
+*Proof.* Multiplicativity puts $nn'$ in the numerator. Every prime factor of $nn'$ is below $q$, so its symbol is a sign and even powers disappear. For $p\mid m_0$, $(p/q)$ is constant on the progression by quadratic reciprocity and the supplementary law at $2$. For every remaining prime to odd exponent, reciprocity changes $(p/q)$ to $(q/p)$ times a sign determined by $q\bmod4$. These signs combine to one sign independent of $q$. The remaining product is $(q/s(n,n'))$. The empty product gives $s=1$. The archive takes the sign $1$ when the set of qualifying primes is empty. This is `jacobi_class` and `abs_pair_sum_eq`. $\square$
+
+**Lemma 9 (one possible exceptional denominator) [Lean, read].** For each $\varepsilon,A,B>0$, beyond a threshold in $Y$ uniform in admissible $(U,m_0,a_0)$, there is an index $n_*$ such that
+$$
+\Big|\sum_{q\in P}\Big(\frac q s\Big)\Big|\le Y^{-B}|P|
+$$
+for all odd squarefree $1<s\le Y^A$ coprime to $m_0$ with $s\ne n_*$. This is `twistK`. The inputs are the relative prime number theorem in progressions, the Dirichlet zero-free region with its real exception, and $|P|\ge U^{9/10}$ from `count_a`. The last inequality follows from the relative theorem and the real-zero separation bound at exponent $1$. [Counting proof and inputs](04-auxiliary-prime-pairs-and-host-fields.md#494-conditional-counting-proposition-lean-read)
+
+*Proof.* Write $M=m_0s$, $\mathcal B=\{b\bmod M:b\equiv a_0\bmod m_0,\ (b,s)=1\}$, and $J_s(b)=(b/s)$. By the Chinese remainder theorem, $\mathcal B$ runs over all units at $s$. Group the primes of $P$ by $b\in\mathcal B$. Nonunits at $s$ contribute zero. Each grouped count equals $\pi(U;M,b)$ minus its segment at $\sqrt U$ and below. The total removed segment is at most $\sqrt U$. The relative theorem gives $\lvert\pi(U;M,b)-H(b)\rvert\le kH(b)$, where
+$$
+H(b)=\frac{\operatorname{li}_2(U)-\Re\chi_e(b)\operatorname{li}_2(U^\beta)}{\varphi(M)},\qquad
+\operatorname{li}_2(t)=\int_2^t\frac{dv}{\log v}.
+$$
+Omit the second numerator term when the option is empty. The option, fixed for $M$, is a real nonprincipal character and a real zero $1-1/(8\log M)<\beta<1$ when present. Put $u=\log U$ and $k=A_0(e^{-c_3u/\log M}+e^{-\sqrt{c_3u}})$. The range condition is $C_0\log M\log(\log M+2)\le u$. For $|k|\le1/2$, the inequality $|H(b)|\le\pi(U;M,b)+|k||H(b)|$ gives $\sum_{b\in\mathcal B}|H(b)|\le2(|P|+\sqrt U)$. Replacing the grouped counts by $H(b)$ therefore costs at most $2|k|(|P|+\sqrt U)+\sqrt U$.
+
+The constant part of the weighted main term cancels. Multiplication by a unit $v\equiv1\bmod m_0$ with $J_s(v)=-1$ permutes $\mathcal B$ and reverses the sign of its $J_s$ sum. Choose a nonsquare at one prime of $s$ and $1$ at the rest to obtain $v$. The exceptional part cancels whenever $\chi_e$ and $J_s$ differ on the units $v\equiv1\bmod m_0$. Such a $v$ has $J_s(v)\chi_e(v)\ne1$, so the complex sum of $J_s(b)\chi_e(b)$ vanishes by the same permutation before one takes its real part. For matching restrictions, suppose $|\operatorname{li}_2(U^\beta)|\le r\operatorname{li}_2(U)$ with $0\le r\le1/2$. Then $H(b)\ge \operatorname{li}_2(U)/(2\varphi(M))$ and the exceptional part costs at most $2r\sum_b|H(b)|$. The resulting bound is $(4r+2|k|)(|P|+\sqrt U)+\sqrt U$ (`twist_one`).
+
+Set $D=m_0Y^A$. A matching pair with $\beta>1-c_0/\log D$ can occur for at most one $s$. The archive's `page_across` lifts the two characters to the product of their levels, at most $D^2$, and applies uniqueness in the zero-free region. The real zeros persist on lifting by the Euler-factor formula, and the characters agree on the common units. Distinct odd squarefree $s_1,s_2$ coprime to $m_0$ cannot have equal Jacobi restrictions there. Choose a nonsquare at a prime in their symmetric difference and $1$ at every other prime, with $v\equiv1\bmod m_0$. The Chinese remainder theorem gives contradictory values. The archive chooses the unique offending $s$ if one exists and $0$ otherwise, before the universal quantifier over $s$. For every remaining matching pair take $r=4u e^{-c_0u/\log D}$, using $\beta\ge1/2$, $\operatorname{li}_2(U^\beta)\le2U^\beta$ and $\operatorname{li}_2(U)\ge U/(2\log U)$ for $U\ge4$.
+
+Set $L=\log Y$, $\ell_0=\log m_0$, $\ell=\log D=\ell_0+AL$. Admissibility gives $u\ge L^2\ell_0/4$, $u\ge e^{\varepsilon L/6}$, $\ell_0\le4Y^{\varepsilon/5}$ and $\log u\le(\varepsilon/5+2)L$ for large $Y$. For large $L$ the second bound gives $u\ge AL^3/4$. Adding this to the first gives $u/\ell\ge L^2/8$. Since $\log(\log M+2)=O_{\varepsilon,A}(L)$, the range condition holds uniformly. The bounds for $u/\ell,\log u$ and $\sqrt u$ give $4r\le Y^{-B}/8$ and $2|k|\le Y^{-B}/8$ by taking $Y$ larger. Finally $\sqrt U\le U^{-2/5}|P|\le (Y^{-B}/4)|P|$. Substituting gives at most $Y^{-B}|P|$. These are the comparisons in `final_ineqK` and the end of `twistK`. $\square$
+
+**Theorem 10 (uniform constant for the thin mean square) [Lean, read].** There exists an absolute $C_{\rm m}>0$ such that for every $0<\varepsilon\le1$ and $K\ge1$ there is a threshold $Y_0$. For each $Y\ge Y_0$ and the admissible progression data above, suppose every prime dividing $m_0$ is at most $Y^{\varepsilon/5}$ or greater than $Z=(Y^K)^{400}$. Then for every $y\in[Y,Y^K]$ and every allowed $\kappa$,
+$$
+\sum_{q\in P}|S_q(y;\kappa)|^2\le C_{\rm m}\,y\log y\,|P|.
+$$
+
+*Proof.* To get the finite inequality of `meanSq_abs`, put $c_n=c_y(n)$, expand $S_q\overline{S_q}$, exchange finite sums and bound $|\kappa(n)\overline{\kappa(n')}|\le1$. The result is bounded by
+$$
+\sum_{n,n'\le L_Z}c_nc_{n'}\Big|\sum_{q\in P}(n/q)(n'/q)\Big|.
+$$
+The $q$-sum stays inside the absolute value. Let $A_p=\sum_{p^j\le L_Z,\ j\ge1}c_{p^j}$ and $R_0$ be the total weight of prime powers with even exponent or base prime dividing $m_0$. Set $B_0\ge\max_p A_p$. By Lemma 8 use the trivial bound $|P|$ for $s(n,n')=1$ and for $s(n,n')=\max(n_*,2)$, and any supplied bound $\delta|P|$ for the other $s$. Replacing $n_*$ by $\max(n_*,2)$ preserves the assertion because $s>1$ is odd.
+
+Only prime powers carry weight. If $s=1$ and the two bases coincide, charge the pair to $\sum_p A_p^2$. If the bases differ, both powers belong to the $R_0$ group, giving $R_0^2$. For a prime exceptional $s=r$, either both bases are $r$, or one is $r$ and the other power belongs to the $R_0$ group. These ordered pairs cost at most $B_0^2+2B_0R_0$. A composite exceptional $s$ can only arise from two distinct odd-exponent bases outside $m_0$ whose product is $s$. The two orders cost at most $2B_0^2$. Thus
+$$
+\sum_{q\in P}|S_q(y;\kappa)|^2
+\le |P|\left(\sum_p A_p^2+R_0^2+2B_0^2+2B_0R_0+\delta\Big(\sum_{n\le L_Z}c_n\Big)^2\right).
+$$
+
+Now choose the parameters of `meanSqK`. For large $Y$, $1600K\log Y\le Y^{\varepsilon/6}\le\log U$. Hence $L_Z^2\le Z^2=Y^{800K}\le\sqrt U<q$. Apply Lemma 9 with $A=800K$, $B=K+1$ and $\delta=Y^{-(K+1)}$. For $w=Y^{\varepsilon/5}\le y^{1/5}$, each prime $p\mid m_0$ occurring at $p\le L_Z$ is at most $w$. The suppliers give absolute constants with
+$$
+R_0\le C_1(\sqrt y+w\log y),\quad A_p\le C_2\log y,\quad
+\sum_p A_p^2\le C_3y\log y,\quad \sum_{n\le L_Z}c_n\le C_4 y\log Z .
+$$
+For $p\le y$, count at most $\log y/\log p$ unattenuated powers and bound the geometric tail of $\sum_j\min(1,y/p^j)$ by $2$. For $p>y$ the sum is at most $2y/p$ and $\log p/p$ decreases past $e$. Multiplication by $\log p$ gives $C_2=3$ for $y\ge3$. For the squares, up to $\sqrt y$ there are at most $\sqrt y$ terms and $\log y\le2\sqrt y$. Between $\sqrt y$ and $y$, bound one factor of $\log y$ by $2\log p$ and use $\sum_{p\le t}\log p\le t\log4$. Above $y$, square $2y\log p/p$ and apply the same prime-log bound in dyadic blocks to get $\sum_{p>y}(\log p)^2/p^2\ll(\log y)/y$. For $R_0$, overcount the even powers by summing $\Lambda(j)\min(1,y/j^2)$, using $\Lambda(j^2)=\Lambda(j)$. The Chebyshev bound and summation by parts give $O(\sqrt y)$. The bases dividing $m_0$ contribute at most $w$ copies of $C_2\log y$. Finally $c_n\le y\Lambda(n)/n$, and the Mertens bound $\sum_{n\le Z}\Lambda(n)/n\ll\log Z$ gives the last estimate.
+
+For the assembly put $L=\log y\ge1$. The inequality $a\log y\le y^a$ gives $L\le2\sqrt y$ and $wL\le4\sqrt y$ (use $a=3/10$ for the latter). Thus $R_0\le5C_1\sqrt y$ and the first four terms of the finite bound cost at most $(C_3+25C_1^2+4C_2^2+20C_1C_2)yL$. Enlarge the threshold so $(\log Z)^2=(400K\log Y)^2\le Y$. Then
+$$
+Y^{-(K+1)}(C_4y\log Z)^2\le C_4^2 y\,(yY\,Y^{-(K+1)})\le C_4^2 y\le C_4^2 yL .
+$$
+The sum of the five constants works for all $\varepsilon,K$. The thresholds come before $U,m_0,a_0,y,\kappa$. $\square$
+
+### From a sharp sum to a smoothed single-character bound
+
+**Lemma 11 (the sharp bound) [Lean, read].** Given $b>0$, there are $C,c>0$, chosen before $N,\chi,\lambda,u$, such that for each primitive $\chi\bmod N$, each $\lambda\ge\max(1,\log N)$ and each $u\ge e$, the real nonprincipal exclusion $\operatorname{NoExc}(b,\chi)$ when applicable gives
+$$
+|\Psi(u,\chi)|\le Cu(\log u+\lambda)^2
+\exp\left(-\frac{c\log u}{\lambda+\sqrt{\log u}}\right).
+$$
+
+*Proof.* The Dirichlet region supplies $c_1>0$ such that a zero in $\Re\rho>1-c_1/\log(N(|\Im\rho|+2))$ must be the real zero of a nonprincipal character with $\chi^2=1$. With $d=\min(c_1,b)$, a zero with $\Re\rho<1$ to the right of $1-d/(\lambda+\log(|\Im\rho|+3))$ would be in that region and in $(1-b,1)$ on the real axis. The exclusion rules it out (`pt_zero_free`).
+
+The primitive functional equation takes a zero $\rho$ in $0<\Re\rho<1$ to $1-\rho$ for $\chi^{-1}$. Inversion preserves the levels through which a character factors, hence preserves primitivity. The Gamma factor in the open strip is nonzero, and the equation for the completed functions transfers the zero. If $\chi^{-1}$ is nonprincipal with square $1$, it equals $\chi$ and inherits the exclusion. Applying the region to $1-\rho$ gives
+$\Re\rho\ge d/(3\lambda)$ for $|\Im\rho|\le2$, since $\log(|\Im\rho|+3)\le2$ there. This is the bound used near the origin of the zero sum.
+
+Write $m_\rho$ for the multiplicity and $\mathcal Z_\chi(T)$ for the zeros in the open strip with $|\Im\rho|<T$. The archived unit-window count bounds the multiplicity in $|\Im\rho-t|\le1$ by $C_{\rm w}\log(N(|t|+2))$. To estimate $\sum_{\rho\in\mathcal Z_\chi(T)}m_\rho/|\rho|$, group by $j=\lfloor|\Im\rho|\rfloor$. Each group fits in the two windows centered at $j,-j$. For $|\Im\rho|\le2$ use $1/|\rho|\le 3\lambda/d$ and otherwise use $1/|\rho|\le2/(j+1)$. Thus the group has a reciprocal-weight bound given by the window count times $(3\lambda/d)\mathbf 1_{j\le2}+2/(j+1)$. The indicator sums over at most three groups, and the harmonic sum is at most $2+\log T$. Also $\lambda+\log(\lfloor T\rfloor+2)\le3(\lambda+\log T)$ for $T\ge1$. This gives $C_2(\lambda+\log T)^2$ for the weighted zero sum, with $C_2=6C_{\rm w}(9/d+4)$ as in `pt_zero_sum`.
+
+Put $v=\log u$, $T=e^{\sqrt v}$ and $c=\min(d/3,1)$. Now $2\le T\le u$. For every zero in $\mathcal Z_\chi(T)$, $\log(|\Im\rho|+3)\le\sqrt v+2$, and the region gives $|u^\rho|\le W=u e^{-cv/(\lambda+\sqrt v)}$. Also $W\ge1$ and $T^{-1}\le W/u$. The explicit formula with constant $C_7$ bounds the norm of $\Psi(u,\chi)+\sum_\rho m_\rho u^\rho/\rho$ by $C_7$ times
+$$
+u\log^2(NuT)/T + \log(Nu) + \sum_{\rho\in\mathcal Z_\chi(1)}m_\rho/|\rho| .
+$$
+The first two terms are at most $4W(v+\lambda)^2$ and $W(v+\lambda)^2$. The height-$1$ zero term is at most $C_2W(v+\lambda)^2$. The sum at height $T$ with numerators $u^\rho$ also costs at most $C_2W(v+\lambda)^2$. The triangle inequality gives $C=C_7(5+C_2)+C_2$. This is the assembly in `pt_core` and `psi_thin`. $\square$
+
+**Theorem 12 (the smoothed bound) [Lean, read].** Fix $\varepsilon,A,c',b>0$. There is $x_0$ such that for every $x\ge x_0$, every primitive $\chi\bmod N$ with $\log N\le A x^{\varepsilon/5}(\log x)^2$ and with $\operatorname{NoExc}(b,\chi)$ when real nonprincipal, and every $y\ge e^{x^{\varepsilon/3}}/3$, one has
+$$
+|G_0(\chi,y)|\le y\exp(-c'x^{\varepsilon/8}).
+$$
+
+*Proof.* The identity `g_integral` is
+$$
+G_0(\chi,y)=-y\int_y^\infty\Psi(u,\chi)\frac{du}{u^2}.
+$$
+For the finite-interval calculation let $A_\chi(t)=\sum_{n\le t}\Lambda(n)\chi(n)$. Integrating the finite step sum on $[y,T]$ gives, for $T\ge y\ge1$,
+$$
+\int_y^T A_\chi(u)\frac{du}{u^2}
+=\sum_{y<n\le T}\frac{\Lambda(n)\chi(n)}{n}
+-\frac{A_\chi(T)}{T}+\frac{A_\chi(y)}y .
+$$
+For a nonprincipal character the log-derivative series at $1$ tends to $-\ell_\chi$, and $A_\chi(T)/T\to0$. For the primitive principal character subtract $\log T-\log y$ from the integral. The inherited constant is $\lim_{T\to\infty}\int_1^T(\psi(u)-u)du/u^2=-1-\gamma$. Subtract the finite interval $[1,y]$ and multiply by $-y$ to get the displayed principal $G_0$. In both branches `GIntegral.lean` ensures absolute integrability for each fixed $N$ with Siegel–Walfisz at $u\ge\max(2,e^N)$ and the majorant $O(1/(u\log^2 u))$. The bounded initial interval supplies the rest of the integral. The threshold $e^N$ is used for this identity at fixed $N$. Uniform decay in the allowed levels comes from Lemma 11.
+
+For that uniform bound let $\lambda=\max(1,\log N)$. For large $x$, $\lambda\le(A+1)x^{\varepsilon/5}(\log x)^2$ and $y\ge e$. With $v=\log u$, the integral divided by its factor $y$ is bounded by $C$ times the integral on $v>\log y$ of
+$$
+(v+\lambda)^2\exp(-cv/(\lambda+\sqrt v)).
+$$
+Here $\log y\ge x^{\varepsilon/3}/2$ for large $x$. Since $(61/100)(\varepsilon/3)=\varepsilon/5+\varepsilon/300$, the extra power absorbs $(\log x)^2$ and the fixed constants, giving $\lambda\le v^{61/100}$. Thus $(v+\lambda)^2\le4v^2$ and $\lambda+\sqrt v\le2v^{61/100}$. Bound by $4v^2 e^{-(c/2)v^{39/100}}$. Of the two equal exponential factors in this last expression, one is bounded above by $\exp(-(c/8)x^{13\varepsilon/100})$ on the whole interval. The other gives a finite integral on $(0,\infty)$ by the Gamma substitution. Enlarge $x_0$ to absorb the resulting constant and realize any $c'>0$, since $13/100-1/8=1/200>0$. All these thresholds depend only on the four fixed inputs. This is `int_thin` followed by `thin`. $\square$
+
+### How the three consumers use the bounds
+
+**1. The raw host (`thinH`) [Lean, read].** A host $H$ has base level $H.\mathrm{QS}$ and auxiliary primes $H.q,H.d$, with total level $H.\mathrm{condN}=H.\mathrm{QS}\,H.q\,H.d$. A character in `IsCharE` is a primitive representative of a host character. Its level $N$ divides $H.\mathrm{condN}$ by the conductor of the corresponding ambient Dirichlet character. Hence the host's log-level cap with $A=2$ passes to $N$. The witness $c'=1$ is independent of the host. Fix the upper bound $B$ on the odd part of $H.\mathrm{QS}$ and $0<\varepsilon<1/52$ before choosing $x_0$. For all nonprincipal characters of levels $\le8\lfloor B\rfloor$, continuity and $L(1,\chi)\ne0$ give a common real interval of nonvanishing of width $b_s>0$ by finite minima (`small_zeros`). Choose $b=\min(b_s,1/400)$ for Theorem 12.
+
+When $\chi^2=1$ its values are real, since they are signs on units and zero off units. If an auxiliary prime divides $N$, the assumed `RealBox` yields nonvanishing for $\beta>1-1/400$. Otherwise $N\mid8\,\operatorname{oddpart}(H.\mathrm{QS})$. Indeed every prime dividing $N$ divides the host level, the odd exponents of a primitive quadratic conductor are at most one, and the exponent at $2$ is at most three. For these exponent bounds, if $N=p^2k$ for odd $p$, every unit congruent to $1$ modulo $pk$ is a square modulo $N$. A square root of $1+pkt$ is $1+pkt(p+1)/2$. If $N=16k$, the analogous square root of $1+8kt$ is $1+4kt$. A quadratic character would factor through the smaller level, contrary to primitivity (`real_cond`). With neither auxiliary prime dividing $N$, the small-level bound applies. Finally the host sum `gChi` agrees with $G_0$ because $y/n-1\ge0$ on the finite sum's support, where its positive part is used. This gives a single $x_0(B,\varepsilon)$ for all qualifying hosts, all their primitive characters and all $y\ge e^{x^{\varepsilon/3}}/3$.
+
+**2. The scale-dependent host (`thinChoice_host`) [Lean, read].** Fix $0<\varepsilon<1/52$ and take $c'=1/2$ before the bound $C_o$ is specified. A scale $s$ has $s.\mathrm{eps}=\varepsilon$ and base variable $s.x$. The rank frame has odd parameter $o$, group order $\mathrm{ord}=R.n$, and exponent parameter $e_R$. The host assumptions include $o\le C_o$, $H.\mathrm{QS}\le C_o R.n$, and the log-level cap with $A=3$. The archive uses $2^{e_R}\mid H.\mathrm{QS}$ and $R.n\le o\,2^{e_R}$. Cancelling $2^{e_R}$ gives $\operatorname{oddpart}(H.\mathrm{QS})\le C_o^2$ (`oddQS_le`). Use the finite-level interval for levels $\le\lceil8C_o^2\rceil$, with $b=\min(1/400,b_s)$. For any host primitive representative, `realClass` transports the divisor cap and the same split into the small-level and auxiliary-prime cases. It invokes `real_cond` after turning a real character on units into one with square $1$. Thus Theorem 12 supplies a threshold depending on $\varepsilon,C_o$ before the host, ranks, character and $y$ are chosen. The equivalence `thinScales_iff_hostBound` uses equality of the ambient unit evaluations to identify `IsCharH` with `IsCharE`. It carries this same bound into `ThinOK` with $s.\mathrm{eps}=\varepsilon$. The `RankVal` argument is available in the interface and is unused by this local proof.
+
+**3. From a mean square to a share of auxiliary primes (`stage`) [Lean, read].** Fix $0<\varepsilon\le1/4$, $\tau,\eta>0$, $K\ge1$ and a size limit $R$ for a finite list $\Xi$ of primitive characters of levels $f\le F$. After the threshold choose admissible data satisfying the prime-factor condition of Theorem 10 and $1\le F\le\sqrt U$. The exceptional primes to count are those for which some $\xi\in\Xi$ and some nonzero $M$ fail `BoxAll`. This predicate requires that every primitive $\psi$ agreeing with $n\mapsto\xi(n)(n/q)$ on $(n,M)=1$ is nonprincipal, has level $\le FU$, has no zero with $\Re s>1-1/400$, $|\Im s|\le FU$, and satisfies $|L'(1,\psi)/L(1,\psi)|\le C\log Y$ and $|G_\psi(y)|\le y^{1/2+\tau}$ for all $y\in[Y,Y^K]$. Here $G_\psi$ is the nonprincipal formula for $G_0$ above. The constant $C$ is fixed by `box_of_S` before $\varepsilon,\tau,K,\eta,R$.
+
+First derive uniformity in the window (`bad_share`). The continuous piecewise linear $S_q(y;\kappa)$ has right derivative
+$$
+D_q(v)=\sum_{v<n\le L_Z}\frac{\Lambda(n)}n\,\kappa(n)(n/q).
+$$
+For $v>0$, $vD_q(v)=S_q(v;\kappa\mathbf 1_{n>v})$. This truncated $\kappa$ is allowed, so Theorem 10 bounds $\sum_q|D_q(v)|^2\le C_{\rm m}|P|\log v/v$. On a block $[V,W]\subseteq[Y,Y^K]$ with $W\le2V$, write $S_q(w_q)=S_q(V)+\int_V^{w_q}D_q(v)dv$ at an arbitrary point $w_q$ in the block for each $q$. Squaring by Cauchy–Schwarz and extending the nonnegative derivative integral up to $W$ gives
+$$
+\sum_{q\in P}|S_q(w_q)|^2
+\le2\sum_{q\in P}|S_q(V)|^2+2V\int_V^W\sum_{q\in P}|D_q(v)|^2\,dv
+\le4C_{\rm m} V\log(2V)|P|.
+$$
+The last estimate uses $(W-V)/V\le1$. For each prime with a witness $w_q$ where $|S_q(w_q)|>w_q^{1/2+\tau}/2$, the square is at least $V^{1+2\tau}/4$. Use arbitrary block points for the other primes. Dividing yields at most $(32C_{\rm m}/\tau)V^{-\tau}|P|$ witnesses for the block, using $\log(2V)\le2V^\tau/\tau$ for $V\ge2$. Assign each failing prime to a block containing one witness. The blocks have lower endpoints $2^jY$ and last endpoint clipped at $Y^K$. The geometric sum bounds the total fraction by $(32C_{\rm m}/\tau)Y^{-\tau}/(1-2^{-\tau})$.
+
+Now consider any failure for a specific $\xi,q,M$. Since $q>\sqrt U\ge F$, $q$ is coprime to $f$ and, after increasing the threshold, $q$ is odd. Its quadratic character times $\xi$ gives a primitive nonprincipal $\psi$ at level $fq\le FU$ by the product of primitive characters of coprime levels. The product agrees on all integers, including nonunits. Any primitive representative agreeing on $(n,M)=1$ equals this one. To see uniqueness, lift the two representatives to the product of their levels times $M$, where their values agree on units, descend the equality at the product of their levels, and factor through the gcd. Primitivity forces equal levels and equal characters (`ind_unique`).
+
+The log bounds give $Y^{\varepsilon/6}\le\log(FU)\le Y^{\varepsilon/4}$ for large $Y$, using $\log(FU)\le(3/2)\log U$. If $\psi$ passes the zero-free box and $|S_q(y;\xi)|\le y^{1/2+\tau}/2$ on the window, `box_of_S` yields the entire `BoxAll` condition. Its local proof uses the log-derivative input and splits $G_\psi$ as minus the finite $S_q$ minus $y$ times the log-derivative tail at $Z$. The tail costs at most $Y^\varepsilon\le y^{1/2+\tau}/2$ after the threshold. Hence every failure is in the box-failure set $B_1$ or one of the window-failure sets $B_{2,\xi}$.
+
+The independent zero-count input bounds $|B_1|\le |C_b|(FU)^{1/4}\le |C_b|U^{3/8}$. The count $|P|\ge U^{9/10}>0$ absorbs this into $\eta|P|/2$ once $U^{21/40}\ge2|C_b|/\eta$. For each $\xi$, take the `bad_share` threshold at fraction $\eta/(2(R+1))$ using $|\xi(n)|\le1$. A union over at most $R$ choices costs at most $\eta|P|/2$. The threshold in $Y$ is the maximum of the required thresholds, taken before $U,F,m_0,a_0,\Xi$ and any failing subset. Thus $P$ is nonempty and every subset of failures has size at most $\eta|P|$. For $0<\eta<1$ the complement of the full failure set supplies primes that pass all tests. In this deduction the primes rejected by $B_1$ are actual indices $q\in P$. The exceptional Jacobi denominator $n_*$ was already paid for in Theorem 10.
+
+### Why the maximum matters
+
+**Counterexample to interchanging maximum and average [Expository].** For two indices $q_1,q_2$ and two times $t_1,t_2$, let $f_{q_i}(t_j)=1$ when $i=j$ and zero otherwise. At each time the average of the squares is $1/2$, while the average of the separate maxima of the squares is $1$. With $r$ indices and $r$ times the ratio is $r$. This also holds for continuous functions by placing triangular peaks of height $1$ on disjoint subintervals. The example is a finite quantifier test. BV takes separate maxima inside the sum from the outset. The thin proof instead uses the derivative estimate to control independent witnesses before counting failures. Neither pointwise averaging alone nor a single time shared by all moduli yields that conclusion.
+
+The actual call paths are `PI.psi0` through `psi_thin`, `g_integral` and `int_thin` to `thin`, then to the two host interfaces, and `twistK` through the correlations in `meanSq_abs` to `meanSqK`, then to `stage` via `bad_share` and the independent counting and box inputs. These paths use no BV average. In particular `g_integral` uses a fixed-level Siegel–Walfisz estimate and `twistK` uses the relative progression theorem at each refined level $m_0s$. The source comparison at the fixed A2 pin found no counterpart of Theorem 7. [Source register and declaration map](../sources/SOURCES.md#ch04-bombieri-vinogradov-sources)
+
+**Reading boundary.** [Lean, read] is local source proof reading. The deep explicit-formula contour and zero-count proofs behind `explicitFormula_closed` and `zerosWindow_closed`, the Dirichlet zero-free region, the relative progression theorem and its real-zero separation, the log-derivative series and the principal integral constant, and the analytic supplies beneath the box and zero-count wrappers are inputs here. The source register records further elementary and structural inputs at their scope. The edition remains a living draft with independent review of this addition pending. The status reflects source reading and a book build.
+
 ## Source map and reading boundary
 
 | Statement on this page | Status | Source |
@@ -310,10 +480,4 @@ Theorem 7 shows that every $\theta<1/2$ is a level of distribution. The Elliott�
 | Examples 1–3 | [Expository]; exact or floating-point checks | the run's `verify.py` |
 | Barban–Davenport–Halberstam; Elliott–Halberstam | cited background; the conjecture is open | [DavenportHalberstam1966]; [ElliottHalberstam1970]; [TaoLargeSieve2015, Theorem 13, Exercise 22]; [FriedlanderGranville1989] |
 
-**What the pinned archive contains [Lean, read, statement level].** The A2 archive was searched for `Bombieri`, `Vaughan`, `BarbanDavenport`, `ElliottHalberstam` and `levelOfDistribution`, and none occurs. The directories `src/Development/AutomorphicArithmetic/MeanSquareBounds` and `src/Development/AutomorphicArithmetic/CharacterBoxes` contain the archive's nearest relatives. The statements read for this page are:
-
-- `psi_thin` (`MeanSquareBounds/PsiThin.lean:385–388`) bounds a single twisted sum. For a primitive character $\chi$ modulo $N$ with $\log N\le\lambda$ and no real zero within $c_0$ of $1$ (the hypothesis `NoExc`, `PrimeSetTwoBounds.lean:71–72`), it gives $\lVert\psi_0(\chi,u)\rVert\le Cu(\log u+\lambda)^2\exp\bigl(-c\log u/(\lambda+\sqrt{\log u})\bigr)$. Here `PI.psi0` (`src/Formalism/PeriodIntegrals/ExplicitFormula.lean:9–11`) is our $\Psi(u,\chi)$ at a single $u$. This is a per-character zero-free-region estimate with the exceptional zero excluded by hypothesis. It plays the role of the input of Step 3, not of the mean value.
-- `thin` (`MeanSquareBounds/Thin.lean:10–13`) derives from it, through `int_thin`, a bound for the smoothed sum `G0` (`PrimeSetTwoBounds.lean:69`) at a single character. Its consumers are `thinH` (`MeanSquareBounds/GaussSumFunctionEq.lean:55–60`) and `thinChoice_host` (`CharacterBoxes/ThinChoice.lean:49–53`).
-- `meanSqK` (`MeanSquareBounds/meanSqK.lean:51–54`), through `meanSq_abs` (`MeanSqAbs.lean:8–14`) and the predicate `MeanSq` (`PrimeSetTwoBounds.lean:26–27`), is an average over moduli. It bounds $\sum_{q\in P}\lvert\sum_n c_y(n)\kappa(n)(n/q)\rvert^2$, where $P$ is a set of primes in one progression. The Jacobi symbols $(n/q)$ form a family of real characters, and the off-diagonal terms are bounded by character sums over $q\in P$, not by a large sieve. Its consumer is `stage` (`StagePow.lean:50–54`).
-
-None of these is a Bombieri–Vinogradov-type statement, and none uses Vaughan's identity or a large sieve. The archive never needs equidistribution on average over moduli up to $x^{1/2}$. Its moduli are either bounded by $\exp$ of a small power of the scale, with the exceptional zero excluded by hypothesis, or form the thin prime sets of §4.7. These are statement-level reads; the proof bodies were not read for this page, and no [Lean] tag on this page asserts more than the quoted statements. SHA-256 values of the read files are in the run's `evidence/lean-read/sha256.txt`. Sources and credits are recorded in the [source register](../sources/SOURCES.md#ch04-bombieri-vinogradov-sources).
+The proof-body references, archive version and inherited inputs for the thin-set section are recorded in the [declaration map](../sources/SOURCES.md#ch04-bombieri-vinogradov-sources).
