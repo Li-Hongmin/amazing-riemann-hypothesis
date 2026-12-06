@@ -43,6 +43,8 @@ $$
 $$
 gives a representative from $C_F$. In the archive the descent lifts a fixed class to an idèle $x$, so $\sigma x/x=\Delta a_\sigma$ for principal factors $a_\sigma$. These form a multiplicative cocycle by diagonal injectivity. Hilbert 90 writes $a_\sigma=\sigma\beta/\beta$. Dividing $x$ by $\Delta\beta$ gives a fixed idèle, which descends by the fixed-idèle comparison. Passing to classes gives the desired representative. We use the existing Hilbert 90 result and the named injectivity and fixed-idèle inputs in this argument. The equality of image and fixed subgroup now gives **fixedEquiv**, with underlying map $a_F$.
 
+The normalized trace companion proves the general class-map injectivity and the fixed-idèle comparison used here. [Proofs of both inputs](11-normalized-traces-and-idele-class-injectivity.md)
+
 To compute the product norm, choose a finite Galois $P/\mathbb Q$ containing $L$. For every left coset $uU_L$ in $U_F/U_L$, restrict a representative $u$ to $P$, obtaining an element $\rho_u$ of $\operatorname{Gal}(P/F)$. The restrictions $\rho_u|_L$ are distinct, since equal restrictions imply $u'^{-1}u\in U_L$. There are $[L:F]$ such cosets. Indeed the embeddings $L\to\Omega$ over $F$ all extend to $\Omega$, and their number is $[L:F]$ by separability. In the archive **relIndex_fixingSubgroup** supplies this count. The action on a representative at $P$ yields
 $$
 \mathcal N_{U_F,U_L}(j_L(c))

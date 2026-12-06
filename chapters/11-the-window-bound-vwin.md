@@ -3119,6 +3119,8 @@ For the general construction, the ray companion derives the norm subgroup contai
 
 The norm limitation companion follows the idèle class limit, the norm comparison, and the abelianization index through the global class field inputs. Its normal-closure inclusion is used in the existence construction. [Norm limitation and abelianization](11-norm-limitation-and-abelianization.md)
 
+The normalized trace companion proves principal-idèle descent and class-map injectivity for every finite extension of number fields. It also shows how a fixed idèle and its inverse descend in the Galois case. [Normalized traces and idèle class injectivity](11-normalized-traces-and-idele-class-injectivity.md)
+
 Define $a_K=\alpha_K^{-1}\circ\mathrm{res}_{H_K}:G_K\to C$ and $P_U\theta=\theta\circ a_K\circ j_U$. These are `artCl` and `clPull`, with `artU` the composite before evaluating $\theta$. An arithmetic Frobenius lift $\mathrm{Fr}_A$ acts on the residue field by $x\mapsto x^{|\mathcal O_K/v|}$ and satisfies $a_K(\mathrm{Fr}_A)=[v]$. The inverse in “inverse Artin” refers to the inverse isomorphism $\alpha_K^{-1}$. A geometric Frobenius lift gives $[v]^{-1}$.
 
 The submodule $\mathrm{ClDual}$ consists of homomorphisms $\theta:C\to(M,+)$ with $\theta([v])=0$ for every $v\mid N$. The submodule $\mathrm{XDual}$ consists of locally constant homomorphisms $\phi:U\to(M,+)$ with both properties below.

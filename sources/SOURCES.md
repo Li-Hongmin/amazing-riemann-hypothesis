@@ -30482,3 +30482,67 @@ Levent Alpöge with Claude, A2 joined *lean.tar.gz*, SHA-256 **9631b4f020199e580
 | `LogNormLocIntCStatement`, `norm_log_norm_le`, `logNormLocIntC_thm` | `LogIntSt.lean:12–13` and `LogInt.lean:43–141` | Cartesian domination by integrable coordinate functions and measure-preserving transport. |
 
 The broader parameter theorem `greenParam_thm` (`LeviOneEqLaplacianThm.lean:198`) and the cofactor reduction have their inherited source status. The published coordinate and arithmetic reading is in the [arithmetic Poincaré–Lelong source record](#ch18-arithmetic-poincare-lelong-sources).
+
+<a id="ch11-trace-descent-sources"></a>
+
+### Chapter 11 companion — Normalized traces and idèle class injectivity
+**Archive.** Levent Alpöge with Claude, A2 joined *lean.tar.gz*, SHA-256 **9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc**. Lean paths are relative to *lean/src/GroundTheory/GlobalFields/*. The two *BaseChange.lean* paths below identify different files. The reading is local to the indicated bodies. The proof of the coordinate trace formula and the hand calculations are textbook exposition. [Archive provenance](#a2) [Companion](../chapters/11-normalized-traces-and-idele-class-injectivity.md)
+
+## Normalized trace and the two descent statements
+
+| Declaration | File and lines | Evidence and role |
+|---|---|---|
+| **normalizedTrace** | *Adele/BaseChange.lean:117–118* | [Lean, read] Scale **Algebra.trace** by inverse finrank. |
+| **normalizedTrace_one** | *Adele/BaseChange.lean:120–123* | [Lean, read] Trace of a scalar and positive finrank in characteristic zero. |
+| **traceRetraction** | *Adele/BaseChange.lean:127–139* | [Lean, read] Tensor the linear map on the right, apply **TensorProduct.lid**, and prove scalar linearity by tensor induction. |
+| **traceRetraction_one_tmul** | *Adele/BaseChange.lean:141–143* | [Lean, read] Evaluate with first factor one. |
+| **adeleRetraction** | *Adele/BaseChange.lean:147–148* | [Lean, read] Compose with the inverse of **adeleTensorEquiv**. |
+| **adeleRetraction_adeleMap** | *Adele/BaseChange.lean:150–153* | [Lean, read] The inverse tensor representative is $1\otimes a$. |
+| **adeleMap_injective** | *Adele/BaseChange.lean:161–162* | [Lean, read] Injectivity from the left inverse. |
+| **adeleRetraction_algebraMap** | *IdeleGroups/IdeleNorms/BaseChange.lean:120–126* | [Lean, read] The inverse tensor representative is $l\otimes1$. |
+| **ideleEmbedding** | *IdeleGroups/IdeleNorms/BaseChange.lean:134–135* | [Lean, read] Pass the ring map to units. |
+| **coe_ideleEmbedding** | *IdeleGroups/IdeleNorms/BaseChange.lean:139–142* | [Lean, read] Its underlying adèle is **adeleMap**. |
+| **ideleEmbedding_injective** | *IdeleGroups/IdeleNorms/BaseChange.lean:144–145* | [Lean, read] Underlying injectivity and unit extensionality. |
+| **ideleEmbedding_diagonal** | *IdeleGroups/IdeleNorms/BaseChange.lean:163–166* | [Lean, read] Diagonal compatibility on units. |
+| **diagonal_range_le_comap_ideleEmbedding** | *IdeleGroups/IdeleNorms/BaseChange.lean:190–193* | [Lean, read] Transport the diagonal witness along the field embedding. |
+| **ideleClassMap** | *IdeleGroups/IdeleNorms/BaseChange.lean:202–203* | [Lean, read] Pass to the quotient using the preceding containment. |
+| **ideleClassMap_mk** | *IdeleGroups/IdeleNorms/BaseChange.lean:210–213* | [Lean, read] Compute on a representative. |
+| **mem_range_diagonal_of_ideleEmbedding** | *IdeleGroups/IdeleNorms/BaseChange.lean:233–244* | [Lean, read] Start with a downstairs idèle, retract the upstairs diagonal witness, use nonvanishing of the original unit, and form the downstairs witness. The prose also identifies the upstairs generator by diagonal injectivity. |
+| **ideleClassMap_injective** | *IdeleGroups/IdeleNorms/BaseChange.lean:246–251* | [Lean, read] Choose a representative, rewrite the two kernels, and apply principal descent. Applies to any algebra between number fields. |
+| **adeleRingAut** | *IdeleGroups/GaloisOnAdeles/Action.lean:17–23* | [Lean, read] Transport field automorphisms to adèle ring automorphisms and check the action order. |
+| **smul_algebraMap** | *IdeleGroups/GaloisOnAdeles/Action.lean:30–33* | [Lean, read] Act on the diagonal field element. |
+| **smul_adeleMap** | *IdeleGroups/GaloisOnAdeles/Action.lean:35–37* | [Lean, read] Fix extended base adèles. |
+| **exists_adeleMap_eq_sum_smul** | *IdeleGroups/GaloisOnAdeles/Action.lean:105–120* | [Lean, read] Expand in **adeleBasis**, interchange the two sums, and take the trace on the field basis. |
+| **forall_smul_eq_iff_mem_range** | *IdeleGroups/GaloisOnAdeles/Action.lean:122–135* | [Lean, read] Divide the automorphism sum by the nonzero group cardinal. |
+| **coe_smul_idele** | *IdeleGroups/GaloisOnAdeles/Action.lean:141–148* | [Lean, read] Coercion of the action on units to the underlying action. |
+| **smul_ideleEmbedding** | *IdeleGroups/GaloisOnAdeles/Action.lean:173–176* | [Lean, read] The unit-group version of fixed image. |
+| **forall_smul_eq_iff_mem_range_ideleEmbedding** | *IdeleGroups/GaloisOnAdeles/Action.lean:185,191–204* | [Lean, read] For each upstairs idèle in the Galois case, descend its value and inverse, use injectivity on their product, and form a unit. |
+| **fixedPoints_subgroup_idele** | *IdeleGroups/GaloisOnAdeles/Action.lean:206–209* | [Lean, read] Subgroup version by extensionality. |
+
+## Direct declarations used in the correspondence
+
+| Declaration | File and lines | Evidence and role |
+|---|---|---|
+| **adeleMap**, **adeleMap_apply**, **adeleMap_algebraMap** | *Adele/BaseChange/AdeleEquiv.lean:18–25,30–33* | [Lean, read] Product of the infinite and finite maps, compatible with diagonals. |
+| **adeleTensorEquiv**, **adeleTensorEquiv_tmul**, **adeleTensorEquiv_tmul_snd** | *Adele/BaseChange/AdeleEquiv.lean:37–50* | [Lean, read] Assemble the tensor equivalences and evaluate a pure tensor. |
+| **below**, **liesOver_below**, **below_eq_iff**, **tendsto_below** | *Adele/BaseChange/FiniteMap.lean:20–42* | [Lean, read] Finite fibers above base places give the cofinite pullback. |
+| **mapsTo_completionMap**, **finiteAdeleMap**, **finiteAdeleMap_apply**, **finiteAdeleMap_algebraMap** | *Adele/BaseChange/FiniteMap.lean:51–71,77–81* | [Lean, read] Preserve the restricted product and commute with diagonals. |
+| **finiteTensorEquiv_tmul**, **finiteTensorEquiv_tmul_apply** | *Adele/BaseChange/FiniteTensor.lean:140–142,149–154* | [Lean, read] Evaluate the finite factor at a single place. |
+| **tensorEquiv'_tmul** | *SemilocalAlgebras/Finite.lean:94–101,116–119* | [Lean, read] Evaluate in the finite completion block. |
+| **tensorInfiniteAdeleRingEquiv_tmul**, **infiniteAdeleRingMap**, **infiniteAdeleRingMap_apply**, **infiniteAdeleRingMap_algebraMap**, **tensorInfiniteAdeleRingEquiv_tmul'** | *SemilocalAlgebras/InfiniteAdele.lean:47–68,80–94* | [Lean, read] Evaluate at each infinite place over its restriction and assemble. |
+| **tensorPiEquivLeft_tmul** | *SemilocalAlgebras/Infinite.lean:200–210* | [Lean, read] Evaluate in the infinite completion block. |
+| **adeleTensorAlgEquivLeft**, **adeleTensorAlgEquivLeft_tmul**, **adeleBasis**, **adeleBasis_apply** | *IdeleGroups/IdeleNorms/BaseChange.lean:37–58* | [Lean, read] Flip tensor factors, transport a basis, and identify each vector with its diagonal. |
+| **IdeleGroup**, **diagonal**, **coe_diagonal**, **diagonal_injective** | *IdeleGroups/InfiniteProjInfiniteEmbeddingOfNe.lean:12,51–61* | [Lean, read] Units and the injective principal diagonal. |
+| **IdeleClassGroup**, **mk**, **mk_surjective**, **ker_mk** | *IdeleGroups/InfiniteProjInfiniteEmbeddingOfNe.lean:65,73–74,79,84* | [Lean, read] Quotient, quotient map, surjectivity, and kernel. |
+| **FiniteSubfield.algebraOfLE**, **FiniteSubfield.ideleClassMap**, **FiniteSubfield.ideleClassMap_injective**, **IdeleClassLimit.of_injective** | *IdeleClassGroup/IdeleClassMapIdeleClassMap.lean:27–28,34–37,44–47,94–96* | [Lean, read] Specialize to finite subfields and use the injective transitions in the limit. |
+
+## Inherited supplies and classical sources
+
+- [Lean] **finiteTensorEquiv** (*Adele/BaseChange/FiniteTensor.lean:133–138*) uses **finiteCoord**, **eventually_localCoord_mem**, and the two basis inverse identities. **tensorInfiniteAdeleRingEquiv** (*SemilocalAlgebras/InfiniteAdele.lean:42–45*) uses **tensorPiEquivLeft** and **piPlacesOverEquiv**. The deeper equivalence constructions and local dimension inputs **sum_finrank_eq** (*SemilocalAlgebras/Finite.lean:61–65*) and **sum_finrank_completion** (*SemilocalAlgebras/Infinite.lean:118–125*) remain inherited interfaces.
+- [Lean] **adeleRingEquiv_algebraMap** and **adeleRingEquiv_adeleMap** (*IdeleGroups/GaloisOnAdeles.lean:48,125*) supply action compatibility. **Algebra.trace_algebraMap**, **trace_eq_sum_automorphisms**, **IsGalois.card_aut_eq_finrank**, **Units.mk0**, **injective_iff_map_eq_one**, and the invoked **QuotientGroup** lemmas are named library inputs. A2 pins Mathlib at **0df444a360eaa60ab8c11dca51a86af692955474**.
+- Inherited **forall_smul_eq_iff_mem_range_ideleClassMap** (*IdeleGroups/GaloisOnAdeles/Action.lean:272–301*) is covered in the earlier norm limitation companion. Its Hilbert 90 input **groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units** at line 290 remains named here. [Earlier proof and source scope](../chapters/11-norm-limitation-and-abelianization.md#3-from-the-product-norm-to-a-divisor-of-the-index)
+- Jürgen Neukirch, *Class Field Theory: The Bonn Lectures*, ed. Alexander Schmidt, Online ed. 2.0 (May 2015), Part III §2, (2.5) pp. 120–121 and (2.6) p. 121. The former identifies Galois-fixed idèles. The latter proves principal-idèle descent for arbitrary finite extensions via a normal closure and explicitly deduces class-map injectivity. (2.7), pp. 121–122, gives the fixed-class consequence. SHA-256 **ef981c44bab4e2a00970a12becc155d7d98b8cc5445e2ac406afb7f2b2094acd**. [Online edition, PDF page 133](https://www.math.mcgill.ca/darmon/courses/18-19/cft/refs/neukirch.pdf#page=133)
+- J. S. Milne, *Algebraic Number Theory* v3.08 (2020), p. 8 for quadratic integer rings, Example 3.45 p. 64 for Gaussian splitting, and Proposition 8.2 and Corollary 8.4 p. 136 for the completion product and trace under scalar extension. SHA-256 **24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847**. [Author PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+- J. S. Milne, *Class Field Theory* v4.03 (2020), V §4, (4.2) and Aside 4.5, pp. 170–171 for the class quotient and ideal projection. VII Lemma 4.1 p. 210 gives Galois fixed classes. V §3, (3.19) and Remark 3.20, p. 163 give the classical principal ideal theorem and an elementary principalization construction. The chapter's explicit ideal uses the displayed arithmetic alone. SHA-256 **50d79af78250a9f1117ad9d337e0b231704a533fc707966ed1bfa52e13d498f5**. [Author PDF](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+
+Online versions retrieved and passages checked on 2026-12-07 (Asia/Shanghai). The cubic strict-image example, the explicit principalization and the two primary calculations are author exposition. Exact arithmetic checks certify the finite computations. The new text has author-level proof and local source correspondence. Independent mathematical audit, Lean kernel replay and **Main** reachability are unverified.

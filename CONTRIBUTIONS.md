@@ -5856,3 +5856,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical exposition.** Demailly gives the scalar logarithmic current computation and its convention within the Lelong–Poincaré theorem. [Classical source](sources/SOURCES.md#ch18-planar-green-sources)
 - **Formalization and community work.** Levent Alpöge with Claude supply A2’s polar proof, planar logarithm estimate and test-function wrappers. Mathlib contributors supply the polar change of variables, real logarithm and integration infrastructure used in those bodies. [Declaration map](sources/SOURCES.md#ch18-planar-green-sources)
 - **Book exposition.** Hongmin Li with Codex gives the annulus proof and matches its endpoint terms with A2’s radial primitive, explains the uniform support radius and works out the radial, translated and parameter tests with the normalization comparison. [Companion](chapters/18-planar-green-and-logarithmic-mass.md)
+
+### Chapter 11 companion — Normalized traces and idèle class injectivity
+
+- **Classical mathematics.** Neukirch records the arbitrary-extension principal descent and the class embedding, along with Galois fixed-idèle descent. Milne supplies the local completion and trace comparison and the ideal-class context. [Sources](sources/SOURCES.md#ch11-trace-descent-sources)
+- **Formalization and community work.** Levent Alpöge with Claude supplied the A2 normalized trace, principal descent, class injection and fixed-idèle bodies. Mathlib contributors supply the trace, tensor, unit and quotient library used by those bodies. [Declaration map](sources/SOURCES.md#ch11-trace-descent-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex explains the restricted-product trace formula and its correspondence with the archive, works through the Gaussian and cubic completions, and gives the class comparisons and principalization example. [Companion](chapters/11-normalized-traces-and-idele-class-injectivity.md)
