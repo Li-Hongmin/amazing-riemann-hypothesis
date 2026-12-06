@@ -31863,6 +31863,27 @@ For the classical comparison, W. Casselman's *Introduction to the Theory of Admi
 
 **Evidence status.** The A2 and Mathlib rows record scoped source readings. The companion gives the textbook proof from the stated classical inputs [Paper]. The examples, inverse-coordinate explanation and group-law deletion are book exposition [Expository]. Independent review of the companion and section-specific Lean kernel replay remain [Open]. [Companion](../chapters/06-finite-galois-semilinear-descent.md)
 
+<a id="ch09-reynolds-complements-sources"></a>
+
+### Chapter 9 Reynolds operators from stable complements
+
+The companion gives the hand proof and examples [Expository]. The A2 source reading is pinned to Levent Alpöge with Claude's joined archive SHA-256 **9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc**, Lean **v4.33.1**, and Mathlib **0df444a360eaa60ab8c11dca51a86af692955474**. The A2 paths below are relative to `lean/src/Development/AbelianVarietyTheory/`. [Companion](../chapters/09-reynolds-from-complements.md) · [A2 archive record](#a2)
+
+| Declaration [Lean, read] | File and lines | Proof or call |
+| --- | --- | --- |
+| `projection_comm_of_mapsTo`, `sub_projection_mem'` | `Proofs/AdelicLatticeProofs/ExistsReynoldsOfCompletelyReducible.lean:8–27` | Computes the two coordinates after an operator preserving the summands. The residual lies in the projection kernel. |
+| `GlobalTheory.ClassFin.exists_reynolds_of_completelyReducible` | Same file, 31–136 | At 46–84 the relation span is stable and is preserved by each commuting map. At 85–103 projection onto the intersection kills the span, proving disjointness. At 104–120 the stable complement gives the fixed projection and commutation. At 121–136 the proof assembles the properties and uses the projection onto an arbitrary stable subspace. The book extracts uniqueness from these properties. |
+| `GlobalTheory.T.exists_reynolds_of_completelyReducible'` | `Proofs/AdelicLatticeProofs/ExistsReynoldsOfCompletelyReducibleStatement.lean:6–8` | Forwards the general theorem. Its vector-space parameter is arbitrary. |
+| `SS`, `AdelicPair`, `CF`, `IsInv`, `ltr`, `IsReynolds` | `Definitions/AdelicHermitianForms/AdelicPair.lean:30–40,72–82` | Matrix splitting, arithmetic pair, finite factorization, and the polynomial action and projection interface. |
+| `ReynoldsLtr.evC_ltr`, `isInv_iff`, `exists_isReynolds` | `Proofs/AdelicLatticeProofs/ExistsLeftTranslationReynoldsOperator.lean:14–68` | Converts evaluation invariance to fixedness. The general theorem is used at 42–49 on the full polynomial ring. At 60–64 the commutant clause is applied to multiplication by a fixed polynomial. |
+| `invariant_form_eq_sum_invariant_tensors` | `Proofs/AdelicLatticeProofs/InvariantFormEqSumInvariantTensors.lean:12–69` | Calls the theorem on coefficient rows and on the polynomial ring at 17–32. At 37–57 the polynomial projection kills the image of coefficient differences, so it carries each coefficient-to-polynomial map to the fixed coefficient row. |
+| `RatInvTensor.good_homog`, `exists_finite_family`, `exists_tensor_stabiliser_closed_orbit`, `cf_of_ss` | `Proofs/AdelicLatticeProofs/ExistsRationalInvariantTensor.lean:78–93`, `ExistsTensorStabiliserClosedSLOrbit.lean:14–25,33–39`, `ClassFinitenessCompletelyReducible.lean:31–39,67–85` | The invariant rows express the homogeneous generators. The polynomial Reynolds operator enters Hilbert finiteness, coset separation and the closed image argument. Class finiteness consumes the resulting closed tensor orbit and uses the arithmetic pair separately. |
+
+**Verification scope.** The original three files for the adelic definitions, the general proof and its statement wrapper were built with the pinned Lean and cached Mathlib. The two general theorem declarations report only propositional extensionality, classical choice, and quotient soundness as axioms. The source import path from Main runs through the class-finiteness and closed-orbit modules. The application bodies have scoped readings. Full Main replay and an independent review of the new exposition remain [Open].
+
+**Classical references [Paper].** Hanspeter Kraft and Claudio Procesi, *Classical Invariant Theory: A Primer*, preliminary version, July 1996, §1.6, printed p. 13 (PDF page 16), outline of Theorem 1 and Exercise 30. The inspected author-hosted page gives the canonical equivariant projection and invariant multiplication for a completely reducible group action on a coordinate ring. Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex Schwendner, Dmitry Vaintrob, and Elena Yudovina, *Introduction to Representation Theory*, AMS Student Mathematical Library 59 (2011), §4.6, Theorems 4.6.2–3, printed pp. 71–72 (PDF pages 79–80). The author-hosted book gives the finite-dimensional Hermitian argument used in the permutation example. The two page checks concern these versions and these claims. [Kraft–Procesi, Basel copy](https://dmi.unibas.ch/fileadmin/user_upload/dmi/Personen/Kraft_Hanspeter/Classical_Invariant_Theory.pdf#page=16) · [Etingof et al., MIT copy](https://math.mit.edu/~etingof/reprbook.pdf#page=79) · [AMS edition DOI](https://doi.org/10.1090/stml/059)
+
+
 <a id="ch13-additive-jordan-chevalley-sources"></a>
 
 ### Chapter 13 additive Jordan–Chevalley decomposition

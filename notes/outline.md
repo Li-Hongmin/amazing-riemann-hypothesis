@@ -1488,6 +1488,10 @@ After optional sampling, the [maximal and closed martingale companion](../chapte
 
 The companion uses the real vector space underlying a Hermitian space. It proves Carathéodory by eliminating a positive weight, Radon by splitting a signed affine relation, and finite Helly by a Radon base case and merging two constraints. The lattice application uses norm-ball convexity and successive minima. [Expository companion](../chapters/09-finite-convex-evidence.md)
 
+### Chapter 9 stable complements and invariants
+
+This P9 background companion proves the fixed-space and difference-span decomposition for any set of complex-linear operators with stable complements. It constructs the unique Reynolds operator, gives two hand calculations and a Jordan obstruction, and reads its application to matrix polynomials and invariant tensors in the class-finiteness development. Chapter 13 handles the finite-group averaging formula in its Molien companion. [Chapter](../chapters/09-reynolds-from-complements.md) · [Sources](../sources/SOURCES.md#ch09-reynolds-complements-sources)
+
 ### Chapter 9 integral frames and arithmetic degree
 
 The [companion](../chapters/09-integral-frames-and-arithmetic-degree.md) turns rank zero of the frame quotient into integer torsion and finite positive order. It compares two full frames through the same scaled integral columns and matches the change of index with the half-log of the Gram factors over all embeddings. The P9 source reading follows `arithDegree_eq` into all three frame evaluations in the published exact-sequence companion. [Declaration dictionary](../chapters/09-integral-frames-and-arithmetic-degree.md#lean-declaration-dictionary)

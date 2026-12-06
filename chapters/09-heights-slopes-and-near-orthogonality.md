@@ -216,6 +216,10 @@ $\mathbb R \cdot L$ of rank $\operatorname{rk}(L) = \dim_{\mathbb R}(\mathbb R \
    (`:148`) [Lean, read]. (Non-Archimedean fractional-ideal lattice shifting $I_u \cdot \Lambda$
    enters separately as `shiftLat Nu sg` in `src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean:555, 561`.)
 
+#### Reynolds operators and invariant polynomials
+
+Stable complements give an algebraic projection onto common fixed vectors. The companion proves the direct sum with the span of differences for arbitrary complex vector spaces, and follows its use on matrix polynomials in the archive's class-finiteness development. This is invariant theory background for the Hermitian lattice discussion. [Reynolds operator companion](09-reynolds-from-complements.md)
+
 #### Finite convex constraints
 
 The underlying real space of a finite-dimensional Hermitian lattice provides the setting for finite convex feasibility. The companion proves how to shorten a real convex combination and how to detect infeasibility from a small subfamily of convex constraints. Its Chapter 9 interface identifies the archived unit-ball and short-vector argument. [Expository companion](./09-finite-convex-evidence.md)

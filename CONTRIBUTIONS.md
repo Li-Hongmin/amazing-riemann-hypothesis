@@ -6041,6 +6041,13 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Mathlib community.** The pinned headers credit Johannes Hölzl, Mario Carneiro, Alexander Bentkamp and Anne Baanen on the independence files, Thomas Browning, Patrick Lutz, Yongle Hu and Jingting Wang on finite Galois infrastructure, and Nailin Guan on the infinite fixed-field file. [Pinned library](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib)
 - **Textbook.** Hongmin Li with OpenAI Codex gives the continuous English proof in finite dimension, the tensor inverse and the matrix convention, and works out the Gaussian shear, finite-field swap and failure of descent without the group law. [Companion](chapters/06-finite-galois-semilinear-descent.md)
 
+### Chapter 9 · Reynolds operators from stable complements
+
+- **Classical literature.** Hanspeter Kraft and Claudio Procesi explain the canonical Reynolds projection in the coordinate-ring setting. Pavel Etingof and coauthors give the finite-dimensional unitary complement argument. [Printed sources and versions](sources/SOURCES.md#ch09-reynolds-complements-sources)
+- **Formal sources.** Levent Alpöge with Claude supply the general operator-set proof and its polynomial and tensor calls in A2. Yury Kudryashov is credited in the pinned Mathlib projection file used by the Lean proof. [Declarations](sources/SOURCES.md#ch09-reynolds-complements-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the direct-sum and uniqueness proof, the two worked actions, and the Jordan counterexample. [Companion](chapters/09-reynolds-from-complements.md)
+
+
 ### Chapter 13 additive Jordan–Chevalley decomposition
 
 - **Classical literature.** Antoine Chambert-Loir's algebra notes give the Jordan–Chevalley–Dunford theorem and its Newton proof. J. S. Milne documents the inseparable polynomial used for the boundary. [Printed references](sources/SOURCES.md#ch13-additive-jordan-chevalley-sources)
