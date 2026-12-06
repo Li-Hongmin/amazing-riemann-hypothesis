@@ -29,6 +29,8 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 ## Chapters
 
+**Chapter 12, P14 chart regularity.** The pointwise standard étale factorization, regularity of the polynomial base, and the generator–height comparison show that each smooth chart ring is regular. The companion follows the resulting input to the reduced-fibre trace. [Smooth algebras and regular local rings](../chapters/12-smooth-algebras-and-regular-local-rings.md)
+
 **Chapter 10, local algebra companion.** [Punctured étale algebras and local freeness](../chapters/10-punctured-etale-algebras-and-purity.md) uses the Cohen–Macaulay companion to explain the depth-two criterion, completion, the depth-three slice step and the final free module. Its conditional proof names the hull and lifting supplies and tests the depth premise with a depth-one finite algebra.
 
 **Chapter 1, Nyman–Beurling companion [Expository].** The conditional estimate for the reciprocal of zeta and the positive-power bound on the critical line supply (I6) in the analytic continuation in the shift. The proof uses the Chapter 4 disk and strip bounds. [Littlewood's reciprocal-zeta bound under RH](../chapters/01-reciprocal-zeta-under-rh.md)

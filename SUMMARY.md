@@ -351,6 +351,7 @@
   - [Reverse martingales and Lévy’s downward theorem](chapters/12-reverse-martingales-and-levy-downward.md)
   - [The Portmanteau theorem on a compact metric space](chapters/12-compact-metric-portmanteau.md)
   - [Compact convex faces and extreme-point generation](chapters/12-compact-convex-faces-and-extreme-point-generation.md)
+  - [Smooth algebras and regular local rings (§12.4.4)](chapters/12-smooth-algebras-and-regular-local-rings.md)
   - [Localizing first cotangent homology (§12.4.4)](chapters/12-h1-cotangent-localization.md)
   - [Going up and incomparability in integral extensions (§12.4.4)](chapters/12-going-up-and-incomparability.md)
 <!-- Chapter 12, §12.4.4 includes Why monic fraction-field factors descend to the coefficient ring (#why-monic-fraction-field-factors-descend-to-the-coefficient-ring). -->

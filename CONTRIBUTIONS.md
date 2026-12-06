@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 12 smooth algebras and regular local rings (2026-12-06)
+
+**Formalization and community references.** Levent Alpöge with Claude supplies the A2 regularity proofs and their chart-to-trace application. Mathlib contributors supply the standard étale chart, height, localization and polynomial regularity arguments. The Stacks Project contributors provide the classical references for these steps. [Declaration and reference register](sources/SOURCES.md#ch12-smooth-regular-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook proofs, the unit-Jacobian and inseparability calculations, and the cusp tests for the two local inequalities. Traced the existing smoothness input over the field to projectivity over the base chart. [Companion](chapters/12-smooth-algebras-and-regular-local-rings.md)
+
 ## Chapter 18 divisor pushforward and fibre densities (2026-12-06)
 
 **Formalization.** Levent Alpöge with Claude supplies the common

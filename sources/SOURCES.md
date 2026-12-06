@@ -15,6 +15,22 @@ sources, verification, guides and teaching, errata and disputes, commentary, pre
 surveyed only, added by run `rhbook-sources-11211242`) covers the wider public record and gives the
 entry IDs that "The story so far" (`chapters/02-the-story-so-far.md`) cites.
 
+<a id="ch12-smooth-regular-sources"></a>
+
+## Chapter 12 smooth algebras and regular local rings
+
+[English companion](../chapters/12-smooth-algebras-and-regular-local-rings.md). A2 is Levent Alpöge with Claude's Lean v4.33.1 archive, joined SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>. Mathlib is pinned at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. These are scoped body readings.
+
+| Result | Declarations and paths |
+|---|---|
+| Étale local and global ascent, then smooth ascent | A2 <code>src/Development/AbelianVarietyTheory/Proofs/AbelianSchemeLawProofs/IsRegularRingOfSmooth.lean:10–40,42–45,47–65</code>, respectively <code>isRegularLocalRing_atPrime_of_etale'</code>, <code>isRegularRing_of_etale</code>, <code>isRegularRing_of_smooth</code>. |
+| Standard étale open around a smooth prime | Mathlib <code>Mathlib/RingTheory/Unramified/LocalStructure.lean:373–381,387–422</code>, <code>IsEtaleAt.exists_isStandardEtale</code> and <code>IsSmoothAt.exists_isStandardEtale_mvPolynomial</code>. <code>Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean:104–150</code> spreads an exact differential basis, and <code>Mathlib/RingTheory/RingHom/StandardSmooth.lean:200–266</code> selects the complementary polynomial variables. <code>Mathlib/RingTheory/Etale/StandardEtale.lean:380–394,437–448</code> provides étaleness and the idempotent localization step. The deeper Zariski main theorem and cotangent presentation supplies are used at their interfaces. |
+| Generator and height bounds | Mathlib <code>Mathlib/RingTheory/Unramified/LocalRing.lean:68–92,115–145</code>, <code>isUnramifiedAt_iff_map_eq</code> and its maximal ideal criterion. <code>Mathlib/Algebra/Module/SpanRank.lean:390–398,414–418</code> bounds generators under ideal extension. <code>Mathlib/RingTheory/Ideal/GoingDown.lean:130–164</code> supplies flat going down, <code>Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean:423–494</code> the height formula and the general dimension bound, and <code>Mathlib/RingTheory/RegularLocalRing/Defs.lean:63–77,91–112</code> closes the local comparison and quantifies over primes. |
+| Polynomial base and double localization | Mathlib <code>Mathlib/RingTheory/RegularLocalRing/Polynomial.lean:35–114</code> proves polynomial regularity. <code>Mathlib/RingTheory/Localization/Ideal.lean:148–150,181–212</code> gives the prime correspondence. <code>Mathlib/RingTheory/Localization/LocalizationLocalization.lean:110–140</code> and <code>Mathlib/RingTheory/Localization/Basic.lean:169–181</code> give the same stalk over the original base. |
+| Actual chart application | A2 <code>src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/IntegralClosureProjectiveOverStandardOpenRing.lean:13–45</code>, using smoothness over the field at :17,27–28 and obtaining projectivity over the chart ring. A2 <code>src/Development/AbelianVarietyTheory/Proofs/SatakeParameters/TraceEvalOriginEqFibreTrace.lean:30–41</code> uses projectivity to specialize the trace. The cover construction, polynomial chart equivalence and deep local miracle flatness retain their existing interfaces. |
+
+Classical references checked online on 2026-12-06. The Stacks Project gives the local smooth factorization, standard étale structure, the maximal ideal criterion, flat going down, the height formula, smooth base change and geometric regularity over a field. [039Q](https://stacks.math.columbia.edu/tag/039Q) · [00UB](https://stacks.math.columbia.edu/tag/00UB) · [00UC](https://stacks.math.columbia.edu/tag/00UC) · [00UE](https://stacks.math.columbia.edu/tag/00UE) · [00UW](https://stacks.math.columbia.edu/tag/00UW) · [00HS](https://stacks.math.columbia.edu/tag/00HS) · [00ON](https://stacks.math.columbia.edu/tag/00ON) · [00T4](https://stacks.math.columbia.edu/tag/00T4) · [038X](https://stacks.math.columbia.edu/tag/038X)
+
 <a id="ch03-wiener-ikehara-sources"></a>
 
 ## Chapter 3 Wiener–Ikehara Tauberian theorem
