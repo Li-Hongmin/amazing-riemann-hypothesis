@@ -6382,3 +6382,11 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical sources.** Hermann Weyl supplies the classical character formula. I. M. Gelfand and M. L. Tsetlin supply the pattern construction. Knapp and Molev give the compact-group and general-linear treatments used for comparison. [References](sources/SOURCES.md#gt-weyl-character-sources)
 - **Archive and community.** Levent Alpöge with Claude supply the signed-weight recursion, alternating determinant proof, and actual A2 compact-type transport. Mathlib contributors supply the pinned finite-basis trace and determinant interfaces. [Declaration map](sources/gt-weyl-character-source-map.md)
 - **Textbook exposition.** Hongmin Li with Codex develops the coefficient-preserving deletion argument, the Laurent-polynomial proof at collisions, the compact model comparison, and the two exact hand calculations and hypothesis checks. [Chapter](chapters/09-gt-weyl-character.md)
+
+<a id="ch12-quantum-determinants-contributions"></a>
+
+## Chapter 12 quantum determinants and the Capelli shift (2026-12-07)
+
+- **Classical authors.** Alfredo Capelli supplied the classical identity. A. I. Molev gives the ordered quantum minors, the determinant’s central generators and the Harish–Chandra image in the uncentered shifted weights. [Source register](sources/SOURCES.md#ch12-quantum-determinants-sources)
+- **Formal proof authors and library.** Levent Alpöge with Claude supplied the A2 determinant identities, the universal and differential consumers, and the center argument. Lean and Mathlib contributors supplied the proof environment and library, including adjacent-permutation generation and elementary-symmetric polynomial results. [Fixed declaration map](sources/quantum-determinants-source-map.md)
+- **Book contribution.** Hongmin Li with OpenAI Codex prepared the classical companion, including the adjacent two-slot calculation, the finite interpolation proof, the exact rank-two and rank-three examples, and the source comparison. [Companion](chapters/12-quantum-determinants-and-the-capelli-shift.md)
