@@ -20,6 +20,16 @@
 
 **[Expository]** The chapter gives the semisimple block proof, polarization and interpolation, the length criterion, exact two- and three-slot matrices, and the modular obstruction. Kernel replay and Main reachability are [Open] for this companion. [Textbook](../chapters/13-schur-weyl-duality.md)
 
+<a id="ch13-rim-hooks-sources"></a>
+
+## Chapter 13 · Rim hooks and the Murnaghan–Nakayama rule
+
+**Classical sources [Paper].** Tadasi Nakayama, *Japanese J. Math.* 17 (1940), Part I, Appendix §9, pp. 182–184, gives the recurrence and shifted-exponent proof. Anthony Mendes, *Australas. J. Combin.* 73(1) (2019), pp. 132–134, records the classical alternant method and the Hall conversion. Stephan Pfannerer, *Sém. Lothar. Combin.* 85B (2021), Art. 37, pp. 2–4, gives the border-strip and height conventions. The articles were consulted online on 2026-12-07. [Nakayama](https://www.jstage.jst.go.jp/article/jjm1924/17/0/17_0_165/_pdf#page=18) · [Mendes](https://ajc.maths.uq.edu.au/pdf/73/ajc_v73_p132.pdf) · [Pfannerer](https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2021/37Pfannerer.pdf#page=2)
+
+**Formal source [Lean, read].** A2's finite $p_qp_1^m$ expansion feeds the three Heights remainder formulas. The map records the fixed version, exact files and calls, and the separate arbitrary-list coefficient bound. [A2](#a2) · [Declaration map](rim-hooks-source-map.md)
+
+**[Expository].** The chapter proves the signed geometric multiplication rule and its character recurrence, with full column computations in degrees four and five. [Chapter](../chapters/13-rim-hooks.md)
+
 <a id="ch13-frobenius-characteristic-sources"></a>
 
 ## Chapter 13 · Frobenius characteristic and symmetric functions

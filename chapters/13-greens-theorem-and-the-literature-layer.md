@@ -83,6 +83,8 @@ Diagonal changes of coordinates and slot permutations have mutually centralizing
 
 The joint tensor trace turns a cycle type into a product of power sums. The Frobenius characteristic chapter derives the induction product, the Hall pairing, and the Schur image, with complete calculations in degrees three and four. [Frobenius characteristic and symmetric functions](13-frobenius-characteristic.md)
 
+The Murnaghan–Nakayama rule turns multiplication by one power sum into signed border-strip additions. The companion derives character recursion and compares it with the single-cycle expansion used in the Heights remainder terms. [Rim hooks and the Murnaghan–Nakayama rule](13-rim-hooks.md)
+
 For the conjugation action on one matrix, diagonal restriction gives the explicit polynomial algebra on the characteristic coefficients. The companion describes each fiber's closed semisimple class and the degeneration from Jordan form. [Conjugation invariants of one matrix](13-conjugation-invariants-of-one-matrix.md)
 
 Given a Reynolds operator for left matrix translations, the finite-generation proof extracts homogeneous generators from the ambient polynomial ideal and applies degree induction with invariant coefficients. Chapter 9’s ClassFin development uses their degrees to obtain a finite tensor family. [Hilbert finiteness for matrix invariants](13-hilbert-finiteness-of-invariants.md)

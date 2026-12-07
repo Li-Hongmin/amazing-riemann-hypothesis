@@ -16,6 +16,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof and comparison with the fixed formal sources, the length and kernel explanations, the two complete permutation calculations and the modular counterexample. [Chapter](chapters/13-schur-weyl-duality.md) · [Declaration map](sources/schur-weyl-source-map.md)
 
+<a id="ch13-rim-hooks-contributions"></a>
+
+## Chapter 13 Rim hooks and the Murnaghan–Nakayama rule (2026-12-07)
+
+**Classical authors and formalization community.** Murnaghan and Nakayama supply the classical recurrence. Nakayama, Mendes and Pfannerer provide the cited proof and comparison sources. Levent Alpöge with Claude supplies the A2 finite polynomial calculations and their Heights consumers, using Mathlib's polynomial and determinant infrastructure. [Source register](sources/SOURCES.md#ch13-rim-hooks-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English account of the alternant shift and its row geometry, the calculation and coefficient checks for four and five letters, and the dictionary to the three read A2 remainder formulas. [Chapter](chapters/13-rim-hooks.md) · [Declaration map](sources/rim-hooks-source-map.md)
+
 <a id="ch13-frobenius-characteristic-contributions"></a>
 
 ## Chapter 13 Frobenius characteristic and symmetric functions (2026-12-07)
