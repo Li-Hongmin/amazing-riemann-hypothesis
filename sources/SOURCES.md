@@ -32228,3 +32228,24 @@ The compact-group proof, the classical density argument and the two computations
 **Evidence scope.** The hand proof and examples are [Expository]. Author-level local [Lean, read] covers the separation body and its direct tensor-stabilizer call. The definitions, separation producer and public forwarder passed local kernel replay using the pinned Mathlib artifacts. Independent mathematical review and a full Main replay are pending. The preceding construction and closed-image readings retain their recorded scopes. [Reynolds construction](../chapters/09-reynolds-from-complements.md) · [Closed-image sources](#ch13-closed-invariant-image-sources)
 
 **Main declaration export [Checked].** The existing A2 export reports the separation producer, public wrapper and both tensor statements reachable from <code>riemannHypothesis</code>. The local membership equivalence <code>CosetSep.mem_vanC</code> is absent from this export. The separation proof uses the vanishing-ideal carrier directly.
+
+<a id="ch13-affine-matrix-points-sources"></a>
+
+### Chapter 13 · Affine matrix points from maximal ideals
+
+The [companion](../chapters/13-affine-matrix-points-from-maximal-ideals.md) incorporates the complete algebraic arguments from the book's Jacobson polynomial proof, Noether normalization and Tsen zero-point principle. The matrix-specific step identifies all entries using one quotient map. [Chapter 12 finite-type fields](../chapters/12-galois-representations-and-local-langlands.md#why-finite-type-fields-over-jacobson-rings-are-finite) · [Noether normalization](../chapters/NOETHER_NORMALIZATION_TEXTBOOK_EN.md) · [Tsen zero-point principle](../chapters/06-tsen-rational-function-field.md#why-a-surplus-of-homogeneous-unknowns-suffices)
+
+**Classical sources.** Zariski's *A new proof of Hilbert's Nullstellensatz*, Bull. Amer. Math. Soc. 53 (1947), 362–368, gives the field-base theorem and the leading-coefficient step in §§1–2. Milne's *A Primer of Commutative Algebra*, v4.03, §§6 and 8, gives finite integrality and normalization. Eisenbud's *Commutative Algebra*, §13.1, gives the triangular substitution and the stronger normalization theorem with ideal contraction. Stacks 00FV states both the finite residue extension and radical assertions. Stacks 00G6, 0CY7 and 00GB give the Jacobson variants used for comparison. Links retrieved 2026-12-07. [Zariski](https://www.math.uwaterloo.ca/~moraru/NullstellensatzZariski.pdf) · [Milne](https://www.jmilne.org/math/xnotes/CA.pdf#page=34) · [Eisenbud](https://www.math.ens.psl.eu/~benoist/refs/Eisenbud.pdf#page=286) · [Stacks 00FV](https://stacks.math.columbia.edu/tag/00FV) · [00G6](https://stacks.math.columbia.edu/tag/00G6) · [0CY7](https://stacks.math.columbia.edu/tag/0CY7) · [00GB](https://stacks.math.columbia.edu/tag/00GB)
+
+**Fixed Lean sources [Lean, read].** Alpöge–Claude A2 joined archive SHA-256 <code>9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc</code>, toolchain <code>leanprover/lean4:v4.33.1</code>, Mathlib <code>0df444a360eaa60ab8c11dca51a86af692955474</code>. A2 proof-file paths below are relative to <code>src/Development/AbelianVarietyTheory/Proofs/AdelicLatticeProofs/</code>. [A2 archive index](#a2) · [Pinned Mathlib Nullstellensatz](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Nullstellensatz.lean)
+
+| Declaration | Location and call |
+|---|---|
+| <code>MvPolynomial.mem_vanishingIdeal_singleton_iff</code> | Mathlib <code>RingTheory/Nullstellensatz.lean:101–103</code>, singleton membership as evaluation. |
+| <code>MvPolynomial.eq_vanishingIdeal_singleton_of_isMaximal</code> | Same file, 149–163, integral constant map and algebraically closed lift. Called at A2 <code>IsClosedImageSLUnderGeneratingInvariants.lean:60</code>. |
+| <code>MvPolynomial.isMaximal_iff_eq_vanishingIdeal_singleton</code> | Same file, 165–168 and 109–112. Forward direction called at A2 <code>ExistsLeftInvariantPolySeparatingCoset.lean:86</code>. |
+| <code>MvPolynomial.vanishingIdeal_zeroLocus_eq_radical</code> | Same file, 114–123 and 170–181. The formal proof uses the Jacobson intersection. The textbook incorporates the extra-variable proof from Chapter 6. |
+| <code>GlobalTheory.ClassFin.exists_evC_eq_of_relations</code> | A2 <code>IsClosedImageSLUnderGeneratingInvariants.lean:59–67</code>, with the proper fiber ideal already established. One matrix evaluates every generator difference. |
+| <code>GlobalTheory.ClassFin.CosetSep.vanC_sup_eq_top</code> | A2 <code>ExistsLeftInvariantPolySeparatingCoset.lean:82–92</code>, a putative proper sum gives one matrix annihilating both vanishing ideals. |
+
+Classical proofs and hand calculations are [Expository]. Source reading covers the displayed production and matrix call sites. The companion uses the previously recorded local kernel, declaration-export and review evidence at its original scope.

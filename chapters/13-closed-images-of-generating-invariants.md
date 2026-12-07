@@ -4,6 +4,8 @@
 
 ## Motivation
 
+The [affine matrix points companion](13-affine-matrix-points-from-maximal-ideals.md) proves the coordinate dictionary used when a proper fiber ideal is enlarged to a maximal ideal and all generator values are evaluated at one matrix.
+
 The [Hilbert finiteness companion](13-hilbert-finiteness-of-invariants.md) gives a finite generating list for the matrix invariants once a Reynolds operator is supplied. The [stable-complement companion](09-reynolds-from-complements.md) explains where the operator comes from in ClassFin. The next question in the [Chapter 13 literature and invariants layer](13-greens-theorem-and-the-literature-layer.md#closed-images-of-generating-invariants) is which tuples of invariant values actually occur.
 
 Every polynomial relation among the generators holds at an image point. To show these equations suffice we must recover one matrix realizing the prescribed coordinates simultaneously. The determinant supplies one more equation for the image of $\mathrm{SL}$. In ClassFin the resulting image is the orbit of a rational tensor tuple under a right action.
