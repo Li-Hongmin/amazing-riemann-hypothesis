@@ -6182,3 +6182,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 
 - Knapp's printed account states and proves the classical theorem and credits Poincaré, Garrett Birkhoff and Ernst Witt. Adam Topaz, Eric Wieser and Oliver Nash are credited in the pinned tensor algebra, tensor-basis and Lie enveloping algebra files. The A2 word-surjectivity and compact lowering-span proofs are from Levent Alpöge's archive with Claude. The Lean community's archive replay has its own record. [Printed and formal sources](sources/SOURCES.md#ch09-pbw-sources)
 - The book supplies the normal-form proof, the canonical graded algebra comparison and three worked calculations. Its author-level source reading traces the real-place word representatives and the original compact lowering induction. [Companion](chapters/09-ordered-monomials-and-pbw.md)
+
+### Chapter 12 · From Lie's flag to triangular connected matrix groups
+
+- **Mathlib contributors [Lean, read].** Lucas Whitfield and Johan Commelin supplied the common-weight theorem. Fixed Mathlib also supplies the exponential series, closed-subalgebra and block triangular results. [Pinned declarations](sources/SOURCES.md#ch12-lie-kolchin-sources)
+- **Levent Alpöge with Claude [Lean, read].** The A2 archive proves rectangular exponential intertwining and uses it locally for isometric embeddings and differentiation along one-parameter subgroups. [Archive calls](sources/SOURCES.md#ch12-lie-kolchin-sources)
+- **Hongmin Li with OpenAI Codex [Expository].** Wrote the analytic group flag proof with restriction and quotient identities, the two matrix examples and the connectedness and solvability counterexamples. [English companion](chapters/12-lie-flag-to-triangular-matrix-groups.md)

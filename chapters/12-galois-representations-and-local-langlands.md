@@ -417,6 +417,10 @@ A compensated exponential gives terminal and finite first-crossing bounds for bo
 
 [Lie's theorem for solvable Lie algebras](12-lie-theorem-solvable-lie-algebras.md) proves that a finite-dimensional solvable Lie algebra over an algebraically closed field of characteristic zero has a common eigenvector on every nonzero finite-dimensional module, by induction through a codimension-one ideal, a cyclic chain and the trace identity, and then a full invariant flag. The affine algebra $[h,e]=e$ is computed by hand, and the characteristic $p$ and real counterexamples are checked relation by relation. Engel's theorem and the Lie–Kolchin theorem are stated as boundaries only. The Galois representation input and its use occur in [§12.4.3](#1243-top-level-spine-of-galoislocalglobalstrong_recparameter-rowsrclean-integralstructuresdevelopmentlean). [Expository]
 
+<a id="lie-kolchin-representation-companion"></a>
+
+[From Lie's flag to triangular connected matrix groups](12-lie-flag-to-triangular-matrix-groups.md) follows the Lie flag into the original group action by exponential restriction, the quotient identity and connected generation. This is classical P14 representation background. [Expository] [Source register](../sources/SOURCES.md#ch12-lie-kolchin-sources)
+
 <a id="engel-representation-companion"></a>
 
 [Engel's theorem for nilpotent Lie algebras](12-engel-nilpotent-lie-algebras.md) proves the common zero vector and the strict triangular flag over any field, then deduces the adjoint criterion and applies it to the Lie companion's Corollary B. [Expository] [Source register](../sources/SOURCES.md#ch12-engel-sources)

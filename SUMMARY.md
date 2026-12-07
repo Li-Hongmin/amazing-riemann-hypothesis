@@ -372,6 +372,7 @@
   - [Hoeffding, Bernstein and Chernoff bounds for independent sums](chapters/12-hoeffding-bernstein.md)
   - [Slepian and Sudakov–Fernique for finite Gaussian vectors](chapters/12-gaussian-comparison.md)
   - [Lie's theorem for solvable Lie algebras](chapters/12-lie-theorem-solvable-lie-algebras.md)
+  - [From Lie's flag to triangular connected matrix groups](chapters/12-lie-flag-to-triangular-matrix-groups.md)
   - [Engel's theorem for nilpotent Lie algebras](chapters/12-engel-nilpotent-lie-algebras.md)
   - [Cartan's trace criteria](chapters/12-cartan-trace-criteria.md)
   - [Finite spans and diagonal tensors](chapters/12-finite-spans-diagonal-tensors.md)
