@@ -1776,3 +1776,7 @@ This P18 companion proves normalized separation of the identity orbit and a dist
 <a id="ch13-brauer-assembly"></a>
 
 **Chapter 13, P16/P18 finite-group character background.** [Monomial characters and the integral assembly in Brauer induction](../chapters/13-brauer-assembly.md) follows the linear-weight case of Clifford induction, proves monomiality for finite nilpotent groups and their elementary applications, and assembles the unit from multiples prime to each specified prime. It compares the integer span with the preceding Artin cyclic basis and follows the conductor consumer.
+
+### Chapter 13 Noetherian endomorphisms and finite symmetric presentations
+
+This P16/P18 companion proves the ideal-chain criterion for a surjective ring endomorphism and uses the elementary presentation to show uniqueness of rational power-sum coordinates at fixed finite rank. It follows the weighted-preimage and remainder-coefficient calls in A2. [Noetherian rings, surjective endomorphisms and polynomial presentations](../chapters/13-noetherian-endomorphisms-and-polynomial-presentations.md) · [Declaration map](../sources/noetherian-endomorphisms-source-map.md)
