@@ -83,6 +83,8 @@ Diagonal changes of coordinates and slot permutations have mutually centralizing
 
 The joint tensor trace turns a cycle type into a product of power sums. The Frobenius characteristic chapter derives the induction product, the Hall pairing, and the Schur image, with complete calculations in degrees three and four. [Frobenius characteristic and symmetric functions](13-frobenius-characteristic.md)
 
+The finite-alphabet Cauchy identity also gives a convergent character sum. The companion proves the uniform absolute tail and follows the three-by-two specialization used at a local factor. [From the formal Cauchy identity to an absolutely convergent character sum](13-cauchy-convergence.md)
+
 The Murnaghan–Nakayama rule turns multiplication by one power sum into signed border-strip additions. The companion derives character recursion and compares it with the single-cycle expansion used in the Heights remainder terms. [Rim hooks and the Murnaghan–Nakayama rule](13-rim-hooks.md)
 
 The Hall pairing identifies the coefficients of a Schur product with a skew determinant and with multiplicities in symmetric-group block induction. The companion proves these identities and locates the fixed finite Pieri and character-decomposition calls. [Skew Schur functions and induction multiplicities](13-skew-schur.md)

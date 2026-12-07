@@ -878,6 +878,8 @@ Chapter 7 [§7.4.3.22](../chapters/07-chains-of-theta-lifts.md#74322-smooth-acti
 
 **Chapter 13, Frobenius characteristic (P16/P18 background).** The chapter relates class functions on symmetric groups to symmetric functions by the Hall pairing and block induction. It derives the Schur image from the joint tensor trace and computes the degree-three and degree-four tables. [Frobenius characteristic and symmetric functions](../chapters/13-frobenius-characteristic.md)
 
+**Chapter 13, P16 finite-alphabet Cauchy convergence.** The semistandard weight bound gives a common absolute tail on every strict subdisk. The companion transports the formal coefficients to a complex product and follows the archived three-by-two indexing and local factor calls. [From the formal Cauchy identity to an absolutely convergent character sum](../chapters/13-cauchy-convergence.md) · [Declaration map](../sources/cauchy-convergence-source-map.md)
+
 **Chapter 13, rim hooks (P16 finite-character background).** The companion proves the signed power-sum multiplication rule by moving one exponent in an alternant and derives the character recurrence for arbitrary cycle types from the Hall pairing. It works out two complete columns each for $S_4$ and $S_5$ and identifies the single-cycle-with-fixed-points supply used by the three Heights remainder formulas. [Rim hooks and the Murnaghan–Nakayama rule](../chapters/13-rim-hooks.md)
 
 <a id="skew-schur-companion"></a>
