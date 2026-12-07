@@ -1,5 +1,15 @@
 # Contributions
 
+<a id="ch07-fixed-projector-contributions"></a>
+
+## Chapter 7 finite-rank projectors and irreducible spans (2026-12-07)
+
+**Original formalization.** Levent Alpöge with Claude supplies the A2 abstract reducibility argument, its finite-dimensional projection lemma and the two GK applications. [Pinned declarations](sources/SOURCES.md#ch07-fixed-projector-sources)
+
+**Classical and community sources.** Sheldon Axler presents the finite-dimensional projection and dimension background. Mathlib contributors supply the finite-rank, submodule and linear-map facts in the formal proof. [Source register](sources/SOURCES.md#ch07-fixed-projector-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English hand proof following the pinned abstract argument, the repeated-block and algebraic direct-sum examples, the degenerate-form counterexample and the prerequisite dictionary for the two direct calls. [Companion](chapters/07-finite-rank-projectors-and-irreducible-spans.md)
+
 <a id="ch09-homogeneous-fixed-tensors-contributions"></a>
 
 ## Chapter 9 homogeneous invariants as fixed tensors (2026-12-07)

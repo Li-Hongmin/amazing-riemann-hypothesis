@@ -181,6 +181,7 @@
 <!-- Chapter 7 includes §7.4.3.32 (#74332-why-the-integral-matrix-units-are-compact), linked from the normalized-induction reading guide. -->
 <!-- Chapter 7 includes §7.4.3.36 (#equal-height-gram-class-integral-unitary), linked from the vacuum-orbit section. -->
 - [7. Chains of theta lifts](chapters/07-chains-of-theta-lifts.md)
+  - [Finite-rank projectors and irreducible spans](chapters/07-finite-rank-projectors-and-irreducible-spans.md)
   - [7.4.3.37.1. Quadratic cancellation of the Gram defect](chapters/07-unitary-newton-gram-defect.md)
   - [Normalized induction and Jacquet modules](chapters/07-normalized-induction-reading-guide.md)
   - [Normalized Jacquet modules and Frobenius reciprocity](chapters/07-normalized-jacquet-frobenius-adjunction.md)

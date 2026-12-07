@@ -1,5 +1,52 @@
 # Sources: annotated bibliography and source map
 
+<a id="ch07-fixed-projector-sources"></a>
+
+## Chapter 7 finite-rank projectors and irreducible spans
+
+**Archive pin.** Levent Alpöge with Claude, A2, joined SHA-256 **9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc**. The archive's toolchain is Lean v4.33.1 and its manifest pins Mathlib **0df444a360eaa60ab8c11dca51a86af692955474**. Paths are relative to A2's lean/src/Development/. TW denotes AbelianVarietyTheory/Proofs/TwistedOperators/ and LT denotes AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/. Read 2026-12-07 in Shanghai. [A2 provenance](#a2) · [Companion](../chapters/07-finite-rank-projectors-and-irreducible-spans.md)
+
+### Abstract proof and GK calls [Lean, read]
+
+| Declaration or proof segment | A2 location | Role |
+| --- | --- | --- |
+| GlobalTheory.exists_mem_sub_orth_of_finiteDimensional | TW/AbstractCompleteReducibility.lean:7–26 | Coordinate pairing, restriction injectivity, equal-rank surjectivity and orthogonal residual. |
+| GlobalTheory.abstract_complete_reducibility | TW/AbstractCompleteReducibility.lean:28–142 | Exact fixed-vector result. Image and generators at 43–59, orthogonal intersection at 60–81, finite slice and residual at 82–96, minimal positive intersection dimension at 97–111, the zero and nonzero branches at 112–141, and the contradiction at 142. |
+| GlobalTheory.T.mem_iSup_irreducible_of_fixed_projector | TW/AbstractCompleteReducibilityStatement.lean:5–14 | Direct alias for the abstract producer, with identical hypotheses. |
+| GlobalTheory.CuspGK.InK, IsGKSub, IsIrrGKSub | TW/ExistsSumOfMemMultSpan.lean:26–34 | Allowed compact operators, joint compact and Lie invariance, and nonzero minimality. |
+| GlobalTheory.CuspGK.gkGen, mem_gkGen, isGKSub_gkGen, gkGen_le | TW/ExistsSumOfMemMultSpan.lean:36–48 | Generated ambient space, seed membership, stability and minimality. |
+| GlobalTheory.CuspGK.isGKSub_sInf, InK.inv | TW/GKSubmoduleInfimumAndIrreducibleSupremum.lean:29–31, 36–68 | Intersection stability and closure of the compact test under inverse. |
+| GlobalTheory.CuspGK.mem_iSup_irr | TW/GKSubmoduleInfimumAndIrreducibleSupremum.lean:70–95 | Hypotheses₂ route. Actual application at 79–80, orthogonal complement argument at 81–95. |
+| GlobalTheory.T.cusp_form_finite_dim_stable | TW/GKSubmoduleInfimumAndIrreducibleSupremumStatement.lean:21–27 | Export of the first consumer. |
+| GlobalTheory.CuspGK.cuspForm_mem_iSup_irreducible_gK | LT/CuspFormsEqISupIrreducibleGK.lean:18–43 | ThetaLocalInputs route. Actual application at 27–28 and relative complement argument at 29–43. |
+| GlobalTheory.T.cuspForms_eq_iSup_irreducible_gK | LT/CuspFormsEqISupIrreducibleGK.lean:55–61 | Export of the second consumer. Its conclusion is membership of the given vector. |
+| GlobalTheory.CuspGK.exists_finite_sum_gelfandKirillov_multiplicity (local handoff) | LT/ExistsFiniteSumGelfandKirillovMultiplicity.lean:31–41 | Uses that membership with separate type inputs to reach the multiplicity span. |
+
+### Suppliers and their boundaries
+
+| Declaration | A2 location | Role and read scope |
+| --- | --- | --- |
+| GlobalTheory.T.cusp_form_finite_dim_compact_stable | TW/CuspFormFiniteDimCompactStableStatement.lean:21–33 | Alias for GlobalTheory.CuspGKPet.exists_petersson_gkGen. |
+| GlobalTheory.CuspGKPet.exists_petersson_gkGen | TW/CuspFormFiniteDimCompactStable.lean:286–306 | Restricts the smooth cuspidal form to gkGen, under Hypotheses₂. |
+| GlobalTheory.CuspGKPet.exists_petersson_pairing_gelfandKirillov_generator, GlobalTheory.T.cusp_form_petersson_nonvanishing_gelfandKirillov | LT/CuspFormPeterssonNonvanishingGelfandKirillov.lean:16–34, 46–58 | Parallel restriction and export under ThetaLocalInputs. |
+| GlobalTheory.CuspGKPet.exists_form_cuspSub | TW/CuspFormFiniteDimCompactStable.lean:186–284 | Cited analytic form supplier over Published.CuspRapidDecay. |
+| GlobalTheory.T.cusp_form_finite_dim_frame_stable, GlobalTheory.KTypeProj.ktype_proj | TW/CuspFormFiniteDimFrameStableStatement.lean:21–38 and TW/CuspFormFiniteDimFrameStable.lean:29–93 | First projector export and body. Dimension at 51, existence at 53–56, fixation at 57–66, preservation at 76–82, adjoint and image bound at 83–93. |
+| GlobalTheory.T.kType_projection_of_kFinite, GlobalTheory.KTypeProj.kType_projection_mem | LT/KTypeProjectionOfKFinite.lean:91–108 and :15–79 | Theta-dictionary projector export and body. Dimension at 37, existence at 39–42, fixation at 43–52, preservation at 62–68, adjoint and image bound at 69–79. |
+| GlobalTheory.KTypeProj.typeSpan, typeSpan_le, le_typeSpan, rhoK | TW/KStableOfIsGKSub.lean:27–37, 49–58 | Intertwining-image sum, inclusion in the generated space, inclusion from the identity, and compact operators. |
+| GlobalTheory.T.finite_dim_K_stable_sesquilinear | TW/FiniteDimKStableSesquilinearStatement.lean:22–35 | Cited finite-dimensionality supplier under Hypotheses₂. |
+| GlobalTheory.T.admissible_KType_span_finiteDimensional | LT/FiniteDimensionalSpanOfAdmissibleKType.lean:109–122 | Cited finite-dimensionality supplier under ThetaLocalInputs. |
+| GlobalTheory.T.exists_orthogonalProjection_posDef_sesquilinear_finiteDim | TW/ExistsOrthogonalProjectionPosDefSesquilinearFiniStatement.lean:22–25 | Cited projector supplier, with the pairing in the first slot of the output identity. Distinct from the finite-slice lemma used inside the abstract theorem. |
+| GlobalTheory.T.kFinite_of_mem_gKModuleGeneratedBy | TW/KFiniteOfMemGKModuleGeneratedByStatement.lean:22–27 | Cited finite-dimensional compact-stable witness for each vector of the generated space. |
+| GlobalTheory.T.typeSpanProjection_preserves_finiteDim_invariant_subspace | TW/TypeSpanProjectionPreservesFiniteDimInvariantSubStatement.lean:22–30 | Cited projection-preservation input applied to the intersection of the finite witness with A. |
+| GlobalTheory.T.inMaxCompactOfModelFrame_inv | TW/InMaxCompactOfModelFrameInvStatement.lean:22–24 | Cited inverse and double inverse used by the projector constructors. |
+
+### Linear algebra references and verification
+
+- Sheldon Axler, *Linear Algebra Done Right*, fourth edition, 3.65, 6.51 and 6.55–6.57, gives the equal-dimensional injectivity test and the positive-inner-product projection background. Lemma 1 gives the coordinate proof used at the A2 interface and works with its weaker diagonal hypothesis. The PDF was checked on 2026-12-07. [Author's PDF](https://linear.axler.net/LADR4e.pdf)
+- Mathlib contributors supply the equal-rank criterion, finite dimensionality of subspaces, equal-rank inclusion criterion and the algebraic supremum membership induction. [Equal-rank criterion](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean#L197-L205) · [Finite-dimensional subspaces](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean#L197-L202) · [Inclusion and equal ranks](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean#L253-L263) · [Algebraic supremum](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Span/Defs.lean#L576-L582)
+
+The chapter's hand proof, examples and two-dimensional counterexample are [Expository]. The abstract A2 producer and its Statement were locally replayed with cached pinned Mathlib imports. The helper, producer and alias each report propext, Classical.choice and Quot.sound. The two GK bodies were read locally against the pinned source. This record supplies local reading and replay evidence at the stated scope. Full Main reachability and independent review have separate evidence requirements.
+
 Exact versions of everything the book cites. Times are UTC. "Retrieved" means our own download;
 sha256 is of the bytes we received. Raw copies and the fetch logs are kept outside the
 repository, in the run directory `~/Hermes/state/quota/runs/rhbook-architecture-11211200/`
