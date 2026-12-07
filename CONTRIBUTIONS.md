@@ -18,6 +18,14 @@
 - **Hongmin Li with Codex assistance** supplies the English hand proof of the weighted identity and both outcomes, the descent argument, the examples and counterexample, and the mapping of the written argument to the existing archive. [Companion](chapters/09-quadratic-gauss-sums.md) · [Source ledger](sources/SOURCES.md#ch09-quadratic-gauss-sources)
 
 
+<a id="ch13-lr-tableaux-contributions"></a>
+
+## Chapter 13 Littlewood–Richardson tableaux and Schur multiplicities (2026-12-07)
+
+- **D. E. Littlewood and A. R. Richardson** supplied the historical rule. **Marc A. A. van Leeuwen** supplies the cited modern formulation and coplactic moves. **John R. Stembridge** supplies the cited alternant cancellation precedent. [Classical source entries](sources/SOURCES.md#ch13-lr-tableaux-sources)
+- **Levent Alpöge with Claude** supply the mapped A2 straight Schur, fixed-rank Pieri and Shintani bodies and the separate Heights and finite-character ingredients. **Mathlib contributors** supply the pinned algebra and representation-theoretic interfaces. [Declaration map](sources/lr-tableaux-source-map.md)
+- **Hongmin Li with OpenAI Codex** supplies the English textbook proof in the fixed row convention, two complete hand examples, the reading-order and prefix controls, and the local declaration and consumer map. [Companion](chapters/13-lr-tableaux.md)
+
 <a id="ch13-skew-schur-contributions"></a>
 
 ## Chapter 13 Skew Schur functions and induction multiplicities (2026-12-07)

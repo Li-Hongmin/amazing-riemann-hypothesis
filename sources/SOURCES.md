@@ -19,6 +19,16 @@
 
 **[Lean, read]** A2 by Levent Alpöge with Claude supplies the conditional finite cardinality identity, quotient descent, inverse-phase admissibility and determinant normalization. The Mathlib community supplies the finite character sum lemma on the pinned version. **[Expository]** The chapter proves the weighted identity and dichotomy directly and gives exact examples. [A2 provenance](#a2) · [Companion](../chapters/09-quadratic-gauss-sums.md) · [Declaration map](quadratic-gauss-sums-source-map.md) · [Contributions](../CONTRIBUTIONS.md#ch09-quadratic-gauss-contributions)
 
+<a id="ch13-lr-tableaux-sources"></a>
+
+## Chapter 13 · Littlewood–Richardson tableaux and Schur multiplicities
+
+**[Paper]** Marc A. A. van Leeuwen, *The Littlewood–Richardson rule, and related combinatorics*, author preprint pp. 6, 15–16, states the rule and row convention and gives the coplactic changes. John R. Stembridge, *A Concise Proof of the Littlewood-Richardson Rule*, *Electronic Journal of Combinatorics* 9 (2002), #N5, pp. 2–3, gives the column-cut cancellation proof. Both texts were checked online on 2026-12-07. [Van Leeuwen](https://arxiv.org/pdf/math/9908099#page=6) · [Stembridge](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v9i1n5/pdf#page=2)
+
+**Historical source.** Littlewood and Richardson, *Group characters and algebra*, 1934, pp. 99–141. Van Leeuwen quotes Theorem III on historical p. 119. Direct inspection of that original page is pending. [Historical record](https://doi.org/10.1098/rsta.1934.0015) · [Van Leeuwen, preprint p. 23](https://arxiv.org/pdf/math/9908099#page=23)
+
+**[Expository] and [Lean, read].** The chapter gives a complete first-prefix cancellation proof with the prescribed row word and two independent skew determinant calculations. The pinned source map records the finite Pieri, uniqueness, Shintani and polynomial character declarations and their consumers. [Companion](../chapters/13-lr-tableaux.md) · [Declaration map](lr-tableaux-source-map.md) · [A2](#a2)
+
 <a id="ch13-skew-schur-sources"></a>
 
 ## Chapter 13 · Skew Schur functions and induction multiplicities
