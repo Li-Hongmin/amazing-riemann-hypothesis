@@ -29,6 +29,10 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 ## Chapters
 
+<a id="ch09-weyl-character"></a>
+
+**Chapter 9, P9/P10 compact representation background.** The companion keeps the row weights in the semistandard basis, derives the type-A alternant by finite recursion, and transports the character to the two unitary signature blocks, including repeated eigenvalues. [Gelfand–Tsetlin characters and the unitary Weyl formula](../chapters/09-gt-weyl-character.md) · [Declaration map](../sources/gt-weyl-character-source-map.md)
+
 **Chapter 9 P10 and Chapter 12 P14 compact representation background.** The companion proves Schur orthogonality, supplies separating representations by compact convolution and derives the uniform and Hilbert forms of Peter–Weyl. It computes the circle and defining SU(2) blocks and traces the P10 fixed-layer consumers. [Expository] [Peter–Weyl: matrix coefficients and compact-group Fourier series](../chapters/09-peter-weyl.md)
 
 **Chapter 12, P14 finite integral closure.** A field basis of integral elements gives an integral trace matrix. Its dual lattice and a single determinant denominator bound the integral closure, and Noetherianity gives finite generation. The companion computes the two quadratic closures and traces the supply to the chart's finiteness assertion. [Finite integral closure by the trace pairing](../chapters/12-finite-integral-closure-by-trace.md)

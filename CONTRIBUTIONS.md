@@ -6351,3 +6351,10 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Original formal proof.** Levent Alpöge with Claude supplies the A2 ideal-chain proof and uses it to prove the injectivity of finite rational power-sum evaluation. A2 uses existence for the Schur preimage and injectivity for the remainder coefficient. [Archive and declaration map](sources/noetherian-endomorphisms-source-map.md)
 - **Community library and literature.** Mathlib supplies stabilization, finite-variable Noetherianity, the elementary presentation and Newton identities. The Stacks Project records the ring theorem, and Kraft and Procesi give the classical coordinate results. [Source register](sources/SOURCES.md#ch13-noetherian-endomorphisms-sources)
 - **Textbook exposition.** Hongmin Li with Codex supplies the hand proof from one stable ideal chain, the comparison of polynomial presentations, two full rational coordinate calculations, and the examples testing the hypotheses and rank quantifiers. [Companion](chapters/13-noetherian-endomorphisms-and-polynomial-presentations.md)
+
+
+## Chapter 9 · Gelfand–Tsetlin characters and the unitary Weyl formula
+
+- **Classical sources.** Hermann Weyl supplies the classical character formula. I. M. Gelfand and M. L. Tsetlin supply the pattern construction. Knapp and Molev give the compact-group and general-linear treatments used for comparison. [References](sources/SOURCES.md#gt-weyl-character-sources)
+- **Archive and community.** Levent Alpöge with Claude supply the signed-weight recursion, alternating determinant proof, and actual A2 compact-type transport. Mathlib contributors supply the pinned finite-basis trace and determinant interfaces. [Declaration map](sources/gt-weyl-character-source-map.md)
+- **Textbook exposition.** Hongmin Li with Codex develops the coefficient-preserving deletion argument, the Laurent-polynomial proof at collisions, the compact model comparison, and the two exact hand calculations and hypothesis checks. [Chapter](chapters/09-gt-weyl-character.md)
