@@ -1,5 +1,13 @@
 # Sources: annotated bibliography and source map
 
+<a id="ch09-quadratic-gauss-sources"></a>
+
+## Chapter 9 · Quadratic Gauss sums, radicals and lattice quotients
+
+**Classical source [Paper].** Laurence R. Taylor, *Gauss Sums in Algebra and Topology*, arXiv:2208.06319 (2022), pp. 2–5. Read pp. 2–3 for character cancellation and polarization, p. 4 for tameness, and p. 5 for the subgroup quotient formula (Theorem 1.12) and the modulus dichotomy (Theorem 1.13). Checked online 2026-12-07. [Author preprint](https://arxiv.org/pdf/2208.06319#page=5)
+
+**[Lean, read]** A2 by Levent Alpöge with Claude supplies the conditional finite cardinality identity, quotient descent, inverse-phase admissibility and determinant normalization. The Mathlib community supplies the finite character sum lemma on the pinned version. **[Expository]** The chapter proves the weighted identity and dichotomy directly and gives exact examples. [A2 provenance](#a2) · [Companion](../chapters/09-quadratic-gauss-sums.md) · [Declaration map](quadratic-gauss-sums-source-map.md) · [Contributions](../CONTRIBUTIONS.md#ch09-quadratic-gauss-contributions)
+
 <a id="ch13-skew-schur-sources"></a>
 
 ## Chapter 13 · Skew Schur functions and induction multiplicities

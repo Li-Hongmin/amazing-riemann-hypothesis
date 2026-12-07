@@ -1,5 +1,14 @@
 # Contributions
 
+<a id="ch09-quadratic-gauss-contributions"></a>
+
+## Chapter 9 · Quadratic Gauss sums and lattice quotients
+
+- **Laurence R. Taylor** records the tameness criterion and modulus dichotomy for finite phases in additive notation. [Theorems 1.12–1.13, p. 5](https://arxiv.org/pdf/2208.06319#page=5)
+- **Levent Alpöge with Claude** supply the A2 finite modulus proof under radical triviality, the lattice proof of that hypothesis and the determinant normalization. **Mathlib contributors** supply character orthogonality and the underlying finite sum and quotient machinery. [Archive provenance](sources/SOURCES.md#a2) · [Pinned declaration map](sources/quadratic-gauss-sums-source-map.md)
+- **Hongmin Li with Codex assistance** supplies the English hand proof of the weighted identity and both outcomes, the descent argument, the examples and counterexample, and the mapping of the written argument to the existing archive. [Companion](chapters/09-quadratic-gauss-sums.md) · [Source ledger](sources/SOURCES.md#ch09-quadratic-gauss-sources)
+
+
 <a id="ch13-skew-schur-contributions"></a>
 
 ## Chapter 13 Skew Schur functions and induction multiplicities (2026-12-07)

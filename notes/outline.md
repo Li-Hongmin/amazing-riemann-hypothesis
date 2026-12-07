@@ -43,6 +43,10 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 **Chapter 1, Nyman–Beurling companion [Expository].** The conditional estimate for the reciprocal of zeta and the positive-power bound on the critical line supply (I6) in the analytic continuation in the shift. The proof uses the Chapter 4 disk and strip bounds. [Littlewood's reciprocal-zeta bound under RH](../chapters/01-reciprocal-zeta-under-rh.md)
 
+<a id="ch09-quadratic-gauss-sums"></a>
+
+**Chapter 9, P9/P10 Hermitian lattices and curvature.** The finite quadratic-phase modulus is governed by the character on the radical. The companion proves representative independence on the period quotient and follows the two lattice indices into the local determinant normalization. [Quadratic Gauss sums, radicals and lattice quotients](../chapters/09-quadratic-gauss-sums.md)
+
 <a id="ch09-p9-multiplicative-weyl"></a>
 
 **Chapter 9, P9 Hermitian norm and determinant background [Expository].** Prove the norm and full spectrum of each exterior power, then compare eigenvalue moduli with singular values by prefix products. Read this alongside the real norm-to-covolume estimate in §9.4.1. [Multiplicative Weyl inequalities and exterior volumes](../chapters/09-multiplicative-weyl.md)

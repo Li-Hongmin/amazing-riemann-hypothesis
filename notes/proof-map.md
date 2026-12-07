@@ -2253,6 +2253,9 @@ The textbook's bounded three-lines inequality is the analytic input to the [Fini
 
 ### Chapter 9 lower semicontinuity and the curvature lattice sample
 
+**P9/P10 companion [Lean, read].** A2's `A6x6.gauss_abs` feeds the two-index identity in `normSq_sum`. The normalization in `gaussModulus_of` supplies the unit-modulus branch of the Hessian assembly. The finite weighted radical identity and the twisted example are hand proofs [Expository]. The deeper annihilator, determinant and stationary-phase supplies retain their named interfaces. [Companion](../chapters/09-quadratic-gauss-sums.md) · [Declaration map](../sources/quadratic-gauss-sums-source-map.md)
+
+
 [Lean, read] Local R3 for `Formalism.FourierDecayAlt.P.herglotz_lower_semicontinuous` and the direct lemmas of `HerglotzLowerSemicontinuous.lean`. The finite matrix condition supplies the sign in `key_upper`, `upper_pk` uses finite Parseval, and `lower_pk` adds disjoint translates of one cutoff. The established Chapter 15 integrable-input peak limit applies to this cutoff indicator. `PairingTriangular.lean:326` calls the producer on the integer-coordinate image of the actual finite sample, and `PBCStep.lean:157,191` consumes the resulting covolume bound. The wrapper `HeisenbergConjugationMeasurePreserving.lean:493` exposes the coordinate result. Compiled reachability from `Main` remains [Open] for this chain. [Textbook](../chapters/09-herglotz-lattice-samples.md) · [Sources](../sources/SOURCES.md#chapter-9-herglotz-lower-semicontinuous-lattice-samples)
 
 ### Chapter 2 §2.3.2.14 · Weak limits, a companion to the P1 background
