@@ -9,6 +9,14 @@
 - **Hongmin Li with Codex assistance** supplies the English hand proofs, worked examples, deleted-premise control, and source trace to the finite remainder estimates. [Chapter](chapters/09-standard-tableaux.md)
 
 
+<a id="ch09-annihilator-contributions"></a>
+
+## Chapter 9 · Additive annihilator lattices
+
+- **Levent Alpöge with Claude** supply the A2 production proof of `PerpLat` and its Gauss-modulus use. The **Mathlib community** supplies the finite-character theory and subgroup-index infrastructure. [Declaration map](sources/annihilator-lattices-source-map.md)
+- **John Tate**, **Keith Conrad** and **Bjorn Poonen** provide the cited character and Haar treatments. [Source pages](sources/SOURCES.md#ch09-annihilator-lattice-sources)
+- **Hongmin Li with Codex assistance** supplies the hand proof via orthogonality, the index and rescaling exposition, exact worked examples and counterexamples, and the local declaration map. [Companion](chapters/09-annihilator-lattices.md)
+
 <a id="ch09-gauss-choice-contributions"></a>
 
 ## Chapter 9 · Independence of the quadratic Gauss integral

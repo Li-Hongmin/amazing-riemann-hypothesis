@@ -11,6 +11,15 @@
 **[Lean, read]** The mapped A2 bodies supply the row-word equivalence, alternating boundary recurrence, descending-factorial evaluation and finite hook bounds. The source map gives the archived package hash, Lean and Mathlib pins, declaration ranges and actual finite calls. **[Expository]** The companion proves the formulas in ordinary tableau notation, including the partition premise, rank padding and the binomial estimate. [Chapter](../chapters/09-standard-tableaux.md) · [Declaration map](standard-tableaux-source-map.md) · [Contributions](../CONTRIBUTIONS.md#ch09-standard-tableaux-contributions)
 
 
+<a id="ch09-annihilator-lattice-sources"></a>
+
+## Chapter 9 · Annihilator lattices and reciprocal volume
+
+- **[Paper] John Tate**, *Fourier Analysis in Number Fields and Hecke's Zeta-Functions*, Princeton thesis (1950), §2.2, Lemma 2.2.1 on scan pp. 8–9, uses multiplication to identify a local field with its character group. Scan p. 10 gives the fractional-part character at a finite rational prime. Scan pp. 11–12 describe Haar measure and its Fourier inversion normalization. Scan SHA-256 `0c40f263e8ab7924d1f0a8c7e40d81d464aec6620b8ec14101f21f7b07e6f0c8`, checked online 2026-12-07. [Thesis scan, §2.2](https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf#page=8)
+- **[Paper] Keith Conrad**, *Characters of finite abelian groups*, Corollaries 3.6–3.7, p. 8, and Theorems 3.13–3.14, pp. 9–10, for finite separation, character counting and biduality. Author PDF SHA-256 `d334167991cabc3c8e3940de3a67bfe3012fc6e9dba40fa3611a2c0d1cab8252`, checked online 2026-12-07. [Author notes, p. 8](https://kconrad.math.uconn.edu/blurbs/grouptheory/charthy.pdf#page=8)
+- **[Paper] Bjorn Poonen**, *Tate's thesis*, MIT 18.786 (Spring 2015), Definition 4.5 and the standard rational local character on p. 15, and Proposition 4.8 with the compact open indicator calculation on p. 16. Author PDF SHA-256 `4775c02ca6c2c005445b750fbe2858042061fc1b5f15ef383fe5ddfee165a66b`, checked online 2026-12-07. [Author notes, pp. 15–16](https://math.mit.edu/~poonen/786/notes.pdf#page=15)
+- **[Lean, read]** A2 supplies `PerpLat` from finite character descent, the two index bounds and scalar volume transport. The Mathlib community supplies the pinned character and index API. **[Expository]** The hand proof and worked examples explain the classical statement. [A2](#a2) · [Companion](../chapters/09-annihilator-lattices.md) · [Source map](annihilator-lattices-source-map.md) · [Contributions](../CONTRIBUTIONS.md#ch09-annihilator-contributions)
+
 <a id="ch09-gauss-choice-sources"></a>
 
 ## Chapter 9 · Independence of the quadratic Gauss integral

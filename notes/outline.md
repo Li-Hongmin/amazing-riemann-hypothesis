@@ -55,6 +55,10 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 **Chapter 9, P9/P10 Hermitian lattices and curvature.** The finite quadratic-phase modulus is governed by the character on the radical. The companion proves representative independence on the period quotient and follows the two lattice indices into the local determinant normalization. [Quadratic Gauss sums, radicals and lattice quotients](../chapters/09-quadratic-gauss-sums.md)
 
+<a id="ch09-annihilator-outline"></a>
+
+**Chapter 9, P9/P10 local curvature input.** Finite quotient characters are represented by evaluation. The companion proves compact openness, biduality and reciprocal volume for the additive annihilator used by the Gauss modulus. [Annihilator lattices](../chapters/09-annihilator-lattices.md) · [Declaration map](../sources/annihilator-lattices-source-map.md)
+
 <a id="ch09-standard-tableaux"></a>
 
 **Chapter 9, P9/P10 height remainders.** The companion proves the standard-tableau and prefix-word bijection, evaluates the alternating coefficient by a falling-factorial determinant, and derives the rectangle-shift and finite hook-sum bounds used in the two remainder branches. The fixed-point and compact Weyl comparisons are inherited. [Standard tableaux, lattice words and the Frobenius dimension formula](../chapters/09-standard-tableaux.md) · [Declaration map](../sources/standard-tableaux-source-map.md)
