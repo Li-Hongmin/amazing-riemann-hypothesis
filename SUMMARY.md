@@ -382,6 +382,7 @@
   - [Levi decomposition: splitting a solvable radical](chapters/12-levi-decomposition.md)
   - [Finite-dimensional sl2 modules and the Clebsch–Gordan rule](chapters/12-sl2-clebsch-gordan.md)
   - [Diagonal Cartan subalgebras and the roots of sl(n)](chapters/12-diagonal-cartan-and-type-a-roots.md)
+  - [Verma modules and highest weights for sl(n)](chapters/12-verma-modules-and-highest-weights.md)
   - [Nilpotent matrices and explicit sl2 triples](chapters/12-nilpotent-matrix-triples.md)
   - [Finite spans and diagonal tensors](chapters/12-finite-spans-diagonal-tensors.md)
   - [Freedman's maximal inequality from predictable variance](chapters/12-freedman-predictable-variance.md)

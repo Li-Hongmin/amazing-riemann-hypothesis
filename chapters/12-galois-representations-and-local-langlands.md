@@ -451,6 +451,10 @@ As classical representation-theory background, the Cartan companion proves how m
 
 [Diagonal Cartan subalgebras and the roots of sl(n)](12-diagonal-cartan-and-type-a-roots.md) computes the complete adjoint weight decomposition in the trace-zero matrix algebra, derives its root data and identifies the Weyl group as the quotient of the actual diagonal-torus normalizer. The rank-one example tests the distinction between the quotient and a group section. [Expository] [Source register](../sources/SOURCES.md#ch12-diagonal-cartan-sources)
 
+#### Verma modules and highest weights
+
+[Verma modules and highest weights for sl(n)](12-verma-modules-and-highest-weights.md) constructs the universal highest-weight module, proves uniqueness of the simple quotient, and classifies the finite-dimensional simple complex Lie modules. The examples give the full simple lowering actions for the standard module and its symmetric square. [Expository] [Declaration and literature record](../sources/SOURCES.md#ch12-verma-sources)
+
 #### Nilpotent matrices and explicit sl2 triples
 
 <a id="nilpotent-matrix-triples-companion"></a>

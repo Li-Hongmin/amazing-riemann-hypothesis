@@ -6286,3 +6286,10 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical references.** Pavel Etingof’s MIT notes give the matrix-root example and simple system. J. S. Milne’s preliminary notes give the monomial-matrix comparison and the two cosets for SL(2). [Printed references](sources/SOURCES.md#ch12-diagonal-cartan-sources)
 - **Formalization and community.** Oliver Nash is credited on the pinned matrix Lie, Cartan, weight and Killing files, Andrew Yang on the Lie root-system construction, Oliver Nash, Deepro Choudhury and Scott Carnahan on root pairing definitions, Scott Carnahan on the Weyl-group file, and Oliver Nash and Jonathan Reich on the classical Cartan matrices. Levent Alpöge with Claude are credited for the A2 matrix-operator and highest-weight work. [Fixed declarations](sources/diagonal-cartan-source-map.md)
 - **Book exposition [Expository].** Hongmin Li with OpenAI Codex develops the direct matrix proof, works the explicit examples, and records the local reads and their boundaries. [English chapter](chapters/12-diagonal-cartan-and-type-a-roots.md)
+
+
+## Chapter 12 · Verma modules and highest weights for sl(n)
+
+- **Classical sources.** Anthony W. Knapp and Pavel Etingof give the Verma construction, the simple quotient and the classical highest-weight theorem. [Page references](sources/SOURCES.md#ch12-verma-sources)
+- **Archive and community.** Levent Alpöge with Claude supply the A2 matrix-unit, compact-type and tensor-eigenspace arguments. Mathlib contributors supply the pinned enveloping algebra, weight-space and primitive-vector interfaces. [A2 and Mathlib declarations](sources/SOURCES.md#ch12-verma-sources)
+- **Open-book exposition.** Hongmin Li with Codex presents the type-A proof chain, the trace-zero restriction of the existing compact model, two rank-two calculations and the boundary examples. The declaration comparisons record local source reading. [Companion](chapters/12-verma-modules-and-highest-weights.md) · [Reading scope](sources/SOURCES.md#ch12-verma-sources)
