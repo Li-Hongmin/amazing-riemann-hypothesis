@@ -47,6 +47,10 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 **Chapter 1, Nyman–Beurling companion [Expository].** The conditional estimate for the reciprocal of zeta and the positive-power bound on the critical line supply (I6) in the analytic continuation in the shift. The proof uses the Chapter 4 disk and strip bounds. [Littlewood's reciprocal-zeta bound under RH](../chapters/01-reciprocal-zeta-under-rh.md)
 
+<a id="ch09-gauss-choice"></a>
+
+**Chapter 9, P9/P10 local Hessian phase.** Compare two admissible support and period pairs by intersecting the periods and adding the supports. Biduality and inverse-phase admissibility give a translation whose nontrivial multiplier cancels each extra fibre. [Why an admissible quadratic Gauss integral is independent of its lattices](../chapters/09-gauss-lattice-choice.md)
+
 <a id="ch09-quadratic-gauss-sums"></a>
 
 **Chapter 9, P9/P10 Hermitian lattices and curvature.** The finite quadratic-phase modulus is governed by the character on the radical. The companion proves representative independence on the period quotient and follows the two lattice indices into the local determinant normalization. [Quadratic Gauss sums, radicals and lattice quotients](../chapters/09-quadratic-gauss-sums.md)

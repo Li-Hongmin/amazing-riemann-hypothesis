@@ -11,6 +11,14 @@
 **[Lean, read]** The mapped A2 bodies supply the row-word equivalence, alternating boundary recurrence, descending-factorial evaluation and finite hook bounds. The source map gives the archived package hash, Lean and Mathlib pins, declaration ranges and actual finite calls. **[Expository]** The companion proves the formulas in ordinary tableau notation, including the partition premise, rank padding and the binomial estimate. [Chapter](../chapters/09-standard-tableaux.md) · [Declaration map](standard-tableaux-source-map.md) · [Contributions](../CONTRIBUTIONS.md#ch09-standard-tableaux-contributions)
 
 
+<a id="ch09-gauss-choice-sources"></a>
+
+## Chapter 9 · Independence of the quadratic Gauss integral
+
+**[Paper]** Laurence R. Taylor, *Gauss Sums in Algebra and Topology*, arXiv:2208.06319 (2022), printed p. 5, Theorem 1.12. The author's PDF, checked online on 2026-12-07, gives the finite complex subgroup-reduction identity by character cancellation on fibres. Theorem 1.13 gives the modulus. André Weil's *Sur certains groupes d’opérateurs unitaires*, Acta Math. 111 (1964), 143–211, gives historical context for the local Gaussian setting. The bibliographic record was checked and direct inspection of its relevant original pages remains pending. [Taylor, p. 5](https://arxiv.org/pdf/2208.06319#page=5) · [Weil DOI](https://doi.org/10.1007/BF02391012)
+
+**[Lean, read]** A2 supplies the refinement and support-independence proof bodies and the Hessian comparison. The proof uses the double-annihilator output of the named PerpLat input. **[Expository]** The companion gives the classical finite-sum proof and two incomparable lattice calculations with deleted-premise controls. [Companion](../chapters/09-gauss-lattice-choice.md) · [Declaration map and pins](gauss-lattice-choice-source-map.md) · [Contributions](../CONTRIBUTIONS.md#ch09-gauss-choice-contributions)
+
 <a id="ch09-quadratic-gauss-sources"></a>
 
 ## Chapter 9 · Quadratic Gauss sums, radicals and lattice quotients

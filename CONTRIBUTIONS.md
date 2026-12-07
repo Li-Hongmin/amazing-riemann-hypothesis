@@ -9,6 +9,14 @@
 - **Hongmin Li with Codex assistance** supplies the English hand proofs, worked examples, deleted-premise control, and source trace to the finite remainder estimates. [Chapter](chapters/09-standard-tableaux.md)
 
 
+<a id="ch09-gauss-choice-contributions"></a>
+
+## Chapter 9 · Independence of the quadratic Gauss integral
+
+- **Laurence R. Taylor** records the finite subgroup-reduction identity and its character cancellation proof. [Theorem 1.12, printed p. 5](https://arxiv.org/pdf/2208.06319#page=5)
+- **Levent Alpöge with Claude** supply the A2 refinement and independence bodies, including the inverse-matrix shift, and their use in the Hessian assembly. **Mathlib contributors** supply the quotient, index and finite-sum library inputs. [Pinned declaration map](sources/gauss-lattice-choice-source-map.md)
+- **Hongmin Li with Codex assistance** supplies the English textbook proof of the existing argument, the two explicit phase calculations and their exact arithmetic check, the deleted-premise controls, and the correspondence with the formal declarations. [Companion](chapters/09-gauss-lattice-choice.md)
+
 <a id="ch09-quadratic-gauss-contributions"></a>
 
 ## Chapter 9 · Quadratic Gauss sums and lattice quotients
