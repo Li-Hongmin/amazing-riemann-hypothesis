@@ -1,5 +1,7 @@
 # Outline of the book
 
+**Chapter 9, P9/P10 and Chapter 12, P14 background.** Follow a cyclic lowest vector through the standard tail and dual head filtrations. Prove the two coordinate shift identities and compose the successive factors, with rank-two and rank-three calculations. [Tensor characteristic identities from invariant flags](../chapters/09-tensor-characteristic-identities.md) · [Source map](../sources/tensor-characteristic-identities-source-map.md)
+
 Working plan, derived from `notes/proof-map.md` (node IDs P0–P18 refer to that note).
 Lengths are estimates in words of prose, excluding quoted Lean and tables
 (roughly 500 words per printed page).

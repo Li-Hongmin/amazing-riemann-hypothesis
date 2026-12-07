@@ -111,6 +111,8 @@ Take $\lambda=\tfrac12\omega_1$ for $\mathfrak{sl}_3$. Every $f_1^kv_\lambda$ is
 
 ## Reading the fixed Lean comparisons
 
+The [invariant flags companion](09-tensor-characteristic-identities.md) opens the two coordinate step identities and the generated-filtration argument used by `verma_product_identity`.
+
 The closest Borel comparison is in the Harish-Chandra centre files. For the full matrix algebra, <code>vermaIdeal</code> imposes the upper-unit and diagonal eigenvalue relations as a left ideal. The coordinate map <code>vermaCoord</code> uses the fixed matrix PBW basis to kill words containing positive roots and to evaluate the diagonal factors at the chosen tuple. It annihilates the ideal and recovers each pure lower word through <code>LowMeet.recover</code>. The weight-span producer applies this reduction at <code>rhoVec n</code> to elements of fixed adjoint weight. [Lean, read]
 
 A2 also has an actual induced PBW argument. <code>pbw_induced</code> studies a matrix algebra induced from a block-diagonal action. It controls homogeneous symbols modulo lower word degree, and the theta record consumes that result. The Borel module above uses the upper triangular action on a single line and obtains an ordered basis of lower units. [Lean, read] for the block-diagonal comparison.

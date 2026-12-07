@@ -1,5 +1,7 @@
 # Proof map: the load-bearing skeleton of the Lean archive
 
+**Chapter 9, P9/P10 and Chapter 12, P14 background, local R3.** The `vk_stepV` and `vk_stepVd` coordinate formulas, `VkGenSubStable` commutation and stable generation, and `vk_kill` suffix induction are read at the A2 pin. The hand proof treats both filtration directions. The interface returns through `verma_product_identity` to the standard call in `MemEigenTensorSpaceIff.lean:48,64–68`. [Chapter](../chapters/09-tensor-characteristic-identities.md) · [Source map](../sources/tensor-characteristic-identities-source-map.md)
+
 Working note for the book. It records, top down from `src/Main.lean`, the chapter-sized blocks
 that carry the argument, where each block lives in the archive, what it does mathematically,
 how much of it *we* have read, and what (if anything) plays the same role in Masullo's draft.

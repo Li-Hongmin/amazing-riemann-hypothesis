@@ -1,5 +1,13 @@
 # Contributions
 
+<a id="ch09-tensor-characteristic-contributions"></a>
+
+## Chapter 9 · Tensor characteristic identities from invariant flags
+
+- **H. S. Green and A. J. Bracken** developed the classical characteristic identities discussed in the two verified sources. **M. D. Gould** records the fundamental matrix and its highest-weight roots. **Phillip S. Isaac, Jason L. Werry and Mark D. Gould** give the matrix and negative-transpose conventions together. [Source ledger](sources/SOURCES.md#ch09-tensor-characteristic-sources)
+- **Levent Alpöge with Claude** supply the fixed A2 proof bodies. **The Mathlib community** supplies the pinned submodule, finite product and polynomial library. Community compilation and review retain the scope of their recorded runs. [Declaration map](sources/tensor-characteristic-identities-source-map.md) · [A2 record](sources/SOURCES.md#a2)
+- **Hongmin Li with Codex assistance** supplies the English filtration proof, the source dictionary, the worked calculations and the premise controls. [Chapter](chapters/09-tensor-characteristic-identities.md)
+
 <a id="ch09-standard-tableaux-contributions"></a>
 
 ## Chapter 9 standard tableaux and Frobenius dimensions (2026-12-07)

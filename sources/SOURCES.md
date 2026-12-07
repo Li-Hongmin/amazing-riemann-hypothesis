@@ -1,5 +1,13 @@
 # Sources: annotated bibliography and source map
 
+<a id="ch09-tensor-characteristic-sources"></a>
+
+## Chapter 9 · Tensor characteristic identities from invariant flags
+
+**[Paper]** M. D. Gould, *Applications of the characteristic identity for GL(N)*, Ann. Inst. H. Poincaré A **29** (1978), 51–83, §1, printed p. 52, gives the fundamental matrix and the highest-weight shift. Isaac, Werry and Gould, *Characteristic identities for Lie (super)algebras*, arXiv:1412.6852v1, §§2.1, 2.3–2.5 on PDF pp. 2–3, gives both matrix conventions and their roots. Verified online 2026-12-07. [Numdam](https://www.numdam.org/item/AIHPA_1978__29_1_51_0.pdf#page=3) · [Author preprint](https://arxiv.org/pdf/1412.6852v1#page=2)
+
+**[Lean, read]** A2 supplies the local coordinate identities, commutation and invariant generation through `vk_kill`. **[Expository]** The companion gives the two explicit filtrations, the weight-convention translation and worked vector calculations. The declaration map records the archive and Mathlib pins, file hashes and existing consumer interfaces. [A2](#a2) · [Declaration map](tensor-characteristic-identities-source-map.md) · [Contributions](../CONTRIBUTIONS.md#ch09-tensor-characteristic-contributions)
+
 <a id="ch09-standard-tableaux-sources"></a>
 
 ## Chapter 9 · Standard tableaux, lattice words and the Frobenius dimension formula
@@ -32987,7 +32995,7 @@ A2, by Levent Alpöge with Claude, has joined archive SHA-256 <code>9631b4f02019
 | <code>closed_irreducible_lowest_type_data</code> | A2 <code>D/LaplaceOperators/LaplaceEstimates/ClosedIrreducibleLowestTypeData.lean:42–86</code> | Read through the model assembly in this body. At 59–60 constructs the prescribed type. At 61–67 obtains the separate integer parameter and passes the pair to the model. Later analytic identities are outside this read claim. |
 | <code>VermaProductIdentity</code>, <code>VermaConeStatement</code> | A2 <code>K/QuotientHighestWeightTensorStandard.lean:55–77</code> | Define annihilating products and cone bounds with extremal-line dependence for tensor eigenspaces from a supplied cyclic lowest vector. |
 | <code>verma_cone</code>, <code>vc_cone_core</code> | A2 <code>K/VermaCone.lean:61–162</code>, <code>K/VermaConeB.lean:15–124</code> | Uses ordinary and reversed coordinate flags for the standard and dual tensor actions. Shifted products isolate a flag layer, and height separates the empty raising word. Reordering, flag and cone helpers retain their own scope [Lean]. |
-| <code>verma_product_identity</code> | A2 <code>K/VermaProductIdentity.lean:163–190</code> | Uses the flag annihilator on the cyclic coordinate generators, reversing indices for the dual case. The step identities and <code>vk_kill</code> are named suppliers [Lean]. |
+| <code>verma_product_identity</code> | A2 <code>K/VermaProductIdentity.lean:163–190</code> | Uses the flag annihilator on the cyclic coordinate generators, reversing indices for the dual case. The step identities and <code>vk_kill</code> are named suppliers in the Verma reading. Their proofs are opened in the [invariant flags source map](tensor-characteristic-identities-source-map.md). |
 | <code>lowestKType_tensor_lift</code> | A2 <code>K/MemEigenTensorSpaceIff.lean:24–150</code> | Binds both producers at 47–48. Uses the product for the projected word at 67, the cone at 91 and 132, and extremal dependence at 116. The intertwiners and lift are hypotheses. |
 
 **Scope.** The induced-module construction, independent PBW lowering basis, unique simple quotient and classification form an expository chain. Search in the pinned Lie and representation sources and A2 did not locate a fixed general producer for that chain [Open]. Source-body coverage here is local. Lean kernel replay, declaration-level reachability to <code>Main</code>, and independent review of this chapter are [Open].
