@@ -1,5 +1,14 @@
 # Contributions
 
+<a id="ch09-standard-tableaux-contributions"></a>
+
+## Chapter 9 standard tableaux and Frobenius dimensions (2026-12-07)
+
+- **Ferdinand Georg Frobenius** supplies the classical symmetric-group character formula. Etingof and coauthors give the modern coefficient evaluation in their representation theory text. [Source ledger](sources/SOURCES.md#ch09-standard-tableaux-sources)
+- **Levent Alpöge with Claude** supply archive A2 and the mapped word, coefficient, dimension and hook-sum proof bodies. The relevant Mathlib imports and their fixed revision are credited in the source map. Prior community compilation and audit records keep their existing scopes. [Declaration map](sources/standard-tableaux-source-map.md)
+- **Hongmin Li with Codex assistance** supplies the English hand proofs, worked examples, deleted-premise control, and source trace to the finite remainder estimates. [Chapter](chapters/09-standard-tableaux.md)
+
+
 <a id="ch09-quadratic-gauss-contributions"></a>
 
 ## Chapter 9 · Quadratic Gauss sums and lattice quotients

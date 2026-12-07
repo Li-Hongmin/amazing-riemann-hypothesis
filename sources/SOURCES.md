@@ -1,5 +1,16 @@
 # Sources: annotated bibliography and source map
 
+<a id="ch09-standard-tableaux-sources"></a>
+
+## Chapter 9 · Standard tableaux, lattice words and the Frobenius dimension formula
+
+**[Paper]** G. Frobenius, “Über die Charaktere der symmetrischen Gruppe,” Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin (1900), pp. 516–534. The original scan was read online on 2026-12-07 at §2, pp. 518–519, and §3, p. 522, equations (5)–(6), with the ascending staircase and reciprocal-factorial convention. §4, p. 523, equations (3)–(4), compares different ranks. [Fordham-hosted scan](https://faculty.fordham.edu/dswinarski/snchar/Frobenius1900.pdf#page=8)
+
+**[Paper]** Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex Schwendner, Dmitry Vaintrob and Elena Yudovina, *Introduction to Representation Theory*. The author-hosted text gives the Frobenius character coefficient in Theorem 5.15.1 on printed p. 118, the factorial–Vandermonde evaluation in §5.17, equation (5.17.1) on p. 121, and the hook-length product on p. 122. Checked online 2026-12-07. [Author PDF](https://math.mit.edu/~etingof/reprbook.pdf#page=129)
+
+**[Lean, read]** The mapped A2 bodies supply the row-word equivalence, alternating boundary recurrence, descending-factorial evaluation and finite hook bounds. The source map gives the archived package hash, Lean and Mathlib pins, declaration ranges and actual finite calls. **[Expository]** The companion proves the formulas in ordinary tableau notation, including the partition premise, rank padding and the binomial estimate. [Chapter](../chapters/09-standard-tableaux.md) · [Declaration map](standard-tableaux-source-map.md) · [Contributions](../CONTRIBUTIONS.md#ch09-standard-tableaux-contributions)
+
+
 <a id="ch09-quadratic-gauss-sources"></a>
 
 ## Chapter 9 · Quadratic Gauss sums, radicals and lattice quotients

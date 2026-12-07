@@ -47,6 +47,10 @@ Lengths are estimates in words of prose, excluding quoted Lean and tables
 
 **Chapter 9, P9/P10 Hermitian lattices and curvature.** The finite quadratic-phase modulus is governed by the character on the radical. The companion proves representative independence on the period quotient and follows the two lattice indices into the local determinant normalization. [Quadratic Gauss sums, radicals and lattice quotients](../chapters/09-quadratic-gauss-sums.md)
 
+<a id="ch09-standard-tableaux"></a>
+
+**Chapter 9, P9/P10 height remainders.** The companion proves the standard-tableau and prefix-word bijection, evaluates the alternating coefficient by a falling-factorial determinant, and derives the rectangle-shift and finite hook-sum bounds used in the two remainder branches. The fixed-point and compact Weyl comparisons are inherited. [Standard tableaux, lattice words and the Frobenius dimension formula](../chapters/09-standard-tableaux.md) · [Declaration map](../sources/standard-tableaux-source-map.md)
+
 <a id="ch09-p9-multiplicative-weyl"></a>
 
 **Chapter 9, P9 Hermitian norm and determinant background [Expository].** Prove the norm and full spectrum of each exterior power, then compare eigenvalue moduli with singular values by prefix products. Read this alongside the real norm-to-covolume estimate in §9.4.1. [Multiplicative Weyl inequalities and exterior volumes](../chapters/09-multiplicative-weyl.md)
