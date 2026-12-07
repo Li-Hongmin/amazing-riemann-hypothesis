@@ -235,6 +235,7 @@
   - [The discrete Loomis–Whitney inequality by entropy](chapters/09-discrete-loomis-whitney.md)
   - [Hermitian congruence and singular Schur complements](chapters/09-hermitian-inertia-and-singular-schur-complements.md)
   - [Norm continuity of the positive invertible matrix logarithm](chapters/09-positive-invertible-matrix-logarithm.md)
+  - [The finite-dimensional Hermitian spectral theorem](chapters/09-hermitian-spectral-foundation.md)
   - [Logarithms and compression](chapters/09-logarithms-and-compression.md)
   - [Harmonic conjugation and logarithmic energy](chapters/09-harmonic-conjugation-and-energy.md)
   - [Upper hemicontinuity of the spectrum and common compact spectral sets](chapters/09-spectrum-upper-hemicontinuity.md)

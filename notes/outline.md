@@ -1678,6 +1678,10 @@ The companion bounds the $(d-1)$st power of a finite grid set by the product of 
 
 Artin independence gives spanning by embedding columns. Specializing the group determinant on the infinite base grid gives a common normal generator and the left regular module. The biquadratic and nonabelian examples include full-orbit rank defects. The local application supplies the integral orbit in Chapter 11. [Companion](../chapters/10-normal-bases-over-infinite-fields.md)
 
+### Chapter 9 · Finite-dimensional Hermitian spectral foundation
+
+The P9 companion proves the spectral theorem by dimension induction, then derives positivity, finite spectral calculus and uniqueness of the Hermitian logarithm. It follows the pinned Mathlib basis construction and the specific A2 compression and spectral-floor calls. [Companion](../chapters/09-hermitian-spectral-foundation.md) · [Sources](../sources/SOURCES.md#ch09-hermitian-spectral-foundation-sources)
+
 ### Chapter 9 · Logarithms and compression
 
 **P9 Hermitian metric background [Expository].** The [companion](../chapters/09-logarithms-and-compression.md) takes an orthonormal frame, diagonalizes the compressed positive form and proves the exponential tangent gap column by column. Equality gives the invariant image used by `ss_of_harm`. The chapter follows that call and gives worked strict, equality and nonisometric cases. [Sources](../sources/SOURCES.md#ch09-log-compression-sources)

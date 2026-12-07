@@ -6,6 +6,8 @@ A positive Hermitian matrix $A$ defines the metric $(x,y)\mapsto x^\dagger Ay$, 
 
 There is another scalar to compute. Take the Hermitian logarithm $H$ of $A$, restrict its form to the same frame, and take the trace $\operatorname{tr}(Q^\dagger H Q)$. How do these two operations compare, and when do they give the same answer? The short argument in Chapter 12 uses scalar log concavity. Here we use its probability weights and work through the exponential tangent argument in the archived proof. [Chapter 12, compression of a positive Gram matrix](12-finite-spans-diagonal-tensors.md#compression-of-a-positive-gram-matrix)
 
+The orthonormal eigenbasis, positive spectrum and unique Hermitian logarithm used here are proved in the [finite-dimensional spectral companion](09-hermitian-spectral-foundation.md).
+
 ## Worked examples
 
 ### A line that mixes two eigenvalues

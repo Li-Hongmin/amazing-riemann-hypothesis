@@ -6,6 +6,8 @@ In the Hermitian metric of Chapter 9, the Gram matrix $g^\dagger g$ records the 
 
 The eigenvalues of the Hermitian logarithm of a Gram matrix are the logarithms of the squared singular values. Their sum records volume change, while their squares give an energy that also detects stretching in opposite directions. Can one choose a metric in which the **matrix** logarithms sum to zero? The answer below uses a full linear span to keep a minimizing conjugator bounded, then uses inverse pairing to identify what the first variation tests. The resulting harmonic model is the input used in the Chapter 12 tensor argument. [Finite spans and diagonal tensors](12-finite-spans-diagonal-tensors.md#notes-on-existence-hypotheses-and-the-archive)
 
+The orthonormal eigenbasis, positive spectrum and unique Hermitian logarithm used here are proved in the [finite-dimensional spectral companion](09-hermitian-spectral-foundation.md).
+
 ## Worked examples
 
 Write $E_{ij}$ for the standard matrix units, and let $\dagger$ denote conjugate transpose.

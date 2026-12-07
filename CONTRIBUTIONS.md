@@ -1,5 +1,13 @@
 # Contributions
 
+<a id="ch09-hermitian-spectral-foundation-contributions"></a>
+
+## Chapter 9 finite-dimensional Hermitian spectral foundation (2026-12-07)
+
+**Classical and community sources.** Terence Tao gives the finite-dimensional spectral theorem and dimension induction. Nicholas J. Higham and Lijing Lin give the interpolation and principal-log conventions. Heather Macbeth, Alexander Bentkamp, Frédéric Dupuis, Joseph Myers, Sébastien Gouëzel, Mohanad Ahmed and other Mathlib contributors supply the formal spectral and positivity results. Levent Alpöge with Claude supplies their A2 applications to logarithmic compression, Gram logarithms and the spectral floor. [Source register](sources/SOURCES.md#ch09-hermitian-spectral-foundation-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the finite complex induction and its functional-calculus and logarithm consequences, two exact calculations and a Jordan counterexample. Documented the pinned call sites and replayed the local A2 interfaces. [Companion](chapters/09-hermitian-spectral-foundation.md)
+
 <a id="ch09-rational-descent-contributions"></a>
 
 ## Chapter 9 rational descent of invariant spaces (2026-12-07)
