@@ -79,6 +79,8 @@ Given a Reynolds operator for left matrix translations, the finite-generation pr
 
 The next step identifies exactly which tuples of generator values occur on determinant-one matrices. It gives the proper-fiber-ideal proof and follows the resulting closed image into the rational tensor orbit. [Closed images of generating invariants](13-closed-images-of-generating-invariants.md)
 
+Two disjoint matrix orbits $\Gamma$ and $\Gamma Y$ admit the prescribed invariant values $0$ and $1$ under the given group and Reynolds hypotheses. The companion follows the actual separator into the tensor-stabilizer test. [Separating a matrix coset by invariants](13-separating-a-matrix-coset-by-invariants.md)
+
 <a id="irreducibility-and-matrix-density"></a>
 
 **[Irreducibility and matrix density](13-irreducibility-and-matrix-density.md)** [Expository] proves simultaneous interpolation over an algebraically closed field. It supplies the two full matrix spans used by the [Chapter 12 diagonal tensor companion](12-finite-spans-diagonal-tensors.md).

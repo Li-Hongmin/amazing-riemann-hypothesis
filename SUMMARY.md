@@ -437,6 +437,7 @@
   - [Reynolds operators from compact matrix groups](chapters/13-compact-reynolds-model.md)
   - [Hilbert finiteness for matrix invariants](chapters/13-hilbert-finiteness-of-invariants.md)
   - [Closed images of generating invariants](chapters/13-closed-images-of-generating-invariants.md)
+  - [Separating a matrix coset by invariants](chapters/13-separating-a-matrix-coset-by-invariants.md)
   - [Irreducibility and matrix density](chapters/13-irreducibility-and-matrix-density.md)
   - [13.4.40 Burnside’s solvability theorem](chapters/13-burnside-solvability.md)
   - [13.4.41 Clifford decomposition and induction from the inertia group](chapters/13-clifford-correspondence.md)
