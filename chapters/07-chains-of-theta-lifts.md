@@ -248,6 +248,8 @@ $L = \mathbb Z[i]$:
 
 ## 7.3 Definitions
 
+The [Witt cancellation companion](05-witt-cancellation-and-hermitian-spaces.md) constructs hyperbolic partners, identifies the relative split rank of a unitary group and compares the field decomposition with the adapted-plane data of the Weil model.
+
 We now give precise definitions of (1) general bilinear kernel integral transforms and classical
 unitary dual pairs / Howe correspondence, and (2) the exact P17 and P7 Lean data structures that
 represent them inside the archive.

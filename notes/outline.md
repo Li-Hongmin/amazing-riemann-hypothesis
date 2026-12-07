@@ -1745,3 +1745,5 @@ This P16/P18 companion identifies the eigenangle class space and computes the re
 ### Chapter 13 separation of matrix cosets
 
 This P18 companion proves normalized separation of the identity orbit and a distinct determinant-one orbit using a common maximal-ideal point, the right adjugate pullback, and Reynolds preservation of two stable ideals. It includes explicit torus and center calculations and follows the separator into the rational tensor stabilizer. [Companion](../chapters/13-separating-a-matrix-coset-by-invariants.md) · [Sources](../sources/SOURCES.md#ch13-coset-separation-sources)
+
+**Chapter 5, P6 and Chapter 7, P7 background.** [Witt cancellation and Hermitian spaces](../chapters/05-witt-cancellation-and-hermitian-spaces.md) gives the field-level proofs of orthogonal splitting, cancellation and uniqueness of the anisotropic kernel. The explicit partners and relative-rank argument lead to the CM host and adapted Weil-plane interfaces. [Declaration map](../sources/witt-cancellation-source-map.md)

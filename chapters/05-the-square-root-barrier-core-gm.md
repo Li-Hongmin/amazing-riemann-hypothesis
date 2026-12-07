@@ -194,6 +194,8 @@ against a fixed archimedean degree cost $x$ plus a congruence/Selmer error from 
 
 ## 5.3 Definitions
 
+The [Witt cancellation companion](05-witt-cancellation-and-hermitian-spaces.md) develops orthogonal splitting and the anisotropic kernel over the field, with a separate comparison to the host and lattice data.
+
 [The relative fixed-unit norm](#relative-fixed-units-field-norm)
 
 [Strict Minkowski bounds at individual infinite places](#53127-strict-minkowski-bounds-at-individual-infinite-places)

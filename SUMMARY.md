@@ -100,6 +100,7 @@
 
 <!-- Chapter 4 also includes §4.10.34 (#p13-analytic-identity) on analytic uniqueness and its two continuation calls. -->
 - [5. The square-root barrier as bookkeeping: `core_gm`](chapters/05-the-square-root-barrier-core-gm.md)
+  - [Witt cancellation and Hermitian spaces](chapters/05-witt-cancellation-and-hermitian-spaces.md)
   - [Kronecker’s criterion for torsion units](chapters/05-kronecker-torsion-units.md)
   - [Finite-field normal bases and their trace duals](chapters/05-finite-field-normal-bases.md)
   - [The Hasse–Davenport lifting relation](chapters/05-hasse-davenport-lifting.md)
@@ -593,6 +594,7 @@
 # Records
 
 - [Sources](sources/SOURCES.md)
+  - [Witt cancellation source map](sources/witt-cancellation-source-map.md)
   - [Weyl integration source map](sources/weyl-integration-source-map.md)
   - [Peter–Weyl source map](sources/peter-weyl-source-map.md)
   - [Schur–Weyl source map](sources/schur-weyl-source-map.md)
