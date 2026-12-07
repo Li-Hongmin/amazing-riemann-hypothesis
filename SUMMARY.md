@@ -446,6 +446,7 @@
   - [Orthogonal ideals and the direct-sum meaning of semisimplicity](chapters/13-orthogonal-ideals-and-semisimplicity.md)
   - [Reynolds operators from compact matrix groups](chapters/13-compact-reynolds-model.md)
   - [Hilbert finiteness for matrix invariants](chapters/13-hilbert-finiteness-of-invariants.md)
+  - [Schur–Weyl duality: two commuting actions on tensor powers](chapters/13-schur-weyl-duality.md)
   - [Conjugation invariants of one matrix](chapters/13-conjugation-invariants-of-one-matrix.md)
   - [Closed images of generating invariants](chapters/13-closed-images-of-generating-invariants.md)
   - [Separating a matrix coset by invariants](chapters/13-separating-a-matrix-coset-by-invariants.md)
@@ -590,6 +591,7 @@
 # Records
 
 - [Sources](sources/SOURCES.md)
+  - [Schur–Weyl source map](sources/schur-weyl-source-map.md)
   - [Amitsur–Levitzki source map](sources/amitsur-levitzki-source-map.md)
   - [Skolem–Noether source map](sources/skolem-noether-source-map.md)
   - [Roth companion declaration map](sources/roth-source-map.md)

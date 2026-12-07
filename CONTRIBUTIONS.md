@@ -1,5 +1,13 @@
 # Contributions
 
+<a id="ch13-schur-weyl-contributions"></a>
+
+## Chapter 13 Schur–Weyl duality (2026-12-07)
+
+**Classical and community sources.** Schur–Weyl duality and Young's symmetric-group construction are classical. Etingof and coauthors give the cited textbook treatment. Mathlib contributors provide indexed tensor maps, reindexing, group-algebra linearization, scalar Schur and Maschke semisimplicity. Levent Alpöge with Claude supplies the archive's Height and labelled block-invariant operator proofs and the ClassFin applications. [Source register](sources/SOURCES.md#ch13-schur-weyl-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof and comparison with the fixed formal sources, the length and kernel explanations, the two complete permutation calculations and the modular counterexample. [Chapter](chapters/13-schur-weyl-duality.md) · [Declaration map](sources/schur-weyl-source-map.md)
+
 <a id="ch07-fixed-projector-contributions"></a>
 
 ## Chapter 7 finite-rank projectors and irreducible spans (2026-12-07)

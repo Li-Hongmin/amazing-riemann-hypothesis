@@ -1,5 +1,15 @@
 # Sources: annotated bibliography and source map
 
+<a id="ch13-schur-weyl-sources"></a>
+
+## Chapter 13 · Schur–Weyl duality
+
+**Classical source [Paper].** Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex Schwendner, Dmitry Vaintrob and Elena Yudovina, *Introduction to Representation Theory*, AMS Student Mathematical Library 59 (2011). Theorem 5.12.2 and §5.13, pp. 113–116, give the Specht modules and Young idempotents. Sections 5.18–5.19, pp. 122–125, give the centralizers and the complex general linear group multiplicity spaces. The author-hosted pages were consulted on 2026-12-07. [Specht construction](https://math.mit.edu/~etingof/reprbook.pdf#page=121) · [Centralizer theorem](https://math.mit.edu/~etingof/reprbook.pdf#page=130)
+
+**Formal sources [Lean, read].** The declaration map records Mathlib's tensor operations, scalar Schur and semisimplicity, and the A2 Height and labelled block-invariant operator spans and their consumers. A2's SHA-256 is `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc` and its Mathlib pin is `0df444a360eaa60ab8c11dca51a86af692955474`. [Archive](#a2) · [Declaration map](schur-weyl-source-map.md)
+
+**[Expository]** The chapter gives the semisimple block proof, polarization and interpolation, the length criterion, exact two- and three-slot matrices, and the modular obstruction. Kernel replay and Main reachability are [Open] for this companion. [Textbook](../chapters/13-schur-weyl-duality.md)
+
 <a id="ch07-fixed-projector-sources"></a>
 
 ## Chapter 7 finite-rank projectors and irreducible spans
