@@ -751,6 +751,8 @@ Chapter 13 [§13.4.25](../chapters/13-greens-theorem-and-the-literature-layer.md
 
 **Chapter 9, P9 real-place representation companion.** [Universal enveloping algebras and complexification](../chapters/09-universal-enveloping-and-complexification.md) proves the tensor quotient, the two inverse maps and the module correspondence, then extends a real Lie action to the complex enveloping algebra. The local source reading follows the real unitary input into the smooth-function and polynomial actions. [Expository] [Lean, read] [Source record](../sources/SOURCES.md#ch09-enveloping-sources)
 
+**Chapter 9, P9 ordered monomials.** The PBW companion proves the basis theorem, including the empty word, by resolving adjacent overlaps with Jacobi. It identifies the associated graded algebra and the canonical injection. The place-word and compact lowering calls are read locally at the pinned sources. [Expository] [Lean, read] [Companion](../chapters/09-ordered-monomials-and-pbw.md) · [Source record](../sources/SOURCES.md#ch09-pbw-sources)
+
 **Chapter 9 operator companion.** [Finite-orbit Hecke operators and Cartan spans](../chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md) proves the double-coset basis, the single-double-coset multiplication law and the Cartan span, with the three-point permutation module and integer shifts. It connects the fixed-space formula to §7.4.3.1 and traces the archive's local polynomial-identity call.
 
 **Chapter 9, §9.4.26 (P10 local degree).** Local R3 for `FdStep`,

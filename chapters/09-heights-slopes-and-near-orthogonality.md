@@ -1243,6 +1243,8 @@ The distinction matters in `DS/LaplaceOperators/LaplaceFoundations/EqSmulHighest
 
 The [enveloping algebra companion](09-universal-enveloping-and-complexification.md#the-tensor-algebra-and-its-lie-relations) proves the universal word relation and the representation-to-module correspondence. Its construction precedes the ordered-basis result used in the classical comparison below. [Expository]
 
+The [PBW companion](09-ordered-monomials-and-pbw.md) proves the classical ordered-basis theorem and follows the original compact lowering-span induction. [Expository] [Lean, read]
+
 **Classical comparison.** Knapp proves the lowering span and one-dimensional top using the ordered products of the Poincaré–Birkhoff–Witt theorem, then counts the weight shifts. The archive instead proves stability of the lowering span directly by the matrix-unit bracket. The classical proof is in *Lie Groups Beyond an Introduction*, 2nd ed., Proposition 5.11, pp. 284–285. [Author PDF](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf)
 
 Here `REAL/` and `DS/` denote `src/Formalism/RealPlaceAnalysis/` and `src/ReciprocityTheory/ReductiveGroups/DiscreteSeries/` in A2, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`. Its `lake-manifest.json:6–13` pins Mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`. The reading level is local R3 for the named proof bodies. The compact logarithm and group bridge enter by [§9.4.9](#949-derived-irreducibility-of-a-compact-k-type). Casimir and weighted-energy inputs retain their own hypotheses. The general classification and reachability from the final theorem stay at their prior reading levels.

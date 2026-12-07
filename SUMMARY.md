@@ -220,6 +220,7 @@
   - [Rational descent of invariant spaces](chapters/09-rational-descent-of-invariant-spaces.md)
   - [A rational tensor with a prescribed stabilizer](chapters/09-a-rational-tensor-with-a-prescribed-stabilizer.md)
   - [Universal enveloping algebras and complexification](chapters/09-universal-enveloping-and-complexification.md)
+  - [Ordered monomials and the Poincaré–Birkhoff–Witt theorem](chapters/09-ordered-monomials-and-pbw.md)
   - [Finite-orbit Hecke operators and Cartan spans](chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md)
   - [The Harder–Narasimhan filtration and slopes of Hermitian vector bundles](chapters/09-harder-narasimhan-slope-filtration.md)
     - [Why arithmetic degrees add in a Hermitian exact sequence](chapters/09-arithmetic-degree-product-identities.md)

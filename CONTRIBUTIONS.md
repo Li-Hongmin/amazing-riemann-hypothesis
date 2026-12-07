@@ -6166,3 +6166,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Original formalization.** Levent Alpöge with Claude supplies the rational invariant tuple, the stabilizer and closed orbit theorem, and its ClassFin application. Mathlib contributors supply the polynomial algebra, evaluation extensionality and matrix operations. [Pinned declarations](sources/SOURCES.md#ch09-prescribed-tensor-stabilizer-sources)
 - **Classical context.** Michel Brion gives the affine quotient and closed-orbit statements for reductive group actions. [Verified edition and pages](sources/SOURCES.md#ch09-prescribed-tensor-stabilizer-sources)
 - **Book contribution.** Hongmin Li with Codex organizes the completed proof as a Chapter 9 companion, reusing the earlier book proofs of generation, descent, separation and closed image. The two rational tensor examples, orbit equations and deletion controls are new textbook material. [Companion](chapters/09-a-rational-tensor-with-a-prescribed-stabilizer.md)
+
+<a id="ch09-pbw-contributions"></a>
+### Chapter 9 · Ordered monomials and PBW
+
+- Knapp's printed account states and proves the classical theorem and credits Poincaré, Garrett Birkhoff and Ernst Witt. Adam Topaz, Eric Wieser and Oliver Nash are credited in the pinned tensor algebra, tensor-basis and Lie enveloping algebra files. The A2 word-surjectivity and compact lowering-span proofs are from Levent Alpöge's archive with Claude. The Lean community's archive replay has its own record. [Printed and formal sources](sources/SOURCES.md#ch09-pbw-sources)
+- The book supplies the normal-form proof, the canonical graded algebra comparison and three worked calculations. Its author-level source reading traces the real-place word representatives and the original compact lowering induction. [Companion](chapters/09-ordered-monomials-and-pbw.md)
