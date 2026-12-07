@@ -1,5 +1,11 @@
 # Contributions
 
+## Chapter 11 quadratic norm groups and Hilbert symbols (2026-12-07)
+
+**Classical sources and formalization community.** Serre supplies the classical local formulas and their proof, and Milne records the finite reciprocity index used here. Levent Alpöge with Claude supplies the A2 quadratic norm index, sign and the two Weil applications. Mathlib contributors supply the algebra and the index-two membership rule used in those bodies. [Sources and fixed declarations](sources/quadratic-norm-groups-source-map.md)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the textbook derivation from square classes and the inherited norm index, tabulated all seven dyadic kernels and worked the ramified norm equations. The contribution includes the declaration-level reading of the norm sign and its consumers. [Chapter](chapters/11-quadratic-norm-groups-and-hilbert-symbols.md)
+
 <a id="ch09-peter-weyl-contributions"></a>
 
 ## Chapter 9 Peter–Weyl (2026-12-07)

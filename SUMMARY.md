@@ -307,6 +307,7 @@
   - [Lower ramification groups and the different (§11.4.3.5.4)](chapters/11-lower-ramification-groups-and-the-different.md)
   - [Upper ramification groups and Herbrand’s theorem (§11.4.3.5.5)](chapters/11-upper-ramification-and-herbrand.md)
   - [Artin conductors and discriminants of fixed fields (§11.4.3.5.6)](chapters/11-artin-conductor-discriminant.md)
+  - [Quadratic norm groups and Hilbert symbols over Qp](chapters/11-quadratic-norm-groups-and-hilbert-symbols.md)
   - [Ramification indices and residue degrees in towers (§11.4.3.25)](chapters/11-ramification-residue-tower.md)
   - [From finite generators to a basis of the same integer module (§11.4.3.26)](chapters/11-finite-torsion-free-pid-basis.md)
   - [Maximal independent families and fraction-field rank (§11.4.3.27)](chapters/11-maximal-independent-module-families.md)
@@ -600,6 +601,7 @@
 # Records
 
 - [Sources](sources/SOURCES.md)
+  - [Quadratic norm groups source map](sources/quadratic-norm-groups-source-map.md)
   - [Diagonal Cartan and type-A roots source map](sources/diagonal-cartan-source-map.md)
   - [Witt cancellation source map](sources/witt-cancellation-source-map.md)
   - [Weyl integration source map](sources/weyl-integration-source-map.md)

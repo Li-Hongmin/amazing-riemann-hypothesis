@@ -1,5 +1,13 @@
 # Sources: annotated bibliography and source map
 
+<a id="ch11-quadratic-symbols-sources"></a>
+
+## Chapter 11 · Quadratic norm groups and Hilbert symbols over Qp
+
+**Classical sources [Paper].** J.-P. Serre, *A Course in Arithmetic*, Springer GTM 7 (1973), II §2.2 pp. 14–15 and §3.3 pp. 17–18 for lifting and square classes, III §§1.1–1.2 pp. 19–23 for the norm criterion and local formulas, and III §2.1 p. 23 for the global product formula. J. S. Milne, *Class Field Theory*, v4.03 (2020-08-06), I Theorem 1.1(b), p. 20, for the finite norm index. Original pages checked 2026-12-07. [Serre](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Course.pdf) · [Milne](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=29)
+
+**[Expository] and [Lean, read].** The chapter proves the local formulas using the inherited index two and unramified unit supply. The map fixes the A2 norm and sign declarations, the two actual Weil consumers, and the reading boundary for the classical formulas [Open]. [Chapter](../chapters/11-quadratic-norm-groups-and-hilbert-symbols.md) · [Declaration map](quadratic-norm-groups-source-map.md)
+
 <a id="ch09-peter-weyl-sources"></a>
 
 ## Chapter 9 · Peter–Weyl

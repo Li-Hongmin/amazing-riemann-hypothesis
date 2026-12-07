@@ -1,0 +1,165 @@
+# Quadratic norm groups and Hilbert symbols over Qp
+
+## A local obstruction in the Hasse norm problem
+
+The Hasse norm theorem for a cyclic extension asks whether a nonzero global element is a norm at every place. At a split quadratic place the norm on the two factors is multiplication, so every nonzero element passes. At an unramified quadratic place every integral unit passes, and the valuation must be even. At a ramified place, even a unit can fail. The purpose of this companion to P12 is to decide the local question for every quadratic extension of $\mathbb Q_p$. Chapter 11 supplies unit preimages outside the ramified places and explains how local preimages give one idele. [Unit-norm theorem](11-the-window-bound-vwin.md#11435-norms-of-local-units-in-unramified-extensions) · [Restricted-product argument](11-the-window-bound-vwin.md#11436-the-idelic-norm-as-a-restricted-product-from-local-norms-to-one-idele) · [The quadratic Hasse norm principle in Chapter 5](05-the-square-root-barrier-core-gm.md#53123-from-a-square-root-basis-to-the-quadratic-hasse-norm-principle)
+
+For a first example, let $s^2=7$ over $\mathbb Q_7$. The norm of $s$ is $-7$, and the norm of $3+s$ is $2$. Yet $7$ fails. In a hypothetical equality $x^2-7y^2=7$, the two terms have opposite valuation parities whenever they are nonzero. Hence $y$ would be a unit and $x$ would be divisible by $7$. Dividing by $7$ and reducing would give $-y^2=1$ in $\mathbb F_7$, where the nonzero squares are $1,2,4$. Thus even two elements of the same valuation can have opposite norm signs.
+
+**Sources and scope.** [Expository] The square tests and local symbol formulas are classical. Serre gives the lifting theorem on pp. 14–15, the square tests on pp. 17–18, and the norm criterion, explicit formulas and nondegeneracy on pp. 19–23 of *A Course in Arithmetic*. Here we use the norm index from Chapter 15 to prove multiplicativity before making the local calculations. The proof of that index invokes finite abelian reciprocity, stated in Milne's *Class Field Theory*, I, Theorem 1.1(b), p. 20. The calculations below use just its degree-two index consequence. [Chapter 15](15-two-proofs-side-by-side.md#quadratic-local-norm-image) · [Paper] [Serre, Chapters II–III](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Course.pdf) · [Milne, p. 20](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=29)
+
+## Square classes
+
+**Notation.** Put $K=\mathbb Q_p$, write $v_p(p)=1$, set $v_p(0)=+\infty$, and put $U=\mathbb Z_p^\times$. Each $a\in K^\times$ has a unique expression $p^\alpha u$ with $\alpha\in\mathbb Z$ and $u\in U$. Write $[a]$ for its class in $K^\times/K^{\times 2}$, where $K^{\times 2}$ is the subgroup of nonzero squares. This quotient is a vector space over $\mathbb F_2$ with multiplication of classes as vector addition.
+
+**Lemma 1 (square tests).** [Expository] The element $p^\alpha u$ is a square exactly when $\alpha$ is even and the following unit test holds.
+
+- For odd $p$, the residue $\bar u$ is a nonzero square in $\mathbb F_p$.
+- For $p=2$, one has $u\equiv1\pmod 8$.
+
+**Proof.** The valuation condition follows from $v_p(z^2)=2v_p(z)$. After removing an even power of $p$, any square root of $u$ is a unit. Its residue is a square, and for $p=2$ any odd square is $1$ modulo $8$.
+
+For odd $p$ choose a lift $z_1$ of a nonzero square root of $\bar u$. If $z_n^2\equiv u\pmod {p^n}$, put $z_{n+1}=z_n+p^n t$. Then
+$$
+z_{n+1}^2-z_n^2\equiv 2z_n p^n t\pmod {p^{n+1}}.
+$$
+The coefficient $2z_n$ is a unit, so a unique digit $t$ modulo $p$ corrects the error at level $n+1$. The sequence converges in $\mathbb Z_p$ to a root by completeness and continuity of squaring. This is simple-root Hensel lifting.
+
+For $p=2$, start with $z_3=1$. At level $n\ge3$ use $z_{n+1}=z_n+2^{n-1}t$ with $t=0$ or $1$. The change in the square is $2^n z_n t+2^{2n-2}t^2$. The last term vanishes modulo $2^{n+1}$, and $z_n$ stays odd, so one choice of $t$ corrects the next bit. These corrections tend to zero and give a square root in $\mathbb Z_2$. Multiplying the root of $u$ by $p^{\alpha/2}$ restores the original element. $\square$
+
+For odd $p$, let $\lambda(u)=\left(\frac{\bar u}{p}\right)$ be $1$ on nonzero square residues and $-1$ on the other coset. The squaring map of $\mathbb F_p^\times$ has kernel $\{1,-1\}$, so the square subgroup has index two and $\lambda$ is multiplicative. Choose a unit $\nu$ with $\lambda(\nu)=-1$. Lemma 1 gives the four distinct classes in this table.
+
+| Representative | $\alpha\bmod 2$ | $\lambda(u)$ |
+|---|---:|---:|
+| $1$ | $0$ | $1$ |
+| $\nu$ | $0$ | $-1$ |
+| $p$ | $1$ | $1$ |
+| $p\nu$ | $1$ | $-1$ |
+
+For odd $2$-adic units define
+$$
+\varepsilon(u)=\frac{u-1}{2}\pmod 2,\qquad
+\omega(u)=\frac{u^2-1}{8}\pmod 2.
+$$
+The first is defined by the residue modulo $4$. For the second, odd $u,v$ congruent modulo $8$ have $(u-v)(u+v)\in16\mathbb Z_2$, so the value depends only on the residue modulo $8$. The units modulo $8$ are generated by $-1$ and $5$, each of order two. Their coordinate pairs $(\varepsilon,\omega)$ are $(1,0)$ and $(0,1)$. Multiplying residues therefore adds the pairs, as is also seen by writing each as $(-1)^e5^w$. The complete square-class table follows by Lemma 1.
+
+| Representative | $\alpha\bmod 2$ | $u\bmod 8$ | $\varepsilon(u)$ | $\omega(u)$ |
+|---|---:|---:|---:|---:|
+| $1$ | $0$ | $1$ | $0$ | $0$ |
+| $-1$ | $0$ | $7$ | $1$ | $0$ |
+| $5$ | $0$ | $5$ | $0$ | $1$ |
+| $-5$ | $0$ | $3$ | $1$ | $1$ |
+| $2$ | $1$ | $1$ | $0$ | $0$ |
+| $-2$ | $1$ | $7$ | $1$ | $0$ |
+| $10$ | $1$ | $5$ | $0$ | $1$ |
+| $-10$ | $1$ | $3$ | $1$ | $1$ |
+
+## The norm criterion and the two variables
+
+**Definition.** For $a,b\in K^\times$ define $(a,b)_p$ to be $+1$ if
+$$
+z^2-a x^2-b y^2=0
+$$
+has a solution $(z,x,y)\in K^3$ other than the zero triple, and $-1$ otherwise. Swapping $x$ and $y$ proves symmetry. Rescaling the corresponding variable by any nonzero factor shows that each argument is taken up to a square. We use $a$ as the radicand in the norm criterion.
+
+**Lemma 2 (quadratic extensions and norms).** [Expository] Nonsquare classes $[a]$ classify quadratic extensions of $K$ up to $K$-isomorphism, by $L=K(\sqrt a)$. In that case, $(a,b)_p=1$ if and only if $b\in N_{L/K}(L^\times)$. For square $a$, the symbol is identically $1$ in $b$ and the split quadratic algebra has surjective norm.
+
+**Proof.** The square-root basis construction from Chapter 5 completes the square in the minimal polynomial of a generator. It gives $L=K(s)$ with $s^2=a$ nonsquare. If $K(\sqrt a)$ and $K(\sqrt d)$ are isomorphic, write the image of $\sqrt d$ as $c+e\sqrt a$. Its square belongs to $K$, so $2ce=0$. Since $d$ is nonsquare, $e\ne0$, whence $c=0$ and $d=e^2a$. Conversely, scaling the square root gives the isomorphism when the classes agree.
+
+In the basis $(1,s)$, the two columns of multiplication by $h+ks$ are $(h,k)$ and $(ak,h)$, so the inherited determinant norm is $h^2-ak^2$. A norm witness $b=h^2-ak^2$ gives the triple $(h,k,1)$. Conversely, if $z^2-ax^2-by^2=0$ holds for a nonzero triple, $y=0$ would force $x=z=0$ by nonsquareness. Division by $y^2$ gives the norm of $z/y+(x/y)s$. It is nonzero since $b\ne0$. If $a=c^2$, the triple $(c,1,0)$ works for every $b$. In the split algebra $K[T]/(T^2-a)\cong K\times K$, evaluation at $c,-c$ gives this identification since $2c\ne0$. The norm of $(b,1)$ is $b$. $\square$
+
+**Proposition 3 (bilinearity and nondegeneracy).** [Expository] On $K^\times/K^{\times 2}$ the symbol is a symmetric nondegenerate bilinear pairing with values in $\{1,-1\}$, written multiplicatively.
+
+**Proof.** For nonsquare $a$ the extension is a separable quadratic extension of a nonarchimedean local field, so the inherited index theorem applies to $H_a=N_{K(\sqrt a)/K}(K(\sqrt a)^\times)$. The quotient $K^\times/H_a$ has order two, and its unique isomorphism to $\{1,-1\}$ gives the sign in Lemma 2. This proves multiplication in $b$ for nonsquare $a$. For square $a$ the sign is constant $1$. Symmetry now proves multiplication in $a$ as well. For each nonsquare $a$, the other coset is nonempty by the same index theorem, so some $b$ pairs to $-1$. By symmetry the right radical is also trivial. This proves nondegeneracy. $\square$
+
+For use with norm groups, write $v_L$ for the valuation on $L$ normalized to have value group $\mathbb Z$. The inherited order formula is $v_p(N_{L/K}z)=f v_L(z)$ with $f=[k_L:k_K]>0$. Consequently, for a quadratic **field** extension,
+$$
+N_{L/K}(\mathcal O_L^\times)=H_a\cap U.
+$$
+Indeed, a norm has order zero exactly when its preimage has order zero. For a split quadratic algebra the product norm on field units and the product on integer units are both onto their respective target groups. [Norm orders and moduli in Chapter 15](15-two-proofs-side-by-side.md#154315-finite-local-extensions-field-norms-and-the-haar-modulus)
+
+## The formula at odd primes
+
+**Theorem 4.** [Expository] For $p$ odd, $a=p^\alpha u$ and $b=p^\beta v$,
+$$
+(a,b)_p=(-1)^{\alpha\beta(p-1)/2}\lambda(u)^\beta\lambda(v)^\alpha.
+$$
+In particular, $b$ is a norm precisely when the right side is $1$.
+
+**Proof.** If $a$ is a nonsquare unit, then $T^2-a$ has irreducible separable reduction. Its root generates the unramified quadratic model. The Chapter 11 unit theorem gives a preimage of each target unit, and $N(p)=p^2$ supplies any even valuation by an integral or negative power of the base scalar. Necessity follows from $v_p(Nz)=2v_L(z)$. Hence $(a,b)_p=(-1)^\beta$, the stated formula for $\alpha=0$. A square unit instead gives the constant $1$ row. Multiplication of $a$ by a square takes care of every even $\alpha$. [Finite unramified models](UNRAMIFIED_EXTENSIONS_AND_FROBENIUS_TEXTBOOK_EN.md)
+
+If $\alpha$ is odd, replace $a$ by $p u$ without changing the extension or symbol. For $h,k\in K$ giving a nonzero norm, the terms in $h^2-pu k^2$ have valuations $2v_p(h)$ and $1+2v_p(k)$. The finite valuations have opposite parity, so the order of the norm is their minimum. If the norm is a unit, then $h$ is a unit and $k$ is integral, so the norm has square residue. Conversely, any base unit with square residue has a square root in $K$ by the odd-prime lift of Lemma 1. This root, regarded as a scalar in the quadratic field, gives the required norm. The argument includes zero coefficients by the convention for $v_p(0)$.
+
+The norm of $\sqrt{pu}$ is $-pu$. Dividing the target $p^\beta v$ by the norm $(-pu)^\beta$ leaves the unit $v(-u)^{-\beta}$. Thus the norm sign is $\lambda(v)\lambda(-u)^\beta$ for odd $\alpha$. To evaluate $\lambda(-1)$, the map $t\mapsto t^{(p-1)/2}$ on $\mathbb F_p^\times$ takes values in $\{1,-1\}$ and is $1$ on squares by Fermat's theorem. A polynomial of degree $(p-1)/2$ has at most that many roots, so its $1$-fibre is exactly the square subgroup. Hence $\lambda(-1)=(-1)^{(p-1)/2}$. Substituting gives the formula for odd $\alpha$. $\square$
+
+In the basis $([p],[\nu])$, the exponent of $-1$ has matrix
+$$
+\begin{pmatrix}(p-1)/2&1\\1&0\end{pmatrix}
+\quad\text{over }\mathbb F_2.
+$$
+Equivalently the $[\nu]$ row permits exactly even $\beta$, the $[p]$ row permits $\lambda(v)=\lambda(-1)^\beta$, and the $[p\nu]$ row permits $\lambda(v)=(-\lambda(-1))^\beta$. The determinant is $1$ in $\mathbb F_2$, giving a direct check of Proposition 3.
+
+## The formula at 2
+
+**Theorem 5.** [Expository] For $a=2^\alpha u$ and $b=2^\beta v$,
+$$
+(a,b)_2=(-1)^{\varepsilon(u)\varepsilon(v)+\alpha\omega(v)+\beta\omega(u)}.
+$$
+
+**Proof.** The square-class basis is $([-1],[5],[2])$. We calculate the norm sign for each basis radicand on an arbitrary target $2^\beta v$.
+
+**The radicand $-1$.** The norm of $1+i$ is $2$. Therefore it suffices to test units $v$ after removing $2^\beta$. Suppose $h^2+k^2=v$ and write $h=2^m H$, $k=2^m J$ where $m=\min(v_2(h),v_2(k))$ and $H,J\in\mathbb Z_2$ with at least one odd. If exactly one is odd, $H^2+J^2$ is odd. If both are odd, the sum is $2\pmod 8$ and has valuation one. Since $v$ has valuation zero, $2m+v_2(H^2+J^2)=0$ forces $m=0$ and opposite parities. The sum is then $1\pmod4$. The set of elements $2^\beta v$ with $v\equiv1\pmod4$ is a subgroup of index two because unit reduction modulo $4$ is onto $\{1,3\}$. The whole norm image lies in it and also has index two by the inherited theorem, so the subgroups coincide. This is the sufficiency step, and gives $(-1,b)_2=(-1)^{\varepsilon(v)}$. For a direct witness of the unit result, $v$ is either $1$ or $5$ modulo $8$. In the first case take a scalar square root by Lemma 1. In the second, $v/5$ has a square root by the same lemma, and multiplying it by $2+i$ supplies the norm $v$.
+
+**The radicand $5$.** The element $(1+\sqrt5)/2$ has polynomial $T^2-T-1$ with irreducible separable reduction $T^2+T+1$. This is the unramified quadratic model. The unit-norm theorem and $N(2)=4$ supply all even-valuation targets. The order formula forces even valuation, so $(5,b)_2=(-1)^\beta$.
+
+**The radicand $2$.** Write $s=\sqrt2$. Then $N(1+s)=-1$ and $N(2+s)=2$. Remove $2^\beta$ using the second witness. For a unit norm $v=h^2-2k^2$, the two finite valuations have opposite parity. Their minimum is zero, which forces $h$ odd and $k\in\mathbb Z_2$. Modulo $8$ the norm is $1$ if $k$ is even and $7$ if $k$ is odd. Conversely, if $v\equiv1\pmod8$, Lemma 1 gives a scalar square root and a norm preimage. If $v\equiv7\pmod8$, apply that lift to $-v$ and multiply the resulting scalar by $1+s$. Restoring $(2+s)^\beta$ gives a preimage of the original target, also for negative $\beta$. Thus $(2,b)_2=(-1)^{\omega(v)}$.
+
+Finally $[a]=[-1]^{\varepsilon(u)}[5]^{\omega(u)}[2]^\alpha$. Multiplying the three computed signs by Proposition 3 gives the displayed formula. The lifting steps and the two index-two subgroups in the $-1$ calculation explain why the congruences hold as exact criteria in $\mathbb Q_2$. $\square$
+
+In the ordered basis $([-1],[5],[2])$, the exponent form has matrix
+$$
+\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}
+\quad\text{over }\mathbb F_2.
+$$
+Its determinant is $1$ in $\mathbb F_2$. The form exchanges the roles of the valuation bit and $\omega$ and pairs the $\varepsilon$ bit with itself.
+
+### All seven quadratic norm kernels over Q2
+
+In the table, $n=v_2(b)$ and $r=2^{-n}b\bmod 8$, an odd residue. Every listed representative stands for its entire square class. The column for even $n$ is also the residue condition for $N(\mathcal O_L^\times)$ when $n=0$.
+
+| Radicand $a$ | Exponent of $-1$ at $b=2^n v$ | $r$ allowed for even $n$ | $r$ allowed for odd $n$ | Representatives in the kernel |
+|---|---|---|---|---|
+| $-1$ | $\varepsilon(v)$ | $1,5$ | $1,5$ | $1,5,2,10$ |
+| $5$ | $n$ | $1,3,5,7$ | none | $1,-1,5,-5$ |
+| $-5$ | $\varepsilon(v)+n$ | $1,5$ | $3,7$ | $1,5,-2,-10$ |
+| $2$ | $\omega(v)$ | $1,7$ | $1,7$ | $1,-1,2,-2$ |
+| $-2$ | $\varepsilon(v)+\omega(v)$ | $1,3$ | $1,3$ | $1,-5,2,-10$ |
+| $10$ | $\omega(v)+n$ | $1,7$ | $3,5$ | $1,-1,10,-10$ |
+| $-10$ | $\varepsilon(v)+\omega(v)+n$ | $1,3$ | $5,7$ | $1,-5,-2,10$ |
+
+To read a row, substitute the coordinates of the radicand from the square-class table into Theorem 5 and set the resulting exponent equal to zero in $\mathbb F_2$. For example, $-5$ has coordinates $(0,1,1)$ in the order $(\alpha,\varepsilon,\omega)$, so the exponent is $\varepsilon(v)+n$. For odd $n$ this forces $r\equiv3\pmod4$, giving $3,7$ and hence the odd-valuation classes $[-10],[-2]$. Every row has four classes. The six rows other than $5$ are ramified. For even radicands in the table $N(\sqrt a)=-a$ has valuation one. For $-1,-5$, $N(1+\sqrt a)=1-a$ has valuation one. In each case $f$ divides one by the norm-order formula, so $f=1$ and $e=2$.
+
+## Worked norm equations and a hypothesis check
+
+**A. The ramified field $\mathbb Q_7(\sqrt7)$.** [Expository] With $s^2=7$, the exact criterion for $7^n v$ is that $(-1)^n v$ have residue in $\{1,2,4\}$. The scalar square root of $(-1)^n v$, whose existence follows from Lemma 1, times $s^n$ gives a witness for every allowed input. For instance, $N(3+s)=2$ and $N(s(3+s))=-14$. The first preimage is an integer unit. The second has order one upstairs and the target has order one downstairs. The elements $3$ and $7$ fail as their corrected residues are $3$ and $-1$, respectively. Thus the integer-unit norm image consists of the units with residues $1,2,4$, while the full group is $\bigcup_{n\in\mathbb Z}(-7)^n N(\mathcal O_L^\times)$. The sign of $7$ distinguishes the choice of base uniformizer from the norm of an upstairs uniformizer.
+
+**B. Two ramified fields with different unit kernels at $2$.** [Expository] In $\mathbb Q_2(i)$ the exact norm group is $\{2^n v:v\equiv1\pmod4\}$. For $v\equiv1\pmod8$ take $w=\sqrt v$. For $v\equiv5\pmod8$ take $w=\sqrt{v/5}(2+i)$. Then $(1+i)^n w$ is a witness for $2^n v$. In particular $5=N(2+i)$, $10=N(1+3i)$, and $-1$ and $3$ fail. Only $n=0$ contributes to the integer-unit norm image. The $-1$ row recovers the original [Paper] computation in Chapter 11 with $(-1,2^n v)_2=(-1)^{\varepsilon(v)}$. [Original restricted-product example](11-the-window-bound-vwin.md#11436-the-idelic-norm-as-a-restricted-product-from-local-norms-to-one-idele)
+
+In $\mathbb Q_2(\sqrt2)$ the unit residues are $1,7\pmod8$ and every valuation occurs with those same residues. For residue $1$ use the scalar square root of $v$, and for residue $7$ use $\sqrt{-v}(1+\sqrt2)$. Multiplying by $(2+\sqrt2)^n$ handles arbitrary valuation. Here $-1=N(1+\sqrt2)$, $2=N(2+\sqrt2)$, and $-2=N(\sqrt2)$. The targets $5$ and $10$ fail because their unit parts have residue $5$. So $-1$ passes exactly one of these two fields and the reverse is true of $5$. In both fields the integral-unit restriction requires $n=0$, although each field has norms of order one.
+
+**C. Keeping the unit factor of a uniformizer norm.** [Expository] In $\mathbb Q_2(\sqrt{10})$ let $t=\sqrt{10}$. Since $N(t)=-10$ has order one, the full image is obtained by multiplying its powers by the unit norms. The table gives the unit residues $1,7\pmod8$. The witness $N(3+t)=-1$ and Lemma 1 give a preimage for each such unit: a scalar square root for residue $1$, and $(3+t)$ times a square root of the negative for residue $7$. Given a general target $2^n v$, first divide by $(-10)^n$. The resulting unit is $v(-5)^{-n}$. For odd $n$, $-5$ has residue $3$ and multiplication by this residue sends $1,7$ to $3,5$. This gives the full $10$ row, including negative $n$. For example, $N(t(3+t))=10$, while $2$ fails since its corrected unit $-1/5$ has residue $3$. The element $2$ has the same valuation as $10$ and its unit part is $1$. This is a counterexample to dropping the factor $(-5)^n$ and applying the order-zero test at every order. It also disproves extending the unramified unit-surjectivity statement to all quadratic extensions, since $5$ fails already at order zero in this field.
+
+## What the two Lean consumers use
+
+[Lean, read] The A2 definition `normUnits K E : Eˣ →* Kˣ` restricts the determinant norm to **all** field units, that is, all nonzero elements. The map `normIntegerUnits K E` instead has domain and codomain the units of the valuation rings. The comparison `normUnits_unitsIncl` commutes with the inclusions. In the ramified examples, witnesses of order one are legitimate inputs to `normUnits`. The unramified character is trivial on the base integer units and still takes value $-1$ at a uniformizer.
+
+[Lean, read] In `WeilRepQuadratic.lean:219–238`, the quadratic index proof moves the field into a separable closure, uses the finite abelian quotient index, and transports norm witnesses in both directions along the algebra equivalence. The definition at lines 248–255 tests range membership and proves multiplication by the two-coset rule. The later declarations identify the kernel and establish its openness, nontriviality of the character and the pointwise square identity. We use the index in Proposition 3 and in the $-1$ row. [Chapter 15 proof and dependency boundaries](15-two-proofs-side-by-side.md#quadratic-local-norm-image)
+
+| Direct consumer [Lean, read] | What the declaration does | How the calculation meets the interface |
+|---|---|---|
+| `GaussLam.wGaussLam` | Converts the existence predicate `nsg` to membership in the field norm range using `coe_normUnits`. It identifies the supplied character with `quadChar`, obtains continuity from the open kernel, and uses a negative value for the separating Schwartz function. The square identity makes the inverse character equal to the character in the zeta functional equation. | With $E=\mathbb Q_2(i)$, $10$ gives sign $+1$ and $-1$ gives sign $-1$. The second value is the kind of witness used by the separating test. Values of the norm sign and the Haar modulus enter as separate factors. |
+| `UnramQuad.exists_quadChar_unramified` | Uses the order of the image of a base uniformizer to get residue degree two. It combines even norm order with index two, then packages `quadChar` with the norm sign, triviality on integer units, its square, and the sign of $-1$. The package is called by `rwkf`. | For $E=\mathbb Q_2(\sqrt5)$, the character on $2^n v$ is $(-1)^n$. Its value on $-1$ is $+1$ and its value on $2$ is $-1$. |
+
+**Comparison with the classical pairing.** [Expository] At $K=\mathbb Q_p$ and $E=K(\sqrt a)$ for nonsquare $a$, Lemma 2 and the actual definition identify the complex unit $\mathrm{quadChar}_{K,E}(b)$ with the sign $(a,b)_p$. A2 also has a Galois-group-valued finite `normResidueSymbol` with kernel the field norm range. In degree two, assigning $+1$ to the identity and $-1$ to the other automorphism gives the same character by that kernel. [Open] A fixed Lean production body for the general two-variable square-class pairing and its explicit odd and dyadic formulas was not located in the searched material. The local reading covers the named declarations and calls in the source map. Kernel replay and declaration-level Main reachability remain open for this companion. [Fixed source and reading boundaries](../sources/quadratic-norm-groups-source-map.md)
+
+**Return to P12.** [Expository] For a quadratic number-field extension, apply these tests when the base completion is $\mathbb Q_p$. At other completions the general local norm problem retains its own base field. The original `locFin` argument uses a known norm and a unit correction under the unramified hypothesis, and the original restricted-product theorem supplies the one idelic witness from the local conditions. The global Hasse norm step and the global Hilbert product formula keep their original sources. [Chapter 11, signs and local input](11-the-window-bound-vwin.md#11434-signs-of-real-generators-and-the-binary-minus-defect) · [Chapter 11, idelic criterion](11-the-window-bound-vwin.md#11436-the-idelic-norm-as-a-restricted-product-from-local-norms-to-one-idele) · [Paper] [Serre, III §2.1, Theorem 3, p. 23](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Serre-Course.pdf)
