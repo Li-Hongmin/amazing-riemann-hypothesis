@@ -81,6 +81,8 @@ On the compact unitary group, eigenangles compute the class-function Haar integr
 
 Diagonal changes of coordinates and slot permutations have mutually centralizing images on a complex tensor power. The companion proves the equalities, explains which partition blocks occur, and locates the archive's operator-span proofs and their local consumers. [Schur–Weyl duality](13-schur-weyl-duality.md)
 
+The joint tensor trace turns a cycle type into a product of power sums. The Frobenius characteristic chapter derives the induction product, the Hall pairing, and the Schur image, with complete calculations in degrees three and four. [Frobenius characteristic and symmetric functions](13-frobenius-characteristic.md)
+
 For the conjugation action on one matrix, diagonal restriction gives the explicit polynomial algebra on the characteristic coefficients. The companion describes each fiber's closed semisimple class and the degeneration from Jordan form. [Conjugation invariants of one matrix](13-conjugation-invariants-of-one-matrix.md)
 
 Given a Reynolds operator for left matrix translations, the finite-generation proof extracts homogeneous generators from the ambient polynomial ideal and applies degree induction with invariant coefficients. Chapter 9’s ClassFin development uses their degrees to obtain a finite tensor family. [Hilbert finiteness for matrix invariants](13-hilbert-finiteness-of-invariants.md)

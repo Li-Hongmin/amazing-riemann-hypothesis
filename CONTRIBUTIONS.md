@@ -16,6 +16,14 @@
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof and comparison with the fixed formal sources, the length and kernel explanations, the two complete permutation calculations and the modular counterexample. [Chapter](chapters/13-schur-weyl-duality.md) · [Declaration map](sources/schur-weyl-source-map.md)
 
+<a id="ch13-frobenius-characteristic-contributions"></a>
+
+## Chapter 13 Frobenius characteristic and symmetric functions (2026-12-07)
+
+**Classical and public sources.** Frobenius characteristic, the Hall pairing and the symmetric-function identities are classical. Etingof and coauthors and Elizabeth S. Meckes supply the cited inputs. Per Alexandersson's catalog supplies a public reference for the symmetric-function statements. Mathlib contributors provide the finite-group trace pairing and induction–restriction adjunction. Levent Alpöge with Claude supplies the pinned finite power-sum, Schur and alternating-coefficient proofs used in the Heights remainder calculation. [Source register](sources/SOURCES.md#ch13-frobenius-characteristic-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English account from cycle counts and the joint tensor trace, connected the Young projector's weight to the Schur label, and worked and checked the rational tables and induction example. Read the cited archive production bodies and their local consumers. [Chapter](chapters/13-frobenius-characteristic.md) · [Declaration map](sources/frobenius-characteristic-source-map.md)
+
 <a id="ch07-fixed-projector-contributions"></a>
 
 ## Chapter 7 finite-rank projectors and irreducible spans (2026-12-07)

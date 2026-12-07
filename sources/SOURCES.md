@@ -20,6 +20,18 @@
 
 **[Expository]** The chapter gives the semisimple block proof, polarization and interpolation, the length criterion, exact two- and three-slot matrices, and the modular obstruction. Kernel replay and Main reachability are [Open] for this companion. [Textbook](../chapters/13-schur-weyl-duality.md)
 
+<a id="ch13-frobenius-characteristic-sources"></a>
+
+## Chapter 13 · Frobenius characteristic and symmetric functions
+
+**Pavel Etingof et al. [Paper].** *Introduction to Representation Theory*, AMS Student Mathematical Library 59 (2011). Read Theorems 5.9.1 and 5.10.1, pp. 109–110, for induced traces and reciprocity, §5.14, pp. 116–118, for cycles and fixed cosets, and Theorem 5.15.1 and Proposition 5.21.1, pp. 118 and 131, for the alternant coefficient route. The Specht and Schur–Weyl input is listed in the preceding register. Author PDF SHA-256 `ff004d17471bbd344f6c33e6fb9964d49affbf5f111d65167935d7087ece1443`. [Author PDF](https://math.mit.edu/~etingof/reprbook.pdf#page=117) · [AMS edition](https://doi.org/10.1090/stml/059)
+
+**Elizabeth S. Meckes [Paper].** *The Random Matrix Theory of the Classical Compact Groups* (Cambridge, 2019), p. 37, Theorem 1.15 and the determinant-twisted list below it, used for the irreducible unitary characters. Author PDF SHA-256 `12c9e49c9768f9f87951a59e6f4e960bf4a5bf6aa6f7fc5c8b442076e57d3dbe`. [Author PDF](https://case.edu/artsci/math/mwmeckes/elizabeth/Haar_book.pdf#page=37)
+
+**Per Alexandersson, The Symmetric Functions Catalog.** The directly read online reference states the characteristic formula and Schur image and records Cauchy and Jacobi–Trudi. The catalog's statements and the book's calculations agree. These pages and the author PDFs above were consulted on 2026-12-07 (Asia/Shanghai). [Frobenius characteristic](https://www.symmetricfunctions.com/representationTheory.htm#frobeniusCharacteristic) · [Cauchy](https://www.symmetricfunctions.com/schur.htm#schurCauchyFormula) · [Jacobi–Trudi](https://www.symmetricfunctions.com/schur.htm#schurJacobiTrudi)
+
+**A2 and Mathlib [Lean, read].** The local read covers the pinned trace, induction and adjunction bodies and the archive's finite Schur, alternant coefficient and power-sum arguments. Their actual consumers and reading limits are in the declaration map. The classical stable-ring result remains [Expository]. [Archive](#a2) · [Chapter](../chapters/13-frobenius-characteristic.md) · [Declaration map](frobenius-characteristic-source-map.md)
+
 <a id="ch07-fixed-projector-sources"></a>
 
 ## Chapter 7 finite-rank projectors and irreducible spans
