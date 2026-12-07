@@ -6260,7 +6260,7 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 
 ### Chapter 12 · Levi decomposition
 
-- **Classical literature.** Levi's splitting and Malcev's conjugacy are classical. This companion uses Etingof's cohomological route, Chevalley and Eilenberg's abelian-extension formulation and Neeb's statement of conjugacy. [Classical sources](sources/SOURCES.md#ch12-levi-splitting-sources)
+- **Classical literature.** Levi's splitting and Malcev's conjugacy are classical. This companion uses Etingof's cohomological route, Chevalley and Eilenberg's abelian-extension formulation, Neeb's statement of conjugacy and Strade's characteristic-three presentation. [Classical sources](sources/SOURCES.md#ch12-levi-splitting-sources)
 - **Mathlib community.** File headers credit Oliver Nash for solvability, quotients and the semisimplicity infrastructure, Johan Commelin as co-author of the semisimplicity definitions, Scott Carnahan for Lie cochains and extensions, and Leonid Ryvkin for semidirect sums. [Pinned source comparison](sources/SOURCES.md#ch12-levi-splitting-sources)
 - **Archive authors.** Levent Alpöge with Claude supplies the pinned A2 arithmetic row and block-parabolic developments used for the source comparison. [A2 source record](sources/SOURCES.md#a2)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the complex textbook proof, the symmetric-square and skew-section calculations, the characteristic-three obstruction and the author-level source reading. [Levi companion](chapters/12-levi-decomposition.md)

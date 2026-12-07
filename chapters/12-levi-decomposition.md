@@ -151,7 +151,7 @@ There is also a nonsplit algebra over this field. Use the bracket
 $$
 [(w,x),(w',y)]_c=(x\cdot w'-y\cdot w+c(x,y),[x,y])
 $$
-on $W\oplus L$. The cocycle identity gives Jacobi on three quotient vectors. On two quotient vectors and one from $W$ it is the module identity, and on the remaining triples it follows from the abelian kernel. The projection has radical $W$ by the characteristic-independent argument of Lemma 1. Its section $x\mapsto(0,x)$ has defect $c$. Every linear section differs by a map $t$ into $W$, and its defect is $c+dt$ by expansion of the same bracket. The coefficient obstruction therefore rules out a Lie complement.
+on $W\oplus L$. The cocycle identity gives Jacobi on three quotient vectors. On two quotient vectors and one from $W$ it is the module identity, and on the remaining triples it follows from the abelian kernel. The projection has radical $W$ by the characteristic-independent argument of Lemma 1. Its section $x\mapsto(0,x)$ has defect $c$. Every linear section differs by a map $t$ into $W$, and its defect is $c+dt$ by expansion of the same bracket. The coefficient obstruction therefore rules out a Lie complement. This is the five-dimensional nonsplit algebra in Strade’s classification. The displayed presentation agrees with his under $2=-1$ in the ground field. [Strade, Theorem 4.3(3), p. 20](https://arxiv.org/pdf/math/0601413#page=20)
 
 ## Notes on conjugacy, parabolics and the archive
 
