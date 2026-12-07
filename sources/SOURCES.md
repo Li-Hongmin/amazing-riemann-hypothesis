@@ -1,5 +1,15 @@
 # Sources: annotated bibliography and source map
 
+<a id="ch13-skew-schur-sources"></a>
+
+## Chapter 13 · Skew Schur functions and induction multiplicities
+
+**Classical sources [Paper].** Pavel Etingof and coauthors, *Introduction to Representation Theory*, Theorems 5.9.1 and 5.10.1, printed pp. 109–110, gives the induced trace formula and Hom reciprocity. Jonah Blasiak, Omesh Dhar Dwivedi and Darij Grinberg, Definition 2.9 and Remark 2.10, preprint PDF p. 6, specify the skew Jacobi–Trudi determinant and its tableau interpretation. Marc A. A. van Leeuwen, preprint p. 6, Proposition 1.4.3 and Theorem 1.4.4, gives the lattice-word test and general Littlewood–Richardson count. Pages checked 2026-12-07. [Etingof et al.](https://math.mit.edu/~etingof/reprbook.pdf#page=117) · [Blasiak, Dwivedi and Grinberg](https://arxiv.org/pdf/2302.07239#page=6) · [Van Leeuwen](https://arxiv.org/pdf/math/9908099#page=6)
+
+**Historical and community sources.** Littlewood and Richardson's *Group characters and algebra*, *Philosophical Transactions A* 233 (1934), pp. 99–141, is the historical source of the rule. Van Leeuwen §4.1 quotes its formulation as Theorem III on historical p. 119. That historical page is pending direct inspection. Per Alexandersson's Symmetric Functions Catalog records the skew determinant and the product rule. [Historical bibliographic record](https://doi.org/10.1098/rsta.1934.0015) · [Catalog](https://www.symmetricfunctions.com/schur.htm#skewJacobiTrudi)
+
+**[Lean, read] and [Expository].** The declaration map fixes A2 and Mathlib, the finite Schur and Pieri bodies, the actual Shintani calls, and the characteristic-zero Hom dimension and decomposition sites. The chapter proves the stable Hall, determinant and induction identities by hand. [A2](#a2) · [Chapter](../chapters/13-skew-schur.md) · [Declaration map](skew-schur-source-map.md)
+
 <a id="ch11-quadratic-symbols-sources"></a>
 
 ## Chapter 11 · Quadratic norm groups and Hilbert symbols over Qp

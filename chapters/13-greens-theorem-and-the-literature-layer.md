@@ -85,6 +85,8 @@ The joint tensor trace turns a cycle type into a product of power sums. The Frob
 
 The Murnaghan–Nakayama rule turns multiplication by one power sum into signed border-strip additions. The companion derives character recursion and compares it with the single-cycle expansion used in the Heights remainder terms. [Rim hooks and the Murnaghan–Nakayama rule](13-rim-hooks.md)
 
+The Hall pairing identifies the coefficients of a Schur product with a skew determinant and with multiplicities in symmetric-group block induction. The companion proves these identities and locates the fixed finite Pieri and character-decomposition calls. [Skew Schur functions and induction multiplicities](13-skew-schur.md)
+
 For the conjugation action on one matrix, diagonal restriction gives the explicit polynomial algebra on the characteristic coefficients. The companion describes each fiber's closed semisimple class and the degeneration from Jordan form. [Conjugation invariants of one matrix](13-conjugation-invariants-of-one-matrix.md)
 
 Given a Reynolds operator for left matrix translations, the finite-generation proof extracts homogeneous generators from the ambient polynomial ideal and applies degree induction with invariant coefficients. Chapter 9’s ClassFin development uses their degrees to obtain a finite tensor family. [Hilbert finiteness for matrix invariants](13-hilbert-finiteness-of-invariants.md)

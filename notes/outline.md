@@ -858,6 +858,10 @@ Chapter 7 [§7.4.3.22](../chapters/07-chains-of-theta-lifts.md#74322-smooth-acti
 
 **Chapter 13, rim hooks (P16 finite-character background).** The companion proves the signed power-sum multiplication rule by moving one exponent in an alternant and derives the character recurrence for arbitrary cycle types from the Hall pairing. It works out two complete columns each for $S_4$ and $S_5$ and identifies the single-cycle-with-fixed-points supply used by the three Heights remainder formulas. [Rim hooks and the Murnaghan–Nakayama rule](../chapters/13-rim-hooks.md)
 
+<a id="skew-schur-companion"></a>
+
+**Chapter 13, skew Schur functions (P16/P18 background).** The companion proves the Hall adjunction and skew Jacobi–Trudi by splitting the alphabet, identifies the coefficient with a symmetric-group block induction multiplicity, and locates the A2 finite Pieri recursion and actual character-decomposition consumers. [Skew Schur functions and induction multiplicities](../chapters/13-skew-schur.md)
+
 **Chapter 13, multiplicative Jordan–Chevalley decomposition (P16/P18 background).** The companion passes from the additive pair to commuting semisimple and unipotent factors of an automorphism. It proves polynomial membership and compatibility with restriction, change of basis and field extension. [From additive to multiplicative Jordan–Chevalley decomposition](../chapters/13-multiplicative-jordan-chevalley.md) · [Sources](../sources/SOURCES.md#ch13-multiplicative-jordan-chevalley-sources)
 
 **Chapter 13, [§13.4.6.1](../chapters/13-greens-theorem-and-the-literature-layer.md#13461-counting-invariant-subspaces-and-cyclic-vectors-for-the-gram-matrix).** Reads the nine direct suppliers of the Gram count at local R3. Start with the ordinary and invariant subspace lattices, pass to contained, transversal and mixed terms, and use the cyclic-vector and block counts to obtain the density recurrence. Recover primary conjugacy by successive kernel differences. The binary exercises compute both Gram pairings in dimensions two and three.

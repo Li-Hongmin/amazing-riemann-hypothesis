@@ -1,5 +1,13 @@
 # Contributions
 
+<a id="ch13-skew-schur-contributions"></a>
+
+## Chapter 13 Skew Schur functions and induction multiplicities (2026-12-07)
+
+**Classical authors and formalization community.** Littlewood and Richardson formulated the classical tableau rule. Van Leeuwen supplies the cited modern theorem, and Etingof and coauthors supply the finite-group inputs. Blasiak, Dwivedi and Grinberg and the Symmetric Functions Catalog document the determinant conventions. Levent Alpöge with Claude supplies the A2 finite Schur, Pieri, Shintani and trace-decomposition bodies. Mathlib contributors supply the pinned induction adjunction, semisimplicity and Hom dimension results. [Source register](sources/SOURCES.md#ch13-skew-schur-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the linked English proofs, the two determinant and trace calculations with finite-rank and indexing controls, and the declaration-level reading of the two finite Schur settings and the actual group-character interfaces. [Chapter](chapters/13-skew-schur.md) · [Declaration map](sources/skew-schur-source-map.md)
+
 ## Chapter 11 quadratic norm groups and Hilbert symbols (2026-12-07)
 
 **Classical sources and formalization community.** Serre supplies the classical local formulas and their proof, and Milne records the finite reciprocity index used here. Levent Alpöge with Claude supplies the A2 quadratic norm index, sign and the two Weil applications. Mathlib contributors supply the algebra and the index-two membership rule used in those bodies. [Sources and fixed declarations](sources/quadratic-norm-groups-source-map.md)
