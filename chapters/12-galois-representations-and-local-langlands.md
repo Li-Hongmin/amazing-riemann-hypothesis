@@ -437,6 +437,10 @@ As classical representation-theory background, the Cartan companion proves how m
 
 [Second Whitehead lemma: splitting abelian Lie algebra extensions](12-second-whitehead-lemma.md) uses the first Whitehead lemma and Weyl's theorem to prove degree-two vanishing and correct a section of the original Lie algebra quotient. It computes two such corrections for the traceless two-by-two algebra and the Heisenberg obstruction for an abelian quotient. [Expository] [Source register](../sources/SOURCES.md#ch12-second-whitehead-sources)
 
+#### Levi decomposition
+
+[Levi decomposition: splitting a solvable radical](12-levi-decomposition.md) constructs a semisimple Lie complement over the complex numbers by lifting through a minimal abelian ideal and applying the second Whitehead lemma to the inverse-image extension. It computes the symmetric-square semidirect product and a characteristic-three failure of splitting. [Expository] [Source register](../sources/SOURCES.md#ch12-levi-splitting-sources)
+
 #### Finite-dimensional sl2 and its tensor rule
 
 <a id="sl2-clebsch-gordan-companion"></a>
