@@ -1693,3 +1693,7 @@ This P18 classical companion proves finite homogeneous generation for left matri
 ### Chapter 13 closed images of generating invariants
 
 This P18 companion follows Hilbert finiteness and the Reynolds construction. It proves the proper-fiber-ideal lemma, realizes every relation point, and cuts out the determinant-one image by one additional equation. The two matrix examples compute the equations explicitly. [Companion](../chapters/13-closed-images-of-generating-invariants.md) · [Sources](../sources/SOURCES.md#ch13-closed-invariant-image-sources)
+
+### Chapter 13 compact matrix group averaging
+
+This P18 companion constructs the Reynolds operator from probability Haar integration on finite-degree spaces. It compares the four polynomial fields and the stable-complement projection, proves the classical unitary and special unitary density comparisons, and works through two examples and the Jordan obstruction. [Companion](../chapters/13-compact-reynolds-model.md) · [Sources](../sources/SOURCES.md#ch13-compact-reynolds-sources)

@@ -433,6 +433,7 @@
   - [13.4.37 The Steinberg character from alternating flags](chapters/13-steinberg-alternating-flags.md)
   - [13.4.38 The Frobenius–Schur indicator and real forms](chapters/13-frobenius-schur-indicator.md)
   - [13.4.39 Molien’s formula and polynomial invariants](chapters/13-molien-invariants.md)
+  - [Reynolds operators from compact matrix groups](chapters/13-compact-reynolds-model.md)
   - [Hilbert finiteness for matrix invariants](chapters/13-hilbert-finiteness-of-invariants.md)
   - [Closed images of generating invariants](chapters/13-closed-images-of-generating-invariants.md)
   - [Irreducibility and matrix density](chapters/13-irreducibility-and-matrix-density.md)
