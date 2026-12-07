@@ -246,6 +246,8 @@ Given the polynomial Reynolds witness, the ClassFin argument uses Hilbert finite
 
 The [closed-image companion](13-closed-images-of-generating-invariants.md) uses these generating coordinates and the supplied Reynolds witness to prove the closed-orbit input in the usual complex topology.
 
+The rational tensor companion follows the same tuple from the finite fixed rows to its exact stabilizer in the special linear group and its closed orbit. It computes both for the diagonal torus and the center of the two-dimensional special linear group, then identifies the inputs consumed by **cf_of_ss**. [A rational tensor with a prescribed stabilizer](09-a-rational-tensor-with-a-prescribed-stabilizer.md)
+
 #### Finite convex constraints
 
 The underlying real space of a finite-dimensional Hermitian lattice provides the setting for finite convex feasibility. The companion proves how to shorten a real convex combination and how to detect infeasibility from a small subfamily of convex constraints. Its Chapter 9 interface identifies the archived unit-ball and short-vector argument. [Expository companion](./09-finite-convex-evidence.md)

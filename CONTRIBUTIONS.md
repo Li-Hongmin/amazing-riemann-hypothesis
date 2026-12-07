@@ -6158,3 +6158,11 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 
 - **Classical and community sources.** Oscar Zariski supplies the field-base precedent, and J. S. Milne, David Eisenbud and the Stacks Project supply the cited accounts of normalization and the Nullstellensatz. Devon Tuma is credited in the pinned Mathlib Nullstellensatz file. Jon Eugster, Antoine Chambert-Loir and Andrew Yang contribute the indicated Lean 4 Jacobson port, induction step and module-finiteness declaration. Levent Alpöge with Claude supplies the two A2 matrix applications. [Source register](sources/SOURCES.md#ch13-affine-matrix-points-sources) · [Mathlib #4338](https://github.com/leanprover-community/mathlib4/pull/4338) · [Mathlib #18587](https://github.com/leanprover-community/mathlib4/pull/18587)
 - **Hongmin Li with OpenAI Codex.** The book incorporates its existing classical proofs into one lesson, writes out the matrix evaluation correspondence in both directions and supplies the worked matrix, nilpotent and hypothesis examples. [Textbook companion](chapters/13-affine-matrix-points-from-maximal-ideals.md)
+
+<a id="ch09-prescribed-tensor-stabilizer-contributions"></a>
+
+## Chapter 9 rational tensor with a prescribed stabilizer (2026-12-07)
+
+- **Original formalization.** Levent Alpöge with Claude supplies the rational invariant tuple, the stabilizer and closed orbit theorem, and its ClassFin application. Mathlib contributors supply the polynomial algebra, evaluation extensionality and matrix operations. [Pinned declarations](sources/SOURCES.md#ch09-prescribed-tensor-stabilizer-sources)
+- **Classical context.** Michel Brion gives the affine quotient and closed-orbit statements for reductive group actions. [Verified edition and pages](sources/SOURCES.md#ch09-prescribed-tensor-stabilizer-sources)
+- **Book contribution.** Hongmin Li with Codex organizes the completed proof as a Chapter 9 companion, reusing the earlier book proofs of generation, descent, separation and closed image. The two rational tensor examples, orbit equations and deletion controls are new textbook material. [Companion](chapters/09-a-rational-tensor-with-a-prescribed-stabilizer.md)

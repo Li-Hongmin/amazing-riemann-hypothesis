@@ -218,6 +218,7 @@
   - [Reynolds operators from stable complements](chapters/09-reynolds-from-complements.md)
   - [Homogeneous invariants as fixed tensors](chapters/09-homogeneous-invariants-as-fixed-tensors.md)
   - [Rational descent of invariant spaces](chapters/09-rational-descent-of-invariant-spaces.md)
+  - [A rational tensor with a prescribed stabilizer](chapters/09-a-rational-tensor-with-a-prescribed-stabilizer.md)
   - [Universal enveloping algebras and complexification](chapters/09-universal-enveloping-and-complexification.md)
   - [Finite-orbit Hecke operators and Cartan spans](chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md)
   - [The Harder–Narasimhan filtration and slopes of Hermitian vector bundles](chapters/09-harder-narasimhan-slope-filtration.md)
