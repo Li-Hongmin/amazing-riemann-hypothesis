@@ -444,6 +444,7 @@
   - [Orthogonal ideals and the direct-sum meaning of semisimplicity](chapters/13-orthogonal-ideals-and-semisimplicity.md)
   - [Reynolds operators from compact matrix groups](chapters/13-compact-reynolds-model.md)
   - [Hilbert finiteness for matrix invariants](chapters/13-hilbert-finiteness-of-invariants.md)
+  - [Conjugation invariants of one matrix](chapters/13-conjugation-invariants-of-one-matrix.md)
   - [Closed images of generating invariants](chapters/13-closed-images-of-generating-invariants.md)
   - [Separating a matrix coset by invariants](chapters/13-separating-a-matrix-coset-by-invariants.md)
   - [Affine matrix points from maximal ideals](chapters/13-affine-matrix-points-from-maximal-ideals.md)

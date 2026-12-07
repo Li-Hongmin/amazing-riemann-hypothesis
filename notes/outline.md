@@ -1714,6 +1714,10 @@ This P18 background companion continues Cartan’s criterion to intrinsic Killin
 
 This P18 classical companion proves finite homogeneous generation for left matrix invariants with the original `IsReynolds` witness given. It follows ambient ideal extraction, Reynolds on coefficients, and strict degree induction after taking homogeneous components. The cyclic scalar and common sign calculations illustrate generation, with modular translation and a linear projection as hypothesis checks. The Chapter 9 connection follows `exists_finite_family` through the invariant tensor to `cf_of_ss`. [Companion](../chapters/13-hilbert-finiteness-of-invariants.md) · [Sources](../sources/SOURCES.md#ch13-hilbert-finiteness-sources)
 
+### Chapter 13 conjugation invariants of one matrix
+
+This P16/P18 background companion computes the polynomial invariant algebra by diagonal restriction and the distinct-eigenvalue open set. It gives the signed companion section, the unique closed class in each coefficient fiber and an explicit Jordan-block degeneration. The size two and three examples and the modular trace obstruction locate the scope of the coefficient and power-trace descriptions. [Companion](../chapters/13-conjugation-invariants-of-one-matrix.md) · [Sources](../sources/SOURCES.md#ch13-one-matrix-invariants-sources)
+
 ### Chapter 13 closed images of generating invariants
 
 This P18 companion follows Hilbert finiteness and the Reynolds construction. It proves the proper-fiber-ideal lemma, realizes every relation point, and cuts out the determinant-one image by one additional equation. The two matrix examples compute the equations explicitly. [Companion](../chapters/13-closed-images-of-generating-invariants.md) · [Sources](../sources/SOURCES.md#ch13-closed-invariant-image-sources)

@@ -6145,6 +6145,14 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Formal source.** Levent Alpöge with Claude supplies the A2 proof for matrix polynomials with a given Reynolds operator and its use in ClassFin. [Source declarations](sources/SOURCES.md#ch13-hilbert-finiteness-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance gives the conditional hand proof following the archive’s order of operations, the cyclic scalar and sign-change calculations, and the modular and projection hypothesis checks. [Companion](chapters/13-hilbert-finiteness-of-invariants.md)
 
+<a id="ch13-one-matrix-invariants-contributions"></a>
+
+### Chapter 13 · Conjugation invariants of one matrix
+
+- **Classical literature.** Hanspeter Kraft and Claudio Procesi give the diagonal restriction argument and the companion calculation. Kraft describes the unique closed class in a coefficient fiber. J. A. Green gives the finite-group primary block context. [Original pages](sources/SOURCES.md#ch13-one-matrix-invariants-sources)
+- **Formal and community sources.** Levent Alpöge with Claude supplies the A2 applications to left invariants, conjugation, primary blocks and trace algebras. The Mathlib community supplies the characteristic-polynomial API, Junyan Xu's symmetric algebra equivalence, Johan Commelin's universal coefficient evaluation and Michael Lee's Newton identities. [Pinned sources](sources/SOURCES.md#ch13-one-matrix-invariants-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance gives the full restriction proof with the discriminant density argument, checks the section signs and the block degeneration, and computes the size two and three examples and the two boundary cases. [Companion](chapters/13-conjugation-invariants-of-one-matrix.md)
+
 ### Chapter 13 · Irreducibility and matrix density
 
 - **Classical sources.** William Burnside established the linear-relation criterion for groups of substitutions in finitely many variables. Pavel Etingof and coauthors give the finite-dimensional algebra representation and interpolation formulation. [Literature register](sources/SOURCES.md#ch13-matrix-density-sources)
