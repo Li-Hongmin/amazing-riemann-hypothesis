@@ -1,5 +1,15 @@
 # Sources: annotated bibliography and source map
 
+<a id="ch09-peter-weyl-sources"></a>
+
+## Chapter 9 · Peter–Weyl
+
+**Historical source [Paper].** F. Peter and H. Weyl, “Die Vollständigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe,” *Mathematische Annalen* 97 (1927), 737–755. Bibliographic record checked 2026-12-07. [Publisher](https://doi.org/10.1007/BF01447892)
+
+**Modern source [Paper].** Anthony W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., pp. 239–248, especially Corollary 4.10, Theorem 4.20 and Corollary 4.21. Relevant pages read in the author PDF. [Author PDF](https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf)
+
+**[Expository] and [Lean, read].** The chapter proves the classical results and identifies the fixed A2 compact Haar, ambient action, projection and K-finite recovery bodies at local R3. The map also follows the separate specialized U(2) vanishing test to its production body and callers. [Chapter](../chapters/09-peter-weyl.md) · [Declaration map](peter-weyl-source-map.md)
+
 <a id="ch13-schur-weyl-sources"></a>
 
 ## Chapter 13 · Schur–Weyl duality

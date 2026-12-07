@@ -445,6 +445,8 @@ As classical representation-theory background, the Cartan companion proves how m
 
 #### Finite spans and diagonal tensors
 
+[Peter–Weyl: matrix coefficients and compact-group Fourier series](09-peter-weyl.md) develops the compact Hausdorff case and the density of compact-finite vectors in continuous unitary representations. This is classical representation background for P14. [Expository]
+
 For P14 representation-theory background, the diagonal tensor companion uses three finite matrix spans on one inverse-closed set of group elements. It proves complete reducibility given harmonic models by compressing the positive Gram matrices and using the equality case of the logarithmic trace inequality. The archive's existence theorem for full factor spans is a named input. [Expository] [Finite spans and diagonal tensors](12-finite-spans-diagonal-tensors.md) · [Source register](../sources/SOURCES.md#ch12-diagonal-tensor-sources)
 
 

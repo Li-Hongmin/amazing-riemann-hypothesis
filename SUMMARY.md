@@ -216,6 +216,7 @@
   - [8.4.10.3 Hasse iteration, prime-power generators, and common kernels](chapters/08-hasse-iteration-p-typical-generators-and-kernels.md)
   - [8.4.12.1 Why restriction to one place preserves the same InClass witness](chapters/08-single-place-class-restriction.md)
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
+  - [Peter–Weyl: matrix coefficients and compact-group Fourier series](chapters/09-peter-weyl.md)
   - [Reynolds operators from stable complements](chapters/09-reynolds-from-complements.md)
   - [Homogeneous invariants as fixed tensors](chapters/09-homogeneous-invariants-as-fixed-tensors.md)
   - [Rational descent of invariant spaces](chapters/09-rational-descent-of-invariant-spaces.md)
@@ -593,6 +594,7 @@
 
 - [Sources](sources/SOURCES.md)
   - [Weyl integration source map](sources/weyl-integration-source-map.md)
+  - [Peter–Weyl source map](sources/peter-weyl-source-map.md)
   - [Schur–Weyl source map](sources/schur-weyl-source-map.md)
   - [Amitsur–Levitzki source map](sources/amitsur-levitzki-source-map.md)
   - [Skolem–Noether source map](sources/skolem-noether-source-map.md)

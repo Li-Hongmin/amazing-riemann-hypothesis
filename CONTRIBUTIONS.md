@@ -1,5 +1,13 @@
 # Contributions
 
+<a id="ch09-peter-weyl-contributions"></a>
+
+## Chapter 9 Peter–Weyl (2026-12-07)
+
+**Classical authors and formalization community.** Peter and Weyl supply the classical theorem. Knapp supplies the cited modern account. Levent Alpöge with Claude supplies the fixed-layer recovery and specialized U(2) production bodies read here. Mathlib contributors supply Haar measure, orthogonal projection, the continuous function to L² interfaces and complex Stone–Weierstrass employed by the archival arguments. [Source register](sources/SOURCES.md#ch09-peter-weyl-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English textbook account from compact convolution through finite-dimensional separation and both density conclusions, the circle and SU(2) calculations, and the declaration-level comparison with the fixed proof bodies. [Chapter](chapters/09-peter-weyl.md) · [Declaration map](sources/peter-weyl-source-map.md)
+
 <a id="ch13-schur-weyl-contributions"></a>
 
 ## Chapter 13 Schur–Weyl duality (2026-12-07)
