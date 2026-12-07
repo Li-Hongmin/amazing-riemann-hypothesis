@@ -1702,6 +1702,10 @@ The P9 companion proves the spectral theorem by dimension induction, then derive
 
 This P9 companion proves the existence of a common harmonic model for a finite inverse-paired family with full linear span. It follows the A2 determinant-one compact sublevel, spectral trace estimate and square-zero variations through to the two model calls in Chapter 12. [Companion](../chapters/09-harmonic-conjugation-and-energy.md) · [Sources](../sources/SOURCES.md#ch09-harmonic-conjugation-sources)
 
+### Chapter 13 orthogonal ideals and semisimplicity
+
+This P18 background companion continues Cartan’s criterion to intrinsic Killing restrictions, orthogonal complements, and the unique decomposition into simple ideals. It compares the pinned invariant-form proof with the classical characteristic-zero proof and computes two equal simple factors and the abelian line. [Companion](../chapters/13-orthogonal-ideals-and-semisimplicity.md) · [Declarations](../sources/SOURCES.md#ch13-simple-ideals-sources)
+
 ### Chapter 13 Hilbert finiteness for matrix invariants
 
 This P18 classical companion proves finite homogeneous generation for left matrix invariants with the original `IsReynolds` witness given. It follows ambient ideal extraction, Reynolds on coefficients, and strict degree induction after taking homogeneous components. The cyclic scalar and common sign calculations illustrate generation, with modular translation and a linear projection as hypothesis checks. The Chapter 9 connection follows `exists_finite_family` through the invariant tensor to `cf_of_ss`. [Companion](../chapters/13-hilbert-finiteness-of-invariants.md) · [Sources](../sources/SOURCES.md#ch13-hilbert-finiteness-sources)

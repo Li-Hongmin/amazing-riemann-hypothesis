@@ -71,6 +71,8 @@ The primary kernel count uses a PID construction of its cyclic factors. [§13.4.
 
 [§13.4.39 Molien’s formula and polynomial invariants](13-molien-invariants.md) [Expository] applies the trivial-character projector in each homogeneous degree and sums the traces into Molien’s determinant formula. Three monomial calculations give explicit generators, relations, and Hilbert series.
 
+The Killing pairing splits each ideal off orthogonally in a semisimple Lie algebra. The companion proves that the simple factors are the minimal nonzero ideals and uses them to explain Lie-algebra semisimplicity and reductivity. [Orthogonal ideals and the direct-sum meaning of semisimplicity](13-orthogonal-ideals-and-semisimplicity.md)
+
 Normalized Haar integration gives a Reynolds operator on each finite-degree space of matrix polynomials. Compatibility gives one operator on the full ring. The companion compares it with the stable-complement construction and computes the circle and special unitary examples. [Reynolds operators from compact matrix groups](13-compact-reynolds-model.md)
 
 Given a Reynolds operator for left matrix translations, the finite-generation proof extracts homogeneous generators from the ambient polynomial ideal and applies degree induction with invariant coefficients. Chapter 9’s ClassFin development uses their degrees to obtain a finite tensor family. [Hilbert finiteness for matrix invariants](13-hilbert-finiteness-of-invariants.md)

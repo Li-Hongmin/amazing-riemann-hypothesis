@@ -6188,3 +6188,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Mathlib contributors [Lean, read].** Lucas Whitfield and Johan Commelin supplied the common-weight theorem. Fixed Mathlib also supplies the exponential series, closed-subalgebra and block triangular results. [Pinned declarations](sources/SOURCES.md#ch12-lie-kolchin-sources)
 - **Levent Alpöge with Claude [Lean, read].** The A2 archive proves rectangular exponential intertwining and uses it locally for isometric embeddings and differentiation along one-parameter subgroups. [Archive calls](sources/SOURCES.md#ch12-lie-kolchin-sources)
 - **Hongmin Li with OpenAI Codex [Expository].** Wrote the analytic group flag proof with restriction and quotient identities, the two matrix examples and the connectedness and solvability counterexamples. [English companion](chapters/12-lie-flag-to-triangular-matrix-groups.md)
+
+### Chapter 13 · Orthogonal ideals and semisimplicity
+
+- **Classical literature.** Pavel Etingof's lecture notes give the orthogonal splitting and the description of ideals. Jean Dieudonné's 1953 paper is the precedent credited by the general invariant-form file. [Printed references](sources/SOURCES.md#ch13-simple-ideals-sources)
+- **Mathlib community.** Johan Commelin authored the invariant-form splitting. Oliver Nash and Johan Commelin are credited on the semisimplicity definitions. Oliver Nash is credited on the ideal-lattice and Killing files. Andreas Swerdlow and Kexing Ying are credited on the bilinear orthogonality file. [Pinned declarations](sources/SOURCES.md#ch13-simple-ideals-sources)
+- **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the characteristic-zero proof, the original-index correspondence, the two matrix calculations and the comparison with the pinned proof. [Companion](chapters/13-orthogonal-ideals-and-semisimplicity.md)
