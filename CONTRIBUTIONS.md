@@ -6237,3 +6237,9 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 **Formalization and community.** Oliver Nash authored the pinned Mathlib rank-one, weight and Lie tensor files read here, with the Mathlib community supplying the supporting linear algebra. Levent Alpöge with Claude supplies the A2 matrix-unit restriction, dominance applications and arithmetic interfaces. [Pinned sources](sources/SOURCES.md#ch12-sl2-clebsch-gordan-sources)
 
 **Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof using determinant highest vectors, the raising kernel and the dimension check. The chapter supplies both coordinate changes, two assumption checks and the local source comparison. [Companion](chapters/12-sl2-clebsch-gordan.md)
+
+### Chapter 13 · Weyl integration on U(n) (2026-12-07)
+
+- **Classical literature.** Hermann Weyl supplies the integration and character formulas. Elizabeth S. Meckes gives the cited modern treatment. Persi Diaconis and Mehrdad Shahshahani give the cited unitary moment precedent. [Checked sources](sources/SOURCES.md#ch13-weyl-integration-sources)
+- **Formal and community sources.** Mathlib contributors supply the unitary matrix, conjugation, Haar and finite-character interfaces. Levent Alpöge with Claude supplies the archive's compact normalization, diagonal Weyl discriminant, rank-one proof and conditional trace-formula arguments. [Declaration-level source map](sources/weyl-integration-source-map.md)
+- **This book.** Hongmin Li with Codex gives the textbook exposition with real two-plane coordinates, a full collision-wall and covering argument, a direct Fourier normalization, three computations, two controls and the local declaration comparison. [Companion](chapters/13-weyl-integration-on-unitary-groups.md)

@@ -32765,3 +32765,13 @@ The fixed search inspected the Lie subtree, other tree-wide name/import hits, an
 | P14 arithmetic row calls | <code>lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean:6</code>, <code>GaloisRepresentationsOfThetaLift.lean:6</code> in that directory, and <code>lean/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean:7–11</code> | The actual input is the theta-lift data and the downstream call consumes the resulting arithmetic row. |
 
 The targeted search of fixed Mathlib and A2 located rank-one lemmas and production consumers. A formal producer for the general symmetric-power classification or arbitrary tensor rule was not identified. [Open] Kernel replay, declaration-level Main reachability and independent mathematical review of this companion remain separate.
+
+<a id="ch13-weyl-integration-sources"></a>
+
+### Chapter 13 · Weyl integration on U(n)
+
+- **Hermann Weyl.** *The Classical Groups*, 2nd ed. with supplement (Princeton, 1946), lists the unitary-group volume element at p. 194. The preview verifies the historical locator. [Publisher preview](https://api.pageplace.de/preview/DT0400.9781400883905_A26852503/preview-9781400883905_A26852503.pdf#page=13)
+- **Elizabeth S. Meckes [Paper].** *The Random Matrix Theory of the Classical Compact Groups* (Cambridge, 2019), author PDF pp. 70–75 for Theorem 3.1 and the conjugation Jacobian, p. 37 for Theorem 1.15 on polynomial characters, and pp. 89–90 for Proposition 3.11(1) on trace moments. The publisher chapter has its own pagination. [Author PDF](https://case.edu/artsci/math/mwmeckes/elizabeth/Haar_book.pdf#page=70) · [Publisher](https://doi.org/10.1017/9781108303453.004)
+- **Persi Diaconis and Mehrdad Shahshahani [Paper].** “On the eigenvalues of random matrices,” *J. Appl. Probab.* **31A** (1994), 49–62. Printed p. 52 gives Theorem 2 and the Schur character pairing, and p. 55 gives Eq. (2.2), the squared Vandermonde weight relative to circle probability. [Publisher](https://doi.org/10.1017/S0021900200106989)
+
+**Fixed A2 and Mathlib.** A2 SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean v4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The map gives the read proof bodies and lines for the all-positive Haar supply, the discriminant, the rank-one formula, the conditional orbital integral and the separate finite character and ClassFin arguments. [A2](#a2) · [Declaration-level source map](weyl-integration-source-map.md) · [Companion](../chapters/13-weyl-integration-on-unitary-groups.md)

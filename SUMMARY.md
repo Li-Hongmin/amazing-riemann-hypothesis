@@ -445,6 +445,7 @@
   - [13.4.39 Molien’s formula and polynomial invariants](chapters/13-molien-invariants.md)
   - [Orthogonal ideals and the direct-sum meaning of semisimplicity](chapters/13-orthogonal-ideals-and-semisimplicity.md)
   - [Reynolds operators from compact matrix groups](chapters/13-compact-reynolds-model.md)
+  - [Weyl integration on U(n): eigenangles, Haar measure and characters](chapters/13-weyl-integration-on-unitary-groups.md)
   - [Hilbert finiteness for matrix invariants](chapters/13-hilbert-finiteness-of-invariants.md)
   - [Schur–Weyl duality: two commuting actions on tensor powers](chapters/13-schur-weyl-duality.md)
   - [Conjugation invariants of one matrix](chapters/13-conjugation-invariants-of-one-matrix.md)
@@ -591,6 +592,7 @@
 # Records
 
 - [Sources](sources/SOURCES.md)
+  - [Weyl integration source map](sources/weyl-integration-source-map.md)
   - [Schur–Weyl source map](sources/schur-weyl-source-map.md)
   - [Amitsur–Levitzki source map](sources/amitsur-levitzki-source-map.md)
   - [Skolem–Noether source map](sources/skolem-noether-source-map.md)

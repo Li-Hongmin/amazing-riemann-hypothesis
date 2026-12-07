@@ -1736,6 +1736,10 @@ This P18 companion carries over the Jacobson finite-type field proof, Noether no
 
 This P18 companion constructs the Reynolds operator from probability Haar integration on finite-degree spaces. It compares the four polynomial fields and the stable-complement projection, proves the classical unitary and special unitary density comparisons, and works through two examples and the Jordan obstruction. [Companion](../chapters/13-compact-reynolds-model.md) · [Sources](../sources/SOURCES.md#ch13-compact-reynolds-sources)
 
+### Chapter 13 Weyl integration on the unitary group
+
+This P16/P18 companion identifies the eigenangle class space and computes the real conjugation Jacobian. It counts the inverse sheets, discards the collision walls and normalizes by circle monomials before computing the two trace moments and the Schur pairing. [Companion](../chapters/13-weyl-integration-on-unitary-groups.md) · [Sources](../sources/SOURCES.md#ch13-weyl-integration-sources)
+
 ### Chapter 13 separation of matrix cosets
 
 This P18 companion proves normalized separation of the identity orbit and a distinct determinant-one orbit using a common maximal-ideal point, the right adjugate pullback, and Reynolds preservation of two stable ideals. It includes explicit torus and center calculations and follows the separator into the rational tensor stabilizer. [Companion](../chapters/13-separating-a-matrix-coset-by-invariants.md) · [Sources](../sources/SOURCES.md#ch13-coset-separation-sources)

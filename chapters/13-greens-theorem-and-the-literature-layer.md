@@ -75,6 +75,8 @@ The Killing pairing splits each ideal off orthogonally in a semisimple Lie algeb
 
 Normalized Haar integration gives a Reynolds operator on each finite-degree space of matrix polynomials. Compatibility gives one operator on the full ring. The companion compares it with the stable-complement construction and computes the circle and special unitary examples. [Reynolds operators from compact matrix groups](13-compact-reynolds-model.md)
 
+On the compact unitary group, eigenangles compute the class-function Haar integrals. The companion derives the squared Vandermonde from the conjugation Jacobian and uses it for trace moments and Schur orthogonality. [Weyl integration on U(n): eigenangles, Haar measure and characters](13-weyl-integration-on-unitary-groups.md)
+
 <a id="schurweyl-duality"></a>
 
 Diagonal changes of coordinates and slot permutations have mutually centralizing images on a complex tensor power. The companion proves the equalities, explains which partition blocks occur, and locates the archive's operator-span proofs and their local consumers. [Schur–Weyl duality](13-schur-weyl-duality.md)
