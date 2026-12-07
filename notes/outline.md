@@ -1472,6 +1472,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 **Chapter 12, P14 representation companion (§12.4), classical background.** Prove Cartan's solvability and semisimplicity criteria via interpolation on eigenvalue differences, rational duality, scalar descent and the existing Lie and Engel flags. Compute the Killing matrices of the traceless two-by-two and two-dimensional upper triangular algebras and test the field and representation hypotheses. [Expository] [Companion](../chapters/12-cartan-trace-criteria.md) · [Source register](../sources/SOURCES.md#ch12-cartan-trace-sources)
 
+**Chapter 12, P14 representation companion (§12.4).** [Why semisimple Lie algebras have completely reducible finite-dimensional modules](../chapters/12-weyl-complete-reducibility.md) proves Weyl’s theorem using a trace pairing on the action image, Casimir contraction and the correction of the original quotient section. It computes both projections on the tensor square of the standard two-dimensional module. [Expository] [Source register](../sources/SOURCES.md#ch12-weyl-reducibility-sources)
+
 **Chapter 12, P14 representation companion (§12.4), classical background.** [Finite spans and diagonal tensors](../chapters/12-finite-spans-diagonal-tensors.md) proves the harmonic diagonal Kronecker lemma, then chooses a common inverse-closed witness for both factor spans and the diagonal span. It recovers complements for the whole group by similarity and linear span. The full-span harmonic model theorem is an existence input, and the two matrix examples compute the actual diagonal spans. [Source register](../sources/SOURCES.md#ch12-diagonal-tensor-sources)
 
 

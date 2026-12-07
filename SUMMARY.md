@@ -375,6 +375,7 @@
   - [From Lie's flag to triangular connected matrix groups](chapters/12-lie-flag-to-triangular-matrix-groups.md)
   - [Engel's theorem for nilpotent Lie algebras](chapters/12-engel-nilpotent-lie-algebras.md)
   - [Cartan's trace criteria](chapters/12-cartan-trace-criteria.md)
+  - [Why semisimple Lie algebras have completely reducible finite-dimensional modules](chapters/12-weyl-complete-reducibility.md)
   - [Finite spans and diagonal tensors](chapters/12-finite-spans-diagonal-tensors.md)
   - [Freedman's maximal inequality from predictable variance](chapters/12-freedman-predictable-variance.md)
   - [Lévy’s conditional Borel–Cantelli counting law](chapters/12-levy-conditional-borel-cantelli.md)
