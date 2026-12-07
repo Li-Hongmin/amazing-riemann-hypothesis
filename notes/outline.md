@@ -1478,6 +1478,8 @@ Chapter 17, [§17.4.31](../chapters/17-principal-character-logarithmic-derivativ
 
 **Chapter 12, P14 representation companion (§12.4).** [Second Whitehead lemma: splitting abelian Lie algebra extensions](../chapters/12-second-whitehead-lemma.md) identifies the degree-two bracket defect, obtains its primitive via Killing and Casimir in the two coefficient cases, and repairs the original Lie algebra section. The fixed source comparison locates local cochain and extension bodies. [Expository] [Source register](../sources/SOURCES.md#ch12-second-whitehead-sources)
 
+**Chapter 12, P14/P15 representation companion (§12.4).** [Finite-dimensional sl2 modules and the Clebsch–Gordan rule](../chapters/12-sl2-clebsch-gordan.md) uses Weyl complete reducibility, the ordered PBW companion and the standard tensor-square example. The highest-vector kernel and an explicit determinant produce every summand, with two full coordinate calculations. [Expository] [Source register](../sources/SOURCES.md#ch12-sl2-clebsch-gordan-sources)
+
 **Chapter 12, P14 representation companion (§12.4), classical background.** [Finite spans and diagonal tensors](../chapters/12-finite-spans-diagonal-tensors.md) proves the harmonic diagonal Kronecker lemma, then chooses a common inverse-closed witness for both factor spans and the diagonal span. It recovers complements for the whole group by similarity and linear span. The full-span harmonic model theorem is an existence input, and the two matrix examples compute the actual diagonal spans. [Source register](../sources/SOURCES.md#ch12-diagonal-tensor-sources)
 
 

@@ -6219,3 +6219,13 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Classical literature.** J. H. C. Whitehead is credited for the second lemma. Claude Chevalley and Samuel Eilenberg give the cohomological proof and the extension correspondence. Pavel Etingof's lecture supplies the published comparison for the inherited first lemma and Weyl's theorem. [Printed sources](sources/SOURCES.md#ch12-second-whitehead-sources)
 - **Mathlib and the A2 archive.** Scott Carnahan authored the pinned cochain, abelian extension and loop algebra files. Leonid Ryvkin authored the semidirect sum file, and Frédéric Marbach is credited on the Killing derivation file. The P14 row and its arithmetic consumers come from Levent Alpöge's archive with Claude. [Local bodies](sources/SOURCES.md#ch12-second-whitehead-sources)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the degree-two contraction, the Killing-pairing bridge to the first lemma, the derivation of the extension formulas and the three hand calculations. [Companion](chapters/12-second-whitehead-lemma.md)
+
+<a id="ch12-sl2-clebsch-gordan-contributions"></a>
+
+## Chapter 12 finite-dimensional sl2 modules and the Clebsch–Gordan rule (2026-12-07)
+
+**Classical mathematics.** The finite-dimensional classification is classical, and the tensor rule bears the names of Alfred Clebsch and Paul Gordan. Pavel Etingof and Anthony W. Knapp provide the chapter's printed comparisons. [Source register](sources/SOURCES.md#ch12-sl2-clebsch-gordan-sources)
+
+**Formalization and community.** Oliver Nash authored the pinned Mathlib rank-one, weight and Lie tensor files read here, with the Mathlib community supplying the supporting linear algebra. Levent Alpöge with Claude supplies the A2 matrix-unit restriction, dominance applications and arithmetic interfaces. [Pinned sources](sources/SOURCES.md#ch12-sl2-clebsch-gordan-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the English proof using determinant highest vectors, the raising kernel and the dimension check. The chapter supplies both coordinate changes, two assumption checks and the local source comparison. [Companion](chapters/12-sl2-clebsch-gordan.md)

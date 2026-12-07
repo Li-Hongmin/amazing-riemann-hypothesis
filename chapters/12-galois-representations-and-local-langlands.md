@@ -437,6 +437,12 @@ As classical representation-theory background, the Cartan companion proves how m
 
 [Second Whitehead lemma: splitting abelian Lie algebra extensions](12-second-whitehead-lemma.md) uses the first Whitehead lemma and Weyl's theorem to prove degree-two vanishing and correct a section of the original Lie algebra quotient. It computes two such corrections for the traceless two-by-two algebra and the Heisenberg obstruction for an abelian quotient. [Expository] [Source register](../sources/SOURCES.md#ch12-second-whitehead-sources)
 
+#### Finite-dimensional sl2 and its tensor rule
+
+<a id="sl2-clebsch-gordan-companion"></a>
+
+[Finite-dimensional sl2 modules and the Clebsch–Gordan rule](12-sl2-clebsch-gordan.md) classifies the finite-dimensional complex irreducibles by a highest-weight chain. It constructs the diagonal tensor summands by determinant highest vectors and gives both changes of basis in degrees two by one and two by two. The matrix-unit comparison follows the pinned dominance and weight-space restriction calls. [Expository] [Source register](../sources/SOURCES.md#ch12-sl2-clebsch-gordan-sources)
+
 #### Finite spans and diagonal tensors
 
 For P14 representation-theory background, the diagonal tensor companion uses three finite matrix spans on one inverse-closed set of group elements. It proves complete reducibility given harmonic models by compressing the positive Gram matrices and using the equality case of the logarithmic trace inequality. The archive's existence theorem for full factor spans is a named input. [Expository] [Finite spans and diagonal tensors](12-finite-spans-diagonal-tensors.md) · [Source register](../sources/SOURCES.md#ch12-diagonal-tensor-sources)
