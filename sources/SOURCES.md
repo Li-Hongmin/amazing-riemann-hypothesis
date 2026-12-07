@@ -32118,6 +32118,20 @@ The companion gives the hand proof and examples [Expository]. The A2 source read
 **Classical references [Paper].** Hanspeter Kraft and Claudio Procesi, *Classical Invariant Theory: A Primer*, preliminary version, July 1996, §1.6, printed p. 13 (PDF page 16), outline of Theorem 1 and Exercise 30. The inspected author-hosted page gives the canonical equivariant projection and invariant multiplication for a completely reducible group action on a coordinate ring. Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex Schwendner, Dmitry Vaintrob, and Elena Yudovina, *Introduction to Representation Theory*, AMS Student Mathematical Library 59 (2011), §4.6, Theorems 4.6.2–3, printed pp. 71–72 (PDF pages 79–80). The author-hosted book gives the finite-dimensional Hermitian argument used in the permutation example. The two page checks concern these versions and these claims. [Kraft–Procesi, Basel copy](https://dmi.unibas.ch/fileadmin/user_upload/dmi/Personen/Kraft_Hanspeter/Classical_Invariant_Theory.pdf#page=16) · [Etingof et al., MIT copy](https://math.mit.edu/~etingof/reprbook.pdf#page=79) · [AMS edition DOI](https://doi.org/10.1090/stml/059)
 
 
+<a id="ch13-multiplicative-jordan-chevalley-sources"></a>
+
+### Chapter 13 multiplicative Jordan–Chevalley decomposition
+
+**Classical source [Paper].** J. S. Milne, *Algebraic Groups*, corrected 2022 reprint, `9b, Theorem 9.11 (pp. 168–169), Propositions 9.13–9.14 (p. 169), Example 9.16 (p. 170) and Theorem 9.18 (pp. 170–171). These cover the linear decomposition, intertwining and restriction, an inseparable boundary and the separate algebraic-group theorem. Retrieved 2026-12-07, SHA-256 `f2ddd8fa4d263085f173934664b246007a2c0bd539739b7c82de39bfb5d21f40`. [Author PDF](https://www.jmilne.org/math/Books/iAG2022.pdf)
+
+**Formal inputs [Lean, read].** A2 by Levent Alpöge with Claude, joined archive SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, Lean `v4.33.1`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The pinned Mathlib additive nodes are `Module.End.exists_isNilpotent_isSemisimple_of_separable_of_dvd_pow`, `Module.End.exists_isNilpotent_isSemisimple` and `Module.End.isNilpotent_isSemisimple_unique`. [Pinned JordanChevalley.lean:45–101](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/JordanChevalley.lean#L45-L101) · [A2 provenance](#a2)
+
+- **Trace algebra.** Under `Development/WeilBound/RepresentationTheoryGL/UnitaryDualProof/CompactOrbits/TraceAlgebra/`, `NilpotentTraces/TrNil.lean:13–52` applies additive existence and proves the trace identity. `MemBzOfAdjoin.lean:21–39` takes two additive semisimple representatives and invokes the trace identity.
+- **Green.** The read calls use primary conjugacy and polynomial-kernel descent. The producer and caller lines for `primary_structure`, `primary_conj_of_finrank_ker_eq` and `cuspVal_eq_psi` are registered with the additive companion. [Green declaration map](#ch13-additive-jordan-chevalley-sources)
+- **Frobenius.** `Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/ExistsFrobeniusSemisimplification.lean:106–132` builds the commuting semisimple and unipotent factors of complex Frobenius from additive existence. `:133–182` uses the representation hypotheses to build the twist consumed by `Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/CharpolyEqOfIsNilpotentSub.lean:138–143`.
+
+**[Expository]** The companion proves the general linear statement by converting the additive pair. The archived citations report local source readings. Main reachability, a fresh kernel replay and independent review of this chapter are unassigned. [Companion](../chapters/13-multiplicative-jordan-chevalley.md)
+
 <a id="ch13-additive-jordan-chevalley-sources"></a>
 
 ### Chapter 13 additive Jordan–Chevalley decomposition

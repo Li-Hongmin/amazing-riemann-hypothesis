@@ -6093,6 +6093,11 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Alpöge with Claude.** The A2 archive supplies the original Green primary-kernel and primary-conjugacy bodies and the distinct trace-algebra call to Mathlib's decomposition. [A2 call sites](sources/SOURCES.md#ch13-additive-jordan-chevalley-sources)
 - **This book.** Hongmin Li with OpenAI Codex give the primary-quotient presentation of the classical construction, the scalar-extension proof, the two worked matrices and the counterexamples. [Companion](chapters/13-additive-jordan-chevalley.md)
 
+### Chapter 13 multiplicative Jordan–Chevalley decomposition
+
+- **Classical literature and formal sources.** J. S. Milne presents the linear and algebraic-group Jordan theorems. Oliver Nash's pinned Mathlib file provides the additive theorem, using the Newton argument credited there to Antoine Chambert-Loir. Alpöge with Claude consume it in A2's trace algebra and build the commuting product locally in the Frobenius semisimplification proof. [Sources](sources/SOURCES.md#ch13-multiplicative-jordan-chevalley-sources)
+- **This book.** Hongmin Li with OpenAI Codex give the proof from the additive theorem, the rational and real primary-block calculations, and the hypothesis controls. [From additive to multiplicative Jordan–Chevalley decomposition](chapters/13-multiplicative-jordan-chevalley.md)
+
 ### Chapter 12 · Cartan's trace criteria
 
 - **Classical literature.** Élie Cartan's 1894 thesis states both criteria in terms of a characteristic-polynomial coefficient. Pavel Etingof's MIT 18.745 notes give the modern forms and the rational interpolation proof of the trace lemma. [Printed references](sources/SOURCES.md#ch12-cartan-trace-sources)

@@ -428,6 +428,7 @@
 - [13. Green's theorem and the literature layer](chapters/13-greens-theorem-and-the-literature-layer.md)
   - [Rational canonical form over an arbitrary field](chapters/13-rational-canonical-form.md)
   - [Additive Jordan–Chevalley decomposition](chapters/13-additive-jordan-chevalley.md)
+  - [From additive to multiplicative Jordan–Chevalley decomposition](chapters/13-multiplicative-jordan-chevalley.md)
   - [13.4.28 Why the Harish–Chandra product commutes](chapters/13-harish-chandra-product-commutativity.md)
   - [13.4.29 Primary torsion as an internal direct sum](chapters/13-primary-torsion-internal-direct-sum.md)
   - [13.4.30 Inverting nonzero fractional ideals](chapters/13-dedekind-fractional-ideal-inversion.md)
