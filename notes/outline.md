@@ -1490,6 +1490,10 @@ After optional sampling, the [maximal and closed martingale companion](../chapte
 
 The companion uses the real vector space underlying a Hermitian space. It proves Carathéodory by eliminating a positive weight, Radon by splitting a signed affine relation, and finite Helly by a Radon base case and merging two constraints. The lattice application uses norm-ball convexity and successive minima. [Expository companion](../chapters/09-finite-convex-evidence.md)
 
+### Chapter 9 homogeneous invariants as fixed tensors
+
+This P9 companion proves the degree-wise monomial lift, the column maps' equivariance and their compatibility with the two Reynolds projections. The P18 interface follows the fixed rows through `good_homog` for the homogeneous Hilbert generators. [Companion](../chapters/09-homogeneous-invariants-as-fixed-tensors.md) · [Sources](../sources/SOURCES.md#ch09-homogeneous-fixed-tensors-sources)
+
 ### Chapter 9 rational descent of invariant spaces
 
 This P9 algebra companion proves the fixed field and two finite-support inductions for coordinatewise complex field automorphisms in an arbitrary algebraic basis. It gives the rational Kronecker fixed rows used by Chapter 13's Hilbert finiteness consumer. [Chapter](../chapters/09-rational-descent-of-invariant-spaces.md) · [Sources](../sources/SOURCES.md#ch09-rational-descent-sources)

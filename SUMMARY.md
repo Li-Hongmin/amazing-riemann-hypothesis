@@ -216,6 +216,7 @@
   - [8.4.12.1 Why restriction to one place preserves the same InClass witness](chapters/08-single-place-class-restriction.md)
 - [9. Heights, slopes, and near-orthogonality](chapters/09-heights-slopes-and-near-orthogonality.md)
   - [Reynolds operators from stable complements](chapters/09-reynolds-from-complements.md)
+  - [Homogeneous invariants as fixed tensors](chapters/09-homogeneous-invariants-as-fixed-tensors.md)
   - [Rational descent of invariant spaces](chapters/09-rational-descent-of-invariant-spaces.md)
   - [Universal enveloping algebras and complexification](chapters/09-universal-enveloping-and-complexification.md)
   - [Finite-orbit Hecke operators and Cartan spans](chapters/09-finite-orbit-hecke-operators-and-cartan-spans.md)

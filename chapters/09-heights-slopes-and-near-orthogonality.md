@@ -230,6 +230,10 @@ $\mathbb R \cdot L$ of rank $\operatorname{rk}(L) = \dim_{\mathbb R}(\mathbb R \
    (`:148`) [Lean, read]. (Non-Archimedean fractional-ideal lattice shifting $I_u \cdot \Lambda$
    enters separately as `shiftLat Nu sg` in `src/Formalism/LocalToGlobal/Divisibility/DivisionHeightBoundStatement.lean:555, 561`.)
 
+#### Homogeneous invariants as fixed tensors
+
+A homogeneous matrix invariant can be written as a sum of coordinates of individually fixed Kronecker rows. The companion proves this from the monomial presentation and the two Reynolds projections. ClassFin then applies rational descent to those rows. [Homogeneous invariants as fixed tensors](09-homogeneous-invariants-as-fixed-tensors.md)
+
 #### Rational descent for fixed tensor rows
 
 The rational descent companion shows that a subspace stable under all coordinatewise complex field automorphisms is spanned by its rational-coordinate vectors. This supplies rational Kronecker fixed rows in the class-finiteness construction after Chapter 13's Hilbert finite-generation step. [Rational descent of invariant spaces](09-rational-descent-of-invariant-spaces.md)

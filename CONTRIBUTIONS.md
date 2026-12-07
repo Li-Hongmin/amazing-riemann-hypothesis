@@ -1,5 +1,15 @@
 # Contributions
 
+<a id="ch09-homogeneous-fixed-tensors-contributions"></a>
+
+## Chapter 9 homogeneous invariants as fixed tensors (2026-12-07)
+
+**Original formalization.** Levent Alpöge with Claude supplies the A2 tensor-form presentation, the two Reynolds calls and the fixed-row proof consumed by `RatInvTensor.good_homog`. [Pinned declarations](sources/SOURCES.md#ch09-homogeneous-fixed-tensors-sources)
+
+**Classical and community sources.** Hanspeter Kraft and Claudio Procesi explain the canonical projection and determinant invariants. Mathlib contributors supply the finite products, matrix operations and multivariate-polynomial facts used in the A2 proof. [Sources](sources/SOURCES.md#ch09-homogeneous-fixed-tensors-sources)
+
+**Hongmin Li with OpenAI Codex [Expository].** Wrote the monomial-to-row construction and the hand proof of equivariance and Reynolds compatibility, the two quadratic computations, the lifting counterexamples and the guide to the actual rational-row call. [Companion](chapters/09-homogeneous-invariants-as-fixed-tensors.md)
+
 <a id="ch09-hermitian-spectral-foundation-contributions"></a>
 
 ## Chapter 9 finite-dimensional Hermitian spectral foundation (2026-12-07)
