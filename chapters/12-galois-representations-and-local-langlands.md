@@ -447,6 +447,10 @@ As classical representation-theory background, the Cartan companion proves how m
 
 [Finite-dimensional sl2 modules and the Clebsch–Gordan rule](12-sl2-clebsch-gordan.md) classifies the finite-dimensional complex irreducibles by a highest-weight chain. It constructs the diagonal tensor summands by determinant highest vectors and gives both changes of basis in degrees two by one and two by two. The matrix-unit comparison follows the pinned dominance and weight-space restriction calls. [Expository] [Source register](../sources/SOURCES.md#ch12-sl2-clebsch-gordan-sources)
 
+#### The diagonal Cartan and type-A roots
+
+[Diagonal Cartan subalgebras and the roots of sl(n)](12-diagonal-cartan-and-type-a-roots.md) computes the complete adjoint weight decomposition in the trace-zero matrix algebra, derives its root data and identifies the Weyl group as the quotient of the actual diagonal-torus normalizer. The rank-one example tests the distinction between the quotient and a group section. [Expository] [Source register](../sources/SOURCES.md#ch12-diagonal-cartan-sources)
+
 #### Nilpotent matrices and explicit sl2 triples
 
 <a id="nilpotent-matrix-triples-companion"></a>

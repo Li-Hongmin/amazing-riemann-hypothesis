@@ -32846,3 +32846,13 @@ The targeted search of fixed Mathlib and A2 located rank-one lemmas and producti
 | `Formalism.HermitianLatticeCounting.P.nilpotent_model_computation_holds` and `derivative_of_psi_holds` | [Lean, read] `Formalism/FlagUnipotentLattices/MinkowskiFactorialBounds/BlockMinorAbsoluteOfExplicit.lean:549–590,695–709`. The cubic vanishing supplies the truncated exponential and its character evaluation. `GlobalTheory.UnipotentElement.exists_element` uses both at `Development/AbelianVarietyTheory/Proofs/JetHarmonics/ExistsLieUnitaryElementSimpleRoot.lean:98–110`. |
 
 The chapter's matrix completion and centralizer count have their production bodies in the English proofs. The formal comparisons above reach the stated local consumers. Lean kernel replay and declaration-level reachability from these local readings to Main remain [Open]. Geometry and arithmetic suppliers retain their prior [Lean] and [Open] labels.
+
+<a id="ch12-diagonal-cartan-sources"></a>
+
+## Chapter 12 · Diagonal Cartan subalgebras and the roots of sl(n)
+
+The chapter proves self-normalization, the complete adjoint root decomposition, the based root datum and the diagonal torus normalizer quotient directly over the complex numbers. The rank-two brackets, rank-three string and small-characteristic boundaries are classical calculations. [Expository] [English chapter](../chapters/12-diagonal-cartan-and-type-a-roots.md)
+
+- **Pavel Etingof [Paper].** MIT 18.745, Fall 2020, printed pp. 102–104, 112, 114–115 and 123, gives the diagonal Cartan, the matrix roots and the type-A reflections, positive roots, simple roots and Cartan matrix. PDF pages, hash and the separate classification references are recorded in the declaration map. [MIT PDF](https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec_full.pdf#page=100)
+- **J. S. Milne [Paper].** *Algebraic Groups*, preliminary v2.00, pp. 95 and 399, paragraph 5.55 and Example 22.61, supplies the monomial-matrix comparison in GL(n) and the two cosets in SL(2). The chapter uses the displayed SL(2) matrices and checks their squares independently. [Author PDF](https://www.jmilne.org/math/CourseNotes/iAG200.pdf#page=399)
+- **Fixed formal sources.** The exact producers and direct consumers for the matrix Lie algebra, abstract root pairing and A2 highest-weight slice are recorded with full archive hashes and file:line references. [Declaration-level map](diagonal-cartan-source-map.md) · [A2 record](#a2)
