@@ -6264,3 +6264,11 @@ Alpöge with Claude supply A2's Euclidean quotient, bound and finiteness proofs,
 - **Mathlib community.** File headers credit Oliver Nash for solvability, quotients and the semisimplicity infrastructure, Johan Commelin as co-author of the semisimplicity definitions, Scott Carnahan for Lie cochains and extensions, and Leonid Ryvkin for semidirect sums. [Pinned source comparison](sources/SOURCES.md#ch12-levi-splitting-sources)
 - **Archive authors.** Levent Alpöge with Claude supplies the pinned A2 arithmetic row and block-parabolic developments used for the source comparison. [A2 source record](sources/SOURCES.md#a2)
 - **Book exposition.** Hongmin Li with OpenAI Codex assistance presents the complex textbook proof, the symmetric-square and skew-section calculations, the characteristic-three obstruction and the author-level source reading. [Levi companion](chapters/12-levi-decomposition.md)
+
+<a id="ch12-nilpotent-matrix-triples-contributions"></a>
+
+## Chapter 12 nilpotent matrices and explicit sl2 triples
+
+- **Classical literature.** The general theorem bears the names of Nathan Jacobson and Vladimir Morozov. David H. Collingwood and William M. McGovern give the type A construction and general theorem, and Pavel Etingof gives the formulation using finite-dimensional modules. John R. Britnell and Mark Wildon give the primary centralizer dimension formula. [Source register](sources/SOURCES.md#ch12-nilpotent-matrix-triples-sources)
+- **Formalization and community.** Oliver Nash authored the pinned rank-one and classical Lie algebra files, and Johan Commelin authored the zero-eigenvalue file. Pierre-Alexandre Bazin authored the pinned PID decomposition file. Levent Alpöge with Claude supply the A2 highest-weight, primary-conjugacy and nilpotent exponential bodies and their local consumers. The Tau Ceti contributors independently formalized the centralizer dimension and general Jacobson–Morozov statements cited in the source register. [Pinned source record](sources/SOURCES.md#ch12-nilpotent-matrix-triples-sources)
+- **Hongmin Li with OpenAI Codex [Expository].** Wrote the classical chain-to-triple derivation and direct centralizer proof, worked the three exact matrices and the small-characteristic examples, and traced the local archive declarations. [English chapter](chapters/12-nilpotent-matrix-triples.md)

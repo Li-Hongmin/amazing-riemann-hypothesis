@@ -447,6 +447,12 @@ As classical representation-theory background, the Cartan companion proves how m
 
 [Finite-dimensional sl2 modules and the Clebsch–Gordan rule](12-sl2-clebsch-gordan.md) classifies the finite-dimensional complex irreducibles by a highest-weight chain. It constructs the diagonal tensor summands by determinant highest vectors and gives both changes of basis in degrees two by one and two by two. The matrix-unit comparison follows the pinned dominance and weight-space restriction calls. [Expository] [Source register](../sources/SOURCES.md#ch12-sl2-clebsch-gordan-sources)
 
+#### Nilpotent matrices and explicit sl2 triples
+
+<a id="nilpotent-matrix-triples-companion"></a>
+
+[Nilpotent matrices and explicit sl2 triples](12-nilpotent-matrix-triples.md) completes a given complex nilpotent endomorphism in its original coordinates, reads its highest-weight summands and conjugacy partition, and solves the centralizer equations block by block. [Expository] [Source register](../sources/SOURCES.md#ch12-nilpotent-matrix-triples-sources)
+
 #### Finite spans and diagonal tensors
 
 [Peter–Weyl: matrix coefficients and compact-group Fourier series](09-peter-weyl.md) develops the compact Hausdorff case and the density of compact-finite vectors in continuous unitary representations. This is classical representation background for P14. [Expository]
